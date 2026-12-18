@@ -2,7 +2,7 @@
 export function num(x: number, d = 2): string {
   if (!isFinite(x)) return '—';
   const r = Math.round(x * 10 ** d) / 10 ** d;
-  const s = (Object.is(r, -0) ? 0 : r).toFixed(d).replace(/\.?0+$/, '');
+  const f = (Object.is(r, -0) ? 0 : r).toFixed(d), s = f.includes('.') ? f.replace(/\.?0+$/, '') : f;
   return s.replace('.', ',').replace('-', '−');
 }
 /** Số trong KaTeX (dấu phẩy không bị giãn). */
