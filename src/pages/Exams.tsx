@@ -9,7 +9,7 @@ const Q15: [string, string][] = [['10-15', 'Hàm số'], ['10-16', 'Hàm số b�
 
 export default function Exams({ g }: { g: number }) {
   const list = EXAMS.filter(x => x.g === g);
-  const kinds = g === 12 ? ['Đề giữa kì I, II', 'Đề thi thử tốt nghiệp'] : ['Đề giữa kì I, II'];
+  const kinds = ['Đề giữa kì I, II'];
   return (
     <div className="wrap pg">
       <span className="kicker">Luyện thi</span>
