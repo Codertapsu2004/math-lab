@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -15,7 +16,8 @@ export function FactoryLab() {
       <div style={{ flex: 1, background: 'color-mix(in oklab,var(--accent) 35%,var(--surface))', display: 'grid', placeItems: 'center', font: '600 14px var(--mono)' }}>II: {Math.round((1 - p) * 100)}%</div>
     </div>
     <div className="fig-ctl"><Slider label="Phần hàng của phân xưởng I" v={p} set={setP} min={0.1} max={0.9} step={0.05} show={Math.round(p * 100) + '%'} /></div>
-    <p className="fig-eq ok"><span>Tỉ lệ hỏng chung: <M t={`${n2(p)}\\cdot 0{,}02 + ${n2(1 - p)}\\cdot 0{,}05 = ${n3(tot)}`} />. Nếu bóng hỏng, khả năng từ phân xưởng I là <M t={`\\tfrac{${n3(p * ea)}}{${n3(tot)}} \\approx ${n2((p * ea) / tot)}`} />.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Kéo thanh trượt để đổi phần hàng. Lấy ngẫu nhiên một bóng, khả năng hỏng là bao nhiêu? Nếu nhặt được bóng hỏng, em đoán nó từ phân xưởng nào?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Tỉ lệ hỏng chung: <M t={`${n2(p)}\\cdot 0{,}02 + ${n2(1 - p)}\\cdot 0{,}05 = ${n3(tot)}`} />. Nếu bóng hỏng, khả năng từ phân xưởng I là <M t={`\\tfrac{${n3(p * ea)}}{${n3(tot)}} \\approx ${n2((p * ea) / tot)}`} />.</span></p></Sol>
   </div>;
 }
 

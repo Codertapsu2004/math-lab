@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useWarm } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Space, Solid, Line3, Pt3, Poly3, Plane3, Names, meet, lerp, add, mul, type P3 } from '../../ui/Space';
@@ -20,6 +21,7 @@ function newPair(): [[string, string], [string, string]] {
 export function EdgePair() {
   const [p, setP] = useState(() => newPair());
   const [pick, setPick] = useState<Rel | null>(null);
+  const warm = useWarm();
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [a, b] = p, r = rel(cv(a[0]), cv(a[1]), cv(b[0]), cv(b[1]));
   const [a1, a2] = ext(cv(a[0]), cv(a[1])), [b1, b2] = ext(cv(b[0]), cv(b[1]));
@@ -30,7 +32,7 @@ export function EdgePair() {
       <Solid V={CUBE.V} F={CUBE.F} />
       <Line3 a={a1} b={a2} cls="e3 r3" />
       <Line3 a={b1} b={b2} cls="e3 a3" />
-      {X && pick && <Pt3 p={X} cls="pt3 ok" r={5} />}
+      {X && pick && !warm && <Pt3 p={X} cls="pt3 ok" r={5} />}
       <Names pts={CUBE.V.map((v, i) => [v, CN[i]] as [P3, string])} c={CC} />
     </Space>
     <p>Đường thẳng <b style={{ color: 'var(--brand)' }}><M t={segTex(a)} /></b> và đường thẳng <b style={{ color: 'var(--accent)' }}><M t={segTex(b)} /></b> ở vị trí nào?</p>
@@ -38,7 +40,8 @@ export function EdgePair() {
       {(['cat', 'song-song', 'cheo'] as Rel[]).map(x => <button key={x} type="button" className={'tg' + (pick === x ? ' on' : '')} onClick={() => answer(x)}>{REL_NAME[x]}</button>)}
       <button type="button" className="tg" onClick={() => { setP(newPair()); setPick(null); }}>Cặp khác</button>
     </div>
-    {pick && <p className={'fig-eq ' + (pick === r ? 'ok' : 'no')}><span>{pick === r ? 'Đúng' : 'Chưa đúng'}: hai đường thẳng {REL_NAME[r]}. {r === 'cheo' ? 'Không có mặt phẳng nào chứa cả hai, kéo dài mãi cũng không gặp nhau.' : r === 'song-song' ? 'Chúng cùng nằm trong một mặt phẳng và không có điểm chung.' : 'Chúng có đúng một điểm chung.'} Đúng {score[0]}/{score[1]} câu.</span></p>}
+    {pick && warm && <p className="fig-eq no"><span>Em chọn: {REL_NAME[pick]}. Hai đường thẳng không cắt nhau thì có phải luôn song song không? Học xong bài, em quay lại kiểm tra ở cuối bài.</span></p>}
+    {pick && !warm && <p className={'fig-eq ' + (pick === r ? 'ok' : 'no')}><span>{pick === r ? 'Đúng' : 'Chưa đúng'}: hai đường thẳng {REL_NAME[r]}. {r === 'cheo' ? 'Không có mặt phẳng nào chứa cả hai, kéo dài mãi cũng không gặp nhau.' : r === 'song-song' ? 'Chúng cùng nằm trong một mặt phẳng và không có điểm chung.' : 'Chúng có đúng một điểm chung.'} Đúng {score[0]}/{score[1]} câu.</span></p>}
   </div>;
 }
 

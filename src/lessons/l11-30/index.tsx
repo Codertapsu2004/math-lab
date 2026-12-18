@@ -46,7 +46,7 @@ function gen(): DrillQ {
 export default function L11_30({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: hai xạ thủ', el: <>
-      <p>Mỗi xạ thủ bắn giỏi, nhưng để cả hai cùng trúng thì khó hơn. Bắn thật nhiều lượt và so tần suất với tích hai xác suất.</p>
+      <p>Mỗi xạ thủ bắn giỏi, nhưng để cả hai cùng trúng thì khó hơn. Bắn thật nhiều lượt và xem tần suất cả hai cùng trúng là bao nhiêu.</p>
       <ShootSim />
     </> },
     { id: 'khai-niem', t: 'Công thức nhân', el: <>

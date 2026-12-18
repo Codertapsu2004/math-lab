@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
+import { Sol, Unsol } from '../../ui/Open';
 import { NumLine, toIvs, ivTex, type Iv } from '../../ui/NumLine';
 
 /* ---------- Phép toán trên khoảng, đoạn ---------- */
@@ -97,22 +98,34 @@ export function VennPaint() {
 
 /* ---------- Đếm bằng biểu đồ Ven ---------- */
 export function VennCount() {
-  const [a, setA] = useState(25), [b, setB] = useState(20), [ab, setAb] = useState(8);
-  const i = Math.min(ab, a, b);
+  const [a, setA0] = useState(25), [b, setB0] = useState(20), [i, setI0] = useState(8);
+  // Giữ số "cả hai" luôn hợp lệ ngay trong state, để con trượt và con số luôn khớp nhau.
+  const setA = (v: number) => { setA0(v); setI0(x => Math.min(x, v, b)); };
+  const setB = (v: number) => { setB0(v); setI0(x => Math.min(x, a, v)); };
+  const setI = (v: number) => setI0(Math.min(v, a, b));
   const u = a + b - i;
+  const ra = 13 * Math.sqrt(a), rb = 13 * Math.sqrt(b), far = ra + rb + 14, near = Math.abs(ra - rb) + 4;
+  const d = far - (i / Math.max(1, Math.min(a, b))) * (far - near);
+  const ax = 260 - d / 2, bx = 260 + d / 2;
+  const mid = (Math.max(ax - ra, bx - rb) + Math.min(ax + ra, bx + rb)) / 2;
   return (
     <div className="fig">
       <p style={{ margin: 0 }}>Lớp 10A: <M t={`${a}`} /> bạn thích bóng đá, <M t={`${b}`} /> bạn thích cầu lông, trong đó <M t={`${i}`} /> bạn thích cả hai.</p>
       <Slider label="Thích bóng đá" v={a} min={5} max={35} step={1} set={setA} />
       <Slider label="Thích cầu lông" v={b} min={5} max={35} step={1} set={setB} />
-      <Slider label="Thích cả hai" v={i} min={0} max={Math.min(a, b)} step={1} set={setAb} />
+      <Slider label="Thích cả hai" v={i} min={0} max={20} step={1} set={setI} />
       <svg className="vn" viewBox="0 0 520 240" role="img" aria-label="Số học sinh trong từng vùng">
-        <circle cx="205" cy="120" r="95" className="vn-f a" /><circle cx="315" cy="120" r="95" className="vn-f b" />
-        <text x="150" y="128" className="vn-n">{a - i}</text><text x="260" y="128" className="vn-n">{i}</text><text x="370" y="128" className="vn-n">{b - i}</text>
-        <text x="130" y="40" className="vn-t">Bóng đá</text><text x="320" y="40" className="vn-t">Cầu lông</text>
+        <circle cx={ax} cy="128" r={ra} className="vn-f a" /><circle cx={bx} cy="128" r={rb} className="vn-f b" />
+        <text x={Math.min(ax - ra * 0.45, mid - 30)} y="136" className="vn-n" textAnchor="middle">{a - i}</text>
+        {i > 0 && <text x={mid} y="136" className="vn-n" textAnchor="middle">{i}</text>}
+        <text x={Math.max(bx + rb * 0.45, mid + 30)} y="136" className="vn-n" textAnchor="middle">{b - i}</text>
+        <text x={ax - ra * 0.7} y={128 - ra - 8} className="vn-t" textAnchor="middle">Bóng đá</text><text x={bx + rb * 0.7} y={128 - rb - 8} className="vn-t" textAnchor="middle">Cầu lông</text>
       </svg>
-      <p className="fig-eq"><M t={`n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = ${a} + ${b} - ${i} = ${u}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Cộng thẳng <M t={`${a} + ${b}`} /> thì <M t={`${i}`} /> bạn ở giữa bị đếm hai lần, nên phải trừ đi một lần.</p>
+      <Unsol><p className="fig-eq"><span>Cả lớp có bao nhiêu bạn thích <b>ít nhất một</b> trong hai môn? Lấy <M t={`${a} + ${b}`} /> có đúng không? Nhìn phần giữa hai vòng tròn khi em kéo thanh "Thích cả hai".</span></p></Unsol>
+      <Sol>
+        <p className="fig-eq ok"><M t={`n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = ${a} + ${b} - ${i} = ${u}`} /></p>
+        <p className="muted" style={{ margin: 0 }}>Cộng thẳng <M t={`${a} + ${b}`} /> thì <M t={`${i}`} /> bạn ở phần giao bị đếm hai lần, nên phải trừ đi một lần.</p>
+      </Sol>
     </div>
   );
 }

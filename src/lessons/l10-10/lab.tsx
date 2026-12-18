@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot, Seg, Path } from '../../ui/Plane';
@@ -21,6 +22,7 @@ export function Chart() {
         <Drag x={S[0]} y={S[1]} on={on(setS)} label="Tàu" />
       </Plane>
       <p className="fig-eq"><span>Tàu ở <M t={`${pt(S)}`} />: cách trạm {n(Math.abs(S[0]))} hải lí về phía {S[0] >= 0 ? 'Đông' : 'Tây'} và {n(Math.abs(S[1]))} hải lí về phía {S[1] >= 0 ? 'Bắc' : 'Nam'}.</span></p>
+      <Unsol><p className="muted" style={{ margin: 0 }}>Vị trí con tàu ghi được bằng hai con số. Vậy mũi tên từ trạm đến tàu có ghi được bằng hai con số không? Còn những mũi tên không xuất phát từ trạm thì sao?</p></Unsol>
     </div>
   );
 }

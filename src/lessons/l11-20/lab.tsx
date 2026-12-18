@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg } from '../../ui/Plane';
@@ -8,6 +9,7 @@ import { tx } from '../../ui/Seq';
 const NS: [number, string][] = [[1, 'mỗi năm'], [2, 'mỗi nửa năm'], [4, 'mỗi quý'], [12, 'mỗi tháng'], [52, 'mỗi tuần'], [365, 'mỗi ngày'], [8760, 'mỗi giờ'], [525600, 'mỗi phút']];
 export function EulerLab() {
   const [k, setK] = useState(3);
+  const solved = useSolved();
   const [n, nm] = NS[k], v = (1 + 1 / n) ** n;
   const W = 600, x0 = 40, P = (y: number) => x0 + (y - 2) * 600;
   return (
@@ -16,12 +18,12 @@ export function EulerLab() {
       <svg viewBox={`0 0 ${W} 90`} style={{ width: '100%', maxWidth: 600, display: 'block', margin: '0 auto' }} role="img" aria-label="Số tiền cuối năm trên trục số">
         <line x1={x0} x2={P(2.85)} y1={50} y2={50} stroke="var(--edge)" strokeWidth={2.5} />
         {[2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8].map(t => <g key={t}><line x1={P(t)} x2={P(t)} y1={44} y2={56} stroke="var(--edge)" strokeWidth={1.5} /><text x={P(t)} y={76} textAnchor="middle" className="pl-n">{String(t).replace('.', ',')}</text></g>)}
-        <line x1={P(Math.E)} x2={P(Math.E)} y1={18} y2={56} className="lim-l" />
-        <text x={P(Math.E) + 6} y={22} className="pl-tag" style={{ fontSize: 14 }}>e</text>
+        {solved && <><line x1={P(Math.E)} x2={P(Math.E)} y1={18} y2={56} className="lim-l" />
+        <text x={P(Math.E) + 6} y={22} className="pl-tag" style={{ fontSize: 14 }}>e</text></>}
         <circle cx={P(v)} cy={50} r={9} fill="var(--sun)" stroke="var(--edge)" strokeWidth={2} />
       </svg>
       <div className="fig-ctl"><Slider label={<>Tính lãi {nm}: <M t={`n = ${n.toLocaleString('vi-VN')}`} /></>} v={k} set={setK} min={0} max={NS.length - 1} step={1} show={n.toLocaleString('vi-VN')} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`\\left(1 + \\tfrac{1}{${n}}\\right)^{${n}} \\approx ${tx(v, 6)}`} />. Số tiền tăng nhưng không vượt quá <M t="e \approx 2{,}718282" />. Số <M t="e = \lim \left(1 + \tfrac1n\right)^n" /> là cơ số của lôgarit tự nhiên <M t="\ln" />.</span></p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`\\left(1 + \\tfrac{1}{${n}}\\right)^{${n}} \\approx ${tx(v, 6)}`} />.<Unsol> Chia càng nhỏ thì tiền càng nhiều. Vậy nếu chia vô cùng nhỏ, ngân hàng có phải trả vô số tiền không?</Unsol><Sol> Số tiền tăng nhưng không vượt quá <M t="e \approx 2{,}718282" />. Số <M t="e = \lim \left(1 + \tfrac1n\right)^n" /> là cơ số của lôgarit tự nhiên <M t="\ln" />.</Sol></span></p>
     </div>
   );
 }

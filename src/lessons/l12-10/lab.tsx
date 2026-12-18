@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Tabs } from '../../ui/Tabs';
 import { Slider } from '../../ui/Slider';
@@ -13,13 +14,15 @@ const PIN: [string, G][] = [
 /** Khởi động: hai loại pin. */
 export function PinLab() {
   const [k, setK] = useState(0), [name, g] = PIN[k], m = gMean(g), s = Math.sqrt(gVar(g));
+  const solved = useSolved();
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Một xưởng thử 40 viên pin mỗi loại. Tuổi thọ trung bình gần bằng nhau, nhưng loại nào đáng tin hơn?</p>
     <Tabs items={PIN.map(p => p[0])} k={k} set={setK} />
     <Hist g={g} H={250} ymax={24} ystep={4} marks={[{ x: m, label: 'x̄', cls: 'mk-a' }]}>
-      <Band from={m - s} to={m + s} />
+      {solved && <Band from={m - s} to={m + s} />}
     </Hist>
-    <p className="fig-eq ok"><span>{name}: <M t={`\\bar x \\approx ${tex(m)}`} />, độ lệch chuẩn <M t={`s \\approx ${tex(s)}`} /> (trăm giờ). Dải xanh từ <M t="\bar x - s" /> đến <M t="\bar x + s" />: {k === 0 ? 'hẹp, các viên pin khá giống nhau.' : 'rộng, có viên rất bền, có viên hỏng sớm.'}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hai loại có tuổi thọ trung bình gần như nhau. Nhìn hình dạng hai biểu đồ, loại nào đáng tin hơn? Có con số nào đo được độ đồng đều ấy không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>{name}: <M t={`\\bar x \\approx ${tex(m)}`} />, độ lệch chuẩn <M t={`s \\approx ${tex(s)}`} /> (trăm giờ). Dải xanh từ <M t="\bar x - s" /> đến <M t="\bar x + s" />: {k === 0 ? 'hẹp, các viên pin khá giống nhau.' : 'rộng, có viên rất bền, có viên hỏng sớm.'}</span></p></Sol>
   </div>;
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -19,6 +20,7 @@ export function Crowd({ n, cols = 20, cls, dim, aria, r = 8 }: { n: number; cols
 /** Khởi động: lớp học 40 bạn, thu hẹp về nhóm nữ. */
 export function ClassLab() {
   const [k, setK] = useState(0);
+  const solved = useSolved();
   // 40 bạn: 0..17 nữ (18 bạn), trong đó 0..8 giỏi Toán (9); nam 18..39, trong đó 18..23 giỏi (6).
   const girl = (i: number) => i < 18, good = (i: number) => i < 9 || (i >= 18 && i < 24);
   return <div className="fig nw">
@@ -27,6 +29,7 @@ export function ClassLab() {
     <Crowd n={40} cols={10} r={13} aria="Bốn mươi học sinh, tô vàng là giỏi Toán" cls={i => (good(i) ? 'c3' : girl(i) ? 'c2' : 'c1')} dim={i => k === 1 && !girl(i)} />
     <p className="fig-eq"><span>Chấm hồng là nữ, chấm xanh là nam, chấm vàng là bạn giỏi Toán: 9 chấm vàng đầu là nữ, 6 chấm sau là nam.</span></p>
     {k === 0 ? <p className="fig-eq ok"><span>Xét cả lớp: <M t="P(G) = \tfrac{15}{40} = 0{,}375" />.</span></p>
+      : !solved ? <p className="fig-eq no"><span>Chỉ còn 18 bạn nữ là các khả năng. Khả năng bạn ấy giỏi Toán là bao nhiêu? Có giống khi xét cả lớp không?</span></p>
       : <p className="fig-eq ok"><span>Chỉ còn 18 bạn nữ là các khả năng: <M t="P(G \mid N) = \tfrac{9}{18} = 0{,}5" />. Biết thêm thông tin thì không gian mẫu thu hẹp lại.</span></p>}
   </div>;
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -32,7 +33,8 @@ export function FlightLab() {
       <Pt3 p={P} label="M" cls="pt3 on" dx={10} />
     </Space>
     <div className="fig-ctl"><Slider label={<>Thời gian <M t="t" /></>} v={t} set={setT} min={0} max={3} step={0.1} show={nf(t, 1) + ' phút'} /></div>
-    <p className="fig-eq ok"><span><M t={`\\overrightarrow{AM} = t\\vec u`} />, nên <M t={`M = A + t\\vec u = ${T(P)}`} />. Khi <M t="t" /> chạy khắp <M t="\mathbb R" />, <M t="M" /> vẽ nên cả đường thẳng.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Sau {nf(t, 1)} phút máy bay ở đâu? Có một công thức nào cho vị trí ở mọi thời điểm, để biết cả đường bay không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span><M t={`\\overrightarrow{AM} = t\\vec u`} />, nên <M t={`M = A + t\\vec u = ${T(P)}`} />. Khi <M t="t" /> chạy khắp <M t="\mathbb R" />, <M t="M" /> vẽ nên cả đường thẳng.</span></p></Sol>
   </div>;
 }
 

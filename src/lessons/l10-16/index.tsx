@@ -136,7 +136,7 @@ export default function L10_16({ part }: { part?: string }) {
       crumbs={[['Ôn bài', '#/on-bai/10'], ['Lớp 10', '#/on-bai/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
       title="Bài 16. Hàm số bậc hai"
       lead="Parabol xuất hiện ở đường bay quả bóng, vòm cầu, cổng chào. Trong bài này bạn tự điều khiển ba hệ số a, b, c để hiểu hình dạng parabol, rồi dùng nó giải bài toán thật."
-      chips={['Toán 10 · Kết nối tri thức', 'Tập 2', 'Khoảng 45 phút', '11 phần']}
+      chips={['Toán 10 · Kết nối tri thức', 'Tập 2', 'Khoảng 45 phút', '12 phần']}
       parts={parts} jump={part} />
   );
 }

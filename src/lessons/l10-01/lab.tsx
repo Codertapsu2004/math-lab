@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Rich } from '../../ui/Quiz';
 import { Toggle } from '../../ui/Slider';
@@ -18,9 +19,11 @@ export function Sorter() {
   const [a, setA] = useState<(number | null)[]>(SENT.map(() => null));
   const [done, setDone] = useState(false);
   const ok = SENT.filter(([, k], i) => a[i] === k).length;
+  const solved = useSolved();
   return (
     <div className="judge">
-      <p>Xếp mỗi câu vào đúng nhóm. Một <b>mệnh đề</b> là câu khẳng định đúng hoặc sai, không thể vừa đúng vừa sai.</p>
+      {solved ? <p>Xếp lại mỗi câu vào đúng nhóm rồi bấm Kiểm tra. Nhớ: một <b>mệnh đề</b> là câu khẳng định đúng hoặc sai, không thể vừa đúng vừa sai.</p>
+        : <p>Trong toán học, có những câu ta nói được ngay là đúng hay sai, có những câu thì không. Theo em, mỗi câu dưới đây thuộc nhóm nào? Cứ xếp theo cảm nhận, học xong bài em sẽ tự kiểm tra lại.</p>}
       {SENT.map(([s, k, why], i) => (
         <div key={i} className={'sort-row' + (done ? (a[i] === k ? ' ok' : ' no') : '')}>
           <span><Rich s={s} />{done && <small className="jw"><b>{LAB[k]}.</b> <Rich s={why} /></small>}</span>
@@ -28,7 +31,7 @@ export function Sorter() {
         </div>
       ))}
       <div className="fig-btns">
-        {done ? <><b className={ok === SENT.length ? 'fb ok' : 'fb no'}>Đúng {ok}/{SENT.length} câu</b><button type="button" className="tg" onClick={() => { setA(SENT.map(() => null)); setDone(false); }}>Làm lại</button></>
+        {!solved ? <span className="muted small">{a.some(x => x === null) ? 'Chọn nhóm cho từng câu.' : 'Đã ghi lại lựa chọn của em.'}</span> : done ? <><b className={ok === SENT.length ? 'fb ok' : 'fb no'}>Đúng {ok}/{SENT.length} câu</b><button type="button" className="tg" onClick={() => { setA(SENT.map(() => null)); setDone(false); }}>Làm lại</button></>
           : <button type="button" className="tg on" disabled={a.some(x => x === null)} onClick={() => setDone(true)}>Kiểm tra</button>}
       </div>
     </div>

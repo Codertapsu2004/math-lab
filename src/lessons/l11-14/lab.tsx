@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Space, Line3, Pt3, Poly3, Plane3, lerp, add, mul, type P3 } from '../../ui/Space';
@@ -43,7 +44,8 @@ export function ShadowLab({ start = 'vuong' as Sh }) {
       <Slider label="Độ cao mặt trời" v={el} set={setEl} min={30} max={85} step={5} show={el + '°'} />
       <Slider label="Độ nghiêng của hình" v={tilt} set={setTilt} min={0} max={90} step={5} show={tilt + '°'} />
     </div>
-    <p className="fig-eq ok"><span>{sh === 'tam-giac' ? 'Bóng của tam giác là một tam giác, có thể khác hẳn hình dạng ban đầu.' : sh === 'vuong' ? 'Bóng của hình vuông luôn là hình bình hành: cạnh song song vẫn song song. Trung điểm M của AB có bóng M\' là trung điểm của A\'B\'.' : 'Bóng của hình tròn là một hình elip.'}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Đổi hình, đổi hướng nắng rồi so hình với bóng. Bóng giữ lại được những gì của hình ban đầu, và cái gì thì bị méo đi?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>{sh === 'tam-giac' ? 'Bóng của tam giác là một tam giác, có thể khác hẳn hình dạng ban đầu.' : sh === 'vuong' ? 'Bóng của hình vuông luôn là hình bình hành: cạnh song song vẫn song song. Trung điểm M của AB có bóng M\' là trung điểm của A\'B\'.' : 'Bóng của hình tròn là một hình elip.'}</span></p></Sol>
   </div>;
 }
 

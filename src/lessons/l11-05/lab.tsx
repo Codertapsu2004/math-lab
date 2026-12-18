@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Seg, Tag } from '../../ui/Plane';
@@ -23,7 +24,8 @@ export function Matches() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Hình thứ <M t={`n = ${n}`} /></>} v={n} set={setN} min={1} max={10} step={1} /></div>
       <TermTable us={Array.from({ length: 6 }, (_, i) => 3 * (i + 1) + 1)} hi={n <= 6 ? n : undefined} d={0} />
-      <p className="fig-eq ok" style={{ margin: 0 }}><span>Hình thứ {n} dùng <M t={`u_{${n}} = 3\\cdot ${n} + 1 = ${3 * n + 1}`} /> que. Hình thứ 20 cần <M t="u_{20} = 61" /> que.</span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hình thứ {n} dùng {3 * n + 1} que. Không vẽ ra, làm sao biết hình thứ 20, hay hình thứ 100, cần bao nhiêu que?</p></Unsol>
+      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span>Hình thứ {n} dùng <M t={`u_{${n}} = 3\\cdot ${n} + 1 = ${3 * n + 1}`} /> que. Hình thứ 20 cần <M t="u_{20} = 61" /> que.</span></p></Sol>
     </div>
   );
 }

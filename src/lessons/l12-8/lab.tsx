@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -26,7 +27,8 @@ export function PullLab() {
       <Slider label={<>hoành độ của <M t="\vec b" /></>} v={bx} set={setBx} min={-3} max={3} step={1} show={nf(bx)} />
       <Slider label={<>cao độ của <M t="\vec b" /></>} v={bz} set={setBz} min={-1} max={3} step={1} show={nf(bz)} />
     </div>
-    <p className="fig-eq ok"><span><M t={`\\vec a + \\vec b = ${T(a)} + ${T(b)} = ${T(s)}`} />. Cộng từng tọa độ một.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Vectơ cam là hợp lực. Biết <M t={`\\vec a = ${T(a)}`} /> và <M t={`\\vec b = ${T(b)}`} />, tọa độ của hợp lực là gì?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span><M t={`\\vec a + \\vec b = ${T(a)} + ${T(b)} = ${T(s)}`} />. Cộng từng tọa độ một.</span></p></Sol>
   </div>;
 }
 

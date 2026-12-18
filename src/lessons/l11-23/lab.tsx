@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -10,6 +11,7 @@ const dg = (x: number) => String(r1(x)).replace('.', ',') + '°';
 /** Khởi động: cây cột và mặt sân. */
 export function RodLab() {
   const [al, setAl] = useState(15), [be, setBe] = useState(-10);
+  const solved = useSolved();
   const a = (al * Math.PI) / 180, b = (be * Math.PI) / 180;
   const dir: P3 = [Math.sin(a), Math.sin(b), Math.cos(a) * Math.cos(b)], top = mul(dir, 2.2);
   const O: P3 = [0, 0, 0], X: P3 = [2.2, 0, 0], Y: P3 = [0, 2, 0], c = 35 * Math.PI / 180, Z: P3 = [-1.9 * Math.cos(c), 1.9 * Math.sin(c), 0];
@@ -33,7 +35,7 @@ export function RodLab() {
       <Slider label="Nghiêng theo hướng a" v={al} set={setAl} min={-30} max={30} step={5} show={al + '°'} />
       <Slider label="Nghiêng theo hướng b" v={be} set={setBe} min={-30} max={30} step={5} show={be + '°'} />
     </div>
-    <p className={'fig-eq' + (all ? ' ok' : '')}><span>Góc của cột <M t="d" /> với <M t="a" />, <M t="b" />, <M t="c" />: {dg(g[0])}, {dg(g[1])}, {dg(g[2])}.{all ? ' Vuông góc với hai đường cắt nhau a, b thì cột vuông góc với cả c, và với mọi đường trong mặt sân.' : ' Đưa cả hai độ nghiêng về 0°.'}</span></p>
+    <p className={'fig-eq' + (all ? ' ok' : '')}><span>Góc của cột <M t="d" /> với <M t="a" />, <M t="b" />, <M t="c" />: {dg(g[0])}, {dg(g[1])}, {dg(g[2])}.{all ? (solved ? ' Vuông góc với hai đường cắt nhau a, b thì cột vuông góc với cả c, và với mọi đường trong mặt sân.' : ' Cột đã vuông góc với cả ba đường. Muốn chắc cột đứng thẳng, có cần đo góc với mọi đường trên sân không? Đo mấy đường là đủ?') : ' Đưa cả hai độ nghiêng về 0°.'}</span></p>
   </div>;
 }
 

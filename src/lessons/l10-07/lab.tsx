@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot, Path, useSc } from '../../ui/Plane';
@@ -25,7 +26,8 @@ export function Wind() {
         <Arrow a={[-5.5, 3]} b={[-5.5 + t[0], 3 + t[1]]} cls="v1" label="gió" lx={-0.4} />
         <Drag x={-5.5 + t[0]} y={3 + t[1]} on={(x, y) => setT([cl(sn(x + 5.5), -1.5, 6), cl(sn(y - 3), -4, 1.8)])} />
       </Plane>
-      <p className="fig-eq"><span>Độ mạnh <M t={`${f2(len(t))}`} />, hướng thì nằm ở chiều mũi tên. Chỉ một con số không tả được gió: cần cả <b>độ dài</b> lẫn <b>hướng</b>. Đó là vectơ.</span></p>
+      <Unsol><p className="fig-eq"><span>Nếu chỉ nói "gió mạnh <M t={`${f2(len(t))}`} />" thì có đủ để biết các thuyền sẽ trôi về đâu không? Còn thiếu thông tin gì?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><span>Độ mạnh <M t={`${f2(len(t))}`} />, hướng thì nằm ở chiều mũi tên. Chỉ một con số không tả được gió: cần cả <b>độ dài</b> lẫn <b>hướng</b>. Đó là vectơ.</span></p></Sol>
     </div>
   );
 }

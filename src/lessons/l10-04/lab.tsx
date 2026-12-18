@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot } from '../../ui/Plane';
@@ -39,7 +40,8 @@ export function Shop() {
       </Plane>
       <ul className="chk">{SHOP.map(([q, t], i) => { const ok = holds(q, p[0], p[1]); return <li key={i} className={ok ? 'ok' : 'no'}><b>{ok ? '✓' : '✗'}</b> {t}: <M t={ineqTex(q)} /></li>; })}</ul>
       <p className={'fb ' + (all ? 'ok' : 'no')}>{all ? 'Kế hoạch làm được: thỏa cả bốn điều kiện cùng lúc.' : 'Kế hoạch không làm được: có điều kiện bị vi phạm.'}</p>
-      <div className="fig-btns"><Toggle on={show} set={setShow}>Hiện vùng kế hoạch làm được</Toggle></div>
+      <Unsol><p className="fig-eq"><span>Thử thật nhiều kế hoạch. Những kế hoạch làm được nằm ở đâu, tạo thành hình gì? Làm sao tìm ra tất cả chúng mà không phải thử từng điểm?</span></p></Unsol>
+      <Sol><div className="fig-btns"><Toggle on={show} set={setShow}>Hiện vùng kế hoạch làm được</Toggle></div></Sol>
     </div>
   );
 }

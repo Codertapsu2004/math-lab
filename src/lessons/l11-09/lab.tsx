@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useWarm } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Path, Seg } from '../../ui/Plane';
@@ -25,13 +26,14 @@ function Fill({ g, x }: { g: G; x: number }) {
 /* ---------- Khởi động: chia đôi biểu đồ ---------- */
 export function HalfGuess() {
   const [x, setX] = useState(170);
+  const warm = useWarm();
   const L = below(H5, x), N = gN(H5), ok = Math.abs(L - N / 2) < 0.6;
   return (
     <div className="fig nw">
       <p style={{ margin: 0 }}>Kéo vạch đứng để chia 40 bạn thành hai nửa bằng nhau: 20 bạn thấp hơn, 20 bạn cao hơn. Vạch phải đặt ở đâu?</p>
       <Hist g={H5} H={250} marks={[{ x, label: `${tex(x, 1).replace('{,}', ',')}`, cls: ok ? 'mk-b' : 'mk-a' }]}><Fill g={H5} x={x} /></Hist>
       <div className="fig-ctl"><Slider label={<>Vạch tại <M t={`x = ${tex(x, 1)}`} /></>} v={x} set={setX} min={150} max={175} step={0.5} /></div>
-      <p className={'fig-eq ' + (ok ? 'ok' : '')} style={{ margin: 0 }}>Bên trái vạch có khoảng <M t={tex(L, 1)} /> bạn, bên phải khoảng <M t={tex(N - L, 1)} /> bạn. {ok ? <>Đây chính là trung vị của mẫu ghép nhóm, khoảng <M t={`${tex(gQ(H5, 0.5).v)}`} /> cm.</> : 'Chưa cân, thử dịch vạch tiếp.'}</p>
+      <p className={'fig-eq ' + (ok ? 'ok' : '')} style={{ margin: 0 }}>Bên trái vạch có khoảng <M t={tex(L, 1)} /> bạn, bên phải khoảng <M t={tex(N - L, 1)} /> bạn. {ok ? warm ? <>Đã cân! Nhưng phải thử mãi mới được. Có cách nào tính thẳng ra vị trí này không?</> : <>Đây chính là trung vị của mẫu ghép nhóm, khoảng <M t={`${tex(gQ(H5, 0.5).v)}`} /> cm.</> : 'Chưa cân, thử dịch vạch tiếp.'}</p>
     </div>
   );
 }

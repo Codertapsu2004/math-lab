@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Toggle } from '../../ui/Slider';
 import { Plane, Drag, Seg, Tag, useSc } from '../../ui/Plane';
@@ -51,8 +52,9 @@ export function Lake() {
         <Tag x={A[0] - 0.3} y={A[1] + 0.3} anchor="end">A</Tag><Tag x={B[0] + 0.3} y={B[1] + 0.3}>B</Tag>
         <Drag x={C[0]} y={C[1]} on={(x, y) => setC([Math.max(-5, Math.min(5, snap(x))), Math.max(-4, Math.min(0.5, snap(y)))])} label="C" />
       </Plane>
-      <p className="fig-eq"><span>Đo được: <M t={`CA = ${f2(b)},\\ CB = ${f2(a)},\\ \\widehat{C} = ${f2(g)}^\\circ`} />. Tính ra <M t={`AB \\approx ${f2(AB)}`} /> (đơn vị 10 m).</span></p>
-      <p className="muted" style={{ margin: 0 }}>Kéo C đi đâu, kết quả tính được vẫn là cùng một AB. Công thức dùng ở đây là định lí côsin, bạn sẽ tự kiểm chứng ngay sau đây.</p>
+      <p className="fig-eq"><span>Đo được: <M t={`CA = ${f2(b)},\\ CB = ${f2(a)},\\ \\widehat{C} = ${f2(g)}^\\circ`} /> (đơn vị 10 m).<Sol> Tính ra <M t={`AB \\approx ${f2(AB)}`} />.</Sol></span></p>
+      <Unsol><p className="muted" style={{ margin: 0 }}>Chỉ với ba con số này, làm cách nào tính được AB mà không cần bơi qua hồ?</p></Unsol>
+      <Sol><p className="muted" style={{ margin: 0 }}>Theo định lí côsin, <M t="AB^2 = CA^2 + CB^2 - 2\cdot CA\cdot CB\cos C" />. Kéo C đi đâu, kết quả tính được vẫn là cùng một AB.</p></Sol>
     </div>
   );
 }

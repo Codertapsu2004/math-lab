@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -26,7 +27,8 @@ export function BrakeLab() {
       </Plane>
     </div>
     <div className="fig-ctl"><Slider label={<>Thời điểm <M t="t" /></>} v={t} set={setT} min={0} max={T} step={0.1} show={c2(t) + ' s'} /></div>
-    <p className="fig-eq ok"><span>Bên trái: hệ số góc tiếp tuyến của <M t="s(t)" /> là vận tốc <M t={`v = s' = ${tx(v(t), 2)}`} /> m/s. Bên phải: hệ số góc tiếp tuyến của <M t="v(t)" /> luôn là <M t="-5" />: đó là gia tốc <M t="a = v' = s'' = -5" /> m/s².</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Kéo thời điểm t. Đường thẳng chạm đồ thị bên trái cho biết điều gì về chiếc xe? Còn đường bên phải, vì sao nó luôn nghiêng như nhau?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Bên trái: hệ số góc tiếp tuyến của <M t="s(t)" /> là vận tốc <M t={`v = s' = ${tx(v(t), 2)}`} /> m/s. Bên phải: hệ số góc tiếp tuyến của <M t="v(t)" /> luôn là <M t="-5" />: đó là gia tốc <M t="a = v' = s'' = -5" /> m/s².</span></p></Sol>
   </div>;
 }
 

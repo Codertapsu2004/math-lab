@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Dot, Seg, Curve, Tag } from '../../ui/Plane';
@@ -25,7 +26,7 @@ export function Waves() {
         {xs.map(x => <Dot key={x} x={x} y={m} r={6} cls="dt dt-s" />)}
       </Plane>
       <div className="fig-ctl"><Slider label={<><M t={`m = ${n2(m)}`} /></>} v={m} set={setM} min={-1.5} max={1.5} step={0.05} /></div>
-      <p className={'fig-eq ' + (Math.abs(m) <= 1 ? 'ok' : 'no')} style={{ margin: 0 }}>{Math.abs(m) <= 1 ? <>Trong khung hình có {xs.length} giao điểm, và sóng còn kéo dài mãi về hai phía: phương trình có vô số nghiệm.</> : <>Đường ngang nằm ngoài dải <M t="[-1;\,1]" />: phương trình vô nghiệm.</>}</p>
+      <p className={'fig-eq ' + (Math.abs(m) <= 1 ? 'ok' : 'no')} style={{ margin: 0 }}>{Math.abs(m) <= 1 ? <>Trong khung hình có {xs.length} giao điểm.<Unsol> Nhưng sóng còn kéo dài mãi về hai phía. Vậy phương trình có bao nhiêu nghiệm, và viết hết chúng ra bằng cách nào?</Unsol><Sol> Sóng còn kéo dài mãi về hai phía: phương trình có vô số nghiệm.</Sol></> : <>Đường ngang không cắt sóng<Sol> vì nằm ngoài dải <M t="[-1;\,1]" />: phương trình vô nghiệm</Sol>.</>}</p>
     </div>
   );
 }

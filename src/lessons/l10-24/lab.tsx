@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 
@@ -16,6 +17,7 @@ function arr(n: number, k: number): string[] {
 const RUN = ['An', 'Bình', 'Chi', 'Dũng'];
 export function Podium() {
   const [pick, setPick] = useState<number[]>([]), [found, setFound] = useState<string[]>([]);
+  const solved = useSolved();
   const tap = (i: number) => {
     if (pick.includes(i)) return;
     const p = [...pick, i];
@@ -25,9 +27,10 @@ export function Podium() {
     <div className="fig nw">
       <p style={{ margin: 0 }}>Bốn bạn chạy chung kết. Có bao nhiêu cách trao huy chương vàng, bạc, đồng? Bấm lần lượt ba bạn về nhất, nhì, ba.</p>
       <div className="fig-btns">{RUN.map((r, i) => <button key={r} type="button" className={'tg' + (pick.includes(i) ? ' on' : '')} onClick={() => tap(i)}>{pick.includes(i) ? ['🥇', '🥈', '🥉'][pick.indexOf(i)] + ' ' : ''}{r}</button>)}</div>
-      <p className="fig-eq">Đã tìm được <b>{found.length}</b> / 24 cách{found.length ? ': ' : ''}<span className="mono">{found.join(' ')}</span></p>
-      <div className="fig-btns"><button type="button" className="tg" onClick={() => setFound(arr(4, 3).map(s => s.replace(/[A-D]/g, c => RUN['ABCD'.indexOf(c)][0])))}>Hiện tất cả</button><button type="button" className="tg" onClick={() => { setFound([]); setPick([]); }}>Làm lại</button></div>
-      <p className="muted" style={{ margin: 0 }}>Vàng có 4 cách chọn, bạc còn 3, đồng còn 2: <M t="4 \cdot 3 \cdot 2 = 24" />. Thứ tự ở đây quan trọng: An vàng, Bình bạc khác Bình vàng, An bạc.</p>
+      <p className="fig-eq">Đã tìm được <b>{found.length}</b>{solved ? ' / 24' : ''} cách{found.length ? ': ' : ''}<span className="mono">{found.join(' ')}</span></p>
+      <div className="fig-btns">{solved && <button type="button" className="tg" onClick={() => setFound(arr(4, 3).map(s => s.replace(/[A-D]/g, c => RUN['ABCD'.indexOf(c)][0])))}>Hiện tất cả</button>}<button type="button" className="tg" onClick={() => { setFound([]); setPick([]); }}>Làm lại</button></div>
+      <Unsol><p className="muted" style={{ margin: 0 }}>Liệt kê hết có mệt không? Nếu có 10 bạn chạy chung kết thì sao? Thử tìm một cách đếm mà không cần liệt kê.</p></Unsol>
+      <Sol><p className="muted" style={{ margin: 0 }}>Vàng có 4 cách chọn, bạc còn 3, đồng còn 2: <M t="4 \cdot 3 \cdot 2 = 24" />. Thứ tự ở đây quan trọng: An vàng, Bình bạc khác Bình vàng, An bạc.</p></Sol>
     </div>
   );
 }

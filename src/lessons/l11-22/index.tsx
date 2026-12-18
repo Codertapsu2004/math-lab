@@ -1,3 +1,4 @@
+import { Sol } from '../../ui/Open';
 import { Box } from '../../ui/Lesson';
 import { M } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -54,7 +55,7 @@ function gen(): DrillQ {
 export default function L11_22({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: hai thanh xà không chạm nhau', el: <>
-      <p>Một thanh xà ngang trên trần và một vạch kẻ dưới sàn không bao giờ gặp nhau, nhưng ta vẫn nói được chúng "lệch nhau bao nhiêu độ". Cách đo: dời một đường song song cho tới khi nó cắt đường kia.</p>
+      <p>Một thanh xà ngang trên trần và một vạch kẻ dưới sàn không bao giờ gặp nhau, vậy mà ta vẫn muốn nói chúng "lệch nhau bao nhiêu độ".<Sol> Cách đo: dời một đường song song cho tới khi nó cắt đường kia.</Sol></p>
       <ShiftLab />
     </> },
     { id: 'khai-niem', t: 'Góc giữa hai đường thẳng', el: <>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -8,6 +9,7 @@ import { nf, nt } from '../../ui/Fn';
 /** Khởi động: rào vườn sát tường. */
 export function FenceLab() {
   const [x, setX] = useState(6), L = 40, y = L - 2 * x, S = x * y;
+  const solved = useSolved();
   const K = 7, ox = 40, oy = 40;
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Có 40 m lưới để rào một mảnh vườn hình chữ nhật sát bức tường (cạnh sát tường không cần rào). Chọn chiều rộng <M t="x" /> thế nào để diện tích lớn nhất?</p>
@@ -20,12 +22,12 @@ export function FenceLab() {
       </svg>
       <Plane v={{ x0: -3.5, x1: 21, y0: -20, y1: 225 }} H={260} W={300} step={5} label={5} ystep={50} ylabel={50} aria="Diện tích theo x">
         <Curve f={t => t * (L - 2 * t)} from={0} to={20} />
-        <Dot x={10} y={200} cls="dt dt-v" label="200" dx={-14} />
+        {solved && <Dot x={10} y={200} cls="dt dt-v" label="200" dx={-14} />}
         <Dot x={x} y={S} cls="dt dt-c" />
       </Plane>
     </div>
     <div className="fig-ctl"><Slider label={<>Chiều rộng <M t="x" /></>} v={x} set={setX} min={1} max={19} step={0.5} show={nf(x) + ' m'} /></div>
-    <p className={'fig-eq ' + (x === 10 ? 'ok' : '')}><span><M t={`S(x) = x(40 - 2x) = ${nt(S)}`} /> m². {x === 10 ? <>Đây là giá trị lớn nhất: <M t="S'(x) = 40 - 4x = 0" /> tại <M t="x = 10" />.</> : 'Thử tìm x cho diện tích lớn nhất.'}</span></p>
+    <p className={'fig-eq ' + (x === 10 ? 'ok' : '')}><span><M t={`S(x) = x(40 - 2x) = ${nt(S)}`} /> m². {x === 10 && !solved ? 'Có vẻ đây là lớn nhất. Nhưng làm sao chắc chắn, mà không phải thử từng giá trị?' : x === 10 ? <>Đây là giá trị lớn nhất: <M t="S'(x) = 40 - 4x = 0" /> tại <M t="x = 10" />.</> : 'Thử tìm x cho diện tích lớn nhất.'}</span></p>
   </div>;
 }
 

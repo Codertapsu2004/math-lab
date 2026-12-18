@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -35,7 +36,7 @@ export function RoomLab() {
       <Slider label={<M t="y" />} v={y} set={setY} min={0.5} max={3.5} step={0.5} show={nf(y) + ' m'} />
       <Slider label={<M t="z" />} v={z} set={setZ} min={0.5} max={3} step={0.5} show={nf(z) + ' m'} />
     </div>
-    <p className="fig-eq ok"><span>Kĩ sư lắp điện chỉ cần đọc ba con số <M t={`(${nt(x, 1)};\\ ${nt(y, 1)};\\ ${nt(z, 1)})`} />. Đó là tọa độ của điểm trong không gian.</span></p>
+    <p className="fig-eq ok"><span>Kĩ sư lắp điện chỉ cần đọc ba con số <M t={`(${nt(x, 1)};\\ ${nt(y, 1)};\\ ${nt(z, 1)})`} />.<Sol> Đó là tọa độ của điểm trong không gian.</Sol><Unsol> Hai con số có đủ để chỉ đúng chỗ bóng đèn không? Vì sao cần đến ba?</Unsol></span></p>
   </div>;
 }
 

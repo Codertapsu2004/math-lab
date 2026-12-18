@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Space, Solid, Line3, Pt3, Plane3, Names, lerp, add, type P3 } from '../../ui/Space';
@@ -24,6 +25,7 @@ export function Shelf() {
       <Slider label="Độ nghiêng tầng thứ hai" v={tilt} set={setTilt} min={-20} max={20} step={5} show={tilt + '°'} />
     </div>
     <p className={'fig-eq ' + (ok ? 'ok' : 'no')}><span>{ok ? 'Các tầng kệ song song: không có điểm chung, khoảng cách giữa hai tầng như nhau ở mọi chỗ.' : 'Tầng thứ hai bị nghiêng: nếu kéo rộng ra, nó sẽ cắt tầng dưới hoặc tầng trên. Sách sẽ trượt.'}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Người thợ chỉ có thước, làm sao kiểm tra được hai tầng kệ song song mà không cần kéo rộng chúng ra mãi?</p></Unsol>
   </div>;
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M, MB } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot, Seg } from '../../ui/Plane';
@@ -22,13 +23,14 @@ export function Ship() {
       <p style={{ margin: 0 }}>Một con tàu rời cảng <M t="A(-4;\,-2)" />, mỗi giờ đi được vectơ <M t="\vec u = (3;\,2)" /> (đơn vị: chục km). Sau <M t="t" /> giờ tàu ở đâu?</p>
       <Slider label={<M t="t" />} v={t} min={0} max={3} step={0.25} set={setT} />
       <Plane v={{ x0: -6, x1: 7, y0: -4, y1: 5 }} H={340}>
-        <LineL l={byNormal(M0[0], M0[1], -u[1], u[0])} cls="ln lg" />
+        <Sol><LineL l={byNormal(M0[0], M0[1], -u[1], u[0])} cls="ln lg" /></Sol>
         <Arrow a={M0} b={[M0[0] + u[0], M0[1] + u[1]]} cls="v1" label="u" lx={0.3} ly={-0.5} />
         <Dot x={M0[0]} y={M0[1]} label="A" dx={-22} dy={-8} />
         <Dot x={Mt[0]} y={Mt[1]} cls="dt dt-v" r={9} label={`M(${num(Mt[0])}; ${num(Mt[1])})`} dx={12} dy={-14} />
       </Plane>
-      <p className="fig-eq"><M t={`\\overrightarrow{AM} = t\\,\\vec u \\iff \\begin{cases} x = -4 + 3t = ${num(Mt[0]).replace(',', '{,}').replace('−', '-')} \\\\ y = -2 + 2t = ${num(Mt[1]).replace(',', '{,}').replace('−', '-')} \\end{cases}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Mỗi giá trị của <M t="t" /> cho một vị trí. Khi <M t="t" /> chạy khắp <M t="\mathbb R" />, điểm <M t="M" /> vạch ra cả đường thẳng (nét đứt). Đó là <b>phương trình tham số</b> của đường thẳng.</p>
+      <Unsol><p className="fig-eq"><span>Ghi lại vị trí của tàu khi <M t="t = 0" />, <M t="t = 1" />, <M t="t = 2" />. Có một công thức chung cho tọa độ của tàu ở mọi thời điểm <M t="t" /> không? Các vị trí ấy nằm trên đường nào?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`\\overrightarrow{AM} = t\\,\\vec u \\iff \\begin{cases} x = -4 + 3t = ${num(Mt[0]).replace(',', '{,}').replace('−', '-')} \\\\ y = -2 + 2t = ${num(Mt[1]).replace(',', '{,}').replace('−', '-')} \\end{cases}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>Mỗi giá trị của <M t="t" /> cho một vị trí. Khi <M t="t" /> chạy khắp <M t="\mathbb R" />, điểm <M t="M" /> vạch ra cả đường thẳng (nét đứt). Đó là <b>phương trình tham số</b> của đường thẳng.</p></Sol>
     </div>
   );
 }

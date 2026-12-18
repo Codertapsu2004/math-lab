@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { withOpening } from './Open';
 export type Part = { id: string; t: string; el: React.ReactNode };
 
 /** Tìm các "điểm dừng" trong một phần: mỗi lần bấm Tiếp hiện thêm đến điểm dừng kế tiếp.
@@ -18,7 +19,8 @@ function stopsOf(b: HTMLElement | null): number[] {
 }
 
 /** Khung một bài dạng trình chiếu: thanh các phần, mỗi lần một phần, các ý trong phần hiện dần theo nút Tiếp. */
-export function LessonShell(p: { crumbs: [string, string?][]; title: string; lead: React.ReactNode; chips: string[]; parts: Part[]; jump?: string }) {
+export function LessonShell(p0: { crumbs: [string, string?][]; title: string; lead: React.ReactNode; chips: string[]; parts: Part[]; jump?: string }) {
+  const p = { ...p0, parts: withOpening(p0.parts, p0.title) };
   const N = p.parts.length;
   const startAt = Math.max(0, p.parts.findIndex(x => x.id === p.jump));
   const [cur, setCur] = useState(startAt);

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg } from '../../ui/Plane';
@@ -8,6 +9,7 @@ const V = 330, S = (r: number) => 2 * Math.PI * r * r + (2 * V) / r, R0 = Math.c
 /** Khởi động: lon nước tốn ít vỏ nhất. */
 export function CanLab() {
   const [r, setR] = useState(2.5), h = V / (Math.PI * r * r), K = 14;
+  const solved = useSolved();
   const w = 2 * r * K, hh = Math.min(h * K, 300), best = Math.abs(r - R0) < 0.08;
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Một lon hình trụ chứa 330 ml. Chọn bán kính đáy <M t="r" /> (cm) thế nào để tốn ít nhôm làm vỏ nhất?</p>
@@ -22,12 +24,12 @@ export function CanLab() {
       </svg>
       <Plane v={{ x0: -1, x1: 8, y0: -40, y1: 600 }} H={300} W={300} step={1} label={2} ystep={100} ylabel={200} aria="Diện tích vỏ theo bán kính">
         <Curve f={S} from={1.2} to={8} />
-        <Dot x={R0} y={S(R0)} cls="dt dt-v" label="nhỏ nhất" dy={24} dx={-30} />
+        {solved && <Dot x={R0} y={S(R0)} cls="dt dt-v" label="nhỏ nhất" dy={24} dx={-30} />}
         <Dot x={r} y={S(r)} cls="dt dt-c" />
       </Plane>
     </div>
     <div className="fig-ctl"><Slider label={<>Bán kính <M t="r" /></>} v={r} set={setR} min={1.4} max={7} step={0.02} show={nf(r) + ' cm'} /></div>
-    <p className={'fig-eq ' + (best ? 'ok' : '')}><span>Diện tích vỏ <M t={`S = 2\\pi r^2 + \\tfrac{660}{r} \\approx ${nt(S(r), 1)}`} /> cm². {best ? <>Gần mức nhỏ nhất: <M t="S'(r) = 4\pi r - \tfrac{660}{r^2} = 0" /> cho <M t="r = \sqrt[3]{\tfrac{165}{\pi}} \approx 3{,}74" /> cm, lúc đó chiều cao bằng đường kính.</> : 'Kéo r để tìm chỗ thấp nhất của đồ thị.'}</span></p>
+    <p className={'fig-eq ' + (best ? 'ok' : '')}><span>Diện tích vỏ <M t={`S = 2\\pi r^2 + \\tfrac{660}{r} \\approx ${nt(S(r), 1)}`} /> cm². {best && !solved ? 'Có vẻ đây là chỗ thấp nhất. Làm sao tính đúng bán kính ấy, không cần dò?' : best ? <>Gần mức nhỏ nhất: <M t="S'(r) = 4\pi r - \tfrac{660}{r^2} = 0" /> cho <M t="r = \sqrt[3]{\tfrac{165}{\pi}} \approx 3{,}74" /> cm, lúc đó chiều cao bằng đường kính.</> : 'Kéo r để tìm chỗ thấp nhất của đồ thị.'}</span></p>
   </div>;
 }
 

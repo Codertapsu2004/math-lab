@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg, Path, useSc } from '../../ui/Plane';
@@ -19,13 +20,14 @@ export function PenLab() {
         <Plane v={walk} H={260} ystep={1} ylabel={1}>
           <Curve f={t => (t < 2 ? 0.8 * t : t < 3 ? 1.6 : Math.min(4.1, 1.6 + 0.8 * (t - 3)))} from={0} to={6} />
         </Plane>
-        <p className="fig-eq ok" style={{ margin: 0 }}><span>Quãng đường (km) theo thời gian (chục phút). Đi, dừng nghỉ, rồi đi tiếp: đồ thị liền một nét, vẽ được mà không nhấc bút. Hàm số như vậy là hàm <b>liên tục</b>.</span></p>
+        <p className="fig-eq ok" style={{ margin: 0 }}><span>Quãng đường (km) theo thời gian (chục phút). Đi, dừng nghỉ, rồi đi tiếp: đồ thị liền một nét, vẽ được mà không nhấc bút.<Sol> Hàm số như vậy là hàm <b>liên tục</b>.</Sol></span></p>
       </> : <>
         <Plane v={post} H={260} step={50} label={100} ystep={5} ylabel={10}>
           {[[0, 100, 12], [100, 250, 18], [250, 500, 26]].map(([a, b, c], i) => <g key={i}><Seg x1={a} y1={c} x2={b} y2={c} cls="cv" /><Dot x={a} y={c} r={6} cls="dt dt-o" /><Dot x={b} y={c} r={6} cls="dt dt-c" /></g>)}
         </Plane>
-        <p className="fig-eq" style={{ margin: 0 }}><span>Cước (nghìn đồng) theo khối lượng (gam), số liệu giả định. Qua mốc 100 g hay 250 g giá nhảy bậc: phải nhấc bút. Hàm số này <b>gián đoạn</b> tại các mốc đó.</span></p>
+        <p className="fig-eq" style={{ margin: 0 }}><span>Cước (nghìn đồng) theo khối lượng (gam), số liệu giả định. Qua mốc 100 g hay 250 g giá nhảy bậc: phải nhấc bút.<Sol> Hàm số này <b>gián đoạn</b> tại các mốc đó.</Sol></span></p>
       </>}
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Một đồ thị vẽ liền một nét, một đồ thị phải nhấc bút. Có cách nào nói chính xác sự khác nhau đó bằng toán học, không cần nhìn hình?</p></Unsol>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -26,7 +27,8 @@ export function LeafLab() {
       <Dot x={x} y={f(x)} cls="dt dt-c" /><Dot x={x} y={g(x)} cls="dt dt-c" />
     </Plane>
     <div className="fig-ctl"><Slider label="Vị trí dải" v={x} set={setX} min={0.02} max={0.98} step={0.02} show={nf(x)} /></div>
-    <p className="fig-eq ok"><span>Dải tại <M t={`x = ${nt(x)}`} /> cao <M t={`\\sqrt x - x^2 \\approx ${nt(f(x) - g(x), 3)}`} />. Cộng tất cả các dải: <M t="S = \int_0^1 (\sqrt x - x^2)\,dx = \tfrac23 - \tfrac13 = \tfrac13" />.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Dải tại <M t={`x = ${nt(x)}`} /> cao khoảng <M t={nt(f(x) - g(x), 3)} />. Cộng vô số dải mỏng như thế, làm sao ra được diện tích chiếc lá?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Dải tại <M t={`x = ${nt(x)}`} /> cao <M t={`\\sqrt x - x^2 \\approx ${nt(f(x) - g(x), 3)}`} />. Cộng tất cả các dải: <M t="S = \int_0^1 (\sqrt x - x^2)\,dx = \tfrac23 - \tfrac13 = \tfrac13" />.</span></p></Sol>
   </div>;
 }
 

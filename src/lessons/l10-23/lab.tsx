@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 
@@ -11,6 +12,7 @@ const qd = (p: [number, number], q: [number, number], k: number) => {
 const AB = [-50, 0, 50], BC = [-35, 35], AC = [70, 130];
 export function Roads() {
   const [ab, setAb] = useState<number | null>(null), [found, setFound] = useState<string[]>([]);
+  const solved = useSolved();
   const add = (k: string) => setFound(f => f.includes(k) ? f : [...f, k]);
   const road = (d: string, on: boolean, cls: string, click: () => void, key: string) => <g key={key} className={'rd ' + cls + (on ? ' on' : '')} onClick={click}><path d={d} className="rd-hit" /><path d={d} className="rd-l" /></g>;
   return (
@@ -25,7 +27,8 @@ export function Roads() {
       </svg>
       <p className="fig-eq">{ab !== null ? <>Đã chọn đường thứ {ab + 1} từ A tới B, giờ chọn đường từ B tới C.</> : <>Đã tìm được <b>{found.length}</b> lộ trình{found.length ? ': ' + found.join(', ') : ''}.</>}</p>
       <div className="fig-btns"><button type="button" className="tg" onClick={() => { setFound([]); setAb(null); }}>Làm lại</button></div>
-      {found.length === 8 && <p className="fig-eq ok" style={{ margin: 0 }}>Đủ cả 8 lộ trình: qua B có <M t="3 \cdot 2 = 6" /> cách (quy tắc nhân), đi thẳng có 2 cách, tổng <M t="6 + 2 = 8" /> (quy tắc cộng).</p>}
+      <Unsol><p className="muted" style={{ margin: 0 }}>Em chắc là đã tìm đủ chưa? Nếu mỗi đoạn có tới 10 con đường thì có cách nào đếm nhanh mà không phải liệt kê?</p></Unsol>
+      {solved && found.length === 8 && <p className="fig-eq ok" style={{ margin: 0 }}>Đủ cả 8 lộ trình: qua B có <M t="3 \cdot 2 = 6" /> cách (quy tắc nhân), đi thẳng có 2 cách, tổng <M t="6 + 2 = 8" /> (quy tắc cộng).</p>}
     </div>
   );
 }

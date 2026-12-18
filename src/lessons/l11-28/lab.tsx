@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -27,7 +28,8 @@ export function CardLab() {
     <Tabs items={[<M t="A\cup B" />, <M t="A\cap B" />]} k={op} set={setOp} />
     <div className="cardg">{ks.map(k => <span key={k} className={(A.f(k) ? 'a ' : '') + (B.f(k) ? 'b ' : '') + (inR(k) ? 'in' : '')}>{k}</span>)}</div>
     <p className="muted" style={{ margin: 0 }}>Vạch xanh dưới thẻ: thẻ thuộc A. Vạch cam trên thẻ: thẻ thuộc B. Ô vàng: thẻ thuộc biến cố đang chọn.</p>
-    <p className="fig-eq ok"><span>{op === 0 ? <>Biến cố hợp: thẻ {A.t} <b>hoặc</b> {B.t}.</> : <>Biến cố giao: thẻ vừa {A.t} <b>vừa</b> {B.t}.</>} <M t={`n = ${n},\\ P = \\tfrac{${n}}{30}${n && fr(n, 30) !== `\\frac{${n}}{30}` ? ` = ${fr(n, 30)}` : ''}`} />.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Ô vàng có {n} thẻ. Với 30 thẻ thì đếm được, nhưng với 3000 thẻ thì sao? Có cách nào tính mà không phải đếm từng thẻ?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>{op === 0 ? <>Biến cố hợp: thẻ {A.t} <b>hoặc</b> {B.t}.</> : <>Biến cố giao: thẻ vừa {A.t} <b>vừa</b> {B.t}.</>} <M t={`n = ${n},\\ P = \\tfrac{${n}}{30}${n && fr(n, 30) !== `\\frac{${n}}{30}` ? ` = ${fr(n, 30)}` : ''}`} />.</span></p></Sol>
   </div>;
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -19,7 +20,7 @@ export function PenLab() {
   const r = (tilt * Math.PI) / 180, n: P3 = [Math.sin(r), 0, Math.cos(r)], M0: P3 = [0, 0, 0.6];
   const X: P3 = add(M0, mul([Math.cos(r), 0, -Math.sin(r)], 1.6)), Y: P3 = add(M0, [0, 1.4, 0]);
   return <div className="fig nw">
-    <p style={{ margin: 0 }}>Dựng một cây bút vuông góc với mặt bàn tại điểm <M t="M_0" />. Nghiêng bút đi, mặt bàn phải nghiêng theo. Chỉ cần một điểm và một hướng vuông góc là xác định được mặt phẳng.</p>
+    <p style={{ margin: 0 }}>Dựng một cây bút vuông góc với mặt bàn tại điểm <M t="M_0" />. Nghiêng bút đi, mặt bàn phải nghiêng theo.<Sol> Chỉ cần một điểm và một hướng vuông góc là xác định được mặt phẳng.</Sol><Unsol> Vậy cần biết những gì để xác định đúng một mặt phẳng, và viết nó ra bằng tọa độ thế nào?</Unsol></p>
     <Space c={[0, 0.2, 1]} k={70} H={320} aria="Mặt phẳng và vectơ pháp tuyến">
       <Patch p={M0} n={n} s={1.8} />
       <Vec3 a={M0} b={add(M0, mul(n, 1.8))} cls="p3" label="n" />
@@ -28,7 +29,7 @@ export function PenLab() {
       <Pt3 p={M0} label={<>M<tspan baselineShift="sub" fontSize="70%">0</tspan></>} cls="pt3 on" dx={-12} dy={18} anchor="end" />
     </Space>
     <div className="fig-ctl"><Slider label="Độ nghiêng của bút" v={tilt} set={setTilt} min={0} max={60} step={5} show={tilt + '°'} /></div>
-    <p className="fig-eq ok"><span>Vectơ <M t="\vec n" /> theo hướng cây bút gọi là vectơ pháp tuyến. Mọi đường kẻ trên mặt bàn qua <M t="M_0" /> đều vuông góc với <M t="\vec n" />.</span></p>
+    <Sol><p className="fig-eq ok"><span>Vectơ <M t="\vec n" /> theo hướng cây bút gọi là vectơ pháp tuyến. Mọi đường kẻ trên mặt bàn qua <M t="M_0" /> đều vuông góc với <M t="\vec n" />.</span></p></Sol>
   </div>;
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -25,7 +26,8 @@ export function SunLab() {
       <Pt3 p={T0} label="A'" cls="pt3 ok" dx={8} dy={18} />
     </Space>
     <div className="fig-ctl"><Slider label="Góc nghiêng của gậy với mặt đất" v={al} set={setAl} min={0} max={90} step={5} show={al + '°'} /></div>
-    <p className="fig-eq ok"><span>Nắng chiếu thẳng đứng: bóng <M t="OA'" /> là hình chiếu vuông góc của gậy <M t="OA" />. Gậy dài 2,4 m thì bóng dài <M t={`2{,}4\\cos ${al}^\\circ \\approx ${n2(2.4 * Math.cos(a)).replace(',', '{,}')}`} /> m.{al === 90 ? ' Gậy dựng đứng: bóng chỉ còn một điểm.' : ''}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Gậy dài 2,4 m. Nghiêng gậy đi thì bóng dài bao nhiêu? Có cách nào tính độ dài bóng từ góc nghiêng không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Nắng chiếu thẳng đứng: bóng <M t="OA'" /> là hình chiếu vuông góc của gậy <M t="OA" />. Gậy dài 2,4 m thì bóng dài <M t={`2{,}4\\cos ${al}^\\circ \\approx ${n2(2.4 * Math.cos(a)).replace(',', '{,}')}`} /> m.{al === 90 ? ' Gậy dựng đứng: bóng chỉ còn một điểm.' : ''}</span></p></Sol>
   </div>;
 }
 

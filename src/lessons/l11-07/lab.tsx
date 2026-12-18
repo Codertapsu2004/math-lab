@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Dot, Seg } from '../../ui/Plane';
@@ -7,7 +8,8 @@ import { TermTable, tx, frac } from '../../ui/Seq';
 /* ---------- Khởi động: gấp đôi tờ giấy ---------- */
 const FAR: [number, string][] = [[0, 'vẫn thấp hơn mặt bàn học'], [7.5e2, 'đã cao hơn cái bàn học'], [3e3, 'đã cao hơn trần nhà'], [1e5, 'đã cao hơn tòa nhà 30 tầng'], [8.8e6, 'đã cao hơn đỉnh Everest'], [4e8, 'đã vượt độ cao của trạm vũ trụ quốc tế'], [3.84e11, 'đã vượt khoảng cách tới Mặt Trăng']];
 export function Fold() {
-  const [n, setN] = useState(5);
+  const [n0, setN] = useState(5);
+  const solved = useSolved(), n = solved ? n0 : Math.min(n0, 10);
   const mm = 0.1 * 2 ** n;
   const far = [...FAR].reverse().find(f => mm >= f[0])![1];
   const show = Math.min(n, 7), L = 2 ** show, W = 600, H = 170, h = Math.max(1, (H - 30) / L);
@@ -19,8 +21,9 @@ export function Fold() {
         {Array.from({ length: L }, (_, i) => <rect key={i} x={W / 2 - 150} y={H - 10 - (i + 1) * h} width={300} height={h} fill={i % 2 ? 'var(--surface-2)' : 'var(--sun)'} stroke="var(--edge)" strokeWidth={L > 64 ? 0.3 : 1.2} />)}
         {n > 7 && <text x={W / 2} y={18} textAnchor="middle" className="pl-n">{`(chỉ vẽ 128 lớp, thực tế có ${2 ** n > 1e6 ? 'hơn một triệu' : 2 ** n} lớp)`}</text>}
       </svg>
-      <div className="fig-ctl"><Slider label={<>Số lần gấp <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={42} step={1} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span>Độ dày <M t={`u_{${n}} = 0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</span></p>
+      <div className="fig-ctl"><Slider label={<>Số lần gấp <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={solved ? 42 : 10} step={1} /></div>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Gấp {n} lần: dày khoảng <M t={nice} />. Em đoán xem, gấp đến lần thứ 42 thì cao cỡ nào: bằng cái bàn, ngôi nhà, hay hơn nữa?</p></Unsol>
+      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span>Độ dày <M t={`u_{${n}} = 0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</span></p></Sol>
     </div>
   );
 }

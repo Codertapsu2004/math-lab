@@ -552,3 +552,7 @@
 .bx-floor{fill:color-mix(in oklab,var(--sun) 35%,var(--surface))}
 .bx-rim{fill:none;stroke:var(--edge);stroke-width:2;stroke-linejoin:round}
 .scene{max-width:640px;margin:0 auto}
+.predict .pr-in{width:100%;box-sizing:border-box;font:500 15px/1.5 var(--font);color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;resize:vertical;margin-top:4px}
+.predict .pr-in:focus{outline:3px solid color-mix(in oklab,var(--brand) 40%,transparent);outline-offset:1px}
+.box-warn{background:color-mix(in oklab,var(--sun) 16%,var(--surface))}
+.box-warn .box-t{background:var(--sun);color:var(--ink)}

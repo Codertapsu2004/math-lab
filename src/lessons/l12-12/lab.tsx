@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -26,7 +27,7 @@ export function RiemannLab() {
       <Curve f={f} from={0} to={2.2} />
     </Plane>
     <div className="fig-ctl"><Slider label="Số dải" v={n} set={setN} min={1} max={40} step={1} show={String(n)} /></div>
-    <p className="fig-eq ok"><span>Tổng diện tích các dải <M t={`\\approx ${nt(sum, 4)}`} />. Càng nhiều dải, tổng càng gần <M t="\tfrac83 \approx 2{,}6667" />. Giới hạn đó là tích phân <M t="\int_0^2 x^2\,dx" />.</span></p>
+    <p className="fig-eq ok"><span>Tổng diện tích các dải <M t={`\\approx ${nt(sum, 4)}`} />.<Unsol> Càng nhiều dải, tổng càng gần một con số. Con số ấy là bao nhiêu, và có tính đúng được nó không, không cần cộng hàng nghìn dải?</Unsol><Sol> Càng nhiều dải, tổng càng gần <M t="\tfrac83 \approx 2{,}6667" />. Giới hạn đó là tích phân <M t="\int_0^2 x^2\,dx" />.</Sol></span></p>
   </div>;
 }
 

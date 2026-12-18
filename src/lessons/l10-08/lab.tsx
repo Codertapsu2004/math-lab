@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot, Path, Tag } from '../../ui/Plane';
@@ -25,7 +26,7 @@ export function River() {
         <Arrow a={O} b={add(O, r)} cls="vs" label="thực tế" lx={0.9} ly={-0.3} />
         <Drag x={O[0] + b[0]} y={O[1] + b[1]} on={(x, y) => setB([cl(sn(x - O[0]), -4.5, 4.5), cl(sn(y - O[1]), 1, 7.5)])} />
       </Plane>
-      <p className="fig-eq"><span>Tốc độ thật: <M t={`${f2(len(r))}`} />. Muốn sang thẳng bờ bên kia, mũi thuyền phải chếch ngược dòng sao cho mũi tên đen thẳng đứng.</span></p>
+      <p className="fig-eq"><span>Tốc độ thật: <M t={`${f2(len(r))}`} />.<Unsol> Muốn thuyền sang <b>thẳng</b> bờ bên kia thì phải hướng mũi thuyền thế nào? Mũi tên đen liên quan gì tới hai mũi tên còn lại?</Unsol><Sol> Mũi tên đen là tổng của hai mũi tên xanh và hồng. Muốn sang thẳng bờ bên kia, mũi thuyền phải chếch ngược dòng sao cho tổng đó thẳng đứng.</Sol></span></p>
     </div>
   );
 }

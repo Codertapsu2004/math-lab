@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Space, Solid, Line3, Pt3, Poly3, Plane3, Names, hitPlane, section, edgesOf, lerp, sub, cross, type P3 } from '../../ui/Space';
@@ -26,6 +27,7 @@ export function LinePlane() {
       <Slider label={<>Độ nghiêng của <M t="d" /></>} v={tilt} set={setTilt} min={-40} max={40} step={5} show={tilt + '°'} />
     </div>
     <p className={'fig-eq ' + (par ? 'ok' : '')}><span>{state}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Đường thẳng và mặt phẳng có tất cả mấy vị trí? Không kéo dài được mãi, làm sao biết chắc d song song với (P)?</p></Unsol>
   </div>;
 }
 

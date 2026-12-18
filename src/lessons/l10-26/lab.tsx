@@ -1,4 +1,5 @@
 import { useState, Fragment } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { gcd } from '../../ui/Line';
 import { M } from '../../ui/M';
 import { Toggle } from '../../ui/Slider';
@@ -10,6 +11,7 @@ const WAYS = [0, 0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1];
 /* ---------- Khởi động: tung hai con xúc xắc ---------- */
 export function DiceSim() {
   const [cnt, setCnt] = useState<number[]>(Array(13).fill(0)), [last, setLast] = useState<[number, number] | null>(null), [th, setTh] = useState(false);
+  const solved = useSolved();
   const N = cnt.reduce((a, b) => a + b, 0);
   const go = (k: number) => { const c = [...cnt]; let l: [number, number] = [1, 1]; for (let i = 0; i < k; i++) { l = [roll(), roll()]; c[l[0] + l[1]]++; } setCnt(c); setLast(l); };
   const W = 640, H = 240, bw = 40, x = (s: number) => 40 + (s - 2) * 52, top = 30, base = 200;
@@ -28,13 +30,14 @@ export function DiceSim() {
         <rect width={W} height={H} rx="10" className="pl-bg" />
         <line x1={20} x2={W - 20} y1={base} y2={base} className="sc-ax" />
         {Array.from({ length: 11 }, (_, i) => i + 2).map(s => <g key={s}>
-          {N > 0 && <rect x={x(s) - bw / 2} y={hY(cnt[s] / N)} width={bw} height={base - hY(cnt[s] / N)} rx="4" className={'bar' + (s === 7 ? ' hot' : '')} />}
+          {N > 0 && <rect x={x(s) - bw / 2} y={hY(cnt[s] / N)} width={bw} height={base - hY(cnt[s] / N)} rx="4" className={'bar' + (solved && s === 7 ? ' hot' : '')} />}
           {th && <line x1={x(s) - bw / 2 - 4} x2={x(s) + bw / 2 + 4} y1={hY(WAYS[s] / 36)} y2={hY(WAYS[s] / 36)} className="bar-th" />}
           <text x={x(s)} y={base + 22} textAnchor="middle" className="sc-n">{s}</text>
         </g>)}
       </svg>
-      <div className="fig-btns"><Toggle on={th} set={setTh}>Hiện xác suất tính theo lí thuyết</Toggle></div>
-      <p className="fig-eq"><span>{N ? <>Đã tung <b>{N}</b> lần{last ? <>, lần cuối được <b>{last[0]}</b> và <b>{last[1]}</b></> : null}. Tần suất tổng bằng 7: <M t={`\\frac{${cnt[7]}}{${N}} \\approx ${num(cnt[7] / N, 3).replace(',', '{,}')}`} /></> : 'Chưa tung lần nào.'}</span></p>
+      <Sol><div className="fig-btns"><Toggle on={th} set={setTh}>Hiện xác suất tính theo lí thuyết</Toggle></div></Sol>
+      <p className="fig-eq"><span>{N ? <>Đã tung <b>{N}</b> lần{last ? <>, lần cuối được <b>{last[0]}</b> và <b>{last[1]}</b></> : null}.{solved && <> Tần suất tổng bằng 7: <M t={`\\frac{${cnt[7]}}{${N}} \\approx ${num(cnt[7] / N, 3).replace(',', '{,}')}`} /></>}</> : 'Chưa tung lần nào.'}</span></p>
+      <Unsol><p className="muted" style={{ margin: 0 }}>Tổng nào cao nhất? Có phải do may mắn không? Không cần tung, làm sao tính trước được khả năng xuất hiện của mỗi tổng?</p></Unsol>
       {th && <p className="muted" style={{ margin: 0 }}>Vạch ngang là xác suất <M t="\frac{n(A)}{36}" />. Tổng 7 có 6 cách trong 36: <M t="P = \frac{6}{36} = \frac16 \approx 0{,}167" />. Tung càng nhiều, cột càng sát vạch.</p>}
     </div>
   );

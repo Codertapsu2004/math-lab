@@ -13,7 +13,7 @@ export function Page({ id, lead, min = 45, tap, parts, part }: { id: string; lea
     <LessonShell
       crumbs={[['Ôn bài', `#/on-bai/${g}`], [`Lớp ${g}`, `#/on-bai/${g}`], [`Chương ${ch.n}. ${ch.t}`]]}
       title={`Bài ${n}. ${t}`} lead={lead}
-      chips={[`Toán ${g} · Kết nối tri thức`, tap ?? (g === 10 && n <= 14 ? 'Tập 1' : g === 11 && n <= 14 ? 'Tập 1' : g === 12 && n <= 10 ? 'Tập 1' : 'Tập 2'), `Khoảng ${min} phút`, `${parts.length} phần`]}
+      chips={[`Toán ${g} · Kết nối tri thức`, tap ?? (g === 10 && n <= 14 ? 'Tập 1' : g === 11 && n <= 14 ? 'Tập 1' : g === 12 && n <= 10 ? 'Tập 1' : 'Tập 2'), `Khoảng ${min} phút`, `${parts.length + (parts.some(x => x.id === 'khoi-dong') ? 1 : 0)} phần`]}
       parts={parts} jump={part} />
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -24,7 +25,8 @@ export function ShootSim() {
     </div>
     {last.length > 0 && <div className="cardg" aria-label="Kết quả các lượt đầu">{last.map(([a, b], i) => <span key={i} className={a && b ? 'in' : ''}>{a ? '●' : '○'}{b ? '●' : '○'}</span>)}</div>}
     <p className="fig-eq"><span>{st.n ? <>Sau {st.n} lượt, tần suất cả hai cùng trúng là <M t={n3(st.ab / st.n)} />.</> : 'Chưa bắn lượt nào. Mỗi ô là một lượt: chấm đặc là trúng.'}</span></p>
-    <p className="fig-eq ok"><span>So sánh với tích <M t={`${n2(p)}\\cdot ${n2(q)} = ${n3(p * q)}`} />.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Không cần bắn thử, có cách nào tính trước tần suất này chỉ từ hai khả năng trúng của mỗi xạ thủ không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>So sánh với tích <M t={`${n2(p)}\\cdot ${n2(q)} = ${n3(p * q)}`} />.</span></p></Sol>
   </div>;
 }
 

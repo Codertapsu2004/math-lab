@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Plane, Dot, Seg, VLine } from '../../ui/Plane';
 import { Circ, Param } from '../../ui/Conic';
@@ -26,7 +27,8 @@ export function Gardener() {
       </Plane>
       <div className="fig-ctl"><Slider label="Đi vòng quanh vườn" v={th} set={setTh} min={0} max={360} step={1} /></div>
       <p className="fig-eq"><M t={`MF_1 + MF_2 \\approx ${k2(d1)} + ${k2(d2)} = ${k2(d1 + d2)}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Tổng hai đoạn dây luôn bằng 10, độ dài sợi dây. Đường cong khép kín đó là một <b>elip</b>.</p>
+      <Unsol><p className="muted" style={{ margin: 0 }}>Khi que đi vòng, tổng hai đoạn dây có thay đổi không? Đường cong khép kín vẽ ra tên là gì, và viết phương trình của nó thế nào?</p></Unsol>
+      <Sol><p className="muted" style={{ margin: 0 }}>Tổng hai đoạn dây luôn bằng 10, độ dài sợi dây. Đường cong khép kín đó là một <b>elip</b>.</p></Sol>
     </div>
   );
 }

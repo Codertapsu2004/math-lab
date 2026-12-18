@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -9,6 +10,7 @@ const dg = (x: number) => String(Math.round(x * 10) / 10).replace('.', ',') + '�
 /** Khởi động: mở cánh cửa. */
 export function DoorLab() {
   const [al, setAl] = useState(70);
+  const solved = useSolved();
   const a = (al * Math.PI) / 180, w = 1.7, hgt = 2.4;
   const wall: P3[] = [[0, 0, 0], [-2.2, 0, 0], [-2.2, 0, hgt], [0, 0, hgt]];
   const d: P3 = [-w * Math.cos(a), w * Math.sin(a), 0];
@@ -19,15 +21,16 @@ export function DoorLab() {
       <Poly3 pts={wall} cls="pp3" />
       <Poly3 pts={door} cls="pl3" />
       <Line3 a={[0, 0, -0.1]} b={[0, 0, hgt + 0.2]} cls="e3" />
-      <Line3 a={O} b={X} cls="e3 r3" />
+      {solved && <><Line3 a={O} b={X} cls="e3 r3" />
       <Line3 a={O} b={Y} cls="e3 g3" />
       {al > 0 && <Arc3 o={O} a={X} b={Y} r={0.5} label={al + '°'} />}
       <Right3 o={O} a={[0, 0, hgt]} b={X} s={0.18} />
-      <Right3 o={O} a={[0, 0, hgt]} b={Y} s={0.18} />
+      <Right3 o={O} a={[0, 0, hgt]} b={Y} s={0.18} /></>}
       <Pt3 p={[0, 0, hgt + 0.2]} label="bản lề" r={0.1} dx={8} dy={0} />
     </Space>
     <div className="fig-ctl"><Slider label="Góc mở cửa" v={al} set={setAl} min={0} max={180} step={5} show={al + '°'} /></div>
-    <p className="fig-eq ok"><span>Từ một điểm trên bản lề, kẻ hai tia vuông góc với bản lề, một tia trên tường, một tia trên cánh cửa. Góc giữa hai tia là {al}°: đó là số đo của góc nhị diện tạo bởi tường và cánh cửa.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Cửa đang mở một góc bao nhiêu? Nếu cầm thước đo góc, em đặt thước ở đâu, theo hướng nào để đo cho đúng?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Từ một điểm trên bản lề, kẻ hai tia vuông góc với bản lề, một tia trên tường, một tia trên cánh cửa. Góc giữa hai tia là {al}°: đó là số đo của góc nhị diện tạo bởi tường và cánh cửa.</span></p></Sol>
   </div>;
 }
 

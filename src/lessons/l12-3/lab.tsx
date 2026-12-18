@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg, VLine, Drag } from '../../ui/Plane';
@@ -16,7 +17,7 @@ export function CoffeeLab() {
       <Dot x={t} y={T(t)} cls="dt dt-c" />
     </Plane>
     <div className="fig-ctl"><Slider label={<>Thời gian <M t="t" /></>} v={t} set={setT} min={0} max={100} step={1} show={t + ' phút'} /></div>
-    <p className={'fig-eq ' + (t > 60 ? 'ok' : '')}><span>Nhiệt độ <M t={`${nt(T(t), 1)}`} /> °C, chỉ còn hơn nhiệt độ phòng <b>{nf(T(t) - 25, 2)} °C</b>. Khi <M t="t \to +\infty" />, <M t="T(t) \to 25" /> mà không bao giờ chạm tới: đường nét đứt <M t="T = 25" /> là <b>tiệm cận ngang</b>.</span></p>
+    <p className={'fig-eq ' + (t > 60 ? 'ok' : '')}><span>Nhiệt độ <M t={`${nt(T(t), 1)}`} /> °C, chỉ còn hơn nhiệt độ phòng <b>{nf(T(t) - 25, 2)} °C</b>.<Unsol> Nhiệt độ cứ giảm mãi. Có lúc nào nó xuống dưới 25 °C không? Đường nét đứt kia cho biết điều gì?</Unsol><Sol> Khi <M t="t \to +\infty" />, <M t="T(t) \to 25" /> mà không bao giờ chạm tới: đường nét đứt <M t="T = 25" /> là <b>tiệm cận ngang</b>.</Sol></span></p>
   </div>;
 }
 

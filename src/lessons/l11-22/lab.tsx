@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -8,6 +9,7 @@ import { CUBE, CN, CC, cv } from '../../ui/Cube';
 /** Khởi động: hai đường thẳng chéo nhau, dời b song song cho cắt a. */
 export function ShiftLab() {
   const [phi, setPhi] = useState(60), [s, setS] = useState(0);
+  const solved = useSolved();
   const t = (phi * Math.PI) / 180, d: P3 = [Math.cos(t), Math.sin(t), 0];
   const A1: P3 = [-2.4, 0, 0], A2: P3 = [2.4, 0, 0], O: P3 = [s, 0, 0];
   const B0: P3 = [0.3, 0.4, 1.8], b1 = sub(B0, [1.9 * d[0], 1.9 * d[1], 0]), b2 = add(B0, [1.9 * d[0], 1.9 * d[1], 0]);
@@ -17,19 +19,20 @@ export function ShiftLab() {
       <Plane3 o={[0, 0.3, 0]} u={[2.7, 0, 0]} v={[0, 1.9, 0]} />
       <Line3 a={A1} b={A2} cls="e3 r3" />
       <Line3 a={b1} b={b2} cls="e3 g3" />
-      <Line3 a={c1} b={c2} cls="e3 g3" dash />
+      {solved && <Line3 a={c1} b={c2} cls="e3 g3" dash />}
       <Line3 a={B0} b={[B0[0], B0[1], 0]} cls="e3 x3" dash />
-      <Arc3 o={O} a={A2} b={c2} label={phi + '°'} r={0.55} />
-      <Pt3 p={O} label="O" cls="pt3 on" dx={-6} dy={20} anchor="end" />
+      {solved && <><Arc3 o={O} a={A2} b={c2} label={phi + '°'} r={0.55} />
+      <Pt3 p={O} label="O" cls="pt3 on" dx={-6} dy={20} anchor="end" /></>}
       <Pt3 p={A2} label="a" r={0.1} dx={10} dy={4} />
       <Pt3 p={b2} label="b" r={0.1} dx={10} dy={-4} />
-      <Pt3 p={c2} label="b'" r={0.1} dx={10} dy={-4} />
+      {solved && <Pt3 p={c2} label="b'" r={0.1} dx={10} dy={-4} />}
     </Space>
     <div className="fig-ctl">
       <Slider label={<>Hướng của <M t="b" /></>} v={phi} set={setPhi} min={0} max={90} step={5} show={phi + '°'} />
-      <Slider label={<>Vị trí điểm <M t="O" /> trên <M t="a" /></>} v={s} set={setS} min={-1.6} max={1.6} step={0.2} show={s.toFixed(1).replace('.', ',')} />
+      {solved && <Slider label={<>Vị trí điểm <M t="O" /> trên <M t="a" /></>} v={s} set={setS} min={-1.6} max={1.6} step={0.2} show={s.toFixed(1).replace('.', ',')} />}
     </div>
-    <p className="fig-eq ok"><span><M t="a" /> và <M t="b" /> không cắt nhau, nên ta kẻ <M t="b'" /> qua <M t="O" /> song song với <M t="b" />. Góc giữa <M t="a" /> và <M t="b" /> là góc giữa <M t="a" /> và <M t="b'" />: bằng {phi}° dù <M t="O" /> ở đâu.{phi === 90 && <> Khi đó <M t="a\perp b" />.</>}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hai đường <M t="a" /> và <M t="b" /> không cắt nhau, chẳng có đỉnh chung nào để đặt thước đo góc. Vậy góc giữa chúng là góc nào, đo ra sao?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span><M t="a" /> và <M t="b" /> không cắt nhau, nên ta kẻ <M t="b'" /> qua <M t="O" /> song song với <M t="b" />. Góc giữa <M t="a" /> và <M t="b" /> là góc giữa <M t="a" /> và <M t="b'" />: bằng {phi}° dù <M t="O" /> ở đâu.{phi === 90 && <> Khi đó <M t="a\perp b" />.</>}</span></p></Sol>
   </div>;
 }
 

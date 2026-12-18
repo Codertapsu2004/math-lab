@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -12,6 +13,7 @@ const unit = (v: P3) => mul(v, 1 / (len(v) || 1));
 /** Khởi động: con dốc trượt. */
 export function SlideLab() {
   const [h, setH] = useState(1.5);
+  const solved = useSolved();
   const A: P3 = [0, 0, h], B: P3 = [2.5, 0, 0], F: P3 = [0, 0, 0];
   const ang = (Math.atan2(h, 2.5) * 180) / Math.PI;
   return <div className="fig nw">
@@ -20,12 +22,13 @@ export function SlideLab() {
       <Patch p={[1.2, 0.3, 0]} n={[0, 0, 1]} s={1.9} cls="pp3b" />
       <Line3 a={A} b={F} cls="e3 hid" /><Line3 a={F} b={B} cls="e3 g3" />
       <Line3 a={A} b={B} cls="e3 a3" />
-      <Right3 o={F} a={A} b={B} s={0.2} />
-      <Arc3 o={B} a={A} b={F} r={0.6} label={<>{Math.round(ang)}°</>} lr={1.6} />
+      {solved && <><Right3 o={F} a={A} b={B} s={0.2} />
+      <Arc3 o={B} a={A} b={F} r={0.6} label={<>{Math.round(ang)}°</>} lr={1.6} /></>}
       <Pt3 p={A} label="A" cls="pt3 br" dx={-10} anchor="end" /><Pt3 p={F} label="H" cls="pt3" dx={-10} dy={16} anchor="end" /><Pt3 p={B} label="B" cls="pt3 on" dx={10} dy={16} />
     </Space>
     <div className="fig-ctl"><Slider label="Chiều cao AH" v={h} set={setH} min={0.4} max={2.6} step={0.1} show={nf(h, 1) + ' m'} /></div>
-    <p className="fig-eq ok"><span><M t="BH" /> là hình chiếu của <M t="AB" /> lên mặt sân. Góc cần tìm là <M t="\widehat{ABH}" />, <M t={`\\tan\\widehat{ABH} = \\tfrac{${nt(h, 1)}}{2{,}5}`} />, khoảng <b>{nf(ang, 1)}°</b>.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Dốc nghiêng bao nhiêu độ? Một đường thẳng và một mặt phẳng thì góc giữa chúng là góc nào, đặt thước đo ở đâu?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span><M t="BH" /> là hình chiếu của <M t="AB" /> lên mặt sân. Góc cần tìm là <M t="\widehat{ABH}" />, <M t={`\\tan\\widehat{ABH} = \\tfrac{${nt(h, 1)}}{2{,}5}`} />, khoảng <b>{nf(ang, 1)}°</b>.</span></p></Sol>
   </div>;
 }
 

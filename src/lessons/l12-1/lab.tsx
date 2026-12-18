@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -22,6 +23,7 @@ export function HikeLab() {
       <Drag x={x} y={H(x)} on={vx => setX(Math.min(10, Math.max(0, vx)))} label="bạn" />
     </Plane>
     <p className={'fig-eq ' + (near ? 'ok' : '')}><span>{near ? <>Bạn đang ở một <b>{near.up ? 'đỉnh' : 'đáy'}</b>: ngay trước đó đường {near.up ? 'đi lên' : 'đi xuống'}, ngay sau đó {near.up ? 'đi xuống' : 'đi lên'}. Độ dốc ở đây bằng 0.</> : <>Độ dốc tại chỗ bạn đứng: <M t={nf(m).replace('−', '-').replace(',', '{,}')} />. Đường đang <b>{m > 0 ? 'lên dốc' : 'xuống dốc'}</b>.</>} Để ý: đỉnh đầu tiên không phải chỗ cao nhất cả đoạn đường.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Không có đồ thị, chỉ có công thức độ cao, làm sao biết trước đoạn nào lên dốc, đoạn nào xuống dốc, và đỉnh, đáy nằm ở đâu?</p></Unsol>
   </div>;
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg } from '../../ui/Plane';
@@ -23,7 +24,8 @@ export function Hole() {
         <Dot x={L} y={f(L)} r={6} cls="dt dt-c" /><Dot x={R} y={f(R)} r={6} cls="dt dt-v" />
       </Plane>
       <div className="fig-ctl"><Slider label={<>Khoảng cách tới 1: <M t={`h = ${tx(h, 3)}`} /></>} v={k} set={setK} min={0} max={HS.length - 1} step={1} show={hs(h)} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`f(${tx(L, 3)}) = ${tx(f(L), 3)}`} />, <M t={`f(${tx(R, 3)}) = ${tx(f(R), 3)}`} />. Cả hai phía đều dồn về 2, dù <M t="f(1)" /> không tồn tại.</span></p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`f(${tx(L, 3)}) = ${tx(f(L), 3)}`} />, <M t={`f(${tx(R, 3)}) = ${tx(f(R), 3)}`} />.<Sol> Cả hai phía đều dồn về 2, dù <M t="f(1)" /> không tồn tại.</Sol></span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Kéo h nhỏ dần. Hai giá trị đang dồn về đâu? <M t="f(1)" /> không tồn tại, vậy con số ấy có ý nghĩa gì?</p></Unsol>
     </div>
   );
 }

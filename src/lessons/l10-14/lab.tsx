@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { DotCols, BoxPlot, mean, quart, vari, sd, fences, outliers, fromCounts, n2, t2 } from '../../ui/Stat';
@@ -19,8 +20,11 @@ export function Shooters() {
     <div className="fig nw">
       <p style={{ margin: 0 }}>Hai xạ thủ mỗi người bắn 10 phát. Điểm trung bình của cả hai đều là 8. Nếu chỉ được chọn một người đi thi, bạn chọn ai?</p>
       {row(A, 'Xạ thủ An')}{row(B, 'Xạ thủ Bình')}
-      <div className="fig-btns"><Toggle on={s} set={setS}>Hiện các số đo độ phân tán</Toggle></div>
-      <p className="muted" style={{ margin: 0 }}>Số trung bình giống nhau, nhưng điểm của An dồn sát quanh 8, còn của Bình trải từ 5 đến 10. Ta cần những con số đo mức độ <b>trải rộng</b> này.</p>
+      <Unsol><p className="fig-eq"><span>Điểm trung bình bằng nhau, vậy dựa vào đâu để chọn? Nhìn cách các chấm điểm của mỗi người nằm trên trục và thử tìm một con số nói lên sự khác nhau đó.</span></p></Unsol>
+      <Sol>
+        <div className="fig-btns"><Toggle on={s} set={setS}>Hiện các số đo độ phân tán</Toggle></div>
+        <p className="muted" style={{ margin: 0 }}>Số trung bình giống nhau, nhưng điểm của An dồn sát quanh 8, còn của Bình trải từ 5 đến 10. Các số đo độ phân tán (khoảng biến thiên, phương sai, độ lệch chuẩn) của An nhỏ hơn, nên An bắn ổn định hơn.</p>
+      </Sol>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
+import { Ask } from '../../ui/Ask';
+import { useWarm } from '../../ui/Open';
 import { Plane, Curve, Dot, VLine } from '../../ui/Plane';
 import { C } from '../l10-24/lab';
 import { num } from '../../lib/fmt';
@@ -10,10 +12,17 @@ export const bday = (k: number) => { let q = 1; for (let i = 0; i < k; i++) q *=
 
 /* ---------- Khởi động: nghịch lí ngày sinh ---------- */
 export function Birthday() {
-  const [k, setK] = useState(23);
+  const [k, setK] = useState(10);
+  if (useWarm()) return (
+    <div className="fig nw">
+      <p style={{ margin: 0 }}>Một năm có 365 ngày. Trong một nhóm người, khả năng có hai người trùng ngày sinh là bao nhiêu? Theo em, nhóm cần ít nhất bao nhiêu người để khả năng ấy vượt quá một nửa (50%)?</p>
+      <Ask q="Em đoán: cần ít nhất bao nhiêu người?" ans={23} tol={0} unit="người" />
+      <p className="muted" style={{ margin: 0 }}>Hỏi thử vài bạn trong lớp xem mỗi người đoán bao nhiêu. Câu trả lời đúng có thể làm cả lớp bất ngờ.</p>
+    </div>
+  );
   return (
     <div className="fig nw">
-      <p style={{ margin: 0 }}>Lớp bạn có <M t="k" /> người. Theo bạn, cần bao nhiêu người để khả năng có hai bạn trùng ngày sinh vượt quá một nửa? Đoán trước rồi mới kéo thanh trượt.</p>
+      <p style={{ margin: 0 }}>Lớp bạn có <M t="k" /> người. Theo bạn, cần bao nhiêu người để khả năng có hai bạn trùng ngày sinh vượt quá một nửa? Kéo thanh trượt để xem khả năng ấy thay đổi theo số người.</p>
       <Plane v={{ x0: -4, x1: 72, y0: -0.12, y1: 1.12 }} H={300} step={10} label={10} ystep={0.25} ylabel={0.5}>
         <Curve f={x => { const a = Math.floor(x), t = x - a; return bday(a) * (1 - t) + bday(a + 1) * t; }} from={1} to={70} n={140} />
         <VLine x={k} />

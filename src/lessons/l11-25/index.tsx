@@ -1,3 +1,4 @@
+import { Sol } from '../../ui/Open';
 import { Box } from '../../ui/Lesson';
 import { M } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -57,7 +58,7 @@ function gen(): DrillQ {
 export default function L11_25({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: cửa mở bao nhiêu độ', el: <>
-      <p>Cánh cửa và bức tường là hai nửa mặt phẳng chung một bờ là bản lề. Muốn đo cửa mở bao nhiêu, ta đo góc giữa hai tia vuông góc với bản lề tại cùng một điểm.</p>
+      <p>Cánh cửa và bức tường là hai mặt phẳng chung một bờ là bản lề. Ta hay nói "cửa mở 90 độ", nhưng góc đó nằm ở đâu?<Sol> Muốn đo cửa mở bao nhiêu, ta đo góc giữa hai tia vuông góc với bản lề tại cùng một điểm.</Sol></p>
       <DoorLab />
     </> },
     { id: 'khai-niem', t: 'Góc giữa hai mặt phẳng, góc nhị diện', el: <>

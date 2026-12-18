@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Toggle } from '../../ui/Slider';
 import { Hist, GTable, gMid, gEdge, ivl, tex } from '../../ui/Group';
@@ -14,8 +15,9 @@ export function RawVsGroup() {
       {!g
         ? <div className="chips-raw">{HEIGHTS.map((x, i) => <span key={i}>{x}</span>)}</div>
         : <><GTable g={G5} /><Hist g={G5} H={240} /></>}
-      <div className="fig-btns"><Toggle on={g} set={setG}>Gom thành 5 nhóm</Toggle></div>
-      <p className={'fig-eq' + (g ? ' ok' : '')} style={{ margin: 0 }}>{g ? <>Chỉ cần năm cột: nhóm <M t="[160;\ 165)" /> và <M t="[165;\ 170)" /> đông nhất, phần đông các bạn cao từ 160 đến dưới 170 cm.</> : <>40 số lẻ tẻ, khó thấy hình dạng chung.</>}</p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>40 số lẻ tẻ, khó thấy hình dạng chung. Có cách nào sắp xếp lại để nhìn một cái là thấy ngay không?</p></Unsol>
+      <Sol><div className="fig-btns"><Toggle on={g} set={setG}>Gom thành 5 nhóm</Toggle></div>
+      <p className={'fig-eq' + (g ? ' ok' : '')} style={{ margin: 0 }}>{g ? <>Chỉ cần năm cột: nhóm <M t="[160;\ 165)" /> và <M t="[165;\ 170)" /> đông nhất, phần đông các bạn cao từ 160 đến dưới 170 cm.</> : <>40 số lẻ tẻ, khó thấy hình dạng chung.</>}</p></Sol>
     </div>
   );
 }

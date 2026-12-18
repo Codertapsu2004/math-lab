@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Dot, Seg, Tag, Path } from '../../ui/Plane';
@@ -22,7 +23,8 @@ export function Seats() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Số hàng <M t={`n = ${r}`} /></>} v={r} set={setR} min={1} max={R} step={1} /></div>
       <TermTable us={Array.from({ length: R }, (_, i) => u1 + d * i)} hi={r} d={0} />
-      <p className="fig-eq ok" style={{ margin: 0 }}><span>Hàng thứ {r} có <M t={`${u1} + ${d}\\cdot ${r - 1} = ${u1 + d * (r - 1)}`} /> ghế; {r} hàng có <M t={`${r * u1 + d * r * (r - 1) / 2}`} /> ghế. Hàng thứ 20 có 44 ghế, 20 hàng có 500 ghế.</span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hàng thứ {r} có {u1 + d * (r - 1)} ghế; {r} hàng có {r * u1 + d * r * (r - 1) / 2} ghế. Khán phòng có 20 hàng: đếm từng hàng thì lâu quá, có cách nào nhanh hơn?</p></Unsol>
+      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span>Hàng thứ {r} có <M t={`${u1} + ${d}\\cdot ${r - 1} = ${u1 + d * (r - 1)}`} /> ghế; {r} hàng có <M t={`${r * u1 + d * r * (r - 1) / 2}`} /> ghế. Hàng thứ 20 có 44 ghế, 20 hàng có 500 ghế.</span></p></Sol>
     </div>
   );
 }

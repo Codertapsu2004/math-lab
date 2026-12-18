@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg } from '../../ui/Plane';
@@ -19,7 +20,8 @@ export function PowTable() {
         <Slider label={<>Số thứ nhất <M t={`2^{${a}} = ${2 ** a}`} /></>} v={a} set={setA} min={0} max={5} step={1} />
         <Slider label={<>Số thứ hai <M t={`2^{${b}} = ${2 ** b}`} /></>} v={b} set={setB} min={0} max={5} step={1} />
       </div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`${2 ** a}\\cdot ${2 ** b} = 2^{${a} + ${b}} = 2^{${a + b}} = ${2 ** (a + b)}`} />. Số mũ của 2 để được một số chính là <b>lôgarit cơ số 2</b> của số đó: <M t={`\\log_2 ${2 ** (a + b)} = ${a + b}`} />.</span></p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`${2 ** a}\\cdot ${2 ** b} = 2^{${a} + ${b}} = 2^{${a + b}} = ${2 ** (a + b)}`} />.<Sol> Số mũ của 2 để được một số chính là <b>lôgarit cơ số 2</b> của số đó: <M t={`\\log_2 ${2 ** (a + b)} = ${a + b}`} />.</Sol></span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hỏi ngược lại: 2 mũ mấy thì bằng 1000? Số mũ ấy không nằm trong bảng. Làm sao tìm ra nó?</p></Unsol>
     </div>
   );
 }

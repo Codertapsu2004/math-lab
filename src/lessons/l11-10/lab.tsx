@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Space, Solid, Line3, Pt3, Poly3, Plane3, Names, meet, lerp, type P3 } from '../../ui/Space';
@@ -22,6 +23,7 @@ export function Stool() {
     <div className="fig-ctl">
       {!three && <Slider label="Chân D lệch so với sàn" v={h} set={setH} min={-0.4} max={0.4} step={0.05} show={(h > 0 ? '+' : '') + h.toFixed(2).replace('.', ',')} />}
     </div>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Vì sao ghế ba chân không bao giờ kênh, còn bàn bốn chân thì có thể? Cần mấy điểm để xác định đúng một mặt phẳng?</p></Unsol>
     <p className={'fig-eq ' + (flat ? 'ok' : 'no')}><span>{three ? 'Ba đầu chân A, B, C luôn cùng nằm trên sàn: ghế không bao giờ kênh.' : flat ? 'Bốn đầu chân cùng nằm trên sàn: bàn đứng vững.' : 'Đầu chân D không nằm trên mặt phẳng qua A, B, C: bàn bị kênh.'}</span></p>
   </div>;
 }

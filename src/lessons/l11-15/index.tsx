@@ -1,3 +1,4 @@
+import { Sol, Unsol } from '../../ui/Open';
 import { Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -60,7 +61,7 @@ function gen(): DrillQ {
 export default function L11_15({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: Achilles và con rùa', el: <><Zeno />
-      <p>Nhà triết học Zeno cho rằng Achilles không bao giờ đuổi kịp, vì phải đi qua vô số đoạn đường. Nhưng tổng của vô số đoạn đó vẫn là một số hữu hạn, khoảng 11,11 m. Muốn nói chính xác "vô số số hạng cộng lại bằng bao nhiêu", ta cần khái niệm giới hạn.</p>
+      <p>Nhà triết học Zeno cho rằng Achilles không bao giờ đuổi kịp, vì phải đi qua vô số đoạn đường.<Unsol> Cộng vô số đoạn đường thì tổng có phải lớn vô cùng không?</Unsol><Sol> Nhưng tổng của vô số đoạn đó vẫn là một số hữu hạn, khoảng 11,11 m. Muốn nói chính xác "vô số số hạng cộng lại bằng bao nhiêu", ta cần khái niệm giới hạn.</Sol></p>
     </> },
     { id: 'khai-niem', t: 'Giới hạn của dãy số', el: <>
       <Box k="key" t="Dãy có giới hạn 0">

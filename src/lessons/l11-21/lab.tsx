@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg, Band } from '../../ui/Plane';
@@ -19,7 +20,8 @@ export function DoubleLab() {
         <Dot x={t} y={200} r={7} cls="dt dt-v" />
       </Plane>
       <div className="fig-ctl"><Slider label={<>Lãi suất <M t={`r = ${r}\\%`} /></>} v={r} set={setR} min={3} max={15} step={1} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`1{,}${String(r).padStart(2, '0')}^t = 2 \\iff t = \\log_{1{,}${String(r).padStart(2, '0')}} 2 \\approx ${tx(t, 2)}`} /> năm. Mẹo nhẩm "quy tắc 72": <M t={`72 : ${r} \\approx ${tx(72 / r, 1)}`} />, khá sát.</span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Đồ thị cho thấy có một thời điểm tiền gấp đôi. Nhưng ẩn <M t="t" /> nằm ở số mũ: làm sao tính ra nó cho đúng, không cần dò trên hình?</p></Unsol>
+      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`1{,}${String(r).padStart(2, '0')}^t = 2 \\iff t = \\log_{1{,}${String(r).padStart(2, '0')}} 2 \\approx ${tx(t, 2)}`} /> năm. Mẹo nhẩm "quy tắc 72": <M t={`72 : ${r} \\approx ${tx(72 / r, 1)}`} />, khá sát.</span></p></Sol>
     </div>
   );
 }

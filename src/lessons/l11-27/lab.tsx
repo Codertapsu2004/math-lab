@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -26,7 +27,8 @@ export function CavLab() {
       <Slider label="Đẩy đỉnh sang ngang" v={s} set={setS} min={-2.4} max={2.4} step={0.2} show={n2(s)} />
       <Slider label={<>Chiều cao <M t="SH" /></>} v={h} set={setH} min={1} max={3} step={0.2} show={n2(h)} />
     </div>
-    <p className="fig-eq ok"><span>Đáy là hình vuông diện tích 4. Đẩy đỉnh sang ngang, mỗi lát cắt ngang ở cùng độ cao (màu vàng) vẫn là hình vuông có diện tích như khi đỉnh nằm thẳng, nên thể tích không đổi: <M t={`V = \\tfrac13\\cdot 4\\cdot ${tn(h)} \\approx ${tn((4 * h) / 3)}`} />.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Đẩy đỉnh lệch hẳn sang một bên, khối chóp trông méo đi nhiều. Thể tích của nó thay đổi hay giữ nguyên? Vì sao?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Đáy là hình vuông diện tích 4. Đẩy đỉnh sang ngang, mỗi lát cắt ngang ở cùng độ cao (màu vàng) vẫn là hình vuông có diện tích như khi đỉnh nằm thẳng, nên thể tích không đổi: <M t={`V = \\tfrac13\\cdot 4\\cdot ${tn(h)} \\approx ${tn((4 * h) / 3)}`} />.</span></p></Sol>
   </div>;
 }
 

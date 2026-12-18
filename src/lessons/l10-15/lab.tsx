@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { Plane, Curve, Dot, Drag, Seg, Band, Path, Tag, type View } from '../../ui/Plane';
 import { Slider, Toggle } from '../../ui/Slider';
 import { M } from '../../ui/M';

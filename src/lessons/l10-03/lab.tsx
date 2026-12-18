@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot } from '../../ui/Plane';
@@ -24,7 +25,8 @@ export function Budget() {
         <Drag x={p[0]} y={p[1]} on={(x, y) => setP([Math.max(0, Math.min(11, snap(x))), Math.max(0, Math.min(6.5, snap(y)))])} cls={ok ? 'dg' : 'dg dg-bad'} label={`(${num(p[0])}; ${num(p[1])})`} />
       </Plane>
       <p className={'fb ' + (ok ? 'ok' : 'no')}>Tiền phải trả: <M t={`20\\cdot ${num(p[0])} + 40 \\cdot ${num(p[1])} = ${num(cost)}`} /> nghìn. {ok ? 'Đủ tiền.' : 'Không đủ tiền!'}</p>
-      <div className="fig-btns"><Toggle on={show} set={setShow}>Hiện vùng mua được</Toggle></div>
+      <Unsol><p className="fig-eq"><span>Có bao nhiêu cách mua mà đủ tiền? Thử kéo điểm tới nhiều chỗ: các điểm "đủ tiền" nằm ở đâu trên mặt phẳng, có hình dạng gì?</span></p></Unsol>
+      <Sol><div className="fig-btns"><Toggle on={show} set={setShow}>Hiện vùng mua được</Toggle></div></Sol>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -28,7 +29,8 @@ export function BallLab() {
       <Slider label="Kinh độ" v={th} set={setTh} min={0} max={355} step={5} show={th + '°'} />
       <Slider label="Vĩ độ" v={ph} set={setPh} min={-85} max={85} step={5} show={ph + '°'} />
     </div>
-    <p className="fig-eq ok"><span><M t={`M${T(Mp)}`} />, <M t={`IM = ${nt(len(sub(Mp, I)), 2)} = R`} />. Mặt cầu là tập hợp các điểm cách tâm một khoảng không đổi.</span></p>
+    <p className="fig-eq ok"><span><M t={`M${T(Mp)}`} />, <M t={`IM = ${nt(len(sub(Mp, I)), 2)} = R`} />.<Sol> Mặt cầu là tập hợp các điểm cách tâm một khoảng không đổi.</Sol></span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Khoảng cách <M t="IM" /> không đổi. Vậy một điểm <M t="M(x;\ y;\ z)" /> phải thỏa điều kiện gì thì nằm trên vỏ bóng?</p></Unsol>
   </div>;
 }
 

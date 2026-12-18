@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Tabs } from '../../ui/Tabs';
 import { Band } from '../../ui/Plane';
@@ -19,13 +20,15 @@ export const SHOP: [string, G][] = [
 /** Khởi động: cùng trung bình, khác độ phân tán. */
 export function ShopLab() {
   const [k, setK] = useState(0), [name, g] = SHOP[k], r = gRange(g);
+  const solved = useSolved();
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Bạn đặt cơm trưa và cần nhận trước giờ vào làm. Hai cửa hàng có thời gian giao trung bình gần như nhau. Nên chọn cửa hàng nào?</p>
     <Tabs items={SHOP.map(s => s[0])} k={k} set={setK} />
     <Hist g={g} H={260} ymax={26} ystep={5} marks={[{ x: gMean(g), label: 'x̄', cls: 'mk-a' }]}>
-      <Band from={r.lo} to={r.hi} cls="bd bd-y" />
+      {solved && <Band from={r.lo} to={r.hi} cls="bd bd-y" />}
     </Hist>
-    <p className="fig-eq ok"><span>{name}: trung bình khoảng <M t={tex(gMean(g), 1)} /> phút, nhưng thời gian giao trải từ <M t={`${r.lo}`} /> đến <M t={`${r.hi}`} /> phút. {k === 0 ? 'Các đơn dồn quanh giữa: dễ đoán.' : 'Các đơn trải rộng: có hôm rất trễ.'}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Hai cửa hàng có thời gian giao trung bình gần như nhau. Nhìn hai biểu đồ, em chọn cửa hàng nào? Có con số nào cho thấy cửa hàng nào thất thường hơn không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>{name}: trung bình khoảng <M t={tex(gMean(g), 1)} /> phút, nhưng thời gian giao trải từ <M t={`${r.lo}`} /> đến <M t={`${r.hi}`} /> phút. {k === 0 ? 'Các đơn dồn quanh giữa: dễ đoán.' : 'Các đơn trải rộng: có hôm rất trễ.'}</span></p></Sol>
   </div>;
 }
 

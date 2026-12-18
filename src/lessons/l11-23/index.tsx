@@ -39,7 +39,7 @@ function gen(): DrillQ {
 export default function L11_23({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: dựng cột cờ cho thẳng', el: <>
-      <p>Muốn cột cờ đứng thẳng, người ta không cần đo góc với mọi đường trên sân. Chỉ cần kiểm tra hai hướng. Hãy thử: chỉnh độ nghiêng của cột cho tới khi nó vuông góc với cả <M t="a" /> và <M t="b" />, rồi nhìn góc với <M t="c" />.</p>
+      <p>Dựng cột cờ thì phải đứng thật thẳng. Nhưng trên sân có vô số đường, chẳng lẽ phải đo góc của cột với từng đường một? Hãy thử chỉnh độ nghiêng của cột và theo dõi góc của nó với ba đường <M t="a" />, <M t="b" />, <M t="c" />.</p>
       <RodLab />
     </> },
     { id: 'khai-niem', t: 'Đường thẳng vuông góc với mặt phẳng', el: <>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -16,14 +17,16 @@ const SH: { a: number; t: string; f: (x: number) => number; note: string }[] = [
 /** Khởi động: sáu dáng đồ thị bậc ba. */
 export function ShapeLab() {
   const [k, setK] = useState(0), S = SH[k];
+  const solved = useSolved();
   return <div className="fig nw">
-    <p style={{ margin: 0 }}>Mọi đồ thị bậc ba <M t="y = ax^3 + bx^2 + cx + d" /> chỉ có sáu dáng. Dấu của <M t="a" /> quyết định hai đầu, số nghiệm của <M t="y'" /> quyết định có cực trị hay không.</p>
+    <p style={{ margin: 0 }}>Mọi đồ thị bậc ba <M t="y = ax^3 + bx^2 + cx + d" /><Sol> chỉ có sáu dáng. Dấu của <M t="a" /> quyết định hai đầu, số nghiệm của <M t="y'" /> quyết định có cực trị hay không.</Sol><Unsol> trông khá khác nhau. Bấm qua từng đồ thị và để ý hai đầu, chỗ có đỉnh, có đáy.</Unsol></p>
     <Tabs items={SH.map(s => <M t={`y = ${s.t}`} />)} k={k} set={setK} />
     <Plane v={{ x0: -3, x1: 3, y0: -4, y1: 4 }} H={300} W={420} step={1} label={1} aria="Dáng đồ thị bậc ba">
       <Curve f={S.f} />
-      <Dot x={0} y={S.f(0)} cls="dt dt-c" label="tâm đối xứng" dx={10} dy={24} />
+      {solved && <Dot x={0} y={S.f(0)} cls="dt dt-c" label="tâm đối xứng" dx={10} dy={24} />}
     </Plane>
-    <p className="fig-eq ok"><span>{S.note.split(/(a [<>] 0|y')/).map((p, i) => (p === "y'" || /^a [<>] 0$/.test(p)) ? <M key={i} t={p} /> : p)} Đồ thị bậc ba luôn có một tâm đối xứng là điểm uốn.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Chỉ nhìn các hệ số, có đoán trước được dáng đồ thị không? Điều gì quyết định đồ thị có hay không có đỉnh và đáy?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>{S.note.split(/(a [<>] 0|y')/).map((p, i) => (p === "y'" || /^a [<>] 0$/.test(p)) ? <M key={i} t={p} /> : p)} Đồ thị bậc ba luôn có một tâm đối xứng là điểm uốn.</span></p></Sol>
   </div>;
 }
 

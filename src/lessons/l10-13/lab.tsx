@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { DotCols, mean, median, quart, modes, sortN, fromCounts, n2, t2, type Mark } from '../../ui/Stat';
@@ -23,8 +24,9 @@ export function Salary() {
         <g className="sc-m mu"><line x1={X(mu)} x2={X(mu)} y1={10} y2={112} /><path d={`M${X(mu)} 112l-7 10h14z`} /><text x={X(mu)} y={142} textAnchor="middle">trung bình</text></g>
         <g className="sc-m me"><path d={`M${X(me) - 7} 4h14l-7 10z`} /><line x1={X(me)} x2={X(me)} y1={10} y2={70} /><text x={X(me)} y={22} textAnchor="start" dx={8}>trung vị</text></g>
       </svg>
-      <p className="fig-eq"><M t={`\\bar x = \\frac{7 + 8 + 8 + 9 + 10 + 11 + ${boss}}{7} \\approx ${t2(mu)}\\qquad M_e = ${t2(me)}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>{mu > 12 ? <>Trung bình đã vượt lương của mọi người thợ, nên không còn "tiêu biểu" cho xưởng nữa. Trung vị thì vẫn đứng yên ở 9.</> : <>Lúc này trung bình và trung vị còn gần nhau.</>}</p>
+      <Unsol><p className="fig-eq"><span>Kéo lương chủ xưởng thật cao. Khi đó con số nào vẫn cho biết đúng "lương thường gặp" của người thợ trong xưởng? Vì sao con số kia lại không?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`\\bar x = \\frac{7 + 8 + 8 + 9 + 10 + 11 + ${boss}}{7} \\approx ${t2(mu)}\\qquad M_e = ${t2(me)}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>{mu > 12 ? <>Trung bình đã vượt lương của mọi người thợ, nên không còn "tiêu biểu" cho xưởng nữa. Trung vị thì vẫn đứng yên ở 9.</> : <>Lúc này trung bình và trung vị còn gần nhau.</>}</p></Sol>
     </div>
   );
 }

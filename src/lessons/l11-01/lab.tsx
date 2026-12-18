@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Dot, Seg, Tag } from '../../ui/Plane';
@@ -25,8 +26,9 @@ export function Wheel() {
         <Dot x={x} y={y} r={8} cls="dt dt-v" label="van" dx={x < 0 ? -12 : 12} anchor={x < 0 ? 'end' : 'start'} />
       </Plane>
       <div className="fig-ctl"><Slider label={<>Góc quay <M t={fmtDeg(d)} /></>} v={d} set={setD} min={-720} max={720} step={15} /></div>
-      <p className="fig-eq"><M t={`${fmtDeg(d)} = ${base}^\\circ ${k < 0 ? '-' : '+'} ${Math.abs(k)}\\cdot 360^\\circ`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Van về đúng chỗ cũ mỗi khi góc quay thay đổi một bội của <M t="360^\circ" />. Góc quay âm nghĩa là quay theo chiều kim đồng hồ.</p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Có bao nhiêu góc quay đưa van về đúng chỗ này? Các góc đó liên hệ với nhau thế nào, và góc âm có nghĩa gì?</p></Unsol>
+      <Sol><p className="fig-eq"><M t={`${fmtDeg(d)} = ${base}^\\circ ${k < 0 ? '-' : '+'} ${Math.abs(k)}\\cdot 360^\\circ`} /></p>
+      <p className="muted" style={{ margin: 0 }}>Van về đúng chỗ cũ mỗi khi góc quay thay đổi một bội của <M t="360^\circ" />. Góc quay âm nghĩa là quay theo chiều kim đồng hồ.</p></Sol>
     </div>
   );
 }

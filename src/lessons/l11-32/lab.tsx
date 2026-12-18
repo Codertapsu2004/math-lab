@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -30,7 +31,8 @@ export function ProductLab() {
       <Slider label={<M t="\Delta u" />} v={du} set={setDu} min={0.05} max={1.5} step={0.05} show={c2(du)} />
       <Slider label={<M t="\Delta v" />} v={dv} set={setDv} min={0.05} max={1} step={0.05} show={c2(dv)} />
     </div>
-    <p className="fig-eq ok"><span>Phần tăng: <M t={`v\\Delta u + u\\Delta v + \\Delta u\\Delta v = ${tx(v * du, 3)} + ${tx(u * dv, 3)} + ${tx(du * dv, 3)}`} />. Mảnh vàng ở góc rất nhỏ khi <M t="\Delta u, \Delta v" /> nhỏ, nên bỏ đi được: <M t="(uv)' = u'v + uv'" />.</span></p>
+    <p className="fig-eq ok"><span>Phần tăng: <M t={`v\\Delta u + u\\Delta v + \\Delta u\\Delta v = ${tx(v * du, 3)} + ${tx(u * dv, 3)} + ${tx(du * dv, 3)}`} />.<Sol> Mảnh vàng ở góc rất nhỏ khi <M t="\Delta u, \Delta v" /> nhỏ, nên bỏ đi được: <M t="(uv)' = u'v + uv'" />.</Sol></span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Phần tăng gồm ba mảnh. Khi <M t="\Delta u, \Delta v" /> rất nhỏ, mảnh nào đáng kể, mảnh nào bỏ qua được? Điều đó cho ta biết gì về đạo hàm của một tích?</p></Unsol>
   </div>;
 }
 

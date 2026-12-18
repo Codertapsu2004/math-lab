@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Drag, Dot, Seg, Tag } from '../../ui/Plane';
@@ -21,7 +22,8 @@ export function Steps() {
         {Array.from({ length: n }, (_, i) => <Arrow key={i} a={add(O, mul(i, a))} b={add(O, mul(i + 1, a))} cls="v1" label={i === 0 ? 'a' : undefined} ly={0.4} />)}
         <Arrow a={[O[0], O[1] - 0.6]} b={add([O[0], O[1] - 0.6], mul(n, a))} cls="vs" label={`${n}a`} ly={-0.5} />
       </Plane>
-      <p className="fig-eq"><M t={`\\underbrace{\\vec a + \\vec a + \\dots + \\vec a}_{${n}} = ${n}\\vec a,\\quad |${n}\\vec a| = ${n}|\\vec a|`} /></p>
+      <Unsol><p className="fig-eq"><span>Mũi tên dưới cùng so với <M t="\vec a" /> thì dài gấp mấy lần, cùng hướng hay ngược hướng? Có cách nào viết gọn tổng <M t="\vec a + \vec a + \dots + \vec a" /> không?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`\\underbrace{\\vec a + \\vec a + \\dots + \\vec a}_{${n}} = ${n}\\vec a,\\quad |${n}\\vec a| = ${n}|\\vec a|`} /></p></Sol>
     </div>
   );
 }

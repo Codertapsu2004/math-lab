@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Curve, Dot, Seg } from '../../ui/Plane';
@@ -9,6 +10,7 @@ const expTex = (t: number) => frac(Math.round(t * 4), 4);
 /* ---------- Khởi động: vi khuẩn nhân đôi ---------- */
 export function Bacteria() {
   const [t, setT] = useState(1.5);
+  const solved = useSolved();
   const N = 2 ** t;
   const v = { x0: -0.6, x1: 6.4, y0: -6, y1: 70 };
   return (
@@ -21,7 +23,8 @@ export function Bacteria() {
         <Dot x={t} y={N} r={8} cls="dt dt-v" />
       </Plane>
       <div className="fig-ctl"><Slider label={<>Thời gian <M t={`t = ${tx(t, 2)}`} /> giờ</>} v={t} set={setT} min={0} max={6} step={0.25} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`2^{${expTex(t)}} \\approx ${tx(N, 3)}`} />{Math.abs(t * 4 - Math.round(t) * 4) > 0.01 && <>. Ví dụ <M t="2^{1{,}5} = 2^{\tfrac32} = \sqrt{2^3} = \sqrt8 \approx 2{,}83" />: sau một giờ rưỡi, số vi khuẩn gấp <M t="\sqrt8" /> lần ban đầu.</>}</span></p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`2^{${expTex(t)}} \\approx ${tx(N, 3)}`} />{solved && Math.abs(t * 4 - Math.round(t) * 4) > 0.01 && <>. Ví dụ <M t="2^{1{,}5} = 2^{\tfrac32} = \sqrt{2^3} = \sqrt8 \approx 2{,}83" />: sau một giờ rưỡi, số vi khuẩn gấp <M t="\sqrt8" /> lần ban đầu.</>}</span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Máy tính cho ra con số, nhưng nhân 2 với chính nó "một lần rưỡi" là làm thế nào? Lũy thừa với số mũ không nguyên có nghĩa gì?</p></Unsol>
     </div>
   );
 }

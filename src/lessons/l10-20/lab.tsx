@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Plane, Drag, Dot, Seg } from '../../ui/Plane';
 import { LineL, type V } from '../../ui/Vec';
@@ -33,8 +34,9 @@ export function House() {
         <Dot x={F[0]} y={F[1]} r={5} label="K" dx={10} dy={18} />
         <Drag x={H[0]} y={H[1]} on={(x, y) => setH([cl(x, -6, 6), cl(y, -4, 4)])} label="H" />
       </Plane>
-      <p className="fig-eq"><M t={`H${P(H[0], H[1])},\\quad HK = \\frac{|${H[0]} - 2\\cdot ${H[1] < 0 ? `(${H[1]})` : H[1]} + 2|}{\\sqrt{1^2 + (-2)^2}} = \\frac{${Math.abs(val(ROAD, H[0], H[1]))}}{\\sqrt5} \\approx ${k2(d)}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>{d < 1e-9 ? 'Nhà nằm ngay trên đường: khoảng cách bằng 0.' : <>Đoạn ngắn nhất <M t="HK" /> luôn <b>vuông góc</b> với con đường. Độ dài của nó là khoảng cách từ <M t="H" /> tới đường thẳng.</>}</p>
+      <Unsol><p className="fig-eq"><span>Đoạn <M t="HK" /> ngắn nhất luôn có đặc điểm gì so với con đường? Nếu chỉ biết tọa độ của <M t="H" /> và phương trình con đường, làm sao tính độ dài <M t="HK" /> mà không cần vẽ?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`H${P(H[0], H[1])},\\quad HK = \\frac{|${H[0]} - 2\\cdot ${H[1] < 0 ? `(${H[1]})` : H[1]} + 2|}{\\sqrt{1^2 + (-2)^2}} = \\frac{${Math.abs(val(ROAD, H[0], H[1]))}}{\\sqrt5} \\approx ${k2(d)}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>{d < 1e-9 ? 'Nhà nằm ngay trên đường: khoảng cách bằng 0.' : <>Đoạn ngắn nhất <M t="HK" /> luôn <b>vuông góc</b> với con đường. Độ dài của nó là khoảng cách từ <M t="H" /> tới đường thẳng.</>}</p></Sol>
     </div>
   );
 }

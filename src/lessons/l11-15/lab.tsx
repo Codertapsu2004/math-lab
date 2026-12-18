@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Plane, Dot, Seg, useSc } from '../../ui/Plane';
@@ -7,6 +8,7 @@ import { tx } from '../../ui/Seq';
 /* ---------- Khởi động: Achilles đuổi rùa ---------- */
 export function Zeno() {
   const [n, setN] = useState(2);
+  const solved = useSolved();
   const W = 600, x0 = 30, sc = 46; // 1 m = 46 px
   const P = (m: number) => x0 + m * sc;
   const ach = (10 * (1 - 0.1 ** n)) / 0.9, gap = 10 * 0.1 ** n, tor = ach + gap;
@@ -18,8 +20,8 @@ export function Zeno() {
         <line x1={x0} x2={P(12)} y1={100} y2={100} stroke="var(--edge)" strokeWidth={2.5} />
         {Array.from({ length: 13 }, (_, m) => <g key={m}><line x1={P(m)} x2={P(m)} y1={94} y2={106} stroke="var(--edge)" strokeWidth={1.5} /><text x={P(m)} y={126} textAnchor="middle" className="pl-n">{m}</text></g>)}
         <text x={P(12)} y={146} textAnchor="end" className="pl-n">mét</text>
-        <line x1={P(100 / 9)} x2={P(100 / 9)} y1={20} y2={100} className="lim-l" />
-        <text x={P(100 / 9) - 6} y={18} textAnchor="end" className="pl-tag" style={{ fontSize: 14 }}>11,11… m</text>
+        {solved && <><line x1={P(100 / 9)} x2={P(100 / 9)} y1={20} y2={100} className="lim-l" />
+        <text x={P(100 / 9) - 6} y={18} textAnchor="end" className="pl-tag" style={{ fontSize: 14 }}>11,11… m</text></>}
         {legs.map(([a, b], i) => <path key={i} d={`M${P(a)} 88 Q${(P(a) + P(b)) / 2} ${88 - Math.max(6, 40 * 0.55 ** i)} ${P(b)} 88`} fill="none" stroke="var(--brand)" strokeWidth={2.2} />)}
         <circle cx={P(ach)} cy={100} r={9} fill="var(--brand)" stroke="var(--edge)" strokeWidth={2} />
         <text x={P(ach)} y={72} textAnchor="middle" className="pl-tag" style={{ fontSize: 13 }}>A</text>
@@ -27,6 +29,7 @@ export function Zeno() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Số lần đuổi <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={8} step={1} /></div>
       <p className="fig-eq ok" style={{ margin: 0 }}><span>Sau {n} lần, Achilles đã chạy <M t={`${n ? Array.from({ length: Math.min(n, 4) }, (_, i) => tx(10 * 0.1 ** i, 4)).join(' + ') + (n > 4 ? ' + \\cdots' : '') : '0'} \\approx ${tx(ach, 6)}\\ \\text{m}`} /> và còn cách rùa <M t={`${tx(gap, 8)}\\ \\text{m}`} />.</span></p>
+      <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Khoảng cách cứ nhỏ dần nhưng chưa bao giờ bằng 0. Vậy cuối cùng Achilles có đuổi kịp rùa không? Nếu có thì ở mét thứ bao nhiêu?</p></Unsol>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -10,6 +11,7 @@ export function FlyLab() {
   const [a, setA] = useState(3), [b, setB] = useState(2), [c, setC] = useState(1.5), [k, setK] = useState(3);
   const O: P3 = [0, 0, 0], P1: P3 = [a, 0, 0], P2: P3 = [a, b, 0], P3p: P3 = [a, b, c];
   const d = Math.hypot(a, b, c);
+  const solved = useSolved();
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Flycam cất cánh từ <M t="O" />: bay về phía đông <M t="a" /> m, rồi về phía bắc <M t="b" /> m, rồi bay thẳng lên <M t="c" /> m. Nếu bay thẳng một mạch thì đi theo vectơ nào?</p>
     <Space c={[2, 1.5, 1]} k={50} H={330} aria="Ba chặng bay">
@@ -27,7 +29,7 @@ export function FlyLab() {
       <Slider label={<M t="b" />} v={b} set={setB} min={1} max={3} step={0.5} show={nf(b) + ' m'} />
       <Slider label={<M t="c" />} v={c} set={setC} min={0.5} max={2.5} step={0.5} show={nf(c) + ' m'} />
     </div>
-    <p className={'fig-eq ' + (k === 3 ? 'ok' : '')}><span>{k === 3 ? <>Vectơ cam là tổng ba vectơ di chuyển, dài <M t={`\\sqrt{a^2 + b^2 + c^2} \\approx ${nt(d)}`} /> m. Cộng vectơ trong không gian giống hệt trong mặt phẳng: nối đuôi nhau.</> : 'Bấm từng chặng để thêm vectơ.'}</span></p>
+    <p className={'fig-eq ' + (k === 3 ? 'ok' : '')}><span>{k === 3 && !solved ? 'Vectơ cam là đường bay thẳng một mạch. Nó dài bao nhiêu mét? Có tính được nó từ a, b, c không?' : k === 3 ? <>Vectơ cam là tổng ba vectơ di chuyển, dài <M t={`\\sqrt{a^2 + b^2 + c^2} \\approx ${nt(d)}`} /> m. Cộng vectơ trong không gian giống hệt trong mặt phẳng: nối đuôi nhau.</> : 'Bấm từng chặng để thêm vectơ.'}</span></p>
   </div>;
 }
 

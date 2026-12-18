@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -11,24 +12,26 @@ const tn = (x: number) => n2(x).replace(',', '{,}');
 /** Khởi động: đoạn ngắn nhất từ một điểm tới mặt phẳng. */
 export function ShortLab() {
   const [x, setX] = useState(1.2), [y, setY] = useState(0.6);
+  const solved = useSolved();
   const S: P3 = [-0.4, -0.2, 1.8], H: P3 = [-0.4, -0.2, 0], Mp: P3 = [x, y, 0];
   const d = len(sub(S, Mp)), at = len(sub(Mp, H)) < 0.05;
   return <div className="fig nw">
     <Space c={[0, 0, 0.6]} k={74} H={340} aria="Khoảng cách từ điểm tới mặt phẳng">
       <Plane3 o={[0, 0, 0]} u={[2.6, 0, 0]} v={[0, 2, 0]} label="(P)" />
-      <Line3 a={S} b={H} cls="e3 g3" />
+      {solved && <Line3 a={S} b={H} cls="e3 g3" />}
       {!at && <Line3 a={S} b={Mp} cls="e3 a3" />}
-      {!at && <Line3 a={H} b={Mp} cls="e3 x3" dash />}
-      <Right3 o={H} a={S} b={at ? [1, 0, 0] : Mp} s={0.18} />
+      {solved && !at && <Line3 a={H} b={Mp} cls="e3 x3" dash />}
+      {(solved || at) && <Right3 o={H} a={S} b={at ? [1, 0, 0] : Mp} s={0.18} />}
       <Pt3 p={S} label="S" dx={-8} dy={-6} anchor="end" />
-      <Pt3 p={H} label="H" cls="pt3 ok" dx={-10} dy={16} anchor="end" />
+      {solved && <Pt3 p={H} label="H" cls="pt3 ok" dx={-10} dy={16} anchor="end" />}
       {!at && <Pt3 p={Mp} label="M" cls="pt3 on" dx={8} dy={18} />}
     </Space>
     <div className="fig-ctl">
       <Slider label={<>Hoành độ của <M t="M" /></>} v={x} set={setX} min={-2} max={2} step={0.2} show={n2(x)} />
       <Slider label={<>Tung độ của <M t="M" /></>} v={y} set={setY} min={-1.6} max={1.6} step={0.2} show={n2(y)} />
     </div>
-    <p className={'fig-eq' + (at ? ' ok' : '')}><span><M t={`SM \\approx ${tn(d)}`} />, còn <M t="SH = 1{,}80" />. {at ? 'M trùng H: đoạn ngắn nhất, đó là khoảng cách từ S tới (P).' : 'Đường xiên luôn dài hơn đường vuông góc. Đưa M về H.'}</span></p>
+    <Unsol><p className={'fig-eq' + (at ? ' ok' : ' no')} style={{ margin: 0 }}><span><M t={`SM \\approx ${tn(d)}`} />. {at ? 'Ngắn nhất rồi! Vì sao lại đúng là chỗ này?' : 'Kéo M đi khắp mặt sân: đặt M ở đâu thì đoạn SM ngắn nhất?'}</span></p></Unsol>
+    <Sol><p className={'fig-eq' + (at ? ' ok' : '')}><span><M t={`SM \\approx ${tn(d)}`} />, còn <M t="SH = 1{,}80" />. {at ? 'M trùng H: đoạn ngắn nhất, đó là khoảng cách từ S tới (P).' : 'Đường xiên luôn dài hơn đường vuông góc. Đưa M về H.'}</span></p></Sol>
   </div>;
 }
 

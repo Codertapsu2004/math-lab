@@ -1,3 +1,4 @@
+import { Sol } from '../../ui/Open';
 import { Box } from '../../ui/Lesson';
 import { M } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -58,7 +59,7 @@ function gen(): DrillQ {
 export default function L11_24({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: bóng nắng giữa trưa', el: <>
-      <p>Giữa trưa, nắng chiếu gần như thẳng đứng. Bóng của một cây gậy nghiêng là hình chiếu vuông góc của nó lên mặt đất. Gậy càng nghiêng thì bóng càng dài.</p>
+      <p>Giữa trưa, nắng chiếu gần như thẳng đứng. Cắm một cây gậy nghiêng xuống đất rồi nhìn bóng của nó.<Sol> Bóng là hình chiếu vuông góc của gậy lên mặt đất.</Sol></p>
       <SunLab />
     </> },
     { id: 'khai-niem', t: 'Phép chiếu vuông góc và góc với mặt phẳng', el: <>

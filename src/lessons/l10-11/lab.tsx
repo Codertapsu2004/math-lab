@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Plane, Drag, Seg, Dot } from '../../ui/Plane';
@@ -24,8 +25,9 @@ export function Work() {
         <Arrow a={O} b={[O[0] + d, O[1]]} cls="v3" label="d = 4 m" ly={-0.45} />
         <Arrow a={O} b={[O[0] + f[0], O[1] + f[1]]} cls="v1" label="F = 50 N" lx={f[0] > 0 ? 1.6 : -1.6} ly={0.75} />
       </Plane>
-      <p className="fig-eq"><M t={`A = |\\vec F|\\cdot|\\vec d|\\cdot\\cos\\alpha = 50\\cdot 4\\cdot\\cos ${a}^\\circ = ${n(W)}\\ \\text{J}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>{a < 90 ? 'Góc nhọn: lực giúp thùng chạy, công dương.' : a === 90 ? 'Kéo thẳng đứng: không làm thùng trượt, công bằng 0.' : 'Góc tù: lực cản chuyển động, công âm.'} Con số <M t="|\vec F||\vec d|\cos\alpha" /> chính là <b>tích vô hướng</b> của hai vectơ.</p>
+      <Unsol><p className="fig-eq"><span>Đổi góc <M t="\alpha" /> từ 0° đến 180°. Lúc nào lực kéo giúp thùng chạy nhiều nhất? Có lúc nào lực không giúp gì, thậm chí cản thùng lại không? Công khi đó tính thế nào?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`A = |\\vec F|\\cdot|\\vec d|\\cdot\\cos\\alpha = 50\\cdot 4\\cdot\\cos ${a}^\\circ = ${n(W)}\\ \\text{J}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>{a < 90 ? 'Góc nhọn: lực giúp thùng chạy, công dương.' : a === 90 ? 'Kéo thẳng đứng: không làm thùng trượt, công bằng 0.' : 'Góc tù: lực cản chuyển động, công âm.'} Con số <M t="|\vec F||\vec d|\cos\alpha" /> chính là <b>tích vô hướng</b> của hai vectơ.</p></Sol>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { C } from '../l10-24/lab';
@@ -17,8 +18,9 @@ export function Square() {
         <Slider label={<M t={`a = ${a}`} />} v={a} set={setA} min={1} max={5} step={1} />
         <Slider label={<M t={`b = ${b}`} />} v={b} set={setB} min={1} max={5} step={1} />
       </div>
-      <p className="fig-eq"><M t={`(${a} + ${b})^2 = ${(a + b) ** 2} = ${a * a} + 2\\cdot ${a * b} + ${b * b} = a^2 + 2ab + b^2`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Hai ô <M t="ab" /> giống hệt nhau, đó là lí do có hệ số 2. Với lũy thừa bậc cao hơn, các hệ số đến từ đâu?</p>
+      <Unsol><p className="fig-eq"><span>Diện tích cả mảnh vườn bằng tổng diện tích bốn ô. Vậy <M t="(a + b)^2" /> viết thành tổng như thế nào? Còn <M t="(a + b)^4" />, <M t="(a + b)^5" /> thì sao, các hệ số đến từ đâu?</span></p></Unsol>
+      <Sol><p className="fig-eq ok"><M t={`(${a} + ${b})^2 = ${(a + b) ** 2} = ${a * a} + 2\\cdot ${a * b} + ${b * b} = a^2 + 2ab + b^2`} /></p>
+      <p className="muted" style={{ margin: 0 }}>Hai ô <M t="ab" /> giống hệt nhau, đó là lí do có hệ số 2. Với lũy thừa bậc cao hơn, các hệ số đến từ tam giác Pascal và công thức nhị thức Newton.</p></Sol>
     </div>
   );
 }

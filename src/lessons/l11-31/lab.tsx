@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider, Toggle } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -9,7 +10,7 @@ const HS = [1, 0.5, 0.2, 0.1, 0.01, 0.001];
 
 /** Khởi động: vận tốc tức thời của hòn bi rơi. */
 export function FallLab() {
-  const [k, setK] = useState(0), t0 = 2, h = HS[k];
+  const [k, setK] = useState(0), t0 = 2, h = HS[k], solved = useSolved();
   const s = (t: number) => 4.9 * t * t, v = (s(t0 + h) - s(t0)) / h;
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Hòn bi rơi tự do, quãng đường sau <M t="t" /> giây là <M t="s = 4{,}9t^2" /> mét. Vận tốc đúng lúc <M t="t = 2" /> là bao nhiêu? Ta đo vận tốc trung bình trong khoảng <M t="[2;\ 2 + h]" /> với <M t="h" /> nhỏ dần.</p>
@@ -21,7 +22,7 @@ export function FallLab() {
       <Dot x={t0 + h} y={s(t0 + h)} cls="dt dt-c" />
     </Plane>
     <div className="fig-ctl"><Slider label={<>Khoảng thời gian <M t="h" /></>} v={k} set={setK} min={0} max={HS.length - 1} step={1} show={String(h).replace('.', ',') + ' s'} /></div>
-    <p className={'fig-eq ' + (k >= 4 ? 'ok' : '')}><span>Vận tốc trung bình: <M t={`\\tfrac{s(2 + h) - s(2)}{h} = ${tx(v, 4)}`} /> m/s. {k >= 4 ? <>Khi <M t="h\to 0" />, giá trị này dần tới <b>19,6 m/s</b>: đó là vận tốc tức thời, chính là đạo hàm <M t="s'(2)" />.</> : 'Thu nhỏ h để xem con số tiến về đâu.'}</span></p>
+    <p className={'fig-eq ' + (k >= 4 ? 'ok' : '')}><span>Vận tốc trung bình: <M t={`\\tfrac{s(2 + h) - s(2)}{h} = ${tx(v, 4)}`} /> m/s. {k >= 4 && !solved ? 'Con số đang tiến về đâu? Nó cho biết điều gì về hòn bi đúng lúc t = 2?' : k >= 4 ? <>Khi <M t="h\to 0" />, giá trị này dần tới <b>19,6 m/s</b>: đó là vận tốc tức thời, chính là đạo hàm <M t="s'(2)" />.</> : 'Thu nhỏ h để xem con số tiến về đâu.'}</span></p>
   </div>;
 }
 

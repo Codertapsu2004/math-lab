@@ -1,3 +1,4 @@
+import { Sol } from '../../ui/Open';
 import { Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -27,9 +28,9 @@ export default function L10_03({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: đi chợ với 200 nghìn', el: <>
       <Budget />
-      <Reveal q="Điều gì đang xảy ra?">
+      <Sol><Reveal q="Điều gì đang xảy ra?">
         <p>Mỗi cách mua là một cặp số <M t="(x;\,y)" />. Cách mua đủ tiền khi <M t="20x + 40y \le 200" />. Các cặp như vậy lấp đầy một <b>vùng</b> trên mặt phẳng, chứ không chỉ một điểm. Bài này học cách vẽ vùng đó.</p>
-      </Reveal>
+      </Reveal></Sol>
     </> },
     { id: 'khai-niem', t: 'Bất phương trình bậc nhất hai ẩn', el: <>
       <Box k="key" t="Định nghĩa">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Tabs } from '../../ui/Tabs';
@@ -8,6 +9,7 @@ import { nf, nt } from '../../ui/Fn';
 /** Khởi động: biết vận tốc, tìm quãng đường. */
 export function DriveLab() {
   const [t, setT] = useState(3);
+  const solved = useSolved();
   const v = (x: number) => 2 * x, s = (x: number) => x * x;
   const pts: [number, number][] = [[0, 0], ...Array.from({ length: 41 }, (_, i) => [(t * i) / 40, v((t * i) / 40)] as [number, number]), [t, 0]];
   return <div className="fig nw">
@@ -18,13 +20,14 @@ export function DriveLab() {
         <Curve f={v} from={0} to={5} cls="cv-2" />
         <Dot x={t} y={v(t)} cls="dt dt-c" label={`v = ${nf(v(t), 1)}`} />
       </Plane>
-      <Plane v={{ x0: -0.6, x1: 5.5, y0: -2, y1: 27 }} H={260} W={300} step={1} ystep={5} aria="Quãng đường theo thời gian">
+      {solved && <Plane v={{ x0: -0.6, x1: 5.5, y0: -2, y1: 27 }} H={260} W={300} step={1} ystep={5} aria="Quãng đường theo thời gian">
         <Curve f={s} from={0} to={5} />
         <Dot x={t} y={s(t)} cls="dt dt-v" label={`s = ${nf(s(t), 1)}`} dx={-12} anchor="end" />
-      </Plane>
+      </Plane>}
     </div>
     <div className="fig-ctl"><Slider label={<>Thời điểm <M t="t" /></>} v={t} set={setT} min={0.5} max={5} step={0.1} show={nf(t, 1) + ' s'} /></div>
-    <p className="fig-eq ok"><span>Quãng đường <M t={`s(t) = t^2 = ${nt(s(t), 2)}`} /> m, đúng bằng diện tích tam giác xanh. Và <M t="s'(t) = 2t = v(t)" />: ta cần một hàm có đạo hàm là <M t="v" />. Hàm như thế gọi là nguyên hàm.</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Đồng hồ chỉ <M t={`v = ${nf(v(t), 1)}`} /> m/s. Sau {nf(t, 1)} giây xe đã đi được bao xa? Phần tô màu dưới đồ thị vận tốc có liên quan gì không?</p></Unsol>
+    <Sol><p className="fig-eq ok"><span>Quãng đường <M t={`s(t) = t^2 = ${nt(s(t), 2)}`} /> m, đúng bằng diện tích tam giác xanh. Và <M t="s'(t) = 2t = v(t)" />: ta cần một hàm có đạo hàm là <M t="v" />. Hàm như thế gọi là nguyên hàm.</span></p></Sol>
   </div>;
 }
 

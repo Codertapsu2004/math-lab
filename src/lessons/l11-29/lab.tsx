@@ -1,4 +1,5 @@
 import { useState, Fragment } from 'react';
+import { Sol, Unsol } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Slider } from '../../ui/Slider';
 import { Venn } from '../../ui/Venn';
@@ -9,17 +10,21 @@ const n3 = (x: number) => x.toFixed(3).replace('.', '{,}');
 /** Khởi động: đếm học sinh thích bóng đá hoặc âm nhạc. */
 export function CountLab() {
   const N = 40;
-  const [a, setA] = useState(22), [b, setB] = useState(18), [c, setC] = useState(8);
-  const cc = Math.min(c, a, b), u = a + b - cc, ok = u <= N;
+  const [a, setA0] = useState(22), [b, setB0] = useState(18), [cc, setC0] = useState(8);
+  const setA = (v: number) => { setA0(v); setC0(x => Math.min(x, v, b)); };
+  const setB = (v: number) => { setB0(v); setC0(x => Math.min(x, v, a)); };
+  const setC = (v: number) => setC0(Math.min(v, a, b));
+  const u = a + b - cc, ok = u <= N;
   return <div className="fig nw">
     <p style={{ margin: 0 }}>Lớp có {N} học sinh. <M t="A" />: thích bóng đá; <M t="B" />: thích âm nhạc.</p>
     <Venn r="AuB" d={cc === 0 ? 200 : 140 - Math.min(60, cc * 3)} nums={[`${a - cc}`, `${cc}`, `${b - cc}`, ok ? `${N - u}` : '?']} aria="Biểu đồ Ven số học sinh" />
     <div className="fig-ctl">
       <Slider label="Thích bóng đá" v={a} set={setA} min={0} max={30} step={1} show={a} />
       <Slider label="Thích âm nhạc" v={b} set={setB} min={0} max={30} step={1} show={b} />
-      <Slider label="Thích cả hai" v={c} set={setC} min={0} max={20} step={1} show={cc} />
+      <Slider label="Thích cả hai" v={cc} set={setC} min={0} max={20} step={1} show={cc} />
     </div>
-    <p className={'fig-eq ' + (ok ? 'ok' : 'no')}><span>{ok ? <>Cộng {a} và {b} thì {cc} bạn thích cả hai bị đếm hai lần. Số bạn thích ít nhất một môn: <M t={`${a} + ${b} - ${cc} = ${u}`} />, nên <M t={`P(A\\cup B) = \\tfrac{${u}}{${N}}`} />.</> : <>Tổng vượt quá {N} học sinh, hãy tăng số bạn thích cả hai.</>}</span></p>
+    <Unsol><p className="fig-eq no" style={{ margin: 0 }}>{ok ? <>Có bao nhiêu bạn thích ít nhất một môn? Lấy {a} + {b} có đúng không? Chọn ngẫu nhiên một bạn, khả năng bạn ấy thích ít nhất một môn là bao nhiêu?</> : <>Tổng vượt quá {N} học sinh, hãy tăng số bạn thích cả hai.</>}</p></Unsol>
+    <Sol><p className={'fig-eq ' + (ok ? 'ok' : 'no')}><span>{ok ? <>Cộng {a} và {b} thì {cc} bạn thích cả hai bị đếm hai lần. Số bạn thích ít nhất một môn: <M t={`${a} + ${b} - ${cc} = ${u}`} />, nên <M t={`P(A\\cup B) = \\tfrac{${u}}{${N}}`} />.</> : <>Tổng vượt quá {N} học sinh, hãy tăng số bạn thích cả hai.</>}</span></p></Sol>
   </div>;
 }
 

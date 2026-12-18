@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Sol, Unsol, useSolved } from '../../ui/Open';
 import { M } from '../../ui/M';
 import { Toggle } from '../../ui/Slider';
 import { num } from '../../lib/fmt';
@@ -10,6 +11,7 @@ const tx = (v: number, d = 6) => num(+v.toFixed(d), d).replace('−', '-').repla
 export function Ruler() {
   const [L, setL] = useState(12.37), [mm, setMm] = useState(false), [show, setShow] = useState(false);
   const pad = 26, X = (c: number) => pad + (c / 15) * (W - 2 * pad), H = 170;
+  const solved = useSolved();
   const st = mm ? 0.1 : 1, read = Math.round(L / st) * st, d = st / 2;
   const tk: number[] = []; for (let c = 0; c <= 15 + 1e-9; c += mm ? 0.1 : 0.5) tk.push(+c.toFixed(1));
   return (
@@ -18,20 +20,21 @@ export function Ruler() {
       <div className="fig-btns">
         <Toggle on={!mm} set={() => setMm(false)}>Thước chia cm</Toggle>
         <Toggle on={mm} set={() => setMm(true)}>Thước chia mm</Toggle>
-        <Toggle on={show} set={setShow}>Hiện độ dài thật</Toggle>
+        <Sol><Toggle on={show} set={setShow}>Hiện độ dài thật</Toggle></Sol>
         <button type="button" className="tg" onClick={() => { setL(+(6 + Math.random() * 8).toFixed(3)); setShow(false); }}>Đo vật khác</button>
       </div>
       <svg className="sc" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Thước đo bút chì">
         <rect width={W} height={H} rx="10" className="pl-bg" />
         <rect x={X(0)} y={22} width={X(L) - X(0)} height={30} rx="6" className="ruler-bar" />
         <path d={`M${X(L)} 22l26 15l-26 15z`} className="ruler-bar" />
-        <line x1={X(read - d)} x2={X(read + d)} y1={66} y2={66} className="ruler-iv" />
+        {solved && <line x1={X(read - d)} x2={X(read + d)} y1={66} y2={66} className="ruler-iv" />}
         <rect x={pad - 10} y={78} width={W - 2 * pad + 20} height={64} rx="6" className="ruler-body" />
         {tk.map(c => { const big = Math.abs(c - Math.round(c)) < 1e-9, half = Math.abs(c * 2 - Math.round(c * 2)) < 1e-9;
           return <g key={c}><line x1={X(c)} x2={X(c)} y1={78} y2={78 + (big ? 26 : half ? 18 : 10)} className={'ruler-tk' + (big ? ' big' : '')} />{big && <text x={X(c)} y={128} className="ruler-t" textAnchor="middle">{c}</text>}</g>; })}
       </svg>
-      <p className="fig-eq"><M t={`\\text{Đọc được } a = ${tx(read, 1)}\\ \\text{cm},\\quad \\bar a \\in [${tx(read - d, 2)};\\,${tx(read + d, 2)}],\\quad d = ${tx(d, 2)}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>Vạch xanh là khoảng chắc chắn chứa độ dài thật <M t="\bar a" />.{show && <> Độ dài thật là <M t={`${tx(L, 3)}`} /> cm, sai số tuyệt đối <M t={`\\Delta_a = |\\bar a - a| = ${tx(Math.abs(L - read), 3)}`} />, không vượt quá <M t={`d = ${tx(d, 2)}`} />.</>}</p>
+      <Unsol><p className="fig-eq"><span>Đọc được khoảng <b>{tx(read, 1).replace('{,}', ',')} cm</b>. Độ dài thật của bút có đúng bằng số này không? Nó có thể nằm trong khoảng nào, và em có thể sai nhiều nhất bao nhiêu?</span></p></Unsol>
+      <Sol><p className="fig-eq"><M t={`\\text{Đọc được } a = ${tx(read, 1)}\\ \\text{cm},\\quad \\bar a \\in [${tx(read - d, 2)};\\,${tx(read + d, 2)}],\\quad d = ${tx(d, 2)}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>Vạch xanh là khoảng chắc chắn chứa độ dài thật <M t="\bar a" />.{show && <> Độ dài thật là <M t={`${tx(L, 3)}`} /> cm, sai số tuyệt đối <M t={`\\Delta_a = |\\bar a - a| = ${tx(Math.abs(L - read), 3)}`} />, không vượt quá <M t={`d = ${tx(d, 2)}`} />.</>}</p></Sol>
     </div>
   );
 }
