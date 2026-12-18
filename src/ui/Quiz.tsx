@@ -1,0 +1,74 @@
+import { useEffect, useMemo, useState } from 'react';
+import { M } from './M';
+
+export type Q = { q: string; opts: string[]; ans: number; sol: string };
+
+/** Xáo thứ tự các lựa chọn mỗi lần mở trang, để đáp án không dồn vào một chữ cái. */
+function shuffle(q: Q): Q {
+  const idx = q.opts.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return { ...q, opts: idx.map(i => q.opts[i]), ans: idx.indexOf(q.ans) };
+}
+
+/** Câu hỏi có công thức viết trong \( \). */
+export function Rich({ s }: { s: string }) {
+  const parts = s.split(/\\\(|\\\)/);
+  return <>{parts.map((p, i) => i % 2 ? <M key={i} t={p} /> : <span key={i}>{p}</span>)}</>;
+}
+
+/** Bài kiểm tra trắc nghiệm có đồng hồ, tự chấm, có lời giải. raw: đề gốc, store: khóa lưu điểm cao nhất. */
+export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: number }) {
+  const QS = useMemo(() => raw.map(shuffle), [raw]);
+  const N = QS.length;
+  const [on, setOn] = useState(false);
+  const [left, setLeft] = useState(min * 60);
+  const [pick, setPick] = useState<(number | null)[]>(QS.map(() => null));
+  const [done, setDone] = useState(false);
+  const [best, setBest] = useState(() => { try { return +(localStorage.getItem(store) || -1); } catch { return -1; } });
+  useEffect(() => {
+    if (!on || done) return;
+    const t = setInterval(() => setLeft(l => { if (l <= 1) { setDone(true); return 0; } return l - 1; }), 1000);
+    return () => clearInterval(t);
+  }, [on, done]);
+  const right = pick.filter((p, i) => p === QS[i].ans).length;
+  const score = Math.round((right * 100) / N) / 10;
+  useEffect(() => {
+    if (done && score > best) { setBest(score); try { localStorage.setItem(store, String(score)); } catch { /* trình duyệt chặn bộ nhớ */ } }
+  }, [done]);
+  const restart = () => { setPick(QS.map(() => null)); setDone(false); setLeft(min * 60); setOn(true); };
+  const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
+  const sc = String(score).replace('.', ',');
+  if (!on) return (
+    <div className="quiz-start card">
+      <b>Kiểm tra {min} phút · {N} câu trắc nghiệm · thang điểm 10</b>
+      <p className="muted">Đồng hồ bắt đầu chạy khi bạn bấm nút. Hết giờ, bài tự nộp. Sau khi nộp có lời giải từng câu.{best >= 0 && <> Điểm cao nhất của bạn: <b>{String(best).replace('.', ',')}/10</b>.</>}</p>
+      <button type="button" className="btn btn-p" onClick={() => setOn(true)}>Bắt đầu làm bài</button>
+    </div>
+  );
+  return (
+    <div className="quiz">
+      <div className={'quiz-bar' + (done ? ' done' : left < 120 ? ' low' : '')}>
+        {done ? <b>Điểm: {sc}/10</b> : <b className="num">⏱ {mm}:{ss}</b>}
+        <span>Đã chọn {pick.filter(p => p !== null).length}/{N}</span>
+        {done ? <button type="button" className="tg on" onClick={restart}>Làm lại</button> : <button type="button" className="tg on" onClick={() => setDone(true)}>Nộp bài</button>}
+      </div>
+      <ol className="qz">
+        {QS.map((q, i) => (
+          <li key={i} className={done ? (pick[i] === q.ans ? 'ok' : 'no') : ''}>
+            <p className="qz-q"><b>Câu {i + 1}.</b> <Rich s={q.q} /></p>
+            <div className="qz-o">
+              {q.opts.map((o, j) => (
+                <button key={j} type="button" disabled={done}
+                  className={(pick[i] === j ? 'sel ' : '') + (done && j === q.ans ? 'right' : '')}
+                  onClick={() => setPick(pick.map((p, k) => k === i ? j : p))}>
+                  <b>{'ABCD'[j]}.</b> <M t={o} />
+                </button>
+              ))}
+            </div>
+            {done && <p className="qz-s"><b>{pick[i] === q.ans ? 'Đúng.' : `Đáp án ${'ABCD'[q.ans]}.`}</b> <M t={q.sol} /></p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
