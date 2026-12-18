@@ -366,3 +366,5 @@
 .hl-y{stroke:var(--sun);stroke-width:3.5}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:12px;align-items:center}
 @media (max-width:720px){.two{grid-template-columns:1fr}}
+.bar-a{fill:color-mix(in oklab,var(--brand) 55%,transparent);stroke:var(--edge);stroke-width:1.5}
+.bar-b{fill:color-mix(in oklab,var(--ok) 45%,transparent);stroke:var(--edge);stroke-width:1.5;stroke-dasharray:4 3}
