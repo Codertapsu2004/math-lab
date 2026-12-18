@@ -7,7 +7,7 @@ const Ctx = createContext<{ s: Sc; svg: React.RefObject<SVGSVGElement | null> } 
 export const useSc = () => useContext(Ctx)!.s;
 
 /** Mặt phẳng tọa độ: lưới giấy kẻ ô, trục Ox, Oy, số trên trục. */
-export function Plane(p: { v: View; W?: number; step?: number; label?: number; children?: React.ReactNode; className?: string; aria?: string; noNums?: boolean; H?: number; ystep?: number; ylabel?: number }) {
+export function Plane(p: { v: View; W?: number; step?: number; label?: number; children?: React.ReactNode; className?: string; aria?: string; noNums?: boolean; bare?: boolean; H?: number; ystep?: number; ylabel?: number }) {
   const { v } = p;
   const W = p.W ?? 600;
   const H = p.H ?? Math.round((W * (v.y1 - v.y0)) / (v.x1 - v.x0));
@@ -31,6 +31,7 @@ export function Plane(p: { v: View; W?: number; step?: number; label?: number; c
         <marker id={clip + 'a'} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className="pl-ah" /></marker></defs>
       <rect width={W} height={H} rx="10" className="pl-bg" />
       <g clipPath={`url(#${clip})`}>
+        {!p.bare && <>
         {xs.map(x => <line key={'gx' + x} x1={s.X(x)} x2={s.X(x)} y1={0} y2={H} className={isLb(x) ? 'pl-g2' : 'pl-g'} />)}
         {ys.map(y => <line key={'gy' + y} y1={s.Y(y)} y2={s.Y(y)} x1={0} x2={W} className={isLy(y) ? 'pl-g2' : 'pl-g'} />)}
         <line x1={0} x2={W - 2} y1={oy} y2={oy} className="pl-ax" markerEnd={`url(#${clip}a)`} />
@@ -40,6 +41,7 @@ export function Plane(p: { v: View; W?: number; step?: number; label?: number; c
         <text x={ox - 6} y={oy + 16} className="pl-n" textAnchor="end">O</text>
         {!p.noNums && xs.filter(x => isLb(x) && s.X(x) > 14 && s.X(x) < W - 14).map(x => <text key={'nx' + x} x={s.X(x)} y={Math.min(H - 4, Math.max(14, oy + 17))} className="pl-n" textAnchor="middle">{num(x)}</text>)}
         {!p.noNums && ys.filter(y => isLy(y) && s.Y(y) > 14 && s.Y(y) < H - 8).map(y => <text key={'ny' + y} x={Math.min(W - 4, Math.max(18, ox - 7))} y={s.Y(y) + 4} className="pl-n" textAnchor="end">{num(y)}</text>)}
+        </>}
         <Ctx.Provider value={{ s, svg }}>{p.children}</Ctx.Provider>
       </g>
       <rect width={W} height={H} rx="10" className="pl-fr" />
