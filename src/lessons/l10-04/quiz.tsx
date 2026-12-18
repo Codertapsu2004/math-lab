@@ -1,0 +1,16 @@
+import { Quiz, type Q } from '../../ui/Quiz';
+/** Đề kiểm tra 15 phút, mỗi câu 1 điểm. Đáp án đã soát lại từng câu. */
+const RAW: Q[] = [
+  { q: 'Hệ nào là hệ bất phương trình bậc nhất hai ẩn?', opts: ['\\begin{cases} x + y \\le 2 \\\\ x - 3y > 1 \\end{cases}', '\\begin{cases} x^2 + y \\le 2 \\\\ x > 1 \\end{cases}', '\\begin{cases} xy \\le 2 \\\\ y > 0 \\end{cases}', '\\begin{cases} x + y^2 \\le 2 \\\\ y > 0 \\end{cases}'], ans: 0, sol: '\\text{Mỗi bất phương trình trong hệ phải là bậc nhất hai ẩn.}' },
+  { q: 'Điểm nào thuộc miền nghiệm của hệ \\(\\begin{cases} x + y \\le 4 \\\\ x - y \\ge 0 \\end{cases}\\)?', opts: ['(1;\\,2)', '(3;\\,2)', '(2;\\,1)', '(0;\\,1)'], ans: 2, sol: '(2;1): 3 \\le 4,\\ 1 \\ge 0.\\ (1;2) \\text{ và } (0;1) \\text{ sai bpt 2, } (3;2) \\text{ sai bpt 1.}' },
+  { q: 'Điểm \\(O(0;\\,0)\\) thuộc miền nghiệm của hệ nào?', opts: ['\\begin{cases} x + y > 1 \\\\ x \\ge 0 \\end{cases}', '\\begin{cases} 2x - y \\le 3 \\\\ x + 4y < 5 \\end{cases}', '\\begin{cases} x - y \\ge 1 \\\\ y \\le 2 \\end{cases}', '\\begin{cases} x + y \\ge 2 \\\\ y \\ge 0 \\end{cases}'], ans: 1, sol: '0 \\le 3 \\text{ và } 0 < 5 \\text{ đều đúng.}' },
+  { q: 'Miền nghiệm của hệ \\(\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 3 \\end{cases}\\) là', opts: ['\\text{một tam giác}', '\\text{một tứ giác}', '\\text{một nửa mặt phẳng}', '\\text{một đường thẳng}'], ans: 0, sol: '\\text{Tam giác với các đỉnh } (0;0),\\ (3;0),\\ (0;3).' },
+  { q: 'Diện tích miền nghiệm của hệ ở câu 4 là', opts: ['9', '4{,}5', '3', '6'], ans: 1, sol: '\\tfrac12 \\cdot 3 \\cdot 3 = 4{,}5.' },
+  { q: 'Giá trị lớn nhất của \\(F = 2x + y\\) trên miền nghiệm của hệ ở câu 4 là', opts: ['3', '6', '9', '4'], ans: 1, sol: 'F(0;0) = 0,\\ F(3;0) = 6,\\ F(0;3) = 3.\\ \\max F = 6.' },
+  { q: 'Miền nghiệm của hệ \\(\\begin{cases} x + 2y \\le 6 \\\\ x \\ge 0 \\\\ y \\ge 0 \\\\ x \\le 4 \\end{cases}\\) có các đỉnh là', opts: ['(0;0),\\ (4;0),\\ (4;1),\\ (0;3)', '(0;0),\\ (6;0),\\ (0;3)', '(0;0),\\ (4;0),\\ (0;3)', '(0;0),\\ (4;0),\\ (4;2),\\ (0;3)'], ans: 0, sol: 'x = 4 \\text{ cắt } x + 2y = 6 \\text{ tại } (4;\\,1).' },
+  { q: 'Với miền ở câu 7, giá trị nhỏ nhất của \\(F = x - y\\) là', opts: ['-3', '0', '3', '4'], ans: 0, sol: 'F: 0,\\ 4,\\ 3,\\ -3 \\text{ tại bốn đỉnh; nhỏ nhất } -3 \\text{ tại } (0;3).' },
+  { q: 'Một gia đình nuôi \\(x\\) con gà và \\(y\\) con vịt, chuồng chứa tối đa 30 con và số gà không ít hơn số vịt. Hệ nào mô tả?', opts: ['\\begin{cases} x + y \\le 30 \\\\ x \\ge y \\\\ x, y \\ge 0 \\end{cases}', '\\begin{cases} x + y \\ge 30 \\\\ x \\ge y \\end{cases}', '\\begin{cases} x + y \\le 30 \\\\ x \\le y \\\\ x, y \\ge 0 \\end{cases}', '\\begin{cases} x + y < 30 \\\\ x > y \\end{cases}'], ans: 0, sol: '\\text{"tối đa" là } \\le,\\ \\text{"không ít hơn" là } \\ge.' },
+  { q: 'Bán một bàn lãi 3 triệu, một ghế lãi 2 triệu, với ràng buộc \\(2x + y \\le 8,\\ x + 2y \\le 7,\\ x, y \\ge 0\\). Lãi lớn nhất là', opts: ['12 \\text{ triệu}', '13 \\text{ triệu}', '14 \\text{ triệu}', '7 \\text{ triệu}'], ans: 1, sol: '\\text{Các đỉnh } (0;0),(4;0),(3;2),(0;3{,}5);\\ F = 3x + 2y \\text{ lớn nhất } 13 \\text{ tại } (3;2).' },
+];
+
+export const Quiz15 = () => <Quiz raw={RAW} store="ml-10-04-best" />;
