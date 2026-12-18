@@ -425,3 +425,12 @@
 .dc.a{box-shadow:inset 0 -4px 0 var(--brand)}.dc.b{box-shadow:inset 0 4px 0 var(--accent)}.dc.a.b{box-shadow:inset 0 -4px 0 var(--brand),inset 0 4px 0 var(--accent)}
 .fig-eq.no{border-color:var(--bad)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}@media (max-width:600px){.duo{grid-template-columns:1fr}}
+.bbt .bbt-s{font-size:20px}.bbt .bbt-s.p{fill:var(--ok)}.bbt .bbt-s.m{fill:var(--bad)}
+.sgn-band.p{fill:color-mix(in oklab,var(--ok) 30%,transparent)}.sgn-band.m{fill:color-mix(in oklab,var(--bad) 26%,transparent)}
+.wall{fill:#8a7f99;stroke:var(--edge);stroke-width:2}
+.garden{fill:color-mix(in oklab,var(--ok) 28%,var(--plane));stroke:var(--accent);stroke-width:3}
+.sc .lbl{font:700 15px var(--font);fill:var(--ink)}
+.can{fill:color-mix(in oklab,var(--brand) 22%,var(--plane));stroke:var(--edge);stroke-width:2.5}
+.can-top{fill:color-mix(in oklab,var(--brand) 40%,var(--plane));stroke:var(--edge);stroke-width:2.5}
+.sand{fill:color-mix(in oklab,#e9c46a 40%,var(--plane))}.sea{fill:color-mix(in oklab,#4aa3df 35%,var(--plane))}
+.path-run{stroke:var(--accent);stroke-width:4}.path-swim{stroke:var(--brand);stroke-width:4;stroke-dasharray:8 6}
