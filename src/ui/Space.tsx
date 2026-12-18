@@ -205,3 +205,32 @@ export function Axes3({ n = 4, m = 1, ticks = true, neg = 0.6 }: { n?: number; m
     <Label3 p={[0, 0, 0]} dx={-12} dy={16}>O</Label3>
   </g>;
 }
+
+/** Hai vectơ đơn vị vuông góc với nhau và với n. */
+export function basis(n: P3): [P3, P3] {
+  const L = len(n) || 1, w: P3 = [n[0] / L, n[1] / L, n[2] / L];
+  const t: P3 = Math.abs(w[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  let u = cross(w, t); u = mul(u, 1 / len(u));
+  return [u, cross(w, u)];
+}
+/** Một mảnh mặt phẳng hình vuông tâm p, pháp tuyến n, nửa cạnh s. */
+export function Patch({ p, n, s = 2, cls = 'pp3' }: { p: P3; n: P3; s?: number; cls?: string }) {
+  const [u, v] = basis(n);
+  const P = (a: number, b: number) => add(p, add(mul(u, a * s), mul(v, b * s)));
+  return <Poly3 pts={[P(-1, -1), P(1, -1), P(1, 1), P(-1, 1)]} cls={cls} />;
+}
+/** Đường tròn trong không gian: tâm c, pháp tuyến n, bán kính r. */
+export function Ring3({ c, n, r, cls = 'e3', dash }: { c: P3; n: P3; r: number; cls?: string; dash?: boolean }) {
+  const { pr } = useSpace(); const [u, v] = basis(n);
+  const pts = Array.from({ length: 73 }, (_, i) => { const t = (i * Math.PI) / 36; return pr(add(c, add(mul(u, r * Math.cos(t)), mul(v, r * Math.sin(t))))).join(','); });
+  return <polyline points={pts.join(' ')} className={cls + (dash ? ' hid' : '')} fill="none" />;
+}
+/** Mặt cầu: đường viền và đường xích đạo. */
+export function Ball({ c, R, cls = 'ball3' }: { c: P3; R: number; cls?: string }) {
+  const { pr, e } = useSpace();
+  const [x, y] = pr(c), [u] = basis(e), [x2, y2] = pr(add(c, mul(u, R)));
+  return <g>
+    <circle cx={x} cy={y} r={Math.hypot(x2 - x, y2 - y)} className={cls} />
+    <Ring3 c={c} n={[0, 0, 1]} r={R} cls="e3 ring3" />
+  </g>;
+}
