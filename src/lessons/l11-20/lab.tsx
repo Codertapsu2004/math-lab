@@ -43,7 +43,7 @@ export function GraphLab() {
         <Dot x={1} y={b} r={5} cls="dt dt-c" />
       </Plane>
       <div className="fig-btns">
-        <Toggle on={lg} set={setLg}>Hiện <M t="y = \\log_a x" /></Toggle>
+        <Toggle on={lg} set={setLg}>Hiện <M t="y = \log_a x" /></Toggle>
         <Toggle on={mir} set={setMir}>Hiện đường <M t="y = x" /></Toggle>
       </div>
       <div className="fig-ctl"><Slider label={<>Cơ số <M t={`a = ${tx(b, 1)}`} /></>} v={a} set={x => setA(Math.abs(x - 1) < 1e-9 ? (a < 1 ? 1.1 : 0.9) : x)} min={0.2} max={4} step={0.1} /></div>

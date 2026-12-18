@@ -155,3 +155,24 @@ export function prism3(h = 2.2): { V: P3[]; F: number[][] } {
   const V: P3[] = [A, B, Cc, add(A, [0, 0, h]), add(B, [0, 0, h]), add(Cc, [0, 0, h])];
   return { V, F: [[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]] };
 }
+
+const unit = (a: P3) => mul(a, 1 / (len(a) || 1));
+/** Dấu góc vuông tại o giữa hai hướng tới a và b. */
+export function Right3({ o, a, b, s = 0.22, cls = 'mk3' }: { o: P3; a: P3; b: P3; s?: number; cls?: string }) {
+  const { pr } = useSpace(); const u = mul(unit(sub(a, o)), s), v = mul(unit(sub(b, o)), s);
+  const pts = [add(o, u), add(add(o, u), v), add(o, v)].map(p => pr(p).join(',')).join(' ');
+  return <polyline points={pts} className={cls} />;
+}
+/** Cung góc tại o giữa hai hướng tới a và b, kèm nhãn. */
+export function Arc3({ o, a, b, r = 0.42, cls = 'mk3', label, lr = 1.45 }: { o: P3; a: P3; b: P3; r?: number; cls?: string; label?: React.ReactNode; lr?: number }) {
+  const { pr } = useSpace(); const u = unit(sub(a, o)), v0 = unit(sub(b, o));
+  const c = Math.max(-1, Math.min(1, dot(u, v0))), th = Math.acos(c);
+  const w = unit(sub(v0, mul(u, c)));
+  const P = (t: number, rr = r) => pr(add(o, add(mul(u, rr * Math.cos(t)), mul(w, rr * Math.sin(t)))));
+  const pts = Array.from({ length: 17 }, (_, i) => P((th * i) / 16).join(',')).join(' ');
+  const [lx, ly] = P(th / 2, r * lr);
+  return <g><polyline points={pts} className={cls} />{label && <text x={lx} y={ly + 5} textAnchor="middle" className="lb3 mk3-l">{label}</text>}</g>;
+}
+/** Góc (độ) giữa hai đường thẳng có vectơ chỉ phương u, v. */
+export const angLines = (u: P3, v: P3) => (Math.acos(Math.min(1, Math.abs(dot(u, v)) / (len(u) * len(v)))) * 180) / Math.PI;
+export const angVec = (u: P3, v: P3) => (Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (len(u) * len(v))))) * 180) / Math.PI;

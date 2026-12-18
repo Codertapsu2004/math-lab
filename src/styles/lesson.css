@@ -407,3 +407,5 @@
 .lim-l{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 6}
 .ivl3{fill:var(--sun);opacity:.35}
 .vt td.on2{background:var(--ok);color:#fff}
+.mk3{fill:none;stroke:var(--accent);stroke-width:2}
+.mk3-l{fill:var(--accent);font-weight:700}
