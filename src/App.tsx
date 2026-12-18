@@ -10,13 +10,20 @@ import { LESSON_LOADERS } from './data/curriculum';
 
 type LP = { part?: string };
 /** Mỗi bài là một gói riêng, chỉ tải khi mở bài. */
+const LIFE: Record<string, React.LazyExoticComponent<(p: LP) => React.ReactElement>> = {
+  'gia-ban': lazy(() => import('./life/gia-ban')),
+  'tiet-kiem': lazy(() => import('./life/tiet-kiem')),
+  'trung-thuong': lazy(() => import('./life/trung-thuong')),
+  'hop-giay': lazy(() => import('./life/hop-giay')),
+  'chieu-cao': lazy(() => import('./life/chieu-cao')),
+};
 const LESSONS = Object.fromEntries(Object.entries(LESSON_LOADERS).map(([k, f]) => [k, lazy(f as () => Promise<{ default: (p: LP) => React.ReactElement }>)]));
 
 const NAV: [string, string, Route['k'][]][] = [
   ['#/thuc-hanh', 'Phòng thực hành', ['lab']],
   ['#/on-bai/10', 'Ôn bài 10 · 11 · 12', ['review', 'lesson']],
   ['#/luyen-thi/10', 'Luyện thi', ['exam', 'de']],
-  ['#/doi-song', 'Toán đời sống', ['life']],
+  ['#/doi-song', 'Toán đời sống', ['life', 'lifeapp']],
 ];
 export const Logo = () => (
   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
@@ -46,7 +53,7 @@ function Head({ k }: { k: Route['k'] }) {
 
 export default function App() {
   const r = useRoute();
-  useEffect(() => { if (!(r.k === 'lesson' && r.part)) window.scrollTo(0, 0); }, [r.k, (r as { g?: number }).g, (r as { id?: string }).id]);
+  useEffect(() => { if (!((r.k === 'lesson' || r.k === 'lifeapp') && r.part)) window.scrollTo(0, 0); }, [r.k, (r as { g?: number }).g, (r as { id?: string }).id]);
   let page: React.ReactNode;
   switch (r.k) {
     case 'home': page = <Home />; break;
@@ -55,6 +62,7 @@ export default function App() {
     case 'exam': page = <Exams g={r.g} />; break;
     case 'life': page = <Life />; break;
     case 'lesson': { const L = LESSONS[r.id]; page = L ? <Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở bài…</p></div>}><L part={r.part} /></Suspense> : <Missing />; break; }
+    case 'lifeapp': { const L = LIFE[r.id]; page = L ? <Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}><L part={r.part} /></Suspense> : <Missing />; break; }
     case 'de': page = <ExamPage id={r.id} />; break;
     default: page = <Missing />;
   }

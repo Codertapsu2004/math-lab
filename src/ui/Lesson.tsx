@@ -1,10 +1,105 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 export type Part = { id: string; t: string; el: React.ReactNode };
 
-/** Khung một bài: đầu bài, khung "Trong bài này", các phần đánh số đọc từ trên xuống. */
+/** Tìm các "điểm dừng" trong một phần: mỗi lần bấm Tiếp hiện thêm đến điểm dừng kế tiếp.
+ *  Tiêu đề nhỏ và câu dẫn ngắn đi liền với mục ngay sau nó, để không có bước chỉ hiện một dòng chữ. */
+function stopsOf(b: HTMLElement | null): number[] {
+  if (!b) return [1];
+  const kids = Array.from(b.children) as HTMLElement[];
+  const out: number[] = [];
+  kids.forEach((k, i) => {
+    const nx = kids[i + 1];
+    const tag = k.tagName;
+    const lead = /^H[3-6]$/.test(tag) || (tag === 'P' && !!nx && nx.tagName !== 'P' && (k.textContent ?? '').length < 260);
+    if (lead && nx) return;
+    out.push(i + 1);
+  });
+  return out.length ? out : [1];
+}
+
+/** Khung một bài dạng trình chiếu: thanh các phần, mỗi lần một phần, các ý trong phần hiện dần theo nút Tiếp. */
 export function LessonShell(p: { crumbs: [string, string?][]; title: string; lead: React.ReactNode; chips: string[]; parts: Part[]; jump?: string }) {
-  const go = (id: string) => document.getElementById('p-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  useEffect(() => { if (p.jump) setTimeout(() => document.getElementById('p-' + p.jump)?.scrollIntoView({ block: 'start' }), 60); }, [p.jump]);
+  const N = p.parts.length;
+  const startAt = Math.max(0, p.parts.findIndex(x => x.id === p.jump));
+  const [cur, setCur] = useState(startAt);
+  const [all, setAll] = useState(false); // đọc liền mạch cả bài
+  const [fs, setFs] = useState(false);
+  const [step, setStep] = useState<Record<string, number>>(() => (p.jump ? { [p.jump]: 99 } : {}));
+  const [stops, setStops] = useState<number[]>([1]);
+  const lec = useRef<HTMLDivElement>(null);
+  const body = useRef<Record<string, HTMLDivElement | null>>({});
+  const moved = useRef(false);
+  const part = p.parts[cur];
+  const si = Math.min(step[part.id] ?? 0, stops.length - 1);
+  const shown = stops[si];
+  const more = si < stops.length - 1;
+
+  // Đo lại các điểm dừng mỗi lần vẽ (nội dung có thể đổi, ví dụ bấm Bắt đầu kiểm tra).
+  useLayoutEffect(() => {
+    const s = stopsOf(body.current[part.id]);
+    if (s.join() !== stops.join()) setStops(s);
+  });
+  useEffect(() => {
+    if (!p.jump) return;
+    const i = p.parts.findIndex(x => x.id === p.jump);
+    if (i >= 0) { setCur(i); setStep(o => ({ ...o, [p.jump!]: 99 })); moved.current = true; }
+  }, [p.jump]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Khi chuyển phần: đưa khung trình chiếu lên đầu màn hình. Khi hiện thêm ý: cuộn tới ý mới.
+  const last = useRef({ cur, shown });
+  useEffect(() => {
+    const was = last.current; last.current = { cur, shown };
+    if (all) return;
+    if (was.cur !== cur || moved.current) {
+      moved.current = false;
+      if (was.cur !== cur || p.jump) lec.current?.scrollIntoView({ behavior: was.cur !== cur ? 'smooth' : 'auto', block: 'start' });
+    } else if (shown > was.shown) {
+      const el = body.current[part.id]?.children[shown - 1] as HTMLElement | undefined;
+      el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [cur, shown, all]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const goPart = useCallback((i: number, full = false) => {
+    if (i < 0 || i >= N) return;
+    setCur(i);
+    if (full) setStep(o => ({ ...o, [p.parts[i].id]: 99 }));
+  }, [N, p.parts]);
+  const next = useCallback(() => {
+    if (more) setStep(o => ({ ...o, [part.id]: si + 1 }));
+    else goPart(cur + 1);
+  }, [more, part.id, si, cur, goPart]);
+  const prev = useCallback(() => goPart(cur - 1, true), [cur, goPart]);
+
+  useEffect(() => {
+    const b = lec.current?.querySelector('.lec-steps button.on') as HTMLElement | null;
+    const ol = b?.closest('ol');
+    if (b && ol) ol.scrollTo({ left: b.offsetLeft - ol.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+  }, [cur, all]);
+  useEffect(() => {
+    if (all) return;
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [next, prev, all]);
+  useEffect(() => {
+    const on = () => setFs(document.fullscreenElement === lec.current);
+    document.addEventListener('fullscreenchange', on);
+    return () => document.removeEventListener('fullscreenchange', on);
+  }, []);
+  const toggleFs = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else lec.current?.requestFullscreen?.().catch(() => {});
+  };
+
+  const pct = all ? 100 : Math.round(((cur + shown / stops[stops.length - 1]) / N) * 100);
+  const hide = all ? '' : `#p-${part.id}>.sec-b>:nth-child(n+${shown + 1}){display:none}`;
+
   return (
     <article className="wrap ls">
       <nav className="crumbs" aria-label="Đường dẫn">
@@ -15,17 +110,49 @@ export function LessonShell(p: { crumbs: [string, string?][]; title: string; lea
         <p className="lead">{p.lead}</p>
         <div className="chips">{p.chips.map(c => <span key={c}>{c}</span>)}</div>
       </header>
-      <div className="toc">
-        <b className="toc-t">Trong bài này</b>
-        <ol>{p.parts.map((x, i) => <li key={x.id}><button type="button" onClick={() => go(x.id)}><b>{i + 1}</b>{x.t}</button></li>)}</ol>
-      </div>
-      <div className="secs">
-        {p.parts.map((x, i) => (
-          <section key={x.id} id={'p-' + x.id} className="sec">
-            <h2 className="sec-h"><span>{i + 1}</span>{x.t}</h2>
-            <div className="sec-b">{x.el}</div>
-          </section>
-        ))}
+      <div ref={lec} className={'lecture' + (fs ? ' fs' : '') + (all ? ' lec-all' : '')}>
+        <div className="lec-bar">
+          <ol className="lec-steps" aria-label="Các phần của bài">
+            {p.parts.map((x, i) => (
+              <li key={x.id}>
+                <button type="button" className={!all && i === cur ? 'on' : i < cur || all ? 'past' : ''} aria-current={!all && i === cur ? 'step' : undefined}
+                  onClick={() => { if (all) document.getElementById('p-' + x.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); else goPart(i); }}>
+                  <span>{i + 1}</span>{x.t}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="lec-tools">
+            <button type="button" className="btn btn-s" aria-pressed={all} onClick={() => setAll(a => !a)}>{all ? 'Trình chiếu từng phần' : 'Xem cả bài'}</button>
+            {!all && document.fullscreenEnabled && <button type="button" className="btn btn-s" onClick={toggleFs}>{fs ? 'Thoát trình chiếu' : 'Trình chiếu'}</button>}
+          </div>
+          <div className="lec-prog" aria-hidden="true"><i style={{ width: pct + '%' }} /></div>
+        </div>
+        {hide && <style>{hide}</style>}
+        <div className="secs">
+          {p.parts.map((x, i) => (
+            <section key={x.id} id={'p-' + x.id} className={all ? 'sec' : 'sec lec-slide'} hidden={!all && i !== cur} aria-live={!all && i === cur ? 'polite' : undefined}>
+              {all
+                ? <h2 className="sec-h"><span>{i + 1}</span>{x.t}</h2>
+                : <header className="lec-h"><span className="lec-k">Phần {i + 1}/{N}</span><h2>{x.t}</h2></header>}
+              <div className="sec-b" ref={el => { body.current[x.id] = el; }}>{x.el}</div>
+            </section>
+          ))}
+        </div>
+        {!all && (
+          <nav className="lec-nav" aria-label="Chuyển phần">
+            <button type="button" className="btn" disabled={cur === 0} onClick={prev}>← {cur > 0 ? p.parts[cur - 1].t : 'Trước'}</button>
+            <span className="muted small">{more ? `Ý ${si + 1}/${stops.length} · dùng phím ← →` : 'Có thể dùng phím ← →'}</span>
+            <div className="lec-go">
+              {more && <button type="button" className="btn btn-s lec-allbtn" onClick={() => setStep(o => ({ ...o, [part.id]: 99 }))}>Hiện cả phần</button>}
+              {more
+                ? <button type="button" className="btn btn-p" onClick={next}>Tiếp ↓</button>
+                : cur < N - 1
+                  ? <button type="button" className="btn btn-p" onClick={next}>{p.parts[cur + 1].t} →</button>
+                  : <a className="btn btn-p" href={[...p.crumbs].reverse().find(c => c[1])?.[1] ?? '#/on-bai'}>Xong bài · về danh sách</a>}
+            </div>
+          </nav>
+        )}
       </div>
     </article>
   );

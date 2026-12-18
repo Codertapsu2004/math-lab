@@ -460,3 +460,95 @@
 .ct td,.ct th{border:1.5px solid var(--edge);padding:6px 10px;text-align:center}
 .ct th{background:var(--surface-2);font-family:inherit}
 .ct td.hl{background:var(--sun)}.ct td.hb{background:color-mix(in oklab,var(--accent) 25%,var(--surface))}
+
+/* Bài học dạng trình chiếu (giống Physics Lab): thanh các phần, một phần mỗi lần, các ý hiện dần */
+.lecture{margin-top:6px;background:var(--bg)}
+.lecture.fs{overflow:auto;padding:16px 24px 24px}
+.lec-bar{position:sticky;top:64px;z-index:20;background:color-mix(in oklab,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.lecture.fs .lec-bar{top:0}
+.lec-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.lec-steps button{display:flex;align-items:center;gap:7px;white-space:nowrap;border:2px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px 5px 5px;font:600 13.5px var(--font);cursor:pointer;transition:transform .15s}
+.lec-steps button:hover{transform:translateY(-1px)}
+.lec-steps button span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface-2);font:800 12.5px var(--font-head)}
+.lec-steps button.past span{background:var(--mint);color:#fff}
+.lec-steps button.on{background:var(--ink);color:var(--bg);box-shadow:2px 2px 0 var(--accent)}
+.lec-steps button.on span{background:var(--accent);color:#fff}
+.lec-tools{display:flex;gap:6px;align-self:start}
+.lec-tools .btn{box-shadow:2px 2px 0 var(--edge)}
+.lec-prog{grid-column:1/-1;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.lec-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .35s}
+.lecture .secs{margin-top:0}
+.lec-slide{margin-top:14px;padding:22px;border:2px solid var(--edge);border-radius:24px;background:var(--surface);box-shadow:var(--pop-lg);animation:slideIn .35s ease both;scroll-margin-top:150px}
+.lec-slide[hidden]{display:none}
+.lec-h{margin-bottom:14px}
+.lec-k{display:inline-block;font:700 12px var(--mono);letter-spacing:.04em;color:var(--accent);text-transform:uppercase}
+.lec-h h2{font:800 clamp(24px,3.2vw,34px)/1.1 var(--font-head);margin:2px 0 4px}
+.lec-slide>.sec-b>*{animation:buildIn .45s cubic-bezier(.2,.7,.2,1) both;scroll-margin:150px 0 110px}
+.lec-nav{position:sticky;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 0 12px;flex-wrap:wrap;background:color-mix(in oklab,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lec-nav .btn:disabled{opacity:.45;cursor:default;transform:none}
+.lec-nav>.btn{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:42px}
+.lec-go{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lec-go .btn-p{max-width:100%}
+.lec-nav a.btn{text-decoration:none}
+.lec-all .sec{padding-top:24px}
+@keyframes slideIn{0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes buildIn{0%{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lec-slide,.lec-slide>.sec-b>*{animation:none}}
+@media(max-width:640px){
+  .lec-bar{grid-template-columns:1fr;position:static}
+  .lec-steps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .lec-nav>span{display:none}
+  .lec-slide{padding:14px;border-radius:18px}
+  .lec-nav>.btn{max-width:38%;padding:0 12px;font-size:14px}
+  .lec-allbtn{display:none}
+}
+.lec-nav>span{font-size:13px}
+.lec-steps{flex-wrap:nowrap;overflow-x:auto;padding:2px 4px 6px 2px;scrollbar-width:thin;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.lec-steps li{flex:none}
+.lecture .quiz-bar{top:138px}
+.lecture .step-fig{top:146px}
+.lecture.fs .quiz-bar{top:80px}
+.lecture.fs .step-fig{top:88px}
+@media(max-width:900px){.lecture .quiz-bar{top:72px}}
+.lecture{scroll-margin-top:72px}
+
+/* Toán đời sống */
+.small{font-size:13px}
+.guess .tg.on{background:var(--ink);color:var(--bg)}
+.guess-a{animation:buildIn .4s ease both}
+.dice-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px;font:700 15px var(--mono)}
+.dice-g>*{display:grid;place-items:center;aspect-ratio:1;border-radius:8px}
+.dice-g>b{color:var(--muted);font-size:13px}
+.dice-g>span{background:var(--surface-2);border:1.5px solid var(--line)}
+.dice-g>span.w{background:var(--sun);color:#1d1536;border-color:var(--edge)}
+.dice-g>span.last{outline:3px solid var(--brand);outline-offset:1px}
+.dice-g>span:first-child{background:none;border:0}
+.dice-l{font-size:34px;line-height:1;letter-spacing:4px}
+.freq{position:relative;height:14px;border-radius:9px;background:var(--surface-2);border:1.5px solid var(--edge);overflow:visible}
+.freq i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .4s}
+.freq em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.net,.boxv,.scene{width:100%;height:auto;display:block}
+.net-sheet{fill:color-mix(in oklab,var(--sun) 40%,var(--surface));stroke:var(--edge);stroke-width:2}
+.net-cut{fill:var(--bg);stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}
+.net-base{fill:color-mix(in oklab,var(--sun) 70%,var(--surface))}
+.net-fold{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.net-t{font:700 13px var(--font);fill:var(--ink)}
+.bx-out{fill:color-mix(in oklab,var(--sun) 55%,var(--surface));stroke:var(--edge);stroke-width:2;stroke-linejoin:round}
+.bx-edge{fill:none;stroke:var(--edge);stroke-width:2}
+.bx-top{fill:color-mix(in oklab,var(--sun) 20%,var(--bg));stroke:var(--edge);stroke-width:2;stroke-linejoin:round}
+.sc-ground{fill:color-mix(in oklab,var(--mint) 30%,var(--surface))}
+.sc-bld{fill:color-mix(in oklab,var(--brand) 22%,var(--surface));stroke:var(--edge);stroke-width:2}
+.sc-win{fill:color-mix(in oklab,var(--sky) 45%,var(--surface))}
+.sc-ray{stroke-width:2.5;stroke-dasharray:7 5}.sc-ray.a,.sc-arc.a{stroke:var(--grape)}.sc-ray.b,.sc-arc.b{stroke:var(--accent)}
+.sc-arc{fill:none;stroke-width:2.5}
+.sc-h{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4}
+.sc-man{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.sc-eye{fill:var(--sun);stroke:var(--edge);stroke-width:2}
+.sc-top{fill:var(--accent);stroke:var(--edge);stroke-width:2}
+.sc-t{font:700 14px var(--font);fill:var(--ink)}.sc-t.a{fill:var(--grape)}.sc-t.b{fill:var(--accent)}
+.net-duo{max-width:560px;align-items:center}
+.bx-back{fill:color-mix(in oklab,var(--sun) 30%,var(--ink) 18%)}
+.bx-side{fill:color-mix(in oklab,var(--sun) 45%,var(--ink) 10%)}
+.bx-floor{fill:color-mix(in oklab,var(--sun) 35%,var(--surface))}
+.bx-rim{fill:none;stroke:var(--edge);stroke-width:2;stroke-linejoin:round}
+.scene{max-width:640px;margin:0 auto}
