@@ -262,3 +262,23 @@
 .tri{fill:color-mix(in oklab,var(--brand) 12%,transparent);stroke:var(--brand);stroke-width:3;stroke-linejoin:round}
 .cc{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}.cc.in{stroke:var(--ok);stroke-dasharray:none}
 .lake{fill:color-mix(in oklab,#38b6ff 30%,transparent);stroke:#38b6ff;stroke-width:2}
+.vec line{stroke-width:3.2;stroke-linecap:round}
+.vec path,.vec circle{stroke:none}
+.vec.v1 line{stroke:var(--brand)}.vec.v1 path,.vec.v1 circle{fill:var(--brand)}
+.vec.v2 line{stroke:var(--pink)}.vec.v2 path,.vec.v2 circle{fill:var(--pink)}
+.vec.v3 line{stroke:var(--ok)}.vec.v3 path,.vec.v3 circle{fill:var(--ok)}
+.vec.v4 line{stroke:#d98a00}.vec.v4 path,.vec.v4 circle{fill:#d98a00}
+.vec.vs line{stroke:var(--ink);stroke-width:3.6}.vec.vs path,.vec.vs circle{fill:var(--ink)}
+.vec.vg line{stroke:var(--muted);opacity:.55}.vec.vg path{fill:var(--muted);opacity:.55}
+.vec-l{font:700 15px var(--font);fill:currentColor;paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.vec.v1 .vec-l{fill:var(--brand)}.vec.v2 .vec-l{fill:var(--pink)}.vec.v3 .vec-l{fill:var(--ok)}.vec.v4 .vec-l{fill:#d98a00}.vec.vs .vec-l{fill:var(--ink)}
+.vec-hat{font-size:.8em}
+.chk.rel li.ok{color:var(--ok);font-weight:600}.chk.rel li.no{color:var(--muted)}
+.hx{fill:color-mix(in oklab,var(--sun) 18%,transparent);stroke:var(--ink);stroke-width:2}
+.hx-p{cursor:pointer}.hx-p circle:not(.dg-hit){fill:var(--surface);stroke:var(--ink);stroke-width:2.5}.hx-p.on circle:not(.dg-hit){fill:var(--sun)}
+.hx-p text{font:700 16px var(--font);fill:var(--ink)}
+.river{fill:color-mix(in oklab,var(--sky) 16%,transparent)}
+.pgram{fill:color-mix(in oklab,var(--sun) 22%,transparent);stroke:none}
+.lat{stroke:var(--line);stroke-width:1.2}
+.box{fill:color-mix(in oklab,var(--sun) 55%,transparent);stroke:var(--ink);stroke-width:2.5}
+.ground{stroke:var(--ink);stroke-width:3}

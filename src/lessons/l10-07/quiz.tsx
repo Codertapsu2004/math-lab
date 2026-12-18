@@ -1,0 +1,15 @@
+import { Quiz, type Q } from '../../ui/Quiz';
+/** Đề kiểm tra 15 phút, mỗi câu 1 điểm. Đáp án đã soát lại từng câu. */
+const RAW: Q[] = [
+  { q: 'Vectơ là', opts: ['\\text{một đoạn thẳng}', '\\text{một đoạn thẳng có hướng}', '\\text{một đường thẳng}', '\\text{một tia}'], ans: 1, sol: '\\text{Vectơ là đoạn thẳng có hướng (đã chỉ rõ điểm đầu, điểm cuối).}' },
+  { q: 'Với hai điểm phân biệt \\(A, B\\), có bao nhiêu vectơ khác \\(\\vec 0\\) có điểm đầu, điểm cuối là \\(A\\) hoặc \\(B\\)?', opts: ['1', '2', '3', '4'], ans: 1, sol: '\\overrightarrow{AB} \\text{ và } \\overrightarrow{BA}.' },
+  { q: 'Hai vectơ cùng phương khi', opts: ['\\text{chúng cùng độ dài}', '\\text{giá của chúng song song hoặc trùng nhau}', '\\text{chúng cùng điểm đầu}', '\\text{chúng cùng hướng}'], ans: 1, sol: '\\text{Định nghĩa: hai vectơ cùng phương nếu giá song song hoặc trùng nhau.}' },
+  { q: 'Hai vectơ bằng nhau khi', opts: ['\\text{cùng độ dài}', '\\text{cùng phương và cùng độ dài}', '\\text{cùng hướng và cùng độ dài}', '\\text{cùng điểm đầu}'], ans: 2, sol: '\\vec a = \\vec b \\Leftrightarrow \\vec a, \\vec b \\text{ cùng hướng và } |\\vec a| = |\\vec b|.' },
+  { q: 'Cho hình bình hành \\(ABCD\\). Vectơ nào bằng \\(\\overrightarrow{AB}\\)?', opts: ['\\overrightarrow{CD}', '\\overrightarrow{DC}', '\\overrightarrow{BA}', '\\overrightarrow{AD}'], ans: 1, sol: 'AB \\parallel DC,\\ AB = DC \\text{ và cùng hướng.}' },
+  { q: 'Vectơ-không là vectơ', opts: ['\\text{có độ dài } 1', '\\text{có điểm đầu và điểm cuối trùng nhau}', '\\text{không có hướng}', '\\text{vuông góc với mọi vectơ}'], ans: 1, sol: '\\overrightarrow{AA} = \\vec 0, \\text{ độ dài } 0.' },
+  { q: 'Cho tam giác đều \\(ABC\\) cạnh \\(a\\). Khẳng định nào đúng?', opts: ['\\overrightarrow{AB} = \\overrightarrow{AC}', '|\\overrightarrow{AB}| = |\\overrightarrow{AC}|', '\\overrightarrow{AB} = \\overrightarrow{BC}', '\\overrightarrow{AB},\\ \\overrightarrow{AC} \\text{ cùng phương}'], ans: 1, sol: '\\text{Hai vectơ cùng độ dài } a \\text{ nhưng khác hướng.}' },
+  { q: 'Cho \\(M\\) là trung điểm \\(AB\\). Khẳng định nào đúng?', opts: ['\\overrightarrow{MA} = \\overrightarrow{MB}', '\\overrightarrow{AM} = \\overrightarrow{MB}', '\\overrightarrow{AM} = \\overrightarrow{BM}', '|\\overrightarrow{AB}| = |\\overrightarrow{AM}|'], ans: 1, sol: '\\overrightarrow{AM}, \\overrightarrow{MB} \\text{ cùng hướng, cùng độ dài } \\tfrac{AB}{2}.' },
+  { q: 'Cho lục giác đều \\(ABCDEF\\) tâm \\(O\\). Số vectơ khác \\(\\vec 0\\) bằng \\(\\overrightarrow{OA}\\), có điểm đầu, cuối là các đỉnh và tâm, là', opts: ['2', '3', '4', '6'], ans: 1, sol: '\\overrightarrow{CB},\\ \\overrightarrow{DO},\\ \\overrightarrow{EF}.' },
+  { q: 'Ba điểm \\(A, B, C\\) phân biệt thẳng hàng khi và chỉ khi', opts: ['\\overrightarrow{AB} = \\overrightarrow{AC}', '\\overrightarrow{AB},\\ \\overrightarrow{AC} \\text{ cùng phương}', '|\\overrightarrow{AB}| = |\\overrightarrow{AC}|', '\\overrightarrow{AB},\\ \\overrightarrow{AC} \\text{ ngược hướng}'], ans: 1, sol: '\\text{Hai vectơ chung điểm đầu cùng phương thì cùng giá.}' },
+];
+export const Quiz15 = () => <Quiz raw={RAW} store="ml-10-07-best" />;
