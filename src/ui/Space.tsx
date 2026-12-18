@@ -176,3 +176,32 @@ export function Arc3({ o, a, b, r = 0.42, cls = 'mk3', label, lr = 1.45 }: { o: 
 /** Góc (độ) giữa hai đường thẳng có vectơ chỉ phương u, v. */
 export const angLines = (u: P3, v: P3) => (Math.acos(Math.min(1, Math.abs(dot(u, v)) / (len(u) * len(v)))) * 180) / Math.PI;
 export const angVec = (u: P3, v: P3) => (Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (len(u) * len(v))))) * 180) / Math.PI;
+
+/** Vectơ trong không gian: đoạn có đầu mũi tên. */
+export function Vec3({ a, b, cls = 'a3', label, dx = 8, dy = -8, anchor = 'start' }: { a: P3; b: P3; cls?: string; label?: React.ReactNode; dx?: number; dy?: number; anchor?: 'start' | 'middle' | 'end' }) {
+  const { pr } = useSpace();
+  const [x1, y1] = pr(a), [x2, y2] = pr(b), L = Math.hypot(x2 - x1, y2 - y1);
+  if (L < 1) return null;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = Math.min(14, L * 0.45), w = h * 0.45;
+  const bx = x2 - ux * h, by = y2 - uy * h;
+  const [mx, my] = pr(mid(a, b));
+  return <g>
+    <line x1={x1} y1={y1} x2={bx} y2={by} className={'e3 ' + cls} />
+    <polygon points={`${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`} className={'hd3 ' + cls} />
+    {label && <text x={mx + dx} y={my + dy} textAnchor={anchor} className={'lb3 ' + cls + '-t'}>{label}</text>}
+  </g>;
+}
+
+/** Hệ trục Oxyz có vạch chia. */
+export function Axes3({ n = 4, m = 1, ticks = true, neg = 0.6 }: { n?: number; m?: number; ticks?: boolean; neg?: number }) {
+  const ax: [P3, string][] = [[[1, 0, 0], 'x'], [[0, 1, 0], 'y'], [[0, 0, 1], 'z']];
+  return <g className="ax3">
+    {ax.map(([d, t]) => <g key={t}>
+      <Line3 a={mul(d, -neg)} b={[0, 0, 0]} cls="e3 ax3-l hid" />
+      <Vec3 a={[0, 0, 0]} b={mul(d, n + 0.6)} cls="ax3-v" />
+      <Label3 p={mul(d, n + 0.95)} cls="lb3 ax3-t">{t}</Label3>
+      {ticks && Array.from({ length: Math.floor(n / m) }, (_, i) => (i + 1) * m).map(v => <Pt3 key={v} p={mul(d, v)} r={2.4} cls="pt3 tk3" />)}
+    </g>)}
+    <Label3 p={[0, 0, 0]} dx={-12} dy={16}>O</Label3>
+  </g>;
+}
