@@ -400,3 +400,9 @@
 .pt3 circle{fill:var(--ink)}.pt3.on circle{fill:var(--accent)}.pt3.ok circle{fill:var(--ok)}.pt3.br circle{fill:var(--brand)}
 .lb3{font:700 17px/1 var(--font);fill:var(--ink);paint-order:stroke;stroke:var(--plane);stroke-width:4px;stroke-linejoin:round}
 .pp-l{font-style:italic;font-size:16px;fill:var(--sky)}
+/* giới hạn, liên tục */
+.dt-o circle{fill:var(--plane);stroke:var(--accent);stroke-width:2.6}
+.dt-in circle{fill:var(--ok)}.dt-out circle{fill:var(--bad)}
+.eps{fill:var(--ok);opacity:.13}.eps-l{stroke:var(--ok);stroke-width:1.6;stroke-dasharray:6 5}
+.lim-l{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 6}
+.ivl3{fill:var(--sun);opacity:.35}

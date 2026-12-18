@@ -47,7 +47,7 @@ export function BinLab() {
       <p style={{ margin: 0 }}>Bấm vào một cột để mở nhóm đó ra xem bên trong có những số nào.</p>
       <Hist g={g} H={240} hi={[i]} pick={setI} marks={[{ x: gMid(g, i), label: 'đại diện', cls: 'mk-b' }]} />
       <div className="chips-raw">{xs.map((x, j) => <span key={j} className="on">{x}</span>)}</div>
-      <p className="fig-eq" style={{ margin: 0 }}>Nhóm <M t={ivl(g, i)} /> có {xs.length} giá trị. Bảng ghép nhóm chỉ giữ lại con số {xs.length} và dùng trung điểm <M t={`${tex(gMid(g, i), 1)}`} /> làm giá trị đại diện; trung bình thật của nhóm là <M t={`${tex(avg)}`} />.</p>
+      <p className="fig-eq" style={{ margin: 0 }}><span>Nhóm <M t={ivl(g, i)} /> có {xs.length} giá trị. Bảng ghép nhóm chỉ giữ lại con số {xs.length} và dùng trung điểm <M t={`${tex(gMid(g, i), 1)}`} /> làm giá trị đại diện; trung bình thật của nhóm là <M t={`${tex(avg)}`} />.</span></p>
     </div>
   );
 }

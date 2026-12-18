@@ -20,7 +20,7 @@ export function Fold() {
         {n > 7 && <text x={W / 2} y={18} textAnchor="middle" className="pl-n">{`(chỉ vẽ 128 lớp, thực tế có ${2 ** n > 1e6 ? 'hơn một triệu' : 2 ** n} lớp)`}</text>}
       </svg>
       <div className="fig-ctl"><Slider label={<>Số lần gấp <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={42} step={1} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}>Độ dày <M t={`u_{${n}} = 0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span>Độ dày <M t={`u_{${n}} = 0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</span></p>
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function GPLab() {
         <Slider label={<>Số hạng thứ <M t={`n = ${k}`} /></>} v={k} set={setK} min={1} max={N} step={1} />
       </div>
       <TermTable us={us} hi={k} d={3} />
-      <p className="fig-eq" style={{ margin: 0 }}><M t={`u_{${k}} = u_1 q^{${k - 1}} = ${tx(u1, 1)}\\cdot (${tx(q, 1)})^{${k - 1}} = ${tx(us[k - 1])}`} />. Với công bội này, dãy {kind}.</p>
+      <p className="fig-eq" style={{ margin: 0 }}><span><M t={`u_{${k}} = u_1 q^{${k - 1}} = ${tx(u1, 1)}\\cdot (${tx(q, 1)})^{${k - 1}} = ${tx(us[k - 1])}`} />. Với công bội này, dãy {kind}.</span></p>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export function HalfLab() {
         {rects.slice(0, Math.min(n, 4)).map(([a, b, c, d], i) => <text key={'t' + i} x={x0 + (a + c / 2) * S} y={y0 + (b + d / 2) * S + 6} textAnchor="middle" className="pl-tag" style={{ fontSize: 18 - 2 * i }}>{`1/${2 ** (i + 1)}`}</text>)}
       </svg>
       <div className="fig-ctl"><Slider label={<>Số lần tô <M t={`n = ${n}`} /></>} v={n} set={setN} min={1} max={12} step={1} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><M t={`S_{${n}} = \\dfrac{\\tfrac12\\left(1 - \\left(\\tfrac12\\right)^{${n}}\\right)}{1 - \\tfrac12} = 1 - \\dfrac{1}{${2 ** n}} = ${frac(2 ** n - 1, 2 ** n).replace('\\tfrac', '\\dfrac')} \\approx ${tx(Sn, 4)}`} />. Phần chưa tô luôn bằng đúng ô cuối vừa tô.</p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span><M t={`S_{${n}} = \\dfrac{\\tfrac12\\left(1 - \\left(\\tfrac12\\right)^{${n}}\\right)}{1 - \\tfrac12} = 1 - \\dfrac{1}{${2 ** n}} = ${frac(2 ** n - 1, 2 ** n).replace('\\tfrac', '\\dfrac')} \\approx ${tx(Sn, 4)}`} />. Phần chưa tô luôn bằng đúng ô cuối vừa tô.</span></p>
     </div>
   );
 }

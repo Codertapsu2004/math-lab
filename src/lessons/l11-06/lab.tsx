@@ -22,7 +22,7 @@ export function Seats() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Số hàng <M t={`n = ${r}`} /></>} v={r} set={setR} min={1} max={R} step={1} /></div>
       <TermTable us={Array.from({ length: R }, (_, i) => u1 + d * i)} hi={r} d={0} />
-      <p className="fig-eq ok" style={{ margin: 0 }}>Hàng thứ {r} có <M t={`${u1} + ${d}\\cdot ${r - 1} = ${u1 + d * (r - 1)}`} /> ghế; {r} hàng có <M t={`${r * u1 + d * r * (r - 1) / 2}`} /> ghế. Hàng thứ 20 có 44 ghế, 20 hàng có 500 ghế.</p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span>Hàng thứ {r} có <M t={`${u1} + ${d}\\cdot ${r - 1} = ${u1 + d * (r - 1)}`} /> ghế; {r} hàng có <M t={`${r * u1 + d * r * (r - 1) / 2}`} /> ghế. Hàng thứ 20 có 44 ghế, 20 hàng có 500 ghế.</span></p>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function APLab() {
         <Slider label={<>Số hạng thứ <M t={`n = ${k}`} /></>} v={k} set={setK} min={1} max={N} step={1} />
       </div>
       <TermTable us={us} hi={k} d={1} />
-      <p className="fig-eq" style={{ margin: 0 }}><M t={`u_{${k}} = u_1 + ${k - 1}d = ${tx(u1, 1)} ${d < 0 ? '-' : '+'} ${k - 1}\\cdot ${tx(Math.abs(d), 1)} = ${tx(us[k - 1], 1)}`} />. {d > 0 ? 'Công sai dương: dãy tăng.' : d < 0 ? 'Công sai âm: dãy giảm.' : 'Công sai bằng 0: dãy hằng.'} Các điểm luôn nằm trên một đường thẳng.</p>
+      <p className="fig-eq" style={{ margin: 0 }}><span><M t={`u_{${k}} = u_1 + ${k - 1}d = ${tx(u1, 1)} ${d < 0 ? '-' : '+'} ${k - 1}\\cdot ${tx(Math.abs(d), 1)} = ${tx(us[k - 1], 1)}`} />. {d > 0 ? 'Công sai dương: dãy tăng.' : d < 0 ? 'Công sai âm: dãy giảm.' : 'Công sai bằng 0: dãy hằng.'} Các điểm luôn nằm trên một đường thẳng.</span></p>
     </div>
   );
 }

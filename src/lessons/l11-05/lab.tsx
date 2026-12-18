@@ -23,7 +23,7 @@ export function Matches() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Hình thứ <M t={`n = ${n}`} /></>} v={n} set={setN} min={1} max={10} step={1} /></div>
       <TermTable us={Array.from({ length: 6 }, (_, i) => 3 * (i + 1) + 1)} hi={n <= 6 ? n : undefined} d={0} />
-      <p className="fig-eq ok" style={{ margin: 0 }}>Hình thứ {n} dùng <M t={`u_{${n}} = 3\\cdot ${n} + 1 = ${3 * n + 1}`} /> que. Hình thứ 20 cần <M t="u_{20} = 61" /> que.</p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span>Hình thứ {n} dùng <M t={`u_{${n}} = 3\\cdot ${n} + 1 = ${3 * n + 1}`} /> que. Hình thứ 20 cần <M t="u_{20} = 61" /> que.</span></p>
     </div>
   );
 }
@@ -54,7 +54,7 @@ export function SeqLab() {
         <Slider label={<>Số hạng thứ <M t={`k = ${kk}`} /></>} v={kk} set={setK} min={1} max={N} step={1} />
       </div>
       <TermTable us={us} hi={kk} />
-      <p className="fig-eq" style={{ margin: 0 }}><M t={`u_{${kk}} = ${tx(us[kk - 1])}`} />. Dãy <M t={s.t} /> là dãy {s.mono}, {s.bound[0]}{s.bound[1] ? <>: <M t={s.bound[1]} /></> : null}.</p>
+      <p className="fig-eq" style={{ margin: 0 }}><span><M t={`u_{${kk}} = ${tx(us[kk - 1])}`} />. Dãy <M t={s.t} /> là dãy {s.mono}, {s.bound[0]}{s.bound[1] ? <>: <M t={s.bound[1]} /></> : null}.</span></p>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function MonoLab() {
       <p style={{ margin: 0 }}>Dãy <M t="u_n = \dfrac{an + 1}{n + 2}" />. Đổi <M t="a" /> và xem các điểm đi lên hay đi xuống.</p>
       <SeqPlot us={us} v={v} H={280} ystep={0.5} ylabel={1} extra={<><Seg x1={-1} y1={a} x2={12} y2={a} cls="sg-d" /><Tag x={10.6} y={a + 0.12} anchor="end">{`y = ${tx(a, 1).replace('{,}', ',')}`}</Tag></>} />
       <div className="fig-ctl"><Slider label={<M t={`a = ${tx(a, 1)}`} />} v={a} set={setA} min={-2} max={4} step={0.5} /></div>
-      <p className="fig-eq" style={{ margin: 0 }}><M t={`u_{n+1} - u_n = \\dfrac{2a - 1}{(n+2)(n+3)} = \\dfrac{${tx(d, 1)}}{(n+2)(n+3)}`} />, nên dãy {d > 0 ? 'tăng' : d < 0 ? 'giảm' : 'không đổi (dãy hằng)'}. Các số hạng luôn nằm giữa <M t={`u_1 = ${tx(us[0])}`} /> và đường <M t={`y = ${tx(a, 1)}`} />.</p>
+      <p className="fig-eq" style={{ margin: 0 }}><span><M t={`u_{n+1} - u_n = \\dfrac{2a - 1}{(n+2)(n+3)} = \\dfrac{${tx(d, 1)}}{(n+2)(n+3)}`} />, nên dãy {d > 0 ? 'tăng' : d < 0 ? 'giảm' : 'không đổi (dãy hằng)'}. Các số hạng luôn nằm giữa <M t={`u_1 = ${tx(us[0])}`} /> và đường <M t={`y = ${tx(a, 1)}`} />.</span></p>
     </div>
   );
 }
