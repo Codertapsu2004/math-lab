@@ -70,7 +70,7 @@ export function SolveLab() {
         </Plane>
       </div>
       <div className="fig-ctl"><Slider label={<>Giá trị <M t={`m = ${mTex(m)}`} /></>} v={idx} set={setI} min={0} max={list.length - 1} step={1} show={num(m)} /></div>
-      <p className={'fig-eq ' + (none ? 'no' : 'ok')}>{none ? <>Vì <M t={`-1 \\le \\${f} x \\le 1`} /> nên phương trình vô nghiệm.</> : <M t={`\\${f} x = ${mTex(m)} = \\${f}\\left(${radTex(a)}\\right) \\iff ${sol}\\quad(k\\in\\mathbb Z)`} />}</p>
+      <p className={'fig-eq ' + (none ? 'no' : 'ok')}><span>{none ? <>Vì <M t={`-1 \\le \\${f} x \\le 1`} /> nên phương trình vô nghiệm.</> : <M t={`\\${f} x = ${mTex(m)} = \\${f}\\left(${radTex(a)}\\right) \\iff ${sol}\\quad(k\\in\\mathbb Z)`} />}</span></p>
       {!none && <p className="muted" style={{ margin: 0 }}>Trên đoạn <M t="[-2\pi;\,2\pi]" /> có {roots.length} nghiệm (các chấm trên đồ thị).</p>}
     </div>
   );
@@ -94,7 +94,7 @@ export function CountLab() {
         {roots.map(x => <Dot key={x} x={x} y={0.5} r={6} cls="dt dt-s" />)}
       </Plane>
       <div className="fig-ctl"><Slider label={<>Đầu mút <M t={`b \\approx ${n2(b)}`} /></>} v={b} set={setB} min={0.3} max={12.6} step={0.05} /></div>
-      <p className="fig-eq">Có {roots.length} nghiệm: {roots.length ? <M t={roots.map(x => radTex(Math.round(x / DEG))).join(',\\ ')} /> : 'chưa có'}.</p>
+      <p className="fig-eq"><span>Có {roots.length} nghiệm: {roots.length ? <M t={roots.map(x => radTex(Math.round(x / DEG))).join(',\\ ')} /> : 'chưa có'}.</span></p>
     </div>
   );
 }

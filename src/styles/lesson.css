@@ -378,3 +378,25 @@
 .pm-row span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--edge);border-radius:12px;padding:3px 6px;background:var(--surface)}
 .pm-row b{font:600 13px var(--mono)}
 .pm-row .tg{padding:2px 10px;min-width:0}
+/* Hình không gian */
+.sp-w{display:grid;gap:6px}
+.sp{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.sp.rot{cursor:grab}.sp.rot:active{cursor:grabbing}
+.sp-hint{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);min-height:34px}
+.fc3{fill:color-mix(in oklab,var(--brand) 8%,transparent)}
+.fc3-a{fill:color-mix(in oklab,var(--sun) 40%,transparent)}
+.fc3-b{fill:color-mix(in oklab,var(--mint) 30%,transparent)}
+.e3{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.e3.hid,.hid{stroke-dasharray:6 6;opacity:.75}
+.x3{stroke:var(--muted);stroke-width:1.8}
+.e3.r3,.r3{stroke:var(--brand);stroke-width:3.4}
+.e3.g3,.g3{stroke:var(--ok);stroke-width:3.4}
+.e3.a3,.a3{stroke:var(--accent);stroke-width:3.4}
+.e3.p3,.p3{stroke:var(--grape);stroke-width:3}
+.pl3{fill:color-mix(in oklab,var(--sun) 45%,transparent);stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+.pl3b{fill:color-mix(in oklab,var(--mint) 30%,transparent);stroke:var(--ok);stroke-width:2;stroke-linejoin:round}
+.pp3{fill:color-mix(in oklab,var(--sky) 16%,transparent);stroke:var(--sky);stroke-width:1.6}
+.pp3b{fill:color-mix(in oklab,var(--sun) 22%,transparent);stroke:var(--accent);stroke-width:1.6}
+.pt3 circle{fill:var(--ink)}.pt3.on circle{fill:var(--accent)}.pt3.ok circle{fill:var(--ok)}.pt3.br circle{fill:var(--brand)}
+.lb3{font:700 17px/1 var(--font);fill:var(--ink);paint-order:stroke;stroke:var(--plane);stroke-width:4px;stroke-linejoin:round}
+.pp-l{font-style:italic;font-size:16px;fill:var(--sky)}

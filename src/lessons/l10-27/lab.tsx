@@ -47,7 +47,7 @@ export function UrnLab() {
       <div className="urn" aria-hidden="true">{Array.from({ length: r }, (_, i) => <span key={'r' + i} className="ball r" />)}{Array.from({ length: b }, (_, i) => <span key={'b' + i} className="ball b" />)}</div>
       <p className="fig-eq"><M t={`P = \\frac{C_{${r}}^{${jj}}\\cdot C_{${b}}^{${kk - jj}}}{C_{${r + b}}^{${kk}}} = \\frac{${C(r, jj)}\\cdot ${C(b, kk - jj)}}{${T}} = \\frac{${F}}{${T}} \\approx ${k3(F / T)}`} /></p>
       <div className="fig-btns"><button type="button" className="tg" onClick={() => run(100)}>Bốc thử 100 lần</button><button type="button" className="tg" onClick={() => run(1000)}>Bốc thử 1000 lần</button><button type="button" className="tg" onClick={() => setSim([0, 0])}>Xóa</button></div>
-      <p className="fig-eq">{sim[1] ? <>Thí nghiệm: {sim[0]} lần thành công trong {sim[1]} lần bốc, tần suất <M t={`\\approx ${k3(sim[0] / sim[1])}`} /></> : 'Chưa bốc lần nào.'}</p>
+      <p className="fig-eq"><span>{sim[1] ? <>Thí nghiệm: {sim[0]} lần thành công trong {sim[1]} lần bốc, tần suất <M t={`\\approx ${k3(sim[0] / sim[1])}`} /></> : 'Chưa bốc lần nào.'}</span></p>
       <p className="muted" style={{ margin: 0 }}>Chọn đỏ và chọn xanh là hai công đoạn nên nhân; mẫu số là mọi cách bốc {kk} bi từ {r + b} bi.</p>
     </div>
   );

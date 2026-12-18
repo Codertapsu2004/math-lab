@@ -70,7 +70,7 @@ export function VarLab() {
         {xs.map((x, i) => <circle key={i} cx={X(x)} cy={base} r={8} style={{ fill: COL[i], stroke: 'var(--ink)', strokeWidth: 2 }} />)}
         <g className="sc-m mu"><line x1={X(m)} x2={X(m)} y1={10} y2={base} /><text x={X(m)} y={H - 4} textAnchor="middle">x̄ = {n2(m)}</text></g>
       </svg>
-      <p className="fig-eq"><M t={`s^2 = \\frac{${xs.map(x => `(${x} - ${t2(m)})^2`).join(' + ')}}{5} = ${t2(vari(xs))}`} /></p>
+      <p className="fig-eq"><span><M t={`s^2 = \\frac{${xs.map(x => `(${x} - ${t2(m)})^2`).join(' + ')}}{5} = ${t2(vari(xs))}`} /></span></p>
       <p className="fig-eq"><M t={`s = \\sqrt{s^2} \\approx ${t2(sd(xs))}`} /></p>
       <p className="muted" style={{ margin: 0 }}>Mỗi hình vuông có cạnh bằng khoảng cách từ một số liệu tới <M t="\bar x" />. Phương sai là <b>diện tích trung bình</b> của năm hình vuông. Kéo một số ra xa: hình vuông của nó to rất nhanh.</p>
     </div>

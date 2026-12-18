@@ -47,9 +47,9 @@ export function OrderLab() {
       <div className="fig-btns"><Toggle on={grp} set={setGrp}>Bỏ qua thứ tự: gom các cách có cùng các chữ cái</Toggle></div>
       {!grp ? <div className="chips">{all.map(s => <span key={s} className="chip">{s}</span>)}</div>
         : <div className="chips">{Object.entries(groups).map(([g, ss]) => <span key={g} className="chip grp"><b>{'{' + [...g].join(', ') + '}'}</b> {ss.join(' ')}</span>)}</div>}
-      <p className="fig-eq">{!grp
+      <p className="fig-eq"><span>{!grp
         ? <M t={`${kk === n ? `P_{${n}} = ${n}!` : `A_{${n}}^{${kk}} = \\frac{${n}!}{(${n} - ${kk})!}`} = ${all.length}`} />
-        : <M t={`C_{${n}}^{${kk}} = \\frac{A_{${n}}^{${kk}}}{${kk}!} = \\frac{${all.length}}{${fact(kk)}} = ${C(n, kk)}`} />}</p>
+        : <M t={`C_{${n}}^{${kk}} = \\frac{A_{${n}}^{${kk}}}{${kk}!} = \\frac{${all.length}}{${fact(kk)}} = ${C(n, kk)}`} />}</span></p>
       <p className="muted" style={{ margin: 0 }}>{!grp ? <>Mỗi ô là một cách xếp <M t="k" /> chữ cái khác nhau <b>có thứ tự</b> lấy từ <M t="n" /> chữ cái đầu bảng chữ cái.</> : <>Mỗi nhóm là một <b>tổ hợp</b>; trong nhóm có đúng <M t={`${kk}! = ${fact(kk)}`} /> cách sắp thứ tự, nên số tổ hợp bằng số chỉnh hợp chia cho <M t={`${kk}!`} />.</>}</p>
     </div>
   );

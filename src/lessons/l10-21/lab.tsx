@@ -80,7 +80,7 @@ export function CondLab() {
         {k > 0 && <Circ x={a} y={b} r={Math.sqrt(k)} />}
         <Dot x={a} y={b} r={k === 0 ? 7 : 5} cls={k === 0 ? 'dt dt-v' : 'dt'} label="I" />
       </Plane>
-      <p className={k > 0 ? 'fig-eq' : 'fig-eq no'}><M t={`a^2 + b^2 - c = ${a * a} + ${b * b} ${c < 0 ? '+' : '-'} ${Math.abs(c)} = ${k}`} />{k > 0 ? <> {'>'} 0: đường tròn tâm <M t={`I${P(a, b)}`} />, bán kính <M t={`R = ${Number.isInteger(Math.sqrt(k)) ? Math.sqrt(k) : `\\sqrt{${k}}`}`} />.</> : k === 0 ? <> = 0: chỉ có đúng một điểm <M t={`I${P(a, b)}`} />, không phải đường tròn.</> : <> {'<'} 0: không có điểm nào, phương trình vô nghiệm.</>}</p>
+      <p className={k > 0 ? 'fig-eq' : 'fig-eq no'}><span><M t={`a^2 + b^2 - c = ${a * a} + ${b * b} ${c < 0 ? '+' : '-'} ${Math.abs(c)} = ${k}`} />{k > 0 ? <> {'>'} 0: đường tròn tâm <M t={`I${P(a, b)}`} />, bán kính <M t={`R = ${Number.isInteger(Math.sqrt(k)) ? Math.sqrt(k) : `\\sqrt{${k}}`}`} />.</> : k === 0 ? <> = 0: chỉ có đúng một điểm <M t={`I${P(a, b)}`} />, không phải đường tròn.</> : <> {'<'} 0: không có điểm nào, phương trình vô nghiệm.</>}</span></p>
     </div>
   );
 }

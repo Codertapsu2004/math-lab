@@ -34,7 +34,7 @@ export function DiceSim() {
         </g>)}
       </svg>
       <div className="fig-btns"><Toggle on={th} set={setTh}>Hiện xác suất tính theo lí thuyết</Toggle></div>
-      <p className="fig-eq">{N ? <>Đã tung <b>{N}</b> lần{last ? <>, lần cuối được <b>{last[0]}</b> và <b>{last[1]}</b></> : null}. Tần suất tổng bằng 7: <M t={`\\frac{${cnt[7]}}{${N}} \\approx ${num(cnt[7] / N, 3).replace(',', '{,}')}`} /></> : 'Chưa tung lần nào.'}</p>
+      <p className="fig-eq"><span>{N ? <>Đã tung <b>{N}</b> lần{last ? <>, lần cuối được <b>{last[0]}</b> và <b>{last[1]}</b></> : null}. Tần suất tổng bằng 7: <M t={`\\frac{${cnt[7]}}{${N}} \\approx ${num(cnt[7] / N, 3).replace(',', '{,}')}`} /></> : 'Chưa tung lần nào.'}</span></p>
       {th && <p className="muted" style={{ margin: 0 }}>Vạch ngang là xác suất <M t="\frac{n(A)}{36}" />. Tổng 7 có 6 cách trong 36: <M t="P = \frac{6}{36} = \frac16 \approx 0{,}167" />. Tung càng nhiều, cột càng sát vạch.</p>}
     </div>
   );
@@ -63,7 +63,7 @@ export function SpaceLab() {
         <span />{[1, 2, 3, 4, 5, 6].map(b => <span key={b} className="dh">{b}</span>)}
         {[1, 2, 3, 4, 5, 6].map(a => <Fragment key={a}><span className="dh">{a}</span>{[1, 2, 3, 4, 5, 6].map(b => <button key={a + '-' + b} type="button" className={'dc' + (inA(a, b) ? ' in' : '')} onClick={() => tap(a, b)}>{a},{b}</button>)}</Fragment>)}
       </div>
-      <p className="fig-eq">{own ? 'Biến cố bạn tự chọn' : <><M t={neg ? `\\overline{A}:\\ \\text{không phải } ${EVS[e].tex}` : `A:\\ ${EVS[e].tex}`} /></>}<br /><M t={`n(\\Omega) = 36,\\quad n = ${n},\\quad P = \\frac{${n}}{36}${n && rx !== n ? ` = \\frac{${rx}}{${ry}}` : ''} \\approx ${num(n / 36, 3).replace(',', '{,}')}`} /></p>
+      <p className="fig-eq"><span>{own ? 'Biến cố bạn tự chọn' : <><M t={neg ? `\\overline{A}:\\ \\text{không phải } ${EVS[e].tex}` : `A:\\ ${EVS[e].tex}`} /></>}<br /><M t={`n(\\Omega) = 36,\\quad n = ${n},\\quad P = \\frac{${n}}{36}${n && rx !== n ? ` = \\frac{${rx}}{${ry}}` : ''} \\approx ${num(n / 36, 3).replace(',', '{,}')}`} /></span></p>
       <p className="muted" style={{ margin: 0 }}>Hàng là mặt của xúc xắc thứ nhất, cột là mặt của xúc xắc thứ hai. Bấm vào ô bất kì để thêm hoặc bớt kết quả và tự tạo biến cố của bạn.</p>
     </div>
   );

@@ -58,7 +58,7 @@ export function SysLab() {
   return (
     <div className="fig nw">
       <div className="fig-btns">{SYS.map((_, i) => <Toggle key={i} on={k === i} set={() => { setK(i); setN(1); }}>Hệ {i + 1}</Toggle>)}</div>
-      <p className="fig-eq"><M t={`\\begin{cases} ${SYS[k].map((q, i) => i < n ? ineqTex(q) : `\\color{gray}{${ineqTex(q)}}`).join(' \\\\ ')} \\end{cases}`} /></p>
+      <p className="fig-eq"><span><M t={`\\begin{cases} ${SYS[k].map((q, i) => i < n ? ineqTex(q) : `\\color{gray}{${ineqTex(q)}}`).join(' \\\\ ')} \\end{cases}`} /></span></p>
       <Plane v={{ x0: -2, x1: 7, y0: -2, y1: 6 }} H={380}>
         {qs.map((q, i) => <Out key={i} q={q} cls={'hp-out' + (i % 2 ? ' c2' : '')} />)}
         {n === SYS[k].length && <Poly pts={region(SYS[k], [-2, 7, -2, 6])} />}

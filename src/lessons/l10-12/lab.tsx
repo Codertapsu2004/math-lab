@@ -83,7 +83,7 @@ export function RoundLab() {
         {intP.split('').map((c, k) => { if (/\d/.test(c)) cnt++; return <span key={'i' + k} className={ipos !== null && /\d/.test(c) && cnt === ipos ? 'dk' : ''}>{c}</span>; })}
         {frac && <>,{frac.split('').map((c, k) => <span key={'f' + k} className={pos === k ? 'dk' : ''}>{c}</span>)}</>}
       </p>
-      <p className="fig-eq"><M t={`d = ${tx(d, 6)} < ${tx(u, 6)}`} />, nên quy tròn đến <b>{rowName(u)}</b> (hàng thấp nhất mà <M t="d" /> còn nhỏ hơn một đơn vị của hàng đó).</p>
+      <p className="fig-eq"><span><M t={`d = ${tx(d, 6)} < ${tx(u, 6)}`} />, nên quy tròn đến <b>{rowName(u)}</b> (hàng thấp nhất mà <M t="d" /> còn nhỏ hơn một đơn vị của hàng đó).</span></p>
       <p className="fig-eq"><M t={`a \\approx ${i === 0 ? tx(r, dec).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1\\,') : tx(r, dec)}`} /></p>
       <p className="muted" style={{ margin: 0 }}>Chữ số tô màu là chữ số cuối cùng được giữ lại. Chữ số liền sau nó từ 5 trở lên thì cộng thêm 1, nhỏ hơn 5 thì giữ nguyên.</p>
     </div>
