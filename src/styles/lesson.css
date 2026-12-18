@@ -406,3 +406,4 @@
 .eps{fill:var(--ok);opacity:.13}.eps-l{stroke:var(--ok);stroke-width:1.6;stroke-dasharray:6 5}
 .lim-l{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 6}
 .ivl3{fill:var(--sun);opacity:.35}
+.vt td.on2{background:var(--ok);color:#fff}
