@@ -359,3 +359,10 @@
 .dc.in{background:var(--sun);font-weight:800}
 .urn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px}
 .ball{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink)}.ball.r{background:var(--brand)}.ball.b{background:var(--accent)}
+/* Lượng giác lớp 11 */
+.tk{stroke:var(--ink);stroke-width:2}
+.ang.ang2{stroke:var(--ok)}
+.pi-t{font:700 14px var(--mono);fill:var(--ink)}
+.hl-y{stroke:var(--sun);stroke-width:3.5}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:12px;align-items:center}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
