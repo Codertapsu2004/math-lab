@@ -29,3 +29,15 @@ export function Arrow({ a, b, cls = 'v1', label, lx = 0, ly = 0.3, dash }: { a: 
 }
 /** Tên vectơ kiểu "u→" trong SVG. */
 export const vn = (t: string) => <>{t}<tspan className="vec-hat" dx="-0.9em" dy="-0.55em">→</tspan></>;
+
+/** Đường thẳng ax + by + c = 0 vẽ hết khung hình (kể cả đường thẳng đứng). */
+export function LineL({ l, cls = 'ln' }: { l: [number, number, number]; cls?: string }) {
+  const s = useSc(); const [a, b, c] = l;
+  if (Math.abs(a) < 1e-12 && Math.abs(b) < 1e-12) return null;
+  const { x0, x1, y0, y1 } = s.v, R = 4 * Math.max(x1 - x0, y1 - y0);
+  const px = Math.abs(b) > 1e-12 ? 0 : -c / a, py = Math.abs(b) > 1e-12 ? -c / b : 0;
+  const n = Math.hypot(a, b), dx = -b / n, dy = a / n;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const t0 = (cx - px) * dx + (cy - py) * dy, mx = px + t0 * dx, my = py + t0 * dy;
+  return <line x1={s.X(mx - R * dx)} y1={s.Y(my - R * dy)} x2={s.X(mx + R * dx)} y2={s.Y(my + R * dy)} className={cls} />;
+}

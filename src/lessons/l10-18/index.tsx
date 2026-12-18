@@ -74,7 +74,7 @@ export default function L10_18({ part }: { part?: string }) {
       <div className="card"><b>Dạng 2</b><M t="\sqrt{f} = g \Rightarrow f = g^2,\ \text{giữ } g \ge 0" /></div>
       <div className="card"><b>Nghiệm "lạ"</b><span>bình phương có thể sinh nghiệm mới, nên luôn thử lại</span></div>
       <div className="card"><b>Trên đồ thị</b><span>giao điểm nằm dưới trục Ox thì loại</span></div>
-      <p className="muted next">Bài trước: <a href="#/bai/10-17">Bài 17. Dấu của tam thức bậc hai</a>. Đây là bài cuối của chương VI.</p>
+      <p className="muted next">Bài trước: <a href="#/bai/10-17">Bài 17. Dấu của tam thức bậc hai</a>. Bài tiếp theo: <a href="#/bai/10-19">Bài 19. Phương trình đường thẳng</a>.</p>
     </div> },
   ];
   return (

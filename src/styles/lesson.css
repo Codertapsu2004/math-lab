@@ -324,3 +324,13 @@
 .dk{background:var(--sun);color:#1d1536;border-radius:5px;padding:0 3px}
 .dk.q{background:color-mix(in oklab,#d98a00 45%,var(--surface))}
 .data-row{margin:0;padding:8px 14px;border-radius:12px;background:var(--surface-2);border:1.5px solid var(--line)}
+.ln{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.ln.l2{stroke:var(--grape)}.ln.l3{stroke:var(--ok)}.ln.lg{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6}
+.ship{font-size:26px}
+.cc2{fill:color-mix(in oklab,var(--sky) 14%,transparent);stroke:var(--accent);stroke-width:4}
+.foc circle{fill:var(--bad);stroke:var(--ink);stroke-width:2}
+.dg2 .dg-in{fill:var(--pink)}
+.ccn{fill:color-mix(in oklab,var(--accent) 10%,transparent);stroke:var(--accent);stroke-width:4;stroke-dasharray:none}
+.ccn.ccn-g{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6}
+.ccn.ccn-r{fill:color-mix(in oklab,var(--ok) 10%,transparent);stroke:var(--ok);stroke-dasharray:10 8;stroke-width:3}
+.cv.cv-dir{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:8 6}
