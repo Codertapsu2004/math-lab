@@ -424,3 +424,4 @@
 .vn-n text{font:800 17px var(--mono);fill:var(--ink)}
 .dc.a{box-shadow:inset 0 -4px 0 var(--brand)}.dc.b{box-shadow:inset 0 4px 0 var(--accent)}.dc.a.b{box-shadow:inset 0 -4px 0 var(--brand),inset 0 4px 0 var(--accent)}
 .fig-eq.no{border-color:var(--bad)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}@media (max-width:600px){.duo{grid-template-columns:1fr}}
