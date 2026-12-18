@@ -169,3 +169,5 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:var(--pop-lg)}
 .neg-zone{fill:color-mix(in oklab,var(--bad) 8%,transparent)}
 .sea{fill:color-mix(in oklab,var(--sky) 30%,var(--plane))}
 .key-o{color:var(--accent);font-weight:700}.key-b{color:var(--brand);font-weight:700}
+
+.q15{display:flex;flex-direction:column;gap:12px;margin-top:12px}.q15-row{display:flex;flex-direction:column;gap:8px}.q15-chips{display:flex;flex-wrap:wrap;gap:8px}.q15-chips a{padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none;color:inherit;background:var(--surface)}.q15-chips a:hover{border-color:var(--brand);color:var(--brand)}

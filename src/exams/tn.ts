@@ -33,3 +33,69 @@ export const TN_1: ExamDef = {
     { q: r`Dân số một thị trấn là 1 triệu người và tăng đều 2% mỗi năm. Sau ít nhất bao nhiêu năm dân số đạt 1,5 triệu người?`, ans: 21, sol: r`\(1{,}02^n \ge 1{,}5 \Leftrightarrow n \ge \dfrac{\ln 1{,}5}{\ln 1{,}02} \approx 20{,}5\), nên \(n = 21\).` },
   ],
 };
+
+/** Đề thi thử tốt nghiệp THPT số 2. Đáp án đã tính lại từng câu. */
+export const TN_2: ExamDef = {
+  id: 'tn-2', g: 12, t: 'Đề thi thử tốt nghiệp số 2', sub: 'Kiến thức lớp 11 và lớp 12, đủ ba phần như đề thi chính thức', min: 90,
+  p1: [
+    { q: r`Hàm số \(y = x^4 - 2x^2 + 1\) đạt cực đại tại`, opts: [r`x = 0`, r`x = 1`, r`x = -1`, r`x = 2`], ans: 0, sol: r`\(y' = 4x^3 - 4x\); \(y'\) đổi dấu từ dương sang âm tại \(x = 0\).` },
+    { q: r`Giá trị lớn nhất của \(y = -x^2 + 4x\) trên \([0;\,3]\) là`, opts: ['4', '3', '0', '5'], ans: 0, sol: r`Đỉnh tại \(x = 2\), \(y = 4\).` },
+    { q: r`Nghiệm của phương trình \(3^{x - 1} = 9\) là`, opts: [r`x = 3`, r`x = 2`, r`x = 1`, r`x = 4`], ans: 0, sol: r`\(x - 1 = 2\).` },
+    { q: r`Tập nghiệm của bất phương trình \(\log_{\frac12} x > 1\) là`, opts: [r`\left(0;\,\tfrac12\right)`, r`\left(\tfrac12;\,+\infty\right)`, r`(0;\,2)`, r`(-\infty;\,\tfrac12)`], ans: 0, sol: r`Cơ số nhỏ hơn 1 nên đổi chiều: \(0 < x < \tfrac12\).` },
+    { q: r`Họ nguyên hàm của \(f(x) = e^x + 2x\) là`, opts: [r`e^x + x^2 + C`, r`e^x + 2 + C`, r`xe^{x - 1} + x^2 + C`, r`e^x + 2x^2 + C`], ans: 0, sol: r`Nguyên hàm từng số hạng.` },
+    { q: r`Biết \(\displaystyle\int_1^3 f(x)\,dx = 5\). Khi đó \(\displaystyle\int_1^3 2f(x)\,dx\) bằng`, opts: ['10', '7', '5', r`\tfrac52`], ans: 0, sol: r`Đưa hằng số ra ngoài.` },
+    { q: r`Cấp số nhân có \(u_1 = 1\), \(q = 2\). Tổng 5 số hạng đầu là`, opts: ['31', '32', '16', '63'], ans: 0, sol: r`\(S_5 = \tfrac{2^5 - 1}{2 - 1}\).` },
+    { q: r`Có bao nhiêu cách chọn 2 học sinh từ 10 học sinh?`, opts: ['45', '90', '20', '100'], ans: 0, sol: r`\(C_{10}^2 = 45\).` },
+    { q: r`Gieo một con xúc xắc cân đối. Xác suất ra mặt chẵn là`, opts: [r`\tfrac12`, r`\tfrac13`, r`\tfrac16`, r`\tfrac23`], ans: 0, sol: r`Ba mặt chẵn trên sáu mặt.` },
+    { q: r`Trong không gian \(Oxyz\), khoảng cách từ \(O\) đến mặt phẳng \(2x + 2y - z - 6 = 0\) là`, opts: ['2', '6', '3', '1'], ans: 0, sol: r`\(\tfrac{6}{\sqrt{4 + 4 + 1}}\).` },
+    { q: r`Đường thẳng qua \(A(1;\,2;\,3)\) có vectơ chỉ phương \((2;\,0;\,-1)\) có phương trình tham số`, opts: [r`x = 1 + 2t,\ y = 2,\ z = 3 - t`, r`x = 2 + t,\ y = 2t,\ z = -1 + 3t`, r`x = 1 + 2t,\ y = 2 + t,\ z = 3 - t`, r`x = 1 - 2t,\ y = 2,\ z = 3 - t`], ans: 0, sol: r`Điểm cộng \(t\) lần vectơ chỉ phương.` },
+    { q: r`Mặt cầu tâm \(I(1;\,-2;\,0)\) bán kính 3 có phương trình`, opts: [r`(x - 1)^2 + (y + 2)^2 + z^2 = 9`, r`(x + 1)^2 + (y - 2)^2 + z^2 = 9`, r`(x - 1)^2 + (y + 2)^2 + z^2 = 3`, r`(x - 1)^2 + (y - 2)^2 + z^2 = 9`], ans: 0, sol: r`Thế tọa độ tâm và \(R^2 = 9\).` },
+  ],
+  p2: [
+    { q: r`Cho hàm số \(f(x) = \dfrac{2x - 1}{x + 1}\).`, it: [[r`Tập xác định là \(\mathbb{R} \setminus \{-1\}\).`, true], [r`\(f'(x) = \dfrac{3}{(x + 1)^2}\).`, true], [r`Đồ thị có tiệm cận ngang \(y = 2\).`, true], [r`Hàm số nghịch biến trên \((-1;\,+\infty)\).`, false]], sol: r`\(f'(x) = \dfrac{2 + 1}{(x + 1)^2} > 0\) nên hàm số đồng biến trên từng khoảng xác định.` },
+    { q: r`Một bể nước được bơm vào với tốc độ \(v(t) = 2t + 3\) (lít/phút), lúc đầu bể rỗng.`, it: [[r`Lượng nước sau \(t\) phút là \(V(t) = t^2 + 3t\).`, true], [r`Sau 2 phút bể có 10 lít.`, true], [r`Từ phút thứ 2 đến phút thứ 4 bể nhận thêm 18 lít.`, true], [r`Sau 10 phút bể có 100 lít.`, false]], sol: r`\(V(4) - V(2) = 28 - 10 = 18\); \(V(10) = 100 + 30 = 130\).` },
+    { q: r`Một hộp có 5 bi đỏ và 3 bi xanh. Lấy ngẫu nhiên 2 bi.`, it: [[r`Số cách lấy là 28.`, true], [r`Xác suất lấy được 2 bi đỏ là \(\tfrac{10}{28}\).`, true], [r`Xác suất lấy được 2 bi khác màu là \(\tfrac{15}{28}\).`, true], [r`Xác suất lấy được ít nhất 1 bi xanh là \(\tfrac{3}{28}\).`, false]], sol: r`Ít nhất 1 bi xanh: \(1 - \tfrac{10}{28} = \tfrac{18}{28}\).` },
+    { q: r`Trong không gian \(Oxyz\), cho \(A(1;\,0;\,0)\), \(B(0;\,2;\,0)\), \(C(0;\,0;\,3)\).`, it: [[r`Mặt phẳng \((ABC)\) có phương trình \(\tfrac{x}{1} + \tfrac{y}{2} + \tfrac{z}{3} = 1\).`, true], [r`Một vectơ pháp tuyến của \((ABC)\) là \((6;\,3;\,2)\).`, true], [r`Thể tích tứ diện \(OABC\) bằng 1.`, true], [r`Khoảng cách từ \(O\) đến \((ABC)\) bằng 1.`, false]], sol: r`\((ABC): 6x + 3y + 2z - 6 = 0\), \(d = \tfrac{6}{7}\), \(V = \tfrac16 \cdot 1 \cdot 2 \cdot 3 = 1\).` },
+  ],
+  p3: [
+    { q: r`Tìm giá trị nhỏ nhất của \(y = x^3 - 3x + 1\) trên \([0;\,2]\).`, ans: -1, sol: r`\(y(0) = 1\), \(y(1) = -1\), \(y(2) = 3\).` },
+    { q: r`Tính diện tích hình phẳng giới hạn bởi \(y = x^2 - 1\) và trục hoành.`, ans: 1.33, sol: r`\(\int_{-1}^{1} (1 - x^2)\,dx = \tfrac43 \approx 1{,}33\).` },
+    { q: r`Một người gửi 50 triệu đồng, lãi kép 8% một năm. Sau ít nhất bao nhiêu năm số tiền vượt 70 triệu đồng?`, ans: 5, sol: r`\(1{,}08^4 \approx 1{,}36\), \(1{,}08^5 \approx 1{,}47 > 1{,}4\).` },
+    { q: r`Có bao nhiêu số tự nhiên có 3 chữ số khác nhau lập từ các chữ số 1, 2, 3, 4, 5?`, ans: 60, sol: r`\(A_5^3 = 5 \cdot 4 \cdot 3\).` },
+    { q: r`Cho \(P(A) = 0{,}4\), \(P(B \mid A) = 0{,}5\), \(P(B \mid \bar A) = 0{,}2\). Tính \(P(B)\).`, ans: 0.32, sol: r`\(0{,}4 \cdot 0{,}5 + 0{,}6 \cdot 0{,}2 = 0{,}2 + 0{,}12\).` },
+    { q: r`Một khinh khí cầu bay từ \(A(0;\,0;\,0)\) đến \(B(3;\,4;\,12)\) (đơn vị trăm mét). Quãng đường thẳng \(AB\) dài bao nhiêu trăm mét?`, ans: 13, sol: r`\(\sqrt{9 + 16 + 144} = 13\).` },
+  ],
+};
+
+/** Đề thi thử tốt nghiệp THPT số 3. Đáp án đã tính lại từng câu. */
+export const TN_3: ExamDef = {
+  id: 'tn-3', g: 12, t: 'Đề thi thử tốt nghiệp số 3', sub: 'Kiến thức lớp 11 và lớp 12, đủ ba phần như đề thi chính thức', min: 90,
+  p1: [
+    { q: r`Đồ thị hàm số \(y = \dfrac{x + 3}{x - 1}\) có tiệm cận đứng là`, opts: [r`x = 1`, r`x = -3`, r`y = 1`, r`x = 3`], ans: 0, sol: r`Mẫu bằng 0 tại \(x = 1\), tử khác 0.` },
+    { q: r`Số giao điểm của đồ thị \(y = x^3 - 3x\) với trục hoành là`, opts: ['3', '1', '2', '0'], ans: 0, sol: r`\(x(x^2 - 3) = 0\): \(x = 0, \pm\sqrt3\).` },
+    { q: r`Với \(a > 0\), \(\log_2(4a)\) bằng`, opts: [r`2 + \log_2 a`, r`4\log_2 a`, r`2\log_2 a`, r`4 + \log_2 a`], ans: 0, sol: r`\(\log_2 4 + \log_2 a\).` },
+    { q: r`Đạo hàm của \(y = \ln(2x + 1)\) là`, opts: [r`\dfrac{2}{2x + 1}`, r`\dfrac{1}{2x + 1}`, r`\dfrac{2x}{2x + 1}`, r`2\ln(2x + 1)`], ans: 0, sol: r`\(\dfrac{u'}{u}\).` },
+    { q: r`Tích phân \(\displaystyle\int_0^{\pi} \sin x\,dx\) bằng`, opts: ['2', '0', '1', '-2'], ans: 0, sol: r`\(-\cos x\Big|_0^{\pi} = 1 + 1\).` },
+    { q: r`Thể tích khối tròn xoay khi quay hình phẳng \(y = x\), \(y = 0\), \(x = 0\), \(x = 3\) quanh \(Ox\) là`, opts: [r`9\pi`, r`3\pi`, r`27\pi`, '9'], ans: 0, sol: r`\(\pi\int_0^3 x^2\,dx = 9\pi\).` },
+    { q: r`Cho hình chóp \(S.ABC\) có \(SA \perp (ABC)\). Góc giữa \(SB\) và mặt đáy là góc`, opts: [r`\widehat{SBA}`, r`\widehat{SAB}`, r`\widehat{BSA}`, r`\widehat{SBC}`], ans: 0, sol: r`\(AB\) là hình chiếu của \(SB\) lên đáy.` },
+    { q: r`Mẫu số liệu \(2, 4, 4, 6, 9\) có trung vị là`, opts: ['4', '5', '6', '4,5'], ans: 0, sol: r`Số đứng giữa sau khi xếp tăng.` },
+    { q: r`Cho hai biến cố độc lập với \(P(A) = 0{,}3\), \(P(B) = 0{,}5\). Khi đó \(P(AB)\) bằng`, opts: [r`0{,}15`, r`0{,}8`, r`0{,}2`, r`0{,}65`], ans: 0, sol: r`\(P(A)P(B)\).` },
+    { q: r`Góc giữa hai vectơ \(\vec a = (1;\,0;\,1)\) và \(\vec b = (0;\,1;\,1)\) là`, opts: [r`60^\circ`, r`45^\circ`, r`90^\circ`, r`30^\circ`], ans: 0, sol: r`\(\cos = \tfrac{1}{\sqrt2\cdot\sqrt2} = \tfrac12\).` },
+    { q: r`Mặt phẳng qua \(A(1;\,1;\,1)\) và vuông góc với trục \(Oz\) có phương trình`, opts: [r`z - 1 = 0`, r`x - 1 = 0`, r`x + y + z - 3 = 0`, r`z = 0`], ans: 0, sol: r`Pháp tuyến \((0;\,0;\,1)\).` },
+    { q: r`Mặt cầu \(x^2 + y^2 + z^2 - 4x + 2y - 4 = 0\) có bán kính`, opts: ['3', '9', r`\sqrt5`, '2'], ans: 0, sol: r`Tâm \((2;\,-1;\,0)\), \(R^2 = 4 + 1 + 4 = 9\).` },
+  ],
+  p2: [
+    { q: r`Cho hàm số \(y = x^3 - 3x^2 + 4\).`, it: [[r`Hàm số đạt cực tiểu tại \(x = 2\).`, true], [r`Giá trị cực đại bằng 4.`, true], [r`Đồ thị tiếp xúc với trục hoành tại \(x = 2\).`, true], [r`Phương trình \(y = 5\) có ba nghiệm phân biệt.`, false]], sol: r`\(y(0) = 4\), \(y(2) = 0\). Đường \(y = 5\) nằm trên cực đại nên chỉ cắt một lần.` },
+    { q: r`Một vật được ném lên, độ cao \(h(t) = 20t - 5t^2\) (mét, giây).`, it: [[r`Vận tốc là \(v(t) = 20 - 10t\).`, true], [r`Vật đạt độ cao lớn nhất sau 2 giây.`, true], [r`Độ cao lớn nhất là 20 m.`, true], [r`Vật chạm đất sau 2 giây.`, false]], sol: r`\(h = 0\) khi \(t = 4\).` },
+    { q: r`Một xét nghiệm có độ nhạy 90% và tỉ lệ dương tính giả 5%. Trong cộng đồng có 2% người mắc bệnh.`, it: [[r`\(P(\text{dương tính} \mid \text{mắc}) = 0{,}9\).`, true], [r`\(P(\text{dương tính}) = 0{,}067\).`, true], [r`Xác suất một người dương tính thật sự mắc bệnh lớn hơn 50%.`, false], [r`\(P(\text{mắc} \mid \text{dương tính}) \approx 0{,}27\).`, true]], sol: r`\(P(+) = 0{,}02 \cdot 0{,}9 + 0{,}98 \cdot 0{,}05 = 0{,}018 + 0{,}049\). Bayes: \(\tfrac{0{,}018}{0{,}067} \approx 0{,}27\).` },
+    { q: r`Cho đường thẳng \(d: x = 1 + t,\ y = 2 - t,\ z = 2t\) và mặt phẳng \((P): x + y + z - 5 = 0\).`, it: [[r`\(d\) đi qua \(M(1;\,2;\,0)\).`, true], [r`Một vectơ chỉ phương của \(d\) là \((1;\,-1;\,2)\).`, true], [r`\(d\) cắt \((P)\) tại điểm \((2;\,1;\,2)\).`, true], [r`\(d\) song song với \((P)\).`, false]], sol: r`Thế vào: \(3 + 2t - 5 = 0 \Rightarrow t = 1\).` },
+  ],
+  p3: [
+    { q: r`Một tấm tôn hình vuông cạnh 12 dm, cắt ở bốn góc bốn hình vuông bằng nhau rồi gấp thành hộp không nắp. Thể tích lớn nhất của hộp là bao nhiêu dm³?`, ans: 128, sol: r`\(V = x(12 - 2x)^2\), \(V' = 0 \Rightarrow x = 2\), \(V = 2 \cdot 64\).` },
+    { q: r`Tính \(\displaystyle\int_1^e \dfrac{1}{x}\,dx + \int_0^1 3x^2\,dx\).`, ans: 2, sol: r`\(1 + 1\).` },
+    { q: r`Giải phương trình \(\log_3(x + 2) + \log_3 x = 1\) (lấy nghiệm dương).`, ans: 1, sol: r`\(x(x + 2) = 3 \Rightarrow x = 1\) (loại \(x = -3\)).` },
+    { q: r`Hình chóp đều \(S.ABCD\) có cạnh đáy 6, chiều cao 4. Tính thể tích.`, ans: 48, sol: r`\(\tfrac13 \cdot 36 \cdot 4\).` },
+    { q: r`Lớp có 20 nam, 15 nữ. 40% nam và 60% nữ thích Toán. Chọn ngẫu nhiên một bạn thích Toán. Xác suất bạn đó là nữ bằng bao nhiêu (làm tròn đến hàng phần trăm)?`, ans: 0.53, sol: r`\(\tfrac{9}{8 + 9} = \tfrac{9}{17} \approx 0{,}53\).` },
+    { q: r`Một máy bay bay theo đường thẳng qua \(A(1;\,1;\,1)\) và \(B(3;\,3;\,2)\). Khoảng cách \(AB\) bằng bao nhiêu?`, ans: 3, sol: r`\(\sqrt{4 + 4 + 1}\).` },
+  ],
+};
