@@ -449,3 +449,14 @@
 .ball3{fill:color-mix(in oklab,var(--sky) 18%,transparent);stroke:var(--brand);stroke-width:2.2}
 .e3.ring3{stroke:var(--brand);stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
 .pp3c{fill:color-mix(in oklab,var(--grape) 16%,transparent);stroke:var(--grape);stroke-width:1.6}
+.crowd .c0{fill:var(--surface-2);stroke:var(--edge);stroke-width:1.5}
+.crowd .c1{fill:color-mix(in oklab,var(--brand) 55%,var(--surface))}
+.crowd .c2{fill:color-mix(in oklab,var(--accent) 55%,var(--surface))}
+.crowd .c3{fill:var(--sun);stroke:var(--ink);stroke-width:1.5}
+.crowd .dim{opacity:.18}
+.crowd .ring{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.crowd text{font:600 13px var(--mono);fill:var(--ink)}
+.ct{border-collapse:collapse;margin:6px auto;font:600 14px var(--mono)}
+.ct td,.ct th{border:1.5px solid var(--edge);padding:6px 10px;text-align:center}
+.ct th{background:var(--surface-2);font-family:inherit}
+.ct td.hl{background:var(--sun)}.ct td.hb{background:color-mix(in oklab,var(--accent) 25%,var(--surface))}
