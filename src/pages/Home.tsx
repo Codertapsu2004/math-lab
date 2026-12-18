@@ -1,4 +1,4 @@
-import { GRADES, countLessons } from '../data/curriculum';
+import { GRADES, READY, countLessons } from '../data/curriculum';
 import '../styles/home.css';
 
 const AREAS = [
@@ -56,7 +56,7 @@ export default function Home() {
           <li className="card"><b>{total}</b><span>bài theo SGK</span></li>
           <li className="card"><b>4</b><span>khu học</span></li>
           <li className="card"><b>3</b><span>dạng câu hỏi thi</span></li>
-          <li className="card"><b>4</b><span>bài đã mở (chương VI lớp 10)</span></li>
+          <li className="card"><b>{Object.keys(READY).length}</b><span>bài đã mở</span></li>
         </ul>
       </section>
       <section className="wrap hm-sec">

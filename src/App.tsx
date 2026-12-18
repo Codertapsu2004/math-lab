@@ -6,15 +6,11 @@ import Review from './pages/Review';
 import Exams from './pages/Exams';
 import Life from './pages/Life';
 import ExamPage from './pages/ExamPage';
+import { LESSON_LOADERS } from './data/curriculum';
 
 type LP = { part?: string };
 /** Mỗi bài là một gói riêng, chỉ tải khi mở bài. */
-const LESSONS: Record<string, React.LazyExoticComponent<(p: LP) => React.ReactElement>> = {
-  '10-15': lazy(() => import('./lessons/l10-15')),
-  '10-16': lazy(() => import('./lessons/l10-16')),
-  '10-17': lazy(() => import('./lessons/l10-17')),
-  '10-18': lazy(() => import('./lessons/l10-18')),
-};
+const LESSONS = Object.fromEntries(Object.entries(LESSON_LOADERS).map(([k, f]) => [k, lazy(f as () => Promise<{ default: (p: LP) => React.ReactElement }>)]));
 
 const NAV: [string, string, Route['k'][]][] = [
   ['#/thuc-hanh', 'Phòng thực hành', ['lab']],

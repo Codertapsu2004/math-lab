@@ -1,6 +1,12 @@
 /** Mục lục SGK Toán Kết nối tri thức với cuộc sống, lớp 10, 11, 12. */
 export type Chap = { n: string; t: string; ls: [number, string][] };
-export const READY: Record<string, string> = { '10-15': '#/bai/10-15', '10-16': '#/bai/10-16', '10-17': '#/bai/10-17', '10-18': '#/bai/10-18' };
+/** Mọi bài đã soạn nằm trong src/lessons/lG-NN, tự nhận ra khi dựng, không phải khai báo tay. */
+const MODS = import.meta.glob('../lessons/l*/index.tsx');
+export const LESSON_LOADERS: Record<string, () => Promise<unknown>> = Object.fromEntries(Object.entries(MODS).map(([p, f]) => {
+  const m = /l(\d+)-(\d+)\//.exec(p)!; return [`${+m[1]}-${+m[2]}`, f];
+}));
+export const READY: Record<string, string> = Object.fromEntries(Object.keys(LESSON_LOADERS).map(k => [k, `#/bai/${k}`]));
+export const readyIn = (g: number) => Object.keys(READY).filter(k => k.startsWith(g + '-')).length;
 export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] }> = {
   10: { color: 'linear-gradient(135deg,#4338ff,#38b6ff)', tag: 'Đại số, hình học phẳng, thống kê, tổ hợp', chaps: [
     { n: 'I', t: 'Mệnh đề và tập hợp', ls: [[1, 'Mệnh đề'], [2, 'Tập hợp và các phép toán trên tập hợp']] },
