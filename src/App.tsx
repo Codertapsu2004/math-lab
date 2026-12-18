@@ -1,21 +1,25 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useRoute, type Route } from './lib/route';
 import Home from './pages/Home';
 import Labs from './pages/Labs';
 import Review from './pages/Review';
 import Exams from './pages/Exams';
 import Life from './pages/Life';
-import L10_15 from './lessons/l10-15';
-import L10_16 from './lessons/l10-16';
-import L10_17 from './lessons/l10-17';
-import L10_18 from './lessons/l10-18';
+import ExamPage from './pages/ExamPage';
 
-const LESSONS: Record<string, (p: { part?: string }) => React.ReactElement> = { '10-15': L10_15, '10-16': L10_16, '10-17': L10_17, '10-18': L10_18 };
+type LP = { part?: string };
+/** Mỗi bài là một gói riêng, chỉ tải khi mở bài. */
+const LESSONS: Record<string, React.LazyExoticComponent<(p: LP) => React.ReactElement>> = {
+  '10-15': lazy(() => import('./lessons/l10-15')),
+  '10-16': lazy(() => import('./lessons/l10-16')),
+  '10-17': lazy(() => import('./lessons/l10-17')),
+  '10-18': lazy(() => import('./lessons/l10-18')),
+};
 
 const NAV: [string, string, Route['k'][]][] = [
   ['#/thuc-hanh', 'Phòng thực hành', ['lab']],
   ['#/on-bai/10', 'Ôn bài 10 · 11 · 12', ['review', 'lesson']],
-  ['#/luyen-thi/10', 'Luyện thi', ['exam']],
+  ['#/luyen-thi/10', 'Luyện thi', ['exam', 'de']],
   ['#/doi-song', 'Toán đời sống', ['life']],
 ];
 export const Logo = () => (
@@ -54,7 +58,8 @@ export default function App() {
     case 'review': page = <Review g={r.g} />; break;
     case 'exam': page = <Exams g={r.g} />; break;
     case 'life': page = <Life />; break;
-    case 'lesson': { const L = LESSONS[r.id]; page = L ? <L part={r.part} /> : <Missing />; break; }
+    case 'lesson': { const L = LESSONS[r.id]; page = L ? <Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở bài…</p></div>}><L part={r.part} /></Suspense> : <Missing />; break; }
+    case 'de': page = <ExamPage id={r.id} />; break;
     default: page = <Missing />;
   }
   return (

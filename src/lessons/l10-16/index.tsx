@@ -5,7 +5,6 @@ import { Plane, Curve, Dot, VLine, type View } from '../../ui/Plane';
 import { ParLab, VertexDrag, DeltaLab, DrawSteps, BBTLab } from './lab';
 import { KickBall, Classify, Gate, Match, VertexDrill } from './apps';
 import { Quiz15 } from './quiz';
-import '../../styles/lesson.css';
 
 function ExFig({ a, b, c, pts, v }: { a: number; b: number; c: number; pts: [number, number, string][]; v: View }) {
   const h = -b / (2 * a);

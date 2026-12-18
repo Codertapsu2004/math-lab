@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 export type Route =
   | { k: 'home' } | { k: 'lab' } | { k: 'review'; g: number } | { k: 'exam'; g: number }
-  | { k: 'life' } | { k: 'lesson'; id: string; part?: string } | { k: '404' };
+  | { k: 'life' } | { k: 'lesson'; id: string; part?: string } | { k: 'de'; id: string } | { k: '404' };
 export function parse(h: string): Route {
   const p = h.replace(/^#\/?/, '');
   if (p === '' || p === 'trang-chu') return { k: 'home' };
@@ -13,6 +13,8 @@ export function parse(h: string): Route {
   if (m) return { k: 'exam', g: +(m[1] || 10) };
   m = p.match(/^bai\/([0-9]+-[0-9]+)(?:\?phan=([a-z0-9-]+))?$/);
   if (m) return { k: 'lesson', id: m[1], part: m[2] };
+  m = p.match(/^de\/([a-z0-9-]+)$/);
+  if (m) return { k: 'de', id: m[1] };
   return { k: '404' };
 }
 export function useRoute(): Route {

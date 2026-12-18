@@ -5,7 +5,6 @@ import { Plane, type View } from '../../ui/Plane';
 import { Profit, SignLab, SignedCurve, SignTable, IneqSteps, ParamM, BallAbove, type Tri } from './lab';
 import { SignBuilder, IneqDrill } from './apps';
 import { Quiz15 } from './quiz';
-import '../../styles/lesson.css';
 
 function ExFig({ t, v }: { t: Tri; v: View }) {
   return <div className="fig"><Plane v={v} step={1} label={1} H={440}><SignedCurve t={t} /></Plane><SignTable t={t} /></div>;

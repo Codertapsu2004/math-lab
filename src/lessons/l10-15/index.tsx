@@ -4,7 +4,6 @@ import { Reveal } from '../../ui/Reveal';
 import { TempDay, VLineTest, FnLab, OnGraph, MonoLab, LinearMono } from './lab';
 import { ThreeWays, FnOrNot, Electricity, DomainDrill, MonoDrill, ExGraph } from './apps';
 import { Quiz15 } from './quiz';
-import '../../styles/lesson.css';
 
 export default function L10_15({ part }: { part?: string }) {
   const parts = [

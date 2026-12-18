@@ -5,7 +5,6 @@ import { Ask } from '../../ui/Ask';
 import { TwoHouses, SquareLab, LineRootLab, Cable } from './lab';
 import { SolveSteps, CheckDrill, EqFig } from './apps';
 import { Quiz15 } from './quiz';
-import '../../styles/lesson.css';
 
 export default function L10_18({ part }: { part?: string }) {
   const parts = [
