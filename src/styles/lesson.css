@@ -440,3 +440,9 @@
 .lb3.ax3-t{font:italic 700 18px var(--font);fill:var(--muted)}
 .tk3 circle{fill:var(--muted)}
 .lb3.a3-t{fill:var(--accent)}.lb3.r3-t{fill:var(--brand)}.lb3.g3-t{fill:var(--ok)}.lb3.p3-t{fill:var(--grape)}
+/* Diện tích dưới đồ thị, hình chữ nhật Riemann */
+.ar-a{fill:color-mix(in oklab,var(--accent) 24%,transparent);stroke:none}
+.ar-b{fill:color-mix(in oklab,var(--brand) 20%,transparent);stroke:none}
+.ar-p{fill:color-mix(in oklab,var(--ok) 28%,transparent);stroke:none}
+.ar-n{fill:color-mix(in oklab,var(--bad) 26%,transparent);stroke:none}
+.ar-r{fill:color-mix(in oklab,var(--sun) 45%,transparent);stroke:var(--edge);stroke-width:1.2}
