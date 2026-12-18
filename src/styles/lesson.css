@@ -409,3 +409,18 @@
 .vt td.on2{background:var(--ok);color:#fff}
 .mk3{fill:none;stroke:var(--accent);stroke-width:2}
 .mk3-l{fill:var(--accent);font-weight:700}
+.vn{max-width:440px;margin:0 auto;display:block}
+.vn-u{fill:var(--plane);stroke:var(--ink);stroke-width:2}
+.vn-hl{fill:color-mix(in oklab,var(--sun) 70%,var(--plane))}
+.vn-c{fill:none;stroke-width:2.5}.vn-c.a{stroke:var(--brand)}.vn-c.b{stroke:var(--accent)}
+.vn-t{font:800 18px var(--font);fill:var(--ink)}.vn-t.a{fill:var(--brand)}.vn-t.b{fill:var(--accent)}
+.tree text{font:600 15px var(--mono);fill:var(--ink)}
+.tree .br{stroke:var(--edge);stroke-width:2.5;fill:none}.tree .br.on{stroke:var(--brand);stroke-width:4.5}
+.tree .nd{fill:var(--surface);stroke:var(--ink);stroke-width:2}.tree .nd.on{fill:var(--sun)}
+.cardg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:0 auto;width:100%}
+.cardg span{font:700 14px var(--mono);text-align:center;padding:9px 0;border-radius:8px;border:1.5px solid var(--edge);background:var(--surface-2)}
+.cardg span.a{box-shadow:inset 0 -4px 0 var(--brand)}.cardg span.b{box-shadow:inset 0 4px 0 var(--accent)}.cardg span.a.b{box-shadow:inset 0 -4px 0 var(--brand),inset 0 4px 0 var(--accent)}
+.cardg span.in{background:var(--sun)}
+.vn-n text{font:800 17px var(--mono);fill:var(--ink)}
+.dc.a{box-shadow:inset 0 -4px 0 var(--brand)}.dc.b{box-shadow:inset 0 4px 0 var(--accent)}.dc.a.b{box-shadow:inset 0 -4px 0 var(--brand),inset 0 4px 0 var(--accent)}
+.fig-eq.no{border-color:var(--bad)}
