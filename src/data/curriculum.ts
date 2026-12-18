@@ -41,17 +41,3 @@ export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] 
 };
 export const countLessons = (g: number) => GRADES[g].chaps.reduce((s, c) => s + c.ls.length, 0);
 
-/** Các bài thực hành dự kiến cho Phòng thực hành. */
-export const LABS: { g: number; id?: string; t: string; d: string; tool: string }[] = [
-  { g: 10, id: '10-16', t: 'Parabol và ba hệ số a, b, c', d: 'Kéo thanh trượt để thấy đồ thị hàm số bậc hai đổi bề lõm, đỉnh, trục đối xứng.', tool: 'Đồ thị kéo được' },
-  { g: 10, t: 'Tam giác biết nói', d: 'Kéo đỉnh tam giác, xem góc, cạnh và định lí côsin, sin đổi theo.', tool: 'Hình kéo được' },
-  { g: 10, t: 'Cộng vectơ bằng tay', d: 'Kéo hai vectơ, xem quy tắc ba điểm và hình bình hành.', tool: 'Vectơ kéo được' },
-  { g: 10, t: 'Miền nghiệm', d: 'Thêm bất phương trình, xem miền nghiệm và điểm tối ưu.', tool: 'Tô miền' },
-  { g: 10, t: 'Ba đường conic', d: 'Kéo tiêu điểm để vẽ elip, hypebol, parabol.', tool: 'Vẽ quỹ tích' },
-  { g: 11, t: 'Vòng tròn lượng giác', d: 'Quay điểm trên đường tròn, đọc sin, cos và đồ thị chạy theo.', tool: 'Hình động' },
-  { g: 11, t: 'Hình chóp xoay được', d: 'Xoay hình không gian, xem thiết diện và quan hệ song song, vuông góc.', tool: 'Hình 3D' },
-  { g: 11, t: 'Tiếp tuyến và đạo hàm', d: 'Kéo cát tuyến lại gần, thấy tiếp tuyến và hệ số góc.', tool: 'Đồ thị kéo được' },
-  { g: 12, t: 'Khảo sát hàm bậc ba', d: 'Đổi hệ số, xem cực trị, điểm uốn, bảng biến thiên.', tool: 'Đồ thị kéo được' },
-  { g: 12, t: 'Tích phân là diện tích', d: 'Chia nhỏ hình chữ nhật, xem tổng Riemann tiến tới tích phân.', tool: 'Hình động' },
-  { g: 12, t: 'Mặt phẳng trong Oxyz', d: 'Xoay hệ trục 3D, đổi vectơ pháp tuyến, xem mặt phẳng di chuyển.', tool: 'Hình 3D' },
-];

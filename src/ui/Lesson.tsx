@@ -23,10 +23,13 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
   const p = { ...p0, parts: withOpening(p0.parts, p0.title) };
   const N = p.parts.length;
   const startAt = Math.max(0, p.parts.findIndex(x => x.id === p.jump));
+  // Mở từ Phòng thực hành: vào phần thao tác từ bước đầu, không hiện sẵn cả phần.
+  const fromLab = /[?&]lab=1\b/.test(location.hash);
+  const labG = (/#\/bai\/(\d+)-/.exec(location.hash) || [])[1] || '10';
   const [cur, setCur] = useState(startAt);
   const [all, setAll] = useState(false); // đọc liền mạch cả bài
   const [fs, setFs] = useState(false);
-  const [step, setStep] = useState<Record<string, number>>(() => (p.jump ? { [p.jump]: 99 } : {}));
+  const [step, setStep] = useState<Record<string, number>>(() => (p.jump ? { [p.jump]: fromLab ? 0 : 99 } : {}));
   const [stops, setStops] = useState<number[]>([1]);
   const lec = useRef<HTMLDivElement>(null);
   const body = useRef<Record<string, HTMLDivElement | null>>({});
@@ -44,7 +47,7 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
   useEffect(() => {
     if (!p.jump) return;
     const i = p.parts.findIndex(x => x.id === p.jump);
-    if (i >= 0) { setCur(i); setStep(o => ({ ...o, [p.jump!]: 99 })); moved.current = true; }
+    if (i >= 0) { setCur(i); setStep(o => ({ ...o, [p.jump!]: fromLab ? 0 : 99 })); moved.current = true; }
   }, [p.jump]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Khi chuyển phần: đưa khung trình chiếu lên đầu màn hình. Khi hiện thêm ý: cuộn tới ý mới.
@@ -104,6 +107,7 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
 
   return (
     <article className="wrap ls">
+      {fromLab && <a className="btn btn-s lab-back" href={`#/thuc-hanh/${labG}`}>← Về Phòng thực hành lớp {labG}</a>}
       <nav className="crumbs" aria-label="Đường dẫn">
         {p.crumbs.map(([t, h], i) => <span key={i}>{h ? <a href={h}>{t}</a> : t}{i < p.crumbs.length - 1 && <i>›</i>}</span>)}
       </nav>

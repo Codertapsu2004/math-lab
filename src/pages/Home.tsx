@@ -2,7 +2,7 @@ import { GRADES, READY, countLessons } from '../data/curriculum';
 import '../styles/home.css';
 
 const AREAS = [
-  { k: 'lab', big: true, c: 'var(--brand)', t: 'Phòng thực hành', n: 'Hình kéo được', chips: ['Đồ thị', 'Hình học', 'Không gian'], d: 'Mỗi bài là một phòng thực hành: kéo thanh trượt, kéo đỉnh, xoay hình và tự rút ra công thức.', h: '#/thuc-hanh', go: 'Vào phòng thực hành', ico: 'M5 26q11-36 22 0M4 27h24' },
+  { k: 'lab', big: true, c: 'var(--brand)', t: 'Phòng thực hành', n: '79 phòng', chips: ['Đồ thị', 'Hình học', 'Không gian'], d: 'Mỗi bài là một phòng thực hành: kéo thanh trượt, kéo đỉnh, xoay hình và tự rút ra công thức.', h: '#/thuc-hanh', go: 'Vào phòng thực hành', ico: 'M5 26q11-36 22 0M4 27h24' },
   { k: 'review', big: true, c: 'var(--accent)', t: 'Ôn bài 10 · 11 · 12', n: 'Theo SGK KNTT', chips: ['Lí thuyết', 'Bài tập', 'Kiểm tra 15 phút'], d: 'Đi theo đúng từng bài sách Kết nối tri thức, công thức hiển thị chuẩn, bài tập chấm ngay.', h: '#/on-bai/10', go: 'Vào ôn bài', ico: 'M9 6h14v20H9zM12 11h8M12 15h8M12 19h5' },
   { k: 'exam', c: 'var(--pink)', t: 'Luyện thi', n: '90 phút', chips: ['Trắc nghiệm', 'Đúng sai', 'Trả lời ngắn'], d: 'Đề sau mỗi bài, giữa kì, cuối kì theo cấu trúc đề tốt nghiệp môn Toán.', h: '#/luyen-thi/10', go: 'Xem khu luyện thi', ico: 'M7 16l5 5 13-13M5 27h22' },
   { k: 'life', c: 'var(--sun)', t: 'Toán đời sống', n: 'Ứng dụng', chips: ['Lãi suất', 'Xác suất', 'Tối ưu'], d: 'Cổng parabol, tiền gửi tiết kiệm, cơ hội trúng thưởng: Toán ở quanh ta.', h: '#/doi-song', go: 'Khám phá ứng dụng', ico: 'M16 5l3.5 7 7.5 1-5.5 5.3 1.3 7.7L16 22.4 9.2 26l1.3-7.7L5 13l7.5-1z' },

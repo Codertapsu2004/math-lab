@@ -57,7 +57,7 @@ export default function App() {
   let page: React.ReactNode;
   switch (r.k) {
     case 'home': page = <Home />; break;
-    case 'lab': page = <Labs />; break;
+    case 'lab': page = <Labs g={r.g} />; break;
     case 'review': page = <Review g={r.g} />; break;
     case 'exam': page = <Exams g={r.g} />; break;
     case 'life': page = <Life />; break;
@@ -68,7 +68,7 @@ export default function App() {
   }
   return (
     <>
-      <Head k={r.k} />
+      <Head k={r.k === 'lesson' && r.lab ? 'lab' : r.k} />
       <main>{page}</main>
       <footer className="foot"><div className="wrap">Math Lab · Toán THPT theo SGK Kết nối tri thức với cuộc sống. Bản xem trước, đang xây dựng.</div></footer>
     </>

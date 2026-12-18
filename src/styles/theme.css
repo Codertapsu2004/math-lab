@@ -171,3 +171,16 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:var(--pop-lg)}
 .key-o{color:var(--accent);font-weight:700}.key-b{color:var(--brand);font-weight:700}
 
 .q15{display:flex;flex-direction:column;gap:12px;margin-top:12px}.q15-row{display:flex;flex-direction:column;gap:8px}.q15-chips{display:flex;flex-wrap:wrap;gap:8px}.q15-chips a{padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none;color:inherit;background:var(--surface)}.q15-chips a:hover{border-color:var(--brand);color:var(--brand)}
+.lab-chap{display:flex;flex-direction:column;gap:2px;font-size:21px}
+.lab-chap span{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lab-no{font-size:12.5px;font-weight:700;color:var(--muted)}
+.lab-of{font-size:13px;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:8px}
+.lab-bar{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.lab-q{width:100%;max-width:520px;font:inherit;padding:11px 14px;border-radius:14px;border:2px solid var(--edge);background:var(--surface);color:var(--ink)}
+.lab-q:focus{outline:3px solid color-mix(in oklab,var(--brand) 40%,transparent);outline-offset:1px}
+.lab-tools{display:flex;flex-wrap:wrap;gap:8px}
+.lab-tools button{font:700 13.5px/1 var(--font-body,inherit);padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.lab-tools button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.lab-none{margin-top:24px}
+.lab-back{display:inline-flex;margin:4px 0 10px}
