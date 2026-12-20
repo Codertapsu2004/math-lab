@@ -1,1 +1,0 @@
-import{j as t}from"./index-DNEJGV3n.js";function c({items:n,k:a,set:e}){return t.jsx("div",{className:"seg-tabs",children:n.map((o,s)=>t.jsx("button",{type:"button",className:a===s?"on":"",onClick:()=>e(s),children:o},s))})}export{c as T};

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=0.42,x={(1cm,0cm)},y={(0.55cm,0.4cm)},z={(0cm,1cm)}]
+\coordinate (O) at (0,0,0);
+\draw[gray,dashed] (3,0,0)--(3,4,0)--(0,4,0) (3,0,0)--(3,0,12)--(0,0,12)--(0,4,12)--(3,4,12)--(3,0,12) (3,4,0)--(3,4,12) (0,4,0)--(0,4,12);
+\draw[->,very thick,blue!70!black] (O)--(3,0,0) node[below right]{$\vec F_1$};
+\draw[->,very thick,green!40!black] (O)--(0,4,0) node[right]{$\vec F_2$};
+\draw[->,very thick,red!70!black] (O)--(0,0,12) node[left]{$\vec F_3$};
+\draw[->,very thick] (O)--(3,4,12) node[above right]{$\vec F$};
+\fill (O) circle (4pt) node[below left]{$O$};
+\end{tikzpicture}

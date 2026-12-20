@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-1.4,0)--(3.8,0) node[below]{$x$};
+\draw[->] (0,-1.6)--(0,4.8) node[left]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0) {$O$};
+\draw[thick,domain=-0.95:3.25,smooth,samples=80] plot (\x,{-\x*\x*\x+3*\x*\x});
+\draw[dashed] (2,0)--(2,4)--(0,4);
+\node[below,fill=white,inner sep=1pt] at (2,0) {$2$}; \node[below,fill=white,inner sep=1pt] at (3,0) {$3$};
+\node[left,fill=white,inner sep=1pt] at (0,4) {$4$};
+\fill (2,4) circle (2pt) (0,0) circle (2pt) (3,0) circle (2pt);
+\end{tikzpicture}

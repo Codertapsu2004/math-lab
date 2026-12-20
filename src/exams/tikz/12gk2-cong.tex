@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.45]
+\fill[gray!15,domain=-4:4,smooth,samples=60] plot (\x,{-0.5*\x*\x+8}) -- cycle;
+\draw[very thick,domain=-4:4,smooth,samples=60] plot (\x,{-0.5*\x*\x+8});
+\draw[fill=brown!35] (-2,0) rectangle (2,4);
+\node at (0,2) {cửa};
+\draw[thick] (-5,0)--(5,0);
+\draw[<->] (-4,-0.9)--(4,-0.9) node[midway,below]{$8$ m};
+\draw[<->] (-2,4.5)--(2,4.5) node[midway,above]{$4$ m};
+\draw[<->] (2.5,0)--(2.5,4) node[midway,right]{$4$ m};
+\draw[dashed] (0,8)--(5.2,8); \draw[<->] (5.2,0)--(5.2,8) node[midway,right]{$8$ m};
+\end{tikzpicture}
