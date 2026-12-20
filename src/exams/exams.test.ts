@@ -62,7 +62,7 @@ describe('Đề luyện thi Toán', () => {
         e.p1.forEach((q, i) => { texIn(q.q).forEach(t => chk(t, 'I.' + (i + 1))); q.opts.forEach(o => chk(o, 'I.' + (i + 1) + ' pa')); texIn(q.sol).forEach(t => chk(t, 'I.' + (i + 1) + ' lg')); });
         e.p2.forEach((q, i) => { [q.q, q.sol, ...q.it.map(x => x[0])].forEach(s => texIn(s).forEach(t => chk(t, 'II.' + (i + 1)))); });
         e.p3.forEach((q, i) => { [q.q, q.sol].forEach(s => texIn(s).forEach(t => chk(t, 'III.' + (i + 1)))); });
-        items.forEach(q => q.tab?.flat().forEach(c => texIn(c).forEach(t => chk(t, 'bảng'))));
+        items.forEach(q => q.tab?.flat().forEach(c => (/\\\(/.test(c) || !/[\\[\]^_]/.test(c) ? texIn(c) : [c]).forEach(t => chk(t, 'bảng'))));
         expect(errs).toEqual([]);
       });
     });

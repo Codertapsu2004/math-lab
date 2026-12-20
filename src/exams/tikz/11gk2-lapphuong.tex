@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=2.2]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (D) at (0.42,0.32); \coordinate (C) at ($(B)+(D)$);
+\coordinate (A1) at (0,1); \coordinate (B1) at (1,1); \coordinate (D1) at ($(D)+(0,1)$); \coordinate (C1) at ($(C)+(0,1)$);
+\draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);
+\draw[dashed] (A)--(D)--(C) (D)--(D1);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above left] at (D){$D$};
+\node[left] at (A1){$A'$}; \node[right] at (B1){$B'$}; \node[above right] at (C1){$C'$}; \node[above left] at (D1){$D'$};
+\end{tikzpicture}

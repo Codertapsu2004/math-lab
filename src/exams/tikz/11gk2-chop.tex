@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=2.2]
+\coordinate (A) at (0,0); \coordinate (B) at (1.1,0); \coordinate (D) at (0.5,0.38); \coordinate (C) at ($(B)+(D)$);
+\coordinate (S) at (0,1.55);
+\draw[thick] (S)--(B)--(C)--(S) (A)--(B) (S)--(A);
+\draw[dashed] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D);
+\draw (0,0.09)--(0.09,0.09+0.03)--(0.09,0.03);
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above left] at (D){$D$}; \node[above] at (S){$S$};
+\end{tikzpicture}

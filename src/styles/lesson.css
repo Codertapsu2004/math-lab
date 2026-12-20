@@ -127,12 +127,12 @@
 .quiz-bar.low b{color:var(--bad)}
 .quiz-bar.done{background:var(--sun);color:#1d1536}
 .quiz-bar>button{margin-left:auto}
-.qz{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.qz>li{border:2px solid var(--edge);border-radius:16px;padding:12px 14px;background:var(--surface)}
+.qz{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.qz>li{border:2px solid var(--edge);border-radius:16px;padding:12px 14px;background:var(--surface);min-width:0}
 .qz>li.ok{border-color:var(--ok)}.qz>li.no{border-color:var(--bad)}
 .qz-q{margin:0 0 8px}
-.qz-o{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.qz-o button{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;cursor:pointer}
+.qz-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qz-o button{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;cursor:pointer;min-width:0;overflow-x:auto}
 .qz-o button.sel{border-color:var(--brand);background:color-mix(in oklab,var(--brand) 12%,var(--surface));box-shadow:0 0 0 2px var(--brand)}
 .qz-o button.right{border-color:var(--ok);background:color-mix(in oklab,var(--ok) 16%,var(--surface))}
 .qz-o button:disabled{cursor:default}
@@ -152,7 +152,7 @@
   .toc button{font-size:13px;padding:5px 4px}
 }
 @media(max-width:560px){
-  .cards6,.sum,.qz-o{grid-template-columns:1fr}
+  .cards6,.sum,.qz-o{grid-template-columns:minmax(0,1fr)}
   .sl{grid-template-columns:84px 1fr 48px;font-size:13.5px}
 }
 

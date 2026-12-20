@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.11]
+\fill[gray!20] (-34,0) rectangle (30,-2);
+\draw[thick] (-34,0)--(30,0);
+\draw[thick] (0,22)--(-9,0) (0,22)--(9,0);
+\draw[thick] (0,22) circle (20);
+\foreach \a in {0,30,...,330} { \draw[gray] (0,22)--++(\a:20); \fill[orange!70] ($(0,22)+(\a:20)$) circle (1.3); }
+\fill (0,22) circle (0.8);
+\fill[red] (0,2) circle (1.6); \node[left,fill=white,inner sep=1pt] at (-11,-5) {cabin lúc $t = 0$}; \draw[->,red] (-11,-4)--(-1.8,1.4);
+\draw[<->] (25,0)--(25,2) node[midway,right]{2 m};
+\draw[dashed] (0,42)--(27,42); \draw[dashed] (0,22)--(27,22);
+\draw[<->] (27,22)--(27,42) node[midway,right]{20 m};
+\draw[<->] (34,0)--(34,22) node[midway,right]{22 m};
+\draw[dashed] (0,22)--(34,22);
+\end{tikzpicture}

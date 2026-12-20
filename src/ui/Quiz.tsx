@@ -28,7 +28,7 @@ export function Fig({ n }: { n: string }) {
 
 /** Bảng số liệu trong đề: ô viết công thức trong \( \). */
 export function Tab({ t }: { t: string[][] }) {
-  return <div className="ex-tab"><table><tbody>{t.map((r, i) => <tr key={i}>{r.map((c, j) => i === 0 || j === 0 ? <th key={j}><Rich s={c} /></th> : <td key={j}><Rich s={c} /></td>)}</tr>)}</tbody></table></div>;
+  return <div className="ex-tab"><table><tbody>{t.map((r, i) => <tr key={i}>{r.map((c, j) => { const v = /\\\(/.test(c) || !/[\\[\]^_]/.test(c) ? <Rich s={c} /> : <M t={c} />; return i === 0 || j === 0 ? <th key={j}>{v}</th> : <td key={j}>{v}</td>; })}</tr>)}</tbody></table></div>;
 }
 
 /** Đề câu hỏi kèm bảng và hình nếu có. */

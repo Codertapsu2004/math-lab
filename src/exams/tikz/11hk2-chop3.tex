@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=2.4]
+\coordinate (A) at (0,0); \coordinate (B) at (0.55,-0.35); \coordinate (C) at (1.2,0.12);
+\coordinate (S) at (0,1.1); \coordinate (M) at ($(B)!0.5!(C)$);
+\draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B);
+\draw[dashed] (A)--(C) (A)--(M);
+\draw (S)--(M);
+\draw (0,0.08)--(0.06,0.08-0.03)--(0.06,-0.03);
+\fill (M) circle (0.6pt);
+\node[left] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (C){$C$}; \node[above] at (S){$S$}; \node[below right] at (M){$M$};
+\end{tikzpicture}
