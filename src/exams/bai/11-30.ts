@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Hai xạ thủ bắn độc lập, xác suất trúng lần lượt 0,7 và 0,6. Tính xác suất có đúng một người trúng.",
-   "ans": 0.46,
-   "sol": "\\(0{,}28 + 0{,}18\\)."
+   "q": "Hai máy hoạt động độc lập, xác suất hỏng lần lượt 0,1 và 0,2. Tính xác suất có đúng một máy hỏng.",
+   "ans": 0.26,
+   "sol": "\\(0{,}1 \\cdot 0{,}8 + 0{,}9 \\cdot 0{,}2 = 0{,}26\\)."
   },
   {
    "lv": "VD",

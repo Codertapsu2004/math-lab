@@ -294,9 +294,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cho \\(y = \\ln(x + 1)\\). Tính \\(y^{\\prime\\prime}(0)\\).",
-   "ans": -1.0,
-   "sol": "\\(y^{\\prime\\prime} = -\\dfrac{1}{(x + 1)^2}\\)."
+   "q": "Cho \\(y = \\ln(x^2 + 1)\\). Tính \\(y^{\\prime\\prime}(0)\\).",
+   "ans": 2.0,
+   "sol": "\\(y^{\\prime} = \\dfrac{2x}{x^2 + 1}\\), \\(y^{\\prime\\prime} = \\dfrac{2 - 2x^2}{(x^2 + 1)^2}\\), tại 0 bằng 2."
   },
   {
    "lv": "VDC",

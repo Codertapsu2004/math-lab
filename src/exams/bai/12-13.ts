@@ -270,15 +270,15 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2\\), trục \\(Ox\\), \\(x = 0\\), \\(x = 3\\).",
-   "ans": 9.0,
-   "sol": "\\(\\dfrac{27}{3}\\)."
+   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2 + 1\\), trục \\(Ox\\), \\(x = 0\\), \\(x = 3\\).",
+   "ans": 12.0,
+   "sol": "\\(\\displaystyle\\int_0^3 (x^2 + 1)\\,dx = 9 + 3 = 12\\)."
   },
   {
    "lv": "VD",
-   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = 2x\\) (làm tròn đến hàng phần trăm).",
-   "ans": 1.33,
-   "sol": "\\(\\dfrac{4}{3}\\)."
+   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = 3x\\).",
+   "ans": 4.5,
+   "sol": "\\(\\displaystyle\\int_0^3 (3x - x^2)\\,dx = \\dfrac{27}{2} - 9 = \\dfrac{9}{2}\\)."
   },
   {
    "lv": "VD",
@@ -294,9 +294,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^3 - x\\) và trục \\(Ox\\).",
-   "ans": 0.5,
-   "sol": "\\(2 \\cdot \\dfrac{1}{4}\\)."
+   "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^3 - 9x\\) và trục \\(Ox\\).",
+   "ans": 40.5,
+   "sol": "Nghiệm \\(-3; 0; 3\\), \\(S = 2\\displaystyle\\int_0^3 (9x - x^3)\\,dx = 2\\left(\\dfrac{81}{2} - \\dfrac{81}{4}\\right) = \\dfrac{81}{2}\\)."
   },
   {
    "lv": "VDC",

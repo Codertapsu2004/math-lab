@@ -294,9 +294,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Một tổ có 10 học sinh. Có bao nhiêu cách chia tổ thành hai nhóm, một nhóm 3 bạn và một nhóm 7 bạn?",
-   "ans": 120.0,
-   "sol": "\\(C_{10}^3 = 120\\)."
+   "q": "Một tổ có 8 học sinh. Có bao nhiêu cách chia tổ thành hai nhóm, mỗi nhóm 4 bạn (hai nhóm không phân biệt)?",
+   "ans": 35.0,
+   "sol": "Chọn 4 bạn cho một nhóm có \\(C_8^4 = 70\\) cách, mỗi cách chia được đếm hai lần nên có 35 cách."
   },
   {
    "lv": "VDC",

@@ -270,9 +270,9 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Cho \\(P(AB) = 0{,}2\\), \\(P(B) = 0{,}5\\). Tính \\(P(A \\mid B)\\).",
-   "ans": 0.4,
-   "sol": "\\(\\dfrac{0{,}2}{0{,}5}\\)."
+   "q": "Cho \\(P(AB) = 0{,}12\\), \\(P(A) = 0{,}4\\). Tính \\(P(B \\mid A)\\).",
+   "ans": 0.3,
+   "sol": "\\(\\dfrac{0{,}12}{0{,}4} = 0{,}3\\)."
   },
   {
    "lv": "VD",
@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Gia đình có hai con, biết có ít nhất một con trai. Tính xác suất cả hai con là trai (làm tròn đến hàng phần trăm).",
-   "ans": 0.33,
-   "sol": "\\(\\dfrac{1}{3}\\)."
+   "q": "Gia đình có ba con, biết có ít nhất một con gái. Tính xác suất cả ba con đều là gái (làm tròn đến hàng phần trăm, coi khả năng sinh trai, gái như nhau).",
+   "ans": 0.14,
+   "sol": "\\(\\dfrac{1/8}{7/8} = \\dfrac{1}{7}\\)."
   },
   {
    "lv": "VD",

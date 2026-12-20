@@ -288,15 +288,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Có bao nhiêu số nguyên \\(m \\in [-10; 10]\\) để hàm số \\(y = x^3 - 3x^2 + mx\\) đồng biến trên \\(\\mathbb R\\)?",
-   "ans": 8.0,
-   "sol": "\\(m \\ge 3\\)."
+   "q": "Có bao nhiêu số nguyên \\(m\\) để hàm số \\(y = -x^3 + mx^2 - 3x + 2\\) nghịch biến trên \\(\\mathbb R\\)?",
+   "ans": 7.0,
+   "sol": "\\(y^{\\prime} = -3x^2 + 2mx - 3 \\le 0\\) với mọi \\(x\\) khi \\(m^2 - 9 \\le 0\\), tức \\(-3 \\le m \\le 3\\): 7 số nguyên."
   },
   {
    "lv": "VD",
-   "q": "Tìm \\(m\\) để tổng giá trị cực đại và giá trị cực tiểu của hàm số \\(y = x^3 - 3x^2 + m\\) bằng 0.",
-   "ans": 2.0,
-   "sol": "\\(m + (m - 4) = 0\\)."
+   "q": "Tìm \\(m\\) để tổng giá trị cực đại và giá trị cực tiểu của hàm số \\(y = x^3 - 3x + m\\) bằng 6.",
+   "ans": 3.0,
+   "sol": "\\(y_{\\text{CĐ}} = y(-1) = m + 2\\), \\(y_{\\text{CT}} = y(1) = m - 2\\); \\(2m = 6\\)."
   },
   {
    "lv": "VDC",

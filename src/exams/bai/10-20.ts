@@ -270,9 +270,9 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Tính khoảng cách từ \\(M(2;\\,-1)\\) đến đường thẳng \\(5x - 12y + 4 = 0\\).",
-   "ans": 2.0,
-   "sol": "\\(\\tfrac{|10 + 12 + 4|}{13} = 2\\)."
+   "q": "Tính khoảng cách từ \\(M(3;\\,-3)\\) đến đường thẳng \\(5x - 12y + 4 = 0\\) (làm tròn đến hàng phần trăm).",
+   "ans": 4.23,
+   "sol": "\\(\\tfrac{|15 + 36 + 4|}{13} = \\dfrac{55}{13}\\)."
   },
   {
    "lv": "VD",

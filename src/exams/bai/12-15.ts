@@ -276,9 +276,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính khoảng cách từ \\(A(1; 2; 3)\\) đến trục \\(Ox\\) (làm tròn đến hàng phần trăm).",
-   "ans": 3.61,
-   "sol": "\\(\\sqrt{13}\\)."
+   "q": "Tính khoảng cách từ \\(A(3; -4; 5)\\) đến trục \\(Oz\\).",
+   "ans": 5.0,
+   "sol": "Hình chiếu của \\(A\\) trên \\(Oz\\) là \\((0; 0; 5)\\), khoảng cách \\(\\sqrt{9 + 16} = 5\\)."
   },
   {
    "lv": "VD",

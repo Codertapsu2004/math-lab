@@ -412,117 +412,115 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính số trung bình.",
-   "ans": 22.5,
-   "sol": "\\(\\dfrac{900}{40}\\).",
+   "q": "Thời gian chạy 1 km của 30 học sinh được cho trong bảng. Tính số trung bình (phút).",
+   "ans": 7.2,
+   "sol": "\\(\\dfrac{5{,}5 \\cdot 3 + 6{,}5 \\cdot 9 + 7{,}5 \\cdot 12 + 8{,}5 \\cdot 6}{30} = \\dfrac{216}{30} = 7{,}2\\).",
    "tab": [
     [
-     "Nhóm",
-     "[0; 10)",
-     "[10; 20)",
-     "[20; 30)",
-     "[30; 40)"
+     "Thời gian (phút)",
+     "[5; 6)",
+     "[6; 7)",
+     "[7; 8)",
+     "[8; 9)"
     ],
     [
-     "Tần số",
-     "5",
-     "10",
-     "15",
-     "10"
+     "Số học sinh",
+     "3",
+     "9",
+     "12",
+     "6"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).",
-   "ans": 9.68,
-   "sol": "\\(\\sqrt{93{,}75}\\).",
+   "q": "Thời gian chạy 1 km của 30 học sinh được cho trong bảng. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).",
+   "ans": 0.9,
+   "sol": "\\(s^2 = \\dfrac{1}{30}\\sum n_ic_i^2 - 7{,}2^2 = 0{,}81\\), \\(s \\approx 0{,}9\\).",
    "tab": [
     [
-     "Nhóm",
-     "[0; 10)",
-     "[10; 20)",
-     "[20; 30)",
-     "[30; 40)"
+     "Thời gian (phút)",
+     "[5; 6)",
+     "[6; 7)",
+     "[7; 8)",
+     "[8; 9)"
     ],
     [
-     "Tần số",
-     "5",
-     "10",
-     "15",
-     "10"
+     "Số học sinh",
+     "3",
+     "9",
+     "12",
+     "6"
     ]
    ]
   },
   {
    "lv": "VD",
    "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính phương sai.",
-   "ans": 1.96,
-   "sol": "\\(9{,}8 - 7{,}84\\).",
+   "ans": 6.4,
+   "sol": "\\(\\bar x = 6\\); \\(s^2 = \\dfrac{2 \\cdot 16 + 6 \\cdot 0 + 2 \\cdot 16}{10} = 6{,}4\\).",
    "tab": [
     [
      "Nhóm",
-     "[0; 2)",
-     "[2; 4)",
-     "[4; 6)"
+     "[0; 4)",
+     "[4; 8)",
+     "[8; 12)"
     ],
     [
      "Tần số",
-     "3",
-     "5",
+     "2",
+     "6",
      "2"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính độ lệch chuẩn.",
-   "ans": 1.4,
-   "sol": "\\(\\sqrt{1{,}96}\\).",
+   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).",
+   "ans": 2.53,
+   "sol": "\\(s = \\sqrt{6{,}4} \\approx 2{,}53\\).",
    "tab": [
     [
      "Nhóm",
-     "[0; 2)",
-     "[2; 4)",
-     "[4; 6)"
+     "[0; 4)",
+     "[4; 8)",
+     "[8; 12)"
     ],
     [
      "Tần số",
-     "3",
-     "5",
+     "2",
+     "6",
      "2"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).",
-   "ans": 5.53,
-   "sol": "\\(s \\approx 5{,}53\\).",
+   "q": "Thời gian chạy 1 km của 30 học sinh được cho trong bảng. Tính phương sai (làm tròn đến hàng phần trăm).",
+   "ans": 0.81,
+   "sol": "\\(s^2 = \\dfrac{1}{30}\\sum n_ic_i^2 - \\bar x^2 \\approx 0{,}81\\).",
    "tab": [
     [
      "Thời gian (phút)",
-     "[10; 15)",
-     "[15; 20)",
-     "[20; 25)",
-     "[25; 30)",
-     "[30; 35)"
+     "[5; 6)",
+     "[6; 7)",
+     "[7; 8)",
+     "[8; 9)"
     ],
     [
      "Số học sinh",
-     "4",
+     "3",
      "9",
-     "15",
-     "8",
-     "4"
+     "12",
+     "6"
     ]
    ]
   },
   {
    "lv": "VDC",
-   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Tính phương sai (làm tròn đến hàng đơn vị).",
-   "ans": 31.0,
-   "sol": "\\(s^2 = \\dfrac{1}{40}\\sum n_ic_i^2 - \\bar x^2 \\approx 30{,}61\\).",
+   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Nếu thời gian tập của mỗi học sinh đều gấp đôi thì phương sai của mẫu mới bằng bao nhiêu (làm tròn đến hàng đơn vị)?",
+   "ans": 122.0,
+   "sol": "Phương sai gấp 4 lần: \\(4 \\cdot 30{,}61 \\approx 122\\).",
    "tab": [
     [
      "Thời gian (phút)",

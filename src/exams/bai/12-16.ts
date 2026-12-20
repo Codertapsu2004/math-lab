@@ -270,27 +270,27 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Tính góc giữa hai đường thẳng có vectơ chỉ phương \\((1; 1; 0)\\) và \\((1; 0; 1)\\) (đơn vị độ).",
+   "q": "Tính góc giữa hai đường thẳng có vectơ chỉ phương \\((1; 2; 2)\\) và \\((0; 3; 4)\\) (đơn vị độ, làm tròn đến hàng đơn vị).",
+   "ans": 21.0,
+   "sol": "\\(\\cos = \\dfrac{6 + 8}{3 \\cdot 5} = \\dfrac{14}{15}\\), góc \\(\\approx 21^\\circ\\)."
+  },
+  {
+   "lv": "VD",
+   "q": "Tính côsin góc giữa hai mặt phẳng \\(x + 2y - 2z = 0\\) và \\(2x - y + 2z + 3 = 0\\) (làm tròn đến hàng phần trăm).",
+   "ans": 0.44,
+   "sol": "\\(\\dfrac{|2 - 2 - 4|}{3 \\cdot 3} = \\dfrac{4}{9}\\)."
+  },
+  {
+   "lv": "VD",
+   "q": "Tính góc giữa đường thẳng có vectơ chỉ phương \\((1; 1; \\sqrt 6)\\) và mặt phẳng \\((Oxy)\\) (đơn vị độ).",
    "ans": 60.0,
-   "sol": "\\(\\cos = \\dfrac{1}{2}\\)."
+   "sol": "\\(\\sin = \\dfrac{\\sqrt 6}{\\sqrt 8} = \\dfrac{\\sqrt 3}{2}\\)."
   },
   {
    "lv": "VD",
-   "q": "Tính côsin góc giữa hai mặt phẳng \\(2x + y + 2z = 0\\) và \\(x + 2y + 2z = 0\\) (làm tròn đến hàng phần trăm).",
-   "ans": 0.89,
-   "sol": "\\(\\dfrac{8}{9}\\)."
-  },
-  {
-   "lv": "VD",
-   "q": "Tính góc giữa đường thẳng có vectơ chỉ phương \\((1; 1; \\sqrt 2)\\) và mặt phẳng \\((Oxy)\\) (đơn vị độ).",
-   "ans": 45.0,
-   "sol": "\\(\\sin = \\dfrac{\\sqrt 2}{2}\\)."
-  },
-  {
-   "lv": "VD",
-   "q": "Tính góc giữa mặt phẳng \\(x + 2y + 2z - 1 = 0\\) và mặt phẳng \\((Oxy)\\) (đơn vị độ, làm tròn đến hàng phần mười).",
-   "ans": 48.2,
-   "sol": "\\(\\cos = \\dfrac{2}{3}\\)."
+   "q": "Tính góc giữa mặt phẳng \\(2x + y + 2z = 0\\) và mặt phẳng \\((Oxz)\\) (đơn vị độ, làm tròn đến hàng phần mười).",
+   "ans": 70.5,
+   "sol": "\\((Oxz)\\) có vectơ pháp tuyến \\((0; 1; 0)\\), \\(\\cos = \\dfrac{1}{3}\\)."
   },
   {
    "lv": "VD",

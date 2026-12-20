@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Từ tấm bìa hình vuông cạnh 12 cm, cắt bốn góc rồi gập thành hộp không nắp. Tính thể tích lớn nhất của hộp (cm³).",
-   "ans": 128.0,
-   "sol": "Tại \\(x = 2\\)."
+   "q": "Từ tấm bìa hình vuông cạnh 24 cm, cắt bốn góc bốn hình vuông bằng nhau rồi gập thành hộp không nắp. Tính thể tích lớn nhất của hộp (cm³).",
+   "ans": 1024.0,
+   "sol": "\\(V = x(24 - 2x)^2\\), \\(V^{\\prime} = 0\\) tại \\(x = 4\\): \\(4 \\cdot 16^2 = 1024\\)."
   },
   {
    "lv": "VD",

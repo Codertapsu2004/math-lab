@@ -270,21 +270,21 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Chọn ngẫu nhiên một thẻ từ 20 thẻ đánh số từ 1 đến 20. Gọi \\(A\\) là biến cố \"số trên thẻ chia hết cho 2\", \\(B\\) là biến cố \"số trên thẻ chia hết cho 3\". Có bao nhiêu kết quả thuận lợi cho \\(A \\cap B\\)?",
-   "ans": 3.0,
-   "sol": "6, 12, 18."
+   "q": "Chọn ngẫu nhiên một thẻ từ 40 thẻ đánh số từ 1 đến 40. Gọi \\(A\\) là biến cố \"số trên thẻ chia hết cho 4\", \\(B\\) là biến cố \"số trên thẻ chia hết cho 5\". Có bao nhiêu kết quả thuận lợi cho \\(A \\cap B\\)?",
+   "ans": 2.0,
+   "sol": "Các số chia hết cho 20: 20, 40."
   },
   {
    "lv": "VD",
-   "q": "Chọn ngẫu nhiên một thẻ từ 20 thẻ đánh số từ 1 đến 20. Gọi \\(A\\) là biến cố \"số trên thẻ chia hết cho 2\", \\(B\\) là biến cố \"số trên thẻ chia hết cho 3\". Có bao nhiêu kết quả thuận lợi cho \\(A \\cup B\\)?",
-   "ans": 13.0,
-   "sol": "\\(10 + 6 - 3\\)."
+   "q": "Chọn ngẫu nhiên một thẻ từ 40 thẻ đánh số từ 1 đến 40. Gọi \\(A\\) là biến cố \"số trên thẻ chia hết cho 4\", \\(B\\) là biến cố \"số trên thẻ chia hết cho 5\". Có bao nhiêu kết quả thuận lợi cho \\(A \\cup B\\)?",
+   "ans": 16.0,
+   "sol": "\\(10 + 8 - 2\\)."
   },
   {
    "lv": "VD",
-   "q": "Lớp 11A có 40 học sinh, trong đó 25 bạn thích Toán, 20 bạn thích Văn, 10 bạn thích cả hai môn. Có bao nhiêu học sinh thích ít nhất một trong hai môn?",
-   "ans": 35.0,
-   "sol": "\\(25 + 20 - 10\\)."
+   "q": "Lớp 11B có 50 học sinh, trong đó 28 bạn thích bóng đá, 20 bạn thích cầu lông, 8 bạn thích cả hai môn. Có bao nhiêu học sinh không thích môn nào trong hai môn?",
+   "ans": 10.0,
+   "sol": "Số bạn thích ít nhất một môn: \\(28 + 20 - 8 = 40\\). Không thích môn nào: \\(50 - 40 = 10\\)."
   },
   {
    "lv": "VD",

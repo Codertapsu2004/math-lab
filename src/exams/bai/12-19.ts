@@ -270,21 +270,21 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Một kho có 60% sản phẩm của máy I và 40% của máy II. Tỉ lệ phế phẩm của máy I là 5%, của máy II là 10%. Lấy ngẫu nhiên một sản phẩm. Tính xác suất lấy được phế phẩm.",
-   "ans": 0.07,
-   "sol": "\\(0{,}03 + 0{,}04\\)."
+   "q": "Một nhà máy có hai dây chuyền: dây chuyền A làm 70% sản phẩm, dây chuyền B làm 30%. Tỉ lệ đạt chuẩn của A là 90%, của B là 80%. Lấy ngẫu nhiên một sản phẩm. Tính xác suất sản phẩm đạt chuẩn.",
+   "ans": 0.87,
+   "sol": "\\(0{,}7 \\cdot 0{,}9 + 0{,}3 \\cdot 0{,}8 = 0{,}87\\)."
   },
   {
    "lv": "VD",
-   "q": "Một kho có 60% sản phẩm của máy I và 40% của máy II. Tỉ lệ phế phẩm của máy I là 5%, của máy II là 10%. Lấy ngẫu nhiên một sản phẩm. Biết lấy được phế phẩm, tính xác suất nó do máy I sản xuất (làm tròn đến hàng phần trăm).",
-   "ans": 0.43,
-   "sol": "\\(\\dfrac{3}{7}\\)."
+   "q": "Một nhà máy có hai dây chuyền: dây chuyền A làm 70% sản phẩm, dây chuyền B làm 30%. Tỉ lệ đạt chuẩn của A là 90%, của B là 80%. Lấy ngẫu nhiên một sản phẩm. Biết sản phẩm không đạt chuẩn, tính xác suất nó do dây chuyền B làm (làm tròn đến hàng phần trăm).",
+   "ans": 0.46,
+   "sol": "\\(\\dfrac{0{,}3 \\cdot 0{,}2}{0{,}07 + 0{,}06} = \\dfrac{6}{13}\\)."
   },
   {
    "lv": "VD",
-   "q": "Hộp I có 3 bi đỏ, 2 bi xanh; hộp II có 1 bi đỏ, 4 bi xanh. Chọn ngẫu nhiên một hộp rồi lấy ngẫu nhiên một bi. Tính xác suất lấy được bi đỏ.",
-   "ans": 0.4,
-   "sol": "\\(0{,}3 + 0{,}1\\)."
+   "q": "Hộp I có 2 bi đỏ, 3 bi xanh; hộp II có 4 bi đỏ, 1 bi xanh. Gieo một con xúc xắc: nếu ra mặt 1 chấm thì lấy một bi từ hộp I, ngược lại lấy một bi từ hộp II. Tính xác suất lấy được bi đỏ (làm tròn đến hàng phần trăm).",
+   "ans": 0.73,
+   "sol": "\\(\\dfrac{1}{6} \\cdot \\dfrac{2}{5} + \\dfrac{5}{6} \\cdot \\dfrac{4}{5} = \\dfrac{11}{15}\\)."
   },
   {
    "lv": "VD",
@@ -294,15 +294,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Một bệnh có tỉ lệ mắc trong cộng đồng là 1%. Xét nghiệm cho kết quả dương tính với 95% người mắc bệnh và với 5% người không mắc bệnh. Chọn ngẫu nhiên một người đi xét nghiệm. Biết người đó dương tính, tính xác suất người đó mắc bệnh (làm tròn đến hàng phần trăm).",
-   "ans": 0.16,
-   "sol": "\\(\\dfrac{0{,}0095}{0{,}059}\\)."
+   "q": "Một bệnh có tỉ lệ mắc 2%. Xét nghiệm dương tính với 90% người mắc bệnh và với 4% người không mắc bệnh. Biết một người dương tính, tính xác suất người đó mắc bệnh (làm tròn đến hàng phần trăm).",
+   "ans": 0.31,
+   "sol": "\\(\\dfrac{0{,}02 \\cdot 0{,}9}{0{,}018 + 0{,}98 \\cdot 0{,}04} = \\dfrac{0{,}018}{0{,}0572}\\)."
   },
   {
    "lv": "VDC",
-   "q": "Có 40% thư điện tử là thư rác. Từ \"khuyến mãi\" xuất hiện trong 60% thư rác và 5% thư thường. Biết một thư có từ \"khuyến mãi\", tính xác suất đó là thư rác (làm tròn đến hàng phần trăm).",
-   "ans": 0.89,
-   "sol": "\\(\\dfrac{0{,}24}{0{,}27}\\)."
+   "q": "Có 30% thư điện tử là thư rác. Cụm từ \"trúng thưởng\" xuất hiện trong 50% thư rác và 2% thư thường. Biết một thư có cụm từ đó, tính xác suất đó là thư rác (làm tròn đến hàng phần trăm).",
+   "ans": 0.91,
+   "sol": "\\(\\dfrac{0{,}15}{0{,}15 + 0{,}7 \\cdot 0{,}02} = \\dfrac{0{,}15}{0{,}164}\\)."
   }
  ]
 };

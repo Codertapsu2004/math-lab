@@ -508,9 +508,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cân nặng của 40 học sinh lớp 11 được cho trong bảng. Tìm tần số tích lũy của nhóm \\([45; 50)\\).",
-   "ans": 17.0,
-   "sol": "\\(5 + 12\\).",
+   "q": "Cân nặng của 40 học sinh lớp 11 được cho trong bảng. Có bao nhiêu học sinh nặng từ 50 kg trở lên?",
+   "ans": 23.0,
+   "sol": "\\(14 + 6 + 3 = 23\\).",
    "tab": [
     [
      "Cân nặng (kg)",

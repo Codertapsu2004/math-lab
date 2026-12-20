@@ -276,9 +276,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Một vật chuyển động với vận tốc \\(v(t) = 3t^2 + 2\\) (m/s). Tính quãng đường vật đi được trong 2 giây đầu (m).",
-   "ans": 12.0,
-   "sol": "\\(s(2) = 8 + 4\\)."
+   "q": "Một vật chuyển động với vận tốc \\(v(t) = 2t + 5\\) (m/s). Tính quãng đường vật đi được trong 3 giây đầu (m).",
+   "ans": 24.0,
+   "sol": "\\(s = \\displaystyle\\int_0^3 (2t + 5)\\,dt = 9 + 15 = 24\\)."
   },
   {
    "lv": "VD",

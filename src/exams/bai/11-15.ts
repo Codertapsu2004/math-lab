@@ -270,9 +270,9 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Tính \\(\\lim\\dfrac{4n + 5}{2n - 1}\\).",
-   "ans": 2.0,
-   "sol": "Chia tử và mẫu cho \\(n\\)."
+   "q": "Tính \\(\\lim\\dfrac{6n + 5}{2n - 1}\\).",
+   "ans": 3.0,
+   "sol": "Chia tử và mẫu cho \\(n\\): \\(\\dfrac{6}{2} = 3\\)."
   },
   {
    "lv": "VD",
@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính tổng \\(1 + \\dfrac{1}{3} + \\dfrac{1}{9} + \\dfrac{1}{27} + \\dots\\)",
-   "ans": 1.5,
-   "sol": "\\(\\dfrac{1}{1 - 1/3}\\)."
+   "q": "Tính tổng \\(1 + \\dfrac{1}{4} + \\dfrac{1}{16} + \\dfrac{1}{64} + \\dots\\) (làm tròn đến hàng phần trăm).",
+   "ans": 1.33,
+   "sol": "\\(\\dfrac{1}{1 - 1/4} = \\dfrac{4}{3}\\)."
   },
   {
    "lv": "VD",

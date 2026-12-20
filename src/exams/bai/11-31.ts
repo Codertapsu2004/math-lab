@@ -282,9 +282,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tiếp tuyến của đồ thị \\(y = x^2 + 1\\) tại điểm có hoành độ 1 có phương trình \\(y = ax + b\\). Tính \\(a + b\\).",
-   "ans": 2.0,
-   "sol": "\\(y = 2(x - 1) + 2 = 2x\\)."
+   "q": "Tiếp tuyến của đồ thị \\(y = x^2 - 3x + 4\\) tại điểm có hoành độ 3 có phương trình \\(y = ax + b\\). Tính \\(a + b\\).",
+   "ans": -2.0,
+   "sol": "\\(y^{\\prime}(3) = 3\\), \\(y(3) = 4\\): \\(y = 3(x - 3) + 4 = 3x - 5\\)."
   },
   {
    "lv": "VD",

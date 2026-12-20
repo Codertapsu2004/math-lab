@@ -270,15 +270,15 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Đồ thị hàm số \\(y = \\dfrac{3x - 1}{x + 2}\\) có tiệm cận ngang \\(y = a\\). Tìm \\(a\\).",
-   "ans": 3.0,
-   "sol": "Tỉ số hệ số của \\(x\\)."
+   "q": "Đồ thị hàm số \\(y = \\dfrac{4 - 2x}{x + 1}\\) có tiệm cận ngang \\(y = a\\). Tìm \\(a\\).",
+   "ans": -2.0,
+   "sol": "\\(\\lim\\limits_{x \\to \\pm\\infty} y = -2\\)."
   },
   {
    "lv": "VD",
-   "q": "Đồ thị hàm số \\(y = \\dfrac{x + 1}{x^2 - 4}\\) có bao nhiêu tiệm cận đứng?",
-   "ans": 2.0,
-   "sol": "\\(x = \\pm 2\\)."
+   "q": "Đồ thị hàm số \\(y = \\dfrac{\\sqrt{x + 2} - 2}{x^2 - 4}\\) có bao nhiêu tiệm cận đứng?",
+   "ans": 1.0,
+   "sol": "Tập xác định \\([-2; +\\infty) \\setminus \\{2\\}\\). Tại \\(x = 2\\): \\(y = \\dfrac{1}{(\\sqrt{x + 2} + 2)(x + 2)} \\to \\dfrac{1}{16}\\), không có tiệm cận. Khi \\(x \\to -2^+\\): tử \\(\\to -2\\), mẫu \\(\\to 0^-\\) nên \\(y \\to +\\infty\\). Chỉ có tiệm cận đứng \\(x = -2\\)."
   },
   {
    "lv": "VD",
@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính tổng số đường tiệm cận đứng và ngang của đồ thị hàm số \\(y = \\dfrac{2x - 1}{x^2 - 3x + 2}\\).",
-   "ans": 3.0,
-   "sol": "Hai tiệm cận đứng và một tiệm cận ngang."
+   "q": "Tính tổng số đường tiệm cận đứng và ngang của đồ thị hàm số \\(y = \\dfrac{x + 1}{x^2 - 1}\\).",
+   "ans": 2.0,
+   "sol": "\\(y = \\dfrac{1}{x - 1}\\) khi \\(x \\ne -1\\): một tiệm cận đứng \\(x = 1\\) và tiệm cận ngang \\(y = 0\\)."
   },
   {
    "lv": "VD",

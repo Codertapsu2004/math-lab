@@ -446,95 +446,97 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Tính khoảng biến thiên.",
-   "ans": 25.0,
-   "sol": "\\(35 - 10\\).",
+   "q": "Chiều cao của 50 cây giống được cho trong bảng. Tính khoảng biến thiên (cm).",
+   "ans": 20.0,
+   "sol": "\\(40 - 20 = 20\\).",
    "tab": [
     [
-     "Thời gian (phút)",
-     "[10; 15)",
-     "[15; 20)",
-     "[20; 25)",
-     "[25; 30)",
-     "[30; 35)"
+     "Chiều cao (cm)",
+     "[20; 24)",
+     "[24; 28)",
+     "[28; 32)",
+     "[32; 36)",
+     "[36; 40)"
     ],
     [
-     "Số học sinh",
-     "4",
+     "Số cây",
+     "6",
+     "12",
+     "18",
      "9",
-     "15",
-     "8",
-     "4"
+     "5"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Tính tứ phân vị thứ nhất (làm tròn đến hàng phần mười).",
-   "ans": 18.3,
-   "sol": "\\(15 + \\dfrac{6}{9} \\cdot 5 \\approx 18{,}3\\).",
+   "q": "Chiều cao của 50 cây giống được cho trong bảng. Tính tứ phân vị thứ nhất (làm tròn đến hàng phần mười).",
+   "ans": 26.2,
+   "sol": "\\(\\dfrac{n}{4} = 12{,}5\\), nhóm \\([24; 28)\\): \\(Q_1 = 24 + \\dfrac{12{,}5 - 6}{12} \\cdot 4 \\approx 26{,}2\\).",
    "tab": [
     [
-     "Thời gian (phút)",
-     "[10; 15)",
-     "[15; 20)",
-     "[20; 25)",
-     "[25; 30)",
-     "[30; 35)"
+     "Chiều cao (cm)",
+     "[20; 24)",
+     "[24; 28)",
+     "[28; 32)",
+     "[32; 36)",
+     "[36; 40)"
     ],
     [
-     "Số học sinh",
-     "4",
+     "Số cây",
+     "6",
+     "12",
+     "18",
      "9",
-     "15",
-     "8",
-     "4"
+     "5"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính tứ phân vị thứ ba.",
-   "ans": 30.0,
-   "sol": "\\(20 + \\dfrac{15}{15} \\cdot 10\\).",
+   "q": "Chiều cao của 50 cây giống được cho trong bảng. Tính tứ phân vị thứ ba (làm tròn đến hàng phần mười).",
+   "ans": 32.7,
+   "sol": "\\(\\dfrac{3n}{4} = 37{,}5\\), nhóm \\([32; 36)\\): \\(Q_3 = 32 + \\dfrac{37{,}5 - 36}{9} \\cdot 4 \\approx 32{,}7\\).",
    "tab": [
     [
-     "Nhóm",
-     "[0; 10)",
-     "[10; 20)",
-     "[20; 30)",
-     "[30; 40)"
+     "Chiều cao (cm)",
+     "[20; 24)",
+     "[24; 28)",
+     "[28; 32)",
+     "[32; 36)",
+     "[36; 40)"
     ],
     [
-     "Tần số",
-     "5",
-     "10",
-     "15",
-     "10"
+     "Số cây",
+     "6",
+     "12",
+     "18",
+     "9",
+     "5"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. Tính khoảng tứ phân vị (làm tròn đến hàng phần mười).",
-   "ans": 7.9,
-   "sol": "\\(26{,}25 - 18{,}33 \\approx 7{,}9\\).",
+   "q": "Chiều cao của 50 cây giống được cho trong bảng. Tính khoảng tứ phân vị (làm tròn đến hàng phần mười).",
+   "ans": 6.5,
+   "sol": "\\(32{,}67 - 26{,}17 = 6{,}5\\).",
    "tab": [
     [
-     "Thời gian (phút)",
-     "[10; 15)",
-     "[15; 20)",
-     "[20; 25)",
-     "[25; 30)",
-     "[30; 35)"
+     "Chiều cao (cm)",
+     "[20; 24)",
+     "[24; 28)",
+     "[28; 32)",
+     "[32; 36)",
+     "[36; 40)"
     ],
     [
-     "Số học sinh",
-     "4",
+     "Số cây",
+     "6",
+     "12",
+     "18",
      "9",
-     "15",
-     "8",
-     "4"
+     "5"
     ]
    ]
   },
@@ -562,23 +564,25 @@ const E: ExamDef = {
   },
   {
    "lv": "VDC",
-   "q": "Cho mẫu số liệu ghép nhóm trong bảng. Tính khoảng tứ phân vị.",
-   "ans": 15.0,
-   "sol": "\\(30 - 15\\).",
+   "q": "Chiều cao của 50 cây giống được cho trong bảng. Một cây được coi là thấp bất thường nếu chiều cao nhỏ hơn \\(Q_1 - 1{,}5\\Delta_Q\\). Tính ngưỡng này (làm tròn đến hàng phần mười).",
+   "ans": 16.4,
+   "sol": "\\(26{,}17 - 1{,}5 \\cdot 6{,}5 \\approx 16{,}4\\).",
    "tab": [
     [
-     "Nhóm",
-     "[0; 10)",
-     "[10; 20)",
-     "[20; 30)",
-     "[30; 40)"
+     "Chiều cao (cm)",
+     "[20; 24)",
+     "[24; 28)",
+     "[28; 32)",
+     "[32; 36)",
+     "[36; 40)"
     ],
     [
-     "Tần số",
-     "5",
-     "10",
-     "15",
-     "10"
+     "Số cây",
+     "6",
+     "12",
+     "18",
+     "9",
+     "5"
     ]
    ]
   }

@@ -282,9 +282,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính tổng các nghiệm của phương trình \\(9^x - 4 \\cdot 3^x + 3 = 0\\).",
-   "ans": 1.0,
-   "sol": "\\(3^x = 1\\) hoặc \\(3^x = 3\\)."
+   "q": "Tính tổng các nghiệm của phương trình \\(4^x - 6 \\cdot 2^x + 8 = 0\\).",
+   "ans": 3.0,
+   "sol": "\\(2^x = 2\\) hoặc \\(2^x = 4\\), nên \\(x = 1\\) hoặc \\(x = 2\\)."
   },
   {
    "lv": "VD",

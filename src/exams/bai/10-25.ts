@@ -276,9 +276,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tìm số hạng không chứa \\(x\\) trong khai triển \\(\\left(2x - \\dfrac1x\\right)^4\\).",
-   "ans": 24.0,
-   "sol": "\\(C_4^2(2x)^2\\left(-\\tfrac1x\\right)^2 = 24\\)."
+   "q": "Tìm số hạng không chứa \\(x\\) trong khai triển \\(\\left(2x - \\dfrac1x\\right)^6\\).",
+   "ans": -160.0,
+   "sol": "Số hạng tổng quát \\(C_6^k(2x)^{6 - k}\\left(-\\dfrac1x\\right)^k\\), không chứa \\(x\\) khi \\(k = 3\\): \\(C_6^3 \\cdot 8 \\cdot (-1) = -160\\)."
   },
   {
    "lv": "VD",

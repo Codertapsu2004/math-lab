@@ -270,21 +270,21 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Tính khoảng cách từ \\(M(1; 2; 3)\\) đến \\((P): 2x - y + 2z + 1 = 0\\) (làm tròn đến hàng phần trăm).",
-   "ans": 2.33,
-   "sol": "\\(\\dfrac{7}{3}\\)."
+   "q": "Tính khoảng cách từ \\(M(1; -2; 2)\\) đến \\((P): 2x - 2y + z + 3 = 0\\) (làm tròn đến hàng phần trăm).",
+   "ans": 3.67,
+   "sol": "\\(\\dfrac{|2 + 4 + 2 + 3|}{3} = \\dfrac{11}{3}\\)."
   },
   {
    "lv": "VD",
-   "q": "Tìm \\(m\\) để hai mặt phẳng \\(x + my + z = 0\\) và \\(2x + y - 4z = 0\\) vuông góc.",
-   "ans": 2.0,
-   "sol": "\\(2 + m - 4 = 0\\)."
+   "q": "Tìm \\(m\\) để hai mặt phẳng \\(mx + 2y + z = 0\\) và \\(2x - 3y + 4z - 1 = 0\\) vuông góc.",
+   "ans": 1.0,
+   "sol": "\\(2m - 6 + 4 = 0 \\Leftrightarrow m = 1\\)."
   },
   {
    "lv": "VD",
-   "q": "Tính khoảng cách giữa hai mặt phẳng \\(x + 2y + 2z - 1 = 0\\) và \\(x + 2y + 2z + 5 = 0\\).",
-   "ans": 2.0,
-   "sol": "\\(\\dfrac{6}{3}\\)."
+   "q": "Tính khoảng cách giữa hai mặt phẳng \\(2x - y + 2z + 1 = 0\\) và \\(2x - y + 2z - 11 = 0\\).",
+   "ans": 4.0,
+   "sol": "\\(\\dfrac{|1 - (-11)|}{3} = \\dfrac{12}{3} = 4\\)."
   },
   {
    "lv": "VD",

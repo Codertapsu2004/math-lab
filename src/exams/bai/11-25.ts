@@ -282,16 +282,17 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(SA = AB\\). Tính số đo góc nhị diện \\([S, BC, A]\\) (đơn vị độ).",
-   "ans": 45.0,
-   "sol": "Tam giác \\(SAB\\) vuông cân.",
+   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(AB = 3\\), \\(SA = \\sqrt 3\\). Tính số đo góc nhị diện \\([S, BC, A]\\) (đơn vị độ).",
+   "ans": 30.0,
+   "sol": "\\(BC \\perp (SAB)\\) nên góc phẳng nhị diện là \\(\\widehat{SBA}\\), \\(\\tan = \\dfrac{\\sqrt 3}{3}\\).",
    "fig": "b11-chopvu"
   },
   {
    "lv": "VD",
-   "q": "Hình hộp chữ nhật có bao nhiêu cặp mặt vuông góc với nhau?",
-   "ans": 12.0,
-   "sol": "\\(\\dfrac{6 \\cdot 4}{2}\\)."
+   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Trong năm mặt phẳng \\((SAB)\\), \\((SAD)\\), \\((SBC)\\), \\((SCD)\\), \\((SAC)\\), có bao nhiêu mặt phẳng vuông góc với \\((ABCD)\\)?",
+   "ans": 3.0,
+   "sol": "Các mặt chứa \\(SA\\): \\((SAB)\\), \\((SAD)\\), \\((SAC)\\).",
+   "fig": "b11-chopvu"
   },
   {
    "lv": "VD",
@@ -302,10 +303,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính côsin góc giữa hai mặt của một tứ diện đều (làm tròn đến hàng phần trăm).",
-   "ans": 0.33,
-   "sol": "\\(\\dfrac{1}{3}\\).",
-   "fig": "b11-tudien"
+   "q": "Cho hình chóp tam giác đều có cạnh đáy \\(2\\sqrt 3\\) và chiều cao 1. Tính góc giữa mặt bên và mặt đáy (đơn vị độ).",
+   "ans": 45.0,
+   "sol": "Bán kính đường tròn nội tiếp đáy là \\(\\dfrac{2\\sqrt 3 \\cdot \\sqrt 3}{6} = 1\\), \\(\\tan = \\dfrac{1}{1}\\)."
   },
   {
    "lv": "VD",

@@ -282,21 +282,21 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Chọn ngẫu nhiên một số từ 1 đến 30. Tính xác suất số đó chia hết cho 3 hoặc 5 (làm tròn đến hàng phần trăm).",
-   "ans": 0.47,
-   "sol": "\\(\\dfrac{14}{30} \\approx 0{,}47\\)."
+   "q": "Chọn ngẫu nhiên một số từ 1 đến 50. Tính xác suất số đó chia hết cho 4 hoặc 6.",
+   "ans": 0.32,
+   "sol": "Chia hết cho 4: 12 số; cho 6: 8 số; cho 12: 4 số. \\(\\dfrac{12 + 8 - 4}{50} = 0{,}32\\)."
   },
   {
    "lv": "VD",
-   "q": "Một hộp có 4 bi đỏ, 5 bi xanh và 3 bi vàng. Lấy ngẫu nhiên 2 bi. Tính xác suất 2 bi cùng màu (làm tròn đến hàng phần trăm).",
-   "ans": 0.29,
-   "sol": "\\(\\dfrac{19}{66} \\approx 0{,}29\\)."
+   "q": "Một hộp có 3 bi đỏ, 4 bi xanh và 5 bi vàng. Lấy ngẫu nhiên 3 bi. Tính xác suất 3 bi cùng màu (làm tròn đến hàng phần trăm).",
+   "ans": 0.07,
+   "sol": "\\(\\dfrac{C_3^3 + C_4^3 + C_5^3}{C_{12}^3} = \\dfrac{15}{220} \\approx 0{,}07\\)."
   },
   {
    "lv": "VD",
-   "q": "Chọn ngẫu nhiên 3 học sinh từ 5 nam và 4 nữ. Tính xác suất để có cả nam và nữ (làm tròn đến hàng phần trăm).",
-   "ans": 0.83,
-   "sol": "\\(\\dfrac{5}{6} \\approx 0{,}83\\)."
+   "q": "Chọn ngẫu nhiên 4 học sinh từ 6 nam và 3 nữ. Tính xác suất để có ít nhất một nữ (làm tròn đến hàng phần trăm).",
+   "ans": 0.88,
+   "sol": "\\(1 - \\dfrac{C_6^4}{C_9^4} = 1 - \\dfrac{15}{126} \\approx 0{,}88\\)."
   },
   {
    "lv": "VDC",

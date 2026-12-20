@@ -276,27 +276,27 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Dùng 100 m lưới rào ba phía một mảnh đất hình chữ nhật dựa vào tường. Tính diện tích lớn nhất (m²).",
-   "ans": 1250.0,
-   "sol": "\\(x = 25\\), cạnh còn lại 50."
+   "q": "Dùng 60 m lưới rào ba phía một mảnh đất hình chữ nhật, phía còn lại dựa vào tường. Tính diện tích lớn nhất (m²).",
+   "ans": 450.0,
+   "sol": "\\(S = x(60 - 2x)\\) lớn nhất tại \\(x = 15\\): \\(15 \\cdot 30\\)."
   },
   {
    "lv": "VD",
-   "q": "Thùng hình hộp không nắp, đáy vuông, thể tích 32 dm³. Tính diện tích vật liệu nhỏ nhất (dm²).",
-   "ans": 48.0,
-   "sol": "\\(x = 4\\), chiều cao 2."
+   "q": "Thùng hình hộp không nắp, đáy vuông, thể tích 108 dm³. Tính diện tích vật liệu nhỏ nhất (dm²).",
+   "ans": 108.0,
+   "sol": "\\(S = x^2 + \\dfrac{432}{x}\\) nhỏ nhất tại \\(x = 6\\): \\(36 + 72\\)."
   },
   {
    "lv": "VD",
-   "q": "Từ tấm bìa hình vuông cạnh 18 cm, cắt bốn góc rồi gập thành hộp không nắp. Tính thể tích lớn nhất (cm³).",
-   "ans": 432.0,
-   "sol": "\\(x = 3\\): \\(3 \\cdot 12^2\\)."
+   "q": "Từ tấm bìa hình vuông cạnh 30 cm, cắt bốn góc bốn hình vuông bằng nhau rồi gập thành hộp không nắp. Tính thể tích lớn nhất (cm³).",
+   "ans": 2000.0,
+   "sol": "\\(V = x(30 - 2x)^2\\) lớn nhất tại \\(x = 5\\): \\(5 \\cdot 20^2\\)."
   },
   {
    "lv": "VD",
-   "q": "Nồng độ thuốc trong máu sau \\(t\\) giờ là \\(C(t) = \\dfrac{30t}{t^2 + 9}\\) (mg/L). Tính nồng độ lớn nhất.",
-   "ans": 5.0,
-   "sol": "Tại \\(t = 3\\)."
+   "q": "Nồng độ thuốc trong máu sau \\(t\\) giờ là \\(C(t) = \\dfrac{24t}{t^2 + 16}\\) (mg/L). Tính nồng độ lớn nhất.",
+   "ans": 3.0,
+   "sol": "\\(C^{\\prime}(t) = 0\\) tại \\(t = 4\\): \\(\\dfrac{96}{32} = 3\\)."
   },
   {
    "lv": "VDC",

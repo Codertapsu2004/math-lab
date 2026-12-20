@@ -282,9 +282,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tìm \\(m\\) để \\(\\vec a = (1; m; 2)\\) vuông góc với \\(\\vec b = (m; 1; -3)\\).",
-   "ans": 3.0,
-   "sol": "\\(2m - 6 = 0\\)."
+   "q": "Tìm \\(m\\) để \\(\\vec a = (2; m; -1)\\) vuông góc với \\(\\vec b = (m; 3; 4)\\).",
+   "ans": 0.8,
+   "sol": "\\(2m + 3m - 4 = 0 \\Leftrightarrow m = 0{,}8\\)."
   },
   {
    "lv": "VD",
@@ -300,9 +300,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VDC",
-   "q": "Tìm \\(m\\) để ba điểm \\(A(1; 2; 3)\\), \\(B(2; 3; 4)\\), \\(C(4; 5; m)\\) thẳng hàng.",
-   "ans": 6.0,
-   "sol": "\\(\\overrightarrow{AC} = 3\\overrightarrow{AB}\\)."
+   "q": "Tìm \\(m\\) để ba điểm \\(A(1; 0; 2)\\), \\(B(2; 2; 1)\\), \\(C(4; 6; m)\\) thẳng hàng.",
+   "ans": -1.0,
+   "sol": "\\(\\overrightarrow{AB} = (1; 2; -1)\\), \\(\\overrightarrow{AC} = (3; 6; m - 2) = 3\\overrightarrow{AB}\\) nên \\(m = -1\\)."
   }
  ]
 };

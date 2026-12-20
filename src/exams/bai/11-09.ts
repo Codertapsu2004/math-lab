@@ -540,49 +540,49 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Thời gian tự học mỗi ngày của 40 học sinh được cho trong bảng. Tính số trung bình của mẫu số liệu (phút).",
-   "ans": 44.0,
-   "sol": "\\(\\dfrac{1760}{40} = 44\\).",
+   "q": "Quãng đường đi xe đạp trong một tuần của 50 học sinh được cho trong bảng. Tính số trung bình của mẫu số liệu (km).",
+   "ans": 11.7,
+   "sol": "\\(\\dfrac{2{,}5 \\cdot 7 + 7{,}5 \\cdot 13 + 12{,}5 \\cdot 16 + 17{,}5 \\cdot 9 + 22{,}5 \\cdot 5}{50} = \\dfrac{585}{50} = 11{,}7\\).",
    "tab": [
     [
-     "Thời gian (phút)",
-     "[0; 20)",
-     "[20; 40)",
-     "[40; 60)",
-     "[60; 80)",
-     "[80; 100)"
+     "Quãng đường (km)",
+     "[0; 5)",
+     "[5; 10)",
+     "[10; 15)",
+     "[15; 20)",
+     "[20; 25)"
     ],
     [
      "Số học sinh",
-     "6",
-     "14",
-     "10",
-     "6",
-     "4"
+     "7",
+     "13",
+     "16",
+     "9",
+     "5"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Cân nặng của 40 học sinh lớp 11 được cho trong bảng. Tìm mốt của mẫu số liệu.",
-   "ans": 51.0,
-   "sol": "\\(50 + \\dfrac{2}{2 + 8} \\cdot 5 = 51\\).",
+   "q": "Quãng đường đi xe đạp trong một tuần của 50 học sinh được cho trong bảng. Tìm mốt của mẫu số liệu.",
+   "ans": 11.5,
+   "sol": "Nhóm \\([10; 15)\\) có tần số lớn nhất. \\(M_o = 10 + \\dfrac{16 - 13}{(16 - 13) + (16 - 9)} \\cdot 5 = 11{,}5\\).",
    "tab": [
     [
-     "Cân nặng (kg)",
-     "[40; 45)",
-     "[45; 50)",
-     "[50; 55)",
-     "[55; 60)",
-     "[60; 65)"
+     "Quãng đường (km)",
+     "[0; 5)",
+     "[5; 10)",
+     "[10; 15)",
+     "[15; 20)",
+     "[20; 25)"
     ],
     [
      "Số học sinh",
-     "5",
-     "12",
-     "14",
-     "6",
-     "3"
+     "7",
+     "13",
+     "16",
+     "9",
+     "5"
     ]
    ]
   },
@@ -612,49 +612,49 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cân nặng của 40 học sinh lớp 11 được cho trong bảng. Tìm tứ phân vị thứ nhất (làm tròn đến hàng phần mười).",
-   "ans": 47.1,
-   "sol": "\\(Q_1 = 45 + \\dfrac{5}{12} \\cdot 5 \\approx 47{,}08\\).",
+   "q": "Quãng đường đi xe đạp trong một tuần của 50 học sinh được cho trong bảng. Tìm tứ phân vị thứ nhất (làm tròn đến hàng phần mười).",
+   "ans": 7.1,
+   "sol": "\\(\\dfrac{n}{4} = 12{,}5\\): \\(Q_1 = 5 + \\dfrac{12{,}5 - 7}{13} \\cdot 5 \\approx 7{,}1\\).",
    "tab": [
     [
-     "Cân nặng (kg)",
-     "[40; 45)",
-     "[45; 50)",
-     "[50; 55)",
-     "[55; 60)",
-     "[60; 65)"
+     "Quãng đường (km)",
+     "[0; 5)",
+     "[5; 10)",
+     "[10; 15)",
+     "[15; 20)",
+     "[20; 25)"
     ],
     [
      "Số học sinh",
-     "5",
-     "12",
-     "14",
-     "6",
-     "3"
+     "7",
+     "13",
+     "16",
+     "9",
+     "5"
     ]
    ]
   },
   {
    "lv": "VD",
-   "q": "Cân nặng của 40 học sinh lớp 11 được cho trong bảng. Tìm tứ phân vị thứ ba (làm tròn đến hàng phần mười).",
-   "ans": 54.6,
-   "sol": "\\(Q_3 = 50 + \\dfrac{13}{14} \\cdot 5 \\approx 54{,}64\\).",
+   "q": "Quãng đường đi xe đạp trong một tuần của 50 học sinh được cho trong bảng. Tìm tứ phân vị thứ ba (làm tròn đến hàng phần mười).",
+   "ans": 15.8,
+   "sol": "\\(\\dfrac{3n}{4} = 37{,}5\\): \\(Q_3 = 15 + \\dfrac{37{,}5 - 36}{9} \\cdot 5 \\approx 15{,}8\\).",
    "tab": [
     [
-     "Cân nặng (kg)",
-     "[40; 45)",
-     "[45; 50)",
-     "[50; 55)",
-     "[55; 60)",
-     "[60; 65)"
+     "Quãng đường (km)",
+     "[0; 5)",
+     "[5; 10)",
+     "[10; 15)",
+     "[15; 20)",
+     "[20; 25)"
     ],
     [
      "Số học sinh",
-     "5",
-     "12",
-     "14",
-     "6",
-     "3"
+     "7",
+     "13",
+     "16",
+     "9",
+     "5"
     ]
    ]
   },

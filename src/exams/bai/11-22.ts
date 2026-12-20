@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cho hình lập phương \\(ABCD.A'B'C'D'\\) (hình vẽ). Tính góc giữa hai đường thẳng \\(AB'\\) và \\(BC'\\) (đơn vị độ).",
-   "ans": 60.0,
-   "sol": "\\(BC' \\parallel AD'\\), tam giác \\(AB'D'\\) đều.",
+   "q": "Cho hình lập phương \\(ABCD.A'B'C'D'\\) (hình vẽ). Tính góc giữa hai đường thẳng \\(A'C\\) và \\(C'D'\\) (đơn vị độ, làm tròn đến hàng phần mười).",
+   "ans": 54.7,
+   "sol": "\\(C'D' \\parallel CD\\), tam giác \\(A'DC\\) vuông tại \\(D\\) nên \\(\\cos\\widehat{A'CD} = \\dfrac{CD}{A'C} = \\dfrac{1}{\\sqrt 3}\\), góc \\(\\approx 54{,}7^\\circ\\).",
    "fig": "b11-hop"
   },
   {
@@ -309,9 +309,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cho hình hộp chữ nhật \\(ABCD.A'B'C'D'\\) có \\(AB = 1\\), \\(AD = 2\\), \\(AA' = 2\\). Tính côsin góc giữa \\(AC\\) và \\(B'D\\) (làm tròn đến hàng phần trăm).",
-   "ans": 0.45,
-   "sol": "\\(\\cos = \\dfrac{\\sqrt 5}{5} \\approx 0{,}45\\).",
+   "q": "Cho hình hộp chữ nhật \\(ABCD.A'B'C'D'\\) có \\(AB = 2\\), \\(AD = 3\\), \\(AA' = 1\\). Tính côsin góc giữa \\(AC\\) và \\(B'D\\) (làm tròn đến hàng phần trăm).",
+   "ans": 0.37,
+   "sol": "Đặt \\(A\\) làm gốc tọa độ: \\(\\overrightarrow{AC} = (2; 3; 0)\\), \\(\\overrightarrow{B'D} = (-2; 3; -1)\\), \\(\\cos = \\dfrac{|-4 + 9|}{\\sqrt{13} \\cdot \\sqrt{14}} = \\dfrac{5}{\\sqrt{182}} \\approx 0{,}37\\).",
    "fig": "b11-hop"
   },
   {

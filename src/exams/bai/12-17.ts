@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Mặt cầu \\((x - 1)^2 + y^2 + (z - 2)^2 = 25\\) cắt mặt phẳng \\(2x - y + 2z + 3 = 0\\) theo đường tròn bán kính \\(r\\). Tìm \\(r\\).",
-   "ans": 4.0,
-   "sol": "\\(\\sqrt{25 - 9}\\)."
+   "q": "Mặt cầu \\(x^2 + (y + 1)^2 + (z - 3)^2 = 13\\) cắt mặt phẳng \\(x + 2y + 2z - 1 = 0\\) theo đường tròn bán kính \\(r\\). Tìm \\(r\\) (làm tròn đến hàng phần trăm).",
+   "ans": 3.46,
+   "sol": "\\(d = \\dfrac{|0 - 2 + 6 - 1|}{3} = 1\\), \\(r = \\sqrt{13 - 1} = \\sqrt{12}\\)."
   },
   {
    "lv": "VD",

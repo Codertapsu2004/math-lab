@@ -288,9 +288,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tìm số giao điểm của đồ thị hàm số \\(y = x^3 - 3x\\) và đường thẳng \\(y = x\\).",
-   "ans": 3.0,
-   "sol": "\\(x \\in \\{0; \\pm 2\\}\\)."
+   "q": "Tìm số giao điểm của đồ thị hàm số \\(y = x^3 - 3x\\) và đường thẳng \\(y = 2\\).",
+   "ans": 2.0,
+   "sol": "\\(x^3 - 3x - 2 = (x + 1)^2(x - 2) = 0\\) nên \\(x = -1\\) hoặc \\(x = 2\\)."
   },
   {
    "lv": "VD",

@@ -283,9 +283,9 @@ const E: ExamDef = {
  "p3": [
   {
    "lv": "TH",
-   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(SA = AB\\). Tính góc giữa \\(SB\\) và \\((ABCD)\\) (đơn vị độ).",
-   "ans": 45.0,
-   "sol": "Tam giác \\(SAB\\) vuông cân.",
+   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(SA = 2AB\\). Tính tang góc giữa \\(SD\\) và \\((ABCD)\\).",
+   "ans": 2.0,
+   "sol": "\\(AD\\) là hình chiếu của \\(SD\\), \\(\\tan\\widehat{SDA} = \\dfrac{SA}{AD} = 2\\).",
    "fig": "b11-chopvu"
   },
   {
@@ -297,9 +297,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cho hình lập phương \\(ABCD.A'B'C'D'\\) (hình vẽ). Tính tang góc giữa \\(A'C\\) và \\((ABCD)\\) (làm tròn đến hàng phần trăm).",
-   "ans": 0.71,
-   "sol": "\\(\\dfrac{\\sqrt 2}{2} \\approx 0{,}71\\).",
+   "q": "Cho hình lập phương \\(ABCD.A'B'C'D'\\) (hình vẽ). Tính côsin góc giữa \\(A'C\\) và \\((ABCD)\\) (làm tròn đến hàng phần trăm).",
+   "ans": 0.82,
+   "sol": "\\(AC\\) là hình chiếu của \\(A'C\\): \\(\\cos = \\dfrac{AC}{A'C} = \\dfrac{\\sqrt 2}{\\sqrt 3} \\approx 0{,}82\\).",
    "fig": "b11-hop"
   },
   {
@@ -317,9 +317,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VDC",
-   "q": "Cho hình lăng trụ đứng \\(ABC.A'B'C'\\) có đáy là tam giác đều cạnh 2 và \\(AA' = 2\\). Tính sin góc giữa \\(AC'\\) và mặt phẳng \\((ABB'A')\\) (làm tròn đến hàng phần trăm).",
-   "ans": 0.61,
-   "sol": "\\(\\dfrac{\\sqrt 6}{4} \\approx 0{,}61\\).",
+   "q": "Cho hình lăng trụ đứng \\(ABC.A'B'C'\\) có đáy là tam giác đều cạnh 2 và \\(AA' = 1\\). Tính sin góc giữa \\(AC'\\) và mặt phẳng \\((ABB'A')\\) (làm tròn đến hàng phần trăm).",
+   "ans": 0.77,
+   "sol": "Hạ \\(C'H \\perp A'B'\\) thì \\(C'H \\perp (ABB'A')\\), \\(C'H = \\sqrt 3\\), \\(AC' = \\sqrt{4 + 1} = \\sqrt 5\\), \\(\\sin = \\dfrac{\\sqrt 3}{\\sqrt 5} \\approx 0{,}77\\).",
    "fig": "b11-langtru"
   }
  ]

@@ -282,15 +282,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính \\(\\displaystyle\\int_0^{\\frac{\\pi}{2}}\\sin x\\,dx\\).",
-   "ans": 1.0,
-   "sol": "\\(-\\cos x\\Big|_0^{\\frac{\\pi}{2}}\\)."
+   "q": "Tính \\(\\displaystyle\\int_0^{\\frac{\\pi}{3}}\\cos x\\,dx\\) (làm tròn đến hàng phần trăm).",
+   "ans": 0.87,
+   "sol": "\\(\\sin x\\Big|_0^{\\frac{\\pi}{3}} = \\dfrac{\\sqrt 3}{2} \\approx 0{,}87\\)."
   },
   {
    "lv": "VD",
-   "q": "Biết \\(\\displaystyle\\int_0^1 f(x)\\,dx = 2\\). Tính \\(\\displaystyle\\int_0^1 [2f(x) + 3]\\,dx\\).",
-   "ans": 7.0,
-   "sol": "\\(4 + 3\\)."
+   "q": "Biết \\(\\displaystyle\\int_1^3 f(x)\\,dx = 5\\) và \\(\\displaystyle\\int_1^3 g(x)\\,dx = -2\\). Tính \\(\\displaystyle\\int_1^3 [3f(x) - 2g(x) + 1]\\,dx\\).",
+   "ans": 21.0,
+   "sol": "\\(15 + 4 + 2 = 21\\)."
   },
   {
    "lv": "VD",

@@ -276,9 +276,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Cho ngũ giác \\(ABCDE\\). Có bao nhiêu vectơ khác \\(\\vec 0\\) có điểm đầu và điểm cuối là các đỉnh của ngũ giác?",
-   "ans": 20.0,
-   "sol": "\\(5 \\cdot 4 = 20\\)."
+   "q": "Cho lục giác \\(ABCDEF\\). Có bao nhiêu vectơ khác \\(\\vec 0\\) có điểm đầu và điểm cuối là các đỉnh của lục giác?",
+   "ans": 30.0,
+   "sol": "Mỗi cặp có thứ tự gồm hai đỉnh khác nhau cho một vectơ: \\(6 \\cdot 5 = 30\\)."
   },
   {
    "lv": "VD",
