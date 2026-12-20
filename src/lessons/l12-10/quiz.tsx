@@ -4,10 +4,10 @@ const r = String.raw;
 const T = '\\([0;4): 2,\\ [4;8): 4,\\ [8;12): 4\\)';
 export const RAW: Q[] = [
   { q: `Mẫu ${T}. Giá trị đại diện của nhóm \\([4;8)\\) là`, opts: ['6', '4', '8', '5'], ans: 0, sol: '\\tfrac{4 + 8}{2}' },
-  { q: `Mẫu ${T}. Số trung bình là`, opts: ['7{,}2', '6', '8', '6{,}8'], ans: 0, sol: '\\tfrac{4 + 24 + 40}{10}' },
+  { q: `Mẫu ${T}. Số trung bình là`, opts: ['6{,}8', '6', '8', '7{,}2'], ans: 0, sol: '\\tfrac{2 \\cdot 2 + 4 \\cdot 6 + 4 \\cdot 10}{10} = \\tfrac{68}{10} = 6{,}8' },
   { q: `Mẫu ${T}. \\(\\sum n_ix_i^2\\) bằng`, opts: ['552', '480', '600', '520'], ans: 0, sol: '8 + 144 + 400' },
-  { q: `Mẫu ${T}. Phương sai là`, opts: ['3{,}36', '5{,}52', '4', '2{,}56'], ans: 0, sol: '55{,}2 - 51{,}84' },
-  { q: `Mẫu ${T}. Độ lệch chuẩn xấp xỉ`, opts: ['1{,}83', '3{,}36', '1{,}5', '2{,}2'], ans: 0, sol: '\\sqrt{3{,}36}' },
+  { q: `Mẫu ${T}. Phương sai là`, opts: ['8{,}96', '5{,}52', '3{,}36', '9{,}6'], ans: 0, sol: '\\tfrac{552}{10} - 6{,}8^2 = 55{,}2 - 46{,}24 = 8{,}96' },
+  { q: `Mẫu ${T}. Độ lệch chuẩn xấp xỉ`, opts: ['2{,}99', '8{,}96', '1{,}83', '3{,}5'], ans: 0, sol: '\\sqrt{8{,}96} \\approx 2{,}99' },
   { lv: 'VD', q: r`Mẫu ghép nhóm \([0;4)\) có 2, \([4;8)\) có 6, \([8;12)\) có 2. Phương sai của mẫu là`, opts: [r`6{,}4`, r`2{,}53`, '6', '4'], ans: 0, sol: r`\text{Đại diện } 2, 6, 10; \ \bar x = 6, \ s^2 = \tfrac{2 \cdot 16 + 0 + 2 \cdot 16}{10}.` },
   { lv: 'VD', q: r`Một mẫu có phương sai bằng 4. Nhân mọi giá trị với 2 rồi cộng thêm 5, phương sai mới là`, opts: ['16', '8', '13', '21'], ans: 0, sol: r`\text{Cộng hằng số không đổi phương sai; nhân với 2 thì phương sai nhân 4.}` },
   { q: 'Nhân mọi giá trị với 3, độ lệch chuẩn', opts: ['\\text{gấp } 3', '\\text{gấp } 9', '\\text{không đổi}', '\\text{gấp } \\sqrt3'], ans: 0, sol: 's\\cdot|3|' },
