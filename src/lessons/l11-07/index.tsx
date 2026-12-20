@@ -38,7 +38,7 @@ export default function L11_07({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: gấp đôi một tờ giấy', el: <Fold /> },
     { id: 'khai-niem', t: 'Cấp số nhân', el: <>
-      <p>Độ dày tờ giấy sau mỗi lần gấp là <M t="0{,}1;\ 0{,}2;\ 0{,}4;\ 0{,}8;\ \ldots" />: mỗi số hạng bằng số hạng đứng trước nhân với cùng một số. Dãy như vậy gọi là cấp số nhân.</p>
+      <p>Độ dày tờ giấy lúc chưa gấp, rồi sau mỗi lần gấp, lần lượt là <M t="0{,}1;\ 0{,}2;\ 0{,}4;\ 0{,}8;\ \ldots" />: mỗi số hạng bằng số hạng đứng trước nhân với cùng một số. Dãy như vậy gọi là cấp số nhân.</p>
       <Box k="key" t="Định nghĩa">
         <p>Dãy <M t="(u_n)" /> là <b>cấp số nhân</b> nếu <M t="u_{n+1} = u_n\cdot q" /> với mọi <M t="n \ge 1" />, trong đó <M t="q" /> là một số không đổi gọi là <b>công bội</b>.</p>
       </Box>

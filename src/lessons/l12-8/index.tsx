@@ -6,7 +6,7 @@ import { PullLab, DotLab, CrossLab, WorkLab } from './lab';
 import { Quiz15 } from './quiz';
 
 const opt = (t: string) => <M t={t} />;
-const P = (a: number[]) => `(${a.join(';\\ ')})`;
+const P = (a: number[]) => `(${a.map(v => String(v).replace('.', '{,}')).join(';\\ ')})`;
 const r3 = () => [rnd(-3, 3), rnd(-3, 3), rnd(-3, 3)];
 const uniq = (a: string[]) => a.filter((v, i) => a.indexOf(v) === i);
 
@@ -47,7 +47,7 @@ export default function L12_8({ part }: { part?: string }) {
   const parts = [
     { id: 'khoi-dong', t: 'Khởi động: hai cần cẩu', el: <PullLab /> },
     { id: 'khai-niem', t: 'Các công thức', el: <>
-      <Box k="key" t="Với a = (x₁; y₁; z₁), b = (x₂; y₂; z₂)"><p><M t="\vec a \pm \vec b = (x_1 \pm x_2;\ y_1 \pm y_2;\ z_1 \pm z_2)" />, <M t="k\vec a = (kx_1;\ ky_1;\ kz_1)" />. <M t="\vec a\cdot\vec b = x_1x_2 + y_1y_2 + z_1z_2" />, <M t="|\vec a| = \sqrt{x_1^2 + y_1^2 + z_1^2}" />, <M t="\cos(\vec a, \vec b) = \dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}" />.</p></Box>
+      <Box k="key" t="Các phép toán theo tọa độ"><p><M t="\vec a \pm \vec b = (x_1 \pm x_2;\ y_1 \pm y_2;\ z_1 \pm z_2)" />, <M t="k\vec a = (kx_1;\ ky_1;\ kz_1)" />. <M t="\vec a\cdot\vec b = x_1x_2 + y_1y_2 + z_1z_2" />, <M t="|\vec a| = \sqrt{x_1^2 + y_1^2 + z_1^2}" />, <M t="\cos(\vec a, \vec b) = \dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}" />.</p></Box>
       <Box k="key" t="Trung điểm, trọng tâm, khoảng cách"><p>Trung điểm <M t="AB" />: trung bình cộng hai điểm. Trọng tâm tam giác: trung bình cộng ba đỉnh. <M t="AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}" />.</p></Box>
       <Box k="note" t="Tích có hướng"><p><M t="[\vec a, \vec b] = (y_1z_2 - z_1y_2;\ z_1x_2 - x_1z_2;\ x_1y_2 - y_1x_2)" />, vuông góc với cả <M t="\vec a" /> và <M t="\vec b" />; độ dài bằng diện tích hình bình hành dựng trên hai vectơ.</p></Box>
     </> },

@@ -28,7 +28,7 @@ export function Zeno() {
         <rect x={P(tor) - 8} y={92} width={16} height={16} rx={4} fill="var(--ok)" stroke="var(--edge)" strokeWidth={2} />
       </svg>
       <div className="fig-ctl"><Slider label={<>Số lần đuổi <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={8} step={1} /></div>
-      <p className="fig-eq ok" style={{ margin: 0 }}><span>Sau {n} lần, Achilles đã chạy <M t={`${n ? Array.from({ length: Math.min(n, 4) }, (_, i) => tx(10 * 0.1 ** i, 4)).join(' + ') + (n > 4 ? ' + \\cdots' : '') : '0'} \\approx ${tx(ach, 6)}\\ \\text{m}`} /> và còn cách rùa <M t={`${tx(gap, 8)}\\ \\text{m}`} />.</span></p>
+      <p className="fig-eq ok" style={{ margin: 0 }}><span>Sau {n} lần, Achilles đã chạy <M t={`${n ? Array.from({ length: Math.min(n, 4) }, (_, i) => tx(10 * 0.1 ** i, 4)).join(' + ') + (n > 4 ? ' + \\cdots' : '') : '0'} ${n <= 4 ? '=' : '\\approx'} ${tx(ach, 6)}\\ \\text{m}`} /> và còn cách rùa <M t={`${tx(gap, 8)}\\ \\text{m}`} />.</span></p>
       <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Khoảng cách cứ nhỏ dần nhưng chưa bao giờ bằng 0. Vậy cuối cùng Achilles có đuổi kịp rùa không? Nếu có thì ở mét thứ bao nhiêu?</p></Unsol>
     </div>
   );

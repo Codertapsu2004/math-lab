@@ -23,7 +23,7 @@ function gen(): DrillQ {
   if (k === 1) {
     const a = pickOne([-4, -3, -2, 2, 3, 4, 5]), c = rnd(-3, 3), mx = rnd(0, 1) === 0;
     const v = mx ? Math.abs(a) + c : -Math.abs(a) + c, f = pickOne(['sin', 'cos']);
-    return { q: <>Tìm giá trị {mx ? 'lớn nhất' : 'nhỏ nhất'} của <M t={`y = ${a}\\${f} x ${c < 0 ? '-' : '+'} ${Math.abs(c)}`} />.</>, ans: v, tol: 1e-9, why: <>Vì <M t={`-1 \\le \\${f} x \\le 1`} /> nên <M t={`${-Math.abs(a) + c} \\le y \\le ${Math.abs(a) + c}`} />.</> };
+    return { q: <>Tìm giá trị {mx ? 'lớn nhất' : 'nhỏ nhất'} của <M t={`y = ${a}\\${f} x${c === 0 ? '' : ` ${c < 0 ? '-' : '+'} ${Math.abs(c)}`}`} />.</>, ans: v, tol: 1e-9, why: <>Vì <M t={`-1 \\le \\${f} x \\le 1`} /> nên <M t={`${-Math.abs(a) + c} \\le y \\le ${Math.abs(a) + c}`} />.</> };
   }
   if (k === 2) {
     const [e, t, w] = pickOne(PAR);

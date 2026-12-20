@@ -51,7 +51,7 @@ export function IqrLab() {
       <li>Khoảng biến thiên: <M t={`R = ${r.hi} - ${r.lo} = ${r.R}`} />.</li>
       <li><M t={`\\tfrac{n}{4} = ${tex(N / 4)}`} /> rơi vào nhóm <M t={ivl(g, q1.m)} />: <M t={`Q_1 = ${gEdge(g, q1.m)} + \\dfrac{${tex(N / 4)} - ${q1.C}}{${g.c[q1.m]}}\\cdot ${g.h} \\approx ${tex(q1.v)}`} />.</li>
       <li><M t={`\\tfrac{3n}{4} = ${tex((3 * N) / 4)}`} /> rơi vào nhóm <M t={ivl(g, q3.m)} />: <M t={`Q_3 = ${gEdge(g, q3.m)} + \\dfrac{${tex((3 * N) / 4)} - ${q3.C}}{${g.c[q3.m]}}\\cdot ${g.h} \\approx ${tex(q3.v)}`} />.</li>
-      <li><M t={`\\Delta_Q = Q_3 - Q_1 \\approx ${tex(q3.v - q1.v)}`} />: một nửa số {name.split(' ')[0].toLowerCase()} ở giữa nằm trong dải tô màu.</li>
+      <li><M t={`\\Delta_Q = Q_3 - Q_1 \\approx ${tex(q3.v - q1.v)}`} />: khoảng một nửa số liệu, phần nằm ở giữa mẫu, rơi vào dải tô màu.</li>
     </ol>
   </div>;
 }

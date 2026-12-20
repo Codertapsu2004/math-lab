@@ -4,13 +4,14 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, rnd, pickOne, mix, type DrillQ } from '../../ui/kit';
 import { Matches, SeqLab, MonoLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const sg = (v: number, first = false) => (v < 0 ? ` - ${-v}` : first ? `${v}` : ` + ${v}`);
 function gen(): DrillQ {
   const k = rnd(0, 4);
   if (k === 0) {
     const a = rnd(1, 3), b = rnd(-5, 5), c = rnd(-6, 6), n = rnd(3, 9);
-    const t = `${a === 1 ? '' : a}n^2${b ? sg(b) + 'n' : ''}${c ? sg(c) : ''}`;
+    const t = terms([[a, 'n^2'], [b, 'n'], [c, '']]);
     return { q: <>Cho dãy <M t={`u_n = ${t}`} />. Tính <M t={`u_{${n}}`} />.</>, ans: a * n * n + b * n + c, why: <>Thay <M t={`n = ${n}`} />: <M t={`u_{${n}} = ${a}\\cdot ${n * n}${sg(b * n)}${sg(c)} = ${a * n * n + b * n + c}`} />.</> };
   }
   if (k === 1) {
@@ -84,7 +85,7 @@ export default function L11_05({ part }: { part?: string }) {
       </div>
     </> },
     { id: 'ung-dung', t: 'Ứng dụng: tiền gửi tiết kiệm', el: <>
-      <p>Gửi 100 triệu đồng, lãi 6% mỗi năm, lãi nhập vào gốc. Gọi <M t="u_n" /> là số tiền sau <M t="n" /> năm. Ta có hệ thức truy hồi <M t="u_{n+1} = 1{,}06\,u_n" />, <M t="u_0 = 100" />, và công thức <M t="u_n = 100\cdot 1{,}06^n" />. Sau 5 năm được khoảng 133,8 triệu đồng.</p>
+      <p>Gửi 100 triệu đồng, lãi 6% mỗi năm, lãi nhập vào gốc. Gọi <M t="u_n" /> là số tiền sau <M t="n" /> năm. Ta có hệ thức truy hồi <M t="u_1 = 106" />, <M t="u_{n+1} = 1{,}06\,u_n" />, và công thức <M t="u_n = 100\cdot 1{,}06^n" />. Sau 5 năm được khoảng 133,8 triệu đồng.</p>
       <Judge items={[
         ['Dãy số là một hàm số xác định trên tập số nguyên dương.', true, 'Đúng định nghĩa.'],
         ['Dãy \\(u_n = (-1)^n n\\) bị chặn.', false, '\\(|u_n| = n\\) lớn tùy ý.'],

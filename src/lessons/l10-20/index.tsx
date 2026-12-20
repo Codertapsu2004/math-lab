@@ -21,7 +21,7 @@ function gen(): DrillQ {
     const [n1, n2, g] = pickOne<[[number, number], [number, number], number]>([[[1, 0], [1, 1], 45], [[1, 1], [1, -1], 90], [[1, 0], [1, Math.sqrt(3)], 60], [[2, -1], [1, 3], 45], [[1, 2], [3, 1], 45], [[1, 3], [2, -1], 45], [[3, 1], [1, 2], 45], [[1, -1], [0, 1], 45]]);
     const c1 = rnd(-4, 4), c2 = rnd(-4, 4);
     const t = (v: number) => Math.abs(v - Math.sqrt(3)) < 1e-9 ? '\\sqrt3' : `${v}`;
-    const eq = (n: [number, number], c: number) => n[1] === Math.sqrt(3) ? `x + \\sqrt3\\,y ${c < 0 ? '-' : '+'} ${Math.abs(c)} = 0` : eqTex([n[0], n[1], c]);
+    const eq = (n: [number, number], c: number) => n[1] === Math.sqrt(3) ? `x + \\sqrt3\\,y${c === 0 ? '' : ` ${c < 0 ? '-' : '+'} ${Math.abs(c)}`} = 0` : eqTex([n[0], n[1], c]);
     const [opts, ans] = mix([g, ...[30, 45, 60, 90].filter(x => x !== g)].map(x => <M t={`${x}^\\circ`} />));
     return { q: <>Góc giữa hai đường thẳng <M t={eq(n1, c1)} /> và <M t={eq(n2, c2)} /> bằng</>, opts, ans, why: <><M t={`\\cos\\varphi = \\frac{|${t(n1[0])}\\cdot ${t(n2[0])} + ${p(n1[1])}\\cdot ${t(n2[1]) === '\\sqrt3' ? '\\sqrt3' : p(n2[1])}|}{\\sqrt{${n1[0] ** 2 + n1[1] ** 2}}\\cdot\\sqrt{${Math.round(n2[0] ** 2 + n2[1] ** 2)}}}`} />, ứng với <M t={`${g}^\\circ`} />.</> };
   }

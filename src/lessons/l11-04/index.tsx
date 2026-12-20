@@ -92,7 +92,7 @@ export default function L11_04({ part }: { part?: string }) {
         <Reveal q="Xem lời giải"><p><M t="3x = x + k2\pi \Rightarrow x = k\pi" />; hoặc <M t="3x = \pi - x + k2\pi \Rightarrow x = \tfrac{\pi}{4} + k\tfrac{\pi}{2}" />.</p></Reveal>
       </div>
     </> },
-    { id: 'ung-dung', t: 'Ứng dụng: khi nào mực nước đạt 6 m?', el: <>
+    { id: 'ung-dung', t: 'Ứng dụng: khi nào mực nước đạt 6,5 m?', el: <>
       <p>Với mô hình thủy triều <M t="h(t) = 3\cos\left(\tfrac{\pi}{6}t\right) + 5" />, mực nước bằng 6,5 m khi <M t="\cos\tfrac{\pi t}{6} = \tfrac12" />, tức <M t="\tfrac{\pi t}{6} = \pm\tfrac{\pi}{3} + k2\pi" />, hay <M t="t = \pm 2 + 12k" />. Trong một ngày, đó là các thời điểm 2 giờ, 10 giờ, 14 giờ và 22 giờ.</p>
       <Judge items={[
         ['Phương trình \\(\\cos x = 1{,}2\\) vô nghiệm.', true, '\\(|\\cos x| \\le 1\\).'],

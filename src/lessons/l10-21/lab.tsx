@@ -35,7 +35,7 @@ export function Tower() {
       </Plane>
       <p className="fig-eq"><M t={`IH = \\sqrt{(${H[0]} + 1)^2 + (${H[1]} + 1)^2} = \\sqrt{${(H[0] + 1) ** 2 + (H[1] + 1) ** 2}} ${Number.isInteger(d) ? '=' : '\\approx'} ${k2(d)}`} /></p>
       <Unsol><p className="muted" style={{ margin: 0 }}>{Math.abs(d - R) < 1e-9 ? 'Nhà nằm đúng mép vùng phủ sóng.' : d < R ? 'Nhà nằm trong vùng phủ sóng.' : 'Nhà nằm ngoài vùng phủ sóng.'} Tìm thêm vài vị trí nằm đúng mép. Tọa độ <M t="(x;\,y)" /> của mọi điểm trên mép vùng phủ sóng thỏa mãn chung một hệ thức nào?</p></Unsol>
-      <Sol><p className={Math.abs(d - R) < 1e-9 ? 'fig-eq' : 'muted'} style={{ margin: 0 }}>{Math.abs(d - R) < 1e-9 ? <>Đúng mép: <M t="IH = 4" />, tức là <M t="(x + 1)^2 + (y + 1)^2 = 16" />.</> : d < R ? 'Nhà nằm trong vùng phủ sóng.' : 'Nhà nằm ngoài vùng phủ sóng.'} Thử tìm các điểm như <M t="(3;\,-1)" />, <M t="(-1;\,3)" />, <M t="(2;\,3)" />.</p></Sol>
+      <Sol><p className={Math.abs(d - R) < 1e-9 ? 'fig-eq' : 'muted'} style={{ margin: 0 }}>{Math.abs(d - R) < 1e-9 ? <>Đúng mép: <M t="IH = 4" />, tức là <M t="(x + 1)^2 + (y + 1)^2 = 16" />.</> : d < R ? 'Nhà nằm trong vùng phủ sóng.' : 'Nhà nằm ngoài vùng phủ sóng.'} Thử tìm các điểm như <M t="(3;\,-1)" />, <M t="(-1;\,3)" />, <M t="(-5;\,-1)" />.</p></Sol>
     </div>
   );
 }

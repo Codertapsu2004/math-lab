@@ -23,7 +23,7 @@ export function Fold() {
       </svg>
       <div className="fig-ctl"><Slider label={<>Số lần gấp <M t={`n = ${n}`} /></>} v={n} set={setN} min={0} max={solved ? 42 : 10} step={1} /></div>
       <Unsol><p className="fig-eq no" style={{ margin: 0 }}>Gấp {n} lần: dày khoảng <M t={nice} />. Em đoán xem, gấp đến lần thứ 42 thì cao cỡ nào: bằng cái bàn, ngôi nhà, hay hơn nữa?</p></Unsol>
-      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span>Độ dày <M t={`u_{${n}} = 0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</span></p></Sol>
+      <Sol><p className="fig-eq ok" style={{ margin: 0 }}><span>Sau {n} lần gấp, độ dày là <M t={`0{,}1\\cdot 2^{${n}} \\approx ${nice}`} />, {far}.</span></p></Sol>
     </div>
   );
 }

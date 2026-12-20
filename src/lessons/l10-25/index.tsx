@@ -20,7 +20,7 @@ function gen(): DrillQ {
   }
   if (k === 2) {
     const i = rnd(0, n);
-    return { q: <>Trong khai triển <M t={`(a + b)^{${n}}`} />, hệ số của <M t={`a^{${n - i}}b^{${i}}`} /> là</>, ans: C(n, i), tol: 1e-9, why: <><M t={`C_{${n}}^{${i}} = ${C(n, i)}`} />, cũng là số thứ {i + 1} ở hàng {n} của tam giác Pascal.</> };
+    return { q: <>Trong khai triển <M t={`(a + b)^{${n}}`} />, hệ số của <M t={`${n - i === 1 ? 'a' : `a^{${n - i}}`}${i === 1 ? 'b' : `b^{${i}}`}`} /> là</>, ans: C(n, i), tol: 1e-9, why: <><M t={`C_{${n}}^{${i}} = ${C(n, i)}`} />, cũng là số thứ {i + 1} ở hàng {n} của tam giác Pascal.</> };
   }
   const p = pickOne([[1.01, 5], [1.02, 4], [0.99, 5], [1.1, 4], [2.01, 3]] as const), base = Math.round(p[0]), d = +(p[0] - base).toFixed(2);
   const dd = `(${String(d).replace('.', '{,}')})`;

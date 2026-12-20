@@ -13,7 +13,7 @@ function gen(): DrillQ {
   }
   if (k === 1) {
     const m = rnd(1, 3);
-    return { q: <>Diện tích hình phẳng giới hạn bởi <M t={`y = ${m}x`} /> và <M t="y = x^2" /> (làm tròn đến hàng phần trăm).</>, ans: Math.round((m ** 3 / 6) * 100) / 100, tol: 0.011, why: <>Giao tại <M t="0" />, <M t={`${m}`} />: <M t={`\\int_0^{${m}} (${m}x - x^2)dx = \\tfrac{${m ** 3}}{6}`} />.</> };
+    return { q: <>Diện tích hình phẳng giới hạn bởi <M t={`y = ${m === 1 ? '' : m}x`} /> và <M t="y = x^2" /> (làm tròn đến hàng phần trăm).</>, ans: Math.round((m ** 3 / 6) * 100) / 100, tol: 0.011, why: <>Giao tại <M t="0" />, <M t={`${m}`} />: <M t={`\\int_0^{${m}} (${m}x - x^2)dx = \\tfrac{${m ** 3}}{6}`} />.</> };
   }
   if (k === 2) {
     const b = rnd(1, 4);

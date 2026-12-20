@@ -5,8 +5,11 @@ import { Page, Summary, Judge, Drill, Stepper, rnd, pickOne, mix, type DrillQ } 
 import { frac } from '../../ui/Seq';
 import { Hole, SideLab, ZoomLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const sg = (b: number) => (b < 0 ? `- ${-b}` : `+ ${b}`);
+/** Một hạng tử: bỏ hệ số 1, bỏ hạng tử 0. */
+const tm = (v: number, vp: string, first = false) => v === 0 ? '' : (first ? (v < 0 ? '-' : '') : (v < 0 ? ' - ' : ' + ')) + (Math.abs(v) === 1 && vp ? '' : String(Math.abs(v))) + vp;
 const fr = (p: number, q: number) => frac(p, q).replace('\\tfrac', '\\dfrac');
 const opt = (t: string) => <M t={t} />;
 const four = (ok: string, ...alts: string[]) => { const o = [ok]; for (const a of [...alts, '+\\infty', '0', '1', '-1', '2']) if (!o.includes(a) && o.length < 4) o.push(a); return mix(o); };
@@ -16,13 +19,13 @@ function gen(): DrillQ {
   const k = rnd(0, 5);
   if (k === 0) {
     const a = rnd(-3, 3), b = rnd(-5, 5), c = rnd(-6, 6);
-    return { q: <>Tính <M t={`\\lim_{x \\to ${a}} \\left(x^2 ${sg(b)}x ${sg(c)}\\right)`} />.</>, ans: a * a + b * a + c,
+    return { q: <>Tính <M t={`\\lim_{x \\to ${a}} \\left(${terms([[1, 'x^2'], [b, 'x'], [c, '']])}\\right)`} />.</>, ans: a * a + b * a + c,
       why: <>Hàm đa thức: thay thẳng <M t={`x = ${a}`} />, được <M t={`${a * a + b * a + c}`} />.</> };
   }
   if (k === 1) {
     const r = pickOne([-3, -2, -1, 1, 2, 3, 4]), s = pickOne([-4, -2, -1, 0, 1, 3, 5].filter(t => t !== r));
     const B = -(r + s), C = r * s;
-    return { q: <>Tính <M t={`\\lim_{x \\to ${r}} \\dfrac{x^2 ${B ? sg(B) + 'x' : ''} ${C ? sg(C) : ''}}{x ${sg(-r)}}`} />.</>, ans: r - s,
+    return { q: <>Tính <M t={`\\lim_{x \\to ${r}} \\dfrac{${terms([[1, 'x^2'], [B, 'x'], [C, '']])}}{${terms([[1, 'x'], [-r, '']])}}`} />.</>, ans: r - s,
       why: <>Dạng <M t="\tfrac00" />. Tử bằng <M t={`(x ${sg(-r)})(x ${s ? sg(-s) : ''})`} />, rút gọn còn <M t={`x ${s ? sg(-s) : ''}`} />, thay <M t={`x = ${r}`} /> được <M t={`${r - s}`} />.</> };
   }
   if (k === 2) {
@@ -36,7 +39,7 @@ function gen(): DrillQ {
     const a = pickOne([1, 2, 3, -2, 4]), b = rnd(-5, 5), c = pickOne([1, 2, 3, 4]), d = rnd(-4, 4) || 1;
     const ok = fr(a, c), inf = pickOne(['+', '-']);
     const [opts, ans] = four(ok, fr(b, d), fr(a, d), '+\\infty');
-    return { q: <>Tính <M t={`\\lim_{x \\to ${inf}\\infty} \\dfrac{${a}x^2 ${sg(b)}}{${c}x^2 ${sg(d)}x}`} />.</>, opts: opts.map(opt), ans,
+    return { q: <>Tính <M t={`\\lim_{x \\to ${inf}\\infty} \\dfrac{${tm(a, 'x^2', true)}${tm(b, '')}}{${tm(c, 'x^2', true)}${tm(d, 'x')}}`} />.</>, opts: opts.map(opt), ans,
       why: <>Chia tử và mẫu cho <M t="x^2" />: <M t={`\\dfrac{${a} ${sg(b)}/x^2}{${c} ${sg(d)}/x} \\to ${ok}`} />.</> };
   }
   if (k === 4) {

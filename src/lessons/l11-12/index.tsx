@@ -90,7 +90,7 @@ export default function L11_12({ part }: { part?: string }) {
       </div>
     </> },
     { id: 'ung-dung', t: 'Ứng dụng: thanh treo rèm và trần nhà', el: <>
-      <p>Thanh treo rèm được lắp song song với trần nhà, nên khi treo rèm, mép trên của rèm (giao tuyến của mặt rèm với mặt trần nếu kéo dài) luôn chạy song song với thanh. Thợ cắt kính dùng tính chất này để cắt tấm kính theo một mặt phẳng song song với hai cạnh của khung.</p>
+      <p>Thanh treo rèm được lắp song song với trần nhà. Mặt phẳng của tấm rèm chứa thanh treo, nên theo tính chất 1, nếu kéo dài mặt rèm lên tới trần thì giao tuyến của nó với trần song song với thanh treo. Thợ cắt kính dùng tính chất này để cắt tấm kính theo một mặt phẳng song song với hai cạnh của khung.</p>
       <Judge items={[
         ['Nếu \\(a\\parallel(P)\\) và \\(b\\parallel a\\) thì \\(b\\parallel(P)\\).', false, '\\(b\\) có thể nằm trong \\((P)\\).'],
         ['Trong hình lập phương, \\(AB\\parallel(CDD\'C\')\\).', true, '\\(AB\\parallel CD\\subset(CDD\'C\')\\).'],

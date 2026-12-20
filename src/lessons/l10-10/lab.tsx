@@ -7,6 +7,8 @@ import { Arrow, add, sub, mul, type V } from '../../ui/Vec';
 import { num } from '../../lib/fmt';
 
 const n = (v: number) => num(Math.round(v * 100) / 100);
+/** Số âm đặt trong ngoặc khi đứng sau phép toán. */
+const pn = (v: number) => (v < 0 ? `(${n(v)})` : n(v));
 const pt = (p: V) => `(${n(p[0])};\\,${n(p[1])})`;
 const cl = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const on = (set: (p: V) => void, lo = -6, hi = 6, ly = -4, hy = 4) => (x: number, y: number) => set([cl(Math.round(x), lo, hi), cl(Math.round(y), ly, hy)]);
@@ -76,8 +78,8 @@ export function OpsLab() {
         <Dot x={r[0]} y={r[1]} r={4} cls="dt c2" />
       </Plane>
       <p className="fig-eq"><M t={op === 'k'
-        ? `${n(k)}\\cdot${pt(u)} = (${n(k)}\\cdot ${n(u[0])};\\,${n(k)}\\cdot ${n(u[1])}) = ${pt(r)}`
-        : `${pt(u)} ${op} ${pt(v)} = (${n(u[0])} ${op} ${n(v[0]) .replace(/^-/, '(-') + (v[0] < 0 ? ')' : '')};\\,${n(u[1])} ${op} ${n(v[1]).replace(/^-/, '(-') + (v[1] < 0 ? ')' : '')}) = ${pt(r)}`} /></p>
+        ? `${n(k)}\\cdot${pt(u)} = (${n(k)}\\cdot ${pn(u[0])};\\,${n(k)}\\cdot ${pn(u[1])}) = ${pt(r)}`
+        : `${pt(u)} ${op} ${pt(v)} = (${n(u[0])} ${op} ${pn(v[0])};\\,${n(u[1])} ${op} ${pn(v[1])}) = ${pt(r)}`} /></p>
     </div>
   );
 }

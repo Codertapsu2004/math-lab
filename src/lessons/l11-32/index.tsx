@@ -8,12 +8,14 @@ import { Quiz15 } from './quiz';
 const opt = (t: string) => <M t={t} />;
 const sg = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
 
+/** Một hạng tử: bỏ hệ số 1, bỏ hạng tử 0. */
+const tm = (v: number, vp: string) => v === 0 ? '' : (v < 0 ? ' - ' : ' + ') + (Math.abs(v) === 1 ? '' : String(Math.abs(v))) + vp;
 function gen(): DrillQ {
   const k = Math.floor(Math.random() * 5);
   if (k === 0) {
     const a = rnd(1, 4), b = rnd(-6, 6), c = rnd(-5, 5), x0 = rnd(-2, 2);
     const v = 3 * a * x0 * x0 + 2 * b * x0 + c;
-    return { q: <>Cho <M t={`f(x) = ${a === 1 ? '' : a}x^3 ${sg(b)}x^2 ${sg(c)}x + 1`} />. Tính <M t={`f'(${x0})`} />.</>, ans: v,
+    return { q: <>Cho <M t={`f(x) = ${a === 1 ? '' : a}x^3${tm(b, 'x^2')}${tm(c, 'x')} + 1`} />. Tính <M t={`f'(${x0})`} />.</>, ans: v,
       why: <><M t={`f'(x) = ${3 * a}x^2 ${sg(2 * b)}x ${sg(c)}`} />, thay <M t={`x = ${x0}`} /> được <M t={`${v}`} />.</> };
   }
   if (k === 1) {

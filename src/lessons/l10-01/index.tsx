@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, rnd, pickOne, mix, type DrillQ } from '../../ui/kit';
 import { Sorter, TruthLab, QuantLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const YN = [<>Đúng</>, <>Sai</>];
 function gen(): DrillQ {
@@ -14,7 +15,7 @@ function gen(): DrillQ {
   }
   if (k === 1) {
     const b = rnd(-4, 4), c = rnd(-2, 6), d = b * b - 4 * c;
-    const f = `x^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}x ${c < 0 ? '-' : '+'} ${Math.abs(c)}`;
+    const f = terms([[1, 'x^2'], [b, 'x'], [c, '']]);
     return { q: <>Mệnh đề <M t={`\\forall x \\in \\mathbb{R},\\ ${f} > 0`} /> đúng hay sai?</>, opts: YN, ans: d < 0 ? 0 : 1, why: <><M t={`\\Delta = ${b * b} - ${4 * c < 0 ? `(${4 * c})` : 4 * c} = ${d}`} />. {d < 0 ? 'Δ < 0 và a = 1 > 0 nên tam thức luôn dương.' : 'Δ ≥ 0 nên có x làm tam thức không dương, đó là phản ví dụ.'}</> };
   }
   const T: [string, string, string, string][] = [
@@ -62,7 +63,7 @@ export default function L10_01({ part }: { part?: string }) {
         <ul>
           <li><M t="P \Rightarrow Q" /> chỉ sai ở dòng P đúng, Q sai. Khi P sai, mệnh đề kéo theo luôn đúng.</li>
           <li>Một mệnh đề đúng không kéo theo mệnh đề đảo của nó đúng.</li>
-          <li><M t="P \Leftrightarrow Q" /> đúng đúng khi cả <M t="P \Rightarrow Q" /> và <M t="Q \Rightarrow P" /> đều đúng.</li>
+          <li><M t="P \Leftrightarrow Q" /> đúng khi và chỉ khi cả <M t="P \Rightarrow Q" /> và <M t="Q \Rightarrow P" /> đều đúng.</li>
         </ul>
       </Reveal>
     </> },

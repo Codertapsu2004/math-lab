@@ -86,7 +86,7 @@ export default function L11_28({ part }: { part?: string }) {
         <Reveal q="Xem lời giải"><p>Số bạn thích ít nhất một môn: <M t="25 + 20 - 10 = 35" />. Xác suất <M t="\tfrac{35}{40} = \tfrac78" />.</p></Reveal></div>
     </> },
     { id: 'ung-dung', t: 'Ứng dụng: hệ thống báo cháy hai cảm biến', el: <>
-      <p>Một tòa nhà lắp hai cảm biến hoạt động độc lập. Hệ thống báo cháy khi ít nhất một cảm biến phát hiện, tức biến cố <M t="A\cup B" />. Nó chỉ bỏ sót khi cả hai cùng hỏng, tức <M t="\overline{A}\,\overline{B}" />. Vì hai biến cố đối này độc lập, khả năng bỏ sót rất nhỏ.</p>
+      <p>Một tòa nhà lắp hai cảm biến hoạt động độc lập. Hệ thống báo cháy khi ít nhất một cảm biến phát hiện, tức biến cố <M t="A\cup B" />. Nó chỉ bỏ sót khi cả hai cùng hỏng, tức <M t="\overline{A}\,\overline{B}" />. Vì <M t="\overline{A}" /> và <M t="\overline{B}" /> cũng độc lập, xác suất bỏ sót bằng tích hai xác suất hỏng, nên rất nhỏ: ví dụ mỗi cảm biến hỏng với xác suất 0,05 thì cả hai cùng hỏng chỉ với xác suất 0,0025.</p>
       <Judge items={[
         ['Biến cố "ít nhất một cảm biến phát hiện" là \\(A\\cup B\\).', true, 'Hợp là ít nhất một.'],
         ['Biến cố "cả hai cùng hỏng" là \\(\\overline{A\\cup B}\\).', true, 'Bằng \\(\\overline{A}\\,\\overline{B}\\).'],

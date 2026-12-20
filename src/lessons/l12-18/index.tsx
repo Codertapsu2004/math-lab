@@ -56,8 +56,8 @@ export default function L12_18({ part }: { part?: string }) {
     { id: 'cach-giai', t: 'Các bước giải', el: <>
       <Box k="note" t="Ba cách tính"><p>Đếm trong không gian mẫu thu hẹp. Dùng công thức <M t="P(AB)/P(B)" />. Hoặc đọc trên sơ đồ cây: nhánh thứ hai chính là xác suất có điều kiện.</p></Box>
       <Stepper title={<>Gieo hai con xúc xắc. Biết tổng bằng 8, tính xác suất có một mặt 6 chấm.</>} steps={[
-        <>Tổng 8: <M t="(2,6), (3,5), (4,4), (5,3), (6,2)" />, có 5 kết quả.</>,
-        <>Có mặt 6: <M t="(2,6), (6,2)" />, có 2 kết quả.</>,
+        <>Tổng 8: <M t="(2;\,6),\ (3;\,5),\ (4;\,4),\ (5;\,3),\ (6;\,2)" />, có 5 kết quả.</>,
+        <>Có mặt 6: <M t="(2;\,6),\ (6;\,2)" />, có 2 kết quả.</>,
         <><M t="P = \tfrac25" />.</>,
       ]} />
     </> },

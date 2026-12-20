@@ -3,7 +3,7 @@ import { Plane, Curve, Dot, Drag, Seg, Band, Path, Tag, type View } from '../../
 import { Slider } from '../../ui/Slider';
 import { M } from '../../ui/M';
 import { Ask } from '../../ui/Ask';
-import { knum, num, clamp, snap } from '../../lib/fmt';
+import { knum, num, clamp, snap, terms } from '../../lib/fmt';
 
 /* ---------- Ba cách cho một hàm số ---------- */
 const MON = [1, 2, 3, 4, 5, 6];
@@ -125,7 +125,7 @@ function genD(): DQ {
     () => ({ f: `y = \\sqrt{${a} - x}`.replace('{0 - x}', '{-x}'), opts: [`(-\\infty;\\,${a}]`, `[${a};\\,+\\infty)`, `(-\\infty;\\,${a})`, `\\mathbb{R}`], ans: 0, why: `${a} - x \\ge 0 \\Leftrightarrow x \\le ${a}` }),
     () => ({ f: `y = \\dfrac{3}{${s(a)}}`, opts: [`\\mathbb{R}\\setminus\\{${a}\\}`, `\\mathbb{R}\\setminus\\{${-a}\\}`, `(${a};\\,+\\infty)`, `\\mathbb{R}`], ans: 0, why: `${s(a)} \\ne 0 \\Leftrightarrow x \\ne ${a}` }),
     () => ({ f: `y = \\dfrac{\\sqrt{${s(a)}}}{${s(b)}}`, opts: [`[${a};\\,+\\infty)\\setminus\\{${b}\\}`, `(${a};\\,+\\infty)\\setminus\\{${b}\\}`, `[${a};\\,${b})`, `\\mathbb{R}\\setminus\\{${b}\\}`], ans: 0, why: `x \\ge ${a}\\ \\text{và}\\ x \\ne ${b}` }),
-    () => ({ f: `y = 2x^2 ${a >= 0 ? '+' : '-'} ${Math.abs(a)}x + 1`, opts: ['\\mathbb{R}', `[${a};\\,+\\infty)`, '(0;\\,+\\infty)', `\\mathbb{R}\\setminus\\{0\\}`], ans: 0, why: '\\text{Đa thức xác định với mọi } x' }),
+    () => ({ f: `y = ${terms([[2, 'x^2'], [a, 'x'], [1, '']])}`, opts: ['\\mathbb{R}', `[${a};\\,+\\infty)`, '(0;\\,+\\infty)', `\\mathbb{R}\\setminus\\{0\\}`], ans: 0, why: '\\text{Đa thức xác định với mọi } x' }),
   ];
   const q = kinds[R(kinds.length)]();
   const idx = [0, 1, 2, 3].sort(() => Math.random() - 0.5);

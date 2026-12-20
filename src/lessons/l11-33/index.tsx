@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } from '../../ui/kit';
 import { BrakeLab, SecondLab, OscLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const opt = (t: string) => <M t={t} />;
 const sg = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
@@ -12,8 +13,8 @@ function gen(): DrillQ {
   const k = Math.floor(Math.random() * 5);
   if (k === 0) {
     const a = rnd(1, 3), b = rnd(-4, 4), c = rnd(-5, 5), x0 = rnd(-2, 2), v = 12 * a * x0 * x0 + 6 * b * x0;
-    return { q: <>Cho <M t={`f(x) = ${a === 1 ? '' : a}x^4 ${sg(b)}x^3 ${sg(c)}x`} />. Tính <M t={`f''(${x0})`} />.</>, ans: v,
-      why: <><M t={`f'(x) = ${4 * a}x^3 ${sg(3 * b)}x^2 ${sg(c)}`} />, <M t={`f''(x) = ${12 * a}x^2 ${sg(6 * b)}x`} />, thay <M t={`x = ${x0}`} />: <M t={`${v}`} />.</> };
+    return { q: <>Cho <M t={`f(x) = ${terms([[a, 'x^4'], [b, 'x^3'], [c, 'x']])}`} />. Tính <M t={`f''(${x0})`} />.</>, ans: v,
+      why: <><M t={`f'(x) = ${terms([[4 * a, 'x^3'], [3 * b, 'x^2'], [c, '']])}`} />, <M t={`f''(x) = ${terms([[12 * a, 'x^2'], [6 * b, 'x']])}`} />, thay <M t={`x = ${x0}`} />: <M t={`${v}`} />.</> };
   }
   if (k === 1) {
     const items: [string, string, string[]][] = [
@@ -30,14 +31,14 @@ function gen(): DrillQ {
   if (k === 2) {
     const p = rnd(1, 3), q = rnd(5, 20), r = rnd(-3, 3), t0 = rnd(1, 4);
     const a = 6 * p * t0 + 2 * r;
-    return { q: <>Vật chuyển động với <M t={`s(t) = ${p === 1 ? '' : p}t^3 ${sg(r)}t^2 + ${q}t`} /> (mét, giây). Tính gia tốc tại <M t={`t = ${t0}`} /> (m/s²).</>, ans: a,
-      why: <><M t={`v = s' = ${3 * p}t^2 ${sg(2 * r)}t + ${q}`} />, <M t={`a = s'' = ${6 * p}t ${sg(2 * r)}`} />, tại <M t={`t = ${t0}`} />: <M t={`${a}`} />.</> };
+    return { q: <>Vật chuyển động với <M t={`s(t) = ${terms([[p, 't^3'], [r, 't^2'], [q, 't']])}`} /> (mét, giây). Tính gia tốc tại <M t={`t = ${t0}`} /> (m/s²).</>, ans: a,
+      why: <><M t={`v = s' = ${terms([[3 * p, 't^2'], [2 * r, 't'], [q, '']])}`} />, <M t={`a = s'' = ${terms([[6 * p, 't'], [2 * r, '']])}`} />, tại <M t={`t = ${t0}`} />: <M t={`${a}`} />.</> };
   }
   if (k === 3) {
     const p = rnd(1, 3), r = rnd(-4, 4), t = (-2 * r) / (6 * p);
     if (Math.abs(t * 100 - Math.round(t * 100)) > 1e-9 || t <= 0) return gen();
     return { q: <>Vật chuyển động với <M t={`s(t) = ${p === 1 ? '' : p}t^3 ${sg(r)}t^2 + 5t`} />. Tại thời điểm nào gia tốc bằng 0?</>, ans: t, tol: 0.01,
-      why: <><M t={`a = ${6 * p}t ${sg(2 * r)} = 0`} />, nên <M t={`t = ${String(+t.toFixed(2)).replace('.', '{,}')}`} />.</> };
+      why: <><M t={`a = ${terms([[6 * p, 't'], [2 * r, '']])} = 0`} />, nên <M t={`t = ${String(+t.toFixed(2)).replace('.', '{,}')}`} />.</> };
   }
   const items: [React.ReactNode, boolean, React.ReactNode][] = [
     [<>Gia tốc tức thời là đạo hàm cấp hai của quãng đường theo thời gian.</>, true, <><M t="a = v' = s''" />.</>],

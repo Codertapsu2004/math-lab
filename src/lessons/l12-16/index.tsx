@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } from '../../ui/kit';
 import { SlideLab, TwoLab, KindLab, SunLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const P = (a: number[]) => `(${a.join(';\\ ')})`;
 const r3 = () => [rnd(-2, 2), rnd(-2, 2), rnd(-2, 2)];
@@ -11,7 +12,7 @@ const nz = () => { let v = r3(); while (!v.some(x => x)) v = r3(); return v; };
 const dt = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const L = (a: number[]) => Math.hypot(a[0], a[1], a[2]);
 const deg = (x: number) => (Math.acos(Math.min(1, x)) * 180) / Math.PI;
-const eqP = (n: number[], d: number) => `${n[0]}x ${n[1] < 0 ? '-' : '+'} ${Math.abs(n[1])}y ${n[2] < 0 ? '-' : '+'} ${Math.abs(n[2])}z ${d < 0 ? '-' : '+'} ${Math.abs(d)} = 0`;
+const eqP = (n: number[], d: number) => `${terms([[n[0], 'x'], [n[1], 'y'], [n[2], 'z'], [d, '']])} = 0`;
 
 function gen(): DrillQ {
   const k = Math.floor(Math.random() * 5);

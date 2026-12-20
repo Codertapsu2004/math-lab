@@ -34,7 +34,7 @@ export function Crane() {
         <Dot x={x} y={y} cls="dt dt-v" label={`(${f3(x)}; ${f3(y)})`} dx={x < 0 ? -10 : 10} anchor={x < 0 ? 'end' : 'start'} />
         <Dot x={0} y={0} cls="dt" />
       </Plane>
-      <p className="fig-eq"><span>Đầu cần cao <b>{f3(y)} m</b>, cách chốt theo phương ngang <b>{f3(x)} m</b> {x < -1e-6 ? '(về phía sau, nên mang dấu âm)' : ''}.</span></p>
+      <p className="fig-eq"><span>Đầu cần cao <b>{f3(y)} m</b>, cách chốt theo phương ngang <b>{f3(x)} m</b>{x < -1e-6 ? ' (về phía sau, nên mang dấu âm)' : ''}.</span></p>
       <p className="muted" style={{ margin: 0 }}>Khi <M t="\alpha < 90^\circ" /> ta dùng tỉ số trong tam giác vuông. Khi <M t="\alpha > 90^\circ" /> không còn tam giác vuông chứa góc đó, nên cần định nghĩa mới.</p>
     </div>
   );

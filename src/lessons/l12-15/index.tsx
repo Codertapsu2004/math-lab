@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } from '../../ui/kit';
 import { FlightLab, LineLab, RelLab, LaserLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const opt = (t: string) => <M t={t} />;
 const P = (a: number[]) => `(${a.join(';\\ ')})`;
@@ -23,14 +24,14 @@ function gen(): DrillQ {
   }
   if (k === 2) {
     const t = rnd(-2, 3), M0 = A.map((v, i) => v + t * u[i]);
-    return { q: <>Điểm <M t={`M${P(M0)}`} /> thuộc đường thẳng <M t={`x = ${A[0]} + ${u[0]}t,\\ y = ${A[1]} + ${u[1]}t,\\ z = ${A[2]} + ${u[2]}t`} /> ứng với tham số <M t="t" /> bằng bao nhiêu?</>, ans: t, why: <>Từ phương trình thứ nhất: <M t={`${M0[0]} = ${A[0]} + ${u[0]}t`} />.</> };
+    return { q: <>Điểm <M t={`M${P(M0)}`} /> thuộc đường thẳng <M t={`x = ${terms([[A[0], ''], [u[0], 't']])},\\ y = ${terms([[A[1], ''], [u[1], 't']])},\\ z = ${terms([[A[2], ''], [u[2], 't']])}`} /> ứng với tham số <M t="t" /> bằng bao nhiêu?</>, ans: t, why: <>Từ phương trình thứ nhất: <M t={`${M0[0]} = ${A[0]} + ${u[0]}t`} />.</> };
   }
   if (k === 3) {
     const n = [rnd(1, 2), rnd(-2, 2), 1], d = rnd(-4, 4);
     const nu = n[0] * u[0] + n[1] * u[1] + n[2] * u[2], na = n[0] * A[0] + n[1] * A[1] + n[2] * A[2] + d;
     if (nu === 0) return gen();
     const t = -na / nu;
-    return { q: <>Đường thẳng <M t={`x = ${A[0]} + ${u[0]}t,\\ y = ${A[1]} + ${u[1]}t,\\ z = ${A[2]} + ${u[2]}t`} /> cắt mặt phẳng <M t={`${n[0]}x ${n[1] < 0 ? '-' : '+'} ${Math.abs(n[1])}y + z ${d < 0 ? '-' : '+'} ${Math.abs(d)} = 0`} /> tại điểm có tham số <M t="t" /> bằng (làm tròn đến hàng phần trăm)</>, ans: Math.round(t * 100) / 100, tol: 0.011, why: <>Thay <M t="x, y, z" /> theo <M t="t" /> vào phương trình mặt phẳng: <M t={`${nu}t + ${na} = 0`} />.</> };
+    return { q: <>Đường thẳng <M t={`x = ${terms([[A[0], ''], [u[0], 't']])},\\ y = ${terms([[A[1], ''], [u[1], 't']])},\\ z = ${terms([[A[2], ''], [u[2], 't']])}`} /> cắt mặt phẳng <M t={`${terms([[n[0], 'x'], [n[1], 'y'], [1, 'z'], [d, '']])} = 0`} /> tại điểm có tham số <M t="t" /> bằng (làm tròn đến hàng phần trăm)</>, ans: Math.round(t * 100) / 100, tol: 0.011, why: <>Thay <M t="x, y, z" /> theo <M t="t" /> vào phương trình mặt phẳng: <M t={`${nu}t + ${na} = 0`} />.</> };
   }
   const items: [React.ReactNode, boolean, React.ReactNode][] = [
     [<>Hai đường thẳng không song song và không cắt nhau thì chéo nhau.</>, false, <>Còn trường hợp trùng nhau.</>],

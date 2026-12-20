@@ -28,3 +28,13 @@ export function poly(a: number, b: number, c: number, lhs = 'y = '): string {
 }
 export const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 export const snap = (x: number, st: number) => Math.round(x / st) * st;
+/** Biểu thức từ các hạng tử [hệ số, phần biến]: bỏ hạng tử 0, bỏ hệ số 1 trước biến, dấu đúng. */
+export function terms(ts: [number, string][], zero = '0'): string {
+  let s = '';
+  for (const [v, vp] of ts) {
+    if (v === 0) continue;
+    const a = Math.abs(v), body = (vp && a === 1 ? '' : knum(a)) + vp;
+    s += s === '' ? (v < 0 ? '-' : '') + body : (v < 0 ? ' - ' : ' + ') + body;
+  }
+  return s || zero;
+}

@@ -4,13 +4,14 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, type DrillQ } from '../../ui/kit';
 import { RiemannLab, NLLab, SplitLab, TripLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 function gen(): DrillQ {
   const k = Math.floor(Math.random() * 5);
   if (k === 0) {
     const a = rnd(1, 3) * 3, b = rnd(-3, 3), m = rnd(1, 3);
     const I = (a / 3) * m ** 3 + (b * m * m) / 2;
-    return { q: <>Tính <M t={`\\int_0^{${m}} (${a}x^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}x)\\,dx`} />.</>, ans: I, why: <>Nguyên hàm <M t={`${a / 3}x^3 ${b < 0 ? '-' : '+'} ${Math.abs(b) / 2 === Math.round(Math.abs(b) / 2) ? Math.abs(b) / 2 : `\\tfrac{${Math.abs(b)}}{2}`}x^2`} />, thay cận <M t={`${m}`} /> trừ cận <M t="0" />.</> };
+    return { q: <>Tính <M t={`\\int_0^{${m}} (${terms([[a, 'x^2'], [b, 'x']])})\\,dx`} />.</>, ans: I, why: <>Nguyên hàm <M t={`${a / 3}x^3 ${b < 0 ? '-' : '+'} ${Math.abs(b) / 2 === Math.round(Math.abs(b) / 2) ? Math.abs(b) / 2 : `\\tfrac{${Math.abs(b)}}{2}`}x^2`} />, thay cận <M t={`${m}`} /> trừ cận <M t="0" />.</> };
   }
   if (k === 1) {
     const p = rnd(2, 9), q = rnd(1, 6);

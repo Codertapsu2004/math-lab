@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, type DrillQ } from '../../ui/kit';
 import { FallLab, SecantLab, SlopeTrace } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const sg = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
 
@@ -11,7 +12,7 @@ function gen(): DrillQ {
   const k = Math.floor(Math.random() * 5);
   if (k === 0) {
     const a = rnd(1, 4), b = rnd(-5, 5), x0 = rnd(-3, 3);
-    return { q: <>Dùng định nghĩa, tính đạo hàm của <M t={`f(x) = ${a === 1 ? '' : a}x^2 ${sg(b)}x`} /> tại <M t={`x_0 = ${x0}`} />.</>, ans: 2 * a * x0 + b,
+    return { q: <>Dùng định nghĩa, tính đạo hàm của <M t={`f(x) = ${terms([[a, 'x^2'], [b, 'x']])}`} /> tại <M t={`x_0 = ${x0}`} />.</>, ans: 2 * a * x0 + b,
       why: <><M t={`\\tfrac{f(x_0 + h) - f(x_0)}{h} = ${2 * a}x_0 ${sg(b)} + ${a}h \\to ${2 * a}\\cdot(${x0}) ${sg(b)} = ${2 * a * x0 + b}`} />.</> };
   }
   if (k === 1) {

@@ -5,6 +5,7 @@ import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } 
 import { PenLab, PlaneLab, InterLab, RoofLab, eqP } from './lab';
 import type { P3 } from '../../ui/Space';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const opt = (t: string) => <M t={t} />;
 const P = (a: number[]) => `(${a.join(';\\ ')})`;
@@ -28,12 +29,12 @@ function gen(): DrillQ {
   }
   if (k === 3) {
     const p = rnd(1, 4), q = rnd(1, 4), r = rnd(1, 4);
-    const [opts, ai] = mix([`\\tfrac x{${p}} + \\tfrac y{${q}} + \\tfrac z{${r}} = 1`, `${p}x + ${q}y + ${r}z = 1`, `\\tfrac x{${p}} + \\tfrac y{${q}} + \\tfrac z{${r}} = 0`, `x + y + z = ${p + q + r}`]);
+    const [opts, ai] = mix([`\\tfrac x{${p}} + \\tfrac y{${q}} + \\tfrac z{${r}} = 1`, `${terms([[p, 'x'], [q, 'y'], [r, 'z']])} = 1`, `\\tfrac x{${p}} + \\tfrac y{${q}} + \\tfrac z{${r}} = 0`, `x + y + z = ${p + q + r}`]);
     return { q: <>Mặt phẳng qua <M t={`A(${p};0;0), B(0;${q};0), C(0;0;${r})`} /> là</>, opts: opts.map(opt), ans: ai, why: <>Phương trình đoạn chắn.</> };
   }
   const t = rnd(1, 3);
   const items: [React.ReactNode, boolean, React.ReactNode][] = [
-    [<>Hai mặt phẳng <M t={`x + 2y - z + 1 = 0`} /> và <M t={`${t}x + ${2 * t}y - ${t}z + 5 = 0`} /> song song.</>, true, <>Pháp tuyến tỉ lệ, hệ số tự do không cùng tỉ lệ.</>],
+    [<>Hai mặt phẳng <M t={`x + 2y - z + 1 = 0`} /> và <M t={`${terms([[t, 'x'], [2 * t, 'y'], [-t, 'z'], [5, '']])} = 0`} /> song song.</>, true, <>Pháp tuyến tỉ lệ, hệ số tự do không cùng tỉ lệ.</>],
     [<>Mặt phẳng <M t="z = 0" /> là mặt <M t="(Oxy)" />.</>, true, <>Mọi điểm có cao độ 0.</>],
     [<>Mặt phẳng <M t="2x - y = 0" /> không đi qua gốc tọa độ.</>, false, <><M t="d = 0" /> nên qua <M t="O" />.</>],
     [<>Hai mặt phẳng <M t="x + y + z = 0" /> và <M t="x - y = 3" /> vuông góc.</>, true, <>Tích vô hướng hai pháp tuyến <M t="1 - 1 + 0 = 0" />.</>],

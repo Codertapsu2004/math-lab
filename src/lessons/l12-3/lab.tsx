@@ -17,7 +17,7 @@ export function CoffeeLab() {
       <Dot x={t} y={T(t)} cls="dt dt-c" />
     </Plane>
     <div className="fig-ctl"><Slider label={<>Thời gian <M t="t" /></>} v={t} set={setT} min={0} max={100} step={1} show={t + ' phút'} /></div>
-    <p className={'fig-eq ' + (t > 60 ? 'ok' : '')}><span>Nhiệt độ <M t={`${nt(T(t), 1)}`} /> °C, chỉ còn hơn nhiệt độ phòng <b>{nf(T(t) - 25, 2)} °C</b>.<Unsol> Nhiệt độ cứ giảm mãi. Có lúc nào nó xuống dưới 25 °C không? Đường nét đứt kia cho biết điều gì?</Unsol><Sol> Khi <M t="t \to +\infty" />, <M t="T(t) \to 25" /> mà không bao giờ chạm tới: đường nét đứt <M t="T = 25" /> là <b>tiệm cận ngang</b>.</Sol></span></p>
+    <p className={'fig-eq ' + (t > 60 ? 'ok' : '')}><span>Nhiệt độ <M t={`${nt(T(t), 1)}`} /> °C, chỉ còn hơn nhiệt độ phòng <b>{nf(T(t) - 25, 1)} °C</b>.<Unsol> Nhiệt độ cứ giảm mãi. Có lúc nào nó xuống dưới 25 °C không? Đường nét đứt kia cho biết điều gì?</Unsol><Sol> Khi <M t="t \to +\infty" />, <M t="T(t) \to 25" /> mà không bao giờ chạm tới: đường nét đứt <M t="T = 25" /> là <b>tiệm cận ngang</b>.</Sol></span></p>
   </div>;
 }
 
@@ -38,7 +38,7 @@ export function RatLab() {
       <Slider label={<M t="b" />} v={b} set={setB} min={-4} max={4} step={0.5} show={nf(b)} />
       <Slider label={<M t="d" />} v={d} set={setD} min={-3} max={3} step={0.5} show={nf(d)} />
     </div>
-    <p className={'fig-eq ' + (ok ? 'ok' : 'no')}><span><M t={`y = \\dfrac{${nt(a)}x ${b < 0 ? '-' : '+'} ${nt(Math.abs(b))}}{x ${d < 0 ? '-' : '+'} ${nt(Math.abs(d))}}`} />. {ok ? <>Tiệm cận đứng <M t={`x = ${nt(xa)}`} />, tiệm cận ngang <M t={`y = ${nt(ya)}`} />. Kéo <M t="M" /> ra xa hoặc lại gần đường đứng: đoạn xanh là khoảng cách tới tiệm cận ngang.</> : <>Khi <M t="ad = b" />, tử và mẫu rút gọn được, đồ thị là đường thẳng (bỏ một điểm) và không có tiệm cận.</>}</span></p>
+    <p className={'fig-eq ' + (ok ? 'ok' : 'no')}><span><M t={`y = \\dfrac{${a === 1 ? '' : a === -1 ? '-' : nt(a)}x${b === 0 ? '' : ` ${b < 0 ? '-' : '+'} ${nt(Math.abs(b))}`}}{x${d === 0 ? '' : ` ${d < 0 ? '-' : '+'} ${nt(Math.abs(d))}`}}`} />. {ok ? <>Tiệm cận đứng <M t={`x = ${nt(xa)}`} />, tiệm cận ngang <M t={`y = ${nt(ya)}`} />. Kéo <M t="M" /> ra xa hoặc lại gần đường đứng: đoạn xanh là khoảng cách tới tiệm cận ngang.</> : <>Khi <M t="ad = b" />, tử và mẫu rút gọn được, đồ thị là đường thẳng (bỏ một điểm) và không có tiệm cận.</>}</span></p>
   </div>;
 }
 

@@ -8,16 +8,18 @@ import { Quiz15 } from './quiz';
 
 const fr = (p: number, q: number) => frac(p, q);
 const opt = (t: string) => <M t={t} />;
+/** Căn bậc n của a^m, viết gọn khi n = 2 hoặc m = 1. */
+const rt = (n: number, m: number) => `${n === 2 ? '\\sqrt' : `\\sqrt[${n}]`}{${m === 1 ? 'a' : `a^{${m}}`}}`;
 const four = (ok: string, ...alts: string[]) => { const o = [ok]; for (const a of [...alts, '1', '0', '2', '-1']) if (!o.includes(a) && o.length < 4) o.push(a); return mix(o); };
 const pw = (p: number, q: number) => { const f = fr(p, q); return f === '1' ? 'a' : `a^{${f}}`; };
 
 function gen(): DrillQ {
   const k = rnd(0, 4);
   if (k === 0) {
-    const c = pickOne([2, 3, 4, 5]), q = pickOne([2, 3]), p = pickOne([1, 2, 3, -1, -2].filter(x => Math.abs(c ** x) < 200));
+    const c = pickOne([2, 3, 4, 5]), q = pickOne([2, 3]), p = pickOne([1, 2, 3, -1, -2].filter(x => x !== q && Math.abs(c ** x) < 200));
     const b = c ** q;
     const ok = p > 0 ? String(c ** p) : fr(1, c ** -p);
-    const [opts, ans] = four(ok, p > 0 ? fr(b * p, q) : String(-(c ** -p)), String(c ** (p + 1)), p > 0 ? fr(1, c ** p) : String(c ** -p));
+    const [opts, ans] = four(ok, p > 0 ? fr(b * p, q) : String(-(c ** -p)), (p + 1 >= 0 ? String(c ** (p + 1)) : fr(1, c ** -(p + 1))), p > 0 ? fr(1, c ** p) : String(c ** -p));
     return { q: <>Tính <M t={`${b}^{${fr(p, q)}}`} />.</>, opts: opts.map(opt), ans,
       why: <><M t={`${b} = ${c}^{${q}}`} /> nên <M t={`${b}^{${fr(p, q)}} = ${c}^{${p}} = ${ok}`} />.</> };
   }
@@ -35,8 +37,8 @@ function gen(): DrillQ {
     const P = m + r * n, Q = n;
     const ok = pw(P, Q);
     const [opts, ans] = four(ok, pw(m * r, n), pw(m + r, n), pw(m, n + r));
-    return { q: <>Viết <M t={`${r === 1 ? 'a' : `a^{${r}}`}\\cdot\\sqrt[${n}]{a^{${m}}}`} /> dưới dạng lũy thừa (với <M t="a > 0" />).</>, opts: opts.map(opt), ans,
-      why: <><M t={`\\sqrt[${n}]{a^{${m}}} = a^{${fr(m, n)}}`} />, nên tích bằng <M t={`a^{${r} + ${fr(m, n)}} = ${ok}`} />.</> };
+    return { q: <>Viết <M t={`${r === 1 ? 'a' : `a^{${r}}`}\\cdot${rt(n, m)}`} /> dưới dạng lũy thừa (với <M t="a > 0" />).</>, opts: opts.map(opt), ans,
+      why: <><M t={`${rt(n, m)} = a^{${fr(m, n)}}`} />, nên tích bằng <M t={`a^{${r} + ${fr(m, n)}} = ${ok}`} />.</> };
   }
   if (k === 3) {
     const [base, bt] = pickOne([[2, '2'], [3, '3'], [0.5, '0{,}5'], [0.3, '0{,}3']] as [number, string][]);

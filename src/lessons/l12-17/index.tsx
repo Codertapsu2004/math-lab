@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } from '../../ui/kit';
 import { BallLab, EqLab, CutLab, SignalLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const P = (a: number[]) => `(${a.join(';\\ ')})`;
 const sq = (s: string, a: number) => (a === 0 ? `${s}^2` : `(${s} ${a < 0 ? '+' : '-'} ${Math.abs(a)})^2`);
@@ -29,7 +30,7 @@ function gen(): DrillQ {
   if (k === 3) {
     const n = [rnd(1, 2), rnd(-2, 2), 2], dd = rnd(-6, 6), num = Math.abs(n[0] * I[0] + n[1] * I[1] + n[2] * I[2] + dd), den = Math.hypot(...n);
     const dist = num / den, rel = dist < R - 1e-9 ? 0 : dist > R + 1e-9 ? 2 : 1;
-    return { q: <>Mặt cầu tâm <M t={`I${P(I)}`} />, bán kính <M t={`${R}`} /> và mặt phẳng <M t={`${n[0]}x${lin(n[1], 'y')} + 2z${lin(dd, '')} = 0`} /></>, opts: ['cắt nhau theo đường tròn', 'tiếp xúc', 'không có điểm chung'], ans: rel, why: <><M t={`d(I, (P)) = \\tfrac{${num}}{${Number.isInteger(den) ? den : `\\sqrt{${n[0] ** 2 + n[1] ** 2 + 4}}`}}`} />, so với <M t="R" />.</> };
+    return { q: <>Mặt cầu tâm <M t={`I${P(I)}`} />, bán kính <M t={`${R}`} /> và mặt phẳng <M t={`${terms([[n[0], 'x'], [n[1], 'y'], [2, 'z'], [dd, '']])} = 0`} /></>, opts: ['cắt nhau theo đường tròn', 'tiếp xúc', 'không có điểm chung'], ans: rel, why: <><M t={`d(I, (P)) = \\tfrac{${num}}{${Number.isInteger(den) ? den : `\\sqrt{${n[0] ** 2 + n[1] ** 2 + 4}}`}}`} />, so với <M t="R" />.</> };
   }
   const items: [React.ReactNode, boolean, React.ReactNode][] = [
     [<><M t="x^2 + y^2 + z^2 + 1 = 0" /> là phương trình mặt cầu.</>, false, <><M t="a^2 + b^2 + c^2 - d < 0" />.</>],

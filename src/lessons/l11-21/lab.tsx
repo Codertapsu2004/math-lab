@@ -52,8 +52,8 @@ export function SolveLab() {
         ? <Slider label={<>Vế phải <M t={`b = ${b}`} /></>} v={b} set={setB} min={-2} max={8} step={1} />
         : <Slider label={<>Vế phải <M t={`b = ${tx(bv, 1)}`} /></>} v={b} set={setB} min={-6} max={6} step={1} show={tx(bv, 1).replace('{,}', ',')} />}</div>
       <p className={'fig-eq' + (isFinite(x) ? ' ok' : '')} style={{ margin: 0 }}><span>{expo
-        ? (b > 0 ? <><M t={`${at}^x = ${b} \\iff x = \\log_{${at}} ${b} \\approx ${tx(sol, 3)}`} />. Đường ngang luôn cắt đồ thị đúng một lần khi <M t="b > 0" />.</> : <><M t={`${at}^x = ${b}`} /> vô nghiệm vì <M t={`${at}^x > 0`} /> với mọi <M t="x" />: đường ngang nằm dưới đồ thị.</>)
-        : <><M t={`\\log_{${at}} x = ${tx(bv, 1)} \\iff x = ${at}^{${tx(bv, 1)}} \\approx ${tx(x, 3)}`} />. Với mọi <M t="b" />, phương trình lôgarit cơ bản luôn có đúng một nghiệm.</>}</span></p>
+        ? (b > 0 ? <><M t={`${at}^x = ${b} \\iff x = \\log_{${at}} ${b} ${Math.abs(sol - Math.round(sol)) < 1e-9 ? '=' : '\\approx'} ${tx(sol, 3)}`} />. Đường ngang luôn cắt đồ thị đúng một lần khi <M t="b > 0" />.</> : <><M t={`${at}^x = ${b}`} /> vô nghiệm vì <M t={`${at}^x > 0`} /> với mọi <M t="x" />: đường ngang nằm dưới đồ thị.</>)
+        : <><M t={`\\log_{${at}} x = ${tx(bv, 1)} \\iff x = ${at}^{${tx(bv, 1)}} ${Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? '=' : '\\approx'} ${tx(x, 3)}`} />. Với mọi <M t="b" />, phương trình lôgarit cơ bản luôn có đúng một nghiệm.</>}</span></p>
     </div>
   );
 }

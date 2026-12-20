@@ -6,6 +6,7 @@ import { Page, Summary, Judge, Drill, Stepper, rnd, pickOne, mix, type DrillQ } 
 import { frac } from '../../ui/Seq';
 import { Zeno, EpsLab, SumLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const sg = (b: number) => (b < 0 ? `- ${-b}` : `+ ${b}`);
 const fr = (p: number, q: number) => frac(p, q).replace('\\tfrac', '\\dfrac');
@@ -19,7 +20,7 @@ function gen(): DrillQ {
     const deg = k === 0 ? 'n' : 'n^2';
     const ok = fr(a, c);
     const [opts, ans] = four(ok, fr(b, d), fr(a + b, c + d), '+\\infty');
-    return { q: <>Tính <M t={`\\lim \\dfrac{${a}${deg} ${sg(b)}}{${c}${deg} ${sg(d)}}`} />.</>, opts: opts.map(opt), ans,
+    return { q: <>Tính <M t={`\\lim \\dfrac{${terms([[a, deg], [b, '']])}}{${terms([[c, deg], [d, '']])}}`} />.</>, opts: opts.map(opt), ans,
       why: <>Chia cả tử và mẫu cho <M t={deg} />: <M t={`\\dfrac{${a} ${sg(b)}/${deg}}{${c} ${sg(d)}/${deg}} \\to ${ok}`} />.</> };
   }
   if (k === 2) {
@@ -54,7 +55,7 @@ function gen(): DrillQ {
   const a = pickOne([1, 2, 3, -1, -2]), b = rnd(1, 9);
   const plus = a > 0;
   const [opts, ans] = four(plus ? '+\\infty' : '-\\infty', plus ? '-\\infty' : '+\\infty', '0', String(a));
-  return { q: <>Tính <M t={`\\lim \\left(${a === 1 ? '' : a === -1 ? '-' : a}n^3 - ${b}n^2 + 1\\right)`} />.</>, opts: opts.map(opt), ans,
+  return { q: <>Tính <M t={`\\lim \\left(${terms([[a, 'n^3'], [-b, 'n^2'], [1, '']])}\\right)`} />.</>, opts: opts.map(opt), ans,
     why: <><M t={`n^3\\left(${a} - \\tfrac{${b}}{n} + \\tfrac{1}{n^3}\\right)`} />, ngoặc dần tới <M t={`${a}`} /> {plus ? 'dương' : 'âm'}, còn <M t="n^3 \to +\infty" />.</> };
 }
 

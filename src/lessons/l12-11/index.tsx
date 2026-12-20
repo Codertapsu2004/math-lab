@@ -4,6 +4,7 @@ import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, Stepper, pickOne, rnd, mix, type DrillQ } from '../../ui/kit';
 import { DriveLab, FamilyLab, CheckLab, TankLab } from './lab';
 import { Quiz15 } from './quiz';
+import { terms } from '../../lib/fmt';
 
 const opt = (t: string) => <M t={t} />;
 
@@ -29,7 +30,7 @@ function gen(): DrillQ {
   if (k === 2) {
     const a = rnd(1, 4), b = rnd(1, 5), c = rnd(-3, 3), x0 = pickOne([1, 2]), y0 = rnd(-4, 8);
     const C = y0 - (a * x0 ** 3 / 1 + b * x0 * x0 / 1 + c * x0) ;
-    return { q: <>Hàm <M t="F" /> có <M t={`F'(x) = ${3 * a}x^2 + ${2 * b}x ${c < 0 ? '-' : '+'} ${Math.abs(c)}`} /> và <M t={`F(${x0}) = ${y0}`} />. Tính <M t="F(0)" />.</>, ans: C, why: <><M t={`F(x) = ${a}x^3 + ${b}x^2 ${c < 0 ? '-' : '+'} ${Math.abs(c)}x + C`} />; thay <M t={`x = ${x0}`} /> được <M t={`C = ${C}`} />, và <M t="F(0) = C" />.</> };
+    return { q: <>Hàm <M t="F" /> có <M t={`F'(x) = ${terms([[3 * a, 'x^2'], [2 * b, 'x'], [c, '']])}`} /> và <M t={`F(${x0}) = ${y0}`} />. Tính <M t="F(0)" />.</>, ans: C, why: <><M t={`F(x) = ${a}x^3 + ${b}x^2 ${c < 0 ? '-' : '+'} ${Math.abs(c)}x + C`} />; thay <M t={`x = ${x0}`} /> được <M t={`C = ${C}`} />, và <M t="F(0) = C" />.</> };
   }
   if (k === 3) {
     const a = rnd(2, 5);

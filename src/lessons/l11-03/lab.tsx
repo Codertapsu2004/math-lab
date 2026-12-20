@@ -90,8 +90,8 @@ export function ParityLab() {
       </Plane>
       <div className="fig-ctl"><Slider label={<>Chọn <M t={`x \\approx ${n2(x0)}`} /></>} v={x0} set={setX} min={0.1} max={3} step={0.05} /></div>
       <div className="fig-btns"><Toggle on={per} set={setPer}>Dịch thêm một chu kì</Toggle></div>
-      <p className="fig-eq"><M t={`${f}(-x) \\approx ${n2(y2)},\\quad ${f}(x) \\approx ${n2(y1)}${per ? `,\\quad ${f}(x + T) \\approx ${n2(y3)}` : ''}`} /></p>
-      <p className="muted" style={{ margin: 0 }}>{odd ? <>Hai giá trị đối nhau: <M t={`${f}(-x) = -${f}(x)`} />, đồ thị đối xứng qua gốc <M t="O" />. Hàm số lẻ.</> : <>Hai giá trị bằng nhau: <M t="\cos(-x) = \cos x" />, đồ thị đối xứng qua trục tung. Hàm số chẵn.</>}</p>
+      <p className="fig-eq"><M t={`\\${f}(-x) \\approx ${n2(y2)},\\quad \\${f} x \\approx ${n2(y1)}${per ? `,\\quad \\${f}(x + T) \\approx ${n2(y3)}` : ''}`} /></p>
+      <p className="muted" style={{ margin: 0 }}>{odd ? <>Hai giá trị đối nhau: <M t={`\\${f}(-x) = -\\${f} x`} />, đồ thị đối xứng qua gốc <M t="O" />. Hàm số lẻ.</> : <>Hai giá trị bằng nhau: <M t="\cos(-x) = \cos x" />, đồ thị đối xứng qua trục tung. Hàm số chẵn.</>}</p>
     </div>
   );
 }
