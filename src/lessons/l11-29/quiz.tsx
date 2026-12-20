@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Với hai biến cố bất kì, \\(P(A\\cup B)\\) bằng', opts: ['P(A) + P(B) - P(AB)', 'P(A) + P(B)', 'P(A)P(B)', 'P(A) + P(B) + P(AB)'], ans: 0, sol: '\\text{Công thức cộng.}' },
   { q: '\\(A\\), \\(B\\) xung khắc, \\(P(A) = 0{,}3\\), \\(P(B) = 0{,}45\\). \\(P(A\\cup B)\\) bằng', opts: ['0{,}75', '0{,}135', '0{,}615', '0{,}15'], ans: 0, sol: '0{,}3 + 0{,}45.' },
   { q: '\\(P(A) = 0{,}6\\), \\(P(B) = 0{,}5\\), \\(P(AB) = 0{,}3\\). \\(P(A\\cup B)\\) bằng', opts: ['0{,}8', '1{,}1', '0{,}3', '0{,}9'], ans: 0, sol: '0{,}6 + 0{,}5 - 0{,}3.' },

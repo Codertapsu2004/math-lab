@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Tiệm cận đứng của \\(y = \\tfrac{2x+1}{x-3}\\) là', opts: ['x = 3', 'x = -3', 'y = 2', 'x = 2'], ans: 0, sol: 'x - 3 = 0' },
   { q: 'Tiệm cận ngang của \\(y = \\tfrac{2x+1}{x-3}\\) là', opts: ['y = 2', 'y = 3', 'y = -\\tfrac13', 'x = 3'], ans: 0, sol: '\\tfrac21 = 2' },
   { q: 'Tiệm cận ngang của \\(y = \\tfrac{3}{x^2+1}\\) là', opts: ['y = 0', 'y = 3', 'x = 0', '\\text{không có}'], ans: 0, sol: '\\tfrac{3}{x^2+1} \\to 0' },

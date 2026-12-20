@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\cos(a + b)\\) bằng', opts: ['\\cos a\\cos b - \\sin a\\sin b', '\\cos a\\cos b + \\sin a\\sin b', '\\sin a\\cos b + \\cos a\\sin b', '\\cos a + \\cos b'], ans: 0, sol: '\\text{Công thức cộng.}' },
   { q: '\\(\\sin 75^\\circ\\) bằng', opts: ['\\tfrac{\\sqrt6 + \\sqrt2}{4}', '\\tfrac{\\sqrt6 - \\sqrt2}{4}', '\\tfrac{\\sqrt3 + 1}{2}', '\\tfrac{\\sqrt2}{2}'], ans: 0, sol: '\\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ.' },
   { q: '\\(\\sin 2a\\) bằng', opts: ['2\\sin a\\cos a', '2\\sin a', '\\sin^2 a - \\cos^2 a', '1 - 2\\sin^2 a'], ans: 0, sol: '\\text{Công thức nhân đôi.}' },

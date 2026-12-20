@@ -1,11 +1,11 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 const r = String.raw;
 /** Đề kiểm tra 15 phút Bài 17. Đáp án đã tính lại từng câu. */
-const RAW: Q[] = [
-  { q: r`Cho tam thức \(f(x) = x^2 - 4x + 5\). Khẳng định nào đúng?`, opts: [r`f(x) > 0\ \forall x \in \mathbb{R}`, r`f(x) < 0\ \forall x \in \mathbb{R}`, r`f(x) = 0 \text{ khi } x = 2`, r`f(x) < 0 \text{ khi } x > 2`], ans: 0, sol: r`\Delta' = 4 - 5 = -1 < 0,\ a = 1 > 0 \Rightarrow f(x) > 0\ \forall x.` },
-  { q: r`Biệt thức \(\Delta\) của tam thức \(2x^2 - 3x - 2\) bằng`, opts: ['25', '-7', '7', '1'], ans: 0, sol: r`\Delta = 9 + 16 = 25.` },
+export const RAW: Q[] = [
+  { lv: 'VD', q: r`Bất phương trình \(x^2 - (m + 1)x + m < 0\) vô nghiệm khi và chỉ khi`, opts: [r`m = 1`, r`m > 1`, r`m < 1`, r`m \ne 1`], ans: 0, sol: r`x^2 - (m + 1)x + m = (x - 1)(x - m). \text{ Vô nghiệm khi hai nghiệm trùng nhau: } m = 1.` },
+  { lv: 'VD', q: r`Bất phương trình \(2x^2 - 7x - 15 \le 0\) có bao nhiêu nghiệm nguyên?`, opts: ['7', '6', '8', '5'], ans: 0, sol: r`\text{Hai nghiệm } -\tfrac32 \text{ và } 5: \ -\tfrac32 \le x \le 5, \text{ các số nguyên từ } -1 \text{ đến } 5.` },
   { q: r`Tam thức \(f(x) = x^2 - 5x + 6\) nhận giá trị âm khi`, opts: [r`x \in (2;\,3)`, r`x \in (-\infty;\,2) \cup (3;\,+\infty)`, r`x \in (-3;\,-2)`, r`x \in [2;\,3]`], ans: 0, sol: r`\text{Nghiệm } 2 \text{ và } 3,\ a > 0 \Rightarrow f(x) < 0 \text{ trong khoảng } (2;\,3).` },
-  { q: r`Tập nghiệm của bất phương trình \(x^2 - 9 \ge 0\) là`, opts: [r`(-\infty;\,-3] \cup [3;\,+\infty)`, r`[-3;\,3]`, r`(-3;\,3)`, r`[3;\,+\infty)`], ans: 0, sol: r`\text{Nghiệm } \pm 3,\ a > 0: \text{ lấy ngoài khoảng, kể cả hai nghiệm.}` },
+  { lv: 'VDC', q: r`Tìm tất cả giá trị của \(m\) để \(x^2 - 2(m + 1)x + m^2 + 2 \ge 0\) với mọi \(x \ge 0\).`, opts: [r`m \le \tfrac12`, r`m < \tfrac12`, r`m \ge \tfrac12`, r`-1 \le m \le \tfrac12`], ans: 0, sol: r`\Delta' = 2m - 1. \text{ Nếu } m \le \tfrac12 \text{ thì } f \ge 0 \text{ với mọi } x. \text{ Nếu } m > \tfrac12, \text{ hai nghiệm có tổng } 2(m + 1) > 0, \text{ tích } m^2 + 2 > 0 \text{ nên đều dương, } f < 0 \text{ giữa hai nghiệm.}` },
   { q: r`Tập nghiệm của bất phương trình \(-x^2 + 2x + 3 > 0\) là`, opts: [r`(-1;\,3)`, r`(-\infty;\,-1) \cup (3;\,+\infty)`, r`(-3;\,1)`, r`[-1;\,3]`], ans: 0, sol: r`\text{Nghiệm } -1 \text{ và } 3,\ a = -1 < 0: f(x) > 0 \text{ trong khoảng hai nghiệm.}` },
   { q: r`Tập nghiệm của bất phương trình \(x^2 - 6x + 9 > 0\) là`, opts: [r`\mathbb{R}\setminus\{3\}`, r`\mathbb{R}`, r`\varnothing`, r`\{3\}`], ans: 0, sol: r`x^2 - 6x + 9 = (x - 3)^2 > 0 \Leftrightarrow x \ne 3.` },
   { q: r`Tập nghiệm của bất phương trình \(x^2 + 2x + 5 \le 0\) là`, opts: [r`\varnothing`, r`\mathbb{R}`, r`\{-1\}`, r`(-\infty;\,-1]`], ans: 0, sol: r`\Delta' = 1 - 5 < 0,\ a > 0 \Rightarrow x^2 + 2x + 5 > 0\ \forall x.` },

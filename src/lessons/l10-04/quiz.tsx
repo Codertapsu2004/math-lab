@@ -1,9 +1,10 @@
 import { Quiz, type Q } from '../../ui/Quiz';
+const r = String.raw;
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. Đáp án đã soát lại từng câu. */
-const RAW: Q[] = [
-  { q: 'Hệ nào là hệ bất phương trình bậc nhất hai ẩn?', opts: ['\\begin{cases} x + y \\le 2 \\\\ x - 3y > 1 \\end{cases}', '\\begin{cases} x^2 + y \\le 2 \\\\ x > 1 \\end{cases}', '\\begin{cases} xy \\le 2 \\\\ y > 0 \\end{cases}', '\\begin{cases} x + y^2 \\le 2 \\\\ y > 0 \\end{cases}'], ans: 0, sol: '\\text{Mỗi bất phương trình trong hệ phải là bậc nhất hai ẩn.}' },
-  { q: 'Điểm nào thuộc miền nghiệm của hệ \\(\\begin{cases} x + y \\le 4 \\\\ x - y \\ge 0 \\end{cases}\\)?', opts: ['(1;\\,2)', '(3;\\,2)', '(2;\\,1)', '(0;\\,1)'], ans: 2, sol: '(2;1): 3 \\le 4,\\ 1 \\ge 0.\\ (1;2) \\text{ và } (0;1) \\text{ sai bpt 2, } (3;2) \\text{ sai bpt 1.}' },
-  { q: 'Điểm \\(O(0;\\,0)\\) thuộc miền nghiệm của hệ nào?', opts: ['\\begin{cases} x + y > 1 \\\\ x \\ge 0 \\end{cases}', '\\begin{cases} 2x - y \\le 3 \\\\ x + 4y < 5 \\end{cases}', '\\begin{cases} x - y \\ge 1 \\\\ y \\le 2 \\end{cases}', '\\begin{cases} x + y \\ge 2 \\\\ y \\ge 0 \\end{cases}'], ans: 1, sol: '0 \\le 3 \\text{ và } 0 < 5 \\text{ đều đúng.}' },
+export const RAW: Q[] = [
+  { lv: 'VD', q: r`Giá trị nhỏ nhất của \(F = x + 2y\) trên miền nghiệm của hệ \(\begin{cases} x + y \ge 2 \\ 0 \le x \le 3 \\ y \ge 0 \end{cases}\) là`, opts: ['2', '3', '4', '0'], ans: 0, sol: r`\text{Miền có các đỉnh } (2;0), (3;0), (0;2) \text{ và kéo dài lên trên, nơi } F \text{ tăng. } F(2;0) = 2,\ F(3;0) = 3,\ F(0;2) = 4.` },
+  { lv: 'VD', q: r`Diện tích miền nghiệm của hệ \(\begin{cases} x \ge 0,\ y \ge 0 \\ x + 2y \le 8 \\ 2x + y \le 10 \end{cases}\) là`, opts: ['13', '20', '16', '10'], ans: 0, sol: r`\text{Tứ giác có đỉnh } (0;0), (5;0), (4;2), (0;4). \text{ Công thức tọa độ: } S = \tfrac12|5 \cdot 2 + 4 \cdot 4| = 13.` },
+  { lv: 'VDC', q: r`Tìm \(m\) để miền nghiệm của hệ \(\begin{cases} x + y \le 2 \\ x - y \le 2 \\ x \ge m \end{cases}\) là một tam giác có diện tích bằng 4.`, opts: [r`m = 0`, r`m = -2`, r`m = 1`, r`m = 4`], ans: 0, sol: r`\text{Miền là tam giác đỉnh } (2;0), \text{ cạnh đáy trên đường } x = m \text{ dài } 2(2 - m), \text{ cao } 2 - m. \ S = (2 - m)^2 = 4,\ m < 2 \Rightarrow m = 0.` },
   { q: 'Miền nghiệm của hệ \\(\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 3 \\end{cases}\\) là', opts: ['\\text{một tam giác}', '\\text{một tứ giác}', '\\text{một nửa mặt phẳng}', '\\text{một đường thẳng}'], ans: 0, sol: '\\text{Tam giác với các đỉnh } (0;0),\\ (3;0),\\ (0;3).' },
   { q: 'Diện tích miền nghiệm của hệ ở câu 4 là', opts: ['9', '4{,}5', '3', '6'], ans: 1, sol: '\\tfrac12 \\cdot 3 \\cdot 3 = 4{,}5.' },
   { q: 'Giá trị lớn nhất của \\(F = 2x + y\\) trên miền nghiệm của hệ ở câu 4 là', opts: ['3', '6', '9', '4'], ans: 1, sol: 'F(0;0) = 0,\\ F(3;0) = 6,\\ F(0;3) = 3.\\ \\max F = 6.' },

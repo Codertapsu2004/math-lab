@@ -1,7 +1,7 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
 const T = 'Bảng tần số: \\([0;10)\\) có 3, \\([10;20)\\) có 7, \\([20;30)\\) có 10, \\([30;40)\\) có 6, \\([40;50)\\) có 4.';
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: `${T} Cỡ mẫu là`, opts: ['30', '40', '10', '50'], ans: 0, sol: '3 + 7 + 10 + 6 + 4 = 30.' },
   { q: `${T} Số trung bình xấp xỉ`, opts: ['25{,}33', '24', '26{,}5', '20'], ans: 0, sol: '\\tfrac{15 + 105 + 250 + 210 + 180}{30} = \\tfrac{760}{30} \\approx 25{,}33.' },
   { q: `${T} Nhóm chứa trung vị là`, opts: ['[20;30)', '[10;20)', '[30;40)', '[40;50)'], ans: 0, sol: '\\tfrac n2 = 15;\\ \\text{tích lũy } 3, 10, 20 \\ge 15.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Một vectơ chỉ phương của \\(\\tfrac{x - 1}{2} = \\tfrac{y + 1}{-1} = \\tfrac{z}{3}\\) là', opts: ['(2;\\ -1;\\ 3)', '(1;\\ -1;\\ 0)', '(2;\\ 1;\\ 3)', '(-1;\\ 1;\\ 0)'], ans: 0, sol: '\\text{Các mẫu số}' },
   { q: 'Đường thẳng trên đi qua điểm', opts: ['(1;\\ -1;\\ 0)', '(-1;\\ 1;\\ 0)', '(2;\\ -1;\\ 3)', '(1;\\ 1;\\ 0)'], ans: 0, sol: '\\text{Tử số bằng } 0' },
   { q: 'Đường thẳng qua \\(A(1;2;3)\\), \\(B(3;2;1)\\) có chỉ phương', opts: ['(1;\\ 0;\\ -1)', '(1;\\ 1;\\ 1)', '(4;\\ 4;\\ 4)', '(2;\\ 2;\\ -2)'], ans: 0, sol: '\\tfrac12\\overrightarrow{AB}' },

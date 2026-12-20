@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đổi \\(120^\\circ\\) sang radian.', opts: ['\\tfrac{2\\pi}{3}', '\\tfrac{3\\pi}{2}', '\\tfrac{\\pi}{3}', '\\tfrac{5\\pi}{6}'], ans: 0, sol: '120\\cdot\\tfrac{\\pi}{180} = \\tfrac{2\\pi}{3}.' },
   { q: 'Đổi \\(\\tfrac{3\\pi}{4}\\) ra độ.', opts: ['135^\\circ', '120^\\circ', '150^\\circ', '270^\\circ'], ans: 0, sol: '\\tfrac{3\\cdot180^\\circ}{4} = 135^\\circ.' },
   { q: 'Góc nào có cùng điểm cuối với góc \\(\\tfrac{\\pi}{3}\\)?', opts: ['\\tfrac{7\\pi}{3}', '\\tfrac{4\\pi}{3}', '-\\tfrac{\\pi}{3}', '\\tfrac{2\\pi}{3}'], ans: 0, sol: '\\tfrac{7\\pi}{3} = \\tfrac{\\pi}{3} + 2\\pi.' },

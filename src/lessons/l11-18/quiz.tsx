@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(3^{-2}\\) bằng', opts: ['\\tfrac19', '-9', '-6', '\\tfrac16'], ans: 0, sol: '\\tfrac{1}{3^2}.' },
   { q: '\\(8^{\\frac23}\\) bằng', opts: ['4', '2', '\\tfrac{16}{3}', '16'], ans: 0, sol: '(2^3)^{\\frac23} = 2^2.' },
   { q: '\\(a^{\\frac12}\\cdot a^{\\frac13}\\) (với \\(a > 0\\)) bằng', opts: ['a^{\\frac56}', 'a^{\\frac16}', 'a^{\\frac25}', 'a^{\\frac23}'], ans: 0, sol: '\\tfrac12 + \\tfrac13 = \\tfrac56.' },

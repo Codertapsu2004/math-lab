@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\lim_{x \\to 2} (3x - 1)\\) bằng', opts: ['5', '6', '-1', '2'], ans: 0, sol: '3\\cdot 2 - 1 = 5.' },
   { q: '\\(\\lim_{x \\to 1} \\dfrac{x^2 - 1}{x - 1}\\) bằng', opts: ['2', '0', '1', '\\text{Không tồn tại}'], ans: 0, sol: '\\lim_{x \\to 1} (x + 1) = 2.' },
   { q: '\\(\\lim_{x \\to -2} \\dfrac{x^2 + 3x + 2}{x + 2}\\) bằng', opts: ['-1', '1', '0', '-3'], ans: 0, sol: '\\lim_{x \\to -2} (x + 1) = -1.' },

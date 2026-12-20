@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Điểm uốn của đồ thị \\(y = x^3 - 3x^2 + 2\\) là', opts: ['(1;\\ 0)', '(0;\\ 2)', '(2;\\ -2)', '(-1;\\ -2)'], ans: 0, sol: 'y\'\' = 6x - 6 = 0 \\Rightarrow x = 1' },
   { q: 'Phương trình \\(x^3 - 3x = 1\\) có số nghiệm là', opts: ['3', '1', '2', '0'], ans: 0, sol: '-2 < 1 < 2' },
   { q: 'Đồ thị \\(y = \\tfrac{2x - 1}{x + 1}\\) có tâm đối xứng', opts: ['(-1;\\ 2)', '(1;\\ 2)', '(2;\\ -1)', '(-1;\\ -2)'], ans: 0, sol: 'x = -1,\\ y = 2' },

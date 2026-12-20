@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'GTLN của \\(y = -x^2 + 4x\\) trên \\(\\mathbb R\\) là', opts: ['4', '2', '0', '8'], ans: 0, sol: 'y(2) = 4' },
   { q: 'GTNN của \\(y = x^2 - 2x + 3\\) trên \\([0;3]\\) là', opts: ['2', '3', '6', '0'], ans: 0, sol: 'y(1) = 2' },
   { q: 'GTLN của \\(y = x^3 - 3x\\) trên \\([0;2]\\) là', opts: ['2', '0', '-2', '4'], ans: 0, sol: 'y(0) = 0,\\ y(1) = -2,\\ y(2) = 2' },

@@ -1,7 +1,7 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
 const T = '\\([0;4): 2,\\ [4;8): 4,\\ [8;12): 4\\)';
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: `Mẫu ${T}. Giá trị đại diện của nhóm \\([4;8)\\) là`, opts: ['6', '4', '8', '5'], ans: 0, sol: '\\tfrac{4 + 8}{2}' },
   { q: `Mẫu ${T}. Số trung bình là`, opts: ['7{,}2', '6', '8', '6{,}8'], ans: 0, sol: '\\tfrac{4 + 24 + 40}{10}' },
   { q: `Mẫu ${T}. \\(\\sum n_ix_i^2\\) bằng`, opts: ['552', '480', '600', '520'], ans: 0, sol: '8 + 144 + 400' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Tập xác định của \\(y = \\tan x\\) là', opts: ['\\mathbb R \\setminus \\{\\tfrac{\\pi}{2} + k\\pi\\}', '\\mathbb R \\setminus \\{k\\pi\\}', '\\mathbb R', '[-1;\\,1]'], ans: 0, sol: '\\cos x \\ne 0.' },
   { q: 'Tập giá trị của \\(y = \\sin x\\) là', opts: ['[-1;\\,1]', '\\mathbb R', '[0;\\,1]', '(-1;\\,1)'], ans: 0, sol: '-1 \\le \\sin x \\le 1.' },
   { q: 'Hàm số nào là hàm số chẵn?', opts: ['y = \\cos x', 'y = \\sin x', 'y = \\tan x', 'y = \\cot x'], ans: 0, sol: '\\cos(-x) = \\cos x.' },

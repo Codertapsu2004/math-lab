@@ -20,6 +20,29 @@ export function Rich({ s }: { s: string }) {
   return <>{parts.map((p, i) => i % 2 ? <M key={i} t={p} /> : <span key={i}>{p}</span>)}</>;
 }
 
+/** Lời giải viết ở chế độ công thức: tách các đoạn \text{...} ở ngoài cùng thành chữ thường để xuống dòng được trên điện thoại. */
+export function solParts(t: string) {
+  const parts: [boolean, string][] = [];
+  let i = 0, depth = 0, cur = '';
+  while (i < t.length) {
+    if (depth === 0 && t.startsWith('\\text{', i)) {
+      let j = i + 6, d = 1;
+      while (j < t.length && d > 0) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; }
+      if (cur.trim()) parts.push([true, cur]); cur = '';
+      parts.push([false, t.slice(i + 6, j - 1)]); i = j; continue;
+    }
+    const c = t[i];
+    if (c === '\\') { cur += t.slice(i, i + 2); i += 2; continue; }
+    if (c === '{') depth++; else if (c === '}') depth--;
+    cur += c; i++;
+  }
+  if (cur.trim()) parts.push([true, cur]);
+  return parts;
+}
+export function Sol({ t }: { t: string }) {
+  return <>{solParts(t).map(([m, x], k) => m ? <M key={k} t={x} /> : <span key={k}>{x}</span>)}</>;
+}
+
 /** Hình vẽ TikZ của đề, hiện đúng cỡ đã vẽ (pt) và co lại trên màn hình hẹp. */
 export function Fig({ n }: { n: string }) {
   const wh = (TZ as Record<string, number[]>)[n];
@@ -85,7 +108,7 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
                 </button>
               ))}
             </div>
-            {done && <p className="qz-s"><b>{pick[i] === q.ans ? 'Đúng.' : `Đáp án ${'ABCD'[q.ans]}.`}</b> <M t={q.sol} /></p>}
+            {done && <p className="qz-s"><b>{pick[i] === q.ans ? 'Đúng.' : `Đáp án ${'ABCD'[q.ans]}.`}</b> <Sol t={q.sol} /></p>}
           </li>
         ))}
       </ol>

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đường thẳng \\(d\\) vuông góc với mặt phẳng \\((P)\\) khi \\(d\\) vuông góc với', opts: ['\\text{hai đường cắt nhau trong } (P)', '\\text{hai đường song song trong } (P)', '\\text{một đường trong } (P)', '\\text{một đường song song với } (P)'], ans: 0, sol: '\\text{Điều kiện đường vuông góc mặt.}' },
   { q: 'Chóp \\(S.ABCD\\) đáy vuông, \\(SA\\perp(ABCD)\\). Khi đó \\(BC\\) vuông góc với', opts: ['(SAB)', '(SAC)', '(SCD)', '(SAD)'], ans: 0, sol: 'BC\\perp AB,\\ BC\\perp SA.' },
   { q: 'Chóp \\(S.ABCD\\) đáy vuông, \\(SA\\perp(ABCD)\\). Khi đó \\(BD\\) vuông góc với', opts: ['(SAC)', '(SAB)', '(SBC)', '(SAD)'], ans: 0, sol: 'BD\\perp AC,\\ BD\\perp SA.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Góc giữa đường thẳng và mặt phẳng nhận giá trị trong', opts: ['[0^\\circ;\\ 90^\\circ]', '[0^\\circ;\\ 180^\\circ]', '(0^\\circ;\\ 90^\\circ)', '[0^\\circ;\\ 180^\\circ)'], ans: 0, sol: '\\text{Theo định nghĩa.}' },
   { q: 'Nếu \\(d\\perp(P)\\) thì góc giữa \\(d\\) và \\((P)\\) bằng', opts: ['90^\\circ', '0^\\circ', '45^\\circ', '180^\\circ'], ans: 0, sol: '\\text{Quy ước.}' },
   { q: 'Chóp \\(S.ABCD\\) đáy vuông cạnh \\(a\\), \\(SA\\perp(ABCD)\\), \\(SA = a\\). Góc giữa \\(SB\\) và đáy bằng', opts: ['45^\\circ', '60^\\circ', '30^\\circ', '90^\\circ'], ans: 0, sol: '\\tan\\widehat{SBA} = 1.' },

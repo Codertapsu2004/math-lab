@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Cho \\(u_n = n^2 - 2n\\). Số hạng \\(u_5\\) bằng', opts: ['15', '10', '23', '25'], ans: 0, sol: '25 - 10 = 15.' },
   { q: 'Cho \\(u_1 = 3,\\ u_{n+1} = u_n + 2n\\). Tính \\(u_3\\).', opts: ['9', '7', '11', '5'], ans: 0, sol: 'u_2 = 3 + 2 = 5,\\ u_3 = 5 + 4 = 9.' },
   { q: 'Dãy nào là dãy tăng?', opts: ['u_n = 2n + 5', 'u_n = \\tfrac1n', 'u_n = (-1)^n', 'u_n = 5 - n'], ans: 0, sol: 'u_{n+1} - u_n = 2 > 0.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Dãy nào là cấp số cộng?', opts: ['2;\\ 5;\\ 8;\\ 11', '1;\\ 2;\\ 4;\\ 8', '1;\\ 4;\\ 9;\\ 16', '3;\\ 1;\\ 3;\\ 1'], ans: 0, sol: 'd = 3.' },
   { q: 'Cấp số cộng có \\(u_1 = 3,\\ d = 4\\). Số hạng \\(u_{10}\\) là', opts: ['39', '43', '40', '36'], ans: 0, sol: '3 + 9\\cdot 4 = 39.' },
   { q: 'Cấp số cộng có \\(u_1 = -2,\\ u_5 = 10\\). Công sai bằng', opts: ['3', '2', '4', '\\tfrac{12}{5}'], ans: 0, sol: '4d = 12.' },

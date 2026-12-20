@@ -1,9 +1,10 @@
 import { Quiz, type Q } from '../../ui/Quiz';
+const r = String.raw;
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. Đáp án đã soát lại từng câu. */
-const RAW: Q[] = [
-  { q: 'Sai số tuyệt đối của số gần đúng \\(a\\) của số đúng \\(\\bar a\\) là', opts: ['\\bar a - a', '|\\bar a - a|', '\\tfrac{|\\bar a - a|}{|a|}', 'a + \\bar a'], ans: 1, sol: '\\Delta_a = |\\bar a - a|.' },
-  { q: 'Viết \\(\\bar a = 3{,}25 \\pm 0{,}01\\) nghĩa là', opts: ['3{,}24 \\le \\bar a \\le 3{,}26', '\\bar a = 3{,}26', '3{,}25 \\le \\bar a \\le 3{,}26', '\\bar a < 3{,}25'], ans: 0, sol: 'a - d \\le \\bar a \\le a + d.' },
-  { q: 'Quy tròn số \\(12{,}4567\\) đến hàng phần trăm được', opts: ['12{,}45', '12{,}46', '12{,}5', '12{,}457'], ans: 1, sol: '\\text{Chữ số sau hàng phần trăm là 6} \\ge 5.' },
+export const RAW: Q[] = [
+  { lv: 'VD', q: r`Một mảnh vườn hình chữ nhật có hai cạnh đo được \(x = 2{,}56 \pm 0{,}01\) m và \(y = 4{,}2 \pm 0{,}01\) m. Chu vi của mảnh vườn là`, opts: [r`13{,}52 \pm 0{,}04\ \text{m}`, r`13{,}52 \pm 0{,}02\ \text{m}`, r`13{,}52 \pm 0{,}01\ \text{m}`, r`10{,}75 \pm 0{,}04\ \text{m}`], ans: 0, sol: r`P = 2(x + y) = 13{,}52;\ \text{sai số cộng dồn: } 2(0{,}01 + 0{,}01) = 0{,}04.` },
+  { lv: 'VD', q: r`Số quy tròn của số gần đúng \(37\,975\,421\) với độ chính xác \(d = 150\) là`, opts: [r`37\,975\,000`, r`37\,975\,400`, r`37\,976\,000`, r`37\,970\,000`], ans: 0, sol: r`d = 150 \text{ ở hàng trăm nên quy tròn đến hàng nghìn.}` },
+  { lv: 'VDC', q: r`Một hình vuông có cạnh đo được \(a = 10 \pm 0{,}02\) cm. Sai số tương đối của diện tích \(S \approx 100\ \text{cm}^2\) không vượt quá khoảng`, opts: [r`0{,}4\%`, r`0{,}2\%`, r`0{,}04\%`, r`2\%`], ans: 0, sol: r`9{,}98^2 \approx 99{,}60 \le S \le 10{,}02^2 \approx 100{,}40, \text{ sai số tuyệt đối} \le 0{,}4, \text{ tương đối} \le 0{,}4\%.` },
   { q: 'Quy tròn số \\(2\\,841\\,675\\) với độ chính xác \\(d = 300\\) được', opts: ['2\\,841\\,700', '2\\,842\\,000', '2\\,840\\,000', '2\\,841\\,000'], ans: 1, sol: '300 < 1000 \\Rightarrow \\text{quy tròn đến hàng nghìn}.' },
   { q: 'Quy tròn số \\(a = 3{,}1415926\\) với độ chính xác \\(d = 0{,}002\\) được', opts: ['3{,}14', '3{,}142', '3{,}1', '3{,}1416'], ans: 0, sol: '0{,}002 < 0{,}01 \\Rightarrow \\text{hàng phần trăm}.' },
   { q: 'Phép đo \\(200 \\pm 0{,}5\\) m có sai số tương đối không vượt quá', opts: ['0{,}5\\%', '0{,}25\\%', '2{,}5\\%', '0{,}025\\%'], ans: 1, sol: '\\tfrac{0{,}5}{200} = 0{,}0025 = 0{,}25\\%.' },

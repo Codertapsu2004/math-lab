@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Diện tích giới hạn bởi \\(y = x^2\\), trục hoành, \\(x = 0\\), \\(x = 3\\) là', opts: ['9', '27', '3', '6'], ans: 0, sol: '\\tfrac{27}{3}' },
   { q: 'Diện tích giới hạn bởi \\(y = x^2 - 4\\) và trục hoành là', opts: ['\\tfrac{32}{3}', '\\tfrac{16}{3}', '8', '-\\tfrac{32}{3}'], ans: 0, sol: '\\int_{-2}^2 (4 - x^2)dx' },
   { q: 'Diện tích giữa \\(y = x\\) và \\(y = x^2\\) là', opts: ['\\tfrac16', '\\tfrac13', '\\tfrac12', '1'], ans: 0, sol: '\\tfrac12 - \\tfrac13' },

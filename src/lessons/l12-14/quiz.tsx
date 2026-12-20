@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Một vectơ pháp tuyến của \\(2x - y + 3z - 1 = 0\\) là', opts: ['(2;\\ -1;\\ 3)', '(2;\\ 1;\\ 3)', '(-1;\\ 3;\\ -1)', '(2;\\ -1;\\ -1)'], ans: 0, sol: '\\text{Hệ số của } x, y, z' },
   { q: 'Mặt phẳng qua \\(M(1;\\ 2;\\ 0)\\), pháp tuyến \\((1;\\ 1;\\ 1)\\) là', opts: ['x + y + z - 3 = 0', 'x + y + z + 3 = 0', 'x + 2y - 3 = 0', 'x + y + z = 0'], ans: 0, sol: '(x - 1) + (y - 2) + z = 0' },
   { q: 'Mặt phẳng qua \\(A(2;0;0), B(0;3;0), C(0;0;4)\\) là', opts: ['\\tfrac x2 + \\tfrac y3 + \\tfrac z4 = 1', '2x + 3y + 4z = 1', '\\tfrac x2 + \\tfrac y3 + \\tfrac z4 = 0', 'x + y + z = 9'], ans: 0, sol: '\\text{Đoạn chắn}' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\log_2 16\\) bằng', opts: ['4', '8', '2', '32'], ans: 0, sol: '2^4 = 16.' },
   { q: '\\(\\log_3 \\tfrac19\\) bằng', opts: ['-2', '2', '-3', '\\tfrac12'], ans: 0, sol: '3^{-2} = \\tfrac19.' },
   { q: '\\(\\log_a b\\) có nghĩa khi', opts: ['0 < a \\ne 1,\\ b > 0', 'a > 0,\\ b > 0', 'a \\ne 1,\\ b \\ne 0', 'a > 1,\\ b \\ge 0'], ans: 0, sol: '\\text{Định nghĩa.}' },

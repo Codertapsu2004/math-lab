@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đường thẳng \\(d\\) song song với mặt phẳng \\((P)\\) khi', opts: ['d\\ \\text{và}\\ (P)\\ \\text{không có điểm chung}', 'd\\ \\text{có một điểm chung với}\\ (P)', 'd\\subset(P)', 'd\\ \\text{song song với một đường trong}\\ (P)'], ans: 0, sol: '\\text{Định nghĩa.}' },
   { q: 'Điều kiện đủ để \\(d\\parallel(P)\\) là', opts: ['d\\not\\subset(P),\\ d\\parallel d\'\\subset(P)', 'd\\parallel d\'\\subset(P)', 'd\\ \\text{không cắt một đường trong}\\ (P)', 'd\\not\\subset(P)'], ans: 0, sol: '\\text{Cần cả điều kiện } d\\not\\subset(P).' },
   { q: 'Cho hình chóp \\(S.ABCD\\) đáy hình bình hành. Đường thẳng \\(AB\\) song song với mặt phẳng', opts: ['(SCD)', '(SAB)', '(SBC)', '(SAC)'], ans: 0, sol: 'AB\\parallel CD\\subset(SCD).' },

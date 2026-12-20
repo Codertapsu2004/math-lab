@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Góc giữa hai đường thẳng trong không gian nhận giá trị trong', opts: ['[0^\\circ;\\ 90^\\circ]', '[0^\\circ;\\ 180^\\circ]', '(0^\\circ;\\ 90^\\circ)', '[0^\\circ;\\ 180^\\circ)'], ans: 0, sol: '\\text{Ta luôn lấy góc không tù.}' },
   { q: 'Hình lập phương \\(ABCD.A\'B\'C\'D\'\\). Góc giữa \\(AB\\) và \\(DD\'\\) bằng', opts: ['90^\\circ', '45^\\circ', '60^\\circ', '0^\\circ'], ans: 0, sol: 'DD\'\\parallel AA\'\\perp AB.' },
   { q: 'Hình lập phương \\(ABCD.A\'B\'C\'D\'\\). Góc giữa \\(AC\\) và \\(A\'D\'\\) bằng', opts: ['45^\\circ', '90^\\circ', '60^\\circ', '30^\\circ'], ans: 0, sol: 'A\'D\'\\parallel AD,\\ \\widehat{CAD} = 45^\\circ.' },

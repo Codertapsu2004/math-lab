@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hai mặt phẳng vuông góc khi', opts: ['\\text{một mặt chứa đường vuông góc với mặt kia}', '\\text{chúng cắt nhau}', '\\text{chúng cùng vuông góc với mặt thứ ba}', '\\text{một mặt chứa đường song song với mặt kia}'], ans: 0, sol: '\\text{Điều kiện vuông góc.}' },
   { q: 'Số đo của góc nhị diện thuộc', opts: ['[0^\\circ;\\ 180^\\circ]', '[0^\\circ;\\ 90^\\circ]', '(0^\\circ;\\ 90^\\circ)', '[0^\\circ;\\ 360^\\circ)'], ans: 0, sol: '\\text{Theo định nghĩa.}' },
   { q: 'Chóp \\(S.ABCD\\) đáy vuông, \\(SA\\perp(ABCD)\\). Mặt nào vuông góc với \\((SAC)\\)?', opts: ['(SBD)', '(SAB)', '(SCD)', '(SBC)'], ans: 0, sol: 'BD\\perp(SAC).' },

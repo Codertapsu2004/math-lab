@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(P(AB) = 0{,}2\\), \\(P(B) = 0{,}5\\). Khi đó \\(P(A \\mid B)\\) bằng', opts: ['0{,}4', '0{,}1', '0{,}7', '0{,}25'], ans: 0, sol: '\\tfrac{0{,}2}{0{,}5}' },
   { q: '\\(P(A) = 0{,}6\\), \\(P(B \\mid A) = 0{,}5\\). Khi đó \\(P(AB)\\) bằng', opts: ['0{,}3', '1{,}1', '0{,}1', '0{,}83'], ans: 0, sol: '0{,}6\\cdot 0{,}5' },
   { q: 'Gieo một xúc xắc, biết ra mặt chẵn. Xác suất ra mặt 6 là', opts: ['\\tfrac13', '\\tfrac16', '\\tfrac12', '\\tfrac23'], ans: 0, sol: '\\{2, 4, 6\\}' },

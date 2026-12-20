@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hai đường thẳng chéo nhau thì', opts: ['\\text{không đồng phẳng}', '\\text{có một điểm chung}', '\\text{song song}', '\\text{cùng nằm trong một mặt phẳng}'], ans: 0, sol: '\\text{Theo định nghĩa.}' },
   { q: 'Hai đường thẳng không có điểm chung thì', opts: ['\\text{song song hoặc chéo nhau}', '\\text{song song}', '\\text{chéo nhau}', '\\text{trùng nhau}'], ans: 0, sol: '\\text{Đồng phẳng thì song song, không đồng phẳng thì chéo nhau.}' },
   { q: 'Trong hình lập phương \\(ABCD.A\'B\'C\'D\'\\), đường thẳng \\(AB\\) và \\(C\'D\'\\)', opts: ['\\text{song song}', '\\text{chéo nhau}', '\\text{cắt nhau}', '\\text{trùng nhau}'], ans: 0, sol: 'AB\\parallel CD\\parallel C\'D\'.' },

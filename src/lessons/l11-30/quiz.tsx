@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Nếu \\(A\\), \\(B\\) độc lập thì \\(P(AB)\\) bằng', opts: ['P(A)P(B)', 'P(A) + P(B)', 'P(A) - P(B)', '0'], ans: 0, sol: '\\text{Công thức nhân.}' },
   { q: 'Hai xạ thủ bắn độc lập, xác suất trúng 0,8 và 0,7. Xác suất cả hai trúng là', opts: ['0{,}56', '1{,}5', '0{,}94', '0{,}06'], ans: 0, sol: '0{,}8\\cdot 0{,}7.' },
   { q: 'Hai xạ thủ như trên. Xác suất cả hai trượt là', opts: ['0{,}06', '0{,}56', '0{,}5', '0{,}44'], ans: 0, sol: '0{,}2\\cdot 0{,}3.' },

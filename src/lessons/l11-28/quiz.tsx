@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Biến cố "\\(A\\) hoặc \\(B\\) xảy ra" là', opts: ['A\\cup B', 'A\\cap B', '\\overline{A}', '\\overline{A}\\,\\overline{B}'], ans: 0, sol: '\\text{Biến cố hợp.}' },
   { q: 'Hai biến cố \\(A\\), \\(B\\) xung khắc khi', opts: ['A\\cap B = \\varnothing', 'A\\cup B = \\Omega', 'P(AB) = P(A)P(B)', 'A = B'], ans: 0, sol: '\\text{Định nghĩa.}' },
   { q: 'Gieo một xúc xắc. \\(A\\): mặt chẵn; \\(B\\): mặt lớn hơn 4. \\(AB\\) là', opts: ['\\{6\\}', '\\{5; 6\\}', '\\{2; 4; 5; 6\\}', '\\{4; 6\\}'], ans: 0, sol: '\\{2; 4; 6\\}\\cap\\{5; 6\\}.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(P(A) = 0{,}4\\), \\(P(B \\mid A) = 0{,}5\\), \\(P(B \\mid \\overline A) = 0{,}2\\). Tính \\(P(B)\\).', opts: ['0{,}32', '0{,}7', '0{,}2', '0{,}12'], ans: 0, sol: '0{,}2 + 0{,}12' },
   { q: 'Với số liệu câu 1, \\(P(A \\mid B)\\) bằng', opts: ['0{,}625', '0{,}5', '0{,}4', '0{,}32'], ans: 0, sol: '\\tfrac{0{,}2}{0{,}32}' },
   { q: 'Công thức xác suất toàn phần là', opts: ['P(B) = P(A)P(B \\mid A) + P(\\overline A)P(B \\mid \\overline A)', 'P(B) = P(A) + P(B \\mid A)', 'P(B) = P(A \\mid B)P(A)', 'P(B) = 1 - P(A)'], ans: 0, sol: '\\text{Định nghĩa}' },

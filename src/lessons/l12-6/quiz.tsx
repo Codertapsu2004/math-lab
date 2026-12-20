@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hình hộp \\(ABCD.A\'B\'C\'D\'\\): \\(\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA\'}\\) bằng', opts: ['\\overrightarrow{AC\'}', '\\overrightarrow{AC}', '\\overrightarrow{BD\'}', '\\overrightarrow{CA\'}'], ans: 0, sol: '\\text{Quy tắc hình hộp}' },
   { q: '\\(\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD}\\) bằng', opts: ['\\overrightarrow{AD}', '\\overrightarrow{DA}', '\\vec 0', '\\overrightarrow{AC}'], ans: 0, sol: '\\text{Quy tắc ba điểm hai lần}' },
   { q: 'Hình lập phương cạnh 2, \\(|\\overrightarrow{AC\'}|\\) bằng', opts: ['2\\sqrt3', '2\\sqrt2', '6', '4'], ans: 0, sol: '\\sqrt{4 + 4 + 4}' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hàm số \\(y = x^3 - 3x\\) đồng biến trên khoảng', opts: ['(1;+\\infty)', '(-1;1)', '(-\\infty;1)', '(-2;2)'], ans: 0, sol: 'y\' = 3x^2 - 3 > 0 \\Leftrightarrow |x| > 1.' },
   { q: 'Hàm số \\(y = x^3 - 3x + 1\\) đạt cực đại tại', opts: ['x = -1', 'x = 1', 'x = 0', 'x = 3'], ans: 0, sol: 'y\' = 3(x-1)(x+1)\\text{: dấu } +,\\,-,\\,+' },
   { q: 'Giá trị cực tiểu của \\(y = x^2 - 4x + 7\\) là', opts: ['3', '2', '7', '4'], ans: 0, sol: 'y\' = 2x - 4 = 0 \\Rightarrow x = 2,\\ y(2) = 3' },

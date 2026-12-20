@@ -1,7 +1,7 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. Bảng dùng chung: nhóm [0;10), [10;20), [20;30), [30;40), [40;50) có tần số 4, 9, 12, 10, 5. */
 const T = 'Bảng tần số: \\([0;10)\\) có 4, \\([10;20)\\) có 9, \\([20;30)\\) có 12, \\([30;40)\\) có 10, \\([40;50)\\) có 5.';
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: `${T} Cỡ mẫu là`, opts: ['40', '50', '35', '12'], ans: 0, sol: '4 + 9 + 12 + 10 + 5 = 40.' },
   { q: `${T} Độ dài mỗi nhóm là`, opts: ['10', '5', '50', '4'], ans: 0, sol: '10 - 0 = 10.' },
   { q: `${T} Giá trị đại diện của nhóm \\([20;30)\\) là`, opts: ['25', '20', '30', '12'], ans: 0, sol: '\\tfrac{20 + 30}{2}.' },

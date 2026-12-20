@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Thể tích khối chóp có diện tích đáy \\(S\\), chiều cao \\(h\\) là', opts: ['\\tfrac13 Sh', 'Sh', '\\tfrac12 Sh', '3Sh'], ans: 0, sol: '\\text{Công thức.}' },
   { q: 'Thể tích khối lập phương cạnh \\(2a\\) là', opts: ['8a^3', '2a^3', '4a^3', '6a^3'], ans: 0, sol: '(2a)^3 = 8a^3.' },
   { q: 'Hình chóp \\(S.ABCD\\) đáy vuông cạnh \\(a\\), \\(SA\\perp(ABCD)\\), \\(SA = 3a\\). Thể tích bằng', opts: ['a^3', '3a^3', '\\tfrac{a^3}{3}', '\\tfrac{a^3}{2}'], ans: 0, sol: '\\tfrac13\\cdot a^2\\cdot 3a.' },

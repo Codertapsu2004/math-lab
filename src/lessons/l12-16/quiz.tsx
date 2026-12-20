@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Góc giữa hai đường thẳng có chỉ phương \\((1;0;0)\\) và \\((0;0;1)\\) là', opts: ['90^\\circ', '0^\\circ', '45^\\circ', '60^\\circ'], ans: 0, sol: '\\vec u\\cdot\\vec v = 0' },
   { q: 'Góc giữa hai đường thẳng có chỉ phương \\((1;1;0)\\) và \\((0;1;0)\\) là', opts: ['45^\\circ', '30^\\circ', '60^\\circ', '90^\\circ'], ans: 0, sol: '\\cos = \\tfrac{1}{\\sqrt2}' },
   { q: 'Góc giữa đường thẳng chỉ phương \\((0;0;1)\\) và mặt phẳng \\(z = 0\\) là', opts: ['90^\\circ', '0^\\circ', '45^\\circ', '60^\\circ'], ans: 0, sol: '\\sin = 1' },

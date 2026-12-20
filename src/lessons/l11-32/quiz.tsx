@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đạo hàm của \\(y = x^4 - 3x^2 + 2\\) là', opts: ['4x^3 - 6x', '4x^3 - 3x', 'x^3 - 6x', '4x^3 - 6x + 2'], ans: 0, sol: '\\text{Đạo hàm từng hạng tử.}' },
   { q: '\\((uv)\'\\) bằng', opts: ['u\'v + uv\'', 'u\'v\'', 'u\'v - uv\'', 'uv\''], ans: 0, sol: '\\text{Quy tắc tích.}' },
   { q: 'Đạo hàm của \\(y = \\sin 2x\\) là', opts: ['2\\cos 2x', '\\cos 2x', '-2\\cos 2x', '2\\sin 2x'], ans: 0, sol: '(\\sin u)\' = u\'\\cos u.' },

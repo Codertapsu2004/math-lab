@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\int x^4 dx\\) bằng', opts: ['\\tfrac{x^5}{5} + C', '4x^3 + C', 'x^5 + C', '\\tfrac{x^4}{4} + C'], ans: 0, sol: '\\tfrac{x^{4+1}}{4+1}' },
   { q: '\\(\\int \\cos x\\,dx\\) bằng', opts: ['\\sin x + C', '-\\sin x + C', '\\cos x + C', '-\\cos x + C'], ans: 0, sol: '(\\sin x)\' = \\cos x' },
   { q: '\\(\\int \\tfrac{1}{x}dx\\) trên \\((0; +\\infty)\\) bằng', opts: ['\\ln x + C', '-\\tfrac{1}{x^2} + C', 'e^x + C', '\\tfrac1x + C'], ans: 0, sol: '(\\ln x)\' = \\tfrac1x' },

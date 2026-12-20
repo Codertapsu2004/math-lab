@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đạo hàm của \\(f\\) tại \\(x_0\\) là', opts: ['\\lim_{\\Delta x\\to 0}\\tfrac{\\Delta y}{\\Delta x}', '\\tfrac{\\Delta y}{\\Delta x}', '\\lim_{\\Delta x\\to 0}\\Delta y', 'f(x_0)'], ans: 0, sol: '\\text{Định nghĩa.}' },
   { q: 'Đạo hàm của \\(y = x^2\\) tại \\(x_0 = 3\\) là', opts: ['6', '9', '3', '2'], ans: 0, sol: '2\\cdot 3.' },
   { q: 'Đạo hàm của \\(y = x^3\\) là', opts: ['3x^2', 'x^2', '3x^3', '3x'], ans: 0, sol: '(x^n)\' = nx^{n-1}.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Phép chiếu song song không giữ', opts: ['\\text{độ dài đoạn thẳng}', '\\text{tính thẳng hàng}', '\\text{tính song song}', '\\text{tỉ số trên một đường thẳng}'], ans: 0, sol: '\\text{Độ dài có thể thay đổi.}' },
   { q: 'Hình biểu diễn của hình vuông là', opts: ['\\text{hình bình hành}', '\\text{hình thang}', '\\text{tam giác}', '\\text{hình tròn}'], ans: 0, sol: '\\text{Giữ hai cặp cạnh song song.}' },
   { q: 'Hình biểu diễn của đường tròn là', opts: ['\\text{elip}', '\\text{hình tròn bất kì}', '\\text{parabol}', '\\text{hình vuông}'], ans: 0, sol: '\\text{Đường tròn chiếu thành elip.}' },

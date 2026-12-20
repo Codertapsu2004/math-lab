@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Mặt cầu \\((x - 1)^2 + (y + 2)^2 + z^2 = 9\\) có tâm', opts: ['(1;\\ -2;\\ 0)', '(-1;\\ 2;\\ 0)', '(1;\\ 2;\\ 0)', '(1;\\ -2;\\ 9)'], ans: 0, sol: '\\text{Đổi dấu}' },
   { q: 'Mặt cầu trên có bán kính', opts: ['3', '9', '81', '\\sqrt3'], ans: 0, sol: 'R^2 = 9' },
   { q: 'Mặt cầu tâm \\(O\\), bán kính 2 có phương trình', opts: ['x^2 + y^2 + z^2 = 4', 'x^2 + y^2 + z^2 = 2', 'x + y + z = 2', 'x^2 + y^2 = 4'], ans: 0, sol: 'R^2 = 4' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Nghiệm của \\(\\sin x = 1\\) là', opts: ['x = \\tfrac{\\pi}{2} + k2\\pi', 'x = k\\pi', 'x = \\tfrac{\\pi}{2} + k\\pi', 'x = k2\\pi'], ans: 0, sol: '\\text{Trường hợp đặc biệt.}' },
   { q: 'Nghiệm của \\(\\cos x = 0\\) là', opts: ['x = \\tfrac{\\pi}{2} + k\\pi', 'x = k\\pi', 'x = \\tfrac{\\pi}{2} + k2\\pi', 'x = k2\\pi'], ans: 0, sol: '\\text{Trường hợp đặc biệt.}' },
   { q: 'Phương trình nào vô nghiệm?', opts: ['\\sin x = \\tfrac{3}{2}', '\\cos x = -1', '\\tan x = 5', '\\sin x = -\\tfrac12'], ans: 0, sol: '\\tfrac32 > 1.' },

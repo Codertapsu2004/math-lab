@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Đạo hàm cấp hai của \\(y = x^3\\) là', opts: ['6x', '3x^2', '6', 'x'], ans: 0, sol: 'y\' = 3x^2.' },
   { q: 'Đạo hàm cấp hai của \\(y = \\sin x\\) là', opts: ['-\\sin x', '\\sin x', '\\cos x', '-\\cos x'], ans: 0, sol: '(\\cos x)\' = -\\sin x.' },
   { q: 'Đạo hàm cấp hai của \\(y = e^{2x}\\) là', opts: ['4e^{2x}', '2e^{2x}', 'e^{2x}', '4xe^{2x}'], ans: 0, sol: '2\\cdot 2e^{2x}.' },

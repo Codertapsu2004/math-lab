@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hàm số \\(f\\) liên tục tại \\(x_0\\) khi', opts: ['\\lim_{x \\to x_0} f(x) = f(x_0)', 'f(x_0)\\ \\text{xác định}', '\\lim_{x \\to x_0} f(x)\\ \\text{tồn tại}', '\\lim_{x \\to x_0^-} f(x) = \\lim_{x \\to x_0^+} f(x)'], ans: 0, sol: '\\text{Định nghĩa.}' },
   { q: 'Hàm số nào liên tục trên \\(\\mathbb R\\)?', opts: ['x^3 - 2x + 5', '\\dfrac{1}{x}', '\\sqrt{x}', '\\tan x'], ans: 0, sol: '\\text{Đa thức liên tục trên } \\mathbb R.' },
   { q: 'Hàm số \\(f(x) = \\dfrac{x + 2}{x - 3}\\) gián đoạn tại', opts: ['x = 3', 'x = -2', 'x = 0', 'x = 1'], ans: 0, sol: '\\text{Mẫu bằng 0 khi } x = 3.' },

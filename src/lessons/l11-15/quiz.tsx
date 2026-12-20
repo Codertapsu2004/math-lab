@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\lim \\dfrac{1}{n^2}\\) bằng', opts: ['0', '1', '+\\infty', '\\tfrac12'], ans: 0, sol: '\\tfrac{1}{n^k} \\to 0.' },
   { q: '\\(\\lim \\left(\\tfrac23\\right)^n\\) bằng', opts: ['0', '\\tfrac23', '1', '+\\infty'], ans: 0, sol: '\\left|\\tfrac23\\right| < 1.' },
   { q: '\\(\\lim \\dfrac{4n - 1}{2n + 3}\\) bằng', opts: ['2', '4', '-\\tfrac13', '0'], ans: 0, sol: '\\tfrac{4 - 1/n}{2 + 3/n} \\to 2.' },

@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\int_0^1 3x^2 dx\\) bằng', opts: ['1', '3', '\\tfrac13', '6'], ans: 0, sol: '[x^3]_0^1' },
   { q: '\\(\\int_1^2 2x\\,dx\\) bằng', opts: ['3', '4', '2', '1'], ans: 0, sol: '4 - 1' },
   { q: '\\(\\int_0^\\pi \\sin x\\,dx\\) bằng', opts: ['2', '0', '1', '-2'], ans: 0, sol: '[-\\cos x]_0^\\pi' },

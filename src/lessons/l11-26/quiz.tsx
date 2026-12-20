@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hình lập phương cạnh \\(a\\). Khoảng cách từ \\(A\'\\) đến \\((ABCD)\\) bằng', opts: ['a', 'a\\sqrt2', '\\tfrac{a\\sqrt2}{2}', 'a\\sqrt3'], ans: 0, sol: 'A\'A\\perp(ABCD).' },
   { q: 'Hình lập phương cạnh \\(a\\). Khoảng cách giữa \\(AB\\) và \\(CC\'\\) bằng', opts: ['a', 'a\\sqrt2', '\\tfrac{a\\sqrt2}{2}', '\\tfrac a2'], ans: 0, sol: 'BC\\ \\text{là đoạn vuông góc chung}.' },
   { q: 'Hình lập phương cạnh \\(a\\). Khoảng cách từ \\(A\\) đến \\((BDD\'B\')\\) bằng', opts: ['\\tfrac{a\\sqrt2}{2}', 'a', 'a\\sqrt2', '\\tfrac{a\\sqrt3}{3}'], ans: 0, sol: 'AO = \\tfrac{AC}{2}.' },

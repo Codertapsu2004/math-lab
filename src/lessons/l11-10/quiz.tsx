@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Mặt phẳng được xác định duy nhất khi biết', opts: ['\\text{ba điểm không thẳng hàng}', '\\text{ba điểm phân biệt}', '\\text{hai điểm phân biệt}', '\\text{một đường thẳng và một điểm}'], ans: 0, sol: '\\text{Ba điểm phân biệt có thể thẳng hàng; điểm có thể nằm trên đường thẳng.}' },
   { q: 'Hình chóp tứ giác có số cạnh là', opts: ['8', '6', '5', '4'], ans: 0, sol: '4 + 4 = 8.' },
   { q: 'Hình chóp có 10 cạnh thì số mặt của nó là', opts: ['6', '5', '7', '10'], ans: 0, sol: '2n = 10 \\Rightarrow n = 5;\\ 5 + 1 = 6.' },

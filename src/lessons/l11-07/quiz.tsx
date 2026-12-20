@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Dãy nào là cấp số nhân?', opts: ['3;\\ 6;\\ 12;\\ 24', '3;\\ 6;\\ 9;\\ 12', '1;\\ 4;\\ 9;\\ 16', '2;\\ 4;\\ 8;\\ 14'], ans: 0, sol: 'q = 2.' },
   { q: 'Cấp số nhân có \\(u_1 = 2,\\ q = 3\\). Số hạng \\(u_5\\) là', opts: ['162', '54', '486', '30'], ans: 0, sol: '2\\cdot 3^4 = 162.' },
   { q: 'Cấp số nhân có \\(u_1 = 5,\\ u_4 = 40\\). Công bội bằng', opts: ['2', '3', '8', '\\tfrac{35}{3}'], ans: 0, sol: 'q^3 = 8.' },

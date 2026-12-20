@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: 'Hai mặt phẳng song song khi', opts: ['\\text{chúng không có điểm chung}', '\\text{chúng có một điểm chung}', '\\text{chúng chứa hai đường song song}', '\\text{chúng có một giao tuyến}'], ans: 0, sol: '\\text{Định nghĩa.}' },
   { q: '\\((P)\\parallel(Q)\\) nếu \\((P)\\) chứa', opts: ['\\text{hai đường cắt nhau cùng song song với } (Q)', '\\text{một đường song song với } (Q)', '\\text{hai đường song song cùng song song với } (Q)', '\\text{vô số đường song song với } (Q)'], ans: 0, sol: '\\text{Điều kiện hai mặt phẳng song song.}' },
   { q: 'Hình lăng trụ ngũ giác có số cạnh là', opts: ['15', '10', '12', '7'], ans: 0, sol: '3\\cdot 5 = 15.' },

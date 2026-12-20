@@ -1,6 +1,6 @@
 import { Quiz, type Q } from '../../ui/Quiz';
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
-const RAW: Q[] = [
+export const RAW: Q[] = [
   { q: '\\(\\vec a = (1;\\ 2;\\ -1)\\), \\(\\vec b = (3;\\ 0;\\ 2)\\). \\(\\vec a + \\vec b\\) bằng', opts: ['(4;\\ 2;\\ 1)', '(-2;\\ 2;\\ -3)', '(3;\\ 0;\\ -2)', '(4;\\ 2;\\ -3)'], ans: 0, sol: '\\text{Cộng từng tọa độ}' },
   { q: 'Với hai vectơ trên, \\(\\vec a\\cdot\\vec b\\) bằng', opts: ['1', '5', '-1', '3'], ans: 0, sol: '3 + 0 - 2 = 1' },
   { q: 'Độ dài \\(\\vec u = (2;\\ -1;\\ 2)\\) là', opts: ['3', '9', '\\sqrt5', '5'], ans: 0, sol: '\\sqrt{4 + 1 + 4}' },
