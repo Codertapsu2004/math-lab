@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { M } from './M';
+import { M, textOpt } from './M';
 import { Rich, Stem, Tab, Fig, type Q, type Lv } from './Quiz';
 import { parse } from './Ask';
 import { qkey, recordAll, SaveLine } from './Sync';
@@ -17,6 +17,9 @@ export type ExamDef = { id: string; g: number; t: string; sub: string; min: numb
 
 const tfPts = (k: number) => [0, 0.1, 0.25, 0.5, 1][k];
 const vn = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/** Phương án: khối chữ thì in như lời văn, còn lại dựng công thức. */
+function Opt({ o }: { o: string }) { const t = textOpt(o); return t !== null ? <Rich s={t} /> : <M t={'\\displaystyle ' + o} />; }
 
 function shuffle(q: Q, rnd: () => number = Math.random): Q {
   const idx = q.opts.map((_, i) => i);
@@ -89,7 +92,7 @@ function Paper({ e: e0, withKey }: { e: ExamDef; withKey: boolean }) {
       </tr></tbody></table>
       <div className="ex-pn"><div>Họ, tên thí sinh: .................................................................<br />Số báo danh: ......................................................................</div><div className="ex-ma">Mã đề thi: {ma}</div></div>
       <p className="ex-ph3"><b>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu {e.p1.length}. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</b></p>
-      {e.p1.map((q, i) => <PQ key={i} n={i + 1} q={q}><div className={'ex-popts c' + cols(q.opts)}>{q.opts.map((o, j) => <span key={j}><b>{'ABCD'[j]}.</b> <M t={'\\displaystyle ' + o} /></span>)}</div></PQ>)}
+      {e.p1.map((q, i) => <PQ key={i} n={i + 1} q={q}><div className={'ex-popts c' + cols(q.opts)}>{q.opts.map((o, j) => <span key={j}><b>{'ABCD'[j]}.</b> <Opt o={o} /></span>)}</div></PQ>)}
       <p className="ex-ph3"><b>PHẦN II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 1 đến câu {e.p2.length}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</b></p>
       {e.p2.map((q, i) => <PQ key={i} n={i + 1} q={q}>{q.it.map(([s], j) => <p key={j} className="ex-ptf"><b>{'abcd'[j]})</b> <Rich s={s} /></p>)}</PQ>)}
       <p className="ex-ph3"><b>PHẦN III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu {e.p3.length}.</b></p>
@@ -213,7 +216,7 @@ export function Exam({ e }: { e: ExamDef }) {
             <div className="qz-o">
               {q.opts.map((o, j) => (
                 <button key={j} type="button" disabled={sh} className={(a1[i] === j ? 'sel ' : '') + (sh && j === q.ans ? 'right' : '')} onClick={() => setA1(a1.map((p, x) => x === i ? j : p))}>
-                  <b>{'ABCD'[j]}.</b> <M t={"\\displaystyle " + o} />
+                  <b>{'ABCD'[j]}.</b> <Opt o={o} />
                 </button>
               ))}
             </div>
