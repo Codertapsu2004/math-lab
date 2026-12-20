@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.75,x={(-0.55cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+\coordinate (A) at (2,-2,0); \coordinate (B) at (2,2,0); \coordinate (C) at (-2,2,0); \coordinate (D) at (-2,-2,0); \coordinate (S) at (0,0,3); \coordinate (O) at (0,0,0);
+\fill[orange!25] (S)--(A)--(B)--cycle; \fill[orange!15] (S)--(B)--(C)--cycle;
+\draw[thick] (S)--(A)--(B)--(C)--(S)--(B);
+\draw[dashed] (A)--(D)--(C) (S)--(D) (S)--(O);
+\draw[->] (O)--(3.4,0,0) node[below left]{$x$};
+\draw[->] (O)--(0,3.4,0) node[right]{$y$};
+\draw[->] (S)--(0,0,4) node[above]{$z$};
+\fill (O) circle (1.5pt) node[left]{$O$};
+\node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above left] at (D){$D$}; \node[right] at (S){$S$};
+\end{tikzpicture}
