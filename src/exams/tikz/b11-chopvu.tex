@@ -1,0 +1,6 @@
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (D) at (1.4,1.3); \coordinate (C) at (4.4,1.3); \coordinate (S) at (0,3.8);
+\draw (S)--(A)--(B)--(C)--(S) (S)--(B);
+\draw[dashed] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D);
+\node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above right] at (D) {$D$}; \node[above] at (S) {$S$};
+\end{tikzpicture}
