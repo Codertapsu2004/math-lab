@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=0.7]
+\fill[gray!20] (0,0)--(4,0)--(2,3)--(0,3)--cycle;
+\draw[->] (-0.8,0)--(5.3,0) node[below]{$x$}; \draw[->] (0,-0.8)--(0,4.2) node[left]{$y$};
+\draw[thick] (0,0)--(4,0)--(2,3)--(0,3)--cycle;
+\node[below left] at (0,0) {$O$}; \node[below] at (4,0) {$A(4;0)$}; \node[above right] at (2,3) {$B(2;3)$}; \node[left] at (0,3) {$C(0;3)$};
+\foreach \p in {(0,0),(4,0),(2,3),(0,3)} \fill \p circle (1.6pt);
+\end{tikzpicture}

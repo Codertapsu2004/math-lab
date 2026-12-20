@@ -1,4 +1,5 @@
 import type { ExamDef } from '../ui/Exam';
+import { titleOf } from '../data/curriculum';
 /** Danh mục đề: thông tin để hiện thẻ ở trang Luyện thi; nội dung đề nạp khi mở. */
 export type ExamMeta = { id: string; g: number; t: string; sub: string; load: () => Promise<ExamDef> };
 export const EXAMS: ExamMeta[] = [
@@ -18,3 +19,10 @@ export const EXAMS: ExamMeta[] = [
   { id: 'tn-2', g: 12, t: 'Đề thi thử tốt nghiệp số 2', sub: 'Kiến thức lớp 11 và lớp 12', load: () => import('./tn').then(m => m.TN_2) },
   { id: 'tn-3', g: 12, t: 'Đề thi thử tốt nghiệp số 3', sub: 'Kiến thức lớp 11 và lớp 12', load: () => import('./tn').then(m => m.TN_3) },
 ];
+
+/** Đề luyện sau từng bài: mỗi tệp bai/G-NN.ts là một đề, tự nhận khi dựng. */
+const BAI = import.meta.glob<{ default: ExamDef }>('./bai/*.ts');
+for (const [p, f] of Object.entries(BAI).sort(([a], [b]) => a.localeCompare(b))) {
+  const m = /(\d+)-(\d+)\.ts$/.exec(p)!, lid = `${+m[1]}-${+m[2]}`;
+  EXAMS.push({ id: 'bai-' + lid, g: +m[1], t: `Đề luyện sau Bài ${+m[2]}`, sub: titleOf(lid), load: () => f().then(x => x.default) });
+}
