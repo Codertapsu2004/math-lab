@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Có 120 số có ba chữ số khác nhau.",
-     true
+     "Có 180 số có ba chữ số khác nhau.",
+     false
     ],
     [
      "Có 60 số lẻ có ba chữ số khác nhau.",
      true
     ],
     [
-     "Có 30 số có ba chữ số khác nhau và chia hết cho 5.",
-     false
+     "Có 20 số có ba chữ số khác nhau và chia hết cho 5.",
+     true
     ]
    ],
-   "sol": "b) \\(6 \\cdot 5 \\cdot 4\\). c) Chữ số cuối 3 cách, còn lại \\(5 \\cdot 4\\). d) Tận cùng 5: \\(5 \\cdot 4 = 20\\)."
+   "sol": "b) Sai: \\(6 \\cdot 5 \\cdot 4\\). c) Chữ số cuối 3 cách, còn lại \\(5 \\cdot 4\\). d) Tận cùng 5: \\(5 \\cdot 4 = 20\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tổng số bữa có thể là 100.",
-     true
+     "Tổng số bữa có thể là 60.",
+     false
     ],
     [
      "Nếu nhà hàng thêm 1 món chính thì tổng số bữa tăng thêm 15.",
      false
     ]
    ],
-   "sol": "c) \\(5 \\cdot (4 + 1) \\cdot (3 + 1) = 100\\). d) \\(6 \\cdot 5 \\cdot 4 = 120\\), tăng 20."
+   "sol": "c) Sai: \\(5 \\cdot (4 + 1) \\cdot (3 + 1) = 100\\). d) \\(6 \\cdot 5 \\cdot 4 = 120\\), tăng 20."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Có 3 bạn nam và 2 bạn nữ xếp thành một hàng dọc.",
    "it": [
     [
-     "Có 120 cách xếp.",
-     true
+     "Có 60 cách xếp.",
+     false
     ],
     [
      "Có 24 cách xếp để hai bạn nữ đứng đầu và cuối hàng.",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) Hai nữ ở hai đầu: \\(2\\) cách, ba nam ở giữa \\(3! = 6\\) cách, tổng 12. c) Coi hai nữ là một khối: \\(4! \\cdot 2 = 48\\). d) \\(120 - 48 = 72\\)."
+   "sol": "a) Sai, đúng là: Có 120 cách xếp. b) Hai nữ ở hai đầu: \\(2\\) cách, ba nam ở giữa \\(3! = 6\\) cách, tổng 12. c) Coi hai nữ là một khối: \\(4! \\cdot 2 = 48\\). d) \\(120 - 48 = 72\\)."
   },
   {
    "lv": [

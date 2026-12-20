@@ -174,15 +174,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "Phương trình \\(f(x) = 4\\) có hai nghiệm.",
-     true
+     "Phương trình \\(f(x) = 4\\) có ba nghiệm.",
+     false
     ],
     [
      "Hàm số đồng biến trên \\(\\mathbb R\\).",
      false
     ]
    ],
-   "sol": "b) \\(f(-2) = 4\\). c) \\(x \\ge 0\\): \\(2x + 1 = 4\\), \\(x = 1{,}5\\); \\(x < 0\\): \\(x^2 = 4\\), \\(x = -2\\). d) Trên \\((-\\infty;\\,0)\\) hàm \\(x^2\\) nghịch biến."
+   "sol": "b) \\(f(-2) = 4\\). c) Sai: \\(x \\ge 0\\): \\(2x + 1 = 4\\), \\(x = 1{,}5\\); \\(x < 0\\): \\(x^2 = 4\\), \\(x = -2\\). d) Trên \\((-\\infty;\\,0)\\) hàm \\(x^2\\) nghịch biến."
   },
   {
    "lv": [
@@ -198,8 +198,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Sau 20 phút bể có 500 lít.",
-     true
+     "Sau 20 phút bể có 300 lít.",
+     false
     ],
     [
      "Bể đầy sau 50 phút.",
@@ -210,7 +210,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "c) \\(200 + 15t = 800\\) cho \\(t = 40\\). d) Sau 40 phút bể đầy."
+   "sol": "b) Sai, đúng là: Sau 20 phút bể có 500 lít. c) \\(200 + 15t = 800\\) cho \\(t = 40\\). d) Sau 40 phút bể đầy."
   },
   {
    "lv": [
@@ -222,8 +222,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\sqrt{4 - x^2}\\).",
    "it": [
     [
-     "Tập xác định là \\([-2;\\,2]\\).",
-     true
+     "Tập xác định là \\((-2;\\,2)\\).",
+     false
     ],
     [
      "Tập giá trị là \\([0;\\,2]\\).",
@@ -238,7 +238,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(y \\ge 0\\) và \\(x^2 + y^2 = 4\\). d) Trên \\([0;\\,2]\\) giá trị giảm từ 2 về 0."
+   "sol": "a) Sai, đúng là: Tập xác định là \\([-2;\\,2]\\). c) \\(y \\ge 0\\) và \\(x^2 + y^2 = 4\\). d) Trên \\([0;\\,2]\\) giá trị giảm từ 2 về 0."
   },
   {
    "lv": [
@@ -250,8 +250,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(f(x) = |x - 1| + |x + 3|\\).",
    "it": [
     [
-     "\\(f(0) = 4\\).",
-     true
+     "\\(f(0) = 2\\).",
+     false
     ],
     [
      "\\(f(x) = 4\\) với mọi \\(x \\in [-3;\\,1]\\).",
@@ -266,7 +266,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) Với \\(-3 \\le x \\le 1\\): \\(1 - x + x + 3 = 4\\). c) Nhỏ nhất bằng 4. d) \\(x > 1\\): \\(2x + 2 = 10\\), \\(x = 4\\); \\(x < -3\\): \\(-2x - 2 = 10\\), \\(x = -6\\)."
+   "sol": "a) Sai, đúng là: \\(f(0) = 4\\). b) Với \\(-3 \\le x \\le 1\\): \\(1 - x + x + 3 = 4\\). c) Nhỏ nhất bằng 4. d) \\(x > 1\\): \\(2x + 2 = 10\\), \\(x = 4\\); \\(x < -3\\): \\(-2x - 2 = 10\\), \\(x = -6\\)."
   }
  ],
  "p3": [

@@ -192,23 +192,23 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\) vuông tại \\(A\\), \\(AB = 3\\), \\(AC = 4\\), \\(M\\) là trung điểm của \\(BC\\).",
    "it": [
     [
-     "\\(|\\overrightarrow{BC}| = 5\\).",
-     true
+     "\\(|\\overrightarrow{BC}| = 7\\).",
+     false
     ],
     [
      "\\(|\\overrightarrow{AM}| = 2{,}5\\).",
      true
     ],
     [
-     "\\(\\overrightarrow{MB}\\) và \\(\\overrightarrow{MC}\\) cùng hướng.",
-     false
+     "\\(\\overrightarrow{MB}\\) và \\(\\overrightarrow{MC}\\) ngược hướng.",
+     true
     ],
     [
      "\\(\\overrightarrow{MB} = -\\overrightarrow{MC}\\).",
      true
     ]
    ],
-   "sol": "b) Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền. c) Hai vectơ ngược hướng, cùng độ dài."
+   "sol": "a) Sai, đúng là: \\(|\\overrightarrow{BC}| = 5\\). b) Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền. c) Hai vectơ ngược hướng, cùng độ dài."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho lục giác đều \\(ABCDEF\\) tâm \\(O\\) cạnh 1.",
    "it": [
     [
-     "\\(\\overrightarrow{AB} = \\overrightarrow{OC}\\).",
-     true
+     "\\(\\overrightarrow{AB} = \\overrightarrow{OD}\\).",
+     false
     ],
     [
      "\\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{ED}\\) cùng hướng.",
      true
     ],
     [
-     "\\(|\\overrightarrow{AD}| = 2\\).",
-     true
+     "\\(|\\overrightarrow{AD}| = 1\\).",
+     false
     ],
     [
      "\\(|\\overrightarrow{AC}| = 2\\).",
      false
     ]
    ],
-   "sol": "a) \\(ABCO\\) là hình thoi. b) \\(\\overrightarrow{ED} = \\overrightarrow{OC} = \\overrightarrow{AB}\\). d) Tam giác \\(ABC\\) có \\(\\hat B = 120^\\circ\\), \\(AC^2 = 1 + 1 + 1 = 3\\), \\(AC = \\sqrt3\\)."
+   "sol": "a) Sai: \\(ABCO\\) là hình thoi. b) \\(\\overrightarrow{ED} = \\overrightarrow{OC} = \\overrightarrow{AB}\\). c) Sai, đúng là: \\(|\\overrightarrow{AD}| = 2\\). d) Tam giác \\(ABC\\) có \\(\\hat B = 120^\\circ\\), \\(AC^2 = 1 + 1 + 1 = 3\\), \\(AC = \\sqrt3\\)."
   },
   {
    "lv": [

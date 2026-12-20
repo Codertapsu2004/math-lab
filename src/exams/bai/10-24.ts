@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Số cách chọn 1 nam và 1 nữ là 300.",
-     true
+     "Số cách chọn 1 nam và 1 nữ là 35.",
+     false
     ],
     [
      "Số cách chọn 3 bạn đều là nữ là \\(A_{15}^3\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "c) Chọn nhóm không thứ tự: \\(C_{15}^3\\)."
+   "sol": "b) Sai, đúng là: Số cách chọn 1 nam và 1 nữ là 300. c) Chọn nhóm không thứ tự: \\(C_{15}^3\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Từ các chữ số 1, 2, 3, 4, 5, 6, 7 lập các số tự nhiên có 4 chữ số khác nhau.",
    "it": [
     [
-     "Có \\(A_7^4 = 840\\) số.",
-     true
+     "Có \\(C_7^4 = 35\\) số.",
+     false
     ],
     [
      "Có 480 số lẻ.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) Chữ số cuối 4 cách, còn lại \\(A_6^3 = 120\\): 480. d) Mỗi bộ 4 chữ số cho đúng một số tăng dần: \\(C_7^4 = 35\\)."
+   "sol": "a) Sai, đúng là: Có \\(A_7^4 = 840\\) số. b) Chữ số cuối 4 cách, còn lại \\(A_6^3 = 120\\): 480. d) Mỗi bộ 4 chữ số cho đúng một số tăng dần: \\(C_7^4 = 35\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Trong mặt phẳng có 10 điểm, trong đó có đúng 4 điểm thẳng hàng, ngoài ra không có ba điểm nào thẳng hàng.",
    "it": [
     [
-     "Số đoạn thẳng có hai đầu mút là hai trong 10 điểm là 45.",
-     true
+     "Số đoạn thẳng có hai đầu mút là hai trong 10 điểm là 90.",
+     false
     ],
     [
      "Số đường thẳng đi qua ít nhất hai trong 10 điểm là 40.",
      true
     ],
     [
-     "Số tam giác có đỉnh là ba trong 10 điểm là 116.",
-     true
+     "Số tam giác có đỉnh là ba trong 10 điểm là 120.",
+     false
     ],
     [
-     "Số vectơ khác \\(\\vec 0\\) có điểm đầu, điểm cuối thuộc 10 điểm là 45.",
-     false
+     "Số vectơ khác \\(\\vec 0\\) có điểm đầu, điểm cuối thuộc 10 điểm là 90.",
+     true
     ]
    ],
-   "sol": "b) \\(45 - C_4^2 + 1 = 40\\). c) \\(C_{10}^3 - C_4^3 = 120 - 4\\). d) \\(A_{10}^2 = 90\\)."
+   "sol": "a) Sai, đúng là: Số đoạn thẳng có hai đầu mút là hai trong 10 điểm là 45. b) \\(45 - C_4^2 + 1 = 40\\). c) Sai: \\(C_{10}^3 - C_4^3 = 120 - 4\\). d) \\(A_{10}^2 = 90\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Có 60 cách chọn 2 nam, 2 nữ.",
-     true
+     "Có 16 cách chọn 2 nam, 2 nữ.",
+     false
     ],
     [
-     "Có 5 cách chọn toàn nam.",
-     true
+     "Có 1 cách chọn toàn nam.",
+     false
     ],
     [
      "Có 120 cách chọn có ít nhất 1 nữ.",
      false
     ]
    ],
-   "sol": "a) \\(C_9^4\\). b) \\(C_5^2C_4^2\\). d) \\(126 - 5 = 121\\)."
+   "sol": "a) \\(C_9^4\\). b) Sai: \\(C_5^2C_4^2\\). c) Sai, đúng là: Có 5 cách chọn toàn nam. d) \\(126 - 5 = 121\\)."
   }
  ],
  "p3": [

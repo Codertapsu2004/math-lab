@@ -204,11 +204,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\(AB = 5\\).",
-     true
+     "\\(AB = 4\\).",
+     false
     ]
    ],
-   "sol": "\\(BC\\) nằm trên \\(y = -2\\). c) \\(\\tfrac12 \\cdot 6 \\cdot 4 = 12\\). d) \\(\\sqrt{9 + 16} = 5\\)."
+   "sol": "\\(BC\\) nằm trên \\(y = -2\\). c) \\(\\tfrac12 \\cdot 6 \\cdot 4 = 12\\). d) Sai: \\(\\sqrt{9 + 16} = 5\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Một máy bay bay theo đường thẳng \\(\\Delta\\colon 3x + 4y - 24 = 0\\) (đơn vị km); một trạm ra-đa đặt tại \\(O(0;\\,0)\\) có tầm quét bán kính 5 km.",
    "it": [
     [
-     "Khoảng cách từ trạm đến \\(\\Delta\\) là 4,8 km.",
-     true
+     "Khoảng cách từ trạm đến \\(\\Delta\\) là 5 km.",
+     false
     ],
     [
-     "Máy bay đi vào vùng quét của ra-đa.",
-     true
+     "Máy bay không đi vào vùng quét của ra-đa.",
+     false
     ],
     [
      "Điểm trên \\(\\Delta\\) gần trạm nhất là \\(\\left(\\tfrac{72}{25};\\,\\tfrac{96}{25}\\right)\\).",
      true
     ],
     [
-     "Đoạn đường bay nằm trong vùng quét dài 1,4 km.",
-     false
+     "Đoạn đường bay nằm trong vùng quét dài 2,8 km.",
+     true
     ]
    ],
-   "sol": "a) \\(\\tfrac{24}{5}\\). b) \\(4{,}8 < 5\\). c) Hình chiếu của \\(O\\): \\(t(3;\\,4)\\) với \\(25t = 24\\). d) \\(2\\sqrt{25 - 23{,}04} = 2\\sqrt{1{,}96} = 2{,}8\\)."
+   "sol": "a) Sai: \\(\\tfrac{24}{5}\\). b) Sai: \\(4{,}8 < 5\\). c) Hình chiếu của \\(O\\): \\(t(3;\\,4)\\) với \\(25t = 24\\). d) \\(2\\sqrt{25 - 23{,}04} = 2\\sqrt{1{,}96} = 2{,}8\\)."
   },
   {
    "lv": [

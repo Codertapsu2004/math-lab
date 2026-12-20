@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\tan\\alpha = -2\\sqrt2\\).",
-     true
+     "\\(\\tan\\alpha = 2\\sqrt2\\).",
+     false
     ],
     [
      "\\(\\cot\\alpha = \\tfrac{\\sqrt2}{4}\\).",
      false
     ]
    ],
-   "sol": "b) \\(\\sin^2\\alpha = 1 - \\tfrac19 = \\tfrac89\\), \\(\\sin\\alpha > 0\\). c) \\(\\tan\\alpha = \\tfrac{2\\sqrt2/3}{-1/3} = -2\\sqrt2\\). d) \\(\\cot\\alpha = -\\tfrac{1}{2\\sqrt2} = -\\tfrac{\\sqrt2}{4}\\)."
+   "sol": "b) \\(\\sin^2\\alpha = 1 - \\tfrac19 = \\tfrac89\\), \\(\\sin\\alpha > 0\\). c) Sai: \\(\\tan\\alpha = \\tfrac{2\\sqrt2/3}{-1/3} = -2\\sqrt2\\). d) \\(\\cot\\alpha = -\\tfrac{1}{2\\sqrt2} = -\\tfrac{\\sqrt2}{4}\\)."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\).",
    "it": [
     [
-     "\\(\\sin A = \\sin(B + C)\\).",
-     true
+     "\\(\\sin A = -\\sin(B + C)\\).",
+     false
     ],
     [
      "\\(\\cos A = \\cos(B + C)\\).",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "a), b) \\(A = 180^\\circ - (B + C)\\): sin bằng nhau, cos đối nhau. c) \\(\\hat B < 60^\\circ\\) là góc nhọn. d) \\(\\sin(B + C) = \\sin A = \\sqrt{1 - 0{,}36} = 0{,}8\\)."
+   "sol": "a), a) Sai, đúng là: \\(\\sin A = \\sin(B + C)\\). b) \\(A = 180^\\circ - (B + C)\\): sin bằng nhau, cos đối nhau. c) \\(\\hat B < 60^\\circ\\) là góc nhọn. d) \\(\\sin(B + C) = \\sin A = \\sqrt{1 - 0{,}36} = 0{,}8\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(x_0 \\ge 0\\) với mọi \\(\\alpha\\).",
-     false
+     "\\(x_0 < 0\\) khi \\(\\alpha\\) là góc tù.",
+     true
     ],
     [
      "Nếu \\(x_0 = -\\tfrac12\\) thì \\(\\alpha = 120^\\circ\\).",
      true
     ],
     [
-     "Khi \\(\\alpha\\) tăng từ \\(0^\\circ\\) đến \\(180^\\circ\\) thì \\(\\cos\\alpha\\) giảm dần.",
-     true
+     "Khi \\(\\alpha\\) tăng từ \\(0^\\circ\\) đến \\(180^\\circ\\) thì \\(\\cos\\alpha\\) tăng dần.",
+     false
     ]
    ],
-   "sol": "b) Khi \\(\\alpha\\) tù, \\(x_0 = \\cos\\alpha < 0\\). d) Hoành độ của \\(M\\) giảm từ 1 xuống \\(-1\\)."
+   "sol": "b) Khi \\(\\alpha\\) tù, \\(x_0 = \\cos\\alpha < 0\\). d) Sai: Hoành độ của \\(M\\) giảm từ 1 xuống \\(-1\\)."
   }
  ],
  "p3": [

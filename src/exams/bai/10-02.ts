@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(B \\subset A\\).",
-     true
+     "\\(A \\subset B\\).",
+     false
     ],
     [
-     "\\(A \\setminus B\\) có 4 phần tử.",
-     false
+     "\\(A \\setminus B\\) có 3 phần tử.",
+     true
     ],
     [
      "Số tập hợp \\(X\\) thỏa \\(B \\subset X \\subset A\\) là 8.",
      true
     ]
    ],
-   "sol": "b) \\(B = \\{-2;\\,2\\} \\subset A\\). c) \\(A \\setminus B = \\{-1;\\,0;\\,1\\}\\) có 3 phần tử. d) \\(X = B \\cup Y\\) với \\(Y\\) là tập con bất kì của \\(\\{-1;\\,0;\\,1\\}\\): có \\(2^3 = 8\\) cách."
+   "sol": "b) Sai: \\(B = \\{-2;\\,2\\} \\subset A\\). c) \\(A \\setminus B = \\{-1;\\,0;\\,1\\}\\) có 3 phần tử. d) \\(X = B \\cup Y\\) với \\(Y\\) là tập con bất kì của \\(\\{-1;\\,0;\\,1\\}\\): có \\(2^3 = 8\\) cách."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho \\(A = (-1;\\,4]\\) và \\(B = [2;\\,7)\\).",
    "it": [
     [
-     "\\(A \\cap B = [2;\\,4]\\).",
-     true
+     "\\(A \\cap B = [2;\\,4)\\).",
+     false
     ],
     [
      "\\(A \\cup B = (-1;\\,7]\\).",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) \\(A \\cup B = (-1;\\,7)\\) vì 7 không thuộc \\(B\\). c) Phần bù của \\((-1;\\,7)\\). d) \\(A \\setminus B = (-1;\\,2)\\) chứa đúng hai số nguyên 0 và 1."
+   "sol": "a) Sai, đúng là: \\(A \\cap B = [2;\\,4]\\). b) \\(A \\cup B = (-1;\\,7)\\) vì 7 không thuộc \\(B\\). c) Phần bù của \\((-1;\\,7)\\). d) \\(A \\setminus B = (-1;\\,2)\\) chứa đúng hai số nguyên 0 và 1."
   },
   {
    "lv": [
@@ -232,11 +232,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Chọn ngẫu nhiên một bạn, xác suất bạn đó chỉ chơi thể thao là 0,2.",
-     true
+     "Chọn ngẫu nhiên một bạn, xác suất bạn đó chỉ chơi thể thao là 0,5.",
+     false
     ]
    ],
-   "sol": "a) \\(50 - 10 = 40\\). b) \\(30 + 25 - 40 = 15\\). c) Chỉ đọc truyện: \\(30 - 15 = 15\\). d) Chỉ chơi thể thao: \\(25 - 15 = 10\\), xác suất \\(\\tfrac{10}{50} = 0{,}2\\)."
+   "sol": "a) \\(50 - 10 = 40\\). b) \\(30 + 25 - 40 = 15\\). c) Chỉ đọc truyện: \\(30 - 15 = 15\\). d) Sai: Chỉ chơi thể thao: \\(25 - 15 = 10\\), xác suất \\(\\tfrac{10}{50} = 0{,}2\\)."
   },
   {
    "lv": [
@@ -256,15 +256,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(A \\cap B = \\varnothing\\) khi và chỉ khi \\(m > 5\\).",
-     false
+     "\\(A \\cap B = \\varnothing\\) khi và chỉ khi \\(m > 5\\) hoặc \\(m < -5\\).",
+     true
     ],
     [
-     "Có đúng 11 số nguyên \\(m\\) để \\(A \\cap B \\ne \\varnothing\\).",
-     true
+     "Có đúng 10 số nguyên \\(m\\) để \\(A \\cap B \\ne \\varnothing\\).",
+     false
     ]
    ],
-   "sol": "b) \\(m \\ge -2\\) và \\(m + 3 \\le 5\\). c) Rỗng khi \\(m > 5\\) hoặc \\(m + 3 < -2 \\Leftrightarrow m < -5\\). d) Khác rỗng khi \\(-5 \\le m \\le 5\\): 11 số nguyên."
+   "sol": "b) \\(m \\ge -2\\) và \\(m + 3 \\le 5\\). c) Rỗng khi \\(m > 5\\) hoặc \\(m + 3 < -2 \\Leftrightarrow m < -5\\). d) Sai: Khác rỗng khi \\(-5 \\le m \\le 5\\): 11 số nguyên."
   }
  ],
  "p3": [

@@ -164,23 +164,23 @@ const E: ExamDef = {
    "q": "Số \\(\\pi = 3{,}14159\\ldots\\) Bạn Hà lấy \\(a = 3{,}14\\), bạn Minh lấy \\(b = \\tfrac{22}{7}\\) làm giá trị gần đúng của \\(\\pi\\).",
    "it": [
     [
-     "\\(a < \\pi < b\\).",
-     true
+     "\\(b < \\pi < a\\).",
+     false
     ],
     [
      "Sai số tuyệt đối của \\(a\\) nhỏ hơn \\(0{,}002\\).",
      true
     ],
     [
-     "Sai số tuyệt đối của \\(b\\) lớn hơn của \\(a\\).",
-     false
+     "Sai số tuyệt đối của \\(b\\) nhỏ hơn của \\(a\\).",
+     true
     ],
     [
-     "Quy tròn \\(\\pi\\) đến hàng phần nghìn được \\(3{,}142\\).",
-     true
+     "Quy tròn \\(\\pi\\) đến hàng phần nghìn được \\(3{,}141\\).",
+     false
     ]
    ],
-   "sol": "\\(b = 3{,}142857\\ldots\\). b) \\(\\pi - a \\approx 0{,}0016\\). c) \\(b - \\pi \\approx 0{,}00126 < 0{,}0016\\). d) Chữ số sau hàng phần nghìn là 5."
+   "sol": "\\(b = 3{,}142857\\ldots\\). a) Sai, đúng là: \\(a < \\pi < b\\). b) \\(\\pi - a \\approx 0{,}0016\\). c) \\(b - \\pi \\approx 0{,}00126 < 0{,}0016\\). d) Sai: Chữ số sau hàng phần nghìn là 5."
   },
   {
    "lv": [
@@ -196,8 +196,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Diện tích nhỏ nhất có thể là \\(967{,}75 \\text{ m}^2\\).",
-     true
+     "Diện tích nhỏ nhất có thể là \\(975 \\text{ m}^2\\).",
+     false
     ],
     [
      "Diện tích lớn nhất có thể là \\(1025 \\text{ m}^2\\).",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) \\(39{,}5 \\cdot 24{,}5 = 967{,}75\\). c) \\(40{,}5 \\cdot 25{,}5 = 1032{,}75\\). d) Lệch so với 1000 lớn nhất là \\(32{,}75 < 33\\)."
+   "sol": "b) Sai: \\(39{,}5 \\cdot 24{,}5 = 967{,}75\\). c) \\(40{,}5 \\cdot 25{,}5 = 1032{,}75\\). d) Lệch so với 1000 lớn nhất là \\(32{,}75 < 33\\)."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Cho số gần đúng \\(a = 2\\,841\\,675\\) với độ chính xác \\(d = 300\\).",
    "it": [
     [
-     "Chữ số hàng trăm của \\(a\\) không chắc chắn đúng.",
-     true
+     "Chữ số hàng trăm của \\(a\\) là chữ số chắc.",
+     false
     ],
     [
      "Số quy tròn của \\(a\\) là \\(2\\,842\\,000\\).",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "Độ chính xác đến hàng trăm nên quy tròn đến hàng nghìn. d) \\(\\tfrac{300}{2\\,841\\,675} \\approx 0{,}0106\\%\\)."
+   "sol": "Độ chính xác đến hàng trăm nên quy tròn đến hàng nghìn. a) Sai, đúng là: Chữ số hàng trăm của \\(a\\) không chắc chắn đúng. d) \\(\\tfrac{300}{2\\,841\\,675} \\approx 0{,}0106\\%\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hai phép cân có cùng sai số tuyệt đối tối đa.",
-     true
+     "Phép cân túi gạo có sai số tuyệt đối tối đa lớn hơn phép cân quả táo.",
+     false
     ],
     [
      "Sai số tương đối của phép cân quả táo là \\(2{,}5\\%\\).",
      false
     ],
     [
-     "Phép cân túi gạo chính xác hơn phép cân quả táo.",
-     true
+     "Phép cân quả táo chính xác hơn phép cân túi gạo.",
+     false
     ]
    ],
-   "sol": "c) \\(\\tfrac{50}{200} = 25\\%\\). d) Túi gạo: \\(\\tfrac{50}{5000} = 1\\%\\)."
+   "sol": "b) Sai, đúng là: Hai phép cân có cùng sai số tuyệt đối tối đa. c) \\(\\tfrac{50}{200} = 25\\%\\). d) Sai: Túi gạo: \\(\\tfrac{50}{5000} = 1\\%\\)."
   }
  ],
  "p3": [

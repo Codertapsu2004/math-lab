@@ -172,15 +172,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "Bán kính đường tròn ngoại tiếp bằng \\(\\tfrac{7\\sqrt3}{3}\\).",
-     true
+     "Bán kính đường tròn ngoại tiếp bằng \\(7\\sqrt3\\).",
+     false
     ],
     [
      "Bán kính đường tròn nội tiếp bằng \\(\\sqrt3\\).",
      true
     ]
    ],
-   "sol": "a) \\(BC^2 = 25 + 64 - 40 = 49\\). b) \\(S = \\tfrac12 \\cdot 5 \\cdot 8 \\cdot \\tfrac{\\sqrt3}{2} = 10\\sqrt3\\). c) \\(R = \\tfrac{7}{2\\sin 60^\\circ} = \\tfrac{7}{\\sqrt3}\\). d) \\(p = 10\\), \\(r = \\tfrac{10\\sqrt3}{10}\\)."
+   "sol": "a) \\(BC^2 = 25 + 64 - 40 = 49\\). b) \\(S = \\tfrac12 \\cdot 5 \\cdot 8 \\cdot \\tfrac{\\sqrt3}{2} = 10\\sqrt3\\). c) Sai: \\(R = \\tfrac{7}{2\\sin 60^\\circ} = \\tfrac{7}{\\sqrt3}\\). d) \\(p = 10\\), \\(r = \\tfrac{10\\sqrt3}{10}\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Để đo chiều cao \\(CH\\) của một tháp, người ta đứng ở \\(A\\) và \\(B\\) thẳng hàng với chân tháp \\(H\\), \\(AB = 40\\) m, đo được góc nâng \\(\\widehat{CAH} = 30^\\circ\\), \\(\\widehat{CBH} = 60^\\circ\\) (hình bên).",
    "it": [
     [
-     "\\(\\widehat{ACB} = 30^\\circ\\).",
-     true
+     "\\(\\widehat{ACB} = 60^\\circ\\).",
+     false
     ],
     [
      "\\(BC = 40\\) m.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "a) Góc ngoài: \\(60^\\circ = 30^\\circ + \\widehat{ACB}\\). b) Tam giác \\(ABC\\) cân tại \\(B\\). c) \\(CH = BC\\sin 60^\\circ = 20\\sqrt3\\). d) \\(BH = BC\\cos 60^\\circ = 20\\), \\(AH = 60\\) m.",
+   "sol": "a) Sai: Góc ngoài: \\(60^\\circ = 30^\\circ + \\widehat{ACB}\\). b) Tam giác \\(ABC\\) cân tại \\(B\\). c) \\(CH = BC\\sin 60^\\circ = 20\\sqrt3\\). d) \\(BH = BC\\cos 60^\\circ = 20\\), \\(AH = 60\\) m.",
    "fig": "b10-6-thap"
   },
   {
@@ -221,8 +221,8 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\) có \\(a = 6\\), \\(b = 8\\), \\(c = 10\\).",
    "it": [
     [
-     "\\(\\hat C = 90^\\circ\\).",
-     true
+     "\\(\\hat A = 90^\\circ\\).",
+     false
     ],
     [
      "Bán kính đường tròn ngoại tiếp \\(R = 5\\).",
@@ -237,7 +237,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "a) \\(36 + 64 = 100\\). b) \\(R = \\tfrac c2\\). c) \\(S = 24\\), \\(p = 12\\), \\(r = 2\\). d) Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền."
+   "sol": "a) Sai: \\(36 + 64 = 100\\). b) \\(R = \\tfrac c2\\). c) \\(S = 24\\), \\(p = 12\\), \\(r = 2\\). d) Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền."
   },
   {
    "lv": [
@@ -257,15 +257,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\(\\dfrac bc = \\dfrac{\\sqrt6}{3}\\).",
-     true
+     "\\(\\dfrac bc = \\dfrac{\\sqrt6}{2}\\).",
+     false
     ],
     [
-     "Bán kính đường tròn ngoại tiếp \\(R \\approx 5{,}18\\).",
-     true
+     "Bán kính đường tròn ngoại tiếp \\(R \\approx 10{,}35\\).",
+     false
     ]
    ],
-   "sol": "b) Cạnh đối diện góc lớn hơn thì dài hơn: \\(\\hat B < \\hat C\\) nên \\(b < c\\). c) \\(\\tfrac bc = \\tfrac{\\sin 45^\\circ}{\\sin 60^\\circ} = \\tfrac{\\sqrt2}{\\sqrt3}\\). d) \\(R = \\tfrac{10}{2\\sin 75^\\circ} \\approx 5{,}18\\)."
+   "sol": "b) Cạnh đối diện góc lớn hơn thì dài hơn: \\(\\hat B < \\hat C\\) nên \\(b < c\\). c) Sai: \\(\\tfrac bc = \\tfrac{\\sin 45^\\circ}{\\sin 60^\\circ} = \\tfrac{\\sqrt2}{\\sqrt3}\\). d) Sai: \\(R = \\tfrac{10}{2\\sin 75^\\circ} \\approx 5{,}18\\)."
   }
  ],
  "p3": [

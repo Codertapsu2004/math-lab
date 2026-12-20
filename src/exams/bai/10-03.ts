@@ -173,15 +173,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "Bờ của miền nghiệm là đường thẳng \\(y = 2x + 3\\).",
-     true
+     "Bờ của miền nghiệm là đường thẳng \\(y = -2x + 3\\).",
+     false
     ],
     [
      "Miền nghiệm chứa mọi điểm của trục \\(Oy\\).",
      false
     ]
    ],
-   "sol": "b) \\(-4 + 3 = -1 < 0\\). d) Trên \\(Oy\\): \\(-y + 3 > 0 \\Leftrightarrow y < 3\\), nên điểm \\((0;\\,5)\\) không thuộc miền nghiệm."
+   "sol": "b) \\(-4 + 3 = -1 < 0\\). c) Sai, đúng là: Bờ của miền nghiệm là đường thẳng \\(y = 2x + 3\\). d) Trên \\(Oy\\): \\(-y + 3 > 0 \\Leftrightarrow y < 3\\), nên điểm \\((0;\\,5)\\) không thuộc miền nghiệm."
   },
   {
    "lv": [
@@ -201,15 +201,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "Nếu bán 24 áo thì cần bán ít nhất 10 quần.",
-     true
+     "Nếu bán 24 áo thì cần bán ít nhất 12 quần.",
+     false
     ],
     [
      "Nếu tổng số áo và quần bán được là 30 thì có đúng 14 cặp \\((x;\\,y)\\) gồm các số tự nhiên đạt mục tiêu.",
      true
     ]
    ],
-   "sol": "b) \\(1000 + 960 = 1960 < 2000\\). c) \\(1200 + 80y \\ge 2000 \\Leftrightarrow y \\ge 10\\). d) \\(50x + 80(30 - x) = 2400 - 30x \\ge 2000 \\Leftrightarrow x \\le 13{,}3\\), nên \\(x \\in \\{0; 1; \\ldots; 13\\}\\): 14 cặp."
+   "sol": "b) \\(1000 + 960 = 1960 < 2000\\). c) Sai: \\(1200 + 80y \\ge 2000 \\Leftrightarrow y \\ge 10\\). d) \\(50x + 80(30 - x) = 2400 - 30x \\ge 2000 \\Leftrightarrow x \\le 13{,}3\\), nên \\(x \\in \\{0; 1; \\ldots; 13\\}\\): 14 cặp."
   },
   {
    "lv": [
@@ -221,23 +221,23 @@ const E: ExamDef = {
    "q": "Trong mặt phẳng tọa độ, xét đường thẳng \\(d\\colon x + y = 2\\).",
    "it": [
     [
-     "Gốc \\(O\\) thuộc miền nghiệm của \\(x + y < 2\\).",
-     true
-    ],
-    [
-     "Điểm \\((1;\\,1)\\) thuộc miền nghiệm của \\(x + y < 2\\).",
+     "Gốc \\(O\\) thuộc miền nghiệm của \\(x + y > 2\\).",
      false
     ],
     [
-     "Miền nghiệm của \\(x + y \\ge 2\\) và miền nghiệm của \\(x + y < 2\\) không có điểm chung.",
+     "Điểm \\((1;\\,1)\\) thuộc đường thẳng \\(d\\).",
      true
+    ],
+    [
+     "Miền nghiệm của \\(x + y \\ge 2\\) và miền nghiệm của \\(x + y < 2\\) có chung đường thẳng \\(d\\).",
+     false
     ],
     [
      "Có đúng 3 điểm có tọa độ là số tự nhiên thuộc miền nghiệm của \\(x + y < 2\\).",
      true
     ]
    ],
-   "sol": "b) \\(1 + 1 = 2\\), không nhỏ hơn 2. d) Các điểm \\((0;\\,0)\\), \\((1;\\,0)\\), \\((0;\\,1)\\)."
+   "sol": "a) Sai, đúng là: Gốc \\(O\\) thuộc miền nghiệm của \\(x + y < 2\\). b) \\(1 + 1 = 2\\), không nhỏ hơn 2. c) Sai, đúng là: Miền nghiệm của \\(x + y \\ge 2\\) và miền nghiệm của \\(x + y < 2\\) không có điểm chung. d) Các điểm \\((0;\\,0)\\), \\((1;\\,0)\\), \\((0;\\,1)\\)."
   },
   {
    "lv": [
@@ -249,8 +249,8 @@ const E: ExamDef = {
    "q": "Cho bất phương trình \\(x + my \\ge 3\\), với \\(m\\) là tham số.",
    "it": [
     [
-     "Khi \\(m = 0\\), miền nghiệm là nửa mặt phẳng nằm bên phải đường thẳng \\(x = 3\\), kể cả bờ.",
-     true
+     "Khi \\(m = 0\\), miền nghiệm là nửa mặt phẳng nằm bên trái đường thẳng \\(x = 3\\), kể cả bờ.",
+     false
     ],
     [
      "Với mọi \\(m\\), gốc \\(O\\) không thuộc miền nghiệm.",
@@ -265,7 +265,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) Tại \\(O\\): \\(0 \\ge 3\\) sai. c) \\(1 + m \\ge 3\\). d) \\(B\\): \\(2 - m \\ge 3 \\Leftrightarrow m \\le -1\\); không có \\(m\\) vừa \\(\\ge 2\\) vừa \\(\\le -1\\)."
+   "sol": "a) Sai, đúng là: Khi \\(m = 0\\), miền nghiệm là nửa mặt phẳng nằm bên phải đường thẳng \\(x = 3\\), kể cả bờ. b) Tại \\(O\\): \\(0 \\ge 3\\) sai. c) \\(1 + m \\ge 3\\). d) \\(B\\): \\(2 - m \\ge 3 \\Leftrightarrow m \\le -1\\); không có \\(m\\) vừa \\(\\ge 2\\) vừa \\(\\le -1\\)."
   }
  ],
  "p3": [

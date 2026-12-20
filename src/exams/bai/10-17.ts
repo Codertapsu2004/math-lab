@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Khi \\(m = 5\\), \\(f(x) < 0 \\Leftrightarrow 2 < x < 5\\).",
-     true
+     "Khi \\(m = 5\\), \\(f(x) < 0 \\Leftrightarrow x < 2\\) hoặc \\(x > 5\\).",
+     false
     ],
     [
      "\\(f(x) \\ge 0\\) với mọi \\(x\\) khi và chỉ khi \\(m = 2\\).",
      true
     ],
     [
-     "Khi \\(m = -1\\), bất phương trình \\(f(x) \\le 0\\) có 3 nghiệm nguyên.",
-     false
+     "Khi \\(m = -1\\), bất phương trình \\(f(x) \\le 0\\) có 4 nghiệm nguyên.",
+     true
     ]
    ],
-   "sol": "c) \\(\\Delta = (m - 2)^2 \\le 0\\). d) \\(-1 \\le x \\le 2\\): có 4 số nguyên \\(-1; 0; 1; 2\\)."
+   "sol": "b) Sai, đúng là: Khi \\(m = 5\\), \\(f(x) < 0 \\Leftrightarrow 2 < x < 5\\). c) \\(\\Delta = (m - 2)^2 \\le 0\\). d) \\(-1 \\le x \\le 2\\): có 4 số nguyên \\(-1; 0; 1; 2\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Lợi nhuận đạt ít nhất 1500 nghìn đồng khi \\(50 \\le x \\le 70\\).",
-     true
+     "Lợi nhuận đạt ít nhất 1500 nghìn đồng khi \\(40 \\le x \\le 80\\).",
+     false
     ],
     [
      "Lợi nhuận lớn nhất là 1800 nghìn đồng.",
      false
     ]
    ],
-   "sol": "a) Nghiệm 20 và 100. b) \\(-900 + 3600 - 2000 = 700\\). c) \\(-x^2 + 120x - 3500 \\ge 0 \\Leftrightarrow 50 \\le x \\le 70\\). d) Lớn nhất \\(P(60) = 1600\\)."
+   "sol": "a) Nghiệm 20 và 100. b) \\(-900 + 3600 - 2000 = 700\\). c) Sai: \\(-x^2 + 120x - 3500 \\ge 0 \\Leftrightarrow 50 \\le x \\le 70\\). d) Lớn nhất \\(P(60) = 1600\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Xét dấu \\(f(x) = \\dfrac{x^2 - 3x + 2}{x + 1}\\).",
    "it": [
     [
-     "\\(f(x) = 0 \\Leftrightarrow x = 1 \\text{ hoặc } x = 2\\).",
-     true
-    ],
-    [
-     "\\(f(x) > 0\\) với mọi \\(x > 2\\).",
-     true
-    ],
-    [
-     "\\(f(0) < 0\\).",
+     "\\(f(x) = 0 \\Leftrightarrow x = -1\\), \\(x = 1\\) hoặc \\(x = 2\\).",
      false
+    ],
+    [
+     "\\(f(x) < 0\\) với mọi \\(x > 2\\).",
+     false
+    ],
+    [
+     "\\(f(0) > 0\\).",
+     true
     ],
     [
      "Tập nghiệm của \\(f(x) \\le 0\\) là \\((-\\infty;\\,-1) \\cup [1;\\,2]\\).",
      true
     ]
    ],
-   "sol": "c) \\(f(0) = 2 > 0\\). d) Bảng xét dấu với các điểm \\(-1, 1, 2\\)."
+   "sol": "a) Sai, đúng là: \\(f(x) = 0 \\Leftrightarrow x = 1 \\text{ hoặc } x = 2\\). b) Sai, đúng là: \\(f(x) > 0\\) với mọi \\(x > 2\\). c) \\(f(0) = 2 > 0\\). d) Bảng xét dấu với các điểm \\(-1, 1, 2\\)."
   }
  ],
  "p3": [

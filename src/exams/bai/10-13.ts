@@ -204,8 +204,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Số trung bình là 8.",
-     true
+     "Số trung bình là 8,5.",
+     false
     ],
     [
      "Trung vị là 8.",
@@ -216,7 +216,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) Tổng 80. c) Số thứ 5 và 6 đều là 8. d) Nửa trên 8; 8; 9; 10; 14 có trung vị 9."
+   "sol": "b) Sai: Tổng 80. c) Số thứ 5 và 6 đều là 8. d) Nửa trên 8; 8; 9; 10; 14 có trung vị 9."
   },
   {
    "lv": [
@@ -228,8 +228,8 @@ const E: ExamDef = {
    "q": "Điểm thi của một nhóm: 5; 7; 8; 8; 9; \\(x\\), trong đó \\(x\\) là số nguyên từ 0 đến 10.",
    "it": [
     [
-     "Khi \\(x = 9\\), mẫu số liệu có hai mốt.",
-     true
+     "Khi \\(x = 9\\), mẫu số liệu có đúng một mốt.",
+     false
     ],
     [
      "Khi \\(x = 5\\), trung vị bằng \\(7{,}5\\).",
@@ -240,11 +240,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Trung vị bằng 8 khi và chỉ khi \\(x \\ge 9\\).",
-     false
+     "Trung vị bằng 8 khi và chỉ khi \\(x \\ge 8\\).",
+     true
     ]
    ],
-   "sol": "c) \\(\\tfrac{37 + x}{6} = 7\\) cho \\(x = 5\\). d) Với \\(x = 8\\) trung vị cũng bằng 8, nên \"khi và chỉ khi \\(x \\ge 9\\)\" sai."
+   "sol": "a) Sai, đúng là: Khi \\(x = 9\\), mẫu số liệu có hai mốt. c) \\(\\tfrac{37 + x}{6} = 7\\) cho \\(x = 5\\). d) Với \\(x \\ge 8\\) hai giá trị đứng giữa đều là 8; với \\(x \\le 7\\) trung vị nhỏ hơn 8."
   },
   {
    "lv": [
@@ -284,8 +284,8 @@ const E: ExamDef = {
    "q": "Cho bảng tần số về số con trong mỗi gia đình của một tổ dân phố.",
    "it": [
     [
-     "Tổ dân phố có 40 gia đình.",
-     true
+     "Tổ dân phố có 45 gia đình.",
+     false
     ],
     [
      "Mốt là 2.",
@@ -296,11 +296,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Số con trung bình mỗi gia đình là \\(1{,}8\\).",
-     true
+     "Số con trung bình mỗi gia đình là 2.",
+     false
     ]
    ],
-   "sol": "Tổng tần số 40. b) 2 có tần số lớn nhất. c) Số thứ 20 và 21 đều là 2, nên trung vị bằng 2. d) \\(\\tfrac{10 + 36 + 18 + 8}{40} = 1{,}8\\).",
+   "sol": "Tổng tần số 40. a) Sai, đúng là: Tổ dân phố có 40 gia đình. b) 2 có tần số lớn nhất. c) Số thứ 20 và 21 đều là 2, nên trung vị bằng 2. d) Sai: \\(\\tfrac{10 + 36 + 18 + 8}{40} = 1{,}8\\).",
    "tab": [
     [
      "Số con",

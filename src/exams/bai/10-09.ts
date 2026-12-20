@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\) có trọng tâm \\(G\\), \\(M\\) là trung điểm \\(BC\\).",
    "it": [
     [
-     "\\(\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}\\).",
-     true
+     "\\(\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AM}\\).",
+     false
     ],
     [
      "\\(\\overrightarrow{AG} = \\tfrac13(\\overrightarrow{AB} + \\overrightarrow{AC})\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(\\overrightarrow{AG} = \\tfrac23\\overrightarrow{AM} = \\tfrac13(\\overrightarrow{AB} + \\overrightarrow{AC})\\). d) Tổng bằng \\(3\\overrightarrow{OG}\\)."
+   "sol": "a) Sai, đúng là: \\(\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}\\). b) \\(\\overrightarrow{AG} = \\tfrac23\\overrightarrow{AM} = \\tfrac13(\\overrightarrow{AB} + \\overrightarrow{AC})\\). d) Tổng bằng \\(3\\overrightarrow{OG}\\)."
   },
   {
    "lv": [
@@ -196,8 +196,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\vec u, \\vec v\\) cùng phương khi và chỉ khi \\(m = 6\\).",
-     true
+     "\\(\\vec u, \\vec v\\) cùng phương khi và chỉ khi \\(m = 3\\).",
+     false
     ],
     [
      "Khi \\(m = -6\\) thì \\(\\vec u, \\vec v\\) ngược hướng.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "c) \\(m = -6\\): \\(\\vec v = 4\\vec a - 6\\vec b\\) không cùng phương với \\(\\vec u\\). d) \\(\\vec w = (m - 6)\\vec b\\)."
+   "sol": "b) Sai, đúng là: \\(\\vec u, \\vec v\\) cùng phương khi và chỉ khi \\(m = 6\\). c) \\(m = -6\\): \\(\\vec v = 4\\vec a - 6\\vec b\\) không cùng phương với \\(\\vec u\\). d) \\(\\vec w = (m - 6)\\vec b\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\(\\overrightarrow{DM} = \\overrightarrow{DA} + \\tfrac12\\overrightarrow{AB}\\).",
-     true
+     "\\(\\overrightarrow{DM} = \\overrightarrow{DA} + \\overrightarrow{AB}\\).",
+     false
     ],
     [
-     "Đường thẳng \\(DM\\) cắt \\(AC\\) tại \\(K\\) thì \\(\\overrightarrow{AK} = \\tfrac13\\overrightarrow{AC}\\).",
-     true
+     "Đường thẳng \\(DM\\) cắt \\(AC\\) tại \\(K\\) thì \\(\\overrightarrow{AK} = \\tfrac12\\overrightarrow{AC}\\).",
+     false
     ]
    ],
-   "sol": "b) \\(\\overrightarrow{OM} = \\tfrac12\\overrightarrow{CB} = -\\tfrac12\\overrightarrow{AD}\\). d) \\(K\\) là trọng tâm tam giác \\(ABD\\) (giao của hai trung tuyến \\(DM\\) và \\(AO\\)), nên \\(AK = \\tfrac23 AO = \\tfrac13 AC\\)."
+   "sol": "b) \\(\\overrightarrow{OM} = \\tfrac12\\overrightarrow{CB} = -\\tfrac12\\overrightarrow{AD}\\). c) Sai, đúng là: \\(\\overrightarrow{DM} = \\overrightarrow{DA} + \\tfrac12\\overrightarrow{AB}\\). d) Sai: \\(K\\) là trọng tâm tam giác \\(ABD\\) (giao của hai trung tuyến \\(DM\\) và \\(AO\\)), nên \\(AK = \\tfrac23 AO = \\tfrac13 AC\\)."
   },
   {
    "lv": [
@@ -248,8 +248,8 @@ const E: ExamDef = {
    "q": "Cho đoạn thẳng \\(AB\\) dài 6, điểm \\(M\\) thỏa \\(\\overrightarrow{MA} + 2\\overrightarrow{MB} = \\vec 0\\).",
    "it": [
     [
-     "\\(M\\) nằm trên đoạn \\(AB\\).",
-     true
+     "\\(M\\) nằm ngoài đoạn \\(AB\\).",
+     false
     ],
     [
      "\\(MA = 4\\).",
@@ -264,7 +264,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "\\(\\overrightarrow{MA} = -2\\overrightarrow{MB}\\): \\(M\\) giữa \\(A, B\\), \\(MA = 2MB\\), nên \\(MA = 4\\), \\(\\overrightarrow{AM} = \\tfrac23\\overrightarrow{AB}\\). d) \\(3\\overrightarrow{OM} = \\overrightarrow{OA} + 2\\overrightarrow{OB}\\)."
+   "sol": "\\(\\overrightarrow{MA} = -2\\overrightarrow{MB}\\): \\(M\\) giữa \\(A, B\\), \\(MA = 2MB\\), nên \\(MA = 4\\), \\(\\overrightarrow{AM} = \\tfrac23\\overrightarrow{AB}\\). a) Sai, đúng là: \\(M\\) nằm trên đoạn \\(AB\\). d) \\(3\\overrightarrow{OM} = \\overrightarrow{OA} + 2\\overrightarrow{OB}\\)."
   }
  ],
  "p3": [

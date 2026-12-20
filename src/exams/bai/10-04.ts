@@ -251,23 +251,23 @@ const E: ExamDef = {
    "q": "Cho hệ \\(\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le m \\end{cases}\\), với \\(m > 0\\).",
    "it": [
     [
-     "Khi \\(m = 2\\), điểm \\((1;\\,1)\\) thuộc miền nghiệm.",
-     true
+     "Khi \\(m = 1\\), điểm \\((1;\\,1)\\) thuộc miền nghiệm.",
+     false
     ],
     [
      "Diện tích miền nghiệm bằng \\(\\tfrac{m^2}{2}\\).",
      true
     ],
     [
-     "Khi \\(m = 3\\), miền nghiệm có đúng 10 điểm có tọa độ nguyên.",
-     true
+     "Khi \\(m = 3\\), miền nghiệm có đúng 16 điểm có tọa độ nguyên.",
+     false
     ],
     [
      "Diện tích miền nghiệm bằng 8 khi \\(m = 2\\sqrt2\\).",
      false
     ]
    ],
-   "sol": "c) \\(1 + 2 + 3 + 4 = 10\\). d) \\(\\tfrac{m^2}{2} = 8 \\Leftrightarrow m = 4\\)."
+   "sol": "a) Sai, đúng là: Khi \\(m = 2\\), điểm \\((1;\\,1)\\) thuộc miền nghiệm. c) Sai: \\(1 + 2 + 3 + 4 = 10\\). d) \\(\\tfrac{m^2}{2} = 8 \\Leftrightarrow m = 4\\)."
   }
  ],
  "p3": [

@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Điểm \\(M(0;\\,5)\\) thuộc \\(d\\).",
-     true
+     "Điểm \\(M(0;\\,3)\\) thuộc \\(d\\).",
+     false
     ],
     [
      "Phương trình tổng quát của \\(d\\) là \\(2x + y - 5 = 0\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(t = 2\\). c) Pháp tuyến \\((2;\\,1)\\) qua \\((2;\\,1)\\). d) Pháp tuyến \\((1;\\,-2)\\) không cùng phương với \\((2;\\,1)\\)."
+   "sol": "b) Sai: \\(t = 2\\). c) Pháp tuyến \\((2;\\,1)\\) qua \\((2;\\,1)\\). d) Pháp tuyến \\((1;\\,-2)\\) không cùng phương với \\((2;\\,1)\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\) với \\(A(0;\\,4)\\), \\(B(-3;\\,0)\\), \\(C(3;\\,0)\\).",
    "it": [
     [
-     "Đường thẳng \\(BC\\) là trục hoành.",
-     true
+     "Đường thẳng \\(BC\\) là trục tung.",
+     false
     ],
     [
      "Đường cao kẻ từ \\(A\\) có phương trình \\(x = 0\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Đường thẳng \\(AC\\) có hệ số góc \\(\\tfrac43\\).",
-     false
+     "Đường thẳng \\(AC\\) có hệ số góc \\(-\\tfrac43\\).",
+     true
     ]
    ],
-   "sol": "c) Qua \\((-3;\\,0)\\) và \\((0;\\,4)\\). d) Hệ số góc của \\(AC\\) là \\(\\tfrac{0 - 4}{3 - 0} = -\\tfrac43\\)."
+   "sol": "a) Sai, đúng là: Đường thẳng \\(BC\\) là trục hoành. c) Qua \\((-3;\\,0)\\) và \\((0;\\,4)\\). d) Hệ số góc của \\(AC\\) là \\(\\tfrac{0 - 4}{3 - 0} = -\\tfrac43\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Vận tốc của tàu là \\(5\\sqrt5\\) km/h.",
-     true
+     "Vận tốc của tàu là 15 km/h.",
+     false
     ],
     [
-     "Tàu đi qua điểm \\((22;\\,12)\\).",
-     false
+     "Tàu đi qua điểm \\((22;\\,13)\\).",
+     true
     ]
    ],
-   "sol": "b) \\(2 + 10t - 2(3 + 5t) + 4 = 0\\). c) \\(|(10;\\,5)| = 5\\sqrt5\\). d) \\(22 - 24 + 4 = 2 \\ne 0\\)."
+   "sol": "b) \\(2 + 10t - 2(3 + 5t) + 4 = 0\\). c) Sai: \\(|(10;\\,5)| = 5\\sqrt5\\). d) \\(2 + 10t = 22\\) cho \\(t = 2\\), khi đó \\(y = 13\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Cho hai điểm \\(A(1;\\,1)\\), \\(B(5;\\,3)\\).",
    "it": [
     [
-     "Trung điểm của \\(AB\\) là \\(I(3;\\,2)\\).",
-     true
+     "Trung điểm của \\(AB\\) là \\(I(2;\\,1)\\).",
+     false
     ],
     [
      "Đường trung trực của \\(AB\\) có phương trình \\(2x + y - 8 = 0\\).",
      true
     ],
     [
-     "Điểm \\(C(0;\\,8)\\) cách đều \\(A\\) và \\(B\\).",
-     true
+     "Điểm \\(C(1;\\,8)\\) cách đều \\(A\\) và \\(B\\).",
+     false
     ],
     [
      "Đường thẳng \\(AB\\) đi qua gốc tọa độ.",
      false
     ]
    ],
-   "sol": "b) Pháp tuyến \\(\\overrightarrow{AB} = (4;\\,2)\\) qua \\(I\\). c) \\(C\\) thuộc trung trực: \\(0 + 8 - 8 = 0\\). d) \\(AB\\colon x - 2y + 1 = 0\\), gốc tọa độ không thỏa."
+   "sol": "a) Sai, đúng là: Trung điểm của \\(AB\\) là \\(I(3;\\,2)\\). b) Pháp tuyến \\(\\overrightarrow{AB} = (4;\\,2)\\) qua \\(I\\). c) Sai: \\(C\\) thuộc trung trực: \\(0 + 8 - 8 = 0\\). d) \\(AB\\colon x - 2y + 1 = 0\\), gốc tọa độ không thỏa."
   }
  ],
  "p3": [

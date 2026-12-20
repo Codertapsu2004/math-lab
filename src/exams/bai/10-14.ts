@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Khoảng biến thiên nhiệt độ của thành phố B là 10.",
-     true
+     "Khoảng biến thiên nhiệt độ của thành phố B là 30.",
+     false
     ],
     [
      "Phương sai nhiệt độ của thành phố A nhỏ hơn của thành phố B.",
      true
     ],
     [
-     "Độ lệch chuẩn nhiệt độ của thành phố A nhỏ hơn 1.",
-     false
+     "Độ lệch chuẩn nhiệt độ của thành phố A lớn hơn 1.",
+     true
     ]
    ],
-   "sol": "a) Trung bình A là \\(25\\), B là \\(25\\). c) \\(s_A^2 = \\dfrac{8}{7}\\), \\(s_B^2 = 10\\). d) \\(s_A \\approx 1{,}07\\)."
+   "sol": "a) Trung bình A là \\(25\\), B là \\(25\\). b) Sai, đúng là: Khoảng biến thiên nhiệt độ của thành phố B là 10. c) \\(s_A^2 = \\dfrac{8}{7}\\), \\(s_B^2 = 10\\). d) \\(s_A \\approx 1{,}07\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho mẫu số liệu: 10; 12; 13; 15; 16; 18; 20; 40.",
    "it": [
     [
-     "Trung vị bằng \\(15{,}5\\).",
-     true
+     "Trung vị bằng 15.",
+     false
     ],
     [
      "Khoảng tứ phân vị bằng 7.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "\\(Q_1 = 12{,}5\\), \\(Q_2 = 15{,}5\\), \\(Q_3 = 19\\), \\(\\Delta_Q = 6{,}5\\). \\(Q_3 + 1{,}5\\Delta_Q = 28{,}75 < 40\\)."
+   "sol": "\\(Q_1 = 12{,}5\\), \\(Q_2 = 15{,}5\\), \\(Q_3 = 19\\), \\(\\Delta_Q = 6{,}5\\). \\(Q_3 + 1{,}5\\Delta_Q = 28{,}75 < 40\\). a) Sai, đúng là: Trung vị bằng \\(15{,}5\\)."
   },
   {
    "lv": [
@@ -232,11 +232,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "An bắn ổn định hơn Bình.",
-     true
+     "Bình bắn ổn định hơn An.",
+     false
     ]
    ],
-   "sol": "Cả hai trung bình 9. An: \\(s^2 = \\tfrac{1 + 0 + 1 + 0 + 0}{5} = 0{,}4\\). Bình: \\(s^2 = \\tfrac{1 + 4 + 1 + 1 + 1}{5} = 1{,}6\\)."
+   "sol": "Cả hai trung bình 9. An: \\(s^2 = \\tfrac{1 + 0 + 1 + 0 + 0}{5} = 0{,}4\\). Bình: \\(s^2 = \\tfrac{1 + 4 + 1 + 1 + 1}{5} = 1{,}6\\). d) Sai, đúng là: An bắn ổn định hơn Bình."
   },
   {
    "lv": [

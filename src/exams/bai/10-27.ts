@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Một hộp có 5 thẻ đánh số 1, 2, 3, 4, 5. Rút ngẫu nhiên 2 thẻ cùng lúc.",
    "it": [
     [
-     "Không gian mẫu có 10 phần tử.",
-     true
+     "Không gian mẫu có 20 phần tử.",
+     false
     ],
     [
      "Xác suất tổng hai số là số lẻ bằng \\(0{,}6\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) Một chẵn một lẻ: \\(2 \\cdot 3 = 6\\). c) Các cặp \\((1;2), (1;5), (2;4), (4;5)\\): 4. d) \\(\\tfrac{4}{10}\\)."
+   "sol": "a) Sai, đúng là: Không gian mẫu có 10 phần tử. b) Một chẵn một lẻ: \\(2 \\cdot 3 = 6\\). c) Các cặp \\((1;2), (1;5), (2;4), (4;5)\\): 4. d) \\(\\tfrac{4}{10}\\)."
   },
   {
    "lv": [
@@ -192,23 +192,23 @@ const E: ExamDef = {
    "q": "Một xạ thủ bắn 3 viên vào bia; mỗi viên hoặc trúng hoặc trượt. Giả sử 8 kết quả (trúng hoặc trượt của từng viên) có khả năng như nhau.",
    "it": [
     [
-     "Xác suất cả 3 viên đều trúng là \\(\\tfrac18\\).",
-     true
+     "Xác suất cả 3 viên đều trúng là \\(\\tfrac13\\).",
+     false
     ],
     [
      "Xác suất có đúng 2 viên trúng là \\(\\tfrac38\\).",
      true
     ],
     [
-     "Xác suất có ít nhất 1 viên trúng là \\(\\tfrac78\\).",
-     true
+     "Xác suất có ít nhất 1 viên trúng là \\(\\tfrac38\\).",
+     false
     ],
     [
-     "Xác suất có nhiều nhất 1 viên trúng là \\(\\tfrac38\\).",
-     false
+     "Xác suất có nhiều nhất 1 viên trúng là \\(\\tfrac12\\).",
+     true
     ]
    ],
-   "sol": "d) Không viên nào: 1, đúng 1 viên: 3. Xác suất \\(\\tfrac48 = \\tfrac12\\)."
+   "sol": "a) Sai, đúng là: Xác suất cả 3 viên đều trúng là \\(\\tfrac18\\). c) Sai, đúng là: Xác suất có ít nhất 1 viên trúng là \\(\\tfrac78\\). d) Không viên nào: 1, đúng 1 viên: 3. Xác suất \\(\\tfrac48 = \\tfrac12\\)."
   },
   {
    "lv": [
@@ -224,19 +224,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất số đó chia hết cho 5 là \\(0{,}2\\).",
-     true
+     "Xác suất số đó chia hết cho 5 là \\(0{,}1\\).",
+     false
     ],
     [
-     "Xác suất số đó có ba chữ số khác nhau là \\(0{,}72\\).",
-     true
+     "Xác suất số đó có ba chữ số khác nhau là \\(0{,}81\\).",
+     false
     ],
     [
      "Xác suất số đó là số chẵn có ba chữ số khác nhau là \\(0{,}36\\).",
      false
     ]
    ],
-   "sol": "c) \\(\\tfrac{9 \\cdot 9 \\cdot 8}{900}\\). d) Tận cùng 0: 72; tận cùng 2, 4, 6, 8: \\(4 \\cdot 8 \\cdot 8 = 256\\). Tổng 328, xác suất \\(\\approx 0{,}364\\), không bằng \\(0{,}36\\)."
+   "sol": "b) Sai, đúng là: Xác suất số đó chia hết cho 5 là \\(0{,}2\\). c) Sai: \\(\\tfrac{9 \\cdot 9 \\cdot 8}{900}\\). d) Tận cùng 0: 72; tận cùng 2, 4, 6, 8: \\(4 \\cdot 8 \\cdot 8 = 256\\). Tổng 328, xác suất \\(\\approx 0{,}364\\), không bằng \\(0{,}36\\)."
   },
   {
    "lv": [
@@ -256,15 +256,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "Xác suất viên thứ hai màu đen là \\(0{,}4\\).",
-     true
+     "Xác suất viên thứ hai màu đen là \\(\\tfrac13\\).",
+     false
     ],
     [
      "Xác suất hai viên khác màu là \\(\\tfrac{8}{15}\\).",
      true
     ]
    ],
-   "sol": "b) \\(\\tfrac{6 \\cdot 5}{90}\\). c) \\(\\tfrac{6 \\cdot 4 + 4 \\cdot 3}{90} = \\tfrac{36}{90}\\). d) \\(\\tfrac{2 \\cdot 6 \\cdot 4}{90} = \\tfrac{48}{90}\\)."
+   "sol": "b) \\(\\tfrac{6 \\cdot 5}{90}\\). c) Sai: \\(\\tfrac{6 \\cdot 4 + 4 \\cdot 3}{90} = \\tfrac{36}{90}\\). d) \\(\\tfrac{2 \\cdot 6 \\cdot 4}{90} = \\tfrac{48}{90}\\)."
   }
  ],
  "p3": [

@@ -164,23 +164,23 @@ const E: ExamDef = {
    "q": "Cho các mệnh đề với \\(x\\) là số thực: \\(P\\): \"\\(x^2 = 1\\)\", \\(Q\\): \"\\(x = 1\\)\".",
    "it": [
     [
-     "Với \\(x = -1\\), mệnh đề \\(P\\) đúng và \\(Q\\) sai.",
-     true
+     "Với \\(x = -1\\), mệnh đề \\(P\\) sai và \\(Q\\) sai.",
+     false
     ],
     [
      "Mệnh đề \\(Q \\Rightarrow P\\) đúng với mọi \\(x\\).",
      true
     ],
     [
-     "\\(P\\) là điều kiện đủ để có \\(Q\\).",
-     false
+     "\\(P\\) là điều kiện cần để có \\(Q\\).",
+     true
     ],
     [
      "Mệnh đề \"\\(\\forall x \\in \\mathbb R,\\ P \\Rightarrow Q\\)\" có phủ định là \"\\(\\exists x \\in \\mathbb R,\\ x^2 = 1\\) và \\(x \\ne 1\\)\", và phủ định này đúng.",
      true
     ]
    ],
-   "sol": "c) Sai vì \\(x = -1\\) cho \\(P\\) đúng mà \\(Q\\) sai, nên \\(P\\) không là điều kiện đủ để có \\(Q\\). d) Phủ định của \\(P \\Rightarrow Q\\) là \"\\(P\\) và không \\(Q\\)\"; \\(x = -1\\) làm phủ định đúng."
+   "sol": "a) Sai, đúng là: Với \\(x = -1\\), mệnh đề \\(P\\) đúng và \\(Q\\) sai. c) \\(Q \\Rightarrow P\\) đúng nên \\(P\\) là điều kiện cần để có \\(Q\\); \\(P\\) không là điều kiện đủ vì \\(x = -1\\) cho \\(P\\) đúng mà \\(Q\\) sai. d) Phủ định của \\(P \\Rightarrow Q\\) là \"\\(P\\) và không \\(Q\\)\"; \\(x = -1\\) làm phủ định đúng."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Cho mệnh đề chứa biến \\(P(x)\\): \"\\(x^2 - 4x + m \\ge 0\\)\", với \\(m\\) là tham số thực.",
    "it": [
     [
-     "Khi \\(m = 4\\), mệnh đề \"\\(\\forall x \\in \\mathbb R,\\ P(x)\\)\" đúng.",
-     true
-    ],
-    [
-     "Khi \\(m = 3\\), \\(P(2)\\) là mệnh đề đúng.",
+     "Khi \\(m = 3\\), mệnh đề \"\\(\\forall x \\in \\mathbb R,\\ P(x)\\)\" đúng.",
      false
     ],
     [
-     "Mệnh đề \"\\(\\forall x \\in \\mathbb R,\\ P(x)\\)\" đúng khi và chỉ khi \\(m \\ge 4\\).",
+     "Khi \\(m = 4\\), \\(P(2)\\) là mệnh đề đúng.",
      true
+    ],
+    [
+     "Mệnh đề \"\\(\\forall x \\in \\mathbb R,\\ P(x)\\)\" đúng khi và chỉ khi \\(m > 4\\).",
+     false
     ],
     [
      "Có đúng 3 giá trị nguyên \\(m \\in [0;\\,6]\\) để \"\\(\\exists x \\in \\mathbb R,\\ x^2 - 4x + m < 0\\)\" là mệnh đề đúng.",
      false
     ]
    ],
-   "sol": "a) \\(x^2 - 4x + 4 = (x - 2)^2 \\ge 0\\). b) \\(4 - 8 + 3 = -1 < 0\\). c) \\(\\Delta' = 4 - m \\le 0\\). d) Mệnh đề tồn tại đúng khi \\(m < 4\\): \\(m \\in \\{0; 1; 2; 3\\}\\), có 4 giá trị."
+   "sol": "a) Sai: Với \\(m = 3\\), \\(x = 2\\) cho \\(4 - 8 + 3 = -1 < 0\\). b) \\(4 - 8 + 4 = 0 \\ge 0\\). c) Sai: \\(\\Delta' = 4 - m \\le 0 \\Leftrightarrow m \\ge 4\\), kể cả \\(m = 4\\). d) Mệnh đề tồn tại đúng khi \\(m < 4\\): \\(m \\in \\{0; 1; 2; 3\\}\\), có 4 giá trị."
   }
  ],
  "p3": [

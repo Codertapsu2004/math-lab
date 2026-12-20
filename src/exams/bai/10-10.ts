@@ -164,23 +164,23 @@ const E: ExamDef = {
    "q": "Trong mặt phẳng \\(Oxy\\), cho \\(A(2;\\,1)\\), \\(B(5;\\,5)\\), \\(C(-2;\\,4)\\).",
    "it": [
     [
-     "\\(\\overrightarrow{AB} = (3;\\,4)\\).",
-     true
+     "\\(\\overrightarrow{AB} = (-3;\\,-4)\\).",
+     false
     ],
     [
      "\\(AB = 5\\).",
      true
     ],
     [
-     "Trọng tâm tam giác \\(ABC\\) là \\(G\\left(\\tfrac53;\\,3\\right)\\).",
-     false
+     "Trọng tâm tam giác \\(ABC\\) là \\(G\\left(\\tfrac53;\\,\\tfrac{10}{3}\\right)\\).",
+     true
     ],
     [
      "Tam giác \\(ABC\\) vuông cân tại \\(A\\).",
      true
     ]
    ],
-   "sol": "c) \\(G\\left(\\tfrac{2 + 5 - 2}{3};\\,\\tfrac{1 + 5 + 4}{3}\\right) = \\left(\\tfrac53;\\,\\tfrac{10}{3}\\right)\\). d) \\(\\overrightarrow{AC} = (-4;\\,3)\\): \\(AC = 5 = AB\\) và \\(3 \\cdot (-4) + 4 \\cdot 3 = 0\\), nên vuông cân tại \\(A\\)."
+   "sol": "a) Sai, đúng là: \\(\\overrightarrow{AB} = (3;\\,4)\\). c) \\(G\\left(\\tfrac{2 + 5 - 2}{3};\\,\\tfrac{1 + 5 + 4}{3}\\right) = \\left(\\tfrac53;\\,\\tfrac{10}{3}\\right)\\). d) \\(\\overrightarrow{AC} = (-4;\\,3)\\): \\(AC = 5 = AB\\) và \\(3 \\cdot (-4) + 4 \\cdot 3 = 0\\), nên vuông cân tại \\(A\\)."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Một robot đi trên mặt phẳng tọa độ (đơn vị mét): từ \\(O\\) theo vectơ \\(\\vec u = (3;\\,4)\\), sau đó theo vectơ \\(\\vec v = (5;\\,-2)\\).",
    "it": [
     [
-     "Sau bước thứ nhất robot ở điểm \\((3;\\,4)\\).",
-     true
+     "Sau bước thứ nhất robot ở điểm \\((4;\\,3)\\).",
+     false
     ],
     [
      "Vị trí cuối của robot là \\((8;\\,2)\\).",
@@ -232,11 +232,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Để quay về \\(O\\) bằng một bước thẳng, robot đi theo vectơ \\((-8;\\,-2)\\).",
-     true
+     "Để quay về \\(O\\) bằng một bước thẳng, robot đi theo vectơ \\((8;\\,2)\\).",
+     false
     ]
    ],
-   "sol": "c) Quãng đường \\(|\\vec u| + |\\vec v| = 5 + \\sqrt{29}\\); \\(\\sqrt{68}\\) là khoảng cách từ \\(O\\) tới vị trí cuối."
+   "sol": "a) Sai, đúng là: Sau bước thứ nhất robot ở điểm \\((3;\\,4)\\). c) Quãng đường \\(|\\vec u| + |\\vec v| = 5 + \\sqrt{29}\\); \\(\\sqrt{68}\\) là khoảng cách từ \\(O\\) tới vị trí cuối. d) Sai, đúng là: Để quay về \\(O\\) bằng một bước thẳng, robot đi theo vectơ \\((-8;\\,-2)\\)."
   },
   {
    "lv": [
@@ -252,8 +252,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Trung điểm \\(BC\\) là gốc tọa độ \\(O\\).",
-     true
+     "Trung điểm \\(BC\\) là điểm \\((0;\\,2)\\).",
+     false
     ],
     [
      "Điểm \\(D\\) để \\(ABCD\\) là hình bình hành là \\(D(6;\\,4)\\).",
@@ -264,7 +264,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "a) \\(AB = AC = 5\\). c) \\(\\overrightarrow{AD} = \\overrightarrow{BC} = (6;\\,0)\\). d) \\(5 + 5 + 6 = 16\\)."
+   "sol": "a) \\(AB = AC = 5\\). b) Sai, đúng là: Trung điểm \\(BC\\) là gốc tọa độ \\(O\\). c) \\(\\overrightarrow{AD} = \\overrightarrow{BC} = (6;\\,0)\\). d) \\(5 + 5 + 6 = 16\\)."
   }
  ],
  "p3": [

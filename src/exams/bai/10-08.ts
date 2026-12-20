@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\overrightarrow{OA} + \\overrightarrow{OC} = \\vec 0\\).",
-     true
+     "\\(\\overrightarrow{OA} + \\overrightarrow{OC} = \\overrightarrow{AC}\\).",
+     false
     ],
     [
-     "\\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{BD}\\).",
-     false
+     "\\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}\\).",
+     true
     ],
     [
      "\\(\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = \\vec 0\\).",
      true
     ]
    ],
-   "sol": "c) \\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}\\). d) \\(O\\) là trung điểm của cả \\(AC\\) và \\(BD\\)."
+   "sol": "b) Sai, đúng là: \\(\\overrightarrow{OA} + \\overrightarrow{OC} = \\vec 0\\). c) \\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}\\). d) \\(O\\) là trung điểm của cả \\(AC\\) và \\(BD\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho tam giác \\(ABC\\) vuông tại \\(A\\), \\(AB = 6\\), \\(AC = 8\\), \\(M\\) là trung điểm \\(BC\\).",
    "it": [
     [
-     "\\(|\\overrightarrow{AB} + \\overrightarrow{AC}| = 10\\).",
-     true
+     "\\(|\\overrightarrow{AB} + \\overrightarrow{AC}| = 14\\).",
+     false
     ],
     [
      "\\(|\\overrightarrow{AB} - \\overrightarrow{AC}| = 2\\).",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "a) Tổng là vectơ đường chéo hình chữ nhật, dài 10. b) Hiệu là \\(\\overrightarrow{CB}\\), dài 10. d) \\(\\overrightarrow{MB} + \\overrightarrow{MC} = \\vec 0\\), còn \\(MA = 5\\)."
+   "sol": "a) Sai: Tổng là vectơ đường chéo hình chữ nhật, dài 10. b) Hiệu là \\(\\overrightarrow{CB}\\), dài 10. d) \\(\\overrightarrow{MB} + \\overrightarrow{MC} = \\vec 0\\), còn \\(MA = 5\\)."
   },
   {
    "lv": [

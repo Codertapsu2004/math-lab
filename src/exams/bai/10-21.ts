@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Bán kính của \\((C)\\) là 5.",
-     true
+     "Bán kính của \\((C)\\) là \\(\\sqrt{12}\\).",
+     false
     ],
     [
      "Điểm \\(A(5;\\,1)\\) nằm bên trong \\((C)\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) \\(\\sqrt{4 + 9 + 12} = 5\\). c) \\(25 + 1 - 20 + 6 - 12 = 0\\). d) Pháp tuyến \\(\\overrightarrow{IA} = (3;\\,4)\\): \\(3(x - 5) + 4(y - 1) = 0\\)."
+   "sol": "b) Sai: \\(\\sqrt{4 + 9 + 12} = 5\\). c) \\(25 + 1 - 20 + 6 - 12 = 0\\). d) Pháp tuyến \\(\\overrightarrow{IA} = (3;\\,4)\\): \\(3(x - 5) + 4(y - 1) = 0\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho đường tròn \\((C)\\colon (x - 1)^2 + (y - 1)^2 = 10\\) và đường thẳng \\(\\Delta\\colon x + 3y + m = 0\\).",
    "it": [
     [
-     "Khi \\(m = 6\\), \\(\\Delta\\) tiếp xúc với \\((C)\\).",
-     true
+     "Khi \\(m = 0\\), \\(\\Delta\\) tiếp xúc với \\((C)\\).",
+     false
     ],
     [
      "Khi \\(m = 0\\), \\(\\Delta\\) cắt \\((C)\\) tại hai điểm.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "\\(d(I, \\Delta) = \\tfrac{|4 + m|}{\\sqrt{10}}\\). a) \\(\\tfrac{10}{\\sqrt{10}} = \\sqrt{10}\\). b) \\(\\tfrac{4}{\\sqrt{10}} < \\sqrt{10}\\). c) \\(|4 + m| = 10\\): \\(m = 6\\) hoặc \\(-14\\). d) \\(1 + 3 - 4 = 0\\). Khi \\(m = -4\\) đường thẳng qua tâm nên dây là đường kính, dài \\(2\\sqrt{10}\\)."
+   "sol": "\\(d(I, \\Delta) = \\tfrac{|4 + m|}{\\sqrt{10}}\\). a) Sai: \\(\\tfrac{10}{\\sqrt{10}} = \\sqrt{10}\\). b) \\(\\tfrac{4}{\\sqrt{10}} < \\sqrt{10}\\). c) \\(|4 + m| = 10\\): \\(m = 6\\) hoặc \\(-14\\). d) \\(1 + 3 - 4 = 0\\). Khi \\(m = -4\\) đường thẳng qua tâm nên dây là đường kính, dài \\(2\\sqrt{10}\\)."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Một ngọn hải đăng đặt tại \\(H(0;\\,0)\\) chiếu sáng trong phạm vi bán kính 20 km. Một con tàu đi theo đường thẳng \\(\\Delta\\colon 3x + 4y - 75 = 0\\) (đơn vị km).",
    "it": [
     [
-     "Vùng sáng được biểu diễn bởi hình tròn \\(x^2 + y^2 \\le 400\\).",
-     true
+     "Vùng sáng được biểu diễn bởi hình tròn \\(x^2 + y^2 \\le 20\\).",
+     false
     ],
     [
      "Khoảng cách từ hải đăng đến đường đi của tàu là 15 km.",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) \\(\\tfrac{75}{5} = 15\\). c) \\(15 < 20\\) nên có đi qua vùng sáng. d) \\(2\\sqrt{400 - 225} = 2\\sqrt{175} = 10\\sqrt7\\)."
+   "sol": "a) Sai, đúng là: Vùng sáng được biểu diễn bởi hình tròn \\(x^2 + y^2 \\le 400\\). b) \\(\\tfrac{75}{5} = 15\\). c) \\(15 < 20\\) nên có đi qua vùng sáng. d) \\(2\\sqrt{400 - 225} = 2\\sqrt{175} = 10\\sqrt7\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tâm đường tròn ngoại tiếp tam giác nằm trên đường thẳng \\(x = 1\\).",
-     true
+     "Tâm đường tròn ngoại tiếp tam giác nằm trên trục hoành.",
+     false
     ],
     [
-     "Tâm đường tròn ngoại tiếp là \\(I\\left(1;\\,\\tfrac32\\right)\\).",
-     true
+     "Tâm đường tròn ngoại tiếp là \\(I(1;\\,2)\\).",
+     false
     ],
     [
      "Bán kính đường tròn ngoại tiếp bằng 2.",
      false
     ]
    ],
-   "sol": "c) \\(I(1;\\,b)\\): \\(IA^2 = IC^2\\): \\(4 + b^2 = (4 - b)^2\\), \\(b = \\tfrac32\\). d) \\(R = \\sqrt{4 + \\tfrac94} = \\tfrac52\\)."
+   "sol": "b) Sai, đúng là: Tâm đường tròn ngoại tiếp tam giác nằm trên đường thẳng \\(x = 1\\). c) Sai: \\(I(1;\\,b)\\): \\(IA^2 = IC^2\\): \\(4 + b^2 = (4 - b)^2\\), \\(b = \\tfrac32\\). d) \\(R = \\sqrt{4 + \\tfrac94} = \\tfrac52\\)."
   }
  ],
  "p3": [

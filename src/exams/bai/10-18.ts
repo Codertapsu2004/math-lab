@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho phương trình \\(\\sqrt{x^2 - 5x + 7} = \\sqrt{2x - 3}\\).",
    "it": [
     [
-     "Điều kiện chung là \\(x \\ge \\tfrac32\\).",
-     true
+     "Điều kiện chung là \\(x \\ge \\tfrac23\\).",
+     false
     ],
     [
      "Bình phương hai vế được \\(x^2 - 7x + 10 = 0\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "a) \\(x^2 - 5x + 7 > 0\\) luôn đúng, chỉ cần \\(2x - 3 \\ge 0\\). d) Tích bằng 10."
+   "sol": "a) Sai: \\(x^2 - 5x + 7 > 0\\) luôn đúng, chỉ cần \\(2x - 3 \\ge 0\\). d) Tích bằng 10."
   },
   {
    "lv": [
@@ -196,8 +196,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Bình phương được \\(x^2 - 5x = 0\\).",
-     true
+     "Bình phương được \\(x^2 - 3x = 0\\).",
+     false
     ],
     [
      "Phương trình có hai nghiệm \\(x = 0\\) và \\(x = 5\\).",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) \\(x + 4 = x^2 - 4x + 4\\). c) \\(x = 0\\) không thỏa \\(x \\ge 2\\). d) \\(x = 5\\)."
+   "sol": "b) Sai: \\(x + 4 = x^2 - 4x + 4\\). c) \\(x = 0\\) không thỏa \\(x \\ge 2\\). d) \\(x = 5\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Hai địa điểm \\(A, B\\) cách nhau 6 km trên một bờ biển thẳng. Một hòn đảo \\(C\\) cách bờ 3 km, hình chiếu của \\(C\\) lên bờ là \\(A\\). Một người đi xe từ \\(B\\) dọc bờ đến điểm \\(M\\) (giữa \\(A\\) và \\(B\\), \\(AM = x\\) km), rồi đi thuyền thẳng từ \\(M\\) ra \\(C\\).",
    "it": [
     [
-     "Quãng đường đi thuyền là \\(\\sqrt{x^2 + 9}\\) km.",
-     true
+     "Quãng đường đi thuyền là \\(\\sqrt{x^2 + 3}\\) km.",
+     false
     ],
     [
      "Quãng đường đi xe là \\(6 - x\\) km.",
      true
     ],
     [
-     "Nếu quãng đường đi thuyền bằng quãng đường đi xe thì \\(x = 2{,}25\\).",
-     true
+     "Nếu quãng đường đi thuyền bằng quãng đường đi xe thì \\(x = 3\\).",
+     false
     ],
     [
-     "Khi \\(x = 4\\) thì quãng đường đi thuyền là 4 km.",
-     false
+     "Khi \\(x = 4\\) thì quãng đường đi thuyền là 5 km.",
+     true
     ]
    ],
-   "sol": "c) \\(\\sqrt{x^2 + 9} = 6 - x \\Leftrightarrow x^2 + 9 = 36 - 12x + x^2 \\Leftrightarrow x = 2{,}25\\). d) \\(\\sqrt{16 + 9} = 5\\)."
+   "sol": "a) Sai, đúng là: Quãng đường đi thuyền là \\(\\sqrt{x^2 + 9}\\) km. c) Sai: \\(\\sqrt{x^2 + 9} = 6 - x \\Leftrightarrow x^2 + 9 = 36 - 12x + x^2 \\Leftrightarrow x = 2{,}25\\). d) \\(\\sqrt{16 + 9} = 5\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phương trình tương đương với \\(x \\ge -1\\) và \\(4x = m - 1\\).",
-     true
+     "Phương trình tương đương với \\(x \\ge -1\\) và \\(4x = m + 1\\).",
+     false
     ],
     [
-     "Phương trình có nghiệm khi và chỉ khi \\(m \\ge -3\\).",
-     true
+     "Phương trình có nghiệm khi và chỉ khi \\(m \\ge 1\\).",
+     false
     ],
     [
      "Khi \\(m = 9\\), nghiệm của phương trình là \\(x = 3\\).",
      false
     ]
    ],
-   "sol": "b) Bình phương: \\(x^2 - 2x + m = x^2 + 2x + 1\\). c) \\(x = \\tfrac{m - 1}{4} \\ge -1\\). d) \\(x = 2\\)."
+   "sol": "b) Sai: Bình phương: \\(x^2 - 2x + m = x^2 + 2x + 1\\). c) Sai: \\(x = \\tfrac{m - 1}{4} \\ge -1\\). d) \\(x = 2\\)."
   }
  ],
  "p3": [

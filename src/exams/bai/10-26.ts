@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất hai mặt có số chấm bằng nhau là \\(\\tfrac16\\).",
-     true
+     "Xác suất hai mặt có số chấm bằng nhau là \\(\\tfrac{1}{36}\\).",
+     false
     ],
     [
      "Xác suất tổng số chấm lớn hơn 10 là \\(\\tfrac{1}{12}\\).",
      true
     ],
     [
-     "Xác suất tích số chấm là số chẵn là \\(\\tfrac12\\).",
-     false
+     "Xác suất tích số chấm là số chẵn là \\(\\tfrac34\\).",
+     true
     ]
    ],
-   "sol": "c) Tổng 11 hoặc 12: 3 kết quả. d) Tích lẻ khi cả hai lẻ: \\(\\tfrac{9}{36}\\), nên tích chẵn có xác suất \\(\\tfrac34\\)."
+   "sol": "b) Sai, đúng là: Xác suất hai mặt có số chấm bằng nhau là \\(\\tfrac16\\). c) Tổng 11 hoặc 12: 3 kết quả. d) Tích lẻ khi cả hai lẻ: \\(\\tfrac{9}{36}\\), nên tích chẵn có xác suất \\(\\tfrac34\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất lấy được 3 viên đủ ba màu là \\(\\tfrac{24}{91}\\).",
-     true
+     "Xác suất lấy được 3 viên đủ ba màu là \\(\\tfrac{8}{91}\\).",
+     false
     ],
     [
      "Xác suất không lấy được viên đỏ nào là \\(\\tfrac{11}{91}\\).",
      false
     ]
    ],
-   "sol": "b) \\(4 + 10 + 20 = 34\\). c) \\(\\tfrac{4 \\cdot 5 \\cdot 6}{455} = \\tfrac{120}{455}\\). d) \\(\\tfrac{C_{11}^3}{455} = \\tfrac{165}{455} = \\tfrac{33}{91}\\)."
+   "sol": "b) \\(4 + 10 + 20 = 34\\). c) Sai: \\(\\tfrac{4 \\cdot 5 \\cdot 6}{455} = \\tfrac{120}{455}\\). d) \\(\\tfrac{C_{11}^3}{455} = \\tfrac{165}{455} = \\tfrac{33}{91}\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Một lớp có 25 học sinh, trong đó 15 bạn thích Toán, 12 bạn thích Văn, 5 bạn thích cả hai môn. Chọn ngẫu nhiên một bạn.",
    "it": [
     [
-     "Xác suất chọn được bạn thích Toán là \\(0{,}6\\).",
-     true
+     "Xác suất chọn được bạn thích Toán là \\(0{,}5\\).",
+     false
     ],
     [
-     "Xác suất chọn được bạn thích ít nhất một môn là \\(0{,}88\\).",
-     true
+     "Xác suất chọn được bạn thích ít nhất một môn là \\(0{,}72\\).",
+     false
     ],
     [
      "Xác suất chọn được bạn không thích môn nào là \\(0{,}12\\).",
      true
     ],
     [
-     "Xác suất chọn được bạn chỉ thích Văn là \\(0{,}48\\).",
-     false
+     "Xác suất chọn được bạn chỉ thích Văn là \\(0{,}28\\).",
+     true
     ]
    ],
-   "sol": "b) \\(\\tfrac{15 + 12 - 5}{25} = \\tfrac{22}{25}\\). d) \\(\\tfrac{12 - 5}{25} = 0{,}28\\)."
+   "sol": "a) Sai, đúng là: Xác suất chọn được bạn thích Toán là \\(0{,}6\\). b) Sai: \\(\\tfrac{15 + 12 - 5}{25} = \\tfrac{22}{25}\\). d) \\(\\tfrac{12 - 5}{25} = 0{,}28\\)."
   },
   {
    "lv": [

@@ -170,8 +170,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hai tiêu điểm là \\((-3;\\,0)\\) và \\((3;\\,0)\\).",
-     true
+     "Hai tiêu điểm là \\((-\\sqrt{23};\\,0)\\) và \\((\\sqrt{23};\\,0)\\).",
+     false
     ],
     [
      "Điểm \\(A(4;\\,0)\\) thuộc \\((E)\\).",
@@ -182,7 +182,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(c^2 = 16 - 7 = 9\\). d) \\(2b = 2\\sqrt7\\)."
+   "sol": "b) Sai: \\(c^2 = 16 - 7 = 9\\). d) \\(2b = 2\\sqrt7\\)."
   },
   {
    "lv": [
@@ -194,8 +194,8 @@ const E: ExamDef = {
    "q": "Cho parabol \\((P)\\colon y^2 = 6x\\).",
    "it": [
     [
-     "Tiêu điểm là \\(F\\left(\\tfrac32;\\,0\\right)\\).",
-     true
+     "Tiêu điểm là \\(F(3;\\,0)\\).",
+     false
     ],
     [
      "Đường chuẩn là \\(x = -\\tfrac32\\).",
@@ -206,11 +206,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Khoảng cách từ \\(M(6;\\,6)\\) đến tiêu điểm bằng 6.",
-     false
+     "Khoảng cách từ \\(M(6;\\,6)\\) đến tiêu điểm bằng 7,5.",
+     true
     ]
    ],
-   "sol": "c) \\(36 = 36\\). d) \\(MF = 6 + \\tfrac32 = 7{,}5\\)."
+   "sol": "a) Sai, đúng là: Tiêu điểm là \\(F\\left(\\tfrac32;\\,0\\right)\\). c) \\(36 = 36\\). d) \\(MF = 6 + \\tfrac32 = 7{,}5\\)."
   },
   {
    "lv": [
@@ -230,15 +230,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Khoảng cách từ tâm elip đến Mặt Trời \\(c \\approx 17{,}2\\) AU.",
-     true
+     "Khoảng cách từ tâm elip đến Mặt Trời \\(c \\approx 18{,}4\\) AU.",
+     false
     ],
     [
-     "Tâm sai \\(e = \\tfrac ca\\) của quỹ đạo nhỏ hơn 0,5.",
-     false
+     "Tâm sai \\(e = \\tfrac ca\\) của quỹ đạo lớn hơn 0,9.",
+     true
     ]
    ],
-   "sol": "\\(a - c = 0{,}6\\), \\(a + c = 35\\): \\(a = 17{,}8\\), \\(c = 17{,}2\\). d) \\(e \\approx 0{,}97\\)."
+   "sol": "\\(a - c = 0{,}6\\), \\(a + c = 35\\): \\(a = 17{,}8\\), \\(c = 17{,}2\\). c) Sai, đúng là: Khoảng cách từ tâm elip đến Mặt Trời \\(c \\approx 17{,}2\\) AU. d) \\(e \\approx 0{,}97\\)."
   },
   {
    "lv": [
@@ -250,23 +250,23 @@ const E: ExamDef = {
    "q": "Cho hypebol \\((H)\\colon \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1\\).",
    "it": [
     [
-     "Hai đỉnh của \\((H)\\) là \\((-3;\\,0)\\) và \\((3;\\,0)\\).",
-     true
+     "Hai đỉnh của \\((H)\\) là \\((0;\\,-4)\\) và \\((0;\\,4)\\).",
+     false
     ],
     [
      "Tiêu cự bằng 10.",
      true
     ],
     [
-     "Với \\(M\\) thuộc \\((H)\\): \\(|MF_1 - MF_2| = 6\\).",
-     true
+     "Với \\(M\\) thuộc \\((H)\\): \\(|MF_1 - MF_2| = 10\\).",
+     false
     ],
     [
      "Điểm \\(M(5;\\,4)\\) thuộc \\((H)\\).",
      false
     ]
    ],
-   "sol": "b) \\(c = 5\\). c) \\(2a = 6\\). d) \\(\\tfrac{25}{9} - 1 = \\tfrac{16}{9} \\ne 1\\)."
+   "sol": "a) Sai, đúng là: Hai đỉnh của \\((H)\\) là \\((-3;\\,0)\\) và \\((3;\\,0)\\). b) \\(c = 5\\). c) Sai: \\(2a = 6\\). d) \\(\\tfrac{25}{9} - 1 = \\tfrac{16}{9} \\ne 1\\)."
   }
  ],
  "p3": [

@@ -197,8 +197,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Parabol đi qua các điểm \\((5;\\,0)\\) và \\((4;\\,3{,}6)\\).",
-     true
+     "Parabol đi qua các điểm \\((5;\\,0)\\) và \\((1;\\,3{,}6)\\).",
+     false
     ],
     [
      "Cổng cao 10 m.",
@@ -209,7 +209,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "Từ \\(25a + c = 0\\), \\(16a + c = 3{,}6\\): \\(a = -0{,}4\\), \\(c = 10\\). d) Tại \\(x = 3\\): \\(y = 10 - 0{,}4 \\cdot 9 = 6{,}4\\), không phải 6,6."
+   "sol": "Từ \\(25a + c = 0\\), \\(16a + c = 3{,}6\\): \\(a = -0{,}4\\), \\(c = 10\\). b) Sai, đúng là: Parabol đi qua các điểm \\((5;\\,0)\\) và \\((4;\\,3{,}6)\\). d) Tại \\(x = 3\\): \\(y = 10 - 0{,}4 \\cdot 9 = 6{,}4\\), không phải 6,6."
   },
   {
    "lv": [
@@ -221,8 +221,8 @@ const E: ExamDef = {
    "q": "Cho parabol \\((P)\\colon y = x^2 - 2mx + m^2 - 1\\), \\(m\\) là tham số.",
    "it": [
     [
-     "Đỉnh của \\((P)\\) là \\(I(m;\\,-1)\\).",
-     true
+     "Đỉnh của \\((P)\\) là \\(I(-m;\\,-1)\\).",
+     false
     ],
     [
      "\\((P)\\) luôn cắt trục hoành tại hai điểm phân biệt.",
@@ -237,7 +237,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(y = (x - m)^2 - 1 = 0\\) cho \\(x = m \\pm 1\\). c) Luôn cách nhau 2. d) \\(m^2 - 1 = 0\\) có hai giá trị \\(m = \\pm 1\\)."
+   "sol": "a) Sai, đúng là: Đỉnh của \\((P)\\) là \\(I(m;\\,-1)\\). b) \\(y = (x - m)^2 - 1 = 0\\) cho \\(x = m \\pm 1\\). c) Luôn cách nhau 2. d) \\(m^2 - 1 = 0\\) có hai giá trị \\(m = \\pm 1\\)."
   },
   {
    "lv": [
@@ -249,8 +249,8 @@ const E: ExamDef = {
    "q": "Tiền lãi (triệu đồng) khi một xưởng sản xuất \\(x\\) sản phẩm (\\(0 \\le x \\le 60\\)) là \\(L(x) = -0{,}05x^2 + 4x - 30\\).",
    "it": [
     [
-     "Sản xuất 10 sản phẩm thì lãi 5 triệu đồng.",
-     true
+     "Sản xuất 10 sản phẩm thì lãi 10 triệu đồng.",
+     false
     ],
     [
      "Lãi lớn nhất khi sản xuất 40 sản phẩm.",
@@ -261,11 +261,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xưởng có lãi (\\(L > 0\\)) khi và chỉ khi \\(x > 8\\).",
-     false
+     "Xưởng có lãi (\\(L > 0\\)) khi và chỉ khi \\(40 - 10\\sqrt{10} < x \\le 60\\).",
+     true
     ]
    ],
-   "sol": "a) \\(-5 + 40 - 30 = 5\\). b) \\(x = \\tfrac{4}{0{,}1} = 40\\). c) \\(L(40) = -80 + 160 - 30 = 50\\). d) \\(L > 0 \\Leftrightarrow x^2 - 80x + 600 < 0 \\Leftrightarrow 40 - 10\\sqrt{10} < x < 40 + 10\\sqrt{10}\\), tức khoảng \\(8{,}4 < x < 71{,}6\\); với \\(x\\) nguyên thì từ 9 trở lên, nhưng \\(x = 8{,}2\\) chẳng hạn không lãi."
+   "sol": "a) Sai: \\(-5 + 40 - 30 = 5\\). b) \\(x = \\tfrac{4}{0{,}1} = 40\\). c) \\(L(40) = -80 + 160 - 30 = 50\\). d) \\(L > 0 \\Leftrightarrow x^2 - 80x + 600 < 0 \\Leftrightarrow 40 - 10\\sqrt{10} < x < 40 + 10\\sqrt{10}\\), tức khoảng \\(8{,}4 < x < 71{,}6\\); với \\(x\\) nguyên thì từ 9 trở lên, nhưng \\(x = 8{,}2\\) chẳng hạn không lãi."
   }
  ],
  "p3": [

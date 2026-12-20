@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(|\\vec a| = |\\vec b| = 5\\).",
-     true
+     "\\(|\\vec a| = |\\vec b| = 7\\).",
+     false
     ],
     [
-     "\\(|\\vec a + \\vec b| = 10\\).",
-     false
+     "\\(|\\vec a + \\vec b| = 5\\sqrt2\\).",
+     true
     ],
     [
      "\\((\\vec a + \\vec b) \\perp (\\vec a - \\vec b)\\).",
      true
     ]
    ],
-   "sol": "c) \\(|\\vec a + \\vec b|^2 = 25 + 25 + 0 = 50\\). d) \\((\\vec a + \\vec b)\\cdot(\\vec a - \\vec b) = |\\vec a|^2 - |\\vec b|^2 = 0\\)."
+   "sol": "b) Sai: = |\\vec a|^2 - |\\vec b|^2 = 0\\). c) \\(|\\vec a + \\vec b|^2 = 25 + 25 + 0 = 50\\). d) \\((\\vec a + \\vec b)\\cdot(\\vec a - \\vec"
   },
   {
    "lv": [
@@ -204,11 +204,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Gọi \\(D\\) là chân đường phân giác trong góc \\(A\\); khi đó \\(AD = 2{,}4\\).",
-     true
+     "Gọi \\(D\\) là chân đường phân giác trong góc \\(A\\); khi đó \\(AD = 4{,}8\\).",
+     false
     ]
    ],
-   "sol": "b) \\(BC^2 = 16 + 36 + 24 = 76\\). c) \\(\\overrightarrow{AB}\\cdot\\overrightarrow{BC} = \\overrightarrow{AB}\\cdot(\\overrightarrow{AC} - \\overrightarrow{AB}) = -12 - 16 = -28\\). d) \\(\\overrightarrow{AD} = \\tfrac{6\\overrightarrow{AB} + 4\\overrightarrow{AC}}{10}\\), \\(AD^2 = \\tfrac{36 \\cdot 16 + 16 \\cdot 36 + 48 \\cdot (-12)}{100} = 5{,}76\\)."
+   "sol": "b) \\(BC^2 = 16 + 36 + 24 = 76\\). c) \\(\\overrightarrow{AB}\\cdot\\overrightarrow{BC} = \\overrightarrow{AB}\\cdot(\\overrightarrow{AC} - \\overrightarrow{AB}) = -12 - 16 = -28\\). d) Sai: \\(\\overrightarrow{AD} = \\tfrac{6\\overrightarrow{AB} + 4\\overrightarrow{AC}}{10}\\), \\(AD^2 = \\tfrac{36 \\cdot 16 + 16 \\cdot 36 + 48 \\cdot (-12)}{100} = 5{,}76\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho \\(A(1;\\,2)\\), \\(B(-2;\\,6)\\), \\(C(9;\\,8)\\).",
    "it": [
     [
-     "\\(\\overrightarrow{AB} = (-3;\\,4)\\).",
-     true
-    ],
-    [
-     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0\\).",
-     true
-    ],
-    [
-     "Tam giác \\(ABC\\) vuông cân tại \\(A\\).",
+     "\\(\\overrightarrow{AB} = (3;\\,-4)\\).",
      false
+    ],
+    [
+     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 48\\).",
+     false
+    ],
+    [
+     "Tam giác \\(ABC\\) vuông tại \\(A\\) nhưng không cân.",
+     true
     ],
     [
      "Diện tích tam giác \\(ABC\\) bằng 25.",
      true
     ]
    ],
-   "sol": "\\(\\overrightarrow{AC} = (8;\\,6)\\). b) \\(-24 + 24 = 0\\). c) \\(AB = 5\\), \\(AC = 10\\), không cân. d) \\(\\tfrac12 \\cdot 5 \\cdot 10 = 25\\)."
+   "sol": "\\(\\overrightarrow{AC} = (8;\\,6)\\). a) Sai, đúng là: \\(\\overrightarrow{AB} = (-3;\\,4)\\). b) Sai: \\(-24 + 24 = 0\\). c) \\(AB = 5\\), \\(AC = 10\\), không cân. d) \\(\\tfrac12 \\cdot 5 \\cdot 10 = 25\\)."
   },
   {
    "lv": [
