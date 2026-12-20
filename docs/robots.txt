@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codertapsu2004.github.io/math-lab/sitemap.xml

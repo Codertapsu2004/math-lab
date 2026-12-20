@@ -70,7 +70,7 @@ export default function App() {
     <>
       <Head k={r.k === 'lesson' && r.lab ? 'lab' : r.k} />
       <main>{page}</main>
-      <footer className="foot"><div className="wrap">Math Lab · Toán THPT theo SGK Kết nối tri thức với cuộc sống. Bản xem trước, đang xây dựng.</div></footer>
+      <footer className="foot"><div className="wrap">Math Lab · Toán THPT theo SGK Kết nối tri thức với cuộc sống. © 2026 Math Lab, bảo lưu mọi quyền.</div></footer>
     </>
   );
 }
