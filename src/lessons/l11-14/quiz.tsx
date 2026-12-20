@@ -1,9 +1,10 @@
 import { Quiz, type Q } from '../../ui/Quiz';
+const r = String.raw;
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
 export const RAW: Q[] = [
-  { q: 'Phép chiếu song song không giữ', opts: ['\\text{độ dài đoạn thẳng}', '\\text{tính thẳng hàng}', '\\text{tính song song}', '\\text{tỉ số trên một đường thẳng}'], ans: 0, sol: '\\text{Độ dài có thể thay đổi.}' },
-  { q: 'Hình biểu diễn của hình vuông là', opts: ['\\text{hình bình hành}', '\\text{hình thang}', '\\text{tam giác}', '\\text{hình tròn}'], ans: 0, sol: '\\text{Giữ hai cặp cạnh song song.}' },
-  { q: 'Hình biểu diễn của đường tròn là', opts: ['\\text{elip}', '\\text{hình tròn bất kì}', '\\text{parabol}', '\\text{hình vuông}'], ans: 0, sol: '\\text{Đường tròn chiếu thành elip.}' },
+  { lv: 'VD', q: r`Điểm \(C\) thuộc đoạn \(AB\) với \(AC = 3CB\). Qua phép chiếu song song, \(A, B, C\) có ảnh \(A', B', C'\) với \(A'B' = 12\). Độ dài \(A'C'\) là`, opts: ['9', '4', '3', '8'], ans: 0, sol: r`\text{Phép chiếu song song giữ tỉ số: } A'C' = \tfrac34 \cdot 12.` },
+  { lv: 'VD', q: r`Tam giác \(ABC\) có trọng tâm \(G\), \(M\) là trung điểm \(BC\). Qua phép chiếu song song lên một mặt phẳng, tỉ số \(\dfrac{A'G'}{G'M'}\) bằng`, opts: ['2', r`\tfrac12`, '3', '1'], ans: 0, sol: r`AG = 2GM \text{ và tỉ số trên một đường thẳng được giữ nguyên.}` },
+  { lv: 'VDC', q: r`Hình thang \(ABCD\) có \(AB \parallel CD\) và \(AB = 3CD\). Hình chiếu song song của nó là hình thang \(A'B'C'D'\) với \(A'B' = 12\). Độ dài \(C'D'\) là`, opts: ['4', '12', '36', '6'], ans: 0, sol: r`\text{Hai đoạn song song có ảnh song song và giữ tỉ số độ dài: } C'D' = \tfrac{12}{3}.` },
   { q: 'Hình chiếu song song của trung điểm đoạn \\(AB\\) là', opts: ['\\text{trung điểm của } A\'B\'', 'A\'', 'B\'', '\\text{điểm bất kì trên } A\'B\''], ans: 0, sol: '\\text{Giữ tỉ số } 1:1.' },
   { q: '\\(AM : MB = 2 : 3\\), \\(A\'B\' = 10\\). Khi đó \\(A\'M\'\\) bằng', opts: ['4', '6', '5', '2'], ans: 0, sol: '\\tfrac25\\cdot 10 = 4.' },
   { q: 'Đoạn \\(AB\\parallel CD\\), \\(AB = 2CD\\). Hình chiếu thỏa mãn', opts: ['A\'B\' = 2C\'D\'', 'A\'B\' = C\'D\'', 'C\'D\' = 2A\'B\'', '\\text{không xác định}'], ans: 0, sol: '\\text{Giữ tỉ số hai đoạn song song.}' },
