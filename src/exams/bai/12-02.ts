@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giá trị lớn nhất bằng 0.",
-     true
+     "Giá trị lớn nhất bằng 4.",
+     false
     ],
     [
      "Giá trị nhỏ nhất bằng \\(-4\\).",
      true
     ],
     [
-     "Giá trị nhỏ nhất chỉ đạt tại \\(x = 2\\).",
-     false
+     "Giá trị nhỏ nhất đạt tại hai điểm \\(x = -1\\) và \\(x = 2\\).",
+     true
     ]
    ],
-   "sol": "\\(f(-1) = -4\\), \\(f(0) = 0\\), \\(f(2) = -4\\), \\(f(3) = 0\\). d) Cũng đạt tại \\(x = -1\\)."
+   "sol": "\\(f(-1) = -4\\), \\(f(0) = 0\\), \\(f(2) = -4\\), \\(f(3) = 0\\). b) Sai, đúng là: Giá trị lớn nhất bằng 0. d) Cũng đạt tại \\(x = -1\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giá trị lớn nhất đạt tại \\(x = 3\\).",
-     true
+     "Giá trị lớn nhất đạt tại \\(x = \\dfrac{1}{2}\\).",
+     false
     ],
     [
      "Giá trị lớn nhất bằng \\(\\dfrac{5}{2}\\).",
      false
     ]
    ],
-   "sol": "\\(y\\left(\\dfrac{1}{2}\\right) = \\dfrac{5}{2}\\), \\(y(1) = 2\\), \\(y(3) = \\dfrac{10}{3}\\)."
+   "sol": "\\(y\\left(\\dfrac{1}{2}\\right) = \\dfrac{5}{2}\\), \\(y(1) = 2\\), \\(y(3) = \\dfrac{10}{3}\\). c) Sai, đúng là: Giá trị lớn nhất đạt tại \\(x = 3\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Xét hàm số \\(y = 2\\sin x + 1\\).",
    "it": [
     [
-     "Giá trị lớn nhất bằng 3.",
-     true
+     "Giá trị lớn nhất bằng 2.",
+     false
     ],
     [
-     "Giá trị nhỏ nhất bằng \\(-1\\).",
-     true
+     "Giá trị nhỏ nhất bằng \\(-3\\).",
+     false
     ],
     [
      "Giá trị lớn nhất đạt tại \\(x = \\dfrac{\\pi}{2}\\).",
      true
     ],
     [
-     "Trên đoạn \\(\\left[0; \\dfrac{\\pi}{2}\\right]\\), giá trị nhỏ nhất bằng 0.",
-     false
+     "Trên đoạn \\(\\left[0; \\dfrac{\\pi}{2}\\right]\\), giá trị nhỏ nhất bằng 1.",
+     true
     ]
    ],
-   "sol": "d) Trên đoạn đó \\(\\sin x \\ge 0\\), giá trị nhỏ nhất bằng 1."
+   "sol": "a) Sai, đúng là: Giá trị lớn nhất bằng 3. b) Sai, đúng là: Giá trị nhỏ nhất bằng \\(-1\\). d) Trên đoạn đó \\(\\sin x \\ge 0\\), giá trị nhỏ nhất bằng 1."
   },
   {
    "lv": [

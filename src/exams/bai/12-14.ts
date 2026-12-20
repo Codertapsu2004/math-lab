@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Điểm \\(A(1; 1; 1)\\) thuộc \\((P)\\).",
-     true
+     "Điểm \\(A(1; 1; 0)\\) thuộc \\((P)\\).",
+     false
     ],
     [
      "Khoảng cách từ \\(O\\) đến \\((P)\\) bằng 1.",
      true
     ],
     [
-     "Điểm \\(M(0; 0; 1)\\) thuộc \\((P)\\).",
-     false
+     "Điểm \\(M(0; 0; 1)\\) không thuộc \\((P)\\).",
+     true
     ]
    ],
-   "sol": "c) \\(\\dfrac{3}{3}\\). d) \\(2 - 3 \\ne 0\\)."
+   "sol": "b) Sai, đúng là: Điểm \\(A(1; 1; 1)\\) thuộc \\((P)\\). c) \\(\\dfrac{3}{3}\\). d) \\(2 - 3 \\ne 0\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Thể tích khối tứ diện \\(OABC\\) bằng 1.",
-     true
+     "Thể tích khối tứ diện \\(OABC\\) bằng 6.",
+     false
     ],
     [
      "Diện tích tam giác \\(ABC\\) bằng 7.",
      false
     ]
    ],
-   "sol": "d) \\(S = \\dfrac{3V}{d(O, (ABC))} = \\dfrac{3}{6/7} = 3{,}5\\)."
+   "sol": "c) Sai, đúng là: Thể tích khối tứ diện \\(OABC\\) bằng 1. d) \\(S = \\dfrac{3V}{d(O, (ABC))} = \\dfrac{3}{6/7} = 3{,}5\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho \\(A(1; 0; 2)\\), \\(B(3; 2; 0)\\) và \\((\\alpha)\\) là mặt phẳng trung trực của \\(AB\\).",
    "it": [
     [
-     "\\((\\alpha)\\) đi qua điểm \\((2; 1; 1)\\).",
-     true
+     "\\((\\alpha)\\) đi qua điểm \\((1; 0; 2)\\).",
+     false
     ],
     [
-     "\\((\\alpha)\\) có vectơ pháp tuyến \\((1; 1; -1)\\).",
-     true
+     "\\((\\alpha)\\) có vectơ pháp tuyến \\((1; 1; 1)\\).",
+     false
     ],
     [
      "Phương trình \\((\\alpha)\\) là \\(x + y - z - 2 = 0\\).",
      true
     ],
     [
-     "Gốc \\(O\\) thuộc \\((\\alpha)\\).",
-     false
+     "Gốc \\(O\\) không thuộc \\((\\alpha)\\).",
+     true
     ]
    ],
-   "sol": "d) \\(0 + 0 - 0 - 2 \\ne 0\\)."
+   "sol": "a) Sai, đúng là: \\((\\alpha)\\) đi qua điểm \\((2; 1; 1)\\). b) Sai, đúng là: \\((\\alpha)\\) có vectơ pháp tuyến \\((1; 1; -1)\\). d) \\(0 + 0 - 0 - 2 \\ne 0\\)."
   },
   {
    "lv": [

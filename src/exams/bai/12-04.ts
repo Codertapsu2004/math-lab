@@ -172,8 +172,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giá trị cực tiểu của hàm số là \\(-1\\).",
-     true
+     "Giá trị cực tiểu của hàm số là \\(3\\).",
+     false
     ],
     [
      "Đồ thị cắt trục tung tại \\((0; 1)\\).",
@@ -184,7 +184,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) Trên \\((-1; 1)\\) hàm số nghịch biến.",
+   "sol": "b) Sai, đúng là: Giá trị cực tiểu của hàm số là \\(-1\\). d) Trên \\((-1; 1)\\) hàm số nghịch biến.",
    "fig": "b12-bac3"
   },
   {
@@ -197,8 +197,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\dfrac{x - 1}{x + 1}\\).",
    "it": [
     [
-     "Đồ thị có tiệm cận đứng \\(x = -1\\).",
-     true
+     "Đồ thị có tiệm cận đứng \\(x = 1\\).",
+     false
     ],
     [
      "Đồ thị có tiệm cận ngang \\(y = 1\\).",
@@ -209,11 +209,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Đồ thị cắt trục hoành tại \\((-1; 0)\\).",
-     false
+     "Đồ thị cắt trục hoành tại \\((1; 0)\\).",
+     true
     ]
    ],
-   "sol": "c) \\(y^{\\prime} = \\dfrac{2}{(x + 1)^2}\\). d) Cắt tại \\((1; 0)\\)."
+   "sol": "a) Sai, đúng là: Đồ thị có tiệm cận đứng \\(x = -1\\). c) \\(y^{\\prime} = \\dfrac{2}{(x + 1)^2}\\). d) Cắt tại \\((1; 0)\\)."
   },
   {
    "lv": [
@@ -233,15 +233,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Đồ thị nhận trục tung làm trục đối xứng.",
-     true
+     "Đồ thị nhận gốc tọa độ làm tâm đối xứng.",
+     false
     ],
     [
-     "Phương trình \\(-x^4 + 2x^2 + 1 = 1\\) có đúng 2 nghiệm.",
-     false
+     "Phương trình \\(-x^4 + 2x^2 + 1 = 1\\) có đúng 3 nghiệm.",
+     true
     ]
    ],
-   "sol": "d) \\(x^2(2 - x^2) = 0\\) có ba nghiệm \\(0, \\pm\\sqrt 2\\)."
+   "sol": "c) Sai, đúng là: Đồ thị nhận trục tung làm trục đối xứng. d) \\(x^2(2 - x^2) = 0\\) có ba nghiệm \\(0, \\pm\\sqrt 2\\)."
   },
   {
    "lv": [
@@ -253,23 +253,23 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = x^3 - 3x^2 + 2\\).",
    "it": [
     [
-     "\\(y^{\\prime\\prime} = 6x - 6\\).",
-     true
+     "\\(y^{\\prime\\prime} = 6x - 3\\).",
+     false
     ],
     [
      "Đồ thị có tâm đối xứng \\(I(1; 0)\\).",
      true
     ],
     [
-     "Đồ thị cắt trục hoành tại ba điểm phân biệt.",
-     true
+     "Đồ thị cắt trục hoành tại đúng hai điểm.",
+     false
     ],
     [
      "Phương trình \\(x^3 - 3x^2 + 2 = m\\) có ba nghiệm phân biệt khi \\(-2 < m < 3\\).",
      false
     ]
    ],
-   "sol": "c) Nghiệm \\(1\\) và \\(1 \\pm \\sqrt 3\\). d) Giá trị cực đại 2, cực tiểu \\(-2\\): cần \\(-2 < m < 2\\)."
+   "sol": "a) Sai, đúng là: \\(y^{\\prime\\prime} = 6x - 6\\). c) Sai: Nghiệm \\(1\\) và \\(1 \\pm \\sqrt 3\\). d) Giá trị cực đại 2, cực tiểu \\(-2\\): cần \\(-2 < m < 2\\)."
   }
  ],
  "p3": [

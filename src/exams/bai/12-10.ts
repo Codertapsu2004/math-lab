@@ -280,8 +280,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phương sai bằng 93,75.",
-     true
+     "Phương sai bằng 506,25.",
+     false
     ],
     [
      "Độ lệch chuẩn xấp xỉ 9,68.",
@@ -292,7 +292,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) 9,68 là độ lệch chuẩn.",
+   "sol": "b) Sai, đúng là: Phương sai bằng 93,75. d) 9,68 là độ lệch chuẩn.",
    "tab": [
     [
      "Nhóm",
@@ -320,8 +320,8 @@ const E: ExamDef = {
    "q": "Xét các tính chất của phương sai và độ lệch chuẩn.",
    "it": [
     [
-     "Phương sai luôn không âm.",
-     true
+     "Phương sai có thể nhận giá trị âm.",
+     false
     ],
     [
      "Độ lệch chuẩn bằng 0 khi mọi giá trị của mẫu bằng nhau.",
@@ -332,11 +332,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Nhân mọi giá trị với 3 thì phương sai gấp 3 lần.",
-     false
+     "Nhân mọi giá trị với 3 thì phương sai gấp 9 lần.",
+     true
     ]
    ],
-   "sol": "d) Phương sai gấp 9 lần."
+   "sol": "a) Sai, đúng là: Phương sai luôn không âm. d) Phương sai gấp 9 lần."
   },
   {
    "lv": [
@@ -356,15 +356,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phương sai bằng 1,96.",
-     true
+     "Phương sai bằng 1,4.",
+     false
     ],
     [
-     "Độ lệch chuẩn bằng 1,96.",
-     false
+     "Độ lệch chuẩn bằng 1,4.",
+     true
     ]
    ],
-   "sol": "d) \\(s = 1{,}4\\).",
+   "sol": "c) Sai, đúng là: Phương sai bằng 1,96. d) \\(s = 1{,}4\\).",
    "tab": [
     [
      "Nhóm",
@@ -390,23 +390,23 @@ const E: ExamDef = {
    "q": "Hai giống lúa có cùng năng suất trung bình 6 tấn/ha. Độ lệch chuẩn năng suất của giống A là 0,4 tấn/ha, của giống B là 0,9 tấn/ha.",
    "it": [
     [
-     "Giống A cho năng suất ổn định hơn.",
-     true
+     "Giống B cho năng suất ổn định hơn.",
+     false
     ],
     [
      "Phương sai năng suất giống A là 0,16.",
      true
     ],
     [
-     "Phương sai năng suất giống B là 0,81.",
-     true
+     "Phương sai năng suất giống B là 0,9.",
+     false
     ],
     [
      "Phương sai năng suất giống B nhỏ hơn giống A.",
      false
     ]
    ],
-   "sol": "d) \\(0{,}81 > 0{,}16\\)."
+   "sol": "a) Sai, đúng là: Giống A cho năng suất ổn định hơn. c) Sai, đúng là: Phương sai năng suất giống B là 0,81. d) \\(0{,}81 > 0{,}16\\)."
   }
  ],
  "p3": [

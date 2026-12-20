@@ -176,8 +176,8 @@ const E: ExamDef = {
    "q": "Cho hình hộp \\(ABCD.A'B'C'D'\\) (hình vẽ). ",
    "it": [
     [
-     "\\(\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}\\).",
-     true
+     "\\(\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{CA'}\\).",
+     false
     ],
     [
      "\\(\\overrightarrow{AB} = \\overrightarrow{D'C'}\\).",
@@ -192,7 +192,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}\\).",
+   "sol": "a) Sai, đúng là: \\(\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}\\). d) \\(\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}\\).",
    "fig": "b11-hop"
   },
   {
@@ -209,19 +209,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0\\).",
-     true
-    ],
-    [
-     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1\\).",
-     true
-    ],
-    [
-     "Góc giữa hai vectơ \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{CD}\\) bằng \\(0^\\circ\\).",
+     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 1\\).",
      false
+    ],
+    [
+     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\sqrt 2\\).",
+     false
+    ],
+    [
+     "Góc giữa hai vectơ \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{CD}\\) bằng \\(180^\\circ\\).",
+     true
     ]
    ],
-   "sol": "d) Hai vectơ ngược hướng, góc \\(180^\\circ\\).",
+   "sol": "b) Sai, đúng là: \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0\\). c) Sai, đúng là: \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1\\). d) Hai vectơ ngược hướng, góc \\(180^\\circ\\).",
    "fig": "b11-hop"
   },
   {
@@ -234,23 +234,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện đều \\(ABCD\\) cạnh 2, \\(G\\) là trọng tâm tam giác \\(BCD\\).",
    "it": [
     [
-     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2\\).",
-     true
+     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 4\\).",
+     false
     ],
     [
      "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = 0\\).",
      true
     ],
     [
-     "\\(|\\overrightarrow{AB} + \\overrightarrow{AC}| = 2\\sqrt 3\\).",
-     true
+     "\\(|\\overrightarrow{AB} + \\overrightarrow{AC}| = 4\\).",
+     false
     ],
     [
-     "\\(|\\overrightarrow{AG}| = 2\\).",
-     false
+     "\\(|\\overrightarrow{AG}| = \\dfrac{2\\sqrt 6}{3}\\).",
+     true
     ]
    ],
-   "sol": "c) \\(|\\overrightarrow{AB} + \\overrightarrow{AC}|^2 = 4 + 4 + 2 \\cdot 2 = 12\\). d) \\(AG = \\dfrac{2\\sqrt 6}{3}\\).",
+   "sol": "a) Sai, đúng là: \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2\\). c) Sai: \\(|\\overrightarrow{AB} + \\overrightarrow{AC}|^2 = 4 + 4 + 2 \\cdot 2 = 12\\). d) \\(AG = \\dfrac{2\\sqrt 6}{3}\\).",
    "fig": "b11-tudien"
   },
   {
@@ -267,19 +267,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\vec F_1 \\cdot \\vec F_2 = 0\\).",
-     true
+     "\\(\\vec F_1 \\cdot \\vec F_2 = 12\\).",
+     false
     ],
     [
-     "\\(|\\vec F_1 + \\vec F_2| = 5\\) N.",
-     true
+     "\\(|\\vec F_1 + \\vec F_2| = 7\\) N.",
+     false
     ],
     [
      "\\(|\\vec F_1 + \\vec F_2 + \\vec F_3| = 19\\) N.",
      false
     ]
    ],
-   "sol": "a) \\(\\sqrt{9 + 16 + 144} = 13\\)."
+   "sol": "a) \\(\\sqrt{9 + 16 + 144} = 13\\). b) Sai, đúng là: \\(\\vec F_1 \\cdot \\vec F_2 = 0\\). c) Sai, đúng là: \\(|\\vec F_1 + \\vec F_2| = 5\\) N."
   }
  ],
  "p3": [

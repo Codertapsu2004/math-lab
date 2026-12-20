@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hàm số đồng biến trên \\((2; +\\infty)\\).",
-     true
+     "Hàm số đồng biến trên \\((0; 2)\\).",
+     false
     ],
     [
      "Hàm số đạt cực đại tại \\(x = 0\\), giá trị cực đại bằng 2.",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(y(2) = 8 - 12 + 2 = -2\\)."
+   "sol": "b) Sai, đúng là: Hàm số đồng biến trên \\((2; +\\infty)\\). d) \\(y(2) = 8 - 12 + 2 = -2\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = x^4 - 2x^2 + 3\\).",
    "it": [
     [
-     "Hàm số có 3 điểm cực trị.",
-     true
+     "Hàm số có 1 điểm cực trị.",
+     false
     ],
     [
      "Hàm số đạt cực tiểu tại \\(x = \\pm 1\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hàm số nghịch biến trên \\((-1; 1)\\).",
-     false
+     "Hàm số nghịch biến trên \\((0; 1)\\).",
+     true
     ]
    ],
-   "sol": "\\(y^{\\prime} = 4x(x^2 - 1)\\). d) Trên \\((-1; 0)\\) hàm số đồng biến."
+   "sol": "\\(y^{\\prime} = 4x(x^2 - 1)\\). a) Sai, đúng là: Hàm số có 3 điểm cực trị. d) Trên \\((0; 1)\\): \\(x > 0\\), \\(x^2 - 1 < 0\\) nên \\(y^{\\prime} < 0\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hàm số nghịch biến trên mỗi khoảng xác định.",
-     true
+     "Hàm số đồng biến trên mỗi khoảng xác định.",
+     false
     ],
     [
-     "Hàm số có một điểm cực trị.",
-     false
+     "Hàm số không có điểm cực trị.",
+     true
     ]
    ],
-   "sol": "d) \\(y^{\\prime}\\) không đổi dấu, hàm số không có cực trị."
+   "sol": "c) Sai, đúng là: Hàm số nghịch biến trên mỗi khoảng xác định. d) \\(y^{\\prime}\\) không đổi dấu, hàm số không có cực trị."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Lợi nhuận (triệu đồng) của một xưởng khi sản xuất \\(x\\) trăm sản phẩm là \\(P(x) = -x^3 + 6x^2 + 15x\\) với \\(0 \\le x \\le 8\\).",
    "it": [
     [
-     "\\(P^{\\prime}(x) = -3x^2 + 12x + 15\\).",
-     true
+     "\\(P^{\\prime}(x) = -3x^2 + 6x + 15\\).",
+     false
     ],
     [
      "\\(P\\) đồng biến trên \\((0; 5)\\).",
      true
     ],
     [
-     "\\(P\\) đạt cực đại tại \\(x = 5\\).",
-     true
+     "\\(P\\) đạt cực đại tại \\(x = -1\\).",
+     false
     ],
     [
      "Giá trị cực đại của \\(P\\) là 120 triệu đồng.",
      false
     ]
    ],
-   "sol": "b) \\(P^{\\prime} = -3(x + 1)(x - 5)\\). d) \\(P(5) = -125 + 150 + 75 = 100\\)."
+   "sol": "a) Sai, đúng là: \\(P^{\\prime}(x) = -3x^2 + 12x + 15\\). b) \\(P^{\\prime} = -3(x + 1)(x - 5)\\). c) Sai, đúng là: \\(P\\) đạt cực đại tại \\(x = 5\\). d) \\(P(5) = -125 + 150 + 75 = 100\\)."
   }
  ],
  "p3": [

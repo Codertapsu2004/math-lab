@@ -169,8 +169,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hình chiếu của \\(M\\) trên trục \\(Ox\\) là \\((2; 0; 0)\\).",
-     true
+     "Hình chiếu của \\(M\\) trên trục \\(Ox\\) là \\((0; -1; 3)\\).",
+     false
     ],
     [
      "Điểm đối xứng với \\(M\\) qua gốc \\(O\\) là \\((-2; 1; -3)\\).",
@@ -181,7 +181,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(OM = \\sqrt{4 + 1 + 9} = \\sqrt{14}\\)."
+   "sol": "b) Sai, đúng là: Hình chiếu của \\(M\\) trên trục \\(Ox\\) là \\((2; 0; 0)\\). d) \\(OM = \\sqrt{4 + 1 + 9} = \\sqrt{14}\\)."
   },
   {
    "lv": [
@@ -193,8 +193,8 @@ const E: ExamDef = {
    "q": "Cho \\(A(1; 2; 0)\\), \\(B(3; 0; 4)\\).",
    "it": [
     [
-     "\\(\\overrightarrow{AB} = (2; -2; 4)\\).",
-     true
+     "\\(\\overrightarrow{AB} = (-2; 2; -4)\\).",
+     false
     ],
     [
      "Trung điểm của \\(AB\\) là \\((2; 1; 2)\\).",
@@ -205,11 +205,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Điểm đối xứng của \\(A\\) qua \\(B\\) là \\((4; -2; 8)\\).",
-     false
+     "Điểm đối xứng của \\(A\\) qua \\(B\\) là \\((5; -2; 8)\\).",
+     true
     ]
    ],
-   "sol": "d) Điểm đối xứng là \\(2B - A = (5; -2; 8)\\)."
+   "sol": "a) Sai, đúng là: \\(\\overrightarrow{AB} = (2; -2; 4)\\). d) Điểm đối xứng là \\(2B - A = (5; -2; 8)\\)."
   },
   {
    "lv": [
@@ -229,15 +229,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tâm của hình hộp là \\((1{,}5; 2; 2{,}5)\\).",
-     true
+     "Tâm của hình hộp là \\((3; 4; 5)\\).",
+     false
     ],
     [
-     "\\(AC' = 5\\sqrt 3\\).",
-     false
+     "\\(AC' = 5\\sqrt 2\\).",
+     true
     ]
    ],
-   "sol": "d) \\(AC' = \\sqrt{9 + 16 + 25} = 5\\sqrt 2\\).",
+   "sol": "c) Sai, đúng là: Tâm của hình hộp là \\((1{,}5; 2; 2{,}5)\\). d) \\(AC' = \\sqrt{9 + 16 + 25} = 5\\sqrt 2\\).",
    "fig": "b11-hop"
   },
   {
@@ -250,23 +250,23 @@ const E: ExamDef = {
    "q": "Một drone bay tại điểm \\(A(30; 40; 50)\\) (mét) trong hệ tọa độ có gốc \\(O\\) là trạm điều khiển, mặt phẳng \\((Oxy)\\) là mặt đất.",
    "it": [
     [
-     "Drone đang ở độ cao 50 m.",
-     true
+     "Drone đang ở độ cao 30 m.",
+     false
     ],
     [
      "Hình chiếu của drone xuống mặt đất là \\((30; 40; 0)\\).",
      true
     ],
     [
-     "Khoảng cách từ \\(O\\) đến hình chiếu của drone trên mặt đất là 50 m.",
-     true
+     "Khoảng cách từ \\(O\\) đến hình chiếu của drone trên mặt đất là 70 m.",
+     false
     ],
     [
      "Khoảng cách từ drone đến trạm là 100 m.",
      false
     ]
    ],
-   "sol": "d) \\(\\sqrt{900 + 1600 + 2500} = 50\\sqrt 2 \\approx 70{,}7\\) m."
+   "sol": "a) Sai, đúng là: Drone đang ở độ cao 50 m. c) Sai, đúng là: Khoảng cách từ \\(O\\) đến hình chiếu của drone trên mặt đất là 50 m. d) \\(\\sqrt{900 + 1600 + 2500} = 50\\sqrt 2 \\approx 70{,}7\\) m."
   }
  ],
  "p3": [

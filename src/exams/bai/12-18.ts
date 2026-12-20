@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Lớp 12A có 40 học sinh, 25 bạn thích Toán, 20 bạn thích Văn, 10 bạn thích cả hai. Chọn ngẫu nhiên một bạn; \\(A\\) là biến cố \"thích Toán\", \\(B\\) là biến cố \"thích Văn\".",
    "it": [
     [
-     "\\(P(A) = \\dfrac{5}{8}\\).",
-     true
+     "\\(P(A) = \\dfrac{1}{2}\\).",
+     false
     ],
     [
      "\\(P(AB) = \\dfrac{1}{4}\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\dfrac{10}{20} = \\dfrac{1}{2}\\)."
+   "sol": "a) Sai, đúng là: \\(P(A) = \\dfrac{5}{8}\\). d) \\(\\dfrac{10}{20} = \\dfrac{1}{2}\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Biết lần đầu đỏ, xác suất lần hai đỏ là \\(\\dfrac{4}{7}\\).",
-     true
-    ],
-    [
-     "Xác suất cả hai bi đều đỏ là \\(\\dfrac{5}{14}\\).",
-     true
-    ],
-    [
-     "Biết lần đầu đỏ, xác suất lần hai xanh là \\(\\dfrac{3}{8}\\).",
+     "Biết lần đầu đỏ, xác suất lần hai đỏ là \\(\\dfrac{5}{8}\\).",
      false
+    ],
+    [
+     "Xác suất cả hai bi đều đỏ là \\(\\dfrac{25}{64}\\).",
+     false
+    ],
+    [
+     "Biết lần đầu đỏ, xác suất lần hai xanh là \\(\\dfrac{3}{7}\\).",
+     true
     ]
    ],
-   "sol": "d) Còn 3 bi xanh trong 7 bi: \\(\\dfrac{3}{7}\\)."
+   "sol": "b) Sai, đúng là: Biết lần đầu đỏ, xác suất lần hai đỏ là \\(\\dfrac{4}{7}\\). c) Sai, đúng là: Xác suất cả hai bi đều đỏ là \\(\\dfrac{5}{14}\\). d) Còn 3 bi xanh trong 7 bi: \\(\\dfrac{3}{7}\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Gieo hai con xúc xắc. Gọi \\(A\\) là biến cố \"tổng số chấm bằng 8\", \\(B\\) là biến cố \"có ít nhất một con ra mặt 6 chấm\".",
    "it": [
     [
-     "\\(n(A) = 5\\).",
-     true
+     "\\(n(A) = 6\\).",
+     false
     ],
     [
      "\\(n(AB) = 2\\).",
      true
     ],
     [
-     "\\(P(B \\mid A) = \\dfrac{2}{5}\\).",
-     true
+     "\\(P(B \\mid A) = \\dfrac{2}{11}\\).",
+     false
     ],
     [
-     "\\(P(A \\mid B) = \\dfrac{2}{5}\\).",
-     false
+     "\\(P(A \\mid B) = \\dfrac{2}{11}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(n(B) = 11\\), \\(P(A \\mid B) = \\dfrac{2}{11}\\)."
+   "sol": "a) Sai, đúng là: \\(n(A) = 5\\). c) Sai, đúng là: \\(P(B \\mid A) = \\dfrac{2}{5}\\). d) \\(n(B) = 11\\), \\(P(A \\mid B) = \\dfrac{2}{11}\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất học sinh đó không đi xe đạp và từng đi muộn là 0,04.",
-     true
+     "Xác suất học sinh đó không đi xe đạp và từng đi muộn là 0,1.",
+     false
     ],
     [
-     "Biết học sinh đó đi xe đạp, xác suất từng đi muộn là 0,3.",
-     true
+     "Biết học sinh đó đi xe đạp, xác suất từng đi muộn là 0,18.",
+     false
     ],
     [
      "Xác suất học sinh đó từng đi học muộn là 0,3.",
      false
     ]
    ],
-   "sol": "d) \\(0{,}18 + 0{,}04 = 0{,}22\\)."
+   "sol": "b) Sai, đúng là: Xác suất học sinh đó không đi xe đạp và từng đi muộn là 0,04. c) Sai, đúng là: Biết học sinh đó đi xe đạp, xác suất từng đi muộn là 0,3. d) \\(0{,}18 + 0{,}04 = 0{,}22\\)."
   }
  ],
  "p3": [

@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Vật dừng lại tại các thời điểm \\(t = 1\\) và \\(t = 3\\).",
-     true
+     "Vật dừng lại tại các thời điểm \\(t = 1\\) và \\(t = 2\\).",
+     false
     ],
     [
      "\\(a(t) = 6t - 12\\).",
      true
     ],
     [
-     "Quãng đường vật đi được trong 3 giây đầu bằng 0.",
-     false
+     "Quãng đường vật đi được trong 3 giây đầu bằng 8 m.",
+     true
     ]
    ],
-   "sol": "d) Vật đi tới \\(s(1) = 4\\) rồi quay về \\(s(3) = 0\\): quãng đường \\(4 + 4 = 8\\) m."
+   "sol": "b) Sai, đúng là: Vật dừng lại tại các thời điểm \\(t = 1\\) và \\(t = 3\\). d) Vật đi tới \\(s(1) = 4\\) rồi quay về \\(s(3) = 0\\): quãng đường \\(4 + 4 = 8\\) m."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Lợi nhuận lớn nhất là 54 trăm triệu đồng.",
-     true
+     "Lợi nhuận lớn nhất là 50 trăm triệu đồng.",
+     false
     ],
     [
      "\\(P(5) > P(3)\\).",
      false
     ]
    ],
-   "sol": "d) \\(P(5) = 10 < 54\\)."
+   "sol": "c) Sai, đúng là: Lợi nhuận lớn nhất là 54 trăm triệu đồng. d) \\(P(5) = 10 < 54\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Dùng 100 m lưới rào ba phía một mảnh đất hình chữ nhật, phía còn lại là bức tường. Gọi \\(x\\) (m) là độ dài mỗi cạnh vuông góc với tường.",
    "it": [
     [
-     "Diện tích là \\(S(x) = x(100 - 2x)\\).",
-     true
+     "Diện tích là \\(S(x) = x(100 - x)\\).",
+     false
     ],
     [
-     "Diện tích lớn nhất khi \\(x = 25\\).",
-     true
+     "Diện tích lớn nhất khi \\(x = 50\\).",
+     false
     ],
     [
      "Diện tích lớn nhất là 1250 m².",
      true
     ],
     [
-     "Khi diện tích lớn nhất, cạnh song song với tường dài 25 m.",
-     false
+     "Khi diện tích lớn nhất, cạnh song song với tường dài 50 m.",
+     true
     ]
    ],
-   "sol": "d) Cạnh song song với tường dài \\(100 - 50 = 50\\) m."
+   "sol": "a) Sai, đúng là: Diện tích là \\(S(x) = x(100 - 2x)\\). b) Sai, đúng là: Diện tích lớn nhất khi \\(x = 25\\). d) Cạnh song song với tường dài \\(100 - 50 = 50\\) m."
   },
   {
    "lv": [

@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Xét tích phân \\(\\displaystyle\\int_0^2 (3x^2 - 2x)\\,dx\\).",
    "it": [
     [
-     "Một nguyên hàm của hàm dưới dấu tích phân là \\(x^3 - x^2\\).",
-     true
+     "Một nguyên hàm của hàm dưới dấu tích phân là \\(6x - 2\\).",
+     false
     ],
     [
      "Tích phân bằng 4.",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(4 - 0 = 4\\)."
+   "sol": "a) Sai, đúng là: Một nguyên hàm của hàm dưới dấu tích phân là \\(x^3 - x^2\\). d) \\(4 - 0 = 4\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\displaystyle\\int_0^1 2f(x)\\,dx = 6\\).",
-     true
-    ],
-    [
-     "\\(\\displaystyle\\int_0^1 [f(x) - 3g(x)]\\,dx = 6\\).",
-     true
-    ],
-    [
-     "\\(\\displaystyle\\int_1^0 f(x)\\,dx = 3\\).",
+     "\\(\\displaystyle\\int_0^1 2f(x)\\,dx = 5\\).",
      false
+    ],
+    [
+     "\\(\\displaystyle\\int_0^1 [f(x) - 3g(x)]\\,dx = 0\\).",
+     false
+    ],
+    [
+     "\\(\\displaystyle\\int_1^0 f(x)\\,dx = -3\\).",
+     true
     ]
    ],
-   "sol": "d) Đổi cận thì đổi dấu: \\(-3\\)."
+   "sol": "b) Sai, đúng là: \\(\\displaystyle\\int_0^1 2f(x)\\,dx = 6\\). c) Sai, đúng là: \\(\\displaystyle\\int_0^1 [f(x) - 3g(x)]\\,dx = 6\\). d) Đổi cận thì đổi dấu: \\(-3\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Một vật chuyển động với vận tốc \\(v(t) = 3t^2\\) (m/s).",
    "it": [
     [
-     "Quãng đường trong 2 giây đầu là 8 m.",
-     true
+     "Quãng đường trong 2 giây đầu là 12 m.",
+     false
     ],
     [
      "Quãng đường từ giây thứ 1 đến giây thứ 3 là 26 m.",
      true
     ],
     [
-     "Vận tốc trung bình trong 2 giây đầu là 4 m/s.",
-     true
+     "Vận tốc trung bình trong 2 giây đầu là 6 m/s.",
+     false
     ],
     [
-     "Quãng đường trong 3 giây đầu là 18 m.",
-     false
+     "Quãng đường trong 3 giây đầu là 27 m.",
+     true
     ]
    ],
-   "sol": "d) \\(t^3\\Big|_0^3 = 27\\)."
+   "sol": "a) Sai, đúng là: Quãng đường trong 2 giây đầu là 8 m. c) Sai, đúng là: Vận tốc trung bình trong 2 giây đầu là 4 m/s. d) \\(t^3\\Big|_0^3 = 27\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Từ phút thứ 5 đến phút thứ 10 có 250 lít chảy vào bể.",
-     true
+     "Từ phút thứ 5 đến phút thứ 10 có 300 lít chảy vào bể.",
+     false
     ],
     [
-     "Tại \\(t = 10\\), tốc độ chảy là 60 lít/phút.",
-     true
+     "Tại \\(t = 10\\), tốc độ chảy là 50 lít/phút.",
+     false
     ],
     [
      "Sau 10 phút đầu có 450 lít nước chảy vào bể.",
      false
     ]
    ],
-   "sol": "d) \\((20t + 2t^2)\\Big|_0^{10} = 400\\)."
+   "sol": "b) Sai, đúng là: Từ phút thứ 5 đến phút thứ 10 có 250 lít chảy vào bể. c) Sai, đúng là: Tại \\(t = 10\\), tốc độ chảy là 60 lít/phút. d) \\((20t + 2t^2)\\Big|_0^{10} = 400\\)."
   }
  ],
  "p3": [

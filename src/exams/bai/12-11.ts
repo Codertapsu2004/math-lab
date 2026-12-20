@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Nếu \\(F(0) = 1\\) thì \\(F(x) = x^4 - 3x^2 + 1\\).",
-     true
+     "Nếu \\(F(0) = 1\\) thì \\(F(x) = x^4 - 3x^2\\).",
+     false
     ],
     [
      "Với \\(F(0) = 1\\) thì \\(F(1) = -1\\).",
      true
     ],
     [
-     "Với \\(F(0) = 1\\) thì \\(F(2) = 4\\).",
-     false
+     "Với \\(F(0) = 1\\) thì \\(F(2) = 5\\).",
+     true
     ]
    ],
-   "sol": "d) \\(F(2) = 16 - 12 + 1 = 5\\)."
+   "sol": "b) Sai, đúng là: Nếu \\(F(0) = 1\\) thì \\(F(x) = x^4 - 3x^2 + 1\\). d) \\(F(2) = 16 - 12 + 1 = 5\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\displaystyle\\int \\dfrac{1}{x^2}\\,dx = -\\dfrac{1}{x} + C\\).",
-     true
+     "\\(\\displaystyle\\int \\dfrac{1}{x^2}\\,dx = \\dfrac{1}{x} + C\\).",
+     false
     ],
     [
      "\\(\\displaystyle\\int \\ln x\\,dx = \\dfrac{1}{x} + C\\).",
      false
     ]
    ],
-   "sol": "d) \\(\\left(\\dfrac{1}{x}\\right)^{\\prime} = -\\dfrac{1}{x^2} \\ne \\ln x\\)."
+   "sol": "c) Sai, đúng là: \\(\\displaystyle\\int \\dfrac{1}{x^2}\\,dx = -\\dfrac{1}{x} + C\\). d) \\(\\left(\\dfrac{1}{x}\\right)^{\\prime} = -\\dfrac{1}{x^2} \\ne \\ln x\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Một vật chuyển động chậm dần với vận tốc \\(v(t) = 10 - 2t\\) (m/s), quãng đường tính từ lúc \\(t = 0\\).",
    "it": [
     [
-     "\\(s(t) = 10t - t^2\\).",
-     true
+     "\\(s(t) = 10t - 2t^2\\).",
+     false
     ],
     [
-     "Vật dừng lại tại \\(t = 5\\).",
-     true
+     "Vật dừng lại tại \\(t = 10\\).",
+     false
     ],
     [
      "Quãng đường vật đi được đến khi dừng là 25 m.",
      true
     ],
     [
-     "\\(s(3) = 24\\) m.",
-     false
+     "\\(s(3) = 21\\) m.",
+     true
     ]
    ],
-   "sol": "d) \\(s(3) = 30 - 9 = 21\\)."
+   "sol": "a) Sai, đúng là: \\(s(t) = 10t - t^2\\). b) Sai, đúng là: Vật dừng lại tại \\(t = 5\\). d) \\(s(3) = 30 - 9 = 21\\)."
   },
   {
    "lv": [

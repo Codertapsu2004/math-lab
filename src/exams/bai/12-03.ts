@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\dfrac{2x + 1}{x - 1}\\).",
    "it": [
     [
-     "Đồ thị có tiệm cận đứng \\(x = 1\\).",
-     true
+     "Đồ thị có tiệm cận đứng \\(x = -1\\).",
+     false
     ],
     [
      "Đồ thị có tiệm cận ngang \\(y = 2\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) Hàm phân thức bậc nhất trên bậc nhất không có tiệm cận xiên."
+   "sol": "a) Sai, đúng là: Đồ thị có tiệm cận đứng \\(x = 1\\). d) Hàm phân thức bậc nhất trên bậc nhất không có tiệm cận xiên."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Đồ thị có tiệm cận đứng \\(x = -1\\).",
-     true
-    ],
-    [
-     "Đồ thị có tiệm cận xiên \\(y = x\\).",
-     true
-    ],
-    [
-     "Đồ thị có tiệm cận ngang \\(y = 1\\).",
+     "Đồ thị có tiệm cận đứng \\(x = 1\\).",
      false
+    ],
+    [
+     "Đồ thị có tiệm cận xiên \\(y = x + 1\\).",
+     false
+    ],
+    [
+     "Đồ thị không có tiệm cận ngang.",
+     true
     ]
    ],
-   "sol": "\\(y = x + \\dfrac{1}{x + 1}\\). d) Không có tiệm cận ngang."
+   "sol": "\\(y = x + \\dfrac{1}{x + 1}\\). b) Sai, đúng là: Đồ thị có tiệm cận đứng \\(x = -1\\). c) Sai, đúng là: Đồ thị có tiệm cận xiên \\(y = x\\). d) Không có tiệm cận ngang."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\dfrac{x - 2}{x^2 - 4}\\).",
    "it": [
     [
-     "Tập xác định là \\(\\mathbb R \\setminus \\{-2; 2\\}\\).",
-     true
+     "Tập xác định là \\(\\mathbb R \\setminus \\{2\\}\\).",
+     false
     ],
     [
      "Đường thẳng \\(x = -2\\) là tiệm cận đứng.",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "Với \\(x \\ne \\pm 2\\), \\(y = \\dfrac{1}{x + 2}\\). c) \\(\\lim\\limits_{x \\to 2}y = \\dfrac{1}{4}\\)."
+   "sol": "Với \\(x \\ne \\pm 2\\), \\(y = \\dfrac{1}{x + 2}\\). a) Sai, đúng là: Tập xác định là \\(\\mathbb R \\setminus \\{-2; 2\\}\\). c) \\(\\lim\\limits_{x \\to 2}y = \\dfrac{1}{4}\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Đồ thị có tiệm cận đứng \\(x = 0\\).",
-     true
+     "Đồ thị không có tiệm cận đứng.",
+     false
     ],
     [
-     "Chi phí trung bình giảm khi \\(x\\) tăng.",
-     true
+     "Chi phí trung bình tăng khi \\(x\\) tăng.",
+     false
     ],
     [
      "Có lúc chi phí trung bình nhỏ hơn 2 triệu đồng.",
      false
     ]
    ],
-   "sol": "\\(\\overline C(x) = 2 + \\dfrac{50}{x} > 2\\)."
+   "sol": "\\(\\overline C(x) = 2 + \\dfrac{50}{x} > 2\\). b) Sai, đúng là: Đồ thị có tiệm cận đứng \\(x = 0\\). c) Sai, đúng là: Chi phí trung bình giảm khi \\(x\\) tăng."
   }
  ],
  "p3": [

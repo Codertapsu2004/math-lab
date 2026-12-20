@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất sản phẩm là phế phẩm biết nó do máy II sản xuất là 0,1.",
-     true
+     "Xác suất sản phẩm là phế phẩm biết nó do máy II sản xuất là 0,04.",
+     false
     ],
     [
      "Biết lấy được phế phẩm, xác suất nó do máy I sản xuất là \\(\\dfrac{3}{7}\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\dfrac{0{,}04}{0{,}07} = \\dfrac{4}{7}\\)."
+   "sol": "b) Sai, đúng là: Xác suất sản phẩm là phế phẩm biết nó do máy II sản xuất là 0,1. d) \\(\\dfrac{0{,}04}{0{,}07} = \\dfrac{4}{7}\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Hộp I có 3 bi đỏ, 2 bi xanh; hộp II có 1 bi đỏ, 4 bi xanh. Chọn ngẫu nhiên một hộp rồi lấy ngẫu nhiên một bi. ",
    "it": [
     [
-     "Xác suất lấy được bi đỏ biết chọn hộp I là \\(\\dfrac{3}{5}\\).",
-     true
+     "Xác suất lấy được bi đỏ biết chọn hộp I là \\(\\dfrac{3}{10}\\).",
+     false
     ],
     [
      "Xác suất lấy được bi đỏ là 0,4.",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Biết bi xanh, xác suất bi từ hộp II là \\(\\dfrac{1}{2}\\).",
-     false
+     "Biết bi xanh, xác suất bi từ hộp II là \\(\\dfrac{2}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(P(\\text{xanh}) = 0{,}6\\), \\(\\dfrac{0{,}5 \\cdot 0{,}8}{0{,}6} = \\dfrac{2}{3}\\)."
+   "sol": "a) Sai, đúng là: Xác suất lấy được bi đỏ biết chọn hộp I là \\(\\dfrac{3}{5}\\). d) \\(P(\\text{xanh}) = 0{,}6\\), \\(\\dfrac{0{,}5 \\cdot 0{,}8}{0{,}6} = \\dfrac{2}{3}\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Biết người đó dương tính, xác suất mắc bệnh xấp xỉ 0,161.",
-     true
+     "Biết người đó dương tính, xác suất mắc bệnh xấp xỉ 0,95.",
+     false
     ],
     [
-     "Biết người đó âm tính, xác suất người đó không mắc bệnh nhỏ hơn 0,99.",
-     false
+     "Biết người đó âm tính, xác suất người đó không mắc bệnh lớn hơn 0,99.",
+     true
     ]
    ],
-   "sol": "d) \\(\\dfrac{0{,}99 \\cdot 0{,}95}{0{,}941} \\approx 0{,}9995\\)."
+   "sol": "c) Sai, đúng là: Biết người đó dương tính, xác suất mắc bệnh xấp xỉ 0,161. d) \\(\\dfrac{0{,}99 \\cdot 0{,}95}{0{,}941} \\approx 0{,}9995\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Có 40% thư điện tử là thư rác. Từ \"khuyến mãi\" xuất hiện trong 60% thư rác và 5% thư thường.",
    "it": [
     [
-     "Xác suất một thư là thư rác và có từ \"khuyến mãi\" là 0,24.",
-     true
+     "Xác suất một thư là thư rác và có từ \"khuyến mãi\" là 0,6.",
+     false
     ],
     [
      "Xác suất một thư có từ \"khuyến mãi\" là 0,27.",
      true
     ],
     [
-     "Biết thư có từ \"khuyến mãi\", xác suất đó là thư rác xấp xỉ 0,89.",
-     true
+     "Biết thư có từ \"khuyến mãi\", xác suất đó là thư rác xấp xỉ 0,6.",
+     false
     ],
     [
      "Biết thư không có từ \"khuyến mãi\", xác suất đó là thư rác lớn hơn 0,4.",
      false
     ]
    ],
-   "sol": "d) \\(\\dfrac{0{,}4 \\cdot 0{,}4}{0{,}73} \\approx 0{,}219\\)."
+   "sol": "a) Sai, đúng là: Xác suất một thư là thư rác và có từ \"khuyến mãi\" là 0,24. c) Sai, đúng là: Biết thư có từ \"khuyến mãi\", xác suất đó là thư rác xấp xỉ 0,89. d) \\(\\dfrac{0{,}4 \\cdot 0{,}4}{0{,}73} \\approx 0{,}219\\)."
   }
  ],
  "p3": [

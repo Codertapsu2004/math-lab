@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(|\\vec u_1| = 3\\).",
-     true
+     "\\(|\\vec u_1| = 5\\).",
+     false
     ],
     [
      "Côsin góc giữa \\(d_1\\) và trục \\(Ox\\) bằng \\(\\dfrac{1}{3}\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\sin = \\dfrac{2}{3}\\), góc xấp xỉ \\(41{,}8^\\circ\\)."
+   "sol": "b) Sai, đúng là: \\(|\\vec u_1| = 3\\). d) \\(\\sin = \\dfrac{2}{3}\\), góc xấp xỉ \\(41{,}8^\\circ\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho \\((P): x + y + z - 1 = 0\\) và \\((Q): x - y = 0\\).",
    "it": [
     [
-     "Tích vô hướng hai vectơ pháp tuyến bằng 0.",
-     true
+     "Tích vô hướng hai vectơ pháp tuyến bằng 2.",
+     false
     ],
     [
      "\\((P) \\perp (Q)\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Góc giữa \\((Q)\\) và \\((Oxy)\\) bằng \\(45^\\circ\\).",
-     false
+     "\\((Q)\\) vuông góc với \\((Oxy)\\).",
+     true
     ]
    ],
-   "sol": "d) \\((1; -1; 0) \\cdot (0; 0; 1) = 0\\) nên \\((Q) \\perp (Oxy)\\)."
+   "sol": "a) Sai, đúng là: Tích vô hướng hai vectơ pháp tuyến bằng 0. d) \\((1; -1; 0) \\cdot (0; 0; 1) = 0\\) nên \\((Q) \\perp (Oxy)\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Sin góc giữa \\(AC'\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 3}{3}\\).",
-     true
+     "Sin góc giữa \\(AC'\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 6}{3}\\).",
+     false
     ],
     [
-     "Góc giữa \\((A'BD)\\) và \\((ABCD)\\) bằng \\(45^\\circ\\).",
-     false
+     "Côsin góc giữa \\((A'BD)\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 3}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\((A'BD): x + y + z - 1 = 0\\), \\(\\cos = \\dfrac{1}{\\sqrt 3}\\), góc xấp xỉ \\(54{,}7^\\circ\\)."
+   "sol": "c) Sai, đúng là: Sin góc giữa \\(AC'\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 3}{3}\\). d) \\((A'BD): x + y + z - 1 = 0\\), \\(\\cos = \\dfrac{1}{\\sqrt 3}\\), góc xấp xỉ \\(54{,}7^\\circ\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Một con dốc được mô hình hóa bởi mặt phẳng \\((P): x - 2z = 0\\), mặt đất là mặt phẳng \\((Oxy)\\).",
    "it": [
     [
-     "\\((P)\\) có vectơ pháp tuyến \\((1; 0; -2)\\).",
-     true
+     "\\((P)\\) có vectơ pháp tuyến \\((1; -2; 0)\\).",
+     false
     ],
     [
      "Côsin góc giữa mặt dốc và mặt đất bằng \\(\\dfrac{2\\sqrt 5}{5}\\).",
      true
     ],
     [
-     "Góc dốc xấp xỉ \\(26{,}6^\\circ\\).",
-     true
+     "Góc dốc xấp xỉ \\(63{,}4^\\circ\\).",
+     false
     ],
     [
      "Góc dốc lớn hơn \\(30^\\circ\\).",
      false
     ]
    ],
-   "sol": "c) \\(\\cos\\varphi = \\dfrac{2}{\\sqrt 5}\\), \\(\\varphi \\approx 26{,}6^\\circ\\)."
+   "sol": "a) Sai, đúng là: \\((P)\\) có vectơ pháp tuyến \\((1; 0; -2)\\). c) Sai: \\(\\cos\\varphi = \\dfrac{2}{\\sqrt 5}\\), \\(\\varphi \\approx 26{,}6^\\circ\\)."
   }
  ],
  "p3": [

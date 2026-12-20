@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(|\\vec a| = 3\\).",
-     true
+     "\\(|\\vec a| = \\sqrt 5\\).",
+     false
     ],
     [
      "\\(|\\vec b| = \\sqrt 5\\).",
      true
     ],
     [
-     "\\(\\vec a \\perp \\vec b\\).",
-     false
+     "\\(\\vec a\\) và \\(\\vec b\\) không vuông góc.",
+     true
     ]
    ],
-   "sol": "a) \\(2 + 0 - 4\\). d) Tích vô hướng khác 0."
+   "sol": "a) \\(2 + 0 - 4\\). b) Sai, đúng là: \\(|\\vec a| = 3\\). d) Tích vô hướng khác 0."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1\\).",
-     true
+     "\\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0\\).",
+     false
     ],
     [
      "Diện tích tam giác \\(ABC\\) bằng \\(\\sqrt 3\\).",
      false
     ]
    ],
-   "sol": "b) Ba cạnh đều bằng \\(\\sqrt 2\\). d) \\(\\dfrac{\\sqrt 3}{4} \\cdot 2 = \\dfrac{\\sqrt 3}{2}\\)."
+   "sol": "b) Ba cạnh đều bằng \\(\\sqrt 2\\). c) Sai, đúng là: \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1\\). d) \\(\\dfrac{\\sqrt 3}{4} \\cdot 2 = \\dfrac{\\sqrt 3}{2}\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho \\(\\vec a = (1; 2; -1)\\), \\(\\vec b = (2; 1; 3)\\).",
    "it": [
     [
-     "\\([\\vec a, \\vec b] = (7; -5; -3)\\).",
-     true
+     "\\([\\vec a, \\vec b] = (7; 5; -3)\\).",
+     false
     ],
     [
-     "\\([\\vec a, \\vec b]\\) vuông góc với \\(\\vec a\\).",
-     true
+     "\\([\\vec a, \\vec b]\\) cùng phương với \\(\\vec a\\).",
+     false
     ],
     [
      "\\(|[\\vec a, \\vec b]| = \\sqrt{83}\\).",
      true
     ],
     [
-     "\\(\\vec a\\) và \\(\\vec b\\) cùng phương.",
-     false
+     "\\(\\vec a\\) và \\(\\vec b\\) không cùng phương.",
+     true
     ]
    ],
-   "sol": "d) Tích có hướng khác \\(\\vec 0\\)."
+   "sol": "a) Sai, đúng là: \\([\\vec a, \\vec b] = (7; -5; -3)\\). b) Sai, đúng là: \\([\\vec a, \\vec b]\\) vuông góc với \\(\\vec a\\). d) Tích có hướng khác \\(\\vec 0\\)."
   },
   {
    "lv": [

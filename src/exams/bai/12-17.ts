@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\((S)\\) có bán kính \\(R = 4\\).",
-     true
+     "\\((S)\\) có bán kính \\(R = 2\\).",
+     false
     ],
     [
      "Gốc \\(O\\) nằm trong \\((S)\\).",
      true
     ],
     [
-     "\\((S)\\) tiếp xúc với mặt phẳng \\((Oxy)\\).",
-     false
+     "\\((S)\\) cắt mặt phẳng \\((Oxy)\\) theo một đường tròn.",
+     true
     ]
    ],
-   "sol": "c) Thay \\(O\\): \\(-2 < 0\\). d) Khoảng cách từ \\(I\\) đến \\((Oxy)\\) là \\(3 < 4\\), mặt phẳng cắt mặt cầu."
+   "sol": "b) Sai, đúng là: \\((S)\\) có bán kính \\(R = 4\\). c) Thay \\(O\\): \\(-2 < 0\\). d) Khoảng cách từ \\(I\\) đến \\((Oxy)\\) là \\(3 < 4\\), mặt phẳng cắt mặt cầu."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phương trình \\((S)\\) là \\((x - 2)^2 + (y - 1)^2 + (z - 1)^2 = 3\\).",
-     true
+     "Phương trình \\((S)\\) là \\((x - 2)^2 + (y - 1)^2 + (z - 1)^2 = 12\\).",
+     false
     ],
     [
      "Gốc \\(O\\) thuộc \\((S)\\).",
      false
     ]
    ],
-   "sol": "d) \\(4 + 1 + 1 = 6 \\ne 3\\)."
+   "sol": "c) Sai, đúng là: Phương trình \\((S)\\) là \\((x - 2)^2 + (y - 1)^2 + (z - 1)^2 = 3\\). d) \\(4 + 1 + 1 = 6 \\ne 3\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho mặt cầu \\((S): (x - 1)^2 + y^2 + (z - 2)^2 = 25\\) và mặt phẳng \\((P): 2x - y + 2z + 3 = 0\\).",
    "it": [
     [
-     "\\((S)\\) có tâm \\(I(1; 0; 2)\\) và bán kính 5.",
-     true
+     "\\((S)\\) có tâm \\(I(-1; 0; -2)\\) và bán kính 5.",
+     false
     ],
     [
-     "Khoảng cách từ \\(I\\) đến \\((P)\\) bằng 3.",
-     true
+     "Khoảng cách từ \\(I\\) đến \\((P)\\) bằng 5.",
+     false
     ],
     [
      "\\((P)\\) cắt \\((S)\\) theo đường tròn bán kính 4.",
      true
     ],
     [
-     "Hình tròn giới hạn bởi đường tròn giao tuyến có diện tích \\(25\\pi\\).",
-     false
+     "Hình tròn giới hạn bởi đường tròn giao tuyến có diện tích \\(16\\pi\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\pi \\cdot 4^2 = 16\\pi\\)."
+   "sol": "a) Sai, đúng là: \\((S)\\) có tâm \\(I(1; 0; 2)\\) và bán kính 5. b) Sai, đúng là: Khoảng cách từ \\(I\\) đến \\((P)\\) bằng 3. d) \\(\\pi \\cdot 4^2 = 16\\pi\\)."
   },
   {
    "lv": [

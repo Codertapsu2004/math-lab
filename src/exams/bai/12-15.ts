@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho đường thẳng \\(d: \\dfrac{x - 1}{2} = \\dfrac{y + 1}{1} = \\dfrac{z - 2}{-2}\\).",
    "it": [
     [
-     "\\(d\\) có vectơ chỉ phương \\((2; 1; -2)\\).",
-     true
+     "\\(d\\) có vectơ chỉ phương \\((1; -1; 2)\\).",
+     false
     ],
     [
      "Điểm \\(M(1; -1; 2)\\) thuộc \\(d\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) Với \\(x = 3\\) thì \\(t = 1\\), điểm là \\((3; 0; 0)\\)."
+   "sol": "a) Sai, đúng là: \\(d\\) có vectơ chỉ phương \\((2; 1; -2)\\). d) Với \\(x = 3\\) thì \\(t = 1\\), điểm là \\((3; 0; 0)\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(H(1; 0; 1)\\).",
-     true
-    ],
-    [
-     "Khoảng cách từ \\(A\\) đến \\((P)\\) bằng 3.",
-     true
-    ],
-    [
-     "Điểm đối xứng với \\(A\\) qua \\((P)\\) là \\((0; 2; 1)\\).",
+     "\\(H(3; -4; 5)\\).",
      false
+    ],
+    [
+     "Khoảng cách từ \\(A\\) đến \\((P)\\) bằng 9.",
+     false
+    ],
+    [
+     "Điểm đối xứng với \\(A\\) qua \\((P)\\) là \\((0; 2; -1)\\).",
+     true
     ]
    ],
-   "sol": "b) \\(H(2 + t; -2 - 2t; 3 + 2t)\\), thay vào \\((P)\\): \\(9 + 9t = 0\\). d) \\(2H - A = (0; 2; -1)\\)."
+   "sol": "b) Sai: \\(H(2 + t; -2 - 2t; 3 + 2t)\\), thay vào \\((P)\\): \\(9 + 9t = 0\\). c) Sai, đúng là: Khoảng cách từ \\(A\\) đến \\((P)\\) bằng 3. d) \\(2H - A = (0; 2; -1)\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho \\(d_1: \\begin{cases} x = 1 + t \\\\ y = 2 - t \\\\ z = t \\end{cases}\\) và \\(d_2: \\begin{cases} x = 2s \\\\ y = 1 + s \\\\ z = 3 - s \\end{cases}\\).",
    "it": [
     [
-     "\\(d_1\\) có vectơ chỉ phương \\((1; -1; 1)\\).",
-     true
+     "\\(d_1\\) có vectơ chỉ phương \\((1; 2; 0)\\).",
+     false
     ],
     [
      "\\(d_1\\) và \\(d_2\\) không song song.",
      true
     ],
     [
-     "\\(d_1\\) và \\(d_2\\) không có điểm chung.",
-     true
+     "\\(d_1\\) và \\(d_2\\) cắt nhau.",
+     false
     ],
     [
-     "\\(d_1\\) và \\(d_2\\) cùng nằm trong một mặt phẳng.",
-     false
+     "\\(d_1\\) và \\(d_2\\) chéo nhau.",
+     true
     ]
    ],
-   "sol": "Hai đường thẳng chéo nhau (cũng vuông góc vì \\(1 \\cdot 2 - 1 \\cdot 1 - 1 \\cdot 1 = 0\\))."
+   "sol": "Hai đường thẳng chéo nhau (cũng vuông góc vì \\(1 \\cdot 2 - 1 \\cdot 1 - 1 \\cdot 1 = 0\\)). a) Sai, đúng là: \\(d_1\\) có vectơ chỉ phương \\((1; -1; 1)\\). c) Sai, đúng là: \\(d_1\\) và \\(d_2\\) không có điểm chung."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Sau 2 giây drone ở điểm \\((5; 4; 4)\\).",
-     true
+     "Sau 2 giây drone ở điểm \\((4; 2; 4)\\).",
+     false
     ],
     [
-     "Drone đạt độ cao 10 m sau 5 giây.",
-     true
+     "Drone đạt độ cao 10 m sau 10 giây.",
+     false
     ],
     [
      "Sau 4 giây drone cách \\(A\\) 15 m.",
      false
     ]
    ],
-   "sol": "\\(|\\vec u| = 3\\) nên sau 4 giây drone cách \\(A\\) là 12 m."
+   "sol": "\\(|\\vec u| = 3\\) nên sau 4 giây drone cách \\(A\\) là 12 m. b) Sai, đúng là: Sau 2 giây drone ở điểm \\((5; 4; 4)\\). c) Sai, đúng là: Drone đạt độ cao 10 m sau 5 giây."
   }
  ],
  "p3": [

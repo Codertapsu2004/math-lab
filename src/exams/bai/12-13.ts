@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Diện tích hình phẳng bằng \\(\\dfrac{4}{3}\\).",
-     true
+     "Diện tích hình phẳng bằng \\(-\\dfrac{4}{3}\\).",
+     false
     ],
     [
      "Trên \\([0; 2]\\), \\(y \\le 0\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\pi\\displaystyle\\int_0^2 (x^2 - 2x)^2\\,dx = \\dfrac{16\\pi}{15}\\)."
+   "sol": "b) Sai, đúng là: Diện tích hình phẳng bằng \\(\\dfrac{4}{3}\\). d) \\(\\pi\\displaystyle\\int_0^2 (x^2 - 2x)^2\\,dx = \\dfrac{16\\pi}{15}\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Cho hình phẳng giới hạn bởi \\(y = \\sqrt x\\), trục \\(Ox\\) và \\(x = 4\\).",
    "it": [
     [
-     "Diện tích hình phẳng bằng \\(\\dfrac{16}{3}\\).",
-     true
+     "Diện tích hình phẳng bằng 8.",
+     false
     ],
     [
      "Thể tích khối tròn xoay khi quay quanh \\(Ox\\) bằng \\(8\\pi\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phần hình phẳng ứng với \\(x \\in [0; 1]\\) có diện tích \\(\\dfrac{1}{2}\\).",
-     false
+     "Phần hình phẳng ứng với \\(x \\in [0; 1]\\) có diện tích \\(\\dfrac{2}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\displaystyle\\int_0^1 \\sqrt x\\,dx = \\dfrac{2}{3}\\)."
+   "sol": "a) Sai, đúng là: Diện tích hình phẳng bằng \\(\\dfrac{16}{3}\\). d) \\(\\displaystyle\\int_0^1 \\sqrt x\\,dx = \\dfrac{2}{3}\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Trên \\((0; 1)\\), \\(x > x^2\\).",
-     true
+     "Trên \\((0; 1)\\), \\(x < x^2\\).",
+     false
     ],
     [
-     "Thể tích khối tròn xoay khi quay hình phẳng quanh \\(Ox\\) bằng \\(\\dfrac{\\pi}{6}\\).",
-     false
+     "Thể tích khối tròn xoay khi quay hình phẳng quanh \\(Ox\\) bằng \\(\\dfrac{2\\pi}{15}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\pi\\displaystyle\\int_0^1 (x^2 - x^4)\\,dx = \\dfrac{2\\pi}{15}\\)."
+   "sol": "c) Sai, đúng là: Trên \\((0; 1)\\), \\(x > x^2\\). d) \\(\\pi\\displaystyle\\int_0^1 (x^2 - x^4)\\,dx = \\dfrac{2\\pi}{15}\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Một cổng có dạng parabol, chân cổng rộng 4 m và đỉnh cao 4 m. Chọn hệ trục sao cho cổng là hình phẳng giới hạn bởi \\(y = 4 - x^2\\) và trục \\(Ox\\).",
    "it": [
     [
-     "Diện tích cổng là \\(\\dfrac{32}{3}\\) m².",
-     true
+     "Diện tích cổng là \\(\\dfrac{16}{3}\\) m².",
+     false
     ],
     [
      "Diện tích cổng xấp xỉ 10,67 m².",
      true
     ],
     [
-     "Sơn mặt cổng với giá 50 nghìn đồng/m² hết khoảng 533 nghìn đồng.",
-     true
+     "Sơn mặt cổng với giá 50 nghìn đồng/m² hết khoảng 800 nghìn đồng.",
+     false
     ],
     [
      "Một cổng hình chữ nhật rộng 4 m, cao 4 m có diện tích nhỏ hơn cổng parabol.",
      false
     ]
    ],
-   "sol": "c) \\(\\dfrac{32}{3} \\cdot 50 \\approx 533\\). d) Hình chữ nhật có diện tích 16 m²."
+   "sol": "a) Sai, đúng là: Diện tích cổng là \\(\\dfrac{32}{3}\\) m². c) Sai: \\(\\dfrac{32}{3} \\cdot 50 \\approx 533\\). d) Hình chữ nhật có diện tích 16 m²."
   }
  ],
  "p3": [

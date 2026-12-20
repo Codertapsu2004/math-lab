@@ -306,8 +306,8 @@ const E: ExamDef = {
    "q": "Thời gian tập thể dục mỗi ngày của 40 học sinh được cho trong bảng. ",
    "it": [
     [
-     "Khoảng biến thiên bằng 25.",
-     true
+     "Khoảng biến thiên bằng 35.",
+     false
     ],
     [
      "\\(Q_1 \\approx 18{,}33\\).",
@@ -322,7 +322,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\Delta_Q \\approx 7{,}92\\).",
+   "sol": "a) Sai, đúng là: Khoảng biến thiên bằng 25. d) \\(\\Delta_Q \\approx 7{,}92\\).",
    "tab": [
     [
      "Thời gian (phút)",
@@ -356,19 +356,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(Q_1 = 15\\).",
-     true
-    ],
-    [
-     "\\(Q_3 = 30\\).",
-     true
-    ],
-    [
-     "Khoảng biến thiên bằng 30.",
+     "\\(Q_1 = 10\\).",
      false
+    ],
+    [
+     "\\(Q_3 = 25\\).",
+     false
+    ],
+    [
+     "Khoảng biến thiên bằng 40.",
+     true
     ]
    ],
-   "sol": "d) \\(40 - 0 = 40\\).",
+   "sol": "b) Sai, đúng là: \\(Q_1 = 15\\). c) Sai, đúng là: \\(Q_3 = 30\\). d) \\(40 - 0 = 40\\).",
    "tab": [
     [
      "Nhóm",
@@ -396,23 +396,23 @@ const E: ExamDef = {
    "q": "Xét các đặc trưng đo mức độ phân tán.",
    "it": [
     [
-     "Khoảng biến thiên dễ bị ảnh hưởng bởi giá trị ngoại lệ.",
-     true
+     "Khoảng biến thiên không bị ảnh hưởng bởi giá trị ngoại lệ.",
+     false
     ],
     [
      "Khoảng tứ phân vị ít bị ảnh hưởng bởi giá trị ngoại lệ hơn khoảng biến thiên.",
      true
     ],
     [
-     "Khoảng tứ phân vị luôn không âm.",
-     true
+     "Khoảng tứ phân vị có thể nhận giá trị âm.",
+     false
     ],
     [
-     "Khoảng tứ phân vị luôn lớn hơn khoảng biến thiên.",
-     false
+     "Khoảng tứ phân vị không lớn hơn khoảng biến thiên.",
+     true
     ]
    ],
-   "sol": "d) \\(Q_1\\) và \\(Q_3\\) nằm trong khoảng giá trị của mẫu nên \\(\\Delta_Q \\le R\\)."
+   "sol": "a) Sai, đúng là: Khoảng biến thiên dễ bị ảnh hưởng bởi giá trị ngoại lệ. c) Sai, đúng là: Khoảng tứ phân vị luôn không âm. d) \\(Q_1\\) và \\(Q_3\\) nằm trong khoảng giá trị của mẫu nên \\(\\Delta_Q \\le R\\)."
   },
   {
    "lv": [
@@ -428,19 +428,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Theo khoảng biến thiên, xạ thủ B bắn ổn định hơn.",
-     true
+     "Theo khoảng biến thiên, xạ thủ A bắn ổn định hơn.",
+     false
     ],
     [
-     "Hai đặc trưng có thể cho kết luận khác nhau.",
-     true
+     "Hai đặc trưng luôn cho cùng một kết luận.",
+     false
     ],
     [
      "Khoảng tứ phân vị của A lớn hơn của B.",
      false
     ]
    ],
-   "sol": "d) \\(1{,}2 < 2{,}5\\)."
+   "sol": "b) Sai, đúng là: Theo khoảng biến thiên, xạ thủ B bắn ổn định hơn. c) Sai, đúng là: Hai đặc trưng có thể cho kết luận khác nhau. d) \\(1{,}2 < 2{,}5\\)."
   }
  ],
  "p3": [
