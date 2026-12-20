@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=0.6]
+\draw[->] (-3.5,0)--(4.5,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,4.5) node[left]{$y$};
+\draw[thick,domain=-3:4,samples=60] plot (\x,{0.5*(\x-1)^2-2});
+\draw[dashed] (1,0)--(1,-2)--(0,-2);
+\node[below left] at (0,0) {$O$}; \node[above] at (1,0) {$1$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (3,0) {$3$}; \node[below] at (-1,0) {$-1$};
+\fill (3,0) circle (1.5pt) (-1,0) circle (1.5pt) (1,-2) circle (1.5pt);
+\end{tikzpicture}

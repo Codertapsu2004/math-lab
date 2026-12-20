@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=0.55]
+\draw[->] (-1.5,0)--(5.5,0) node[below]{$x$}; \draw[->] (0,-1.5)--(0,5) node[left]{$y$};
+\draw[thick,domain=-0.6:4.6,samples=60] plot (\x,{-(\x-2)^2+4});
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (2,0)--(2,4);
+\fill (2,4) circle (1.6pt);
+\end{tikzpicture}
