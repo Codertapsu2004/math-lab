@@ -243,11 +243,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\((A'BD) \\perp (ABCD)\\).",
-     false
+     "\\((A'BD)\\) không vuông góc với \\((ABCD)\\).",
+     true
     ]
    ],
-   "sol": "c) Sai: Gọi \\(O\\) là tâm đáy: góc \\(A'OA\\), \\(\\tan = \\dfrac{a}{a\\sqrt 2/2}\\).",
+   "sol": "c) Sai: Gọi \\(O\\) là tâm đáy: góc \\(A'OA\\), \\(\\tan = \\dfrac{a}{a\\sqrt 2/2} = \\sqrt 2\\). d) Góc giữa hai mặt phẳng có tang bằng \\(\\sqrt 2\\) nên không bằng \\(90^\\circ\\).",
    "fig": "b11-hop"
   },
   {
