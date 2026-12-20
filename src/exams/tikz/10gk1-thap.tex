@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.7]
+\fill[gray!25] (6.6,0) rectangle (7.4,5.4);
+\draw (6.6,0) rectangle (7.4,5.4);
+\coordinate (H) at (7,0); \coordinate (T) at (7,5.4); \coordinate (B) at (1.6,0); \coordinate (A) at (-1.9,0);
+\draw[thick] (-2.6,0)--(8.2,0);
+\draw[dashed] (A)--(T) (B)--(T);
+\draw[<->] (7.9,0)--(7.9,5.4) node[midway,right]{$h$};
+\pic[draw,angle radius=7mm,"$30^\circ$",angle eccentricity=1.6] {angle=H--A--T};
+\pic[draw,angle radius=7mm,"$45^\circ$",angle eccentricity=1.6] {angle=H--B--T};
+\fill (A) circle (1.5pt) node[below]{$A$}; \fill (B) circle (1.5pt) node[below]{$B$};
+\node[below] at (H) {$H$}; \node[above] at (T) {$T$};
+\draw[<->] (-1.9,-0.8)--(1.6,-0.8) node[midway,below]{$50$ m};
+\end{tikzpicture}

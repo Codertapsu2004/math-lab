@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.5]
+\fill[gray!25] (-6,-0.4) rectangle (6,0);
+\fill[gray!12,domain=0:180,smooth,samples=60] plot ({5*cos(\x)},{4*sin(\x)}) -- cycle;
+\draw[very thick,domain=0:180,smooth,samples=60] plot ({5*cos(\x)},{4*sin(\x)});
+\draw[thick] (-6,0)--(6,0);
+\draw[fill=orange!30] (-2,0) rectangle (2,3.2);
+\node at (0,2.1) {xe};
+\draw[dashed] (2,3.2)--(2,3.67);
+\fill (2,3.67) circle (2.5pt);
+\draw[<->] (-5,-1.1)--(5,-1.1) node[midway,below]{$10$ m};
+\draw[<->] (6.6,0)--(6.6,4) node[midway,right]{$4$ m};
+\draw[dashed] (0,4)--(6.6,4);
+\draw[<->] (-2,0.6)--(2,0.6) node[midway,above]{$4$ m};
+\end{tikzpicture}

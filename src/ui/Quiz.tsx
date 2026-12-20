@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { M } from './M';
+import TZ from '../exams/tikz-size.json';
 
-export type Q = { q: string; opts: string[]; ans: number; sol: string };
+/** Mức độ: nhận biết, thông hiểu, vận dụng, vận dụng cao. */
+export type Lv = 'NB' | 'TH' | 'VD' | 'VDC';
+/** fig: tên hình vẽ bằng TikZ (src/exams/tikz/<tên>.tex, vẽ ra de-hinh/<tên>.svg); tab: bảng số liệu, dòng đầu là tiêu đề. */
+export type Q = { q: string; opts: string[]; ans: number; sol: string; lv?: Lv; fig?: string; tab?: string[][] };
 
 /** Xáo thứ tự các lựa chọn mỗi lần mở trang, để đáp án không dồn vào một chữ cái. */
 function shuffle(q: Q): Q {
@@ -14,6 +18,22 @@ function shuffle(q: Q): Q {
 export function Rich({ s }: { s: string }) {
   const parts = s.split(/\\\(|\\\)/);
   return <>{parts.map((p, i) => i % 2 ? <M key={i} t={p} /> : <span key={i}>{p}</span>)}</>;
+}
+
+/** Hình vẽ TikZ của đề, hiện đúng cỡ đã vẽ (pt) và co lại trên màn hình hẹp. */
+export function Fig({ n }: { n: string }) {
+  const wh = (TZ as Record<string, number[]>)[n];
+  return <figure className="ex-fig"><img className="ex-tikz" src={'de-hinh/' + n + '.svg'} alt="Hình vẽ của câu hỏi" loading="lazy" style={wh ? { width: wh[0] * 1.3 + 'pt', aspectRatio: wh[0] + ' / ' + wh[1] } : undefined} /></figure>;
+}
+
+/** Bảng số liệu trong đề: ô viết công thức trong \( \). */
+export function Tab({ t }: { t: string[][] }) {
+  return <div className="ex-tab"><table><tbody>{t.map((r, i) => <tr key={i}>{r.map((c, j) => i === 0 || j === 0 ? <th key={j}><Rich s={c} /></th> : <td key={j}><Rich s={c} /></td>)}</tr>)}</tbody></table></div>;
+}
+
+/** Đề câu hỏi kèm bảng và hình nếu có. */
+export function Stem({ n, q }: { n: number; q: { q: string; fig?: string; tab?: string[][] } }) {
+  return <><p className="qz-q"><b>Câu {n}.</b> <Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{q.fig && <Fig n={q.fig} />}</>;
 }
 
 /** Bài kiểm tra trắc nghiệm có đồng hồ, tự chấm, có lời giải. raw: đề gốc, store: khóa lưu điểm cao nhất. */
@@ -55,13 +75,13 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
       <ol className="qz">
         {QS.map((q, i) => (
           <li key={i} className={done ? (pick[i] === q.ans ? 'ok' : 'no') : ''}>
-            <p className="qz-q"><b>Câu {i + 1}.</b> <Rich s={q.q} /></p>
+            <Stem n={i + 1} q={q} />
             <div className="qz-o">
               {q.opts.map((o, j) => (
                 <button key={j} type="button" disabled={done}
                   className={(pick[i] === j ? 'sel ' : '') + (done && j === q.ans ? 'right' : '')}
                   onClick={() => setPick(pick.map((p, k) => k === i ? j : p))}>
-                  <b>{'ABCD'[j]}.</b> <M t={o} />
+                  <b>{'ABCD'[j]}.</b> <M t={"\\displaystyle " + o} />
                 </button>
               ))}
             </div>

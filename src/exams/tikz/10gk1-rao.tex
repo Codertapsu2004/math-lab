@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.085]
+\coordinate (A) at (0,0); \coordinate (B) at (40,0); \coordinate (C) at (30,51.96);
+\fill[green!12] (A)--(B)--(C)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle;
+\coordinate (M) at (26,0); \coordinate (N) at ($(A)!0.44!(C)$);
+\draw[very thick,brown,dashed] (M)--(N);
+\pic[draw,angle radius=4mm,"$60^\circ$",angle eccentricity=1.7] {angle=B--A--C};
+\fill (A) circle (12pt) node[below left]{$A$}; \fill (B) circle (12pt) node[below right]{$B$}; \fill (C) circle (12pt) node[above]{$C$};
+\fill (M) circle (12pt) node[below]{$M$}; \fill (N) circle (12pt) node[left]{$N$};
+\node[below] at (13,0) {}; \node[below] at (33,-0.5) {};
+\node[below] at (11,-1) {$40$ m};
+\node[left] at (13,30) {$60$ m};
+\end{tikzpicture}

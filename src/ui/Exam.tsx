@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { M } from './M';
-import { Rich, type Q } from './Quiz';
+import { Rich, Stem, type Q, type Lv } from './Quiz';
 import { parse } from './Ask';
 
 /** Câu đúng sai: một đề dẫn và 4 ý a, b, c, d. */
-export type TF = { q: string; it: [string, boolean][]; sol: string };
+export type TF = { q: string; it: [string, boolean][]; sol: string; lv?: Lv[]; fig?: string; tab?: string[][] };
 /** Câu trả lời ngắn: đáp số là một số (tối đa 4 kí tự khi viết). */
-export type SA = { q: string; ans: number; sol: string };
+export type SA = { q: string; ans: number; sol: string; lv?: Lv; fig?: string; tab?: string[][] };
 export type ExamDef = { id: string; g: number; t: string; sub: string; min: number; p1: Q[]; p2: TF[]; p3: SA[] };
 
 const tfPts = (k: number) => [0, 0.1, 0.25, 0.5, 1][k];
@@ -64,11 +64,11 @@ export function Exam({ e }: { e: ExamDef }) {
       <ol className="qz">
         {P1.map((q, i) => (
           <li key={i} className={done ? (a1[i] === q.ans ? 'ok' : 'no') : ''}>
-            <p className="qz-q"><b>Câu {i + 1}.</b> <Rich s={q.q} /></p>
+            <Stem n={i + 1} q={q} />
             <div className="qz-o">
               {q.opts.map((o, j) => (
                 <button key={j} type="button" disabled={done} className={(a1[i] === j ? 'sel ' : '') + (done && j === q.ans ? 'right' : '')} onClick={() => setA1(a1.map((p, k) => k === i ? j : p))}>
-                  <b>{'ABCD'[j]}.</b> <M t={o} />
+                  <b>{'ABCD'[j]}.</b> <M t={"\\displaystyle " + o} />
                 </button>
               ))}
             </div>
@@ -82,7 +82,7 @@ export function Exam({ e }: { e: ExamDef }) {
           const k = q.it.filter(([, v], j) => a2[i][j] === v).length;
           return (
             <li key={i} className={done ? (k === 4 ? 'ok' : 'no') : ''}>
-              <p className="qz-q"><b>Câu {i + 1}.</b> <Rich s={q.q} /></p>
+              <Stem n={i + 1} q={q} />
               <div className="tf">
                 {q.it.map(([s, v], j) => (
                   <div key={j} className={'tf-row' + (done ? (a2[i][j] === v ? ' ok' : ' no') : '')}>
@@ -102,7 +102,7 @@ export function Exam({ e }: { e: ExamDef }) {
       <ol className="qz">
         {e.p3.map((q, i) => (
           <li key={i} className={done ? (ok3(i) ? 'ok' : 'no') : ''}>
-            <p className="qz-q"><b>Câu {i + 1}.</b> <Rich s={q.q} /></p>
+            <Stem n={i + 1} q={q} />
             <input className="sa-in" inputMode="decimal" disabled={done} value={a3[i]} placeholder="Đáp số" aria-label={'Đáp số câu ' + (i + 1)} onChange={ev => setA3(a3.map((x, k) => k === i ? ev.target.value : x))} />
             {done && <p className="qz-s"><b>{ok3(i) ? 'Đúng.' : `Đáp số: ${vn(q.ans)}.`}</b> <Rich s={q.sol} /></p>}
           </li>

@@ -556,3 +556,10 @@
 .predict .pr-in:focus{outline:3px solid color-mix(in oklab,var(--brand) 40%,transparent);outline-offset:1px}
 .box-warn{background:color-mix(in oklab,var(--sun) 16%,var(--surface))}
 .box-warn .box-t{background:var(--sun);color:var(--ink)}
+/* Hình TikZ và bảng số liệu trong đề */
+.ex-fig{margin:6px 0 10px;display:flex;justify-content:center}
+.ex-tikz{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;padding:5px;box-sizing:border-box}
+.ex-tab{overflow-x:auto;margin:6px 0 10px}
+.ex-tab table{border-collapse:collapse;margin:0 auto;font-size:.95em}
+.ex-tab th,.ex-tab td{border:1px solid var(--line,#c9c4d8);padding:4px 10px;text-align:center;white-space:nowrap}
+.ex-tab th{font-weight:600}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=0.09]
+\coordinate (O) at (0,0); \coordinate (A) at (30,0); \coordinate (B) at (20,34.64); \coordinate (C) at (50,34.64);
+\draw[dashed,gray] (A)--(C)--(B);
+\draw[->,very thick,blue!70!black] (O)--(A) node[below right]{$\vec F_1$};
+\draw[->,very thick,red!70!black] (O)--(B) node[above left]{$\vec F_2$};
+\draw[->,very thick] (O)--(C) node[above right]{$\vec F$};
+\pic[draw,angle radius=5mm,"$60^\circ$",angle eccentricity=1.7] {angle=A--O--B};
+\fill (O) circle (20pt) node[below left]{$O$};
+\end{tikzpicture}

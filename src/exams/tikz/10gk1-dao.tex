@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!8] (-1,0) rectangle (5,5.3);
+\coordinate (A) at (0,0); \coordinate (B) at (4,0);
+\coordinate (C) at ($(A)!{sin(60)/sin(50)}!70:(B)$);
+\fill[green!35!black!25] ($(C)+(0.25,0.15)$) ellipse (0.9 and 0.42);
+\draw[green!35!black!60] ($(C)+(0.25,0.15)$) ellipse (0.9 and 0.42);
+\draw[thick] (A)--(B)--(C)--cycle;
+\fill[brown!25] (-1,-0.35) rectangle (5,0); \draw[very thick,brown] (-1,0)--(5,0);
+\pic[draw,angle radius=5mm,"$70^\circ$",angle eccentricity=1.8] {angle=B--A--C};
+\pic[draw,angle radius=5mm,"$60^\circ$",angle eccentricity=1.8] {angle=C--B--A};
+\fill (A) circle (1.5pt) node[below]{$A$}; \fill (B) circle (1.5pt) node[below]{$B$}; \fill (C) circle (1.5pt) node[above left]{$C$};
+\node[below] at (2,0) {$40$ m};
+\node[blue!60!black] at (4.1,4.9) {mặt hồ};
+\node[green!30!black] at ($(C)+(0.75,0.1)$) {đảo};
+\end{tikzpicture}

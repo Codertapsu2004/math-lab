@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.45]
+\fill[gray!15,domain=-4:4,smooth,samples=60] plot (\x,{-0.5*\x*\x+8}) -- cycle;
+\draw[very thick,domain=-4:4,smooth,samples=60] plot (\x,{-0.5*\x*\x+8});
+\draw[->] (-5.5,0)--(5.8,0) node[below]{$x$};
+\draw[->] (0,-0.6)--(0,9.4) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\fill (-4,0) circle (3pt) node[below]{$-4$}; \fill (4,0) circle (3pt) node[below]{$4$};
+\draw[dashed] (3,0) node[below]{$3$}--(3,3.5)--(0,3.5) node[left]{$3{,}5$};
+\fill (3,3.5) circle (3pt);
+\draw[<->] (-4,-1.6)--(4,-1.6) node[midway,below]{$8$ m};
+\end{tikzpicture}
