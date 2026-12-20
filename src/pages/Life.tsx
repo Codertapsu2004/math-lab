@@ -1,4 +1,4 @@
-const APPS: { t: string; d: string; g: string; h: string }[] = [
+export const APPS: { t: string; d: string; g: string; h: string }[] = [
   { t: 'Xe tải có qua được cổng parabol?', d: 'Đo cổng, đo xe, dùng hàm số bậc hai để biết xe qua lọt hay không.', g: 'Lớp 10 · Hàm số bậc hai', h: '#/bai/10-16?phan=ung-dung' },
   { t: 'Bán giá bao nhiêu để lãi nhiều nhất?', d: 'Giá tăng thì khách giảm. Tìm điểm cân bằng bằng đỉnh parabol.', g: 'Lớp 10 · Hàm số bậc hai', h: '#/doi-song/gia-ban' },
   { t: 'Gửi tiết kiệm bao lâu thì gấp đôi?', d: 'Lãi kép, cấp số nhân và lôgarit trên cùng một khoản tiền.', g: 'Lớp 11 · Cấp số nhân, lôgarit', h: '#/doi-song/tiet-kiem' },

@@ -3,9 +3,10 @@ import '../styles/home.css';
 
 const AREAS = [
   { k: 'lab', big: true, c: 'var(--brand)', t: 'Phòng thực hành', n: '79 phòng', chips: ['Đồ thị', 'Hình học', 'Không gian'], d: 'Mỗi bài là một phòng thực hành: kéo thanh trượt, kéo đỉnh, xoay hình và tự rút ra công thức.', h: '#/thuc-hanh', go: 'Vào phòng thực hành', ico: 'M5 26q11-36 22 0M4 27h24' },
-  { k: 'review', big: true, c: 'var(--accent)', t: 'Ôn bài 10 · 11 · 12', n: 'Theo SGK KNTT', chips: ['Lí thuyết', 'Bài tập', 'Kiểm tra 15 phút'], d: 'Đi theo đúng từng bài sách Kết nối tri thức, công thức hiển thị chuẩn, bài tập chấm ngay.', h: '#/on-bai/10', go: 'Vào ôn bài', ico: 'M9 6h14v20H9zM12 11h8M12 15h8M12 19h5' },
-  { k: 'exam', c: 'var(--pink)', t: 'Luyện thi', n: '90 phút', chips: ['Trắc nghiệm', 'Đúng sai', 'Trả lời ngắn'], d: 'Đề sau mỗi bài, giữa kì, cuối kì theo cấu trúc đề tốt nghiệp môn Toán.', h: '#/luyen-thi/10', go: 'Xem khu luyện thi', ico: 'M7 16l5 5 13-13M5 27h22' },
-  { k: 'life', c: 'var(--sun)', t: 'Toán đời sống', n: 'Ứng dụng', chips: ['Lãi suất', 'Xác suất', 'Tối ưu'], d: 'Cổng parabol, tiền gửi tiết kiệm, cơ hội trúng thưởng: Toán ở quanh ta.', h: '#/doi-song', go: 'Khám phá ứng dụng', ico: 'M16 5l3.5 7 7.5 1-5.5 5.3 1.3 7.7L16 22.4 9.2 26l1.3-7.7L5 13l7.5-1z' },
+  { k: 'path', big: true, c: 'var(--accent)', t: 'Lộ trình học', n: 'Theo SGK KNTT', chips: ['Bản đồ bài', 'Bài nền', 'Gợi ý học tiếp'], d: 'Mọi bài lớp 10, 11, 12 trên một bản đồ, xếp theo chương sách Kết nối tri thức, chỉ rõ bài nào nên học trước.', h: '#/lo-trinh', go: 'Xem lộ trình', ico: 'M6 24c6 0 6-16 12-16s6 10 8 10M6 24h0M26 18h0' },
+  { k: 'practice', c: 'var(--pink)', t: 'Góc luyện tập', n: 'Không tính giờ', chips: ['Kiểm tra 15 phút', 'Đề học kì', 'In đề'], d: 'Luyện từng bài, đề giữa kì, cuối kì và thi thử theo cấu trúc đề tốt nghiệp môn Toán.', h: '#/luyen-tap', go: 'Vào góc luyện tập', ico: 'M7 16l5 5 13-13M5 27h22' },
+  { k: 'explore', c: 'var(--sun)', t: 'Khám phá', n: 'Toán quanh ta', chips: ['Lãi suất', 'Xác suất', 'Tối ưu'], d: 'Chảo vệ tinh, tiền tiết kiệm, xét nghiệm y tế: câu hỏi đời thường mà Toán trả lời được.', h: '#/kham-pha', go: 'Khám phá', ico: 'M16 5l3.5 7 7.5 1-5.5 5.3 1.3 7.7L16 22.4 9.2 26l1.3-7.7L5 13l7.5-1z' },
+  { k: 'notebook', c: 'var(--mint)', t: 'Sổ tay của tôi', n: 'Có tài khoản', chips: ['Ghi chú', 'Câu sai', 'Tiến độ'], d: 'Bài đã học, ghi chú, câu sai được hẹn ôn lại đúng lúc. Lưu trên tài khoản, dùng chung với Physics Lab.', h: '#/so-tay', go: 'Mở sổ tay', ico: 'M9 5h14v22H9zM13 10h6M13 14h6' },
 ];
 const FLOW: [string, string][] = [
   ['Khởi động', 'Một tình huống thật để tò mò'],
@@ -45,7 +46,7 @@ export default function Home() {
           <p className="lead">Kéo thanh trượt để parabol đổi dáng, kéo đỉnh tam giác để thấy định lí côsin hiện ra, xoay hình chóp để hiểu quan hệ vuông góc. Mỗi bài đọc từ trên xuống, có bài tập chấm ngay và đề luyện thi.</p>
           <div className="hm-cta">
             <a className="btn btn-p" href="#/bai/10-16">Học thử bài Hàm số bậc hai</a>
-            <a className="btn" href="#/on-bai/10">Xem mục lục ôn bài</a>
+            <a className="btn" href="#/lo-trinh/10">Xem lộ trình học</a>
           </div>
         </div>
         <Desk />
@@ -54,13 +55,13 @@ export default function Home() {
         <ul className="hm-stats">
           <li className="card"><b>3</b><span>lớp 10, 11, 12</span></li>
           <li className="card"><b>{total}</b><span>bài theo SGK</span></li>
-          <li className="card"><b>4</b><span>khu học</span></li>
+          <li className="card"><b>5</b><span>khu học</span></li>
           <li className="card"><b>3</b><span>dạng câu hỏi thi</span></li>
           <li className="card"><b>{Object.keys(READY).length}</b><span>bài đã mở</span></li>
         </ul>
       </section>
       <section className="wrap hm-sec">
-        <h2>Bốn khu học</h2>
+        <h2>Năm khu học</h2>
         <p className="muted">Mọi khu dùng chung một thanh menu ở đầu trang.</p>
         <div className="hm-areas">
           {AREAS.map(a => (
@@ -82,7 +83,7 @@ export default function Home() {
             <div key={g} className="card hm-grade">
               <header style={{ background: GRADES[g].color }}><b>Lớp {g}</b><span>{countLessons(g)} bài · {GRADES[g].tag}</span></header>
               <ol>{GRADES[g].chaps.slice(0, 5).map(c => <li key={c.n}>{c.t}</li>)}{GRADES[g].chaps.length > 5 && <li className="muted">và {GRADES[g].chaps.length - 5} chương nữa</li>}</ol>
-              <div className="hm-row"><a className="btn btn-s" href={`#/on-bai/${g}`}>Ôn bài lớp {g}</a><a className="btn btn-s" href={`#/luyen-thi/${g}`}>Luyện thi</a></div>
+              <div className="hm-row"><a className="btn btn-s" href={`#/lo-trinh/${g}`}>Lộ trình lớp {g}</a><a className="btn btn-s" href={`#/luyen-tap/${g}`}>Luyện tập</a></div>
             </div>
           ))}
         </div>

@@ -60,7 +60,7 @@ a.card:hover{transform:translate(-2px,-2px);box-shadow:var(--pop-lg)}
 .mnav-panel a{text-decoration:none;color:var(--ink);font-weight:600;padding:10px 12px;border-radius:12px}
 .mnav-panel a:hover{background:var(--surface-2)}
 .mnav-panel a.on{background:var(--brand);color:#fff}
-@media(max-width:900px){.head nav{display:none}.mnav{display:block}}
+@media(max-width:1120px){.head nav{display:none}.mnav{display:block;margin-left:8px}.acct{margin-left:auto}}
 .foot{margin-top:60px;padding:22px 0 30px;border-top:3px solid var(--sun);color:var(--muted);font-size:14.5px}
 
 /* Trang khu */

@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react';
 export type Route =
   | { k: 'home' } | { k: 'lab'; g: number } | { k: 'review'; g: number } | { k: 'exam'; g: number }
-  | { k: 'life' } | { k: 'lifeapp'; id: string; part?: string } | { k: 'lesson'; id: string; part?: string; lab?: boolean } | { k: 'de'; id: string } | { k: '404' };
+  | { k: 'life' } | { k: 'lifeapp'; id: string; part?: string } | { k: 'lesson'; id: string; part?: string; lab?: boolean } | { k: 'de'; id: string }
+  | { k: 'explore' } | { k: 'path'; g: number } | { k: 'practice'; g: number } | { k: 'notebook'; tab: string } | { k: 'account'; sub: string } | { k: 'stats' } | { k: '404' };
 export function parse(h: string): Route {
   const p = h.replace(/^#\/?/, '');
   if (p === '' || p === 'trang-chu') return { k: 'home' };
-  if (p === 'doi-song') return { k: 'life' };
+  if (p === 'doi-song' || /^kham-pha(\?.*)?$/.test(p)) return { k: 'explore' };
+  if (p === 'thong-ke') return { k: 'stats' };
+  let t = p.match(/^so-tay(?:\/([a-z-]+))?(?:\?.*)?$/);
+  if (t) return { k: 'notebook', tab: t[1] || 'tong-quan' };
+  t = p.match(/^tai-khoan(?:\/([a-z-]+))?$/);
+  if (t) return { k: 'account', sub: t[1] || '' };
+  t = p.match(/^(?:lo-trinh|on-bai)(?:\/(10|11|12))?(?:\?.*)?$/);
+  if (t) return { k: 'path', g: +(t[1] || 0) };
+  t = p.match(/^(?:luyen-tap|luyen-thi)(?:\/(10|11|12))?$/);
+  if (t) return { k: 'practice', g: +(t[1] || 0) };
   let a = p.match(/^doi-song\/([a-z-]+)(?:\?phan=([a-z0-9-]+))?$/);
   if (a) return { k: 'lifeapp', id: a[1], part: a[2] };
   let m = p.match(/^thuc-hanh(?:\/(10|11|12))?$/);
   if (m) return { k: 'lab', g: +(m[1] || 10) };
-  m = p.match(/^on-bai(?:\/(10|11|12))?$/);
-  if (m) return { k: 'review', g: +(m[1] || 10) };
-  m = p.match(/^luyen-thi(?:\/(10|11|12))?$/);
-  if (m) return { k: 'exam', g: +(m[1] || 10) };
   m = p.match(/^bai\/([0-9]+-[0-9]+)(?:\?phan=([a-z0-9-]+)(&lab=1)?)?$/);
   if (m) return { k: 'lesson', id: m[1], part: m[2], lab: !!m[3] };
   m = p.match(/^de\/([a-z0-9-]+)$/);

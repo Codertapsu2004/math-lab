@@ -79,7 +79,7 @@ export default function L10_18({ part }: { part?: string }) {
   ];
   return (
     <LessonShell
-      crumbs={[['Ôn bài', '#/on-bai/10'], ['Lớp 10', '#/on-bai/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
+      crumbs={[['Lộ trình học', '#/lo-trinh/10'], ['Lớp 10', '#/lo-trinh/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
       title="Bài 18. Phương trình quy về phương trình bậc hai"
       lead="Đặt trạm sạc cách đều hai nhà, kéo dây điện ra đảo vừa đủ chiều dài: những bài toán này dẫn tới phương trình có ẩn nằm dưới dấu căn. Bạn sẽ bình phương để đưa về phương trình bậc hai, và thấy trên đồ thị vì sao có nghiệm phải loại."
       chips={['Toán 10 · Kết nối tri thức', 'Tập 2', 'Khoảng 45 phút', '11 phần']}

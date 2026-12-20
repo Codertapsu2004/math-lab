@@ -3,12 +3,17 @@ import { createPortal } from 'react-dom';
 import { M } from './M';
 import { Rich, Stem, Tab, Fig, type Q, type Lv } from './Quiz';
 import { parse } from './Ask';
+import { qkey, recordAll, SaveLine } from './Sync';
+import { mid } from '../store/api';
+import { useAuth } from '../store/auth';
+import type { AnswerIn, SaveState } from '../store/outbox';
 
 /** Câu đúng sai: một đề dẫn và 4 ý a, b, c, d. */
 export type TF = { q: string; it: [string, boolean][]; sol: string; lv?: Lv[]; fig?: string; tab?: string[][] };
 /** Câu trả lời ngắn: đáp số là một số (tối đa 4 kí tự khi viết). */
 export type SA = { q: string; ans: number; sol: string; lv?: Lv; fig?: string; tab?: string[][] };
-export type ExamDef = { id: string; g: number; t: string; sub: string; min: number; p1: Q[]; p2: TF[]; p3: SA[] };
+/** lid: mã bài học của đề luyện sau bài, để câu đã làm tính vào tiến độ của bài đó. */
+export type ExamDef = { id: string; g: number; t: string; sub: string; min: number; p1: Q[]; p2: TF[]; p3: SA[]; lid?: string };
 
 const tfPts = (k: number) => [0, 0.1, 0.25, 0.5, 1][k];
 const vn = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',');
@@ -141,12 +146,29 @@ export function Exam({ e }: { e: ExamDef }) {
   useEffect(() => {
     if (done && score > best) { setBest(score); try { localStorage.setItem(key, String(score)); } catch { /* bộ nhớ bị chặn */ } }
   }, [done]);
-  const restart = () => { setA1(P1.map(() => null)); setA2(e.p2.map(() => [null, null, null, null])); setA3(e.p3.map(() => '')); setSeen(new Set()); setDone(false); setLeft(e.min * 60); setOn(true); window.scrollTo(0, 0); };
+  /** Câu trả lời để ghi lên tài khoản: k là mã câu dạng 1-3, 2-0, 3-5. Câu chưa làm thì bỏ qua. */
+  const [sv, setSv] = useState<SaveState | 'saving' | ''>('');
+  const sent = useMemo(() => new Set<string>(), [e]);
+  const ans = (k: string): AnswerIn | null => {
+    const [pt, n] = k.split('-').map(Number), base = { lesson_id: mid(e.lid ?? e.id), lesson_title: e.t + ' · Toán ' + e.g, source: 'de' as const };
+    if (pt === 1) { const q = P1[n]; if (a1[n] === null) return null; return { ...base, question_key: 'm:de:' + qkey(q.q), level: q.lv ?? '', question: { t: 'mc', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol, fig: q.fig, tab: q.tab }, chosen: a1[n], is_correct: a1[n] === q.ans }; }
+    if (pt === 2) { const q = e.p2[n]; if (a2[n].every(x => x === null)) return null; return { ...base, question_key: 'm:de:' + qkey(q.q + q.it[0][0]), level: (q.lv ?? []).join(','), question: { t: 'tf', q: q.q, it: q.it, sol: q.sol, fig: q.fig, tab: q.tab }, chosen: a2[n], is_correct: q.it.every(([, v], j) => a2[n][j] === v) }; }
+    const q = e.p3[n]; if (!a3[n].trim()) return null; return { ...base, question_key: 'm:de:' + qkey(q.q), level: q.lv ?? '', question: { t: 'sa', q: q.q, ans: q.ans, sol: q.sol, fig: q.fig, tab: q.tab }, chosen: a3[n], is_correct: ok3(n) };
+  };
+  const save = (ks: string[]) => {
+    if (useAuth.getState().mode !== 'user') return;
+    const list = ks.filter(k => !sent.has(k)).map(k => { sent.add(k); return ans(k); }).filter((x): x is AnswerIn => !!x);
+    if (!list.length) return;
+    setSv('saving'); void recordAll(list).then(setSv);
+  };
+  const allKeys = () => [...P1.map((_, i) => '1-' + i), ...e.p2.map((_, i) => '2-' + i), ...e.p3.map((_, i) => '3-' + i)];
+  useEffect(() => { if (done) save(allKeys()); }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
+  const restart = () => { sent.clear(); setSv(''); setA1(P1.map(() => null)); setA2(e.p2.map(() => [null, null, null, null])); setA3(e.p3.map(() => '')); setSeen(new Set()); setDone(false); setLeft(e.min * 60); setOn(true); window.scrollTo(0, 0); };
   const filled = a1.filter(x => x !== null).length + a2.flat().filter(x => x !== null).length + a3.filter(x => x.trim()).length;
   const total = P1.length + e.p2.length * 4 + e.p3.length;
   const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
   const show = (k: string) => done || seen.has(k);
-  const check = (k: string) => setSeen(new Set(seen).add(k));
+  const check = (k: string) => { setSeen(new Set(seen).add(k)); save([k]); };
   const practice = mode === 'luyen';
   const paper = print && createPortal(<div className="ex-print-only"><Paper e={e} withKey={print === 'dap-an'} /></div>, document.body);
   const printBtns = <div className="ex-print-btns"><button type="button" className="btn" onClick={() => setPrint('de')}>In đề hoặc lưu PDF</button><button type="button" className="btn" onClick={() => setPrint('dap-an')}>In đề kèm đáp án</button></div>;
@@ -168,6 +190,7 @@ export function Exam({ e }: { e: ExamDef }) {
         <button type="button" role="radio" className="card" aria-checked={mode === 'thi'} onClick={() => setMode('thi')}><b>Thi thử {e.min} phút</b><span className="muted">Có đồng hồ đếm ngược. Lời giải hiện sau khi nộp bài.</span></button>
       </div>
       {best >= 0 && <p className="muted">Điểm cao nhất của bạn trên máy này: <b>{vn(best)}/10</b>.</p>}
+      <SaveLine s="" />
       <button type="button" className="btn btn-p" onClick={() => { setOn(true); window.scrollTo(0, 0); }}>{practice ? 'Bắt đầu luyện tập' : 'Bắt đầu tính giờ'}</button>
       {printBtns}
       {paper}
@@ -181,6 +204,7 @@ export function Exam({ e }: { e: ExamDef }) {
         <span>{done ? `Phần I: ${vn(s1)} · Phần II: ${vn(s2)} · Phần III: ${vn(s3)}` : `Đã làm ${filled}/${total} ý`}</span>
         {done ? <button type="button" className="tg on" onClick={restart}>Làm lại</button> : <button type="button" className="tg on" onClick={() => { if (filled < total && !confirm('Bạn còn ý chưa làm. Vẫn nộp bài?')) return; setDone(true); }}>Nộp bài</button>}
       </div>
+      <SaveLine s={sv} />
       <h3 className="ex-h">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h3>
       <ol className="qz">
         {P1.map((q, i) => { const k = '1-' + i, sh = show(k); return (

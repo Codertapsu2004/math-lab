@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { M } from './M';
 import TZ from '../exams/tikz-size.json';
+import { qkey, recordAll, SaveLine, useLesson } from './Sync';
+import { mid } from '../store/api';
+import { useAuth } from '../store/auth';
+import type { SaveState } from '../store/outbox';
 
 /** Mức độ: nhận biết, thông hiểu, vận dụng, vận dụng cao. */
 export type Lv = 'NB' | 'TH' | 'VD' | 'VDC';
@@ -78,13 +82,21 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
   useEffect(() => {
     if (done && score > best) { setBest(score); try { localStorage.setItem(store, String(score)); } catch { /* trình duyệt chặn bộ nhớ */ } }
   }, [done]);
+  const L = useLesson();
+  const [sv, setSv] = useState<SaveState | 'saving' | ''>('');
+  useEffect(() => {
+    if (!done || !L || useAuth.getState().mode !== 'user') return;
+    const list = QS.flatMap((q, i) => pick[i] === null ? [] : [{ question_key: 'm:' + L.id + ':' + qkey(q.q), lesson_id: mid(L.id), lesson_title: L.title, source: 'kiem-tra' as const, level: q.lv ?? '', question: { t: 'mc', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol, fig: q.fig, tab: q.tab }, chosen: pick[i], is_correct: pick[i] === q.ans }]);
+    if (!list.length) return;
+    setSv('saving'); void recordAll(list).then(setSv);
+  }, [done]);
   const restart = () => { setPick(QS.map(() => null)); setDone(false); setLeft(min * 60); setOn(true); };
   const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
   const sc = String(score).replace('.', ',');
   if (!on) return (
     <div className="quiz-start card">
       <b>Kiểm tra {min} phút · {N} câu trắc nghiệm · thang điểm 10</b>
-      <p className="muted">Đồng hồ bắt đầu chạy khi bạn bấm nút. Hết giờ, bài tự nộp. Sau khi nộp có lời giải từng câu.{best >= 0 && <> Điểm cao nhất của bạn: <b>{String(best).replace('.', ',')}/10</b>.</>}</p>
+      <p className="muted">Đồng hồ bắt đầu chạy khi bạn bấm nút. Hết giờ, bài tự nộp. Sau khi nộp có lời giải từng câu.{best >= 0 && <> Điểm cao nhất của bạn trên máy này: <b>{String(best).replace('.', ',')}/10</b>.</>}</p>
       <button type="button" className="btn btn-p" onClick={() => setOn(true)}>Bắt đầu làm bài</button>
     </div>
   );
@@ -93,8 +105,9 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
       <div className={'quiz-bar' + (done ? ' done' : left < 120 ? ' low' : '')}>
         {done ? <b>Điểm: {sc}/10</b> : <b className="num">⏱ {mm}:{ss}</b>}
         <span>Đã chọn {pick.filter(p => p !== null).length}/{N}</span>
-        {done ? <button type="button" className="tg on" onClick={restart}>Làm lại</button> : <button type="button" className="tg on" onClick={() => setDone(true)}>Nộp bài</button>}
+        {done ? <button type="button" className="tg on" onClick={() => { setSv(''); restart(); }}>Làm lại</button> : <button type="button" className="tg on" onClick={() => setDone(true)}>Nộp bài</button>}
       </div>
+      {done && L && <SaveLine s={sv} n={pick.filter(x => x !== null).length} />}
       <ol className="qz">
         {QS.map((q, i) => (
           <li key={i} className={done ? (pick[i] === q.ans ? 'ok' : 'no') : ''}>

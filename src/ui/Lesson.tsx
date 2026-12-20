@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { withOpening } from './Open';
+import { LessonCtx, NotesBox, ProgressLine, useProgressSync } from './Sync';
 export type Part = { id: string; t: string; el: React.ReactNode };
 
 /** Tìm các "điểm dừng" trong một phần: mỗi lần bấm Tiếp hiện thêm đến điểm dừng kế tiếp.
@@ -38,6 +39,16 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
   const si = Math.min(step[part.id] ?? 0, stops.length - 1);
   const shown = stops[si];
   const more = si < stops.length - 1;
+  const lid = (/#\/bai\/(\d+-\d+)/.exec(location.hash) || [])[1];
+  // Chế độ xem cả bài: phần nào cuộn tới màn hình thì tính là đã xem.
+  const [seenAll, setSeenAll] = useState<number[]>([]);
+  useEffect(() => {
+    if (!all || !lid) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = p.parts.findIndex(x => 'p-' + x.id === e.target.id); if (i >= 0) setSeenAll(a => a.includes(i) ? a : [...a, i]); } }), { rootMargin: '0px 0px -40% 0px' });
+    lec.current?.querySelectorAll('section.sec').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, [all, lid]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sync = useProgressSync(lid, p0.title, N, cur, seenAll);
 
   // Đo lại các điểm dừng mỗi lần vẽ (nội dung có thể đổi, ví dụ bấm Bắt đầu kiểm tra).
   useLayoutEffect(() => {
@@ -106,6 +117,7 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
   const hide = all ? '' : `#p-${part.id}>.sec-b>:nth-child(n+${shown + 1}){display:none}`;
 
   return (
+    <LessonCtx.Provider value={lid ? { id: lid, title: p0.title } : null}>
     <article className="wrap ls">
       {fromLab && <a className="btn btn-s lab-back" href={`#/thuc-hanh/${labG}`}>← Về Phòng thực hành lớp {labG}</a>}
       <nav className="crumbs" aria-label="Đường dẫn">
@@ -115,6 +127,7 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
         <h1>{p.title}</h1>
         <p className="lead">{p.lead}</p>
         <div className="chips">{p.chips.map(c => <span key={c}>{c}</span>)}</div>
+        {lid && <ProgressLine st={sync} N={N} />}
       </header>
       <div ref={lec} className={'lecture' + (fs ? ' fs' : '') + (all ? ' lec-all' : '')}>
         <div className="lec-bar">
@@ -155,12 +168,14 @@ export function LessonShell(p0: { crumbs: [string, string?][]; title: string; le
                 ? <button type="button" className="btn btn-p" onClick={next}>Tiếp ↓</button>
                 : cur < N - 1
                   ? <button type="button" className="btn btn-p" onClick={next}>{p.parts[cur + 1].t} →</button>
-                  : <a className="btn btn-p" href={[...p.crumbs].reverse().find(c => c[1])?.[1] ?? '#/on-bai'}>Xong bài · về danh sách</a>}
+                  : <a className="btn btn-p" href={[...p.crumbs].reverse().find(c => c[1])?.[1] ?? '#/lo-trinh'}>Xong bài · về danh sách</a>}
             </div>
           </nav>
         )}
       </div>
+      {lid && <NotesBox id={lid} title={p0.title} />}
     </article>
+    </LessonCtx.Provider>
   );
 }
 

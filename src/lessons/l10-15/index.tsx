@@ -101,7 +101,7 @@ export default function L10_15({ part }: { part?: string }) {
   ];
   return (
     <LessonShell
-      crumbs={[['Ôn bài', '#/on-bai/10'], ['Lớp 10', '#/on-bai/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
+      crumbs={[['Lộ trình học', '#/lo-trinh/10'], ['Lớp 10', '#/lo-trinh/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
       title="Bài 15. Hàm số"
       lead="Nhiệt độ theo giờ, tiền điện theo số kWh, diện tích theo độ dài cạnh: đâu đâu cũng có một đại lượng phụ thuộc vào đại lượng khác. Bài này giúp bạn gọi đúng tên mối phụ thuộc đó, tìm tập xác định, đọc đồ thị và nhận ra khi nào hàm số tăng hay giảm."
       chips={['Toán 10 · Kết nối tri thức', 'Tập 2', 'Khoảng 45 phút', '11 phần']}

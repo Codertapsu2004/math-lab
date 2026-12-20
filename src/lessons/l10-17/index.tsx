@@ -95,7 +95,7 @@ export default function L10_17({ part }: { part?: string }) {
   ];
   return (
     <LessonShell
-      crumbs={[['Ôn bài', '#/on-bai/10'], ['Lớp 10', '#/on-bai/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
+      crumbs={[['Lộ trình học', '#/lo-trinh/10'], ['Lớp 10', '#/lo-trinh/10'], ['Chương VI. Hàm số, đồ thị và ứng dụng']]}
       title="Bài 17. Dấu của tam thức bậc hai"
       lead="Bán giá nào thì có lãi, quả bóng ở trên cao bao lâu: những câu hỏi này đều quy về việc xét xem một biểu thức bậc hai khi nào dương, khi nào âm. Bạn sẽ đọc dấu ngay trên parabol, rồi dùng nó để giải bất phương trình."
       chips={['Toán 10 · Kết nối tri thức', 'Tập 2', 'Khoảng 45 phút', '11 phần']}

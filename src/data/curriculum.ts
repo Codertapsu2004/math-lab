@@ -41,3 +41,11 @@ export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] 
 };
 export const countLessons = (g: number) => GRADES[g].chaps.reduce((s, c) => s + c.ls.length, 0);
 
+/** Tên bài theo mã 10-1. */
+export function titleOf(id: string): string {
+  const [g, n] = id.split('-').map(Number);
+  for (const c of GRADES[g]?.chaps ?? []) for (const [k, t] of c.ls) if (k === n) return t;
+  return '';
+}
+/** Chương chứa bài. */
+export function chapOf(id: string) { const [g, n] = id.split('-').map(Number); return GRADES[g]?.chaps.find(c => c.ls.some(([k]) => k === n)); }
