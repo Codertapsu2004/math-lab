@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Xét các giới hạn sau.",
    "it": [
     [
-     "\\(\\lim\\dfrac{n + 1}{n} = 1\\).",
-     true
+     "\\(\\lim\\dfrac{n + 1}{n} = 0\\).",
+     false
     ],
     [
      "\\(\\lim\\dfrac{(-1)^n}{n} = 0\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(\\dfrac{5}{4} > 1\\) nên \\(\\left(\\dfrac{5}{4}\\right)^n \\to +\\infty\\)."
+   "sol": "a) Sai, đúng là: \\(\\lim\\dfrac{n + 1}{n} = 1\\). d) \\(\\dfrac{5}{4} > 1\\) nên \\(\\left(\\dfrac{5}{4}\\right)^n \\to +\\infty\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(u_n < 3\\) với mọi \\(n \\ge 1\\).",
-     true
-    ],
-    [
-     "\\(u_1 = \\dfrac{5}{2}\\).",
-     true
-    ],
-    [
-     "\\(\\lim(u_n - 2) = 1\\).",
+     "\\(u_n > 3\\) với mọi \\(n \\ge 1\\).",
      false
+    ],
+    [
+     "\\(u_1 = 2\\).",
+     false
+    ],
+    [
+     "\\(\\lim(u_n - 2) = 0\\).",
+     true
     ]
    ],
-   "sol": "\\(u_n = 2 + \\dfrac{1}{n^2 + 1}\\). d) Giới hạn bằng 0."
+   "sol": "\\(u_n = 2 + \\dfrac{1}{n^2 + 1}\\). b) Sai, đúng là: \\(u_n < 3\\) với mọi \\(n \\ge 1\\). c) Sai, đúng là: \\(u_1 = \\dfrac{5}{2}\\). d) Giới hạn bằng 0."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho cấp số nhân lùi vô hạn có \\(u_1 = 6\\), \\(q = \\dfrac{1}{3}\\).",
    "it": [
     [
-     "\\(|q| < 1\\).",
-     true
+     "\\(|q| > 1\\).",
+     false
     ],
     [
      "Tổng của cấp số nhân là 9.",
      true
     ],
     [
-     "\\(u_3 = \\dfrac{2}{3}\\).",
-     true
+     "\\(u_3 = 2\\).",
+     false
     ],
     [
-     "Tổng ba số hạng đầu bằng 8.",
-     false
+     "Tổng ba số hạng đầu bằng \\(\\dfrac{26}{3}\\).",
+     true
     ]
    ],
-   "sol": "b) \\(\\dfrac{6}{1 - 1/3}\\). d) \\(6 + 2 + \\dfrac{2}{3} = \\dfrac{26}{3}\\)."
+   "sol": "a) Sai, đúng là: \\(|q| < 1\\). b) \\(\\dfrac{6}{1 - 1/3}\\). c) Sai, đúng là: \\(u_3 = \\dfrac{2}{3}\\). d) \\(6 + 2 + \\dfrac{2}{3} = \\dfrac{26}{3}\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Lần nảy thứ \\(n\\) bóng lên cao \\(12 \\cdot \\left(\\dfrac{1}{2}\\right)^n\\) m.",
-     true
+     "Lần nảy thứ \\(n\\) bóng lên cao \\(12 \\cdot \\left(\\dfrac{1}{2}\\right)^{n - 1}\\) m.",
+     false
     ],
     [
-     "Tổng quãng đường bóng đi được đến khi dừng là 36 m.",
-     true
+     "Tổng quãng đường bóng đi được đến khi dừng là 24 m.",
+     false
     ],
     [
      "Tổng quãng đường bóng đi được lớn hơn 40 m.",
      false
     ]
    ],
-   "sol": "c) \\(12 + 2(6 + 3 + 1{,}5 + \\dots) = 12 + 2 \\cdot \\dfrac{6}{1 - 1/2} = 36\\)."
+   "sol": "b) Sai, đúng là: Lần nảy thứ \\(n\\) bóng lên cao \\(12 \\cdot \\left(\\dfrac{1}{2}\\right)^n\\) m. c) Sai: \\(12 + 2(6 + 3 + 1{,}5 + \\dots) = 12 + 2 \\cdot \\dfrac{6}{1 - 1/2} = 36\\)."
   }
  ],
  "p3": [

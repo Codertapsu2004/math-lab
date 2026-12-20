@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(f(x) = 2\\cos\\left(2x - \\dfrac{\\pi}{3}\\right)\\).",
    "it": [
     [
-     "Tập xác định là \\(\\mathbb R\\).",
-     true
+     "Tập xác định là \\(\\mathbb R \\setminus \\left\\{\\dfrac{\\pi}{6} + k\\pi,\\ k \\in \\mathbb Z\\right\\}\\).",
+     false
     ],
     [
      "Hàm số tuần hoàn với chu kì \\(\\pi\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(f\\left(\\dfrac{\\pi}{6}\\right) = 2\\cos 0 = 2\\)."
+   "sol": "a) Sai, đúng là: Tập xác định là \\(\\mathbb R\\). d) \\(f\\left(\\dfrac{\\pi}{6}\\right) = 2\\cos 0 = 2\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\(y = \\tan x\\sin x\\) là hàm số chẵn.",
-     true
+     "\\(y = \\tan x\\sin x\\) là hàm số lẻ.",
+     false
     ],
     [
      "\\(y = \\sin^3 x\\) là hàm số lẻ.",
      true
     ]
    ],
-   "sol": "b) Tại \\(x = \\dfrac{\\pi}{4}\\) và \\(x = -\\dfrac{\\pi}{4}\\) hàm nhận giá trị \\(\\sqrt 2\\) và 0, không đối nhau nên hàm không lẻ. c) \\(\\tan(-x)\\sin(-x) = \\tan x\\sin x\\)."
+   "sol": "b) Tại \\(x = \\dfrac{\\pi}{4}\\) và \\(x = -\\dfrac{\\pi}{4}\\) hàm nhận giá trị \\(\\sqrt 2\\) và 0, không đối nhau nên hàm không lẻ. c) Sai: \\(\\tan(-x)\\sin(-x) = \\tan x\\sin x\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Xét đồ thị hàm số \\(y = \\sin x\\) trên đoạn \\([0; 2\\pi]\\).",
    "it": [
     [
-     "Đồ thị cắt trục hoành tại 3 điểm.",
-     true
+     "Đồ thị cắt trục hoành tại 2 điểm.",
+     false
     ],
     [
      "Hàm số đạt giá trị lớn nhất tại \\(x = \\dfrac{\\pi}{2}\\).",
      true
     ],
     [
-     "Hàm số nghịch biến trên \\(\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)\\).",
-     true
+     "Hàm số đồng biến trên \\(\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)\\).",
+     false
     ],
     [
-     "\\(y > 0\\) với mọi \\(x \\in (\\pi; 2\\pi)\\).",
-     false
+     "\\(y < 0\\) với mọi \\(x \\in (\\pi; 2\\pi)\\).",
+     true
     ]
    ],
-   "sol": "a) Tại \\(0, \\pi, 2\\pi\\). d) Trên \\((\\pi; 2\\pi)\\) thì \\(\\sin x < 0\\)."
+   "sol": "a) Sai: Tại \\(0, \\pi, 2\\pi\\). c) Sai, đúng là: Hàm số nghịch biến trên \\(\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)\\). d) Trên \\((\\pi; 2\\pi)\\) thì \\(\\sin x < 0\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Ngày có ít ánh sáng nhất có 9 giờ ánh sáng.",
-     true
+     "Ngày có ít ánh sáng nhất có 12 giờ ánh sáng.",
+     false
     ],
     [
-     "Ngày thứ 80 có 12 giờ ánh sáng.",
-     true
+     "Ngày thứ 80 có 15 giờ ánh sáng.",
+     false
     ],
     [
      "Ngày có ít ánh sáng nhất là ngày thứ 300.",
      false
     ]
    ],
-   "sol": "d) Ít nhất khi \\(\\dfrac{2\\pi}{365}(t - 80) = \\dfrac{3\\pi}{2}\\), tức \\(t = 80 + 273{,}75 \\approx 354\\)."
+   "sol": "b) Sai, đúng là: Ngày có ít ánh sáng nhất có 9 giờ ánh sáng. c) Sai, đúng là: Ngày thứ 80 có 12 giờ ánh sáng. d) Ít nhất khi \\(\\dfrac{2\\pi}{365}(t - 80) = \\dfrac{3\\pi}{2}\\), tức \\(t = 80 + 273{,}75 \\approx 354\\)."
   }
  ],
  "p3": [

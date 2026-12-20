@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho cấp số cộng có \\(u_1 = -2\\) và công sai \\(d = 3\\).",
    "it": [
     [
-     "\\(u_2 = 1\\).",
-     true
+     "\\(u_2 = -6\\).",
+     false
     ],
     [
      "\\(u_n = 3n - 5\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(S_{10} = \\dfrac{10}{2}(-4 + 27) = 115\\)."
+   "sol": "a) Sai, đúng là: \\(u_2 = 1\\). d) \\(S_{10} = \\dfrac{10}{2}(-4 + 27) = 115\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(u_1 = 2\\).",
-     true
-    ],
-    [
-     "\\(S_{10} = 155\\).",
-     true
-    ],
-    [
-     "Số 100 là một số hạng của cấp số cộng.",
+     "\\(u_1 = 3\\).",
      false
+    ],
+    [
+     "\\(S_{10} = 145\\).",
+     false
+    ],
+    [
+     "Số 101 là một số hạng của cấp số cộng.",
+     true
     ]
    ],
-   "sol": "c) \\(\\dfrac{10}{2}(4 + 27)\\). d) \\(2 + 3(n - 1) = 100\\) cho \\(n - 1 = \\dfrac{98}{3}\\), không nguyên."
+   "sol": "b) Sai, đúng là: \\(u_1 = 2\\). c) Sai: \\(\\dfrac{10}{2}(4 + 27)\\). d) \\(2 + 3(n - 1) = 101 \\Leftrightarrow n = 34\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Một kĩ sư được trả lương năm đầu là 120 triệu đồng, mỗi năm sau tăng thêm 9 triệu đồng so với năm trước.",
    "it": [
     [
-     "Lương năm thứ ba là 138 triệu đồng.",
-     true
+     "Lương năm thứ ba là 129 triệu đồng.",
+     false
     ],
     [
      "Lương năm thứ \\(n\\) là \\(111 + 9n\\) triệu đồng.",
      true
     ],
     [
-     "Tổng lương 10 năm đầu là 1605 triệu đồng.",
-     true
+     "Tổng lương 10 năm đầu là 1650 triệu đồng.",
+     false
     ],
     [
-     "Lương năm thứ 15 cao hơn 250 triệu đồng.",
-     false
+     "Lương năm thứ 15 thấp hơn 250 triệu đồng.",
+     true
     ]
    ],
-   "sol": "c) \\(\\dfrac{10}{2}(240 + 81) = 1605\\). d) \\(111 + 135 = 246\\)."
+   "sol": "a) Sai, đúng là: Lương năm thứ ba là 138 triệu đồng. c) Sai: \\(\\dfrac{10}{2}(240 + 81) = 1605\\). d) \\(111 + 135 = 246\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Công sai bằng \\(30^\\circ\\).",
-     true
+     "Công sai bằng \\(60^\\circ\\).",
+     false
     ],
     [
-     "Tam giác đó là tam giác vuông.",
-     true
+     "Tam giác đó là tam giác đều.",
+     false
     ],
     [
      "Tam giác đó là tam giác cân.",
      false
     ]
    ],
-   "sol": "a) Tổng ba góc \\(3u_2 = 180^\\circ\\). Ba góc là \\(30^\\circ, 60^\\circ, 90^\\circ\\)."
+   "sol": "a) Tổng ba góc \\(3u_2 = 180^\\circ\\). Ba góc là \\(30^\\circ, 60^\\circ, 90^\\circ\\). b) Sai, đúng là: Công sai bằng \\(30^\\circ\\). c) Sai, đúng là: Tam giác đó là tam giác vuông."
   }
  ],
  "p3": [

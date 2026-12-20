@@ -178,19 +178,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(d(C, (SAB)) = a\\).",
-     true
+     "\\(d(C, (SAB)) = a\\sqrt 2\\).",
+     false
     ],
     [
      "\\(d(A, (SBC)) = \\dfrac{a\\sqrt 2}{2}\\).",
      true
     ],
     [
-     "\\(d(A, (SBD)) = \\dfrac{a}{2}\\).",
-     false
+     "\\(d(A, (SBD)) = \\dfrac{a\\sqrt 3}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(d(A, (SBD)) = \\dfrac{a\\sqrt 3}{3}\\).",
+   "sol": "b) Sai, đúng là: \\(d(C, (SAB)) = a\\). d) \\(d(A, (SBD)) = \\dfrac{a\\sqrt 3}{3}\\).",
    "fig": "b11-chopvu"
   },
   {
@@ -211,15 +211,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(d(A, (A'BD)) = \\dfrac{\\sqrt 3}{3}\\).",
-     true
+     "\\(d(A, (A'BD)) = \\dfrac{\\sqrt 2}{2}\\).",
+     false
     ],
     [
      "Khoảng cách giữa \\(BD\\) và \\(B'D'\\) bằng \\(\\sqrt 2\\).",
      false
     ]
    ],
-   "sol": "d) Hai đường thẳng song song nằm trong hai mặt đáy, khoảng cách bằng 1.",
+   "sol": "c) Sai, đúng là: \\(d(A, (A'BD)) = \\dfrac{\\sqrt 3}{3}\\). d) Hai đường thẳng song song nằm trong hai mặt đáy, khoảng cách bằng 1.",
    "fig": "b11-hop"
   },
   {
@@ -232,23 +232,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện \\(OABC\\) có \\(OA, OB, OC\\) đôi một vuông góc, \\(OA = OB = OC = 1\\).",
    "it": [
     [
-     "\\(d(O, (ABC)) = \\dfrac{\\sqrt 3}{3}\\).",
-     true
+     "\\(d(O, (ABC)) = \\dfrac{\\sqrt 2}{2}\\).",
+     false
     ],
     [
-     "\\(d(A, (OBC)) = 1\\).",
-     true
+     "\\(d(A, (OBC)) = \\sqrt 2\\).",
+     false
     ],
     [
      "Khoảng cách giữa \\(OA\\) và \\(BC\\) bằng \\(\\dfrac{\\sqrt 2}{2}\\).",
      true
     ],
     [
-     "Khoảng cách từ \\(C\\) đến đường thẳng \\(AB\\) bằng 1.",
-     false
+     "Khoảng cách từ \\(C\\) đến đường thẳng \\(AB\\) bằng \\(\\dfrac{\\sqrt 6}{2}\\).",
+     true
     ]
    ],
-   "sol": "c) Đoạn vuông góc chung là \\(OM\\), \\(M\\) là trung điểm \\(BC\\). d) Tam giác \\(ABC\\) đều cạnh \\(\\sqrt 2\\), đường cao \\(\\dfrac{\\sqrt 6}{2}\\)."
+   "sol": "a) Sai, đúng là: \\(d(O, (ABC)) = \\dfrac{\\sqrt 3}{3}\\). b) Sai, đúng là: \\(d(A, (OBC)) = 1\\). c) Đoạn vuông góc chung là \\(OM\\), \\(M\\) là trung điểm \\(BC\\). d) Tam giác \\(ABC\\) đều cạnh \\(\\sqrt 2\\), đường cao \\(\\dfrac{\\sqrt 6}{2}\\)."
   },
   {
    "lv": [

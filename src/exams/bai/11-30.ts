@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Hai xạ thủ bắn độc lập vào một bia, xác suất trúng lần lượt là 0,8 và 0,9.",
    "it": [
     [
-     "Xác suất cả hai cùng trúng là 0,72.",
-     true
+     "Xác suất cả hai cùng trúng là 0,85.",
+     false
     ],
     [
      "Xác suất cả hai cùng trượt là 0,02.",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(0{,}8 \\cdot 0{,}1 + 0{,}2 \\cdot 0{,}9 = 0{,}26\\)."
+   "sol": "a) Sai, đúng là: Xác suất cả hai cùng trúng là 0,72. d) \\(0{,}8 \\cdot 0{,}1 + 0{,}2 \\cdot 0{,}9 = 0{,}26\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Xác suất cả hai bi đều đỏ là \\(\\dfrac{12}{25}\\).",
-     true
-    ],
-    [
-     "Xác suất cả hai bi đều xanh là \\(\\dfrac{2}{25}\\).",
-     true
-    ],
-    [
-     "Xác suất hai bi cùng màu là \\(\\dfrac{12}{25}\\).",
+     "Xác suất cả hai bi đều đỏ là \\(\\dfrac{7}{10}\\).",
      false
+    ],
+    [
+     "Xác suất cả hai bi đều xanh là \\(\\dfrac{3}{10}\\).",
+     false
+    ],
+    [
+     "Xác suất hai bi cùng màu là \\(\\dfrac{14}{25}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\dfrac{12}{25} + \\dfrac{2}{25} = \\dfrac{14}{25}\\)."
+   "sol": "b) Sai, đúng là: Xác suất cả hai bi đều đỏ là \\(\\dfrac{12}{25}\\). c) Sai, đúng là: Xác suất cả hai bi đều xanh là \\(\\dfrac{2}{25}\\). d) \\(\\dfrac{12}{25} + \\dfrac{2}{25} = \\dfrac{14}{25}\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Gieo một con xúc xắc cân đối ba lần.",
    "it": [
     [
-     "Xác suất cả ba lần đều ra mặt 6 chấm là \\(\\dfrac{1}{216}\\).",
-     true
+     "Xác suất cả ba lần đều ra mặt 6 chấm là \\(\\dfrac{1}{18}\\).",
+     false
     ],
     [
      "Xác suất không lần nào ra mặt 6 chấm là \\(\\dfrac{125}{216}\\).",
      true
     ],
     [
-     "Xác suất có ít nhất một lần ra mặt 6 chấm là \\(\\dfrac{91}{216}\\).",
-     true
+     "Xác suất có ít nhất một lần ra mặt 6 chấm là \\(\\dfrac{1}{2}\\).",
+     false
     ],
     [
-     "Xác suất có đúng một lần ra mặt 6 chấm là \\(\\dfrac{1}{6}\\).",
-     false
+     "Xác suất có đúng một lần ra mặt 6 chấm là \\(\\dfrac{75}{216}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(3 \\cdot \\dfrac{1}{6} \\cdot \\left(\\dfrac{5}{6}\\right)^2 = \\dfrac{75}{216}\\)."
+   "sol": "a) Sai, đúng là: Xác suất cả ba lần đều ra mặt 6 chấm là \\(\\dfrac{1}{216}\\). c) Sai, đúng là: Xác suất có ít nhất một lần ra mặt 6 chấm là \\(\\dfrac{91}{216}\\). d) \\(3 \\cdot \\dfrac{1}{6} \\cdot \\left(\\dfrac{5}{6}\\right)^2 = \\dfrac{75}{216}\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Nếu mắc song song (hệ hoạt động khi ít nhất một bộ phận hoạt động) thì xác suất hệ hoạt động là 0,995.",
-     true
+     "Nếu mắc song song (hệ hoạt động khi ít nhất một bộ phận hoạt động) thì xác suất hệ hoạt động là 0,855.",
+     false
     ],
     [
-     "Cách mắc song song cho hệ hoạt động tin cậy hơn.",
-     true
+     "Cách mắc nối tiếp cho hệ hoạt động tin cậy hơn.",
+     false
     ],
     [
      "Khi mắc nối tiếp, xác suất hệ bị hỏng là 0,05.",
      false
     ]
    ],
-   "sol": "b) \\(1 - 0{,}1 \\cdot 0{,}05\\). d) \\(1 - 0{,}855 = 0{,}145\\)."
+   "sol": "b) Sai: \\(1 - 0{,}1 \\cdot 0{,}05\\). c) Sai, đúng là: Cách mắc song song cho hệ hoạt động tin cậy hơn. d) \\(1 - 0{,}855 = 0{,}145\\)."
   }
  ],
  "p3": [

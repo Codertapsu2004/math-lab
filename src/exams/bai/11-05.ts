@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(u_{10} = 28\\).",
-     true
+     "\\(u_{10} = 30\\).",
+     false
     ],
     [
-     "Dãy số là dãy số giảm.",
-     false
+     "Dãy số là dãy số tăng.",
+     true
     ],
     [
      "Số 100 là một số hạng của dãy.",
      true
     ]
    ],
-   "sol": "c) \\(u_{n+1} - u_n = 3 > 0\\), dãy tăng. d) \\(3n - 2 = 100 \\Leftrightarrow n = 34\\)."
+   "sol": "b) Sai, đúng là: \\(u_{10} = 28\\). c) \\(u_{n+1} - u_n = 3 > 0\\), dãy tăng. d) \\(3n - 2 = 100 \\Leftrightarrow n = 34\\)."
   },
   {
    "lv": [
@@ -204,11 +204,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "\\(u_{10} = 1023\\).",
-     true
+     "\\(u_{10} = 1024\\).",
+     false
     ]
    ],
-   "sol": "b) Chứng minh bằng quy nạp: \\(2(2^n - 1) + 1 = 2^{n+1} - 1\\). c) \\(2^n - 1\\) lớn tùy ý."
+   "sol": "b) Chứng minh bằng quy nạp: \\(2(2^n - 1) + 1 = 2^{n+1} - 1\\). c) \\(2^n - 1\\) lớn tùy ý. d) Sai, đúng là: \\(u_{10} = 1023\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho dãy số \\(u_n = \\dfrac{n + 3}{n + 1}\\).",
    "it": [
     [
-     "\\(u_1 = 2\\).",
-     true
-    ],
-    [
-     "Dãy số là dãy số giảm.",
-     true
-    ],
-    [
-     "Mọi số hạng của dãy đều lớn hơn hoặc bằng 1,5.",
+     "\\(u_1 = 4\\).",
      false
+    ],
+    [
+     "Dãy số là dãy số tăng.",
+     false
+    ],
+    [
+     "Mọi số hạng của dãy đều lớn hơn 1.",
+     true
     ],
     [
      "Có một số hạng của dãy bằng 1,1.",
      true
     ]
    ],
-   "sol": "\\(u_n = 1 + \\dfrac{2}{n + 1}\\). c) \\(u_4 = 1{,}4\\). d) \\(\\dfrac{2}{n + 1} = 0{,}1 \\Leftrightarrow n = 19\\)."
+   "sol": "\\(u_n = 1 + \\dfrac{2}{n + 1}\\). a) Sai, đúng là: \\(u_1 = 2\\). b) Sai, đúng là: Dãy số là dãy số giảm. c) \\(u_4 = 1{,}4\\). d) \\(\\dfrac{2}{n + 1} = 0{,}1 \\Leftrightarrow n = 19\\)."
   },
   {
    "lv": [

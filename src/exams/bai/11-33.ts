@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = x^3 - 3x^2 + 4\\).",
    "it": [
     [
-     "\\(y^{\\prime} = 3x^2 - 6x\\).",
-     true
+     "\\(y^{\\prime} = 3x^2 - 6x + 4\\).",
+     false
     ],
     [
      "\\(y^{\\prime\\prime} = 6x - 6\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(y^{\\prime\\prime}(2) = 6\\)."
+   "sol": "a) Sai, đúng là: \\(y^{\\prime} = 3x^2 - 6x\\). d) \\(y^{\\prime\\prime}(2) = 6\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(a(t) = 6t - 12\\).",
-     true
-    ],
-    [
-     "\\(a(2) = 0\\).",
-     true
-    ],
-    [
-     "\\(v(2) = 2\\) m/s.",
+     "\\(a(t) = 3t - 12\\).",
      false
+    ],
+    [
+     "\\(a(2) = 2\\).",
+     false
+    ],
+    [
+     "\\(v(2) = -2\\) m/s.",
+     true
     ]
    ],
-   "sol": "d) \\(v(2) = 12 - 24 + 10 = -2\\)."
+   "sol": "b) Sai, đúng là: \\(a(t) = 6t - 12\\). c) Sai, đúng là: \\(a(2) = 0\\). d) \\(v(2) = 12 - 24 + 10 = -2\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\sin x + \\cos x\\).",
    "it": [
     [
-     "\\(y^{\\prime} = \\cos x - \\sin x\\).",
-     true
+     "\\(y^{\\prime} = \\sin x - \\cos x\\).",
+     false
     ],
     [
      "\\(y^{\\prime\\prime} = -\\sin x - \\cos x\\).",
      true
     ],
     [
-     "\\(y^{\\prime\\prime} + y = 0\\).",
-     true
+     "\\(y^{\\prime\\prime} + y = 2\\sin x\\).",
+     false
     ],
     [
-     "\\(y^{\\prime\\prime}(0) = 1\\).",
-     false
+     "\\(y^{\\prime\\prime}(0) = -1\\).",
+     true
     ]
    ],
-   "sol": "d) \\(y^{\\prime\\prime}(0) = -1\\)."
+   "sol": "a) Sai, đúng là: \\(y^{\\prime} = \\cos x - \\sin x\\). c) Sai, đúng là: \\(y^{\\prime\\prime} + y = 0\\). d) \\(y^{\\prime\\prime}(0) = -1\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Gia tốc của bóng luôn bằng \\(-9{,}8\\) m/s².",
-     true
+     "Gia tốc của bóng luôn bằng \\(-4{,}9\\) m/s².",
+     false
     ],
     [
-     "Bóng đạt độ cao lớn nhất tại \\(t = 2\\).",
-     true
+     "Bóng đạt độ cao lớn nhất tại \\(t = 4\\).",
+     false
     ],
     [
      "Độ cao lớn nhất của bóng là 22,6 m.",
      false
     ]
    ],
-   "sol": "c) \\(v(2) = 0\\). d) \\(h(2) = -19{,}6 + 39{,}2 + 2 = 21{,}6\\)."
+   "sol": "b) Sai, đúng là: Gia tốc của bóng luôn bằng \\(-9{,}8\\) m/s². c) Sai: \\(v(2) = 0\\). d) \\(h(2) = -19{,}6 + 39{,}2 + 2 = 21{,}6\\)."
   }
  ],
  "p3": [

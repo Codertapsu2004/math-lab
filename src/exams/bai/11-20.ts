@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hàm số đồng biến trên tập xác định.",
-     true
+     "Hàm số nghịch biến trên tập xác định.",
+     false
     ],
     [
      "Đồ thị đi qua điểm \\((3; 1)\\).",
      true
     ],
     [
-     "Tập giá trị là \\((0; +\\infty)\\).",
-     false
+     "Tập giá trị là \\(\\mathbb R\\).",
+     true
     ]
    ],
-   "sol": "d) Tập giá trị của hàm lôgarit là \\(\\mathbb R\\)."
+   "sol": "b) Sai, đúng là: Hàm số đồng biến trên tập xác định. d) Tập giá trị của hàm lôgarit là \\(\\mathbb R\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(y > 0\\) với mọi \\(x\\).",
-     true
+     "\\(y < 1\\) với mọi \\(x\\).",
+     false
     ],
     [
      "Đồ thị đi qua điểm \\((1; 2)\\).",
      false
     ]
    ],
-   "sol": "d) \\(y(1) = 0{,}5\\)."
+   "sol": "c) Sai, đúng là: \\(y > 0\\) với mọi \\(x\\). d) \\(y(1) = 0{,}5\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Xét tập xác định của các hàm số sau.",
    "it": [
     [
-     "\\(y = \\log(x + 1)\\) có tập xác định \\((-1; +\\infty)\\).",
-     true
+     "\\(y = \\log(x + 1)\\) có tập xác định \\([-1; +\\infty)\\).",
+     false
     ],
     [
-     "\\(y = \\ln(x^2)\\) có tập xác định \\(\\mathbb R \\setminus \\{0\\}\\).",
-     true
+     "\\(y = \\ln(x^2)\\) có tập xác định \\((0; +\\infty)\\).",
+     false
     ],
     [
      "\\(y = \\log_2(x^2 + 1)\\) có tập xác định \\(\\mathbb R\\).",
      true
     ],
     [
-     "\\(y = \\log(2 - x)\\) có tập xác định \\((2; +\\infty)\\).",
-     false
+     "\\(y = \\log(2 - x)\\) có tập xác định \\((-\\infty; 2)\\).",
+     true
     ]
    ],
-   "sol": "d) Cần \\(2 - x > 0\\), tức \\(x < 2\\)."
+   "sol": "a) Sai, đúng là: \\(y = \\log(x + 1)\\) có tập xác định \\((-1; +\\infty)\\). b) Sai, đúng là: \\(y = \\ln(x^2)\\) có tập xác định \\(\\mathbb R \\setminus \\{0\\}\\). d) Cần \\(2 - x > 0\\), tức \\(x < 2\\)."
   },
   {
    "lv": [

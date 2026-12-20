@@ -173,8 +173,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SO\\).",
-     true
+     "Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SA\\).",
+     false
     ],
     [
      "Giao tuyến của \\((SAB)\\) và \\((SAD)\\) là \\(SA\\).",
@@ -185,7 +185,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(AC\\) nằm trong \\((ABCD)\\), \\(SB\\) cắt \\((ABCD)\\) tại \\(B \\notin AC\\), nên hai đường thẳng không cùng nằm trong một mặt phẳng.",
+   "sol": "b) Sai, đúng là: Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SO\\). d) \\(AC\\) nằm trong \\((ABCD)\\), \\(SB\\) cắt \\((ABCD)\\) tại \\(B \\notin AC\\), nên hai đường thẳng không cùng nằm trong một mặt phẳng.",
    "fig": "b11-chop"
   },
   {
@@ -198,8 +198,8 @@ const E: ExamDef = {
    "q": "Cho tứ diện \\(ABCD\\). Gọi \\(M\\) là trung điểm \\(AB\\), \\(N\\) thuộc cạnh \\(AC\\) sao cho \\(AN = 2NC\\).",
    "it": [
     [
-     "\\(MN\\) và \\(BC\\) cắt nhau tại một điểm \\(I\\).",
-     true
+     "\\(MN \\parallel BC\\).",
+     false
     ],
     [
      "\\(I\\) thuộc mặt phẳng \\((BCD)\\).",
@@ -210,11 +210,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(I\\) nằm giữa \\(B\\) và \\(C\\).",
-     false
+     "\\(C\\) nằm giữa \\(B\\) và \\(I\\).",
+     true
     ]
    ],
-   "sol": "Theo định lí Menelaus cho tam giác \\(ABC\\): \\(\\dfrac{MA}{MB} \\cdot \\dfrac{IB}{IC} \\cdot \\dfrac{NC}{NA} = 1\\) nên \\(\\dfrac{IB}{IC} = 2\\), điểm \\(I\\) nằm ngoài đoạn \\(BC\\), về phía \\(C\\).",
+   "sol": "Theo định lí Menelaus cho tam giác \\(ABC\\): \\(\\dfrac{MA}{MB} \\cdot \\dfrac{IB}{IC} \\cdot \\dfrac{NC}{NA} = 1\\) nên \\(\\dfrac{IB}{IC} = 2\\), điểm \\(I\\) nằm ngoài đoạn \\(BC\\), về phía \\(C\\). a) Sai, đúng là: \\(MN\\) và \\(BC\\) cắt nhau tại một điểm \\(I\\).",
    "fig": "b11-tudien"
   },
   {
@@ -255,23 +255,23 @@ const E: ExamDef = {
    "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình thang \\(ABCD\\), \\(AB \\parallel CD\\), \\(AB > CD\\). Gọi \\(E = AD \\cap BC\\), \\(O = AC \\cap BD\\).",
    "it": [
     [
-     "\\(E\\) thuộc mặt phẳng \\((SAD)\\).",
-     true
+     "\\(E\\) thuộc mặt phẳng \\((SAB)\\).",
+     false
     ],
     [
      "Giao tuyến của \\((SAD)\\) và \\((SBC)\\) là \\(SE\\).",
      true
     ],
     [
-     "Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SO\\).",
-     true
+     "Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SE\\).",
+     false
     ],
     [
      "Giao tuyến của \\((SAB)\\) và \\((SCD)\\) đi qua \\(E\\).",
      false
     ]
    ],
-   "sol": "d) \\(AB \\parallel CD\\) nên giao tuyến của \\((SAB)\\) và \\((SCD)\\) là đường thẳng qua \\(S\\) song song với \\(AB\\); đường này không đi qua \\(E\\)."
+   "sol": "a) Sai, đúng là: \\(E\\) thuộc mặt phẳng \\((SAD)\\). c) Sai, đúng là: Giao tuyến của \\((SAC)\\) và \\((SBD)\\) là \\(SO\\). d) \\(AB \\parallel CD\\) nên giao tuyến của \\((SAB)\\) và \\((SCD)\\) là đường thẳng qua \\(S\\) song song với \\(AB\\); đường này không đi qua \\(E\\)."
   }
  ],
  "p3": [

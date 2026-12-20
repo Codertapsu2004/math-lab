@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\lim\\limits_{x \\to 1^-}f(x) = 2\\).",
-     true
+     "\\(\\lim\\limits_{x \\to 1^-}f(x) = 1\\).",
+     false
     ],
     [
      "Hàm số liên tục tại \\(x = 1\\).",
      true
     ],
     [
-     "Hàm số gián đoạn tại \\(x = 0\\).",
-     false
+     "Hàm số liên tục tại \\(x = 0\\).",
+     true
     ]
    ],
-   "sol": "d) Trên \\((-\\infty; 1)\\), \\(f(x) = x + 1\\) liên tục."
+   "sol": "b) Sai, đúng là: \\(\\lim\\limits_{x \\to 1^-}f(x) = 2\\). d) Trên \\((-\\infty; 1)\\), \\(f(x) = x + 1\\) liên tục."
   },
   {
    "lv": [
@@ -204,11 +204,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Hàm số liên tục trên \\((0; +\\infty)\\).",
-     true
+     "Hàm số gián đoạn tại \\(x = 1\\).",
+     false
     ]
    ],
-   "sol": "c) Hai giới hạn một bên khác nhau."
+   "sol": "c) Hai giới hạn một bên khác nhau. d) Sai, đúng là: Hàm số liên tục trên \\((0; +\\infty)\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(f(x) = x^3 - 3x + 1\\).",
    "it": [
     [
-     "\\(f\\) liên tục trên \\(\\mathbb R\\).",
-     true
+     "\\(f\\) gián đoạn tại \\(x = 0\\).",
+     false
     ],
     [
-     "\\(f(0) \\cdot f(1) < 0\\).",
-     true
+     "\\(f(0) \\cdot f(1) > 0\\).",
+     false
     ],
     [
      "Phương trình \\(f(x) = 0\\) có nghiệm thuộc \\((1; 2)\\).",
      true
     ],
     [
-     "Phương trình \\(f(x) = 0\\) có đúng hai nghiệm.",
-     false
+     "Phương trình \\(f(x) = 0\\) có đúng ba nghiệm.",
+     true
     ]
    ],
-   "sol": "\\(f(-2) = -1\\), \\(f(-1) = 3\\), \\(f(0) = 1\\), \\(f(1) = -1\\), \\(f(2) = 3\\): có ba lần đổi dấu, phương trình bậc ba có đúng ba nghiệm."
+   "sol": "\\(f(-2) = -1\\), \\(f(-1) = 3\\), \\(f(0) = 1\\), \\(f(1) = -1\\), \\(f(2) = 3\\): có ba lần đổi dấu, phương trình bậc ba có đúng ba nghiệm. a) Sai, đúng là: \\(f\\) liên tục trên \\(\\mathbb R\\). b) Sai, đúng là: \\(f(0) \\cdot f(1) < 0\\)."
   },
   {
    "lv": [

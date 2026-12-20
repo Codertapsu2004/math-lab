@@ -196,8 +196,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(n(A \\cup B) = 35\\).",
-     true
+     "\\(n(A \\cup B) = 45\\).",
+     false
     ],
     [
      "Có 5 học sinh không thích môn nào trong hai môn.",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(25 + 20 - 10\\). d) Có 10 bạn thích cả hai môn."
+   "sol": "b) Sai: \\(25 + 20 - 10\\). d) Có 10 bạn thích cả hai môn."
   },
   {
    "lv": [
@@ -220,8 +220,8 @@ const E: ExamDef = {
    "q": "Gieo một đồng xu ba lần. Gọi \\(A\\) là biến cố \"lần đầu xuất hiện mặt sấp\", \\(B\\) là biến cố \"có ít nhất hai lần xuất hiện mặt sấp\".",
    "it": [
     [
-     "Không gian mẫu có 8 phần tử.",
-     true
+     "Không gian mẫu có 6 phần tử.",
+     false
     ],
     [
      "\\(n(A) = 4\\).",
@@ -232,11 +232,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(A\\) và \\(B\\) độc lập.",
-     false
+     "\\(A\\) và \\(B\\) không độc lập.",
+     true
     ]
    ],
-   "sol": "c) \\(SSS, SSN, SNS\\). d) \\(P(AB) = \\dfrac{3}{8} \\ne \\dfrac{1}{2} \\cdot \\dfrac{1}{2}\\)."
+   "sol": "a) Sai, đúng là: Không gian mẫu có 8 phần tử. c) \\(SSS, SSN, SNS\\). d) \\(P(AB) = \\dfrac{3}{8} \\ne \\dfrac{1}{2} \\cdot \\dfrac{1}{2}\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Hai xạ thủ cùng bắn vào một bia, mỗi người một viên, độc lập với nhau. Xác suất trúng của người thứ nhất và thứ hai lần lượt là 0,8 và 0,7.",
    "it": [
     [
-     "Biến cố \"người thứ nhất trúng\" và \"người thứ hai trúng\" độc lập.",
-     true
+     "Biến cố \"người thứ nhất trúng\" và biến cố \"người thứ hai trúng\" xung khắc.",
+     false
     ],
     [
      "Xác suất cả hai cùng trúng là 0,56.",
      true
     ],
     [
-     "Xác suất cả hai cùng trượt là 0,06.",
-     true
+     "Xác suất cả hai cùng trượt là 0,1.",
+     false
     ],
     [
      "Xác suất chỉ có đúng một người trúng là 0,24.",
      false
     ]
    ],
-   "sol": "d) \\(0{,}8 \\cdot 0{,}3 + 0{,}2 \\cdot 0{,}7 = 0{,}38\\)."
+   "sol": "a) Sai, đúng là: Biến cố \"người thứ nhất trúng\" và \"người thứ hai trúng\" độc lập. c) Sai, đúng là: Xác suất cả hai cùng trượt là 0,06. d) \\(0{,}8 \\cdot 0{,}3 + 0{,}2 \\cdot 0{,}7 = 0{,}38\\)."
   }
  ],
  "p3": [

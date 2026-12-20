@@ -362,8 +362,8 @@ const E: ExamDef = {
    "q": "Thời gian tự học mỗi ngày của 40 học sinh được cho trong bảng. ",
    "it": [
     [
-     "Cỡ mẫu là 40.",
-     true
+     "Cỡ mẫu là 5.",
+     false
     ],
     [
      "Số trung bình là 44 phút.",
@@ -378,7 +378,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) Trung vị bằng 40 phút.",
+   "sol": "a) Sai, đúng là: Cỡ mẫu là 40. d) Trung vị bằng 40 phút.",
    "tab": [
     [
      "Thời gian (phút)",
@@ -412,19 +412,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Trung vị xấp xỉ 162,9 cm.",
-     true
-    ],
-    [
-     "Mốt xấp xỉ 162,9 cm.",
-     true
-    ],
-    [
-     "Tứ phân vị thứ nhất xấp xỉ 160 cm.",
+     "Trung vị xấp xỉ 165 cm.",
      false
+    ],
+    [
+     "Mốt xấp xỉ 167,5 cm.",
+     false
+    ],
+    [
+     "Tứ phân vị thứ nhất xấp xỉ 158,8 cm.",
+     true
     ]
    ],
-   "sol": "a) \\(\\dfrac{457{,}5 + 1260 + 1950 + 1507{,}5 + 690}{36} \\approx 162{,}92\\). b) \\(160 + \\dfrac{18 - 11}{12} \\cdot 5 \\approx 162{,}92\\). c) \\(160 + \\dfrac{4}{4 + 3} \\cdot 5 \\approx 162{,}86\\). d) \\(Q_1 = 155 + \\dfrac{9 - 3}{8} \\cdot 5 = 158{,}75\\).",
+   "sol": "a) \\(\\dfrac{457{,}5 + 1260 + 1950 + 1507{,}5 + 690}{36} \\approx 162{,}92\\). b) Sai: \\(160 + \\dfrac{18 - 11}{12} \\cdot 5 \\approx 162{,}92\\). c) Sai: \\(160 + \\dfrac{4}{4 + 3} \\cdot 5 \\approx 162{,}86\\). d) \\(Q_1 = 155 + \\dfrac{9 - 3}{8} \\cdot 5 = 158{,}75\\).",
    "tab": [
     [
      "Chiều cao (cm)",
@@ -454,23 +454,23 @@ const E: ExamDef = {
    "q": "Thu nhập hằng tháng của 50 công nhân một xưởng được cho trong bảng.",
    "it": [
     [
-     "Thu nhập trung bình là 9,28 triệu đồng.",
-     true
+     "Thu nhập trung bình là 10 triệu đồng.",
+     false
     ],
     [
      "Mốt xấp xỉ 9,33 triệu đồng.",
      true
     ],
     [
-     "Trung vị xấp xỉ 9,24 triệu đồng.",
-     true
+     "Trung vị xấp xỉ 10,24 triệu đồng.",
+     false
     ],
     [
-     "Tứ phân vị thứ ba xấp xỉ 11,5 triệu đồng.",
-     false
+     "Tứ phân vị thứ ba xấp xỉ 10,71 triệu đồng.",
+     true
     ]
    ],
-   "sol": "a) \\(\\dfrac{6 \\cdot 8 + 8 \\cdot 15 + 10 \\cdot 17 + 12 \\cdot 7 + 14 \\cdot 3}{50} = \\dfrac{464}{50}\\). b) \\(9 + \\dfrac{2}{2 + 10} \\cdot 2\\). c) \\(9 + \\dfrac{25 - 23}{17} \\cdot 2\\). d) \\(\\dfrac{3n}{4} = 37{,}5\\) thuộc nhóm \\([9; 11)\\): \\(Q_3 = 9 + \\dfrac{37{,}5 - 23}{17} \\cdot 2 \\approx 10{,}71\\).",
+   "sol": "a) Sai: \\(\\dfrac{6 \\cdot 8 + 8 \\cdot 15 + 10 \\cdot 17 + 12 \\cdot 7 + 14 \\cdot 3}{50} = \\dfrac{464}{50}\\). b) \\(9 + \\dfrac{2}{2 + 10} \\cdot 2\\). c) Sai: \\(9 + \\dfrac{25 - 23}{17} \\cdot 2\\). d) \\(\\dfrac{3n}{4} = 37{,}5\\) thuộc nhóm \\([9; 11)\\): \\(Q_3 = 9 + \\dfrac{37{,}5 - 23}{17} \\cdot 2 \\approx 10{,}71\\).",
    "tab": [
     [
      "Thu nhập (triệu đồng)",
@@ -504,19 +504,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Mốt nhỏ hơn trung vị.",
-     true
+     "Mốt lớn hơn trung vị.",
+     false
     ],
     [
-     "Khoảng 25% học sinh nặng dưới 47,1 kg.",
-     true
+     "Khoảng 25% học sinh nặng dưới 45 kg.",
+     false
     ],
     [
      "Khoảng 75% học sinh nặng dưới 52,5 kg.",
      false
     ]
    ],
-   "sol": "Số trung bình 51,25; trung vị xấp xỉ 51,07; mốt 51. c) \\(Q_1 \\approx 47{,}08\\). d) \\(Q_3 \\approx 54{,}64\\).",
+   "sol": "Số trung bình 51,25; trung vị xấp xỉ 51,07; mốt 51. b) Sai, đúng là: Mốt nhỏ hơn trung vị. c) Sai: \\(Q_1 \\approx 47{,}08\\). d) \\(Q_3 \\approx 54{,}64\\).",
    "tab": [
     [
      "Cân nặng (kg)",

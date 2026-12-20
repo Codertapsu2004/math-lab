@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\log_5 0{,}04 = -2\\).",
-     true
+     "\\(\\log_5 0{,}04 = 2\\).",
+     false
     ],
     [
      "\\(\\log_9 27 = \\dfrac{3}{2}\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(0{,}04 = 5^{-2}\\). d) \\(\\left(\\dfrac{1}{2}\\right)^{-3} = 8\\) nên bằng \\(-3\\)."
+   "sol": "b) Sai: \\(0{,}04 = 5^{-2}\\). d) \\(\\left(\\dfrac{1}{2}\\right)^{-3} = 8\\) nên bằng \\(-3\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Đặt \\(a = \\log_2 5\\).",
    "it": [
     [
-     "\\(\\log_2 25 = 2a\\).",
-     true
+     "\\(\\log_2 25 = a^2\\).",
+     false
     ],
     [
      "\\(\\log_2 10 = 1 + a\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\log_5 2 = -a\\).",
-     false
+     "\\(\\log_5 2 = \\dfrac{1}{a}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\log_5 2 = \\dfrac{1}{\\log_2 5} = \\dfrac{1}{a}\\)."
+   "sol": "a) Sai, đúng là: \\(\\log_2 25 = 2a\\). d) \\(\\log_5 2 = \\dfrac{1}{\\log_2 5} = \\dfrac{1}{a}\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Khi cường độ âm tăng gấp 10 lần thì \\(L\\) tăng thêm 10 dB.",
-     true
+     "Khi cường độ âm tăng gấp 10 lần thì \\(L\\) cũng tăng gấp 10 lần.",
+     false
     ],
     [
-     "Khi \\(I = 1000I_0\\) thì \\(L = 300\\) dB.",
-     false
+     "Khi \\(I = 1000I_0\\) thì \\(L = 30\\) dB.",
+     true
     ]
    ],
-   "sol": "d) \\(10\\log 1000 = 30\\) dB."
+   "sol": "c) Sai, đúng là: Khi cường độ âm tăng gấp 10 lần thì \\(L\\) tăng thêm 10 dB. d) \\(10\\log 1000 = 30\\) dB."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Cho \\(x, y > 0\\).",
    "it": [
     [
-     "\\(\\log(xy) = \\log x + \\log y\\).",
-     true
+     "\\(\\log(xy) = \\log x \\cdot \\log y\\).",
+     false
     ],
     [
      "\\(\\log\\dfrac{x}{y} = \\log x - \\log y\\).",
      true
     ],
     [
-     "\\(\\log x^2 = 2\\log x\\).",
-     true
+     "\\(\\log x^2 = (\\log x)^2\\).",
+     false
     ],
     [
      "\\(\\log(x + y) = \\log x \\cdot \\log y\\).",
      false
     ]
    ],
-   "sol": "d) Không có công thức như vậy, ví dụ \\(x = y = 10\\): \\(\\log 20 \\ne 1\\)."
+   "sol": "a) Sai, đúng là: \\(\\log(xy) = \\log x + \\log y\\). c) Sai, đúng là: \\(\\log x^2 = 2\\log x\\). d) Không có công thức như vậy, ví dụ \\(x = y = 10\\): \\(\\log 20 \\ne 1\\)."
   }
  ],
  "p3": [

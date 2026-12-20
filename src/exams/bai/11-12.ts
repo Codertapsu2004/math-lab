@@ -173,8 +173,8 @@ const E: ExamDef = {
    "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình bình hành tâm \\(O\\) (hình vẽ). Gọi \\(M\\), \\(N\\) lần lượt là trung điểm của \\(SA\\), \\(SB\\).",
    "it": [
     [
-     "\\(MN \\parallel AB\\).",
-     true
+     "\\(MN\\) cắt \\(AB\\).",
+     false
     ],
     [
      "\\(MN \\parallel (ABCD)\\).",
@@ -189,7 +189,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(N \\in MN\\) và \\(N \\in (SBC)\\).",
+   "sol": "a) Sai, đúng là: \\(MN \\parallel AB\\). d) \\(N \\in MN\\) và \\(N \\in (SBC)\\).",
    "fig": "b11-chop"
   },
   {
@@ -206,19 +206,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(MN \\parallel BC\\).",
-     true
-    ],
-    [
-     "\\(AMND\\) là hình thang.",
-     true
-    ],
-    [
-     "\\(AMND\\) luôn là hình bình hành.",
+     "\\(MN\\) cắt \\(BC\\).",
      false
+    ],
+    [
+     "Bốn điểm \\(A, M, N, D\\) không đồng phẳng.",
+     false
+    ],
+    [
+     "\\(AMND\\) không phải là hình bình hành.",
+     true
     ]
    ],
-   "sol": "b) \\((SBC)\\) chứa \\(BC \\parallel (P)\\) nên giao tuyến \\(MN \\parallel BC\\). d) \\(MN < BC = AD\\).",
+   "sol": "b) Sai: \\((SBC)\\) chứa \\(BC \\parallel (P)\\) nên giao tuyến \\(MN \\parallel BC\\). c) Sai, đúng là: \\(AMND\\) là hình thang. d) \\(MN < BC = AD\\).",
    "fig": "b11-chop"
   },
   {
@@ -231,23 +231,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện \\(ABCD\\), \\(M\\) là trung điểm \\(AB\\). Mặt phẳng \\((\\alpha)\\) qua \\(M\\), song song với \\(AC\\) và \\(BD\\).",
    "it": [
     [
-     "\\((\\alpha)\\) cắt \\(BC\\) tại trung điểm của \\(BC\\).",
-     true
+     "\\((\\alpha)\\) cắt \\(BC\\) tại điểm \\(N\\) với \\(BN = 2NC\\).",
+     false
     ],
     [
      "\\((\\alpha)\\) cắt \\(AD\\) tại trung điểm của \\(AD\\).",
      true
     ],
     [
-     "Thiết diện là hình bình hành.",
-     true
+     "Thiết diện là tam giác.",
+     false
     ],
     [
-     "Nếu \\(AC = BD\\) thì thiết diện là hình vuông.",
-     false
+     "Nếu \\(AC = BD\\) thì thiết diện là hình thoi.",
+     true
     ]
    ],
-   "sol": "d) Khi \\(AC = BD\\), thiết diện chỉ chắc chắn là hình thoi.",
+   "sol": "a) Sai, đúng là: \\((\\alpha)\\) cắt \\(BC\\) tại trung điểm của \\(BC\\). c) Sai, đúng là: Thiết diện là hình bình hành. d) Khi \\(AC = BD\\), thiết diện chỉ chắc chắn là hình thoi.",
    "fig": "b11-tudien"
   },
   {
@@ -264,19 +264,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(AC \\parallel (A'B'C'D')\\).",
-     true
+     "\\(AC\\) cắt \\((A'B'C'D')\\).",
+     false
     ],
     [
-     "\\(A'C' \\parallel (ABCD)\\).",
-     true
+     "\\(A'C'\\) cắt \\((ABCD)\\).",
+     false
     ],
     [
      "\\(BD' \\parallel (ABCD)\\).",
      false
     ]
    ],
-   "sol": "d) \\(BD'\\) cắt \\((ABCD)\\) tại \\(B\\).",
+   "sol": "b) Sai, đúng là: \\(AC \\parallel (A'B'C'D')\\). c) Sai, đúng là: \\(A'C' \\parallel (ABCD)\\). d) \\(BD'\\) cắt \\((ABCD)\\) tại \\(B\\).",
    "fig": "b11-hop"
   }
  ],

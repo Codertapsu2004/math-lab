@@ -177,19 +177,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giao tuyến của \\((SAB)\\) và \\((SCD)\\) song song với \\(AB\\).",
-     true
+     "Giao tuyến của \\((SAB)\\) và \\((SCD)\\) song song với \\(AD\\).",
+     false
     ],
     [
-     "Giao tuyến của \\((SAD)\\) và \\((SBC)\\) song song với \\(AB\\).",
-     false
+     "Giao tuyến của \\((SAD)\\) và \\((SBC)\\) song song với \\(AD\\).",
+     true
     ],
     [
      "\\(SA\\) và \\(BC\\) chéo nhau.",
      true
     ]
    ],
-   "sol": "c) Giao tuyến đó song song với \\(AD\\) và \\(BC\\).",
+   "sol": "b) Sai, đúng là: Giao tuyến của \\((SAB)\\) và \\((SCD)\\) song song với \\(AB\\). c) Giao tuyến đó song song với \\(AD\\) và \\(BC\\).",
    "fig": "b11-chop"
   },
   {
@@ -210,15 +210,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(MNPQ\\) là hình bình hành.",
-     true
+     "\\(MN = 2PQ\\).",
+     false
     ],
     [
      "Nếu \\(AC = BD\\) thì \\(MNPQ\\) là hình vuông.",
      false
     ]
    ],
-   "sol": "d) Khi \\(AC = BD\\) thì \\(MN = NP\\), ta chỉ có hình thoi.",
+   "sol": "c) Sai, đúng là: \\(MNPQ\\) là hình bình hành. d) Khi \\(AC = BD\\) thì \\(MN = NP\\), ta chỉ có hình thoi.",
    "fig": "b11-tudien"
   },
   {
@@ -260,23 +260,23 @@ const E: ExamDef = {
    "q": "Cho hình hộp \\(ABCD.A'B'C'D'\\) (hình vẽ).",
    "it": [
     [
-     "\\(AA' \\parallel CC'\\).",
-     true
-    ],
-    [
-     "\\(A'B' \\parallel CD\\).",
-     true
-    ],
-    [
-     "\\(AB\\) và \\(C'D'\\) chéo nhau.",
+     "\\(AA'\\) và \\(CC'\\) chéo nhau.",
      false
+    ],
+    [
+     "\\(A'B'\\) và \\(CD\\) chéo nhau.",
+     false
+    ],
+    [
+     "\\(AB \\parallel C'D'\\).",
+     true
     ],
     [
      "\\(BD\\) và \\(A'C'\\) chéo nhau.",
      true
     ]
    ],
-   "sol": "c) \\(AB \\parallel C'D'\\). d) \\(BD \\parallel B'D'\\), mà \\(B'D'\\) cắt \\(A'C'\\), nên \\(BD\\) không song song với \\(A'C'\\); hai đường thẳng cũng không có điểm chung.",
+   "sol": "a) Sai, đúng là: \\(AA' \\parallel CC'\\). b) Sai, đúng là: \\(A'B' \\parallel CD\\). c) \\(AB \\parallel C'D'\\). d) \\(BD \\parallel B'D'\\), mà \\(B'D'\\) cắt \\(A'C'\\), nên \\(BD\\) không song song với \\(A'C'\\); hai đường thẳng cũng không có điểm chung.",
    "fig": "b11-hop"
   }
  ],

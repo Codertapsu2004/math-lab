@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(f^{\\prime}(1) = -1\\).",
-     true
+     "\\(f^{\\prime}(1) = -2\\).",
+     false
     ],
     [
      "Tiếp tuyến tại điểm có hoành độ 2 là \\(y = x - 4\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(f(2) = -2\\), \\(f^{\\prime}(2) = 1\\). d) \\(f^{\\prime}(0) = -3\\)."
+   "sol": "b) Sai, đúng là: \\(f^{\\prime}(1) = -1\\). c) \\(f(2) = -2\\), \\(f^{\\prime}(2) = 1\\). d) \\(f^{\\prime}(0) = -3\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Một vật rơi có quãng đường \\(s(t) = 5t^2\\) (m), \\(t\\) tính bằng giây.",
    "it": [
     [
-     "Vận tốc tức thời \\(v(t) = 10t\\).",
-     true
+     "Vận tốc tức thời \\(v(t) = 5t\\).",
+     false
     ],
     [
      "\\(v(2) = 20\\) m/s.",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(v(3) = 45\\) m/s.",
-     false
+     "\\(v(3) = 30\\) m/s.",
+     true
     ]
    ],
-   "sol": "c) \\(\\dfrac{s(3) - s(1)}{2} = \\dfrac{45 - 5}{2}\\). d) \\(v(3) = 30\\)."
+   "sol": "a) Sai, đúng là: Vận tốc tức thời \\(v(t) = 10t\\). c) \\(\\dfrac{s(3) - s(1)}{2} = \\dfrac{45 - 5}{2}\\). d) \\(v(3) = 30\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tiếp tuyến tại gốc tọa độ là \\(y = 0\\).",
-     true
+     "Tiếp tuyến tại gốc tọa độ là \\(y = x\\).",
+     false
     ],
     [
-     "Tiếp tuyến tại điểm có hoành độ \\(-1\\) là \\(y = 3x - 2\\).",
-     false
+     "Tiếp tuyến tại điểm có hoành độ \\(-1\\) là \\(y = 3x + 2\\).",
+     true
     ]
    ],
-   "sol": "d) \\(y = 3(x + 1) - 1 = 3x + 2\\)."
+   "sol": "c) Sai, đúng là: Tiếp tuyến tại gốc tọa độ là \\(y = 0\\). d) \\(y = 3(x + 1) - 1 = 3x + 2\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Chi phí (nghìn đồng) để sản xuất \\(x\\) sản phẩm là \\(C(x) = 0{,}01x^2 + 5x + 200\\).",
    "it": [
     [
-     "\\(C^{\\prime}(x) = 0{,}02x + 5\\).",
-     true
+     "\\(C^{\\prime}(x) = 0{,}01x + 5\\).",
+     false
     ],
     [
      "\\(C^{\\prime}(100) = 7\\).",
      true
     ],
     [
-     "Chi phí sản xuất thêm sản phẩm thứ 101 xấp xỉ \\(C^{\\prime}(100)\\).",
-     true
+     "Chi phí sản xuất thêm sản phẩm thứ 101 xấp xỉ \\(C(100)\\).",
+     false
     ],
     [
      "\\(C(100) = 700\\).",
      false
     ]
    ],
-   "sol": "c) \\(C(101) - C(100) = 7{,}01\\). d) \\(C(100) = 100 + 500 + 200 = 800\\)."
+   "sol": "a) Sai, đúng là: \\(C^{\\prime}(x) = 0{,}02x + 5\\). c) Sai: \\(C(101) - C(100) = 7{,}01\\). d) \\(C(100) = 100 + 500 + 200 = 800\\)."
   }
  ],
  "p3": [

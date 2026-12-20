@@ -164,23 +164,23 @@ const E: ExamDef = {
    "q": "Cho góc lượng giác \\(\\alpha = \\dfrac{5\\pi}{6}\\).",
    "it": [
     [
-     "\\(\\alpha = 150^\\circ\\).",
-     true
+     "\\(\\alpha = 120^\\circ\\).",
+     false
     ],
     [
      "\\(\\sin\\alpha = \\dfrac{1}{2}\\).",
      true
     ],
     [
-     "\\(\\cos\\alpha = \\dfrac{\\sqrt 3}{2}\\).",
-     false
+     "\\(\\cos\\alpha = -\\dfrac{\\sqrt 3}{2}\\).",
+     true
     ],
     [
      "\\(\\tan\\alpha = -\\dfrac{\\sqrt 3}{3}\\).",
      true
     ]
    ],
-   "sol": "c) Góc phần tư II nên \\(\\cos\\alpha = -\\dfrac{\\sqrt 3}{2}\\). d) \\(\\tan\\alpha = \\dfrac{1/2}{-\\sqrt 3/2}\\)."
+   "sol": "a) Sai, đúng là: \\(\\alpha = 150^\\circ\\). c) Góc phần tư II nên \\(\\cos\\alpha = -\\dfrac{\\sqrt 3}{2}\\). d) \\(\\tan\\alpha = \\dfrac{1/2}{-\\sqrt 3/2}\\)."
   },
   {
    "lv": [
@@ -224,8 +224,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Cung có số đo \\(45^\\circ\\) dài \\(5\\pi\\) cm.",
-     true
+     "Cung có số đo \\(45^\\circ\\) dài \\(10\\pi\\) cm.",
+     false
     ],
     [
      "Cung dài 40 cm có số đo 2 rad.",
@@ -236,7 +236,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(\\dfrac{\\pi}{4} \\cdot 20 = 5\\pi\\). d) \\(\\alpha = \\dfrac{10\\pi}{20} = \\dfrac{\\pi}{2}\\), tức \\(90^\\circ\\)."
+   "sol": "b) Sai: \\(\\dfrac{\\pi}{4} \\cdot 20 = 5\\pi\\). d) \\(\\alpha = \\dfrac{10\\pi}{20} = \\dfrac{\\pi}{2}\\), tức \\(90^\\circ\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Kim phút của một đồng hồ dài 10 cm.",
    "it": [
     [
-     "Trong 15 phút, kim phút quét một góc có độ lớn \\(\\dfrac{\\pi}{2}\\) rad.",
-     true
+     "Trong 15 phút, kim phút quét một góc có độ lớn \\(\\dfrac{\\pi}{4}\\) rad.",
+     false
     ],
     [
      "Trong 15 phút, đầu kim phút đi được \\(5\\pi\\) cm.",
      true
     ],
     [
-     "Trong 1 giờ, kim giờ quét một góc có độ lớn \\(\\dfrac{\\pi}{6}\\) rad.",
-     true
+     "Trong 1 giờ, kim giờ quét một góc có độ lớn \\(\\dfrac{\\pi}{12}\\) rad.",
+     false
     ],
     [
      "Trong 40 phút, đầu kim phút đi được khoảng 62,8 cm.",
      false
     ]
    ],
-   "sol": "b) \\(\\dfrac{\\pi}{2} \\cdot 10\\). c) Kim giờ quay một vòng trong 12 giờ: \\(\\dfrac{2\\pi}{12}\\). d) \\(\\dfrac{40}{60} \\cdot 2\\pi \\cdot 10 \\approx 41{,}9\\) cm."
+   "sol": "a) Sai, đúng là: Trong 15 phút, kim phút quét một góc có độ lớn \\(\\dfrac{\\pi}{2}\\) rad. b) \\(\\dfrac{\\pi}{2} \\cdot 10\\). c) Sai: Kim giờ quay một vòng trong 12 giờ: \\(\\dfrac{2\\pi}{12}\\). d) \\(\\dfrac{40}{60} \\cdot 2\\pi \\cdot 10 \\approx 41{,}9\\) cm."
   }
  ],
  "p3": [

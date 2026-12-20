@@ -174,8 +174,8 @@ const E: ExamDef = {
    "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(AB = a\\), \\(SA = a\\sqrt 2\\).",
    "it": [
     [
-     "Hình chiếu vuông góc của \\(SC\\) trên \\((ABCD)\\) là \\(AC\\).",
-     true
+     "Hình chiếu vuông góc của \\(SC\\) trên \\((ABCD)\\) là \\(SA\\).",
+     false
     ],
     [
      "Góc giữa \\(SC\\) và \\((ABCD)\\) bằng \\(45^\\circ\\).",
@@ -190,7 +190,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(\\dfrac{SA}{AB} = \\sqrt 2\\). d) Góc \\(SDA\\) có \\(\\tan = \\sqrt 2\\), không bằng \\(45^\\circ\\).",
+   "sol": "a) Sai, đúng là: Hình chiếu vuông góc của \\(SC\\) trên \\((ABCD)\\) là \\(AC\\). c) \\(\\dfrac{SA}{AB} = \\sqrt 2\\). d) Góc \\(SDA\\) có \\(\\tan = \\sqrt 2\\), không bằng \\(45^\\circ\\).",
    "fig": "b11-chopvu"
   },
   {
@@ -207,19 +207,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tang góc giữa \\(A'C\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 2}{2}\\).",
-     true
-    ],
-    [
-     "Góc giữa \\(A'B\\) và \\((ABCD)\\) bằng \\(45^\\circ\\).",
-     true
-    ],
-    [
-     "Góc giữa \\(A'C\\) và \\((ABCD)\\) bằng \\(45^\\circ\\).",
+     "Tang góc giữa \\(A'C\\) và \\((ABCD)\\) bằng \\(\\sqrt 2\\).",
      false
+    ],
+    [
+     "Góc giữa \\(A'B\\) và \\((ABCD)\\) bằng \\(60^\\circ\\).",
+     false
+    ],
+    [
+     "Góc giữa \\(A'C\\) và \\((ABCD)\\) nhỏ hơn \\(45^\\circ\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\tan = \\dfrac{\\sqrt 2}{2} \\ne 1\\).",
+   "sol": "b) Sai, đúng là: Tang góc giữa \\(A'C\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 2}{2}\\). c) Sai, đúng là: Góc giữa \\(A'B\\) và \\((ABCD)\\) bằng \\(45^\\circ\\). d) \\(\\tan = \\dfrac{\\sqrt 2}{2} \\ne 1\\).",
    "fig": "b11-hop"
   },
   {
@@ -232,23 +232,23 @@ const E: ExamDef = {
    "q": "Cho hình chóp tứ giác đều \\(S.ABCD\\) có cạnh đáy và cạnh bên bằng 2, \\(O\\) là tâm đáy.",
    "it": [
     [
-     "\\(O\\) là hình chiếu vuông góc của \\(S\\) trên \\((ABCD)\\).",
-     true
+     "\\(A\\) là hình chiếu vuông góc của \\(S\\) trên \\((ABCD)\\).",
+     false
     ],
     [
      "\\(SO = \\sqrt 2\\).",
      true
     ],
     [
-     "Góc giữa \\(SA\\) và \\((ABCD)\\) bằng \\(45^\\circ\\).",
-     true
+     "Góc giữa \\(SA\\) và \\((ABCD)\\) bằng \\(60^\\circ\\).",
+     false
     ],
     [
-     "Góc giữa \\(SA\\) và \\((SBD)\\) bằng \\(60^\\circ\\).",
-     false
+     "Góc giữa \\(SA\\) và \\((SBD)\\) bằng \\(45^\\circ\\).",
+     true
     ]
    ],
-   "sol": "d) \\(AO \\perp (SBD)\\), góc cần tìm là \\(\\widehat{ASO} = 45^\\circ\\).",
+   "sol": "a) Sai, đúng là: \\(O\\) là hình chiếu vuông góc của \\(S\\) trên \\((ABCD)\\). c) Sai, đúng là: Góc giữa \\(SA\\) và \\((ABCD)\\) bằng \\(45^\\circ\\). d) \\(AO \\perp (SBD)\\), góc cần tìm là \\(\\widehat{ASO} = 45^\\circ\\).",
    "fig": "b11-chop"
   },
   {
@@ -265,19 +265,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Côsin góc giữa thang và mặt sân bằng \\(\\dfrac{3}{5}\\).",
-     true
+     "Côsin góc giữa thang và mặt sân bằng \\(\\dfrac{4}{5}\\).",
+     false
     ],
     [
-     "Góc giữa thang và mặt sân xấp xỉ \\(53{,}1^\\circ\\).",
-     true
+     "Góc giữa thang và mặt sân xấp xỉ \\(36{,}9^\\circ\\).",
+     false
     ],
     [
      "Góc giữa thang và mặt tường xấp xỉ \\(53{,}1^\\circ\\).",
      false
     ]
    ],
-   "sol": "d) Góc với tường bằng \\(90^\\circ - 53{,}1^\\circ \\approx 36{,}9^\\circ\\)."
+   "sol": "b) Sai, đúng là: Côsin góc giữa thang và mặt sân bằng \\(\\dfrac{3}{5}\\). c) Sai, đúng là: Góc giữa thang và mặt sân xấp xỉ \\(53{,}1^\\circ\\). d) Góc với tường bằng \\(90^\\circ - 53{,}1^\\circ \\approx 36{,}9^\\circ\\)."
   }
  ],
  "p3": [

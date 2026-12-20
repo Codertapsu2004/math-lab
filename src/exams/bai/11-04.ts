@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Nghiệm của phương trình là \\(x = \\pm\\dfrac{\\pi}{3} + k2\\pi,\\ k \\in \\mathbb Z\\).",
-     true
+     "Nghiệm của phương trình là \\(x = \\pm\\dfrac{\\pi}{6} + k2\\pi,\\ k \\in \\mathbb Z\\).",
+     false
     ],
     [
      "Trên đoạn \\([0; 2\\pi]\\) phương trình có 2 nghiệm.",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(\\dfrac{\\pi}{3}\\) và \\(\\dfrac{5\\pi}{3}\\). d) Nghiệm âm lớn nhất là \\(-\\dfrac{\\pi}{3}\\)."
+   "sol": "b) Sai, đúng là: Nghiệm của phương trình là \\(x = \\pm\\dfrac{\\pi}{3} + k2\\pi,\\ k \\in \\mathbb Z\\). c) \\(\\dfrac{\\pi}{3}\\) và \\(\\dfrac{5\\pi}{3}\\). d) Nghiệm âm lớn nhất là \\(-\\dfrac{\\pi}{3}\\)."
   },
   {
    "lv": [
@@ -192,23 +192,23 @@ const E: ExamDef = {
    "q": "Cho phương trình \\(\\tan\\left(x + \\dfrac{\\pi}{6}\\right) = 1\\).",
    "it": [
     [
-     "Điều kiện xác định là \\(x \\ne \\dfrac{\\pi}{3} + k\\pi,\\ k \\in \\mathbb Z\\).",
-     true
+     "Điều kiện xác định là \\(x \\ne \\dfrac{\\pi}{2} + k\\pi,\\ k \\in \\mathbb Z\\).",
+     false
     ],
     [
      "Nghiệm là \\(x = \\dfrac{\\pi}{12} + k\\pi,\\ k \\in \\mathbb Z\\).",
      true
     ],
     [
-     "Trên khoảng \\((0; \\pi)\\) phương trình có 2 nghiệm.",
-     false
+     "Trên khoảng \\((0; \\pi)\\) phương trình có đúng 1 nghiệm.",
+     true
     ],
     [
      "Phương trình có một nghiệm thuộc khoảng \\(\\left(0; \\dfrac{\\pi}{2}\\right)\\).",
      true
     ]
    ],
-   "sol": "a) \\(x + \\dfrac{\\pi}{6} \\ne \\dfrac{\\pi}{2} + k\\pi\\). b) \\(x + \\dfrac{\\pi}{6} = \\dfrac{\\pi}{4} + k\\pi\\). c) Chỉ có \\(\\dfrac{\\pi}{12}\\), vì \\(\\dfrac{13\\pi}{12} > \\pi\\)."
+   "sol": "a) Sai: \\(x + \\dfrac{\\pi}{6} \\ne \\dfrac{\\pi}{2} + k\\pi\\). b) \\(x + \\dfrac{\\pi}{6} = \\dfrac{\\pi}{4} + k\\pi\\). c) Chỉ có \\(\\dfrac{\\pi}{12}\\), vì \\(\\dfrac{13\\pi}{12} > \\pi\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Một vật dao động có li độ \\(x(t) = 4\\cos\\dfrac{\\pi t}{2}\\) (cm), \\(t\\) tính bằng giây.",
    "it": [
     [
-     "Tại \\(t = 0\\) vật có li độ 4 cm.",
-     true
+     "Tại \\(t = 0\\) vật ở vị trí cân bằng.",
+     false
     ],
     [
      "Vật qua vị trí cân bằng \\(x = 0\\) lần đầu tiên tại \\(t = 1\\).",
      true
     ],
     [
-     "Trong khoảng thời gian \\([0; 4]\\), vật có li độ 2 cm đúng 2 lần.",
-     true
+     "Trong khoảng thời gian \\([0; 4]\\), vật có li độ 2 cm đúng 4 lần.",
+     false
     ],
     [
      "Lần đầu tiên vật có li độ \\(-2\\) cm là tại \\(t = 2\\).",
      false
     ]
    ],
-   "sol": "c) \\(\\cos\\dfrac{\\pi t}{2} = \\dfrac{1}{2}\\) cho \\(t = \\dfrac{2}{3}\\) và \\(t = \\dfrac{10}{3}\\). d) \\(\\dfrac{\\pi t}{2} = \\dfrac{2\\pi}{3}\\), tức \\(t = \\dfrac{4}{3}\\)."
+   "sol": "a) Sai, đúng là: Tại \\(t = 0\\) vật có li độ 4 cm. c) Sai: \\(\\cos\\dfrac{\\pi t}{2} = \\dfrac{1}{2}\\) cho \\(t = \\dfrac{2}{3}\\) và \\(t = \\dfrac{10}{3}\\). d) \\(\\dfrac{\\pi t}{2} = \\dfrac{2\\pi}{3}\\), tức \\(t = \\dfrac{4}{3}\\)."
   }
  ],
  "p3": [

@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(2\\sin x\\cos 3x = \\sin 4x - \\sin 2x\\).",
-     true
+     "\\(2\\sin x\\cos 3x = \\sin 4x + \\sin 2x\\).",
+     false
     ],
     [
      "\\(\\cos x - \\cos 3x = -2\\sin 2x\\sin x\\).",
      false
     ]
    ],
-   "sol": "d) \\(\\cos a - \\cos b = -2\\sin\\dfrac{a + b}{2}\\sin\\dfrac{a - b}{2} = -2\\sin 2x\\sin(-x) = 2\\sin 2x\\sin x\\)."
+   "sol": "c) Sai, đúng là: \\(2\\sin x\\cos 3x = \\sin 4x - \\sin 2x\\). d) \\(\\cos a - \\cos b = -2\\sin\\dfrac{a + b}{2}\\sin\\dfrac{a - b}{2} = -2\\sin 2x\\sin(-x) = 2\\sin 2x\\sin x\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Cho \\(\\tan x = 2\\).",
    "it": [
     [
-     "\\(\\tan 2x = -\\dfrac{4}{3}\\).",
-     true
-    ],
-    [
-     "\\(\\sin 2x = \\dfrac{4}{5}\\).",
-     true
-    ],
-    [
-     "\\(\\cos 2x = \\dfrac{3}{5}\\).",
+     "\\(\\tan 2x = \\dfrac{4}{3}\\).",
      false
+    ],
+    [
+     "\\(\\sin 2x = \\dfrac{2}{5}\\).",
+     false
+    ],
+    [
+     "\\(\\cos 2x = -\\dfrac{3}{5}\\).",
+     true
     ],
     [
      "\\(\\tan\\left(x + \\dfrac{\\pi}{4}\\right) = -3\\).",
      true
     ]
    ],
-   "sol": "a) \\(\\dfrac{2\\tan x}{1 - \\tan^2 x}\\). b) \\(\\sin 2x = \\dfrac{2\\tan x}{1 + \\tan^2 x}\\). c) \\(\\cos 2x = \\dfrac{1 - \\tan^2 x}{1 + \\tan^2 x} = -\\dfrac{3}{5}\\)."
+   "sol": "a) Sai: \\(\\tan 2x = \\dfrac{2\\tan x}{1 - \\tan^2 x} = -\\dfrac{4}{3}\\). b) Sai: \\(\\sin 2x = \\dfrac{2\\tan x}{1 + \\tan^2 x} = \\dfrac{4}{5}\\). c) \\(\\cos 2x = \\dfrac{1 - \\tan^2 x}{1 + \\tan^2 x} = -\\dfrac{3}{5}\\)."
   }
  ],
  "p3": [

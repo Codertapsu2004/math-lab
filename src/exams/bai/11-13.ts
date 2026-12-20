@@ -175,8 +175,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\((ADD'A') \\parallel (BCC'B')\\).",
-     true
+     "\\((ADD'A')\\) cắt \\((BCC'B')\\).",
+     false
     ],
     [
      "\\((A'BD) \\parallel (CB'D')\\).",
@@ -187,7 +187,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) Hai mặt phẳng chéo cùng chứa đường thẳng nối tâm hai đáy nên cắt nhau.",
+   "sol": "b) Sai, đúng là: \\((ADD'A') \\parallel (BCC'B')\\). d) Hai mặt phẳng chéo cùng chứa đường thẳng nối tâm hai đáy nên cắt nhau.",
    "fig": "b11-hop"
   },
   {
@@ -200,8 +200,8 @@ const E: ExamDef = {
    "q": "Cho hình lăng trụ tam giác \\(ABC.A'B'C'\\) (hình vẽ).",
    "it": [
     [
-     "\\(AA' \\parallel BB'\\).",
-     true
+     "\\(AA'\\) và \\(BB'\\) chéo nhau.",
+     false
     ],
     [
      "Các mặt bên là hình bình hành.",
@@ -212,11 +212,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hình lăng trụ có 6 cạnh.",
-     false
+     "Hình lăng trụ có 9 cạnh.",
+     true
     ]
    ],
-   "sol": "d) 3 cạnh bên và 6 cạnh đáy: 9 cạnh.",
+   "sol": "a) Sai, đúng là: \\(AA' \\parallel BB'\\). d) 3 cạnh bên và 6 cạnh đáy: 9 cạnh.",
    "fig": "b11-langtru"
   },
   {
@@ -237,15 +237,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(MN = \\dfrac{1}{2}AB\\).",
-     true
+     "\\(MN = AB\\).",
+     false
     ],
     [
-     "Diện tích \\(MNPQ\\) bằng một nửa diện tích \\(ABCD\\).",
-     false
+     "Diện tích \\(MNPQ\\) bằng một phần tư diện tích \\(ABCD\\).",
+     true
     ]
    ],
-   "sol": "d) Tỉ số đồng dạng \\(\\dfrac{1}{2}\\) nên diện tích bằng \\(\\dfrac{1}{4}\\).",
+   "sol": "c) Sai, đúng là: \\(MN = \\dfrac{1}{2}AB\\). d) Tỉ số đồng dạng \\(\\dfrac{1}{2}\\) nên diện tích bằng \\(\\dfrac{1}{4}\\).",
    "fig": "b11-chop"
   },
   {
@@ -258,23 +258,23 @@ const E: ExamDef = {
    "q": "Ba mặt phẳng song song cắt đường thẳng \\(d\\) tại \\(A, B, C\\) và cắt đường thẳng \\(d'\\) tại \\(A', B', C'\\) (\\(B\\) nằm giữa \\(A\\) và \\(C\\)). Biết \\(AB = 3\\), \\(BC = 5\\), \\(A'C' = 16\\).",
    "it": [
     [
-     "\\(\\dfrac{A'B'}{B'C'} = \\dfrac{3}{5}\\).",
-     true
+     "\\(\\dfrac{A'B'}{B'C'} = \\dfrac{5}{3}\\).",
+     false
     ],
     [
      "\\(A'B' = 6\\).",
      true
     ],
     [
-     "\\(B'C' = 10\\).",
-     true
+     "\\(B'C' = 8\\).",
+     false
     ],
     [
      "\\(\\dfrac{AC}{A'C'} = \\dfrac{1}{3}\\).",
      false
     ]
    ],
-   "sol": "Định lí Thalès. d) \\(\\dfrac{AC}{A'C'} = \\dfrac{8}{16} = \\dfrac{1}{2}\\)."
+   "sol": "Định lí Thalès. a) Sai, đúng là: \\(\\dfrac{A'B'}{B'C'} = \\dfrac{3}{5}\\). c) Sai, đúng là: \\(B'C' = 10\\). d) \\(\\dfrac{AC}{A'C'} = \\dfrac{8}{16} = \\dfrac{1}{2}\\)."
   }
  ],
  "p3": [

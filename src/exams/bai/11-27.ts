@@ -168,8 +168,8 @@ const E: ExamDef = {
    "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình vuông, \\(SA \\perp (ABCD)\\) (hình vẽ). Biết \\(SA = 3\\), \\(AB = 2\\).",
    "it": [
     [
-     "Diện tích đáy bằng 4.",
-     true
+     "Diện tích đáy bằng 2.",
+     false
     ],
     [
      "\\(V_{S.ABCD} = 4\\).",
@@ -184,7 +184,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(V_{S.ABD} = \\dfrac{1}{2}V_{S.ABCD} = 2\\).",
+   "sol": "a) Sai, đúng là: Diện tích đáy bằng 4. d) \\(V_{S.ABD} = \\dfrac{1}{2}V_{S.ABCD} = 2\\).",
    "fig": "b11-chopvu"
   },
   {
@@ -201,19 +201,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Thể tích khối lăng trụ bằng \\(3\\sqrt 3\\).",
-     true
-    ],
-    [
-     "\\(V_{A'.ABC} = \\sqrt 3\\).",
-     true
-    ],
-    [
-     "\\(V_{A'.BCC'B'} = \\sqrt 3\\).",
+     "Thể tích khối lăng trụ bằng \\(\\sqrt 3\\).",
      false
+    ],
+    [
+     "\\(V_{A'.ABC} = 3\\sqrt 3\\).",
+     false
+    ],
+    [
+     "\\(V_{A'.BCC'B'} = 2\\sqrt 3\\).",
+     true
     ]
    ],
-   "sol": "d) \\(V_{A'.BCC'B'} = V - V_{A'.ABC} = 2\\sqrt 3\\).",
+   "sol": "b) Sai, đúng là: Thể tích khối lăng trụ bằng \\(3\\sqrt 3\\). c) Sai, đúng là: \\(V_{A'.ABC} = \\sqrt 3\\). d) \\(V_{A'.BCC'B'} = V - V_{A'.ABC} = 2\\sqrt 3\\).",
    "fig": "b11-langtru"
   },
   {
@@ -226,23 +226,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện đều \\(ABCD\\) cạnh 6.",
    "it": [
     [
-     "Chiều cao của tứ diện bằng \\(2\\sqrt 6\\).",
-     true
+     "Chiều cao của tứ diện bằng \\(3\\sqrt 3\\).",
+     false
     ],
     [
      "Diện tích mỗi mặt bằng \\(9\\sqrt 3\\).",
      true
     ],
     [
-     "Thể tích khối tứ diện bằng \\(18\\sqrt 2\\).",
-     true
+     "Thể tích khối tứ diện bằng \\(36\\sqrt 2\\).",
+     false
     ],
     [
-     "Mặt phẳng qua trung điểm của \\(AB, AC, AD\\) cắt ra khối tứ diện nhỏ có thể tích \\(9\\sqrt 2\\).",
-     false
+     "Mặt phẳng qua trung điểm của \\(AB, AC, AD\\) cắt ra khối tứ diện nhỏ có thể tích \\(\\dfrac{9\\sqrt 2}{4}\\).",
+     true
     ]
    ],
-   "sol": "d) Khối nhỏ đồng dạng tỉ số \\(\\dfrac{1}{2}\\), thể tích bằng \\(\\dfrac{1}{8} \\cdot 18\\sqrt 2 = \\dfrac{9\\sqrt 2}{4}\\).",
+   "sol": "a) Sai, đúng là: Chiều cao của tứ diện bằng \\(2\\sqrt 6\\). c) Sai, đúng là: Thể tích khối tứ diện bằng \\(18\\sqrt 2\\). d) Khối nhỏ đồng dạng tỉ số \\(\\dfrac{1}{2}\\), thể tích bằng \\(\\dfrac{1}{8} \\cdot 18\\sqrt 2 = \\dfrac{9\\sqrt 2}{4}\\).",
    "fig": "b11-tudien"
   },
   {
@@ -259,19 +259,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Bể chứa được tối đa 3000 lít nước.",
-     true
+     "Bể chứa được tối đa 300 lít nước.",
+     false
     ],
     [
-     "Đổ vào bể 1800 lít nước thì mực nước cao 0,6 m.",
-     true
+     "Đổ vào bể 1800 lít nước thì mực nước cao 0,9 m.",
+     false
     ],
     [
      "Bơm nước vào bể rỗng với tốc độ 10 lít mỗi phút thì sau 3 giờ bể đầy.",
      false
     ]
    ],
-   "sol": "c) \\(\\dfrac{1{,}8}{2 \\cdot 1{,}5}\\). d) Cần \\(\\dfrac{3000}{10} = 300\\) phút, tức 5 giờ."
+   "sol": "b) Sai, đúng là: Bể chứa được tối đa 3000 lít nước. c) Sai: \\(\\dfrac{1{,}8}{2 \\cdot 1{,}5}\\). d) Cần \\(\\dfrac{3000}{10} = 300\\) phút, tức 5 giờ."
   }
  ],
  "p3": [

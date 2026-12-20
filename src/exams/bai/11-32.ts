@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(y^{\\prime}(1) = -3\\).",
-     true
+     "\\(y^{\\prime}(1) = 3\\).",
+     false
     ],
     [
      "\\(y^{\\prime} = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\).",
      true
     ],
     [
-     "\\(y^{\\prime}(-1) = -3\\).",
-     false
+     "\\(y^{\\prime}(-1) = 9\\).",
+     true
     ]
    ],
-   "sol": "d) \\(3 + 6 = 9\\)."
+   "sol": "b) Sai, đúng là: \\(y^{\\prime}(1) = -3\\). d) \\(3 + 6 = 9\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(y^{\\prime}\\left(\\dfrac{\\pi}{2}\\right) = -3\\).",
-     true
+     "\\(y^{\\prime}\\left(\\dfrac{\\pi}{2}\\right) = -1\\).",
+     false
     ],
     [
      "\\(y^{\\prime}(\\pi) = 1\\).",
      false
     ]
    ],
-   "sol": "d) \\(2\\cos 2\\pi - \\sin\\pi = 2\\)."
+   "sol": "c) Sai, đúng là: \\(y^{\\prime}\\left(\\dfrac{\\pi}{2}\\right) = -3\\). d) \\(2\\cos 2\\pi - \\sin\\pi = 2\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho hàm số \\(y = \\ln(2x + 1)\\).",
    "it": [
     [
-     "Tập xác định là \\(\\left(-\\dfrac{1}{2}; +\\infty\\right)\\).",
-     true
+     "Tập xác định là \\(\\mathbb R\\).",
+     false
     ],
     [
-     "\\(y^{\\prime} = \\dfrac{2}{2x + 1}\\).",
-     true
+     "\\(y^{\\prime} = \\dfrac{1}{2x + 1}\\).",
+     false
     ],
     [
      "\\(y^{\\prime}(0) = 2\\).",
      true
     ],
     [
-     "\\(y^{\\prime}(1) = \\dfrac{1}{3}\\).",
-     false
+     "\\(y^{\\prime}(1) = \\dfrac{2}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\dfrac{2}{3}\\)."
+   "sol": "a) Sai, đúng là: Tập xác định là \\(\\left(-\\dfrac{1}{2}; +\\infty\\right)\\). b) Sai, đúng là: \\(y^{\\prime} = \\dfrac{2}{2x + 1}\\). d) \\(\\dfrac{2}{3}\\)."
   },
   {
    "lv": [

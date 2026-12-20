@@ -174,19 +174,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(BD \\perp (SAC)\\).",
-     true
+     "\\(BD \\perp (SAB)\\).",
+     false
     ],
     [
      "\\(BC \\perp SB\\).",
      true
     ],
     [
-     "\\(CD \\perp SB\\).",
-     false
+     "\\(CD \\perp SD\\).",
+     true
     ]
    ],
-   "sol": "d) \\(CD \\parallel AB\\) mà \\(AB\\) không vuông góc với \\(SB\\).",
+   "sol": "b) Sai, đúng là: \\(BD \\perp (SAC)\\). d) \\(CD \\perp AD\\), \\(CD \\perp SA\\) nên \\(CD \\perp (SAD)\\), do đó \\(CD \\perp SD\\).",
    "fig": "b11-chopvu"
   },
   {
@@ -211,11 +211,11 @@ const E: ExamDef = {
      false
     ],
     [
-     "Nếu \\(H\\) là hình chiếu của \\(A\\) trên \\(SB\\) thì \\(AH \\perp SC\\).",
-     true
+     "Nếu \\(H\\) là hình chiếu của \\(A\\) trên \\(SB\\) thì \\(AH \\perp SA\\).",
+     false
     ]
    ],
-   "sol": "c) Nếu \\(AB \\perp SC\\), cùng với \\(AB \\perp SA\\) sẽ có \\(AB \\perp (SAC)\\), kéo theo \\(AB \\perp AC\\), vô lí. d) \\(AH \\perp (SBC)\\)."
+   "sol": "c) Nếu \\(AB \\perp SC\\), cùng với \\(AB \\perp SA\\) sẽ có \\(AB \\perp (SAC)\\), kéo theo \\(AB \\perp AC\\), vô lí. d) Sai: \\(AH \\perp (SBC)\\)."
   },
   {
    "lv": [
@@ -227,23 +227,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện \\(OABC\\) có \\(OA, OB, OC\\) đôi một vuông góc, \\(OA = OB = OC = 1\\). Gọi \\(H\\) là hình chiếu vuông góc của \\(O\\) trên \\((ABC)\\).",
    "it": [
     [
-     "\\(OA \\perp (OBC)\\).",
-     true
+     "\\(OA \\perp (ABC)\\).",
+     false
     ],
     [
-     "\\(OA \\perp BC\\).",
-     true
+     "\\(OA \\perp AB\\).",
+     false
     ],
     [
      "\\(H\\) là trực tâm tam giác \\(ABC\\).",
      true
     ],
     [
-     "\\(OH = \\dfrac{\\sqrt 2}{2}\\).",
-     false
+     "\\(OH = \\dfrac{\\sqrt 3}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\dfrac{1}{OH^2} = \\dfrac{1}{OA^2} + \\dfrac{1}{OB^2} + \\dfrac{1}{OC^2} = 3\\), \\(OH = \\dfrac{\\sqrt 3}{3}\\)."
+   "sol": "a) Sai, đúng là: \\(OA \\perp (OBC)\\). b) Sai, đúng là: \\(OA \\perp BC\\). d) \\(\\dfrac{1}{OH^2} = \\dfrac{1}{OA^2} + \\dfrac{1}{OB^2} + \\dfrac{1}{OC^2} = 3\\), \\(OH = \\dfrac{\\sqrt 3}{3}\\)."
   },
   {
    "lv": [

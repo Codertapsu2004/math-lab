@@ -168,8 +168,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\lim\\limits_{x \\to 2}f(x) = 4\\).",
-     true
+     "\\(\\lim\\limits_{x \\to 2}f(x)\\) không tồn tại.",
+     false
     ],
     [
      "\\(\\lim\\limits_{x \\to +\\infty}f(x) = +\\infty\\).",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "d) \\(f\\) không xác định tại \\(x = 2\\)."
+   "sol": "b) Sai, đúng là: \\(\\lim\\limits_{x \\to 2}f(x) = 4\\). d) \\(f\\) không xác định tại \\(x = 2\\)."
   },
   {
    "lv": [
@@ -192,8 +192,8 @@ const E: ExamDef = {
    "q": "Xét các giới hạn liên quan đến hàm số \\(y = \\dfrac{1}{x}\\).",
    "it": [
     [
-     "\\(\\lim\\limits_{x \\to 0^+}\\dfrac{1}{x} = +\\infty\\).",
-     true
+     "\\(\\lim\\limits_{x \\to 0^+}\\dfrac{1}{x} = -\\infty\\).",
+     false
     ],
     [
      "\\(\\lim\\limits_{x \\to 0^-}\\dfrac{1}{x} = -\\infty\\).",
@@ -204,11 +204,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\lim\\limits_{x \\to 0}\\dfrac{1}{x^2} = 0\\).",
-     false
+     "\\(\\lim\\limits_{x \\to 0}\\dfrac{1}{x^2} = +\\infty\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\lim\\limits_{x \\to 0}\\dfrac{1}{x^2} = +\\infty\\)."
+   "sol": "a) Sai, đúng là: \\(\\lim\\limits_{x \\to 0^+}\\dfrac{1}{x} = +\\infty\\). d) \\(\\lim\\limits_{x \\to 0}\\dfrac{1}{x^2} = +\\infty\\)."
   },
   {
    "lv": [
@@ -228,15 +228,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(\\lim\\limits_{x \\to 0}f(x) = 0\\).",
-     true
+     "\\(\\lim\\limits_{x \\to 0}f(x) = -\\dfrac{1}{2}\\).",
+     false
     ],
     [
-     "\\(\\lim\\limits_{x \\to 1}f(x) = 1\\).",
-     false
+     "\\(\\lim\\limits_{x \\to 1}f(x) = \\dfrac{2}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(f(1) = \\dfrac{2}{3}\\)."
+   "sol": "c) Sai, đúng là: \\(\\lim\\limits_{x \\to 0}f(x) = 0\\). d) \\(f(1) = \\dfrac{2}{3}\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Chi phí trung bình (nghìn đồng) để sản xuất mỗi sản phẩm khi sản xuất \\(x\\) sản phẩm là \\(C(x) = \\dfrac{50x + 2000}{x}\\).",
    "it": [
     [
-     "\\(C(100) = 70\\).",
-     true
+     "\\(C(100) = 52\\).",
+     false
     ],
     [
      "\\(\\lim\\limits_{x \\to +\\infty}C(x) = 50\\).",
      true
     ],
     [
-     "\\(C(x)\\) giảm khi \\(x\\) tăng.",
-     true
+     "\\(C(x)\\) tăng khi \\(x\\) tăng.",
+     false
     ],
     [
      "Có số \\(x > 0\\) để \\(C(x) < 50\\).",
      false
     ]
    ],
-   "sol": "\\(C(x) = 50 + \\dfrac{2000}{x} > 50\\) và giảm dần về 50."
+   "sol": "\\(C(x) = 50 + \\dfrac{2000}{x} > 50\\) và giảm dần về 50. a) Sai, đúng là: \\(C(100) = 70\\). c) Sai, đúng là: \\(C(x)\\) giảm khi \\(x\\) tăng."
   }
  ],
  "p3": [

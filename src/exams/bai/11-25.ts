@@ -177,8 +177,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\((SAD) \\perp (SCD)\\).",
-     true
+     "\\((SAB) \\perp (SCD)\\).",
+     false
     ],
     [
      "Số đo góc nhị diện \\([S, CD, A]\\) bằng \\(60^\\circ\\).",
@@ -189,7 +189,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) \\(CD \\perp (SAD)\\). c) Góc \\(SDA\\) có \\(\\tan = \\sqrt 3\\). d) Hai mặt phẳng này không vuông góc (có thể kiểm bằng tọa độ).",
+   "sol": "b) Sai: \\(CD \\perp (SAD)\\). c) Góc \\(SDA\\) có \\(\\tan = \\sqrt 3\\). d) Hai mặt phẳng này không vuông góc (có thể kiểm bằng tọa độ).",
    "fig": "b11-chopvu"
   },
   {
@@ -202,8 +202,8 @@ const E: ExamDef = {
    "q": "Cho hình chóp tứ giác đều \\(S.ABCD\\) có cạnh đáy 2, chiều cao \\(SO = \\sqrt 3\\). Gọi \\(M\\) là trung điểm \\(CD\\).",
    "it": [
     [
-     "\\(SM \\perp CD\\).",
-     true
+     "\\(SM \\perp SO\\).",
+     false
     ],
     [
      "\\(OM = 1\\).",
@@ -214,11 +214,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(SM = 3\\).",
-     false
+     "\\(SM = 2\\).",
+     true
     ]
    ],
-   "sol": "c) \\(\\tan\\widehat{SMO} = \\sqrt 3\\). d) \\(SM = \\sqrt{3 + 1} = 2\\).",
+   "sol": "a) Sai, đúng là: \\(SM \\perp CD\\). c) \\(\\tan\\widehat{SMO} = \\sqrt 3\\). d) \\(SM = \\sqrt{3 + 1} = 2\\).",
    "fig": "b11-chop"
   },
   {
@@ -239,15 +239,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Tang góc giữa \\((A'BD)\\) và \\((ABCD)\\) bằng \\(\\sqrt 2\\).",
-     true
+     "Tang góc giữa \\((A'BD)\\) và \\((ABCD)\\) bằng \\(\\dfrac{\\sqrt 2}{2}\\).",
+     false
     ],
     [
      "\\((A'BD) \\perp (ABCD)\\).",
      false
     ]
    ],
-   "sol": "c) Gọi \\(O\\) là tâm đáy: góc \\(A'OA\\), \\(\\tan = \\dfrac{a}{a\\sqrt 2/2}\\).",
+   "sol": "c) Sai: Gọi \\(O\\) là tâm đáy: góc \\(A'OA\\), \\(\\tan = \\dfrac{a}{a\\sqrt 2/2}\\).",
    "fig": "b11-hop"
   },
   {
@@ -260,23 +260,23 @@ const E: ExamDef = {
    "q": "Một mái nhà gồm hai mái nghiêng đối xứng, mỗi mái tạo với mặt phẳng nằm ngang góc \\(30^\\circ\\). Nhà rộng 8 m (khoảng cách giữa hai chân mái).",
    "it": [
     [
-     "Đỉnh mái cao hơn chân mái khoảng 2,31 m.",
-     true
+     "Đỉnh mái cao hơn chân mái khoảng 4 m.",
+     false
     ],
     [
      "Mỗi mái dài khoảng 4,62 m theo chiều dốc.",
      true
     ],
     [
-     "Góc nhị diện giữa hai mái bằng \\(120^\\circ\\).",
-     true
+     "Góc nhị diện giữa hai mái bằng \\(60^\\circ\\).",
+     false
     ],
     [
      "Nếu mỗi mái nghiêng \\(45^\\circ\\) thì đỉnh mái cao hơn chân mái 8 m.",
      false
     ]
    ],
-   "sol": "a) \\(4\\tan 30^\\circ \\approx 2{,}31\\). b) \\(\\dfrac{4}{\\cos 30^\\circ} \\approx 4{,}62\\). c) \\(180^\\circ - 2 \\cdot 30^\\circ\\). d) Cao \\(4\\tan 45^\\circ = 4\\) m."
+   "sol": "a) Sai: \\(4\\tan 30^\\circ \\approx 2{,}31\\). b) \\(\\dfrac{4}{\\cos 30^\\circ} \\approx 4{,}62\\). c) Sai: \\(180^\\circ - 2 \\cdot 30^\\circ\\). d) Cao \\(4\\tan 45^\\circ = 4\\) m."
   }
  ],
  "p3": [

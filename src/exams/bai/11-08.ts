@@ -330,19 +330,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Giá trị đại diện của nhóm \\([60; 65)\\) là 62,5.",
-     true
+     "Giá trị đại diện của nhóm \\([60; 65)\\) là 60.",
+     false
     ],
     [
      "Tần số tích lũy của nhóm \\([55; 60)\\) là 37.",
      true
     ],
     [
-     "Có 26 học sinh nặng từ 50 kg trở lên.",
-     false
+     "Có 23 học sinh nặng từ 50 kg trở lên.",
+     true
     ]
    ],
-   "sol": "c) \\(5 + 12 + 14 + 6\\). d) \\(14 + 6 + 3 = 23\\).",
+   "sol": "b) Sai, đúng là: Giá trị đại diện của nhóm \\([60; 65)\\) là 62,5. c) \\(5 + 12 + 14 + 6\\). d) \\(14 + 6 + 3 = 23\\).",
    "tab": [
     [
      "Cân nặng (kg)",
@@ -380,15 +380,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Có 23 người cao dưới 165 cm.",
-     true
+     "Có 32 người cao dưới 165 cm.",
+     false
     ],
     [
      "Tỉ lệ người cao từ 170 cm trở lên là 15%.",
      false
     ]
    ],
-   "sol": "c) \\(3 + 8 + 12\\). d) \\(\\dfrac{4}{36} \\approx 11{,}1\\%\\).",
+   "sol": "c) Sai: \\(3 + 8 + 12\\). d) \\(\\dfrac{4}{36} \\approx 11{,}1\\%\\).",
    "tab": [
     [
      "Chiều cao (cm)",
@@ -418,23 +418,23 @@ const E: ExamDef = {
    "q": "Điểm kiểm tra của 20 học sinh là: 3, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 10, 10. Ghép thành các nhóm \\([3; 5)\\), \\([5; 7)\\), \\([7; 9)\\), \\([9; 11)\\).",
    "it": [
     [
-     "Tần số của nhóm \\([7; 9)\\) là 9.",
-     true
+     "Tần số của nhóm \\([7; 9)\\) là 4.",
+     false
     ],
     [
-     "Tần số của nhóm \\([5; 7)\\) là 5.",
-     true
+     "Tần số của nhóm \\([5; 7)\\) là 3.",
+     false
     ],
     [
      "Giá trị đại diện của nhóm \\([9; 11)\\) là 10.",
      true
     ],
     [
-     "Tần số tích lũy của nhóm \\([7; 9)\\) là 14.",
-     false
+     "Tần số tích lũy của nhóm \\([7; 9)\\) là 15.",
+     true
     ]
    ],
-   "sol": "d) \\(1 + 5 + 9 = 15\\)."
+   "sol": "a) Sai, đúng là: Tần số của nhóm \\([7; 9)\\) là 9. b) Sai, đúng là: Tần số của nhóm \\([5; 7)\\) là 5. d) \\(1 + 5 + 9 = 15\\)."
   },
   {
    "lv": [

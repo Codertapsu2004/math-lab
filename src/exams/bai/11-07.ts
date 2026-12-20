@@ -164,23 +164,23 @@ const E: ExamDef = {
    "q": "Cho cấp số nhân có \\(u_1 = 3\\) và công bội \\(q = -2\\).",
    "it": [
     [
-     "\\(u_2 = -6\\).",
-     true
+     "\\(u_2 = 6\\).",
+     false
     ],
     [
      "\\(u_n = 3 \\cdot (-2)^{n-1}\\).",
      true
     ],
     [
-     "\\(u_5 = -48\\).",
-     false
+     "\\(u_5 = 48\\).",
+     true
     ],
     [
      "\\(S_5 = 33\\).",
      true
     ]
    ],
-   "sol": "c) \\(u_5 = 3 \\cdot 16 = 48\\). d) \\(S_5 = \\dfrac{3(1 - (-2)^5)}{1 - (-2)} = 33\\)."
+   "sol": "a) Sai, đúng là: \\(u_2 = -6\\). c) \\(u_5 = 3 \\cdot 16 = 48\\). d) \\(S_5 = \\dfrac{3(1 - (-2)^5)}{1 - (-2)} = 33\\)."
   },
   {
    "lv": [
@@ -196,8 +196,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(u_1 = 2\\).",
-     true
+     "\\(u_1 = 1\\).",
+     false
     ],
     [
      "\\(S_6 = 126\\).",
@@ -208,7 +208,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(2(2^6 - 1) = 126\\). d) \\(u_n = 2^n\\), \\(2^n = 1024 \\Leftrightarrow n = 10\\)."
+   "sol": "b) Sai, đúng là: \\(u_1 = 2\\). c) \\(2(2^6 - 1) = 126\\). d) \\(u_n = 2^n\\), \\(2^n = 1024 \\Leftrightarrow n = 10\\)."
   },
   {
    "lv": [
@@ -248,23 +248,23 @@ const E: ExamDef = {
    "q": "Một quần thể vi khuẩn ban đầu có 500 con, cứ sau mỗi giờ số lượng tăng gấp đôi.",
    "it": [
     [
-     "Sau 3 giờ có 4000 con.",
-     true
+     "Sau 3 giờ có 3000 con.",
+     false
     ],
     [
      "Sau \\(n\\) giờ có \\(500 \\cdot 2^n\\) con.",
      true
     ],
     [
-     "Sau 10 giờ có hơn 500 nghìn con.",
-     true
+     "Sau 10 giờ có ít hơn 500 nghìn con.",
+     false
     ],
     [
      "Cần ít nhất 12 giờ để số vi khuẩn vượt 1 triệu con.",
      false
     ]
    ],
-   "sol": "c) \\(500 \\cdot 1024 = 512\\,000\\). d) \\(2^n > 2000\\) khi \\(n \\ge 11\\)."
+   "sol": "a) Sai, đúng là: Sau 3 giờ có 4000 con. c) Sai: \\(500 \\cdot 1024 = 512\\,000\\). d) \\(2^n > 2000\\) khi \\(n \\ge 11\\)."
   }
  ],
  "p3": [

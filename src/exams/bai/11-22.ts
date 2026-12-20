@@ -176,8 +176,8 @@ const E: ExamDef = {
      true
     ],
     [
-     "Góc giữa \\(AC\\) và \\(A'C'\\) bằng \\(0^\\circ\\).",
-     true
+     "Góc giữa \\(AC\\) và \\(A'C'\\) bằng \\(90^\\circ\\).",
+     false
     ],
     [
      "\\(AB' \\perp CD'\\).",
@@ -188,7 +188,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) \\(AB' \\parallel DC'\\), mà \\(DC' \\perp CD'\\) (hai đường chéo của hình vuông). d) \\(BC' \\parallel AD'\\), tam giác \\(AB'D'\\) đều nên góc bằng \\(60^\\circ\\).",
+   "sol": "b) Sai, đúng là: Góc giữa \\(AC\\) và \\(A'C'\\) bằng \\(0^\\circ\\). c) \\(AB' \\parallel DC'\\), mà \\(DC' \\perp CD'\\) (hai đường chéo của hình vuông). d) \\(BC' \\parallel AD'\\), tam giác \\(AB'D'\\) đều nên góc bằng \\(60^\\circ\\).",
    "fig": "b11-hop"
   },
   {
@@ -201,8 +201,8 @@ const E: ExamDef = {
    "q": "Cho tứ diện đều \\(ABCD\\) cạnh \\(a\\), \\(M\\) là trung điểm \\(CD\\).",
    "it": [
     [
-     "\\(AB \\perp CD\\).",
-     true
+     "Góc giữa \\(AB\\) và \\(CD\\) bằng \\(60^\\circ\\).",
+     false
     ],
     [
      "\\(AM \\perp CD\\).",
@@ -213,11 +213,11 @@ const E: ExamDef = {
      true
     ],
     [
-     "Góc giữa \\(AB\\) và \\(BC\\) bằng \\(90^\\circ\\).",
-     false
+     "Góc giữa \\(AB\\) và \\(BC\\) bằng \\(60^\\circ\\).",
+     true
     ]
    ],
-   "sol": "d) Tam giác \\(ABC\\) đều nên góc bằng \\(60^\\circ\\).",
+   "sol": "a) Sai, đúng là: \\(AB \\perp CD\\). d) Tam giác \\(ABC\\) đều nên góc bằng \\(60^\\circ\\).",
    "fig": "b11-tudien"
   },
   {
@@ -238,15 +238,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(SA \\perp SC\\).",
-     true
+     "Góc giữa \\(SA\\) và \\(SC\\) bằng \\(60^\\circ\\).",
+     false
     ],
     [
-     "Góc giữa \\(SB\\) và \\(AD\\) bằng \\(90^\\circ\\).",
-     false
+     "Góc giữa \\(SB\\) và \\(AD\\) bằng \\(60^\\circ\\).",
+     true
     ]
    ],
-   "sol": "c) \\(SA^2 + SC^2 = 2a^2 = AC^2\\). d) \\(AD \\parallel BC\\), tam giác \\(SBC\\) đều nên góc bằng \\(60^\\circ\\).",
+   "sol": "c) Sai: \\(SA^2 + SC^2 = 2a^2 = AC^2\\). d) \\(AD \\parallel BC\\), tam giác \\(SBC\\) đều nên góc bằng \\(60^\\circ\\).",
    "fig": "b11-chop"
   },
   {
@@ -259,23 +259,23 @@ const E: ExamDef = {
    "q": "Cho tứ diện \\(OABC\\) có \\(OA, OB, OC\\) đôi một vuông góc và \\(OA = OB = OC = 1\\).",
    "it": [
     [
-     "\\(OA \\perp BC\\).",
-     true
+     "Góc giữa \\(OA\\) và \\(BC\\) bằng \\(45^\\circ\\).",
+     false
     ],
     [
      "\\(AB = \\sqrt 2\\).",
      true
     ],
     [
-     "Tam giác \\(ABC\\) đều.",
-     true
+     "Tam giác \\(ABC\\) vuông.",
+     false
     ],
     [
      "Góc giữa \\(OM\\) và \\(BC\\) bằng \\(90^\\circ\\), với \\(M\\) là trung điểm \\(AB\\).",
      false
     ]
    ],
-   "sol": "a) \\(OA \\perp (OBC)\\). d) Góc bằng \\(60^\\circ\\)."
+   "sol": "a) Sai: \\(OA \\perp (OBC)\\). c) Sai, đúng là: Tam giác \\(ABC\\) đều. d) Góc bằng \\(60^\\circ\\)."
   }
  ],
  "p3": [

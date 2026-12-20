@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(n(B) = 6\\).",
-     true
+     "\\(n(B) = 12\\).",
+     false
     ],
     [
      "\\(A\\) và \\(B\\) xung khắc.",
      true
     ],
     [
-     "\\(P(A \\cup B) = \\dfrac{1}{6}\\).",
-     false
+     "\\(P(A \\cup B) = \\dfrac{1}{3}\\).",
+     true
     ]
    ],
-   "sol": "c) Hai số bằng nhau có tổng chẵn. d) \\(\\dfrac{6 + 6}{36} = \\dfrac{1}{3}\\)."
+   "sol": "b) Sai, đúng là: \\(n(B) = 6\\). c) Hai số bằng nhau có tổng chẵn. d) \\(\\dfrac{6 + 6}{36} = \\dfrac{1}{3}\\)."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(P(\\overline A) = 0{,}4\\).",
-     true
+     "\\(P(\\overline A) = 0{,}6\\).",
+     false
     ],
     [
      "\\(A\\) và \\(B\\) xung khắc.",
      false
     ]
    ],
-   "sol": "b) \\(P(AB) = 0{,}3 = 0{,}6 \\cdot 0{,}5\\). d) \\(P(AB) \\ne 0\\)."
+   "sol": "b) \\(P(AB) = 0{,}3 = 0{,}6 \\cdot 0{,}5\\). c) Sai, đúng là: \\(P(\\overline A) = 0{,}4\\). d) \\(P(AB) \\ne 0\\)."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Chọn ngẫu nhiên một thẻ từ 20 thẻ đánh số từ 1 đến 20.",
    "it": [
     [
-     "Xác suất số trên thẻ chia hết cho 4 là \\(\\dfrac{1}{4}\\).",
-     true
+     "Xác suất số trên thẻ chia hết cho 4 là \\(\\dfrac{1}{5}\\).",
+     false
     ],
     [
-     "Xác suất số trên thẻ chia hết cho 5 là \\(\\dfrac{1}{5}\\).",
-     true
+     "Xác suất số trên thẻ chia hết cho 5 là \\(\\dfrac{1}{4}\\).",
+     false
     ],
     [
      "Xác suất số trên thẻ chia hết cho cả 4 và 5 là \\(\\dfrac{1}{20}\\).",
      true
     ],
     [
-     "Xác suất số trên thẻ chia hết cho 4 hoặc 5 là \\(\\dfrac{9}{20}\\).",
-     false
+     "Xác suất số trên thẻ chia hết cho 4 hoặc 5 là \\(\\dfrac{2}{5}\\).",
+     true
     ]
    ],
-   "sol": "d) \\(\\dfrac{5 + 4 - 1}{20} = \\dfrac{2}{5}\\)."
+   "sol": "a) Sai, đúng là: Xác suất số trên thẻ chia hết cho 4 là \\(\\dfrac{1}{4}\\). b) Sai, đúng là: Xác suất số trên thẻ chia hết cho 5 là \\(\\dfrac{1}{5}\\). d) \\(\\dfrac{5 + 4 - 1}{20} = \\dfrac{2}{5}\\)."
   },
   {
    "lv": [

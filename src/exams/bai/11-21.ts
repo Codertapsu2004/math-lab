@@ -164,8 +164,8 @@ const E: ExamDef = {
    "q": "Cho phương trình \\(2^{x^2 - x} = 4\\).",
    "it": [
     [
-     "Phương trình tương đương \\(x^2 - x = 2\\).",
-     true
+     "Phương trình tương đương \\(x^2 - x = 4\\).",
+     false
     ],
     [
      "Phương trình có hai nghiệm phân biệt.",
@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "Nghiệm \\(x = 2\\) và \\(x = -1\\). d) Tích bằng \\(-2\\)."
+   "sol": "Nghiệm \\(x = 2\\) và \\(x = -1\\). a) Sai, đúng là: Phương trình tương đương \\(x^2 - x = 2\\). d) Tích bằng \\(-2\\)."
   },
   {
    "lv": [
@@ -196,19 +196,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Với điều kiện xác định, phương trình tương đương \\(x^2 - 1 = 8\\).",
-     true
-    ],
-    [
-     "Phương trình có nghiệm \\(x = 3\\).",
-     true
-    ],
-    [
-     "Phương trình có hai nghiệm.",
+     "Với điều kiện xác định, phương trình tương đương \\(x^2 - 1 = 6\\).",
      false
+    ],
+    [
+     "Phương trình có nghiệm \\(x = -3\\).",
+     false
+    ],
+    [
+     "Phương trình có đúng một nghiệm.",
+     true
     ]
    ],
-   "sol": "d) \\(x = -3\\) không thỏa điều kiện."
+   "sol": "b) Sai, đúng là: Với điều kiện xác định, phương trình tương đương \\(x^2 - 1 = 8\\). c) Sai, đúng là: Phương trình có nghiệm \\(x = 3\\). d) \\(x = -3\\) không thỏa điều kiện."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho bất phương trình \\(9^x - 4 \\cdot 3^x + 3 \\le 0\\).",
    "it": [
     [
-     "Đặt \\(t = 3^x\\) thì \\(t > 0\\).",
-     true
+     "Đặt \\(t = 3^x\\) thì \\(t \\ge 1\\).",
+     false
     ],
     [
      "Bất phương trình trở thành \\(t^2 - 4t + 3 \\le 0\\).",
      true
     ],
     [
-     "Tập nghiệm là \\([0; 1]\\).",
-     true
+     "Tập nghiệm là \\([1; 3]\\).",
+     false
     ],
     [
-     "Bất phương trình có 3 nghiệm nguyên.",
-     false
+     "Bất phương trình có 2 nghiệm nguyên.",
+     true
     ]
    ],
-   "sol": "c) \\(1 \\le 3^x \\le 3\\). d) Chỉ có \\(x = 0\\) và \\(x = 1\\)."
+   "sol": "a) Sai, đúng là: Đặt \\(t = 3^x\\) thì \\(t > 0\\). c) Sai: \\(1 \\le 3^x \\le 3\\). d) Chỉ có \\(x = 0\\) và \\(x = 1\\)."
   },
   {
    "lv": [
@@ -252,19 +252,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "\\(m(24) = 12{,}5\\).",
-     true
+     "\\(m(24) = 25\\).",
+     false
     ],
     [
-     "Lượng thuốc còn dưới 10 mg khi \\(t > 8\\log_2 10 \\approx 26{,}6\\) giờ.",
-     true
+     "Lượng thuốc giảm còn đúng 10 mg tại thời điểm \\(t = 80\\) giờ.",
+     false
     ],
     [
      "Sau 1 ngày, lượng thuốc còn lại hơn 20 mg.",
      false
     ]
    ],
-   "sol": "c) \\(\\left(\\dfrac{1}{2}\\right)^{\\frac{t}{8}} < \\dfrac{1}{10} \\Leftrightarrow \\dfrac{t}{8} > \\log_2 10\\). d) \\(m(24) = 12{,}5\\)."
+   "sol": "b) Sai, đúng là: \\(m(24) = 12{,}5\\). c) Sai: \\(\\left(\\dfrac{1}{2}\\right)^{\\frac{t}{8}} < \\dfrac{1}{10} \\Leftrightarrow \\dfrac{t}{8} > \\log_2 10\\). d) \\(m(24) = 12{,}5\\)."
   }
  ],
  "p3": [

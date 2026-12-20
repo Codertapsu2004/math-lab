@@ -168,19 +168,19 @@ const E: ExamDef = {
      true
     ],
     [
-     "Phép chiếu bảo toàn tỉ số độ dài hai đoạn thẳng cùng phương.",
-     true
+     "Phép chiếu không bảo toàn tỉ số độ dài hai đoạn thẳng cùng phương.",
+     false
     ],
     [
-     "Phép chiếu bảo toàn độ dài đoạn thẳng.",
-     false
+     "Phép chiếu song song nói chung không bảo toàn độ dài đoạn thẳng.",
+     true
     ],
     [
      "Phép chiếu có thể biến một đường thẳng thành một điểm.",
      true
     ]
    ],
-   "sol": "c) Độ dài có thể thay đổi."
+   "sol": "b) Sai, đúng là: Phép chiếu bảo toàn tỉ số độ dài hai đoạn thẳng cùng phương. c) Độ dài có thể thay đổi."
   },
   {
    "lv": [
@@ -200,15 +200,15 @@ const E: ExamDef = {
      true
     ],
     [
-     "Hình biểu diễn của hình thang cân là hình thang.",
-     true
+     "Hình biểu diễn của hình thang cân luôn là hình thang cân.",
+     false
     ],
     [
      "Hình biểu diễn của hình vuông luôn là hình vuông.",
      false
     ]
    ],
-   "sol": "d) Hình vuông thường được biểu diễn bằng hình bình hành."
+   "sol": "c) Sai, đúng là: Hình biểu diễn của hình thang cân là hình thang. d) Hình vuông thường được biểu diễn bằng hình bình hành."
   },
   {
    "lv": [
@@ -220,23 +220,23 @@ const E: ExamDef = {
    "q": "Cho đoạn thẳng \\(AB\\), \\(M\\) thuộc \\(AB\\) với \\(AM = 2MB\\). Qua phép chiếu song song (phương chiếu không cùng phương với \\(AB\\)), \\(A, B, M\\) có hình chiếu \\(A', B', M'\\).",
    "it": [
     [
-     "\\(M'\\) thuộc đoạn \\(A'B'\\).",
-     true
+     "\\(M'\\) nằm ngoài đoạn \\(A'B'\\).",
+     false
     ],
     [
-     "\\(A'M' = 2M'B'\\).",
-     true
+     "\\(M'B' = 2A'M'\\).",
+     false
     ],
     [
      "\\(\\dfrac{A'M'}{A'B'} = \\dfrac{2}{3}\\).",
      true
     ],
     [
-     "\\(A'B' = AB\\).",
-     false
+     "\\(\\dfrac{M'B'}{A'B'} = \\dfrac{1}{3}\\).",
+     true
     ]
    ],
-   "sol": "d) Độ dài nói chung không được bảo toàn."
+   "sol": "a) Sai, đúng là: \\(M'\\) thuộc đoạn \\(A'B'\\). b) Sai, đúng là: \\(A'M' = 2M'B'\\). d) Phép chiếu song song bảo toàn tỉ số độ dài trên một đường thẳng: \\(\\dfrac{M'B'}{A'B'} = \\dfrac{MB}{AB} = \\dfrac{1}{3}\\)."
   },
   {
    "lv": [
