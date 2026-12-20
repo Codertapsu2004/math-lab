@@ -20,6 +20,8 @@ describe('Đề kiểm tra 15 phút', () => {
         solParts(q.sol).forEach(([m, x]) => { if (!m) return; const b = bad(x); if (b) errs.push(`câu ${i + 1} lg: ${b} :: ${x}`); });
         if (q.lv) lv[q.lv] = (lv[q.lv] || 0) + 1;
       });
+      if ((lv.VD || 0) < 2) errs.push('thiếu câu VD');
+      if ((lv.VDC || 0) < 1) errs.push('thiếu câu VDC');
       expect(errs).toEqual([]);
     });
   }

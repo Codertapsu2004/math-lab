@@ -1,11 +1,12 @@
 import { Quiz, type Q } from '../../ui/Quiz';
+const r = String.raw;
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
 export const RAW: Q[] = [
-  { q: '\\(\\vec a = (1;\\ 2;\\ -1)\\), \\(\\vec b = (3;\\ 0;\\ 2)\\). \\(\\vec a + \\vec b\\) bằng', opts: ['(4;\\ 2;\\ 1)', '(-2;\\ 2;\\ -3)', '(3;\\ 0;\\ -2)', '(4;\\ 2;\\ -3)'], ans: 0, sol: '\\text{Cộng từng tọa độ}' },
-  { q: 'Với hai vectơ trên, \\(\\vec a\\cdot\\vec b\\) bằng', opts: ['1', '5', '-1', '3'], ans: 0, sol: '3 + 0 - 2 = 1' },
+  { lv: 'VD', q: r`Hai vectơ \(\vec u = (1;\,m;\,2)\) và \(\vec v = (m + 1;\,2;\,1)\) vuông góc khi`, opts: [r`m = -1`, r`m = 1`, r`m = -3`, r`m = 3`], ans: 0, sol: r`m + 1 + 2m + 2 = 0 \Leftrightarrow m = -1.` },
+  { lv: 'VD', q: r`Cho \(A(1;\,0;\,0)\), \(B(0;\,2;\,0)\), \(C(0;\,0;\,2)\). Giá trị \(\cos\widehat{BAC}\) là`, opts: [r`\tfrac15`, r`\tfrac25`, r`-\tfrac15`, r`\tfrac{1}{\sqrt5}`], ans: 0, sol: r`\overrightarrow{AB} = (-1;2;0),\ \overrightarrow{AC} = (-1;0;2): \ \dfrac{1}{\sqrt5 \cdot \sqrt5}.` },
   { q: 'Độ dài \\(\\vec u = (2;\\ -1;\\ 2)\\) là', opts: ['3', '9', '\\sqrt5', '5'], ans: 0, sol: '\\sqrt{4 + 1 + 4}' },
   { q: '\\(\\vec u = (1;\\ m;\\ 1)\\) vuông góc \\(\\vec v = (2;\\ 1;\\ -4)\\) khi \\(m\\) bằng', opts: ['2', '-2', '4', '6'], ans: 0, sol: '2 + m - 4 = 0' },
-  { q: 'Trung điểm của \\(A(1;\\ 3;\\ -2)\\), \\(B(3;\\ -1;\\ 4)\\) là', opts: ['(2;\\ 1;\\ 1)', '(4;\\ 2;\\ 2)', '(1;\\ -2;\\ 3)', '(2;\\ 2;\\ 1)'], ans: 0, sol: '\\tfrac{A + B}{2}' },
+  { lv: 'VDC', q: r`Diện tích tam giác \(ABC\) với \(A(1;\,0;\,0)\), \(B(0;\,2;\,0)\), \(C(0;\,0;\,2)\) là`, opts: [r`\sqrt6`, r`2\sqrt6`, r`\sqrt3`, '3'], ans: 0, sol: r`[\overrightarrow{AB}, \overrightarrow{AC}] = (4;\,2;\,2), \ S = \tfrac12\sqrt{24} = \sqrt6.` },
   { q: 'Góc giữa \\(\\vec a = (1;\\ 0;\\ 0)\\) và \\(\\vec b = (1;\\ 1;\\ 0)\\) là', opts: ['45^\\circ', '30^\\circ', '60^\\circ', '90^\\circ'], ans: 0, sol: '\\cos = \\tfrac{1}{\\sqrt2}' },
   { q: '\\([\\vec i, \\vec j]\\) bằng', opts: ['\\vec k', '-\\vec k', '\\vec 0', '\\vec i'], ans: 0, sol: '(0;\\ 0;\\ 1)' },
   { q: '\\([\\vec a, \\vec b]\\) với \\(\\vec a = (1;\\ 2;\\ 0)\\), \\(\\vec b = (0;\\ 1;\\ 1)\\) là', opts: ['(2;\\ -1;\\ 1)', '(-2;\\ 1;\\ -1)', '(2;\\ 1;\\ 1)', '(0;\\ 2;\\ 0)'], ans: 0, sol: '(2\\cdot1 - 0;\\ 0 - 1;\\ 1 - 0)' },
