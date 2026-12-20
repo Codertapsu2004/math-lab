@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (1.8,-0.9); \coordinate (C) at (3.6,0.2);
+\coordinate (A1) at (0,2.8); \coordinate (B1) at (1.8,1.9); \coordinate (C1) at (3.6,3);
+\draw (A)--(B)--(C)--(C1)--(A1)--(A) (B)--(B1) (A1)--(B1)--(C1);
+\draw[dashed] (A)--(C);
+\node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+\node[left] at (A1) {$A'$}; \node[below right] at (B1) {$B'$}; \node[right] at (C1) {$C'$};
+\end{tikzpicture}
