@@ -3,6 +3,9 @@ import { LessonShell, type Part } from './Lesson';
 import { GRADES } from '../data/curriculum';
 import { Rich } from './Quiz';
 import { parse } from './Ask';
+import { useLesson } from './Sync';
+import { MindMap } from './MindMap';
+import { MAPS } from '../data/maps';
 
 /** Khung bài theo mục lục: tự ghép đường dẫn, tên chương, bài trước và bài sau. */
 export function Page({ id, lead, min = 45, tap, parts, part }: { id: string; lead: string; min?: number; tap?: string; parts: Part[]; part?: string }) {
@@ -27,9 +30,12 @@ export function lessonName(id: string) {
 
 /** Phần tổng kết: các thẻ ý chính và liên kết bài trước, bài sau. */
 export function Summary({ items, prev, next }: { items: [string, React.ReactNode][]; prev?: string; next?: string }) {
+  const ls = useLesson();
+  const map = ls ? MAPS[ls.id] : undefined;
   return (
     <div className="sum">
-      {items.map(([t, c]) => <div key={t} className="card"><b>{t}</b><span>{c}</span></div>)}
+      {map && <div style={{ gridColumn: '1/-1' }}><MindMap data={map} id={ls!.id} /></div>}
+      {!map && items.map(([t, c]) => <div key={t} className="card"><b>{t}</b><span>{c}</span></div>)}
       {(prev || next) && <p className="muted next">
         {prev && <>Bài trước: <a href={`#/bai/${prev}`}>{lessonName(prev)}</a>. </>}
         {next && <>Bài tiếp theo: <a href={`#/bai/${next}`}>{lessonName(next)}</a>.</>}
