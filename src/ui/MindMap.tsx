@@ -1,53 +1,64 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Rich } from './Quiz';
 import { M } from './M';
-import type { MapData } from '../data/maps';
+import type { MapData, MapNode } from '../data/maps';
 
-const COL: Record<string, string> = { brand: 'var(--brand)', mint: 'var(--mint)', accent: 'var(--accent)', grape: 'var(--grape)', sun: 'var(--sun)', pink: 'var(--pink)', sky: 'var(--sky)', ok: 'var(--ok)' };
+const COL: Record<string, string> = { brand: '--brand', mint: '--mint', accent: '--accent', grape: '--grape', sun: '--sun', pink: '--pink', sky: '--sky', ok: '--ok' };
 
-/** Một ý trong nhánh: chữ có công thức trong \( \); ý bắt đầu bằng "$$" là một công thức đứng riêng. */
-function Item({ s }: { s: string }) {
-  if (s.startsWith('$$')) return <li className="mm-f"><M t={s.slice(2)} /></li>;
-  return <li><Rich s={s} /></li>;
+/** Nội dung một nút: chữ có công thức trong \( \); chuỗi bắt đầu bằng "$$" là một công thức đứng riêng. */
+function Txt({ s }: { s: string }) {
+  return s.startsWith('$$') ? <M t={'\\displaystyle ' + s.slice(2)} /> : <Rich s={s} />;
 }
 
-/** Sơ đồ tư duy cuối bài: tâm là tên bài, các nhánh màu tỏa sang hai bên, có nút tải ảnh và in. */
+type Line = { d: string; c: string; w: number };
+
+/** Một nhánh con và các nhánh nhỏ hơn mọc ra từ nó. */
+function Kid({ n, k, p, c, lv }: { n: MapNode; k: string; p: string; c: string; lv: number }) {
+  const t = typeof n === 'string' ? n : n.t;
+  const sub = typeof n === 'string' ? [] : n.sub;
+  const cls = 'tr-n tr-l' + (t.startsWith('$$') ? ' tr-f' : '') + (lv > 2 ? ' tr-s' : '');
+  return (
+    <div className="tr-sub">
+      <div className={cls} data-k={k} data-p={p} data-c={c} data-lv={lv}><Txt s={t} /></div>
+      {sub.length > 0 && <div className="tr-kids">{sub.map((x, i) => <Kid key={i} n={x} k={`${k}.${i}`} p={k} c={c} lv={lv + 1} />)}</div>}
+    </div>
+  );
+}
+
+/** Sơ đồ tư duy cuối bài dạng cây: gốc là tên bài, mỗi nhánh lớn tách thành các nhánh con. Có nút tải ảnh và in. */
 export function MindMap({ data, id }: { data: MapData; id: string }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const [paths, setPaths] = useState<{ d: string; c: string; x: number; y: number }[]>([]);
+  const [lines, setLines] = useState<Line[]>([]);
   const [busy, setBusy] = useState<'' | 'png' | 'print'>('');
   const [exp, setExp] = useState(false);
   const [msg, setMsg] = useState('');
-  const n = data.branches.length;
-  const nl = Math.ceil(n / 2);
-  const left = data.branches.slice(0, nl), right = data.branches.slice(nl);
 
-  // Vẽ các đường nối từ tâm tới từng nhánh, đo lại mỗi khi khung đổi cỡ.
+  // Nối mỗi nút với nút cha của nó; đo lại mỗi khi khung đổi cỡ.
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return;
     const draw = () => {
       const box = el.getBoundingClientRect();
-      const c = el.querySelector('.mm-center')?.getBoundingClientRect();
-      if (!c) return;
-      const wide = getComputedStyle(el).getPropertyValue('--mm-wide').trim() === '1';
-      const out: { d: string; c: string; x: number; y: number }[] = [];
-      el.querySelectorAll<HTMLElement>('.mm-br').forEach(b => {
-        const r = b.getBoundingClientRect(), h = b.querySelector('.mm-bh')!.getBoundingClientRect();
-        const raw = b.dataset.c!, vm = /var\((--[a-z]+)\)/.exec(raw);
-        const col = vm ? getComputedStyle(el).getPropertyValue(vm[1]).trim() || raw : raw;
+      const sx = el.scrollLeft;
+      const cs = getComputedStyle(el);
+      const wide = cs.getPropertyValue('--mm-wide').trim() === '1';
+      const out: Line[] = [];
+      el.querySelectorAll<HTMLElement>('[data-p]').forEach(n => {
+        const p = el.querySelector<HTMLElement>(`[data-k="${n.dataset.p}"]`); if (!p) return;
+        const a = p.getBoundingClientRect(), b = n.getBoundingClientRect();
+        const col = cs.getPropertyValue(n.dataset.c || '--brand').trim() || '#4338ff';
+        const lv = +(n.dataset.lv || 1), w = lv === 1 ? 6 : lv === 2 ? 3.5 : 2.5;
         if (wide) {
-          const isL = r.right < c.left + 1;
-          const x0 = (isL ? c.left : c.right) - box.left, y0 = c.top + c.height / 2 - box.top;
-          const x1 = (isL ? r.right : r.left) - box.left, y1 = h.top + h.height / 2 - box.top;
-          const k = (x1 - x0) * 0.55;
-          out.push({ d: `M${x0},${y0} C${x0 + k},${y0} ${x1 - k},${y1} ${x1},${y1}`, c: col, x: x1, y: y1 });
+          const x0 = a.right - box.left + sx - 2, y0 = a.top + a.height / 2 - box.top;
+          const x1 = b.left - box.left + sx, y1 = b.top + b.height / 2 - box.top;
+          const k = (x1 - x0) * 0.6;
+          out.push({ d: `M${x0},${y0} C${x0 + k},${y0} ${x1 - k},${y1} ${x1},${y1}`, c: col, w });
         } else {
-          const x = c.left + 22 - box.left, y0 = c.bottom - box.top;
-          const y1 = h.top + h.height / 2 - box.top, x1 = r.left - box.left;
-          out.push({ d: `M${x},${y0} L${x},${y1 - 14} Q${x},${y1} ${x + 14},${y1} L${x1},${y1}`, c: col, x: x1, y: y1 });
+          const x0 = a.left - box.left + 16, y0 = a.bottom - box.top;
+          const x1 = b.left - box.left, y1 = b.top + Math.min(b.height / 2, 20) - box.top;
+          out.push({ d: `M${x0},${y0} L${x0},${y1 - 10} Q${x0},${y1} ${x0 + 10},${y1} L${x1},${y1}`, c: col, w: Math.min(w, 4) });
         }
       });
-      setPaths(out);
+      setLines(out);
     };
     draw();
     const ro = new ResizeObserver(draw); ro.observe(el);
@@ -59,19 +70,18 @@ export function MindMap({ data, id }: { data: MapData; id: string }) {
     const { toPng } = await import('html-to-image');
     setExp(true);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await new Promise(r => setTimeout(r, 60));
+    await new Promise(r => setTimeout(r, 80));
     try {
       const el = wrap.current!;
       const bg = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#fff7ea';
       return await toPng(el, { pixelRatio: 2, backgroundColor: bg, filter: n => !(n instanceof HTMLElement && n.classList.contains('mm-tools')) });
     } finally { setExp(false); }
   };
-  const file = `so-do-tu-duy-bai-${id}.png`;
   const png = async () => {
     setBusy('png'); setMsg('');
     try {
       const url = await snap();
-      const a = document.createElement('a'); a.href = url; a.download = file; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `so-do-tu-duy-bai-${id}.png`; a.click();
       setMsg('Ảnh đã được tải về máy.');
     } catch { setMsg('Chưa tạo được ảnh. Bạn thử lại hoặc dùng nút In.'); }
     setBusy('');
@@ -82,33 +92,36 @@ export function MindMap({ data, id }: { data: MapData; id: string }) {
     try {
       const url = await snap();
       if (!w) { setMsg('Trình duyệt đã chặn cửa sổ in. Bạn cho phép cửa sổ bật lên rồi thử lại.'); return; }
-      w.document.write(`<!doctype html><html><head><title>Sơ đồ tư duy · Bài ${id}</title><style>@page{size:A4 landscape;margin:8mm}html,body{margin:0}img{display:block;width:100%;height:auto}</style></head><body><img src="${url}" onload="setTimeout(()=>print(),200)"></body></html>`);
+      w.document.write(`<!doctype html><html><head><title>Sơ đồ tư duy · Bài ${id}</title><style>@page{size:A4 landscape;margin:8mm}html,body{margin:0}img{display:block;max-width:100%;max-height:190mm;margin:auto}</style></head><body><img src="${url}" onload="setTimeout(()=>print(),200)"></body></html>`);
       w.document.close();
     } catch { w?.close(); setMsg('Chưa tạo được bản in. Bạn thử lại.'); }
     finally { setBusy(''); }
   };
 
-  const Br = ({ b, i }: { b: MapData['branches'][number]; i: number }) => (
-    <section className="mm-br" data-c={COL[b.c] ?? b.c} style={{ ['--c' as string]: COL[b.c] ?? b.c }}>
-      <header className="mm-bh"><span>{i + 1}</span><b>{b.t}</b></header>
-      <ul>{b.items.map((s, k) => <Item key={k} s={s} />)}</ul>
-    </section>
-  );
-
   return (
     <div className="mm">
       <div ref={wrap} className={'mm-wrap' + (exp ? ' mm-exp' : '')}>
         <svg className="mm-lines" aria-hidden="true">
-          {paths.map((p, i) => <g key={i}><path d={p.d} fill="none" stroke={p.c} strokeWidth={4} strokeLinecap="round" /><circle cx={p.x} cy={p.y} r={5} fill={p.c} /></g>)}
+          {lines.map((l, i) => <path key={i} d={l.d} fill="none" stroke={l.c} strokeWidth={l.w} strokeLinecap="round" />)}
         </svg>
-        <div className="mm-col mm-l">{left.map((b, i) => <Br key={i} b={b} i={i} />)}</div>
-        <div className="mm-center">
-          <small>Sơ đồ tư duy · {data.sub}</small>
-          <h3>{data.center}</h3>
-          {data.key && <div className="mm-key"><M t={data.key} /></div>}
-          {data.idea && <p><Rich s={data.idea} /></p>}
+        <div className="tr-tree">
+          <div className="tr-n tr-root" data-k="r">
+            <small>Sơ đồ tư duy · {data.sub}</small>
+            <h3>{data.center}</h3>
+            {data.key && <div className="mm-key"><M t={data.key} /></div>}
+          </div>
+          <div className="tr-kids tr-top">
+            {data.branches.map((b, i) => {
+              const c = COL[b.c] ?? '--brand';
+              return (
+                <div key={i} className="tr-sub" style={{ ['--c' as string]: `var(${c})` }}>
+                  <div className={'tr-n tr-b' + (b.c === 'sun' ? ' tr-dark' : '')} data-k={'b' + i} data-p="r" data-c={c} data-lv={1}><i className="tr-no">{i + 1}</i><b><Txt s={b.t} /></b></div>
+                  <div className="tr-kids">{b.items.map((x, j) => <Kid key={j} n={x} k={`b${i}.${j}`} p={'b' + i} c={c} lv={2} />)}</div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="mm-col mm-r">{right.map((b, i) => <Br key={i} b={b} i={i + nl} />)}</div>
         <div className="mm-tools">
           <button type="button" className="btn btn-p btn-s" disabled={!!busy} onClick={png}>{busy === 'png' ? 'Đang tạo ảnh…' : 'Tải ảnh PNG'}</button>
           <button type="button" className="btn btn-s" disabled={!!busy} onClick={print}>{busy === 'print' ? 'Đang chuẩn bị…' : 'In hoặc lưu PDF'}</button>

@@ -1,3 +1,4 @@
+import { Summary } from '../../ui/kit';
 import { LessonShell, Step, Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -83,15 +84,7 @@ export default function L10_17({ part }: { part?: string }) {
       <IneqDrill />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
-    { id: 'tong-ket', t: 'Tổng kết', el: <div className="sum">
-      <div className="card"><b>Tam thức</b><M t="f(x) = ax^2 + bx + c,\ a \ne 0" /></div>
-      <div className="card"><b>Δ &lt; 0</b><span><M t="f(x)" /> cùng dấu với <M t="a" /> với mọi <M t="x" /></span></div>
-      <div className="card"><b>Δ = 0</b><span>cùng dấu với <M t="a" /> với mọi <M t="x \ne -\frac{b}{2a}" /></span></div>
-      <div className="card"><b>Δ &gt; 0</b><span>trong khoảng hai nghiệm trái dấu <M t="a" />, ngoài khoảng cùng dấu <M t="a" /></span></div>
-      <div className="card"><b>Giải bất phương trình</b><span>tìm nghiệm, lập bảng xét dấu, chọn khoảng</span></div>
-      <div className="card"><b>Luôn dương</b><span><M t="f(x) > 0\ \forall x \Leftrightarrow a > 0,\ \Delta < 0" /></span></div>
-      <p className="muted next">Bài trước: <a href="#/bai/10-16">Bài 16. Hàm số bậc hai</a>. Bài tiếp theo: <a href="#/bai/10-18">Bài 18. Phương trình quy về phương trình bậc hai</a>.</p>
-    </div> },
+    { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-16" next="10-18" items={[]} /> },
   ];
   return (
     <LessonShell

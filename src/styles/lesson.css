@@ -604,35 +604,44 @@ body.ex-printing .ex-print-only{display:block;background:#fff}
 .ex-paper h3,.ex-paper h4{font-family:inherit}
 .ex-pfig{width:30%;max-width:30%}.ex-paper .ex-pfig .ex-tikz{width:100%!important;height:auto;max-height:200px;object-fit:contain}
 
-/* Sơ đồ tư duy cuối bài */
+/* Sơ đồ tư duy cuối bài: cây phân nhánh */
 .mm{margin:4px 0 18px}
-.mm-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 14px 14px 46px;border:2px solid var(--edge);border-radius:22px;background:var(--surface);box-shadow:var(--pop);--mm-wide:0}
+.mm-wrap{position:relative;padding:16px 12px 14px;border:2px solid var(--edge);border-radius:22px;background:var(--surface);box-shadow:var(--pop);--mm-wide:0;overflow:hidden}
 .mm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.mm-lines path{fill:none;stroke-width:4;stroke-linecap:round}
-.mm-center{order:-1;margin-left:-32px;padding:16px 18px;border:2.5px solid var(--edge);border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--grape));color:#fff;box-shadow:var(--pop);position:relative;z-index:1}
-.mm-center small{display:block;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.mm-center h3{margin:4px 0 6px;font-size:clamp(20px,2.4vw,26px);color:#fff}
-.mm-center p{margin:6px 0 0;font-size:14px;line-height:1.5;opacity:.95}
-.mm-key{margin-top:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.16);font-size:17px;text-align:center;overflow-x:auto;overflow-y:hidden}
-.mm-col{display:grid;gap:16px;align-content:center}
-.mm-br{position:relative;z-index:1;border:2px solid var(--edge);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:3px 3px 0 var(--edge)}
-.mm-bh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--c);color:#fff}
-.mm-bh span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);color:#1d1536;font:800 13px var(--font-head);flex:none}
-.mm-bh b{font:800 15.5px var(--font-head)}
-.mm-br[data-c="var(--sun)"] .mm-bh{color:#1d1536}
-.mm-br ul{margin:0;padding:8px 12px 10px;list-style:none;display:grid;gap:6px}
-.mm-br li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.5}
-.mm-br li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
-.mm-br li.mm-f{padding:4px 8px;border-radius:10px;background:color-mix(in oklab,var(--c) 12%,transparent);text-align:center;overflow-x:auto;overflow-y:hidden}
-.mm-br li.mm-f::before{display:none}
-.mm-tools{order:9;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-left:-32px;padding-top:6px;border-top:1.5px dashed var(--line)}
+.tr-tree,.tr-sub{position:relative}
+.tr-kids{display:flex;flex-direction:column;gap:8px;margin-left:30px;padding-top:8px}
+.tr-n{position:relative;z-index:1}
+.tr-root{padding:14px 16px;border:2.5px solid var(--edge);border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--grape));color:#fff;box-shadow:var(--pop)}
+.tr-root small{display:block;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.tr-root h3{margin:4px 0 0;font-size:clamp(19px,2.2vw,24px);color:#fff;line-height:1.2}
+.mm-key{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.16);font-size:16px;text-align:center;overflow-x:auto;overflow-y:hidden}
+.tr-b{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border:2px solid var(--edge);border-radius:999px;background:var(--c);color:#fff;box-shadow:3px 3px 0 var(--edge);font:800 15px var(--font-head);width:max-content;max-width:100%}
+.tr-b .tr-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);color:#1d1536;font-size:13px;font-style:normal;flex:none}
+.tr-b.tr-dark{color:#1d1536}
+.tr-l{padding:6px 11px;border:1.5px solid color-mix(in oklab,var(--c) 55%,var(--line));border-left:5px solid var(--c);border-radius:10px;background:color-mix(in oklab,var(--c) 9%,var(--surface));font-size:14.5px;line-height:1.5;max-width:100%}
+.tr-l.tr-s{border-left-width:3px;background:var(--surface);font-size:14px}
+.tr-l.tr-f{text-align:center;overflow-x:auto;overflow-y:hidden}
+.tr-l .katex-html,.mm-key .katex-html{white-space:nowrap}
+.tr-l.tr-f .katex{font-size:1.08em}
+.mm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:10px;border-top:1.5px dashed var(--line)}
 @media (min-width:960px){
-  .mm-wrap{grid-template-columns:minmax(0,1fr) minmax(230px,270px) minmax(0,1fr);gap:22px 64px;padding:24px;--mm-wide:1}
-  .mm-center{order:0;margin:0;align-self:center}
-  .mm-tools{grid-column:1/-1;margin:0}
+  .mm-wrap{padding:24px;--mm-wide:1;overflow-x:auto}
 }
-.mm-wrap.mm-exp{width:1360px;grid-template-columns:minmax(0,1fr) 270px minmax(0,1fr);gap:22px 64px;padding:24px;--mm-wide:1}
-.mm-wrap.mm-exp .mm-center{order:0;margin:0;align-self:center}
-.mm-wrap.mm-exp .mm-tools{display:none}
-.mm-wrap.mm-exp .mm-key,.mm-wrap.mm-exp li.mm-f{overflow:visible}
-.mm-br li.mm-f .katex-html,.mm-key .katex-html{white-space:nowrap}
+@media (min-width:960px){
+  .mm-wrap .tr-tree,.mm-wrap .tr-sub{display:flex;align-items:center}
+  .mm-wrap .tr-kids{margin-left:44px;padding-top:0;gap:10px}
+  .mm-wrap .tr-top{gap:18px}
+  .mm-wrap .tr-root{width:250px;flex:none}
+  .mm-wrap .tr-b{flex:none;max-width:210px;width:auto}
+  .mm-wrap .tr-l{width:max-content;max-width:340px}
+  .mm-wrap .tr-l.tr-s{max-width:290px}
+}
+.mm-wrap.mm-exp{width:max-content;min-width:1100px;padding:28px;--mm-wide:1;overflow:visible}
+.mm-wrap.mm-exp .tr-tree,.mm-wrap.mm-exp .tr-sub{display:flex;align-items:center}
+.mm-wrap.mm-exp .tr-kids{margin-left:54px;padding-top:0;gap:10px}
+.mm-wrap.mm-exp .tr-top{gap:18px}
+.mm-wrap.mm-exp .tr-root{width:250px;flex:none}
+.mm-wrap.mm-exp .tr-b{flex:none;max-width:210px;width:auto}
+.mm-wrap.mm-exp .tr-l{width:max-content;max-width:430px}
+.mm-wrap.mm-exp .tr-l.tr-s{max-width:340px}
+.mm-wrap.mm-exp .mm-key,.mm-wrap.mm-exp .tr-f{overflow:visible}

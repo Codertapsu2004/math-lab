@@ -1,3 +1,4 @@
+import { Summary } from '../../ui/kit';
 import { LessonShell, Step, Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -89,15 +90,7 @@ export default function L10_15({ part }: { part?: string }) {
       <MonoDrill />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
-    { id: 'tong-ket', t: 'Tổng kết', el: <div className="sum">
-      <div className="card"><b>Hàm số</b><span>mỗi <M t="x \in D" /> ứng với đúng một <M t="y" /></span></div>
-      <div className="card"><b>Tập xác định</b><span>các <M t="x" /> làm <M t="f(x)" /> có nghĩa: <M t="\sqrt{A}" /> cần <M t="A \ge 0" />, <M t="\frac{1}{A}" /> cần <M t="A \ne 0" /></span></div>
-      <div className="card"><b>Tập giá trị</b><span>các giá trị <M t="y = f(x)" /> nhận được, là hình chiếu của đồ thị lên Oy</span></div>
-      <div className="card"><b>Đồ thị</b><span>tập các điểm <M t="(x;\,f(x))" />, <M t="x \in D" /></span></div>
-      <div className="card"><b>Đồng biến</b><span><M t="x_1 < x_2 \Rightarrow f(x_1) < f(x_2)" />, đồ thị đi lên</span></div>
-      <div className="card"><b>Nghịch biến</b><span><M t="x_1 < x_2 \Rightarrow f(x_1) > f(x_2)" />, đồ thị đi xuống</span></div>
-      <p className="muted next">Bài trước: <a href="#/bai/10-14">Bài 14. Các số đặc trưng đo độ phân tán</a>. Bài tiếp theo: <a href="#/bai/10-16">Bài 16. Hàm số bậc hai</a>.</p>
-    </div> },
+    { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-14" next="10-16" items={[]} /> },
   ];
   return (
     <LessonShell

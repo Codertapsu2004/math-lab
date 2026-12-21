@@ -1,3 +1,4 @@
+import { Summary } from '../../ui/kit';
 import { LessonShell, Step, Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -121,15 +122,7 @@ export default function L10_16({ part }: { part?: string }) {
       <VertexDrill />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
-    { id: 'tong-ket', t: 'Tổng kết', el: <div className="sum">
-      <div className="card"><b>Dạng</b><M t="y = ax^2 + bx + c,\ a \ne 0" /></div>
-      <div className="card"><b>Đỉnh</b><M t="I\left(-\frac{b}{2a};\,-\frac{\Delta}{4a}\right)" /></div>
-      <div className="card"><b>Trục đối xứng</b><M t="x = -\frac{b}{2a}" /></div>
-      <div className="card"><b>Bề lõm</b><span><M t="a > 0" /> hướng lên, <M t="a < 0" /> hướng xuống</span></div>
-      <div className="card"><b>Giao với Ox</b><span>theo dấu của <M t="\Delta = b^2 - 4ac" /></span></div>
-      <div className="card"><b>Cực trị</b><span>giá trị nhỏ nhất (<M t="a>0" />) hoặc lớn nhất (<M t="a<0" />) bằng <M t="-\frac{\Delta}{4a}" /></span></div>
-      <p className="muted next">Bài trước: <a href="#/bai/10-15">Bài 15. Hàm số</a>. Bài tiếp theo: <a href="#/bai/10-17">Bài 17. Dấu của tam thức bậc hai</a>.</p>
-    </div> },
+    { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-15" next="10-17" items={[]} /> },
   ];
   return (
     <LessonShell

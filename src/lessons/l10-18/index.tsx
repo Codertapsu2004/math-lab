@@ -1,3 +1,4 @@
+import { Summary } from '../../ui/kit';
 import { LessonShell, Step, Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
@@ -69,13 +70,7 @@ export default function L10_18({ part }: { part?: string }) {
         after={<p className="fb">Bình phương: <M t="x^2 + 3x - 4 = 0 \Leftrightarrow x = 1" /> hoặc <M t="x = -4" />. Vì <M t="x^2 - 2x + 4 = (x - 1)^2 + 3 > 0" /> với mọi <M t="x" /> nên cả hai đều nhận. Tổng bằng <M t="-3" />.</p>} />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
-    { id: 'tong-ket', t: 'Tổng kết', el: <div className="sum">
-      <div className="card"><b>Dạng 1</b><M t="\sqrt{f} = \sqrt{g} \Rightarrow f = g,\ \text{giữ } g \ge 0" /></div>
-      <div className="card"><b>Dạng 2</b><M t="\sqrt{f} = g \Rightarrow f = g^2,\ \text{giữ } g \ge 0" /></div>
-      <div className="card"><b>Nghiệm "lạ"</b><span>bình phương có thể sinh nghiệm mới, nên luôn thử lại</span></div>
-      <div className="card"><b>Trên đồ thị</b><span>giao điểm nằm dưới trục Ox thì loại</span></div>
-      <p className="muted next">Bài trước: <a href="#/bai/10-17">Bài 17. Dấu của tam thức bậc hai</a>. Bài tiếp theo: <a href="#/bai/10-19">Bài 19. Phương trình đường thẳng</a>.</p>
-    </div> },
+    { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-17" next="10-19" items={[]} /> },
   ];
   return (
     <LessonShell
