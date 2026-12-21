@@ -106,15 +106,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Giá trị nhỏ nhất của hàm số \\(y = x - \\ln x\\) trên \\((0; +\\infty)\\) là",
+   "q": "Giá trị nhỏ nhất của hàm số \\(y = x - 2\\ln x\\) trên \\((0; +\\infty)\\) là",
    "opts": [
+    "2 - 2\\ln 2",
     "1",
-    "0",
-    "e",
-    "e - 1"
+    "2",
+    "2 + 2\\ln 2"
    ],
    "ans": 0,
-   "sol": "\\(y^{\\prime} = 1 - \\dfrac{1}{x} = 0\\) tại \\(x = 1\\)."
+   "sol": "\\(y^{\\prime} = 1 - \\dfrac{2}{x} = 0\\) tại \\(x = 2\\); \\(y\\) giảm trên \\((0; 2)\\), tăng trên \\((2; +\\infty)\\)."
   },
   {
    "lv": "VD",

@@ -47,15 +47,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình bình hành tâm \\(O\\) (hình vẽ). Giao tuyến của hai mặt phẳng \\((SAC)\\) và \\((SBD)\\) là",
+   "q": "Cho hình chóp \\(S.ABCD\\) có đáy là hình bình hành tâm \\(O\\) (hình vẽ). Giao tuyến của hai mặt phẳng \\((SAC)\\) và \\((ABCD)\\) là",
    "opts": [
+    "AC",
     "SO",
-    "SA",
-    "SB",
-    "AC"
+    "BD",
+    "SA"
    ],
    "ans": 0,
-   "sol": "\\(S\\) và \\(O = AC \\cap BD\\) là hai điểm chung.",
+   "sol": "\\(A\\) và \\(C\\) là hai điểm chung của hai mặt phẳng.",
    "fig": "b11-chop"
   },
   {

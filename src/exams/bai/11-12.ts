@@ -60,15 +60,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Cho tứ diện \\(ABCD\\), \\(M\\), \\(N\\) là trung điểm \\(AB\\), \\(AC\\). Đường thẳng \\(MN\\) song song với mặt phẳng",
+   "q": "Cho tứ diện \\(ABCD\\), \\(M\\), \\(N\\) là trung điểm \\(AC\\), \\(CD\\). Đường thẳng \\(MN\\) song song với mặt phẳng",
    "opts": [
-    "(BCD)",
     "(ABD)",
+    "(BCD)",
     "(ACD)",
     "(ABC)"
    ],
    "ans": 0,
-   "sol": "\\(MN \\parallel BC \\subset (BCD)\\).",
+   "sol": "\\(MN \\parallel AD \\subset (ABD)\\).",
    "fig": "b11-tudien"
   },
   {

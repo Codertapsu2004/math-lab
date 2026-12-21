@@ -10,15 +10,15 @@ const E: ExamDef = {
  "p1": [
   {
    "lv": "NB",
-   "q": "\\(\\lim\\limits_{x \\to 2}(x^2 + 1)\\) bằng",
+   "q": "\\(\\lim\\limits_{x \\to 1}(2x^2 - x + 4)\\) bằng",
    "opts": [
     "5",
+    "7",
     "4",
-    "3",
     "+\\infty"
    ],
    "ans": 0,
-   "sol": "Thay \\(x = 2\\)."
+   "sol": "Thay \\(x = 1\\): \\(2 - 1 + 4\\)."
   },
   {
    "lv": "NB",
@@ -34,15 +34,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "\\(\\lim\\limits_{x \\to 1}\\dfrac{x^2 - 1}{x - 1}\\) bằng",
+   "q": "\\(\\lim\\limits_{x \\to -1}\\dfrac{x^2 - 1}{x + 1}\\) bằng",
    "opts": [
-    "2",
+    "-2",
     "0",
-    "1",
+    "2",
     "+\\infty"
    ],
    "ans": 0,
-   "sol": "Rút gọn còn \\(x + 1\\)."
+   "sol": "Rút gọn còn \\(x - 1\\)."
   },
   {
    "lv": "TH",

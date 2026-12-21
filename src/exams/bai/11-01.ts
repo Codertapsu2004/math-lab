@@ -82,15 +82,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Cho \\(\\sin\\alpha = \\dfrac{3}{5}\\) với \\(\\dfrac{\\pi}{2} < \\alpha < \\pi\\). Giá trị của \\(\\cos\\alpha\\) là",
+   "q": "Cho \\(\\cos\\alpha = \\dfrac{12}{13}\\) với \\(-\\dfrac{\\pi}{2} < \\alpha < 0\\). Giá trị của \\(\\sin\\alpha\\) là",
    "opts": [
-    "-\\dfrac{4}{5}",
-    "\\dfrac{4}{5}",
-    "-\\dfrac{3}{4}",
-    "\\dfrac{3}{4}"
+    "-\\dfrac{5}{13}",
+    "\\dfrac{5}{13}",
+    "-\\dfrac{12}{5}",
+    "\\dfrac{5}{12}"
    ],
    "ans": 0,
-   "sol": "\\(\\cos^2\\alpha = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}\\) và \\(\\cos\\alpha < 0\\)."
+   "sol": "\\(\\sin^2\\alpha = 1 - \\dfrac{144}{169} = \\dfrac{25}{169}\\) và \\(\\sin\\alpha < 0\\)."
   },
   {
    "lv": "VD",
@@ -130,15 +130,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VDC",
-   "q": "Cho \\(\\sin\\alpha + \\cos\\alpha = \\dfrac{1}{2}\\). Giá trị của \\(\\sin\\alpha\\cos\\alpha\\) là",
+   "q": "Cho \\(\\sin\\alpha - \\cos\\alpha = \\dfrac{1}{2}\\). Giá trị của \\(\\sin\\alpha\\cos\\alpha\\) là",
    "opts": [
-    "-\\dfrac{3}{8}",
     "\\dfrac{3}{8}",
-    "-\\dfrac{3}{4}",
+    "-\\dfrac{3}{8}",
+    "\\dfrac{3}{4}",
     "\\dfrac{1}{4}"
    ],
    "ans": 0,
-   "sol": "Bình phương: \\(1 + 2\\sin\\alpha\\cos\\alpha = \\dfrac{1}{4}\\)."
+   "sol": "Bình phương: \\(1 - 2\\sin\\alpha\\cos\\alpha = \\dfrac{1}{4}\\)."
   },
   {
    "lv": "VDC",

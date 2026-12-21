@@ -34,15 +34,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Thời gian chạy 100 m (giây) của 6 bạn là: 15; 10; 7; 9; 4; 6. Trung vị của mẫu số liệu là",
+   "q": "Thời gian chạy 100 m (giây) của 6 bạn là: 12; 9; 14; 8; 11; 16. Trung vị của mẫu số liệu là",
    "opts": [
-    "8",
-    "7",
-    "9",
-    "8{,}5"
+    "11{,}5",
+    "11",
+    "12",
+    "14"
    ],
    "ans": 0,
-   "sol": "Sắp xếp: 4; 6; 7; 9; 10; 15. Trung vị \\(\\tfrac{7 + 9}{2} = 8\\)."
+   "sol": "Sắp xếp: 8; 9; 11; 12; 14; 16. Trung vị \\(\\tfrac{11 + 12}{2} = 11{,}5\\)."
   },
   {
    "lv": "TH",

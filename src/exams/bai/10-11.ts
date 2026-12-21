@@ -34,15 +34,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Cho tam giác đều \\(ABC\\) cạnh \\(a\\). Tích \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) bằng",
+   "q": "Cho tam giác đều \\(ABC\\) cạnh \\(a\\). Tích \\(\\overrightarrow{AB} \\cdot \\overrightarrow{BC}\\) bằng",
    "opts": [
+    "-\\dfrac{a^2}{2}",
     "\\dfrac{a^2}{2}",
     "a^2",
-    "-\\dfrac{a^2}{2}",
-    "\\dfrac{a^2\\sqrt3}{2}"
+    "-\\dfrac{a^2\\sqrt3}{2}"
    ],
    "ans": 0,
-   "sol": "\\(a \\cdot a \\cdot \\cos 60^\\circ\\)."
+   "sol": "Góc giữa \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{BC}\\) bằng \\(120^\\circ\\), nên tích bằng \\(a \\cdot a \\cdot \\cos 120^\\circ\\)."
   },
   {
    "lv": "TH",
@@ -58,15 +58,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Góc giữa hai vectơ \\(\\vec a = (1;\\,3)\\) và \\(\\vec b = (2;\\,1)\\) bằng",
+   "q": "Góc giữa hai vectơ \\(\\vec a = (1;\\,1)\\) và \\(\\vec b = (-2;\\,0)\\) bằng",
    "opts": [
-    "45^\\circ",
     "135^\\circ",
-    "60^\\circ",
-    "30^\\circ"
+    "45^\\circ",
+    "120^\\circ",
+    "90^\\circ"
    ],
    "ans": 0,
-   "sol": "\\(\\cos = \\tfrac{2 + 3}{\\sqrt{10}\\sqrt5} = \\tfrac{5}{5\\sqrt2} = \\tfrac{\\sqrt2}{2}\\)."
+   "sol": "\\(\\cos = \\tfrac{-2 + 0}{\\sqrt2 \\cdot 2} = -\\tfrac{\\sqrt2}{2}\\)."
   },
   {
    "lv": "TH",

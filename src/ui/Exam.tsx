@@ -82,8 +82,11 @@ function KeyTable({ e }: { e: ExamDef }) {
 function Paper({ e: e0, withKey }: { e: ExamDef; withKey: boolean }) {
   const ma = maDe(e0), rnd = seeded(hash(e0.id));
   const e = { ...e0, p1: e0.p1.map(q => shuffle(q, rnd)) };
-  const PQ = ({ n, q, children }: { n: number; q: { q: string; fig?: string; tab?: string[][] }; children?: ReactNode }) =>
-    <div className={'ex-pq' + (q.fig ? ' has-fig' : '')}>{q.fig && <div className="ex-pfig"><Fig n={q.fig} /></div>}<p><b>Câu {n}.</b> <Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{children}</div>;
+  /** Trong mỗi phần, bảng số liệu dùng chung chỉ in ở câu đầu tiên dùng nó; các câu sau ghi tham chiếu để đỡ tốn giấy. */
+  const tabRefs = (qs: { tab?: string[][] }[]) => { const first = new Map<string, number>(); return qs.map((q, i) => { if (!q.tab) return 0; const k = JSON.stringify(q.tab), f = first.get(k); if (f) return f; first.set(k, i + 1); return 0; }); };
+  const r1 = tabRefs(e.p1), r2 = tabRefs(e.p2), r3 = tabRefs(e.p3);
+  const PQ = ({ n, q, tref = 0, children }: { n: number; q: { q: string; fig?: string; tab?: string[][] }; tref?: number; children?: ReactNode }) =>
+    <div className={'ex-pq' + (q.fig ? ' has-fig' : '')}>{q.fig && <div className="ex-pfig"><Fig n={q.fig} /></div>}<p><b>Câu {n}.</b> <Rich s={q.q} />{q.tab && tref > 0 && <i className="ex-tref"> (Dùng bảng số liệu ở câu {tref}.)</i>}</p>{q.tab && !tref && <Tab t={q.tab} />}{children}</div>;
   return (
     <div className="ex-paper">
       <table className="ex-ph"><tbody><tr>
@@ -92,11 +95,11 @@ function Paper({ e: e0, withKey }: { e: ExamDef; withKey: boolean }) {
       </tr></tbody></table>
       <div className="ex-pn"><div>Họ, tên thí sinh: .................................................................<br />Số báo danh: ......................................................................</div><div className="ex-ma">Mã đề thi: {ma}</div></div>
       <p className="ex-ph3"><b>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. Thí sinh trả lời từ câu 1 đến câu {e.p1.length}. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</b></p>
-      {e.p1.map((q, i) => <PQ key={i} n={i + 1} q={q}><div className={'ex-popts c' + cols(q.opts)}>{q.opts.map((o, j) => <span key={j}><b>{'ABCD'[j]}.</b> <Opt o={o} /></span>)}</div></PQ>)}
+      {e.p1.map((q, i) => <PQ key={i} n={i + 1} q={q} tref={r1[i]}><div className={'ex-popts c' + cols(q.opts)}>{q.opts.map((o, j) => <span key={j}><b>{'ABCD'[j]}.</b> <Opt o={o} /></span>)}</div></PQ>)}
       <p className="ex-ph3"><b>PHẦN II. Câu trắc nghiệm đúng sai. Thí sinh trả lời từ câu 1 đến câu {e.p2.length}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</b></p>
-      {e.p2.map((q, i) => <PQ key={i} n={i + 1} q={q}>{q.it.map(([s], j) => <p key={j} className="ex-ptf"><b>{'abcd'[j]})</b> <Rich s={s} /></p>)}</PQ>)}
+      {e.p2.map((q, i) => <PQ key={i} n={i + 1} q={q} tref={r2[i]}>{q.it.map(([s], j) => <p key={j} className="ex-ptf"><b>{'abcd'[j]})</b> <Rich s={s} /></p>)}</PQ>)}
       <p className="ex-ph3"><b>PHẦN III. Câu trắc nghiệm trả lời ngắn. Thí sinh trả lời từ câu 1 đến câu {e.p3.length}.</b></p>
-      {e.p3.map((q, i) => <PQ key={i} n={i + 1} q={q} />)}
+      {e.p3.map((q, i) => <PQ key={i} n={i + 1} q={q} tref={r3[i]} />)}
       <p className="ex-end">------------------ HẾT ------------------</p>
       <p className="ex-note"><i>- Thí sinh không được sử dụng tài liệu.<br />- Giám thị không giải thích gì thêm.</i></p>
       {withKey && <div className="ex-pkey">

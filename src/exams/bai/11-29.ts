@@ -70,15 +70,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Chọn ngẫu nhiên một số từ 1 đến 30. Xác suất để số đó chia hết cho 3 hoặc cho 5 là",
+   "q": "Chọn ngẫu nhiên một số từ 1 đến 20. Xác suất để số đó chia hết cho 2 hoặc cho 3 là",
    "opts": [
-    "\\dfrac{7}{15}",
-    "\\dfrac{8}{15}",
+    "\\dfrac{13}{20}",
+    "\\dfrac{4}{5}",
     "\\dfrac{1}{2}",
-    "\\dfrac{2}{5}"
+    "\\dfrac{3}{10}"
    ],
    "ans": 0,
-   "sol": "\\(\\dfrac{10 + 6 - 2}{30}\\)."
+   "sol": "\\(\\dfrac{10 + 6 - 3}{20}\\)."
   },
   {
    "lv": "TH",

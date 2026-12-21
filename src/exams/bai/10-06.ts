@@ -58,15 +58,15 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "Tam giác \\(ABC\\) có \\(a = 7\\), \\(b = 8\\), \\(c = 5\\). Số đo góc \\(A\\) là",
+   "q": "Tam giác \\(ABC\\) có \\(a = 7\\), \\(b = 5\\), \\(c = 3\\). Số đo góc \\(A\\) là",
    "opts": [
-    "60^\\circ",
-    "30^\\circ",
     "120^\\circ",
-    "45^\\circ"
+    "60^\\circ",
+    "150^\\circ",
+    "135^\\circ"
    ],
    "ans": 0,
-   "sol": "\\(\\cos A = \\tfrac{64 + 25 - 49}{2 \\cdot 8 \\cdot 5} = \\tfrac12\\)."
+   "sol": "\\(\\cos A = \\tfrac{25 + 9 - 49}{2 \\cdot 5 \\cdot 3} = -\\tfrac12\\)."
   },
   {
    "lv": "TH",

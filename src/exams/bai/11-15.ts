@@ -22,10 +22,10 @@ const E: ExamDef = {
   },
   {
    "lv": "NB",
-   "q": "\\(\\lim\\dfrac{2n + 1}{n + 3}\\) bằng",
+   "q": "\\(\\lim\\dfrac{3n - 1}{n + 2}\\) bằng",
    "opts": [
-    "2",
-    "\\dfrac{1}{3}",
+    "3",
+    "-\\dfrac{1}{2}",
     "1",
     "0"
    ],
@@ -276,9 +276,9 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "Tính \\(\\lim\\left(\\sqrt{n^2 + 4n} - n\\right)\\).",
-   "ans": 2.0,
-   "sol": "\\(\\dfrac{4n}{\\sqrt{n^2 + 4n} + n} \\to 2\\)."
+   "q": "Tính \\(\\lim\\left(\\sqrt{n^2 + 6n} - n\\right)\\).",
+   "ans": 3.0,
+   "sol": "\\(\\dfrac{6n}{\\sqrt{n^2 + 6n} + n} \\to 3\\)."
   },
   {
    "lv": "VD",

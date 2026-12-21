@@ -22,15 +22,15 @@ const E: ExamDef = {
   },
   {
    "lv": "NB",
-   "q": "Cho hình bình hành \\(ABCD\\). Đẳng thức nào sau đây đúng?",
+   "q": "Cho hình bình hành \\(ABCD\\) tâm \\(O\\). Đẳng thức nào sau đây đúng?",
    "opts": [
-    "\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}",
-    "\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{BD}",
-    "\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{BD}",
-    "\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD}"
+    "\\overrightarrow{OA} + \\overrightarrow{OC} = \\vec 0",
+    "\\overrightarrow{OA} + \\overrightarrow{OB} = \\vec 0",
+    "\\overrightarrow{OA} = \\overrightarrow{OC}",
+    "\\overrightarrow{AB} = \\overrightarrow{CD}"
    ],
    "ans": 0,
-   "sol": "Quy tắc hình bình hành."
+   "sol": "\\(O\\) là trung điểm của \\(AC\\) nên \\(\\overrightarrow{OA}\\) và \\(\\overrightarrow{OC}\\) là hai vectơ đối nhau."
   },
   {
    "lv": "TH",

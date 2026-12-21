@@ -22,15 +22,15 @@ const E: ExamDef = {
   },
   {
    "lv": "NB",
-   "q": "\\(\\displaystyle\\int_0^1 2x\\,dx\\) bằng",
+   "q": "\\(\\displaystyle\\int_0^2 2x\\,dx\\) bằng",
    "opts": [
-    "1",
+    "4",
     "2",
-    "0",
-    "\\dfrac{1}{2}"
+    "8",
+    "1"
    ],
    "ans": 0,
-   "sol": "\\(x^2\\Big|_0^1\\)."
+   "sol": "\\(x^2\\Big|_0^2\\)."
   },
   {
    "lv": "TH",
@@ -58,27 +58,27 @@ const E: ExamDef = {
   },
   {
    "lv": "TH",
-   "q": "\\(\\displaystyle\\int_1^e \\dfrac{1}{x}\\,dx\\) bằng",
+   "q": "\\(\\displaystyle\\int_1^{e^2} \\dfrac{1}{x}\\,dx\\) bằng",
    "opts": [
+    "2",
     "1",
-    "e",
-    "e - 1",
-    "0"
+    "e^2",
+    "e^2 - 1"
    ],
    "ans": 0,
-   "sol": "\\(\\ln x\\Big|_1^e\\)."
+   "sol": "\\(\\ln x\\Big|_1^{e^2} = 2\\)."
   },
   {
    "lv": "TH",
-   "q": "\\(\\displaystyle\\int_0^1 e^x\\,dx\\) bằng",
+   "q": "\\(\\displaystyle\\int_0^{\\ln 3} e^x\\,dx\\) bằng",
    "opts": [
+    "2",
+    "3",
     "e - 1",
-    "e",
-    "1",
-    "e + 1"
+    "\\ln 3"
    ],
    "ans": 0,
-   "sol": "\\(e^x\\Big|_0^1\\)."
+   "sol": "\\(e^x\\Big|_0^{\\ln 3} = 3 - 1\\)."
   },
   {
    "lv": "TH",
@@ -118,15 +118,15 @@ const E: ExamDef = {
   },
   {
    "lv": "VD",
-   "q": "\\(\\displaystyle\\int_0^{\\pi}\\sin x\\,dx\\) bằng",
+   "q": "\\(\\displaystyle\\int_0^{2\\pi}\\sin x\\,dx\\) bằng",
    "opts": [
-    "2",
     "0",
-    "1",
+    "2",
+    "4",
     "-2"
    ],
    "ans": 0,
-   "sol": "\\(-\\cos x\\Big|_0^{\\pi} = 1 + 1\\)."
+   "sol": "\\(-\\cos x\\Big|_0^{2\\pi} = -1 + 1 = 0\\)."
   },
   {
    "lv": "VDC",

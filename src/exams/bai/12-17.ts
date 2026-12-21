@@ -22,15 +22,15 @@ const E: ExamDef = {
   },
   {
    "lv": "NB",
-   "q": "Mặt cầu tâm \\(O\\), bán kính 2 có phương trình",
+   "q": "Mặt cầu tâm \\(O\\), bán kính 5 có phương trình",
    "opts": [
-    "x^2 + y^2 + z^2 = 4",
-    "x^2 + y^2 + z^2 = 2",
-    "x + y + z = 2",
-    "x^2 + y^2 = 4"
+    "x^2 + y^2 + z^2 = 25",
+    "x^2 + y^2 + z^2 = 5",
+    "x + y + z = 5",
+    "x^2 + y^2 = 25"
    ],
    "ans": 0,
-   "sol": "\\(R^2 = 4\\)."
+   "sol": "\\(R^2 = 25\\)."
   },
   {
    "lv": "TH",
