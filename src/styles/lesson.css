@@ -645,3 +645,22 @@ body.ex-printing .ex-print-only{display:block;background:#fff}
 .mm-wrap.mm-exp .tr-l{width:max-content;max-width:430px}
 .mm-wrap.mm-exp .tr-l.tr-s{max-width:340px}
 .mm-wrap.mm-exp .mm-key,.mm-wrap.mm-exp .tr-f{overflow:visible}
+
+/* Công thức từ đâu ra */
+.dv{display:grid;gap:16px}
+.dv-intro{margin:0;font-size:16px;line-height:1.6}
+.dv-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.dv-card p{margin:0;line-height:1.6}
+.dv-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dv-h h3{margin:0;font-size:18px}
+.dv-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;flex:none}
+.dv-kind{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--edge);background:var(--surface-2)}
+.dv-kind.k-thm{background:color-mix(in oklab,var(--ok) 18%,var(--surface))}
+.dv-kind.k-derived{background:color-mix(in oklab,var(--brand) 14%,var(--surface))}
+.dv-kind.k-ax{background:color-mix(in oklab,var(--sun) 30%,var(--surface))}
+.dv-f{background:var(--surface-2);border-radius:12px;padding:4px 12px;overflow-x:auto}
+.dv-sub{font-weight:700;color:var(--muted);font-size:14px}
+.dv-steps ol{margin:0 0 8px;padding-left:22px;display:grid;gap:6px}
+.dv-steps li .mb{margin:2px 0;overflow-x:auto}
+.dv-when{border-top:1.5px dashed var(--line);padding-top:8px}
+.pr-hint{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1.5px dashed var(--line)}

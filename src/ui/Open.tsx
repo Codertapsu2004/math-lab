@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { Part } from './Lesson';
 import { useLesson } from './Sync';
 import { useAuth } from '../store/auth';
+import { DERIVE } from '../data/derive';
+import { Rich } from './Quiz';
 import { addNote, editNote, listNotes, mid, useData, type Note } from '../store/api';
 
 /** Phần Khởi động chỉ đặt vấn đề (solved = false). Phần "Giải bài toán mở đầu" ở cuối bài
@@ -56,6 +58,7 @@ function Predict() {
     <div className="box box-warn predict">
       <b className="box-t">Em dự đoán thế nào?</b>
       <p>Chưa cần đúng. Ghi lại suy nghĩ của em vào ô dưới đây. Học xong bài, mình sẽ quay lại giải bài toán này ở phần <b>Giải bài toán mở đầu</b>.</p>
+      {g.L && DERIVE[g.L.id]?.hint && <p className="pr-hint"><b>Gợi hướng.</b> <Rich s={DERIVE[g.L.id].hint} /></p>}
       {g.user
         ? <><textarea className="pr-in" rows={2} value={v} disabled={g.loading} placeholder={g.loading ? 'Đang tải…' : 'Dự đoán của em…'} onChange={e => { setV(e.target.value); setMsg(null); }} aria-label="Dự đoán của em" />
           <div className="row"><button type="button" className="btn btn-s btn-p" disabled={busy || !v.trim() || v.trim() === g.note?.body} onClick={save}>{busy ? 'Đang lưu…' : 'Lưu dự đoán'}</button>{msg && <span className={'msg ' + (msg.ok ? 'ok' : 'no')} role="status">{msg.t}</span>}</div></>
