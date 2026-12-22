@@ -391,5 +391,7 @@ grant execute on function public.site_stats(int), public.site_stats_math(int) to
 
 
 -- ===== Đặt tài khoản của thầy làm quản trị (để xem trang Thống kê) =====
--- Bỏ hai dấu gạch ở đầu dòng dưới, thay email-cua-thay@vi-du.com bằng email thầy dùng để đăng nhập, rồi chạy riêng dòng đó.
+-- Bỏ hai dấu gạch ở đầu dòng dưới, thay email-cua-thay@vi-du.com bằng email thầy dùng để đăng nhập, rồi chạy riêng ba dòng đó (dòng đầu và dòng cuối tạm tắt rồi bật lại bộ chặn đổi vai trò).
+-- alter table public.profiles disable trigger profiles_guard;
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'email-cua-thay@vi-du.com');
+-- alter table public.profiles enable trigger profiles_guard;
