@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.27]
+\fill[cyan!30] plot[domain=-10:10,samples=60] (\x,{\x*\x/10}) -- cycle;
+\fill[cyan!45] (0,10) ellipse (10 and 1.5);
+\draw[thick] (0,14.4) ellipse (12 and 1.8);
+\draw[very thick] plot[domain=-12:12,samples=80] (\x,{\x*\x/10});
+\draw[->] (-13.5,0)--(14.5,0) node[below]{$x$};
+\draw[->] (0,-1.5)--(0,20) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\draw[<->] (13,0)--(13,10) node[midway,right]{$h=10$};
+\draw[dashed] (10,10)--(13,10);
+\draw[->,very thick,blue!70!black] (5,19.5)--(5,13) node[pos=0.1,right]{$2$ lít/phút};
+\node[right] at (10.2,16.6) {$y=\dfrac{x^2}{10}$};
+\end{tikzpicture}

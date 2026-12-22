@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1]
+\shade[ball color=blue!12,opacity=0.75] (0,0) circle (2);
+\draw (0,0) circle (2);
+\draw[dashed,gray] (2,0) arc (0:180:2 and 0.5);
+\draw[gray] (-2,0) arc (180:360:2 and 0.5);
+\fill[orange!35,opacity=0.55] (0,0.909) ellipse (1.782 and 0.42);
+\draw[thick,orange!80!black] (-1.782,0.909) arc (180:360:1.782 and 0.42);
+\draw[thick,dashed,orange!80!black] (1.782,0.909) arc (0:180:1.782 and 0.42);
+\draw[orange!90!black,thick] (0,4.4)--(-2.35,-0.26) (0,4.4)--(2.35,-0.26);
+\draw[dashed] (0,0)--(0,4.4) (0,0)--(1.782,0.909);
+\fill (0,0) circle (1.6pt) node[below]{$O$};
+\fill (1.782,0.909) circle (1.6pt) node[right]{$T$};
+\fill (0.75,0.78) circle (1.6pt) node[left]{$D$};
+\fill[yellow!80!orange] (0,4.4) circle (4pt);
+\draw (0,4.4) circle (4pt);
+\node[above=5pt] at (0,4.4) {$M$};
+\end{tikzpicture}

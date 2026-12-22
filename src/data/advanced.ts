@@ -2,7 +2,7 @@
  *  Mỗi dạng ghép hai phía: kiến thức cơ bản phải vững (bài SGK + công thức) và cách làm dạng nâng cao.
  *  Ví dụ phỏng theo ý tưởng các câu trong đề thi thử (số liệu và lời văn soạn lại), đáp số đã tính lại.
  *  Chuỗi dùng $…$ cho công thức trong dòng. */
-export type AdvEx = { src: string; href: string; q: string; ans: number; tol: number; unit?: string; hint: string; sol: string[] };
+export type AdvEx = { src: string; href: string; q: string; ans: number; tol: number; unit?: string; hint: string; sol: string[]; fig?: string; solFig?: string };
 export type Adv = {
   slug: string; n: number; t: string; short: string; freq: string; seen: string;
   lessons: string[]; formulas: { k: string; tex: string }[]; know: string[];
@@ -61,12 +61,14 @@ export const ADV: Adv[] = [
     ex: [
       {
         src: 'Phỏng theo câu đường ống ra đảo, đề liên trường THPT Nghệ An (tháng 5/2026)', href: TM + '2026/05/de-thi-thu-tot-nghiep-thpt-nam-2026-mon-toan-lien-truong-thpt-nghe-an.html',
+        fig: 'nc-ong-nuoc',
         q: 'Một hòn đảo cách bờ biển (coi là đường thẳng) 3 km, chân đường vuông góc từ đảo xuống bờ là H. Nhà máy nước nằm trên bờ, cách H 8 km. Ống trên bờ giá 50 triệu đồng/km, ống dưới nước giá 130 triệu đồng/km. Ống đi dọc bờ đến điểm M rồi đi thẳng ra đảo. Chi phí ít nhất là bao nhiêu triệu đồng?',
         ans: 760, tol: 0.6, unit: 'triệu đồng', hint: 'Đặt $x=HM$. Đoạn dưới nước dài $\\sqrt{x^2+9}$.',
         sol: ['Đặt $x=HM$ với $0\\le x\\le 8$. Chi phí $C(x)=50(8-x)+130\\sqrt{x^2+9}$.', '$C\'(x)=-50+\\dfrac{130x}{\\sqrt{x^2+9}}=0\\Rightarrow 130x=50\\sqrt{x^2+9}\\Rightarrow 144x^2=225\\Rightarrow x=1,25$.', '$C(1,25)=50\\cdot 6,75+130\\cdot 3,25=337,5+422,5=760$. So với $C(0)=790$ và $C(8)\\approx 1110,7$.', 'Chi phí ít nhất là 760 triệu đồng.'],
       },
       {
         src: 'Phỏng theo câu chạy rồi bơi, đề Sở GD&ĐT Sơn La lần 5 (2025)', href: TM + '2025/06/de-thi-thu-tot-nghiep-thpt-2025-mon-toan-lan-5-so-gddt-son-la.html',
+        fig: 'nc-chay-boi',
         q: 'Một người đứng ở A trên bờ hồ thẳng, cần đến phao B cách bờ 0,3 km. Hình chiếu của B lên bờ cách A 2 km. Người đó chạy trên bờ 10 km/h rồi bơi thẳng ra phao 2 km/h. Thời gian ngắn nhất là bao nhiêu phút (làm tròn đến hàng phần mười)?',
         ans: 20.8, tol: 0.06, unit: 'phút', hint: 'Đặt $x$ là khoảng cách từ điểm xuống nước đến hình chiếu của B.',
         sol: ['Đặt $x$ (km) là khoảng cách từ điểm xuống nước đến hình chiếu của B, $0\\le x\\le 2$.', '$T(x)=\\dfrac{2-x}{10}+\\dfrac{\\sqrt{x^2+0,09}}{2}$ (giờ).', '$T\'(x)=-\\dfrac1{10}+\\dfrac{x}{2\\sqrt{x^2+0,09}}=0\\Rightarrow 5x=\\sqrt{x^2+0,09}\\Rightarrow x=\\dfrac{0,3}{\\sqrt{24}}\\approx 0,061$.', '$T\\approx 0,3470$ giờ $\\approx 20,8$ phút.'],
@@ -121,12 +123,14 @@ export const ADV: Adv[] = [
     ex: [
       {
         src: 'Phỏng theo câu hai máy bay, đề khảo sát Sở GD&ĐT Ninh Bình lần 4 (2026)', href: TM + '2026/05/de-khao-sat-toan-12-lan-4-nam-2025-2026-so-gddt-ninh-binh.html',
+        fig: 'nc-may-bay',
         q: 'Trong hệ tọa độ (km), máy bay A ở vị trí $(8t;\\ 6t;\\ 10)$ và máy bay B ở vị trí $(100-6t;\\ 8t;\\ 9)$ sau $t$ phút. Sau bao nhiêu phút thì khoảng cách giữa hai máy bay lần đầu bằng 20 km (làm tròn đến hàng phần mười)?',
         ans: 6.0, tol: 0.06, unit: 'phút', hint: 'Viết vectơ $\\overrightarrow{AB}$ theo $t$ rồi cho $AB^2=400$.',
         sol: ['$\\overrightarrow{AB}=(100-14t;\\ 2t;\\ -1)$.', '$AB^2=(100-14t)^2+4t^2+1=400\\Leftrightarrow 200t^2-2800t+9601=0$.', 'Hai nghiệm $t\\approx 6,0$ và $t\\approx 8,0$. "Lần đầu" lấy nghiệm nhỏ.', 'Đáp số: khoảng 6,0 phút (360 giây).'],
       },
       {
         src: 'Phỏng theo câu đèn và mặt cầu, đề liên trường THPT chuyên Đà Nẵng lần 3 (2026)', href: TM + '2026/06/de-thi-thu-tn-thpt-2026-mon-toan-lan-3-lien-truong-thpt-chuyen-da-nang.html',
+        fig: 'nc-den-cau',
         q: 'Quả cầu có phương trình $x^2+y^2+z^2=9$. Một bóng đèn đặt tại $M(t;\\ t;\\ 6)$. Các tia sáng tiếp xúc quả cầu chạm nó theo một đường tròn nằm trong một mặt phẳng. Biết mặt phẳng đó đi qua $D(2;\\ 0;\\ 1)$. Tính $OM$ (làm tròn đến hàng phần trăm).',
         ans: 6.36, tol: 0.006, hint: 'Tiếp điểm $T$ thỏa $\\overrightarrow{OT}\\perp\\overrightarrow{MT}$, suy ra $\\overrightarrow{OT}\\cdot\\overrightarrow{OM}=R^2$.',
         sol: ['Tiếp điểm $T$ có $\\overrightarrow{OT}\\perp \\overrightarrow{MT}$ nên $\\overrightarrow{OT}\\cdot\\overrightarrow{OM}=OT^2=9$.', 'Vậy mọi tiếp điểm nằm trên mặt phẳng $tx+ty+6z=9$.', 'Mặt phẳng qua $D(2;0;1)$: $2t+6=9\\Rightarrow t=1,5$.', '$OM=\\sqrt{1,5^2+1,5^2+36}=\\sqrt{40,5}\\approx 6,36$.'],
@@ -149,12 +153,14 @@ export const ADV: Adv[] = [
     ex: [
       {
         src: 'Phỏng theo câu thực phẩm bổ sung, đề THPT chuyên ĐH Vinh lần 2 (2025)', href: TM + '2025/06/de-thi-thu-tn-thpt-2025-mon-toan-lan-2-truong-thpt-chuyen-dh-vinh-nghe-an.html',
+        solFig: 'nc-mien-goi',
         q: 'Gói X chứa 3 đơn vị canxi, 1 đơn vị sắt, 2 đơn vị vitamin, giá 8 nghìn đồng. Gói Y chứa 1 đơn vị canxi, 2 đơn vị sắt, 2 đơn vị vitamin, giá 6 nghìn đồng. Mỗi ngày cần ít nhất 9 đơn vị canxi, 8 đơn vị sắt và 10 đơn vị vitamin, mỗi loại dùng không quá 12 gói. Chi phí mỗi ngày ít nhất là bao nhiêu nghìn đồng?',
         ans: 34, tol: 0.4, unit: 'nghìn đồng', hint: 'Ba đường biên $3x+y=9$, $x+2y=8$, $x+y=5$ cùng đi qua một điểm.',
         sol: ['Gọi $x$, $y$ là số gói X, Y. Ràng buộc: $3x+y\\ge 9$, $x+2y\\ge 8$, $2x+2y\\ge 10$, $0\\le x,y\\le 12$.', 'Hàm chi phí $F=8x+6y$.', 'Các đỉnh của miền: $(0;9)$, $(2;3)$, $(8;0)$, $(12;0)$, $(12;12)$, $(0;12)$.', '$F(0;9)=54$, $F(2;3)=34$, $F(8;0)=64$; các đỉnh còn lại lớn hơn. Chi phí ít nhất 34 nghìn đồng với 2 gói X và 3 gói Y.'],
       },
       {
         src: 'Phỏng theo câu lợi nhuận hai máy, đề khảo sát Sở GD&ĐT Thanh Hóa lần 2 (2025)', href: TM + '2025/04/de-khao-sat-chat-luong-toan-12-lan-2-nam-2024-2025-so-gddt-thanh-hoa.html',
+        solFig: 'nc-mien-may',
         q: 'Sản phẩm A cần 2 giờ máy I và 1 giờ máy II, lãi 3 triệu đồng. Sản phẩm B cần 1 giờ máy I và 2 giờ máy II, lãi 4 triệu đồng. Mỗi tuần máy I chạy tối đa 40 giờ, máy II tối đa 50 giờ. Lợi nhuận lớn nhất mỗi tuần là bao nhiêu triệu đồng?',
         ans: 110, tol: 0.4, unit: 'triệu đồng', hint: 'Đỉnh quan trọng là giao của $2x+y=40$ và $x+2y=50$.',
         sol: ['Ràng buộc: $2x+y\\le 40$, $x+2y\\le 50$, $x,y\\ge 0$. Hàm lợi nhuận $F=3x+4y$.', 'Các đỉnh: $(0;0)$, $(20;0)$, $(0;25)$ và giao điểm $(10;20)$.', '$F=0;\\ 60;\\ 100;\\ 110$.', 'Lợi nhuận lớn nhất 110 triệu đồng với 10 sản phẩm A và 20 sản phẩm B.'],
@@ -179,12 +185,14 @@ export const ADV: Adv[] = [
     ex: [
       {
         src: 'Phỏng theo câu chậu thiết diện parabol, đề THPT chuyên Lê Hồng Phong, TP.HCM (2026)', href: TM + '2026/05/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-le-hong-phong-tp-hcm.html',
+        fig: 'nc-chau',
         q: 'Một chậu có lòng là mặt tròn xoay tạo bởi parabol $y=\\dfrac{x^2}{10}$ (cm) quay quanh trục Oy. Nước chảy vào chậu 2 lít mỗi phút. Khi mực nước cao 10 cm, mực nước dâng với tốc độ bao nhiêu cm/phút (làm tròn đến hàng phần trăm)?',
         ans: 6.37, tol: 0.006, unit: 'cm/phút', hint: 'Mặt nước ở độ cao $y$ là hình tròn bán kính $x$ với $x^2=10y$.',
         sol: ['Ở độ cao $y$, mặt cắt là hình tròn có $x^2=10y$, diện tích $10\\pi y$.', '$V(h)=\\int_0^h 10\\pi y\\,dy=5\\pi h^2$ (cm³).', '$\\dfrac{dV}{dt}=10\\pi h\\cdot\\dfrac{dh}{dt}=2000$ cm³/phút.', 'Tại $h=10$: $\\dfrac{dh}{dt}=\\dfrac{2000}{100\\pi}\\approx 6,37$ cm/phút.'],
       },
       {
         src: 'Phỏng theo câu bình hoa tròn xoay, đề THPT Gia Định, TP.HCM (2026)', href: TM + '2026/05/de-thi-thu-tot-nghiep-thpt-2026-mon-toan-truong-thpt-gia-dinh-tp-hcm.html',
+        fig: 'nc-binh',
         q: 'Một bình hoa cao 20 cm có thành là mặt tròn xoay tạo bởi đường $y=6-\\dfrac{(x-10)^2}{50}$ với $0\\le x\\le 20$ (cm) quay quanh trục Ox (trục của bình). Dung tích của bình là bao nhiêu lít (làm tròn đến hàng phần trăm)?',
         ans: 1.81, tol: 0.006, unit: 'lít', hint: 'Đặt $u=x-10$ cho tích phân gọn hơn.',
         sol: ['$V=\\pi\\int_0^{20}\\left(6-\\dfrac{(x-10)^2}{50}\\right)^2dx$. Đặt $u=x-10$, $u$ chạy từ $-10$ đến $10$.', '$\\left(6-\\dfrac{u^2}{50}\\right)^2=36-\\dfrac{6u^2}{25}+\\dfrac{u^4}{2500}$.', 'Tích phân: $720-160+16=576$, nên $V=576\\pi\\approx 1809,6$ cm³.', 'Đổi đơn vị: khoảng 1,81 lít.'],

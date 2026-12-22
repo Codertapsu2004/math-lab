@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.19]
+\fill[orange!22] (0,0)--(20,0)--(10,20)--(0,25)--cycle;
+\draw[thick] (0,0)--(20,0)--(10,20)--(0,25)--cycle;
+\draw[dashed,blue!70!black] (10,20)--(5,30) (10,20)--(30,10);
+\draw[->] (-2,0)--(33,0) node[below]{$x$};
+\draw[->] (0,-2)--(0,33) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\fill (20,0) circle (9pt) node[below]{$(20;0)$};
+\fill (0,25) circle (9pt) node[left]{$(0;25)$};
+\fill (10,20) circle (9pt) node[above right]{$(10;20)$};
+\node[right,blue!70!black] at (6,30) {$2x+y=40$};
+\node[above right,blue!70!black] at (25,12.8) {$x+2y=50$};
+\end{tikzpicture}

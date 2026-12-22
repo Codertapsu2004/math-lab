@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.31]
+\fill[violet!12] plot[domain=0:20,samples=80] (\x,{6-(\x-10)^2/50}) -- plot[domain=20:0,samples=80] (\x,{-6+(\x-10)^2/50}) -- cycle;
+\draw[very thick] plot[domain=0:20,samples=80] (\x,{6-(\x-10)^2/50});
+\draw[very thick] plot[domain=0:20,samples=80] (\x,{-6+(\x-10)^2/50});
+\draw[thick] (0,0) ellipse (1 and 4);
+\draw[thick] (20,0) ellipse (1 and 4);
+\draw[dashed] (10,0) ellipse (1.4 and 6);
+\draw[->] (-3,0)--(24,0) node[below]{$x$};
+\draw[->] (0,-7)--(0,9) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (10,6)--(0,6) node[left]{$6$};
+\node[left] at (-1,4) {$4$};
+\draw[dashed] (0,4)--(-1,4);
+\node[below] at (10,-6.2) {$10$};
+\node[below right] at (20,-4) {$20$};
+\node[above] at (15,6.3) {$y=6-\dfrac{(x-10)^2}{50}$};
+\end{tikzpicture}

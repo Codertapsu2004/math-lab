@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x={(0.052cm,-0.012cm)},y={(0.034cm,0.028cm)},z={(0cm,0.2cm)}]
+\draw[->] (0,0,0)--(122,0,0) node[right]{$x$};
+\draw[->] (0,0,0)--(0,42,0) node[above right]{$y$};
+\draw[->] (0,0,0)--(0,0,19) node[above]{$z$};
+\node[below left] at (0,0,0) {$O$};
+\draw[dashed,gray] (100,0,0)--(100,0,9);
+\draw[dashed,gray] (24,18,0)--(24,18,10) (82,24,0)--(82,24,9) (0,0,0)--(24,18,0) (100,0,0)--(82,24,0);
+\draw[very thick,->,blue!70!black] (0,0,10)--(44,33,10);
+\draw[very thick,->,red!75!black] (100,0,9)--(70,40,9);
+\draw[thick,dashed] (24,18,10)--(82,24,9) node[midway,above]{$AB$};
+\fill[blue!70!black] (0,0,10) circle (1.6pt) node[left]{$(0;0;10)$};
+\fill[red!75!black] (100,0,9) circle (1.6pt) node[right]{$(100;0;9)$};
+\fill (24,18,10) circle (1.6pt) node[above]{$A$};
+\fill (82,24,9) circle (1.6pt) node[above right]{$B$};
+\end{tikzpicture}

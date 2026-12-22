@@ -6,6 +6,7 @@ import { READY, titleOf } from '../data/curriculum';
 import { M, MB } from '../ui/M';
 import { Ask } from '../ui/Ask';
 import { Reveal } from '../ui/Reveal';
+import { Fig } from '../ui/Quiz';
 import { useAuth } from '../store/auth';
 import { useLearn, STATE_NAME } from '../store/learn';
 import { PathTabs } from './GradeTabs';
@@ -77,8 +78,9 @@ export default function Advanced({ id }: { id: string }) {
           {A.ex.map((e, i) => (
             <article key={i} className="adv-ex">
               <div className="adv-ex-h"><b>Ví dụ {i + 1}</b><a className="muted small" href={e.href} target="_blank" rel="noopener noreferrer">{e.src}</a></div>
-              <Ask q={<R s={e.q} />} ans={e.ans} tol={e.tol} unit={e.unit} hint={<R s={'Gợi ý: ' + e.hint} />} />
+              <Ask q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} ans={e.ans} tol={e.tol} unit={e.unit} hint={<R s={'Gợi ý: ' + e.hint} />} />
               <Reveal q="Xem lời giải từng bước">
+                {e.solFig && <Fig n={e.solFig} />}
                 <ol>{e.sol.map((s, j) => <li key={j}><R s={s} /></li>)}</ol>
               </Reveal>
             </article>
