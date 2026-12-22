@@ -2,7 +2,9 @@
  *  Mỗi dạng ghép hai phía: kiến thức cơ bản phải vững (bài SGK + công thức) và cách làm dạng nâng cao.
  *  Ví dụ phỏng theo ý tưởng các câu trong đề thi thử (số liệu và lời văn soạn lại), đáp số đã tính lại.
  *  Chuỗi dùng $…$ cho công thức trong dòng. */
-export type AdvEx = { src: string; href: string; q: string; ans: number; tol: number; unit?: string; hint: string; sol: string[]; fig?: string; solFig?: string };
+export type AdvEx = { src: string; href: string; q: string; hint: string;
+  /** Câu trả lời ngắn (Phần III) có ans, tol; câu đúng sai (Phần II) có 4 ý trong tf. */
+  ans?: number; tol?: number; unit?: string; tf?: [string, boolean][]; sol: string[]; fig?: string; solFig?: string };
 export type Adv = {
   slug: string; n: number; t: string; short: string; freq: string; seen: string;
   lessons: string[]; formulas: { k: string; tex: string }[]; know: string[];
@@ -31,9 +33,15 @@ export const ADV: Adv[] = [
     ex: [
       {
         src: 'Phỏng theo câu bán hàng livestream, đề liên trường THPT Nghệ An lần 5 (2026)', href: TM + '2026/06/de-thi-thu-tn-thpt-2026-lan-5-mon-toan-lien-truong-thpt-nghe-an.html',
-        q: 'Trong một buổi livestream, 40% người xem bấm vào giỏ hàng. Người đã bấm giỏ hàng thì 75% chốt đơn; người không bấm thì chỉ 15% chốt đơn. Chọn ngẫu nhiên một người đã chốt đơn. Xác suất người đó đã bấm vào giỏ hàng là bao nhiêu (làm tròn đến hàng phần trăm)?',
-        ans: 0.77, tol: 0.006, hint: 'Đây là câu hỏi ngược: biết đã chốt đơn, hỏi có bấm giỏ hàng không.',
-        sol: ['Gọi $G$: "bấm giỏ hàng", $C$: "chốt đơn". Ta có $P(G)=0,4$, $P(C\\mid G)=0,75$, $P(C\\mid \\overline G)=0,15$.', 'Nhánh bấm rồi chốt: $0,4\\cdot 0,75=0,3$. Nhánh không bấm mà chốt: $0,6\\cdot 0,15=0,09$.', 'Xác suất toàn phần: $P(C)=0,3+0,09=0,39$.', 'Bayes: $P(G\\mid C)=\\dfrac{0,3}{0,39}\\approx 0,77$.'],
+        q: 'Trong một buổi livestream, 40% người xem bấm vào giỏ hàng. Người đã bấm giỏ hàng thì 75% chốt đơn; người không bấm thì chỉ 15% chốt đơn. Chọn ngẫu nhiên một người xem.',
+        tf: [
+          ['Xác suất người đó không bấm vào giỏ hàng là 0,6.', true],
+          ['Biết người đó không bấm vào giỏ hàng, xác suất người đó chốt đơn là 0,85.', false],
+          ['Xác suất người đó chốt đơn là 0,39.', true],
+          ['Biết người đó đã chốt đơn, xác suất người đó đã bấm vào giỏ hàng lớn hơn 0,8.', false],
+        ],
+        hint: 'Ý d là câu hỏi ngược: biết đã chốt đơn, hỏi có bấm giỏ hàng không.',
+        sol: ['Gọi $G$: "bấm giỏ hàng", $C$: "chốt đơn". Ta có $P(G)=0,4$, $P(C\\mid G)=0,75$, $P(C\\mid \\overline G)=0,15$.', 'a) Đúng: $P(\\overline G)=1-0,4=0,6$. b) Sai: $P(C\\mid \\overline G)=0,15$.', 'Nhánh bấm rồi chốt: $0,4\\cdot 0,75=0,3$. Nhánh không bấm mà chốt: $0,6\\cdot 0,15=0,09$.', 'c) Đúng. Xác suất toàn phần: $P(C)=0,3+0,09=0,39$.', 'd) Sai. Bayes: $P(G\\mid C)=\\dfrac{0,3}{0,39}\\approx 0,77<0,8$.'],
       },
       {
         src: 'Phỏng theo câu hai hệ thống kiểm định, đề THPT chuyên Trần Đại Nghĩa, TP.HCM (2026)', href: TM + '2026/06/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-tran-dai-nghia-tp-hcm.html',

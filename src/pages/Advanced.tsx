@@ -1,6 +1,6 @@
 /** Lộ trình học · Dạng nâng cao: mỗi dạng câu phân loại mức 8+ chia hai phía,
  *  bên trái là kiến thức cơ bản phải vững (bài SGK, công thức), bên phải là cách làm dạng nâng cao và ví dụ. */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ADV, advBySlug } from '../data/advanced';
 import { READY, titleOf } from '../data/curriculum';
 import { M, MB } from '../ui/M';
@@ -16,6 +16,30 @@ function R({ s }: { s: string }) {
   const p = s.split('$');
   return <>{p.map((x, i) => i % 2 ? <M key={i} t={x} /> : <span key={i}>{x}</span>)}</>;
 }
+/** Câu đúng sai 4 ý như Phần II của đề tốt nghiệp. */
+function DungSai({ q, it, hint }: { q: React.ReactNode; it: [string, boolean][]; hint: string }) {
+  const [pick, setPick] = useState<(boolean | null)[]>(() => it.map(() => null));
+  const [sh, setSh] = useState(false);
+  const right = it.filter(([, v], j) => pick[j] === v).length;
+  return (
+    <div className="ask">
+      <div className="ask-q">{q}</div>
+      <div className="tf">
+        {it.map(([s, v], j) => (
+          <div key={j} className={'tf-row' + (sh ? (pick[j] === v ? ' ok' : ' no') : '')}>
+            <span><b>{'abcd'[j]})</b> <R s={s} /></span>
+            <span className="tf-b">
+              {[true, false].map(b => <button key={String(b)} type="button" aria-pressed={pick[j] === b} className={'tg' + (pick[j] === b ? ' on' : '')} onClick={() => { setPick(pick.map((c, y) => y === j ? b : c)); setSh(false); }}>{b ? 'Đúng' : 'Sai'}</button>)}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="ask-row"><button type="button" className="tg on" disabled={pick.some(c => c === null)} onClick={() => setSh(true)}>Kiểm tra</button></div>
+      {sh && right === it.length && <p className="fb ok">Chính xác cả 4 ý!</p>}
+      {sh && right < it.length && <p className="fb no">Đúng {right}/4 ý, xem lại các ý viền đỏ. <R s={'Gợi ý: ' + hint} /></p>}
+    </div>
+  );
+}
 const short = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
 
 export default function Advanced({ id }: { id: string }) {
@@ -28,7 +52,7 @@ export default function Advanced({ id }: { id: string }) {
     <div className="wrap pg adv">
       <span className="kicker">Lộ trình học</span>
       <h1>Các dạng nâng cao mức 8+</h1>
-      <p className="lead">Bảy dạng câu phân loại gặp nhiều nhất trong đề thi thử tốt nghiệp THPT 2025–2026 của các Sở và trường. Mỗi dạng chia hai phía: phía xanh là kiến thức cơ bản phải vững trước, phía cam là cách nhận dạng, hướng tư duy, các bước làm và ví dụ có ô nhập đáp số.</p>
+      <p className="lead">Bảy dạng câu phân loại gặp nhiều nhất trong đề thi thử tốt nghiệp THPT 2025–2026 của các Sở và trường. Mỗi dạng chia hai phía: phía xanh là kiến thức cơ bản phải vững trước, phía cam là cách nhận dạng, hướng tư duy, các bước làm và ví dụ làm ngay trên trang theo dạng đúng sai hoặc trả lời ngắn.</p>
       <PathTabs on="adv" />
       <nav className="adv-pick" aria-label="Chọn dạng">
         {ADV.map(a => (
@@ -77,8 +101,10 @@ export default function Advanced({ id }: { id: string }) {
 
           {A.ex.map((e, i) => (
             <article key={i} className="adv-ex">
-              <div className="adv-ex-h"><b>Ví dụ {i + 1}</b><a className="muted small" href={e.href} target="_blank" rel="noopener noreferrer">{e.src}</a></div>
-              <Ask q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} ans={e.ans} tol={e.tol} unit={e.unit} hint={<R s={'Gợi ý: ' + e.hint} />} />
+              <div className="adv-ex-h"><b>Ví dụ {i + 1}</b><span className="adv-kind">{e.tf ? 'Phần II · Đúng sai' : 'Phần III · Trả lời ngắn'}</span><a className="muted small" href={e.href} target="_blank" rel="noopener noreferrer">{e.src}</a></div>
+              {e.tf
+                ? <DungSai q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} it={e.tf} hint={e.hint} />
+                : <Ask q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} ans={e.ans!} tol={e.tol} unit={e.unit} hint={<R s={'Gợi ý: ' + e.hint} />} />}
               <Reveal q="Xem lời giải từng bước">
                 {e.solFig && <Fig n={e.solFig} />}
                 <ol>{e.sol.map((s, j) => <li key={j}><R s={s} /></li>)}</ol>

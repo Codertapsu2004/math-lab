@@ -164,6 +164,7 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .adv-ex{margin-top:18px;padding:14px 16px;border:2px solid var(--edge);border-radius:16px;background:color-mix(in oklab,var(--brand) 5%,var(--surface))}
 .adv-ex-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:4px}
 .adv-ex .ask{background:var(--surface)}
+.adv-kind{font-size:.75rem;font-weight:700;padding:2px 8px;border:1.5px solid var(--edge);border-radius:999px;white-space:nowrap}
 .adv-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
 .adv-f .katex-display{margin:4px 0}
 .adv-nav .btn-p{margin-left:auto}
