@@ -6,6 +6,7 @@ import { parse } from './Ask';
 import { useLesson } from './Sync';
 import { MindMap } from './MindMap';
 import { MAPS } from '../data/maps';
+import { useApply, ApplyStem } from './Apply';
 
 /** Khung bài theo mục lục: tự ghép đường dẫn, tên chương, bài trước và bài sau. */
 export function Page({ id, lead, min = 45, tap, parts, part }: { id: string; lead: string; min?: number; tap?: string; parts: Part[]; part?: string }) {
@@ -45,15 +46,18 @@ export function Summary({ items, prev, next }: { items: [string, React.ReactNode
 }
 
 /** Chọn Đúng hoặc Sai cho từng khẳng định, có lời giải thích sau khi kiểm tra. Văn bản viết công thức trong \( \). */
-export function Judge({ items }: { items: [string, boolean, string][] }) {
+export function Judge({ items: own }: { items: [string, boolean, string][] }) {
+  const ap = useApply();
+  const items = ap ? ap.items : own;
   const [a, setA] = useState<(boolean | null)[]>(items.map(() => null));
   const [done, setDone] = useState(false);
   const ok = items.filter(([, v], i) => a[i] === v).length;
   return (
     <div className="judge">
+      {ap && <ApplyStem s={ap.stem} />}
       {items.map(([s, v, why], i) => (
         <div key={i} className={'tf-row' + (done ? (a[i] === v ? ' ok' : ' no') : '')}>
-          <span><Rich s={s} />{done && <small className="jw"><b>{v ? 'Đúng.' : 'Sai.'}</b> <Rich s={why} /></small>}</span>
+          <span>{ap && <b className="ap-l">{'abcd'[i]})</b>} <Rich s={s} />{done && <small className="jw"><b>{v ? 'Đúng.' : 'Sai.'}</b> <Rich s={why} /></small>}</span>
           <span className="tf-b">{[true, false].map(b => <button key={String(b)} type="button" disabled={done} className={'tg' + (a[i] === b ? ' on' : '') + (done && v === b ? ' right' : '')} onClick={() => setA(a.map((x, k) => k === i ? b : x))}>{b ? 'Đúng' : 'Sai'}</button>)}</span>
         </div>
       ))}

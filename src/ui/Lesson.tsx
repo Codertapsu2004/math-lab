@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { withOpening } from './Open';
 import { withDerive } from './Derive';
+import { withApply } from './Apply';
+import { APPLY } from '../data/apply';
 import { DERIVE } from '../data/derive';
 import { LessonCtx, NotesBox, ProgressLine, useProgressSync } from './Sync';
 export type Part = { id: string; t: string; el: React.ReactNode };
@@ -24,7 +26,7 @@ function stopsOf(b: HTMLElement | null): number[] {
 /** Khung một bài dạng trình chiếu: thanh các phần, mỗi lần một phần, các ý trong phần hiện dần theo nút Tiếp. */
 export function LessonShell(p0: { crumbs: [string, string?][]; title: string; lead: React.ReactNode; chips: string[]; parts: Part[]; jump?: string }) {
   const lid0 = (/#\/bai\/(\d+-\d+)/.exec(location.hash) || [])[1];
-  const p = { ...p0, parts: withOpening(withDerive(p0.parts, lid0 ? DERIVE[lid0] : undefined), p0.title) };
+  const p = { ...p0, parts: withOpening(withApply(withDerive(p0.parts, lid0 ? DERIVE[lid0] : undefined), lid0 ? APPLY[lid0] : undefined), p0.title) };
   const N = p.parts.length;
   const startAt = Math.max(0, p.parts.findIndex(x => x.id === p.jump));
   // Mở từ Phòng thực hành: vào phần thao tác từ bước đầu, không hiện sẵn cả phần.
