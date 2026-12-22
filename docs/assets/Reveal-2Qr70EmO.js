@@ -1,0 +1,1 @@
+import{r,j as s}from"./index-Z5is2iZO.js";function c({q:t="Xem nhận xét",children:a}){const[e,n]=r.useState(!1);return s.jsxs("div",{className:"rv"+(e?" open":""),children:[s.jsx("button",{type:"button",className:"rv-b",onClick:()=>n(!e),"aria-expanded":e,children:e?"Ẩn":t}),e&&s.jsx("div",{className:"rv-c",children:a})]})}export{c as R};

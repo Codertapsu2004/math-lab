@@ -5,6 +5,7 @@ import { GRADES, READY, titleOf } from '../data/curriculum';
 import { PRE, NEXT } from '../data/prereq';
 import { useAuth } from '../store/auth';
 import { useLearn, STATE_NAME, type LState } from '../store/learn';
+import { PathTabs } from './GradeTabs';
 
 const short = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
 
@@ -33,7 +34,7 @@ export default function Path({ g: g0 }: { g: number }) {
       <span className="kicker">Lộ trình học</span>
       <h1>Bản đồ kiến thức Toán {g}</h1>
       <p className="lead">Mỗi ô là một bài, xếp theo chương của SGK Kết nối tri thức. Bấm một ô để xem bài nền cần học trước và bài học tiếp theo. {known ? 'Màu của ô dựa trên bài bạn đã học và kết quả làm bài thật.' : mode === 'guest' ? 'Đăng nhập để bản đồ tô màu theo việc học của chính bạn.' : ''}</p>
-      <div className="gtabs" role="tablist">{[10, 11, 12].map(x => <a key={x} role="tab" aria-selected={x === g} className={x === g ? 'on' : ''} href={`#/lo-trinh/${x}`}>Lớp {x}</a>)}</div>
+      <PathTabs on={g} />
       {known && <div className="row" style={{ margin: '14px 0' }}>{(['chua-hoc', 'dang-hoc', 'co-ban', 'can-on', 'vung'] as LState[]).map(s => <span key={s} className={'st st-' + s}>{STATE_NAME[s]}: {count(s)}</span>)}</div>}
       {mode === 'user' && L.st === 'err' && <p className="msg no">{L.msg}</p>}
       {mode === 'guest' && <p className="card note-box" style={{ margin: '14px 0' }}><a href="#/tai-khoan">Đăng nhập</a> để Math Lab ghi lại bài bạn đã học, tô màu bản đồ và gợi ý bài nên học tiếp.</p>}

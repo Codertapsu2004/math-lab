@@ -9,6 +9,7 @@ import './store/outbox';
 import './styles/hub.css';
 const Explore = lazy(() => import('./pages/Explore'));
 const Path = lazy(() => import('./pages/Path'));
+const Advanced = lazy(() => import('./pages/Advanced'));
 const Practice = lazy(() => import('./pages/Practice'));
 const Notebook = lazy(() => import('./pages/Notebook'));
 const Account = lazy(() => import('./pages/Account'));
@@ -28,7 +29,7 @@ const LESSONS = Object.fromEntries(Object.entries(LESSON_LOADERS).map(([k, f]) =
 
 const NAV: [string, string, Route['k'][]][] = [
   ['#/kham-pha', 'Khám phá', ['explore', 'life', 'lifeapp']],
-  ['#/lo-trinh', 'Lộ trình học', ['path', 'review', 'lesson']],
+  ['#/lo-trinh', 'Lộ trình học', ['path', 'review', 'lesson', 'adv']],
   ['#/thuc-hanh', 'Phòng thực hành', ['lab']],
   ['#/luyen-tap', 'Góc luyện tập', ['practice', 'exam', 'de']],
   ['#/so-tay', 'Sổ tay của tôi', ['notebook']],
@@ -83,6 +84,7 @@ export default function App() {
     case 'lab': page = <Labs g={r.g} />; break;
     case 'explore': case 'life': page = <Explore />; break;
     case 'path': case 'review': page = <Path g={(r as { g: number }).g} />; break;
+    case 'adv': page = <Advanced id={r.id} />; break;
     case 'practice': case 'exam': page = <Practice g={(r as { g: number }).g} />; break;
     case 'notebook': page = <Notebook tab={r.tab} />; break;
     case 'account': page = <Account sub={r.sub} />; break;
