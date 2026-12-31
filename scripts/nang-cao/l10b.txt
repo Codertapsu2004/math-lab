@@ -1,0 +1,233 @@
+=== bat-dang-thuc | 10 | hsg | Bất đẳng thức và giá trị lớn nhất, nhỏ nhất | Bất đẳng thức
+brief: Chọn điểm rơi, AM–GM ngược dấu, đưa về một biến.
+out: Sách giáo khoa chương trình 2018 không có bài riêng về bất đẳng thức AM–GM (Cauchy) và Cauchy–Schwarz (Bunyakovsky). Khi thi HSG được dùng, nên viết rõ tên bất đẳng thức và điều kiện dấu bằng.
+seen: HSG tỉnh Hà Nam lớp 10 (2022–2023) và lớp 11 (2023–2024), HSG tỉnh Quảng Nam lớp 11 (2023–2024), HSG Toán 10 THPT Quảng Trị 2026, HSG các trường chuyên Duyên hải và Đồng bằng Bắc Bộ lớp 10 (2023–2024), HSG tỉnh Cà Mau lớp 12 (2025–2026).
+lead: Câu này thường đứng cuối đề HSG tỉnh. Người mới học hay thử ghép AM–GM ngẫu nhiên. Người có kinh nghiệm làm ngược lại: đoán dấu bằng xảy ra ở đâu trước, rồi chọn cách ghép sao cho mọi dấu bằng cùng xảy ra ở đó.
+lessons: 10-16, 10-17
+f: AM–GM hai số :: a+b\ge 2\sqrt{ab}\quad (a,b\ge 0),\ \text{dấu bằng khi } a=b
+f: AM–GM ba số :: a+b+c\ge 3\sqrt[3]{abc}\quad (a,b,c\ge 0)
+f: Cauchy–Schwarz dạng cộng mẫu :: \dfrac{x^2}{a}+\dfrac{y^2}{b}\ge\dfrac{(x+y)^2}{a+b}\quad (a,b>0)
+f: Tổng bình phương :: a^2+b^2+c^2\ge ab+bc+ca
+know: Biến đổi tương đương đưa hiệu hai vế về tổng các bình phương.
+know: Khi chứng minh $P\ge k$, phải chỉ ra bộ số để $P=k$ thì $k$ mới là giá trị nhỏ nhất.
+sign: "Tìm giá trị nhỏ nhất của $P$" với vài số dương và một điều kiện ràng buộc.
+sign: Điều kiện là tổng cố định, tích cố định hoặc một hệ thức bậc hai đối xứng.
+think: Nếu biểu thức đối xứng, dấu bằng thường ở chỗ các biến bằng nhau. Nếu không đối xứng, thử vài bộ số đẹp để đoán.
+think: Tại điểm rơi đó, hai số hạng em định ghép AM–GM có bằng nhau không? Không bằng thì phải thêm hệ số.
+think: Biểu thức có quy về một ẩn $t=xy$ hay $t=x+y$ được không?
+step: Đoán điểm rơi (bộ giá trị làm dấu bằng xảy ra).
+step: Tách, thêm bớt để các số hạng ghép với nhau bằng nhau tại điểm rơi.
+step: Áp dụng bất đẳng thức, dùng điều kiện để khử biến.
+step: Kiểm tra dấu bằng xảy ra đồng thời ở mọi bước.
+trap: Ghép nhiều AM–GM mà các dấu bằng mâu thuẫn nhau: số tìm được không phải giá trị nhỏ nhất.
+trap: Dùng AM–GM với số chưa chắc không âm.
+trap: Cộng, nhân các bất đẳng thức ngược chiều.
+--- ex | HSG | Chọn điểm rơi
+q: Cho hai số dương $x$, $y$ thỏa mãn $x+y\ge 6$. Tìm giá trị nhỏ nhất của $P=5x+3y+\dfrac{12}{x}+\dfrac{16}{y}$.
+ans: 32 | 0.001 |
+hint: Muốn khử $\dfrac{12}{x}$ thì ghép nó với một phần $ax$ lấy từ $5x$. Lấy bao nhiêu?
+hint: Phần còn lại của $x$ và của $y$ phải có cùng hệ số thì mới dùng được $x+y\ge 6$.
+# Hình dung lời giải trước khi viết
+? Trong $P$ có $\dfrac{12}{x}$ nên cần một ít $x$ để ghép AM–GM. Phần $x$, $y$ còn dư phải gom lại thành $k(x+y)$ để dùng giả thiết. Ta chưa biết chia bao nhiêu, vậy đặt ẩn để tìm.
+Viết $5x=ax+kx$ và $3y=by+ky$, tức $a+k=5$, $b+k=3$.
+Dấu bằng của $ax+\dfrac{12}{x}$ xảy ra khi $x^2=\dfrac{12}{a}$; của $by+\dfrac{16}{y}$ khi $y^2=\dfrac{16}{b}$; và cần $x+y=6$.
+Thử số đẹp: $x=2$ cho $a=3$, $k=2$; khi đó $b=1$, $y=4$, và $x+y=6$. Khớp hết.
+# Viết lời giải
+$$ P=2(x+y)+\left(3x+\dfrac{12}{x}\right)+\left(y+\dfrac{16}{y}\right)
+Theo AM–GM: $3x+\dfrac{12}{x}\ge 2\sqrt{36}=12$ và $y+\dfrac{16}{y}\ge 2\sqrt{16}=8$. Theo giả thiết, $2(x+y)\ge 12$.
+Vậy $P\ge 12+12+8=32$.
+# Dấu bằng
+$3x=\dfrac{12}{x}$, $y=\dfrac{16}{y}$ và $x+y=6$ cùng xảy ra khi $x=2$, $y=4$.
+end: Giá trị nhỏ nhất của $P$ bằng 32, đạt được khi $x=2$, $y=4$.
+look: Nếu ghép thẳng $5x+\dfrac{12}{x}\ge 2\sqrt{60}$ và $3y+\dfrac{16}{y}\ge 2\sqrt{48}$ thì $P\ge 29,3\dots$, đúng nhưng vô dụng: dấu bằng cần $x\approx 1,55$ và $y\approx 2,31$, tổng chưa tới 4, trái giả thiết.
+look: Phần "hình dung" nên làm ngoài nháp. Bài thi chỉ cần trình bày từ bước tách biểu thức.
+--- ex | HSG | AM–GM ngược dấu
+q: Cho ba số dương $a$, $b$, $c$ thỏa mãn $a+b+c=6$. Chứng minh $\dfrac{a}{4+b^2}+\dfrac{b}{4+c^2}+\dfrac{c}{4+a^2}\ge\dfrac34$.
+hint: Dùng $4+b^2\ge 4b$ thẳng vào mẫu thì được $\dfrac{a}{4+b^2}\le\dfrac{a}{4b}$, ngược chiều cần chứng minh. Làm sao để dấu đổi lại?
+hint: Viết $\dfrac{a}{4+b^2}$ thành "$\dfrac a4$ trừ đi một phân số".
+# Thử và thấy vướng
+? Mẫu có $4+b^2$, phản xạ là $4+b^2\ge 4b$. Nhưng mẫu lớn hơn thì phân số nhỏ hơn, ta được chặn trên trong khi cần chặn dưới. Nếu phân số đó mang dấu trừ thì chiều sẽ đúng. Vậy hãy tạo ra dấu trừ.
+$$ \dfrac{a}{4+b^2}=\dfrac14\left(a-\dfrac{ab^2}{4+b^2}\right)
+Kiểm tra: $a-\dfrac{ab^2}{4+b^2}=\dfrac{4a}{4+b^2}$, đúng.
+# Bây giờ AM–GM đúng chiều
+Vì $4+b^2\ge 4b$ nên $\dfrac{ab^2}{4+b^2}\le\dfrac{ab^2}{4b}=\dfrac{ab}{4}$. Suy ra
+$$ \dfrac{a}{4+b^2}\ge\dfrac14\left(a-\dfrac{ab}{4}\right)
+Làm tương tự với hai phân số còn lại rồi cộng ba bất đẳng thức:
+$$ VT\ge\dfrac14\left(a+b+c-\dfrac{ab+bc+ca}{4}\right)
+# Dùng giả thiết
+? Còn $ab+bc+ca$ mang dấu trừ, nên cần chặn trên nó bằng $a+b+c$.
+Từ $a^2+b^2+c^2\ge ab+bc+ca$ suy ra $(a+b+c)^2\ge 3(ab+bc+ca)$, do đó $ab+bc+ca\le\dfrac{36}{3}=12$.
+Vậy $VT\ge\dfrac14(6-3)=\dfrac34$.
+# Dấu bằng
+Xảy ra khi $b=c=a=2$: mỗi phân số bằng $\dfrac28=\dfrac14$, tổng $\dfrac34$, đúng.
+end: Bất đẳng thức được chứng minh, dấu bằng khi $a=b=c=2$.
+look: Kĩ thuật này tên là AM–GM ngược dấu. Dấu hiệu để nhớ tới nó: mẫu là tổng của hằng số và bình phương, tử là một biến khác, và chặn trực tiếp cho chiều ngược.
+--- ex | HSG | Quy về một ẩn
+q: Cho hai số thực $x$, $y$ thỏa mãn $x^2+xy+y^2=3$. Gọi $M$ và $m$ là giá trị lớn nhất và nhỏ nhất của $P=x^2-xy+y^2$. Tính $M+m$.
+ans: 10 | 0.001 |
+hint: Giả thiết và $P$ chỉ khác nhau ở số hạng $xy$. Đặt $t=xy$.
+hint: $t$ không chạy tự do. Hãy dùng $(x+y)^2\ge 0$ và $(x-y)^2\ge 0$ để tìm miền của $t$.
+# Đưa P về một ẩn
+Đặt $t=xy$. Từ giả thiết $x^2+y^2=3-t$ nên $P=3-t-t=3-2t$.
+# Tìm miền của t
+? $P$ là hàm bậc nhất của $t$ nên lớn nhất, nhỏ nhất ở hai đầu miền của $t$. Cả bài dồn vào việc tìm đúng miền này.
+$(x+y)^2=x^2+y^2+2xy=3+t\ge 0\Rightarrow t\ge -3$.
+$(x-y)^2=x^2+y^2-2xy=3-3t\ge 0\Rightarrow t\le 1$.
+# Kiểm tra hai đầu mút đạt được
+$t=1$ khi $x=y$: $3x^2=3$, $x=y=1$, $P=1$.
+$t=-3$ khi $x=-y$: $x^2=3$, $x=\sqrt3$, $y=-\sqrt3$, $P=9$.
+end: $M=9$, $m=1$ nên $M+m=10$.
+look: Mẹo chung cho hai biến đối xứng: mọi thứ viết được qua $S=x+y$ và $T=xy$, với ràng buộc $S^2\ge 4T$. Ràng buộc này là điều hay bị quên nhất.
+
+=== he-thuc-luong | 10 | hsg | Hệ thức lượng và nhận dạng tam giác | Hệ thức lượng
+brief: Nhận dạng tam giác, bài đuổi bắt trên biển, trung tuyến và phân giác.
+seen: HSG tỉnh Hà Tĩnh lớp 10 năm 2026 (trung tuyến và phân giác), HSG tỉnh Hà Nam lớp 10 (2022–2023), HSG Toán 11 THPT Số 1 Lê Hồng Phong, Đắk Lắk (2025–2026), HSG thành phố Hà Nội lớp 12 bảng A (2026–2027), HSG Toán 10 cụm trường THPT Bắc Ninh 2026 (đạn pháo đón máy bay).
+lead: Có ba kiểu: từ một đẳng thức suy ra tam giác cân, vuông, đều; bài đo đạc và đuổi bắt; tam giác có đường trung tuyến, phân giác đặc biệt. Kĩ năng chung là đổi qua lại giữa cạnh và góc cho đến khi chỉ còn một loại.
+lessons: 10-5, 10-6
+f: Định lí côsin :: a^2=b^2+c^2-2bc\cos A
+f: Định lí sin :: \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R
+f: Diện tích :: S=\dfrac12bc\sin A=\dfrac{abc}{4R}=pr
+f: Trung tuyến :: m_a^2=\dfrac{2(b^2+c^2)-a^2}{4}
+f: Phân giác :: \dfrac{DB}{DC}=\dfrac{AB}{AC}
+know: Giá trị lượng giác của các góc bù nhau.
+know: Biến đổi biểu thức đồng bậc của ba cạnh.
+sign: Đẳng thức trộn cả cạnh và góc: đổi hết về cạnh, hoặc hết về góc.
+sign: "Gặp nhau sớm nhất", "đón đầu", "hai tàu": vẽ tam giác có cạnh là quãng đường theo $t$.
+think: Đổi về cạnh hay về góc thì gọn hơn? Có $a^3$, $b^3$, $c^3$ thì giữ cạnh; có $\sin2A$, $\cos A\cos B$ thì giữ góc.
+think: Hai điều kiện của đề, mỗi điều kiện cho biết một mẩu tin gì (một góc, một tỉ số)?
+step: Vẽ hình, ghi đủ số liệu lên hình.
+step: Đổi đẳng thức về cùng một loại đại lượng.
+step: Rút ra từng mẩu tin: một góc bằng bao nhiêu, hai cạnh có bằng nhau không.
+step: Ghép các mẩu tin lại và kết luận.
+trap: Từ $\sin 2A=\sin 2B$ chỉ kết luận $A=B$, quên $A+B=90^\circ$.
+trap: Rút gọn cho $a-b$ khi chưa xét $a=b$.
+trap: Bài đuổi bắt: dùng cùng một biến $t$ nhưng quên đổi phút ra giờ.
+--- ex | HSG | Từ hai đẳng thức suy ra tam giác đều
+q: Tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$ thỏa mãn $\dfrac{a^3+b^3-c^3}{a+b-c}=c^2$ và $\sin A\sin B=\dfrac34$. Chứng minh tam giác $ABC$ đều.
+hint: Điều kiện thứ nhất chỉ có cạnh. Nhân chéo rồi phân tích $a^3+b^3$, xem nó nói gì về góc $C$.
+hint: Khi đã biết góc $C$, đổi $\sin A$, $\sin B$ thành $\dfrac{a}{2R}$, $\dfrac{b}{2R}$.
+# Đọc điều kiện thứ nhất
+? Biểu thức chỉ có cạnh và đồng bậc, khả năng cao nó là định lí côsin trá hình. Ta khai triển để tìm $a^2+b^2-c^2$.
+$a^3+b^3-c^3=c^2(a+b-c)\iff a^3+b^3=c^2(a+b)$.
+Vì $a^3+b^3=(a+b)(a^2-ab+b^2)$ và $a+b>0$ nên $a^2-ab+b^2=c^2$.
+So với $c^2=a^2+b^2-2ab\cos C$ ta được $\cos C=\dfrac12$, tức $C=60^\circ$.
+# Đọc điều kiện thứ hai
+? Đã có một góc $60^\circ$, chỉ cần thêm $a=b$ là xong. Vậy đổi điều kiện còn lại về cạnh.
+$\sin A\sin B=\dfrac{a}{2R}\cdot\dfrac{b}{2R}=\dfrac34\iff ab=3R^2$.
+Mặt khác $c=2R\sin 60^\circ=R\sqrt3$ nên $c^2=3R^2$. Vậy $ab=c^2$.
+# Ghép hai mẩu tin
+Thay $c^2=ab$ vào $a^2-ab+b^2=c^2$: $a^2-2ab+b^2=0\iff a=b$.
+Tam giác cân có một góc $60^\circ$ là tam giác đều.
+end: Tam giác $ABC$ đều.
+look: Cách khác cho bước hai: $\sin A\sin B=\dfrac{\cos(A-B)-\cos(A+B)}{2}$, mà $A+B=120^\circ$ nên $\cos(A-B)=1$, tức $A=B$. Công thức này học ở lớp 11.
+--- ex | HSG | Đón đầu trên biển
+fig: nc-don-dau
+q: Ca nô tuần tra ở vị trí $A$ phát hiện một thuyền lạ ở $B$ cách mình 10 km. Thuyền chạy thẳng đều với tốc độ 15 km/h theo hướng tạo với tia $BA$ một góc $120^\circ$. Ca nô chạy thẳng đều 35 km/h và chọn hướng để gặp thuyền sớm nhất. Hỏi sau bao nhiêu phút hai bên gặp nhau?
+ans: 24 | 0.05 | phút
+hint: Gọi $t$ giờ là thời gian đến lúc gặp tại $C$. Hai cạnh $AC$, $BC$ dài bao nhiêu theo $t$?
+hint: Tam giác $ABC$ biết góc $B$, viết định lí côsin cho cạnh $AC$.
+# Biến chuyển động thành tam giác
+? Hai bên xuất phát cùng lúc, chạy thẳng đều và gặp nhau tại $C$, nên quãng đường của mỗi bên là một cạnh. Thời gian chung $t$ là ẩn duy nhất.
+Gọi $t$ (giờ) là thời gian đến khi gặp. $AB=10$, $BC=15t$, $AC=35t$, $\widehat{ABC}=120^\circ$.
+# Viết định lí côsin
+$$ (35t)^2=10^2+(15t)^2-2\cdot 10\cdot 15t\cdot\cos120^\circ
+Vì $\cos120^\circ=-\dfrac12$: $1225t^2=100+225t^2+150t\iff 20t^2-3t-2=0$.
+# Giải và chọn nghiệm
+$\Delta=9+160=169$, $t=\dfrac{3+13}{40}=0,4$ (nghiệm còn lại âm, loại). Vậy $t=0,4$ giờ $=24$ phút.
+end: Hai bên gặp nhau sau 24 phút.
+look: Tam giác này có ba cạnh 10; 6; 14, tỉ lệ $5:3:7$. Muốn biết ca nô phải lái lệch bao nhiêu so với hướng $AB$, dùng định lí sin: $\sin A=\dfrac{6\sin120^\circ}{14}\approx 0,371$, $A\approx 21,8^\circ$.
+--- ex | HSG | Phân giác vuông góc với trung tuyến
+fig: nc-phan-giac-tt
+q: Tam giác $ABC$ có đường phân giác trong $AD$ vuông góc với đường trung tuyến $BM$, và $AD=BM=8$. Tính $BC^2$.
+ans: 180 | 0.01 |
+hint: Trong tam giác $ABM$, đường phân giác góc $A$ cũng là đường cao. Tam giác đó có gì đặc biệt?
+hint: Gọi $H$ là giao điểm của $AD$ và $BM$. Hãy tìm tỉ số $\dfrac{AH}{AD}$ bằng cách so sánh diện tích.
+# Khai thác quan hệ vuông góc
+Gọi $H=AD\cap BM$. Trong tam giác $ABM$, $AH$ vừa là phân giác vừa là đường cao nên tam giác cân tại $A$: $AB=AM$.
+Suy ra $AC=2AM=2AB$, và $H$ là trung điểm $BM$: $BH=4$.
+# Tìm H chia AD theo tỉ số nào
+? Biết $BH=4$ rồi, nếu biết thêm $AH$ hoặc $HD$ thì Pythagore cho hết các cạnh. $AD=8$ đã biết, vậy cần tỉ số $AH:HD$.
+Đặt $S=S_{ABC}$. Vì $\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac12$ nên $S_{ABD}=\dfrac13S$. Vì $M$ là trung điểm $AC$ nên $S_{ABM}=\dfrac12S$, và $S_{ABH}=\dfrac12S_{ABM}=\dfrac14S$.
+Hai tam giác $ABH$, $ABD$ chung đường cao kẻ từ $B$ nên
+$$ \dfrac{AH}{AD}=\dfrac{S_{ABH}}{S_{ABD}}=\dfrac{1/4}{1/3}=\dfrac34
+Vậy $AH=6$, $HD=2$.
+# Tính BC
+Tam giác $BHD$ vuông tại $H$: $BD^2=4^2+2^2=20$. Vì $DC=2BD$ nên $BC=3BD$ và $BC^2=9\cdot 20=180$.
+end: $BC^2=180$, tức $BC=6\sqrt5$.
+look: So sánh diện tích là cách rất mạnh để tìm tỉ số trên một đường thẳng mà không cần dựng thêm hình. Hai cạnh kia cũng tính được: $AB=\sqrt{6^2+4^2}=2\sqrt{13}$, $AC=4\sqrt{13}$.
+
+=== vecto | 10 | hsg | Vectơ: thẳng hàng, vuông góc, cực trị | Vectơ nâng cao
+brief: Chứng minh thẳng hàng, vuông góc, tìm giá trị nhỏ nhất bằng tâm tỉ cự.
+seen: HSG tỉnh Hà Nam lớp 10 (2022–2023), HSG Toán 10 THPT Quảng Trị 2026, HSG cụm Yên Dũng – Bắc Giang lớp 10 (2022–2023), đề khảo sát HSG Toán 10 trên VietJack (tập hợp điểm).
+lead: Vectơ biến một câu hỏi hình học thành phép tính. Bí quyết là chọn hai vectơ làm cơ sở, viết mọi vectơ khác theo hai vectơ đó, rồi so sánh hệ số.
+lessons: 10-8, 10-9, 10-10, 10-11
+f: Thẳng hàng :: A,B,C\ \text{thẳng hàng}\iff \overrightarrow{AB}=k\overrightarrow{AC}
+f: Hai vectơ cùng phương :: x\vec a+y\vec b\ \parallel\ x'\vec a+y'\vec b\iff xy'-x'y=0
+f: Vuông góc :: AB\perp CD\iff\overrightarrow{AB}\cdot\overrightarrow{CD}=0
+f: Tâm tỉ cự :: \alpha\overrightarrow{IA}+\beta\overrightarrow{IB}+\gamma\overrightarrow{IC}=\vec0
+know: Quy tắc ba điểm, quy tắc trung điểm, trọng tâm.
+know: Tích vô hướng tính theo độ dài và góc: $\vec a\cdot\vec b=|\vec a||\vec b|\cos(\vec a,\vec b)$.
+sign: Đề có tỉ số trên cạnh và hỏi "tìm $k$ để ba điểm thẳng hàng".
+sign: Đề hỏi giá trị nhỏ nhất của $\alpha MA^2+\beta MB^2+\gamma MC^2$ hoặc $|\alpha\overrightarrow{MA}+\beta\overrightarrow{MB}+\dots|$.
+think: Hai vectơ nào không cùng phương và đã biết nhiều nhất về chúng? Lấy chúng làm cơ sở.
+think: Với bài cực trị có điểm $M$ di động, có điểm cố định $I$ nào "gom" được các vectơ không?
+step: Chọn cơ sở (thường là hai cạnh chung một đỉnh).
+step: Biểu diễn các vectơ cần dùng theo cơ sở.
+step: Thẳng hàng thì so tỉ lệ hệ số; vuông góc thì tính tích vô hướng; cực trị thì chèn điểm $I$.
+step: Diễn giải kết quả trở lại hình.
+trap: Sai chiều: $\overrightarrow{BM}=2\overrightarrow{MC}$ khác $\overrightarrow{BM}=2\overrightarrow{CM}$.
+trap: Tính tích vô hướng của hai vectơ không chung gốc mà lấy góc trên hình.
+--- ex | HSG | Tìm giao điểm bằng điều kiện thẳng hàng
+fig: nc-vecto-giao
+q: Cho tam giác $ABC$, $M$ là trung điểm $BC$, điểm $N$ trên cạnh $AC$ sao cho $AN=2NC$. Đường thẳng $MN$ cắt đường thẳng $AB$ tại $P$. Tính tỉ số $\dfrac{AP}{AB}$.
+ans: 2 | 0.001 |
+hint: Chọn cơ sở $\overrightarrow{AB}$, $\overrightarrow{AC}$. Điểm $P$ nằm trên $AB$ nên $\overrightarrow{AP}=t\,\overrightarrow{AB}$.
+hint: Viết $\overrightarrow{NM}$ và $\overrightarrow{NP}$ rồi cho hai vectơ cùng phương.
+# Chọn cơ sở
+? Mọi điểm trong bài đều nằm trên hai cạnh xuất phát từ $A$ hoặc trên $BC$, nên $\vec b=\overrightarrow{AB}$, $\vec c=\overrightarrow{AC}$ là cơ sở tự nhiên.
+$\overrightarrow{AM}=\dfrac12\vec b+\dfrac12\vec c$, $\overrightarrow{AN}=\dfrac23\vec c$, $\overrightarrow{AP}=t\,\vec b$ với $t$ là số phải tìm.
+# Viết hai vectơ chung gốc N
+$\overrightarrow{NM}=\overrightarrow{AM}-\overrightarrow{AN}=\dfrac12\vec b-\dfrac16\vec c$.
+$\overrightarrow{NP}=\overrightarrow{AP}-\overrightarrow{AN}=t\,\vec b-\dfrac23\vec c$.
+# Dùng điều kiện thẳng hàng
+$N$, $M$, $P$ thẳng hàng khi hai vectơ trên cùng phương, tức các hệ số tỉ lệ:
+$$ \dfrac{t}{1/2}=\dfrac{-2/3}{-1/6}=4\iff t=2
+end: $\overrightarrow{AP}=2\overrightarrow{AB}$, tức $\dfrac{AP}{AB}=2$ và $B$ là trung điểm của $AP$.
+look: Kết quả này là định lí Menelaus: $\dfrac{PA}{PB}\cdot\dfrac{MB}{MC}\cdot\dfrac{NC}{NA}=1$ cho $\dfrac{PA}{PB}\cdot 1\cdot\dfrac12=1$, tức $PA=2PB$. Vectơ có lợi thế là không phải nhớ định lí, và biết luôn $P$ nằm phía nào.
+--- ex | HSG | Giá trị nhỏ nhất nhờ tâm tỉ cự
+q: Tam giác đều $ABC$ có cạnh bằng 6, điểm $M$ thay đổi trong mặt phẳng. Tìm giá trị nhỏ nhất của $T=MA^2+2MB^2+3MC^2$.
+ans: 66 | 0.01 |
+hint: Tìm điểm $I$ sao cho $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}=\vec0$.
+hint: Viết $MA^2=\left(\overrightarrow{MI}+\overrightarrow{IA}\right)^2$ và cộng lại, phần chứa tích vô hướng sẽ triệt tiêu.
+# Vì sao cần một điểm I cố định
+? $M$ thay đổi làm cả ba khoảng cách thay đổi. Nếu viết được $T=6MI^2+$ hằng số với $I$ cố định thì bài toán xong ngay: $M$ trùng $I$ là nhỏ nhất.
+Gọi $I$ là điểm thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}=\vec0$. Điểm này tồn tại và duy nhất, vì đẳng thức tương đương $6\overrightarrow{AI}=2\overrightarrow{AB}+3\overrightarrow{AC}$.
+# Khai triển T
+$MA^2=\left(\overrightarrow{MI}+\overrightarrow{IA}\right)^2=MI^2+2\overrightarrow{MI}\cdot\overrightarrow{IA}+IA^2$, tương tự cho $MB^2$, $MC^2$. Cộng với các hệ số 1, 2, 3:
+$$ T=6MI^2+2\overrightarrow{MI}\cdot\left(\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}\right)+IA^2+2IB^2+3IC^2
+Ngoặc bằng $\vec0$ nên $T=6MI^2+IA^2+2IB^2+3IC^2\ge IA^2+2IB^2+3IC^2$.
+# Tính phần hằng số
+Ta có $\overrightarrow{AB}\cdot\overrightarrow{AC}=6\cdot6\cdot\cos60^\circ=18$, và tương tự tại các đỉnh khác.
+$\overrightarrow{AI}=\dfrac13\overrightarrow{AB}+\dfrac12\overrightarrow{AC}$ nên $IA^2=\dfrac{36}{9}+\dfrac{36}{4}+2\cdot\dfrac13\cdot\dfrac12\cdot18=4+9+6=19$.
+$\overrightarrow{BI}=\dfrac16\overrightarrow{BA}+\dfrac12\overrightarrow{BC}$ nên $IB^2=1+9+2\cdot\dfrac16\cdot\dfrac12\cdot18=13$.
+$\overrightarrow{CI}=\dfrac16\overrightarrow{CA}+\dfrac13\overrightarrow{CB}$ nên $IC^2=1+4+2\cdot\dfrac16\cdot\dfrac13\cdot18=7$.
+Vậy hằng số bằng $19+2\cdot13+3\cdot7=66$.
+end: $T$ nhỏ nhất bằng 66, đạt được khi $M$ trùng $I$.
+look: Khi tổng hệ số khác 0, điểm $I$ luôn tồn tại. Tổng hệ số âm thì $T$ có giá trị lớn nhất thay vì nhỏ nhất. Đây cũng là chìa khóa của dạng "cực trị trong Oxyz" ở lớp 12.
+--- ex | HSG | Chứng minh vuông góc
+fig: nc-vecto-vuong
+q: Cho tam giác $ABC$ cân tại $A$, $H$ là trung điểm $BC$, $D$ là hình chiếu của $H$ trên $AC$, $M$ là trung điểm $HD$. Chứng minh $AM\perp BD$.
+hint: Cần chứng minh $\overrightarrow{AM}\cdot\overrightarrow{BD}=0$. Hãy tách mỗi vectơ qua điểm $H$, nơi có nhiều góc vuông.
+hint: $2\overrightarrow{AM}=\overrightarrow{AH}+\overrightarrow{AD}$ và $\overrightarrow{BD}=\overrightarrow{BH}+\overrightarrow{HD}$.
+# Liệt kê những thứ đang vuông góc
+? Tích vô hướng bằng 0 là thứ ta muốn xuất hiện nhiều nhất, nên tách vectơ theo những đường đã vuông góc: $AH\perp BC$ (tam giác cân) và $HD\perp AC$.
+# Tách và nhân
+$$ 2\overrightarrow{AM}\cdot\overrightarrow{BD}=\left(\overrightarrow{AH}+\overrightarrow{AD}\right)\cdot\left(\overrightarrow{BH}+\overrightarrow{HD}\right)
+$\overrightarrow{AH}\cdot\overrightarrow{BH}=0$ và $\overrightarrow{AD}\cdot\overrightarrow{HD}=0$, nên còn lại
+$$ 2\overrightarrow{AM}\cdot\overrightarrow{BD}=\overrightarrow{AH}\cdot\overrightarrow{HD}+\overrightarrow{AD}\cdot\overrightarrow{BH}
+# Xử lí số hạng còn lại
+? Hai số hạng còn lại chưa cùng dạng. Thay $\overrightarrow{BH}=\overrightarrow{HC}$ và $\overrightarrow{AD}=\overrightarrow{AH}+\overrightarrow{HD}$ để gom về $\overrightarrow{HD}$.
+$\overrightarrow{AD}\cdot\overrightarrow{BH}=\left(\overrightarrow{AH}+\overrightarrow{HD}\right)\cdot\overrightarrow{HC}=\overrightarrow{HD}\cdot\overrightarrow{HC}$ (vì $AH\perp HC$).
+Vậy $2\overrightarrow{AM}\cdot\overrightarrow{BD}=\overrightarrow{HD}\cdot\left(\overrightarrow{AH}+\overrightarrow{HC}\right)=\overrightarrow{HD}\cdot\overrightarrow{AC}=0$.
+end: $AM\perp BD$.
+look: Cách tọa độ: đặt $H(0;0)$, $C(c;0)$, $A(0;a)$ rồi tính $D$. Cách đó chắc chắn ra nhưng dài hơn. Trong phòng thi, nếu tách vectơ hai lần chưa thấy triệt tiêu, hãy chuyển ngay sang tọa độ.

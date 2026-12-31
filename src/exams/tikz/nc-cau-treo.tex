@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=0.125cm,y=0.17cm]
+\fill[gray!15] (-34,-0.9) rectangle (34,0);
+\draw[thick] (-34,0)--(34,0);
+\foreach \x in {-25,-20,...,25}{\draw[blue!70!black] (\x,0)--(\x,{2+\x*\x/60});}
+\draw[very thick] plot[domain=-30:30,samples=80] (\x,{2+\x*\x/60});
+\draw[line width=2.4pt] (-30,0)--(-30,18) (30,0)--(30,18);
+\draw[<->] (-32.4,0)--(-32.4,17) node[midway,left]{17 m};
+\draw[<->] (10,-2)--(15,-2) node[midway,below]{5 m};
+\draw[dashed] (10,0)--(10,-2.3) (15,0)--(15,-2.3);
+\draw[<->] (-30,-5.6)--(30,-5.6) node[midway,below]{60 m};
+\draw[dashed] (-30,0)--(-30,-6) (30,0)--(30,-6);
+\draw[->] (-2.6,6.4)--(-0.3,1.2) node[pos=0,above]{2 m};
+\end{tikzpicture}

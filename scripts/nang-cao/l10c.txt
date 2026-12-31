@@ -1,0 +1,336 @@
+=== oxy | 10 | hsg | Hình học tọa độ Oxy: tìm đỉnh, dây cung, tính chất ẩn | Tọa độ Oxy
+brief: Tìm đỉnh nhờ phân giác, dây cung có diện tích lớn nhất, tính chất ẩn của hình vuông.
+seen: HSG tỉnh Hà Nam lớp 10 (2022–2023, hình thang vuông), HSG Toán 10 THPT Quảng Trị 2026 (phân giác trong), HSG tỉnh Thái Nguyên lớp 11 (2025–2026, tiếp tuyến), HSG cụm Yên Dũng – Bắc Giang lớp 10 (2022–2023, dây cung).
+lead: Đề HSG không cho đủ dữ kiện để cứ đặt ẩn rồi giải hệ. Phải tìm ra một tính chất hình học ẩn trong hình (đối xứng qua phân giác, hai đường vuông góc, độ dài bằng cạnh hình vuông) rồi mới dùng tọa độ.
+lessons: 10-10, 10-19, 10-20, 10-21
+f: Khoảng cách điểm – đường thẳng :: d(M,\Delta)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}
+f: Dây cung :: AB=2\sqrt{R^2-d^2}
+f: Diện tích tam giác IAB :: S=\dfrac12R^2\sin\widehat{AIB}=d\sqrt{R^2-d^2}
+f: Hai điểm khác phía của đường thẳng :: (ax_1+by_1+c)(ax_2+by_2+c)<0
+know: Viết phương trình đường thẳng, đường tròn; tìm hình chiếu và điểm đối xứng.
+know: Tính chất hình vuông, hình chữ nhật, đường tròn ở lớp 8, 9.
+sign: Cho phương trình đường phân giác trong: lấy điểm đối xứng của đỉnh còn lại qua phân giác.
+sign: Cho hình vuông, hình chữ nhật cùng trung điểm các cạnh: nghi ngờ có hai đường vuông góc.
+sign: "Đường thẳng qua $M$ cắt đường tròn tại $A$, $B$ sao cho diện tích lớn nhất": xét khoảng cách từ tâm.
+think: Vẽ hình thật chính xác. Có góc nào trông như góc vuông, có đoạn nào trông bằng nhau không?
+think: Điểm cần tìm nằm trên đường nào đã biết? Còn thiếu một điều kiện nữa là gì?
+step: Vẽ hình đúng tỉ lệ, đoán tính chất ẩn.
+step: Chứng minh tính chất bằng hình học phẳng hoặc tọa độ hóa riêng.
+step: Dùng tính chất để lập phương trình tìm tọa độ.
+step: Loại nghiệm bằng vị trí (cùng phía, khác phía, dấu tọa độ).
+trap: Nhầm phân giác trong với phân giác ngoài: phải kiểm tra hai đỉnh còn lại nằm khác phía với phân giác trong.
+trap: Dùng tính chất đoán từ hình mà không chứng minh.
+trap: Lấy cả hai nghiệm trong khi đề đã cho điều kiện để loại một.
+--- ex | HSG | Hai đường phân giác và một đỉnh
+solFig: nc-phan-giac-oxy
+q: Trong mặt phẳng $Oxy$, tam giác $ABC$ có $A(5;\ 1)$, đường phân giác trong của góc $B$ là $d_1: x-y=0$, đường phân giác trong của góc $C$ là $d_2: y=4$. Tìm tọa độ $B$, $C$ rồi tính tổng hai hoành độ.
+ans: 8 | 0.001 |
+ask: $x_B+x_C=$
+hint: Lấy điểm $A_1$ đối xứng với $A$ qua phân giác góc $B$. Điểm $A_1$ nằm trên đường nào của tam giác?
+hint: Làm tương tự với phân giác góc $C$, em được hai điểm của cùng một cạnh.
+# Tính chất cần dùng
+? Phân giác là trục đối xứng của góc. Gập giấy theo phân giác góc $B$ thì tia $BA$ chồng lên tia $BC$, nên $A$ rơi đúng vào đường thẳng $BC$. Ta biết $A$, vậy ta tìm được điểm rơi.
+Gọi $A_1$, $A_2$ là điểm đối xứng của $A$ qua $d_1$, $d_2$. Cả hai đều thuộc đường thẳng $BC$.
+# Tìm hai điểm trên BC
+Đối xứng qua $y=x$ là đổi chỗ hai tọa độ: $A_1(1;\ 5)$.
+Đối xứng qua $y=4$ giữ hoành độ, tung độ thành $2\cdot4-1=7$: $A_2(5;\ 7)$.
+Đường thẳng $BC$ qua $A_1$, $A_2$: $y-5=\dfrac12(x-1)\iff x-2y+9=0$.
+# Tìm B và C
+$B=BC\cap d_1$: $x-2x+9=0\Rightarrow B(9;\ 9)$.
+$C=BC\cap d_2$: $x-8+9=0\Rightarrow C(-1;\ 4)$.
+# Kiểm tra đúng là phân giác trong
+Với $d_1$: $x-y$ tại $A$ là $4>0$, tại $C$ là $-5<0$, hai điểm khác phía. Với $d_2$: $A$ có tung độ $1<4$, $B$ có tung độ $9>4$, khác phía. Vậy cả hai là phân giác trong.
+end: $B(9;\ 9)$, $C(-1;\ 4)$, tổng hai hoành độ bằng 8.
+look: Bước kiểm tra khác phía không phải cho đẹp. Nếu hai đỉnh nằm cùng phía, đường đã cho là phân giác ngoài và đề không có tam giác thỏa mãn.
+--- ex | HSG | Diện tích lớn nhất, một cái bẫy quen thuộc
+q: Cho đường tròn $(C): (x-1)^2+(y-2)^2=16$ có tâm $I$ và điểm $M(2;\ 4)$. Đường thẳng $\Delta$ thay đổi qua $M$ cắt $(C)$ tại $A$, $B$. Tìm giá trị lớn nhất của diện tích tam giác $IAB$ (làm tròn đến hàng phần trăm).
+ans: 7.42 | 0.006 |
+hint: $S=\dfrac12R^2\sin\widehat{AIB}\le 8$. Dấu bằng cần góc $AIB$ vuông. Khi đó khoảng cách từ $I$ đến $\Delta$ phải bằng bao nhiêu?
+hint: Khoảng cách từ $I$ đến một đường thẳng đi qua $M$ không vượt quá $IM$. Tính $IM$.
+# Cách nghĩ đầu tiên và chỗ hỏng
+? Công thức $S=\dfrac12\cdot16\cdot\sin\widehat{AIB}$ gợi ý ngay: lớn nhất bằng 8 khi góc $AIB=90^\circ$. Trước khi viết đáp số, phải hỏi có đường thẳng nào qua $M$ làm được điều đó không.
+Khi $\widehat{AIB}=90^\circ$, khoảng cách từ $I$ đến $\Delta$ là $\dfrac{R}{\sqrt2}=2\sqrt2\approx 2,83$.
+Nhưng $I(1;\ 2)$, $M(2;\ 4)$ nên $IM=\sqrt5\approx 2,24$. Mọi đường thẳng qua $M$ có $d(I,\Delta)\le IM<2\sqrt2$. Vậy diện tích 8 không đạt được.
+# Viết diện tích theo khoảng cách
+Đặt $d=d(I,\Delta)$ với $0<d\le\sqrt5$. Ta có $S=d\sqrt{16-d^2}$, hay $S^2=d^2(16-d^2)$.
+Đặt $u=d^2\in(0;\ 5]$: $S^2=16u-u^2=64-(u-8)^2$.
+# Tìm giá trị lớn nhất trên miền đúng
+? Đỉnh của tam thức ở $u=8$, nằm ngoài miền $(0;5]$. Trên miền này hàm đồng biến, nên lớn nhất ở đầu mút phải.
+$S^2\le 64-(5-8)^2=55$, dấu bằng khi $u=5$, tức $\Delta\perp IM$.
+Vậy $S$ lớn nhất bằng $\sqrt{55}\approx 7,42$, khi $\Delta$ là đường thẳng qua $M$ và vuông góc với $IM$: $x+2y-10=0$.
+end: Diện tích lớn nhất bằng $\sqrt{55}\approx 7,42$.
+look: Nếu $M$ ở xa tâm hơn ($IM\ge 2\sqrt2$) thì giá trị 8 đạt được và có thể có hai đường thẳng. Người ra đề chỉ cần đổi tọa độ $M$ là đổi cả đáp số, nên phải so sánh $IM$ với $\dfrac{R}{\sqrt2}$ trước.
+--- ex | HSG | Tính chất ẩn trong hình vuông
+fig: nc-hinh-vuong
+solFig: nc-hinh-vuong-giai
+q: Trong mặt phẳng $Oxy$, hình vuông $ABCD$ có $D(-1;\ -1)$, $M$ là trung điểm cạnh $AB$, đường thẳng $CM$ có phương trình $2x+y-5=0$, điểm $C$ có tung độ âm. Tìm tọa độ $B$ rồi tính $x_B+y_B$.
+ans: 6 | 0.001 |
+ask: $x_B+y_B=$
+hint: Gọi $N$ là trung điểm $BC$. Trên hình vẽ chính xác, $CM$ và $DN$ trông như thế nào với nhau?
+hint: Khi có $CM\perp DN$, khoảng cách từ $D$ đến $CM$ cho biết cạnh hình vuông.
+# Tìm tính chất ẩn
+? Biết $D$ và đường $CM$ thì tính được khoảng cách từ $D$ đến $CM$. Muốn số đó có ích, cần nối nó với cạnh hình vuông. Vẽ thêm trung điểm $N$ của $BC$, ta thấy $DN$ vuông góc với $CM$.
+Chứng minh: tam giác vuông $BCM$ và $CDN$ bằng nhau (hai cạnh góc vuông tương ứng bằng $s$ và $\dfrac s2$, $s$ là cạnh hình vuông), nên $\widehat{BCM}=\widehat{CDN}$. Mà $\widehat{CDN}+\widehat{CND}=90^\circ$, suy ra $\widehat{BCM}+\widehat{CND}=90^\circ$, tức $CM\perp DN$.
+# Tính cạnh hình vuông
+Gọi $H=CM\cap DN$. Tam giác $CDN$ vuông tại $C$, đường cao $CH$:
+$DH=DC\cos\widehat{CDN}=s\cdot\dfrac{s}{DN}=s\cdot\dfrac{2}{\sqrt5}$, vì $DN=\dfrac{s\sqrt5}{2}$.
+$DH=d(D,CM)=\dfrac{|-2-1-5|}{\sqrt5}=\dfrac{8}{\sqrt5}$. Vậy $s=4$.
+# Tìm C
+$C(x;\ 5-2x)$ và $DC=4$: $(x+1)^2+(6-2x)^2=16\iff 5x^2-22x+21=0\iff x=3$ hoặc $x=\dfrac75$.
+Hai điểm: $(3;\ -1)$ và $\left(\dfrac75;\ \dfrac{11}{5}\right)$. Tung độ âm nên $C(3;\ -1)$.
+# Tìm B
+$CB\perp CD$, $CB=4$ và $CD$ nằm ngang nên $B(3;\ 3)$ hoặc $B(3;\ -5)$.
+Với $B(3;\ 3)$: $A(-1;\ 3)$, $M(1;\ 3)$, thay vào $CM$: $2+3-5=0$, đúng.
+Với $B(3;\ -5)$: $A(-1;\ -5)$, $M(1;\ -5)$: $2-5-5\ne0$, loại.
+end: $B(3;\ 3)$, tổng tọa độ bằng 6.
+look: Hình vuông có trung điểm cạnh chứa rất nhiều góc vuông ẩn như $CM\perp DN$. Nếu không nhớ, hãy tọa độ hóa riêng ra nháp: $D(0;0)$, $C(2;0)$, $B(2;2)$, $A(0;2)$, tính vài tích vô hướng là lộ ra ngay.
+
+=== nhi-thuc | 10 | hsg | Nhị thức Newton: hệ số và tổng tổ hợp | Nhị thức Newton
+brief: Hệ số trong khai triển phức tạp, tổng có chứa $C_n^k$.
+out: Sách giáo khoa chính chỉ khai triển $(a+b)^4$ và $(a+b)^5$. Khai triển bậc $n$ nằm trong Chuyên đề học tập Toán 10, đề HSG dùng thường xuyên.
+seen: HSG tỉnh Gia Lai lớp 12 (2025–2026, hệ số trong lũy thừa của tam thức), HSG THPT cấp tỉnh Khánh Hòa (2025–2026, chứng minh tổng tổ hợp), HSG THPT tỉnh Quảng Ninh (2026–2027).
+lead: Hai câu hỏi quen: tìm hệ số của một lũy thừa trong khai triển phức tạp, và tính tổng có chứa $C_n^k$ nhân với $k$ hoặc chia cho $k+1$.
+lessons: 10-24, 10-25
+f: Khai triển :: (a+b)^n=\sum_{k=0}^{n}C_n^k\,a^{n-k}b^k
+f: Tổng các hệ số :: C_n^0+C_n^1+\dots+C_n^n=2^n
+f: Đưa k vào trong :: k\,C_n^k=n\,C_{n-1}^{k-1}
+f: Đưa k + 1 vào trong :: \dfrac{1}{k+1}C_n^k=\dfrac{1}{n+1}C_{n+1}^{k+1}
+know: Công thức $C_n^k=\dfrac{n!}{k!(n-k)!}$ và biến đổi giai thừa.
+sign: "Hệ số của $x^k$ trong khai triển $(a+bx+cx^2)^n$".
+sign: Tổng có dạng $\sum kC_n^k$, $\sum\dfrac{C_n^k}{k+1}$.
+think: Số hạng tổng quát là gì? Lũy thừa của $x$ trong đó bằng bao nhiêu?
+think: Trong tổng tổ hợp, thừa số $k$ hay $\dfrac1{k+1}$ đang cản trở. Có đẩy được nó vào trong $C_n^k$ không?
+step: Viết số hạng tổng quát.
+step: Cho lũy thừa của $x$ bằng số cần tìm, liệt kê mọi trường hợp của chỉ số.
+step: Với tổng: biến đổi từng số hạng để chỉ số chạy không còn đứng ngoài, rồi dùng tổng $2^n$.
+trap: Quên dấu âm khi khai triển $(2-x)^k$.
+trap: Bỏ sót trường hợp khi lũy thừa của $x$ sinh ra từ hai chỗ.
+trap: Đổi chỉ số xong quên trừ số hạng đầu bị thiếu.
+--- ex | HSG | Hệ số trong lũy thừa của tam thức
+q: Tìm hệ số của $x^4$ trong khai triển $(1+2x-x^2)^6$.
+ans: 15 | 0.001 |
+hint: Gom thành $\left[1+x(2-x)\right]^6$ rồi khai triển nhị thức một lần.
+hint: Số hạng thứ $k$ là $C_6^k\,x^k(2-x)^k$. Lũy thừa thấp nhất là $x^k$, cao nhất là $x^{2k}$. Những $k$ nào sinh ra $x^4$?
+# Biến tam thức thành nhị thức
+? Công thức nhị thức chỉ có hai số hạng. Tam thức có ba, nên ta gom hai số hạng chứa $x$ thành một cục.
+$$ (1+2x-x^2)^6=\sum_{k=0}^{6}C_6^k\,x^k(2-x)^k
+# Tìm các k sinh ra x⁴
+$x^k(2-x)^k$ chứa các lũy thừa từ $x^k$ đến $x^{2k}$. Để có $x^4$ cần $k\le4\le2k$, tức $k=2;\ 3;\ 4$.
+# Tính từng phần
+$k=2$: cần $x^2$ trong $(2-x)^2$, hệ số $1$. Đóng góp $C_6^2\cdot1=15$.
+$k=3$: cần $x^1$ trong $(2-x)^3$, hệ số $3\cdot2^2\cdot(-1)=-12$. Đóng góp $C_6^3\cdot(-12)=-240$.
+$k=4$: cần $x^0$ trong $(2-x)^4$, hệ số $16$. Đóng góp $C_6^4\cdot16=240$.
+# Cộng lại
+$15-240+240=15$.
+end: Hệ số của $x^4$ bằng 15.
+look: Bất đẳng thức $k\le4\le2k$ giúp em chắc chắn không sót trường hợp. Hãy luôn viết khoảng lũy thừa của mỗi số hạng trước khi tính.
+--- ex | HSG | Tổng có mẫu k + 1
+q: Tìm số nguyên dương $n$ thỏa mãn $C_n^0+\dfrac12C_n^1+\dfrac13C_n^2+\dots+\dfrac1{n+1}C_n^n=\dfrac{1023}{10}$.
+ans: 9 | 0.001 |
+hint: Biến đổi $\dfrac{1}{k+1}C_n^k$ bằng giai thừa sao cho $\dfrac1{k+1}$ chui vào trong $(k+1)!$.
+hint: Được $\dfrac{1}{n+1}C_{n+1}^{k+1}$. Giờ tổng chỉ còn các số $C_{n+1}^{j}$.
+# Khử mẫu k + 1
+? Tổng $\sum C_n^k$ đã biết là $2^n$. Cái cản trở là $\dfrac1{k+1}$. Nhìn vào $C_n^k=\dfrac{n!}{k!(n-k)!}$: nhân $k!$ với $k+1$ được $(k+1)!$, rất tự nhiên.
+$$ \dfrac{1}{k+1}C_n^k=\dfrac{n!}{(k+1)!\,(n-k)!}=\dfrac{1}{n+1}\cdot\dfrac{(n+1)!}{(k+1)!\,(n-k)!}=\dfrac{1}{n+1}C_{n+1}^{k+1}
+# Tính tổng
+$$ S=\dfrac{1}{n+1}\Big(C_{n+1}^1+C_{n+1}^2+\dots+C_{n+1}^{n+1}\Big)=\dfrac{2^{n+1}-1}{n+1}
+Số 1 bị trừ đi là $C_{n+1}^0$, số hạng không có mặt trong tổng.
+# Giải phương trình
+Cần $\dfrac{2^{n+1}-1}{n+1}=\dfrac{1023}{10}$. Vì $1023=2^{10}-1$ nên $n+1=10$ thỏa mãn.
+? Nhìn ra một nghiệm chưa đủ, phải chứng minh không còn nghiệm khác.
+Đặt $a_m=\dfrac{2^m-1}{m}$. Ta có $a_{m+1}>a_m\iff m(2^{m+1}-1)>(m+1)(2^m-1)\iff (m-1)2^m+1>0$, đúng với mọi $m\ge1$. Dãy tăng nên chỉ có một $m$ thỏa mãn.
+end: $n=9$.
+look: Tương tự, $kC_n^k=nC_{n-1}^{k-1}$ cho ngay $\sum kC_n^k=n\cdot2^{n-1}$, là câu chứng minh trong đề Khánh Hòa. Nhớ hai cách "đẩy $k$ vào trong" này, em xử lí được nhiều tổng tổ hợp quen thuộc.
+
+=== so-hoc | 10 | hsg | Số học: nghiệm nguyên, chính phương, đồng dư | Số học
+brief: Nghiệm nguyên, số chính phương, chia hết của lũy thừa lớn.
+out: Số học không thuộc chương trình Toán THPT 2018. Học sinh thi HSG tỉnh có câu số học, Olympic 30/4, Duyên hải và Đồng bằng Bắc Bộ cần học thêm. Kiến thức nền là chia hết ở lớp 6 và hằng đẳng thức ở lớp 8.
+seen: HSG tỉnh Quảng Nam lớp 11 (2023–2024, hai ý), HSG thành phố Hà Nội 2026–2027 (đề tự luận 8 bài), Olympic 30/4 lớp 11 năm 2026, HSG Duyên hải và Đồng bằng Bắc Bộ lớp 10 (2023–2024).
+lead: Số nguyên có một thứ số thực không có: tích bằng 7 thì chỉ có vài cách. Hầu hết bài số học ở mức HSG tỉnh đi theo hai hướng: đưa về tích, hoặc xét số dư.
+lessons: 10-1, 10-2
+f: Đồng dư :: a\equiv b\ (\mathrm{mod}\ m)\iff m\mid a-b
+f: Lũy thừa giữ đồng dư :: a\equiv b\Rightarrow a^n\equiv b^n\ (\mathrm{mod}\ m)
+f: Số dư của bình phương :: n^2\equiv0\ \text{hoặc}\ 1\ (\mathrm{mod}\ 4),\quad n^2\equiv0\ \text{hoặc}\ 1\ (\mathrm{mod}\ 3)
+f: Chia hết của tổng lũy thừa lẻ :: a+b\mid a^m+b^m\quad (m\ \text{lẻ})
+know: Ước, bội, số nguyên tố, phân tích đa thức thành nhân tử.
+sign: "Tìm các số nguyên $x$, $y$": đưa về dạng tích bằng một số.
+sign: "Là số chính phương": đặt bằng $k^2$ rồi dùng hiệu hai bình phương.
+sign: Lũy thừa rất lớn, hỏi số dư hoặc chia hết: tìm chu kì của số dư.
+think: Có viết được vế trái thành tích hai biểu thức nguyên không? Coi nó là tam thức của $x$, xem $\Delta$ có đẹp không.
+think: Hai thừa số cùng tính chẵn lẻ hay khác? Điều đó loại được nhiều trường hợp.
+step: Biến đổi về dạng tích hoặc dạng hiệu hai bình phương.
+step: Liệt kê các cặp ước, kể cả ước âm.
+step: Giải từng cặp, giữ nghiệm nguyên.
+step: Thử lại.
+trap: Quên ước âm.
+trap: Chỉ thử vài số rồi kết luận "không còn số nào khác".
+--- ex | HSG | Đưa về tích
+q: Tìm tất cả các cặp số nguyên $(x;\ y)$ thỏa mãn $x^2+xy-2y^2-x+y=5$. Có bao nhiêu cặp?
+ans: 2 | 0.001 | cặp
+hint: Phân tích $x^2+xy-2y^2$ trước. Nó bằng 0 khi $x=y$.
+hint: Vế trái bằng $(x-y)(x+2y-1)$.
+# Phân tích vế trái
+? Vế trái bậc hai theo $x$ và $y$, vế phải là số nguyên tố 5. Nếu vế trái thành tích hai số nguyên thì chỉ có bốn khả năng.
+$x^2+xy-2y^2=(x-y)(x+2y)$, và $-x+y=-(x-y)$. Vậy
+$$ (x-y)(x+2y-1)=5
+# Liệt kê
+Hai thừa số là số nguyên có tích bằng 5: $(1;5)$, $(5;1)$, $(-1;-5)$, $(-5;-1)$. Đặt $u=x-y$, $v=x+2y-1$ thì $v+1-u=3y$.
+$(1;5)$: $3y=5$, loại. $(5;1)$: $3y=-3$, $y=-1$, $x=4$.
+$(-1;-5)$: $3y=-3$, $y=-1$, $x=-2$. $(-5;-1)$: $3y=5$, loại.
+# Thử lại
+$(4;-1)$: $16-4-2-4-1=5$, đúng. $(-2;-1)$: $4+2-2+2-1=5$, đúng.
+end: Hai cặp: $(4;\ -1)$ và $(-2;\ -1)$.
+look: Khi chưa thấy cách phân tích, thử cộng thêm một hằng số vào hai vế. Nhiều phương trình chỉ thành tích sau khi thêm đúng số cần thiết.
+--- ex | HSG | Số chính phương
+q: Tìm tất cả các số tự nhiên $n$ để $n^2+3n+11$ là số chính phương.
+ans: 7 | 0.001 |
+ask: $n=$
+hint: Đặt $n^2+3n+11=k^2$. Muốn có hiệu hai bình phương thì cần biến $n^2+3n$ thành bình phương đúng.
+hint: Nhân hai vế với 4: $4n^2+12n=(2n+3)^2-9$.
+# Tạo hiệu hai bình phương
+Đặt $n^2+3n+11=k^2$ với $k$ nguyên dương.
+? Hệ số 3 lẻ nên tách $\left(n+\dfrac32\right)^2$ sẽ ra phân số. Nhân 4 để giữ số nguyên.
+$$ 4k^2=(2n+3)^2+35\iff(2k-2n-3)(2k+2n+3)=35
+# Liệt kê có chọn lọc
+Vì $2k+2n+3>0$ nên cả hai thừa số dương, và thừa số thứ hai lớn hơn. Có hai khả năng: $1\cdot35$ và $5\cdot7$.
+Trừ hai thừa số được $2(2n+3)$.
+$35-1=34\Rightarrow 2n+3=17\Rightarrow n=7$.
+$7-5=2\Rightarrow 2n+3=1\Rightarrow n=-1$, không phải số tự nhiên.
+# Thử lại
+$n=7$: $49+21+11=81=9^2$, đúng.
+end: $n=7$.
+look: Cách thứ hai là kẹp: với $n>7$ thì $(n+1)^2<n^2+3n+11<(n+2)^2$, tức nằm giữa hai số chính phương liên tiếp nên không chính phương. Chỉ còn thử $n=0;\ 1;\ \dots;\ 7$.
+--- ex | HSG | Chia hết của lũy thừa lớn
+q: Chứng minh $2^{2026}+3^{2026}$ chia hết cho 13.
+hint: $2026=2\cdot1013$. Viết lại theo $4$ và $9$.
+hint: $4+9=13$, và 1013 là số lẻ.
+# Quan sát trước khi tính
+? Số 13 không tự nhiên có mặt. $2^2+3^2=13$, và số mũ 2026 chẵn, nên thử gom thành lũy thừa của $2^2$ và $3^2$.
+$2^{2026}+3^{2026}=4^{1013}+9^{1013}$.
+# Dùng đồng dư
+$9\equiv-4\ (\mathrm{mod}\ 13)$ nên $9^{1013}\equiv(-4)^{1013}=-4^{1013}$, vì 1013 lẻ.
+Vậy $4^{1013}+9^{1013}\equiv4^{1013}-4^{1013}=0\ (\mathrm{mod}\ 13)$.
+end: $2^{2026}+3^{2026}$ chia hết cho 13.
+look: Không quen đồng dư thì dùng hằng đẳng thức $a^m+b^m=(a+b)(a^{m-1}-a^{m-2}b+\dots+b^{m-1})$ với $m$ lẻ.
+look: Nếu số mũ là 2028 thì $1014$ chẵn, tổng đồng dư $2\cdot4^{1014}$, không chia hết cho 13. Tính chẵn lẻ của số mũ quyết định tất cả.
+
+=== dirichlet | 10 | hsg | Nguyên lí Dirichlet và bất biến | Dirichlet, bất biến
+brief: Chứng minh luôn tồn tại, tìm đại lượng không đổi sau mỗi bước.
+out: Hai công cụ này không có trong chương trình 2018. Chúng gần như không cần kiến thức nền, nhưng cần quen cách nghĩ.
+seen: Olympic Toán 10 TP.HCM 2026 (bảng 8 × 8, xóa hai số viết một số), HSG Toán 11 THPT Quảng Trị 2026 (2026 số nguyên dương), HSG Duyên hải và Đồng bằng Bắc Bộ lớp 10 (2023–2024, trò chơi tô bảng), Olympic 30/4 lớp 10 và 11 năm 2026.
+lead: Dirichlet dùng khi đề bảo "chứng minh luôn tồn tại". Bất biến dùng khi có một thao tác lặp đi lặp lại và đề hỏi kết quả cuối cùng.
+lessons: 10-2, 10-23
+f: Dirichlet :: n+1\ \text{vật vào}\ n\ \text{ngăn: có ngăn chứa ít nhất hai vật}
+f: Dirichlet tổng quát :: m\ \text{vật vào}\ n\ \text{ngăn: có ngăn chứa ít nhất}\ \left\lceil\tfrac mn\right\rceil\ \text{vật}
+f: Bất biến :: \text{đại lượng không đổi (hoặc giữ tính chẵn lẻ) sau mỗi thao tác}
+know: Tính chẵn lẻ, chia hết, cách phân lớp một tập số.
+sign: "Chứng minh trong … số bất kì luôn có hai số…": Dirichlet, cần tìm cái ngăn.
+sign: "Mỗi bước xóa hai số, viết một số": tìm đại lượng không đổi.
+think: Kết luận nói về hai vật "có chung điều gì"? Cái chung đó chính là tên của ngăn.
+think: Thử thao tác vài lần với bộ số nhỏ. Tổng, tích, số số lẻ thay đổi thế nào?
+step: Dirichlet: chỉ rõ vật là gì, ngăn là gì, đếm số ngăn.
+step: Bất biến: tìm đại lượng, chứng minh một thao tác không làm đổi nó.
+step: So sánh trạng thái đầu và cuối.
+trap: Số ngăn bằng số vật: chưa kết luận được gì.
+trap: Đoán bất biến từ một ví dụ mà không chứng minh cho thao tác tổng quát.
+--- ex | HSG | Chọn đúng cái ngăn
+q: Từ các số $1;\ 2;\ 3;\ \dots;\ 2026$ lấy ra 1014 số bất kì. Chứng minh trong các số lấy ra luôn có hai số mà số này chia hết cho số kia.
+hint: Hai số nào thì chắc chắn chia hết cho nhau? Chẳng hạn hai số chỉ khác nhau một lũy thừa của 2.
+hint: Viết mỗi số thành $2^k\cdot m$ với $m$ lẻ. Có bao nhiêu giá trị $m$?
+# Tìm cái ngăn
+? Có 1014 vật nên cần 1013 ngăn. $1013=\dfrac{2026}{2}$ chính là số các số lẻ từ 1 đến 2026. Vậy mỗi ngăn nên gắn với một số lẻ. Hai số cùng ngăn phải chia hết cho nhau, nên ngăn của $m$ gồm $m;\ 2m;\ 4m;\ 8m;\ \dots$
+Mọi số nguyên dương viết được duy nhất dưới dạng $2^k\cdot m$ với $m$ lẻ (chia 2 đến khi không chia được nữa).
+# Áp dụng Dirichlet
+Các số từ 1 đến 2026 có phần lẻ $m$ thuộc $\{1;\ 3;\ 5;\ \dots;\ 2025\}$, gồm 1013 giá trị.
+Lấy 1014 số thì có ít nhất hai số cùng phần lẻ: $a=2^i m$, $b=2^j m$ với $i<j$. Khi đó $b=2^{j-i}a$ chia hết cho $a$.
+end: Luôn có hai số mà số này chia hết cho số kia.
+look: Con số 1014 là tốt nhất: 1013 số $1014;\ 1015;\ \dots;\ 2026$ không có hai số nào chia hết cho nhau, vì gấp đôi số nhỏ nhất đã là 2028. Viết thêm nhận xét này cho thấy em hiểu bài đến tận cùng.
+--- ex | HSG | Tích không đổi
+q: Trên bảng viết 2026 số $1;\ \dfrac12;\ \dfrac13;\ \dots;\ \dfrac1{2026}$. Mỗi bước, ta xóa hai số $a$, $b$ bất kì và viết lại một số $a+b+ab$. Sau 2025 bước, trên bảng còn đúng một số. Số đó bằng bao nhiêu?
+ans: 2026 | 0.001 |
+hint: Kết quả không phụ thuộc thứ tự xóa, vậy phải có một đại lượng không đổi. Tổng có đổi không?
+hint: $a+b+ab+1=(a+1)(b+1)$.
+# Thử với bộ số nhỏ
+? Với ba số $1;\ \dfrac12;\ \dfrac13$: xóa $1$, $\dfrac12$ được $2$; rồi $2+\dfrac13+\dfrac23=3$. Xóa theo thứ tự khác cũng ra 3. Có vẻ đáp số bằng số lượng số, nhưng cần lí do.
+# Tìm bất biến
+Vì $a+b+ab+1=(a+1)(b+1)$ nên nếu nhìn vào "số cộng 1", thao tác chính là thay hai thừa số bằng tích của chúng.
+Vậy tích $T$ của tất cả các số (mỗi số cộng thêm 1) không đổi sau mỗi bước.
+# So sánh đầu và cuối
+Lúc đầu:
+$$ T=(1+1)\Big(1+\dfrac12\Big)\Big(1+\dfrac13\Big)\cdots\Big(1+\dfrac{1}{2026}\Big)=\dfrac21\cdot\dfrac32\cdot\dfrac43\cdots\dfrac{2027}{2026}=2027
+Lúc cuối còn một số $x$: $T=x+1$. Vậy $x=2026$.
+end: Số cuối cùng bằng 2026.
+look: Thao tác $a+b+ab$, $\dfrac{ab}{a+b}$, $\sqrt{a^2+b^2}$ trông khác nhau nhưng đều có bất biến dạng tích hoặc tổng: lần lượt là tích các $(a+1)$, tổng các $\dfrac1a$, tổng các $a^2$. Hãy tìm hàm $g$ sao cho $g$ của số mới bằng tổng hoặc tích các $g$ của hai số cũ.
+--- ex | HSG | Bất biến chẵn lẻ
+q: Trên bảng viết các số $1;\ 2;\ 3;\ \dots;\ 2026$. Mỗi bước, ta xóa hai số bất kì và viết lại giá trị tuyệt đối của hiệu hai số đó. Sau 2025 bước còn một số. Chứng minh số đó khác 0.
+hint: Số cuối phụ thuộc cách xóa, nên đừng tìm giá trị của nó. Hãy tìm một tính chất luôn giữ được.
+hint: $|a-b|$ và $a+b$ có cùng tính chẵn lẻ.
+# Đặt câu hỏi đúng
+? Đề chỉ yêu cầu "khác 0", yếu hơn nhiều so với việc tìm ra số đó. Muốn khác 0, chỉ cần chứng minh nó là số lẻ.
+# Tìm bất biến
+Khi thay $a$, $b$ bằng $|a-b|$, tổng các số trên bảng giảm đi $a+b-|a-b|$, bằng $2\min(a;b)$, là số chẵn. Vậy tính chẵn lẻ của tổng không đổi.
+# Kết luận
+Tổng ban đầu: $\dfrac{2026\cdot2027}{2}=1013\cdot2027$, tích hai số lẻ nên là số lẻ. Vậy tổng cuối cùng, cũng là số cuối cùng, là số lẻ, nên khác 0.
+end: Số cuối cùng luôn lẻ, do đó khác 0.
+look: Đổi 2026 thành 2027 thì tổng ban đầu $2027\cdot1014$ chẵn, và số 0 có thể xuất hiện. Khi học một bài bất biến, hãy thử đổi số để xem lập luận gãy ở đâu.
+
+=== hinh-phang | 10 | hsg | Hình học phẳng: tứ giác nội tiếp và trực tâm | Hình phẳng thuần túy
+brief: Hình gốc có ba đường cao, trực tâm và đường tròn ngoại tiếp.
+out: Hình học phẳng thuần túy dừng ở lớp 9, chương trình THPT 2018 không học tiếp. Đề Duyên hải và Đồng bằng Bắc Bộ, Olympic 30/4, HSG Hà Nội vẫn có câu riêng về phần này.
+seen: HSG Duyên hải và Đồng bằng Bắc Bộ lớp 10 (2023–2024) và 2026, Olympic 30/4 lớp 10 và 11 năm 2026, HSG tỉnh Quảng Nam lớp 11 (2023–2024), Olympic Toán 10 cụm trường THPT số 1 Hà Nội 2026, HSG thành phố Hà Nội 2026–2027 (đề tự luận 8 bài).
+lead: Rất nhiều bài HSG xây trên cùng một hình gốc: tam giác nhọn, ba đường cao, trực tâm và đường tròn ngoại tiếp. Thuộc các tính chất của hình gốc này, em đi được nửa đường.
+lessons: 10-6, 10-11
+f: Tứ giác nội tiếp :: \widehat{BEC}=\widehat{BFC}=90^\circ\Rightarrow B,F,E,C\ \text{cùng thuộc một đường tròn}
+f: Góc tiếp tuyến và dây :: \widehat{xAB}=\widehat{ACB}
+f: Đường kính AK :: \widehat{ABK}=\widehat{ACK}=90^\circ
+f: Trực tâm và trung điểm :: \overrightarrow{AH}=2\overrightarrow{OM}
+know: Các dấu hiệu tứ giác nội tiếp, góc nội tiếp, góc tạo bởi tiếp tuyến và dây (lớp 9).
+know: Hình bình hành, đường trung bình (lớp 8).
+sign: Có hai đường cao: có ngay hai tứ giác nội tiếp.
+sign: Có tâm $O$ và cần chứng minh vuông góc: vẽ tiếp tuyến tại đỉnh hoặc vẽ đường kính.
+sign: Có trung điểm $M$ của $BC$ và trực tâm $H$: nhớ điểm đối xứng của $H$ qua $M$ nằm trên $(O)$.
+think: Điều cần chứng minh tương đương với hai góc nào bằng nhau?
+think: Có những bốn điểm nào cùng nằm trên một đường tròn? Liệt kê hết ra.
+step: Vẽ hình lớn, chính xác, không vẽ tam giác cân hay vuông.
+step: Ghi các tứ giác nội tiếp và các góc bằng nhau suy ra từ chúng.
+step: Đi ngược từ kết luận, đi xuôi từ giả thiết, nối ở giữa.
+step: Trình bày theo chiều xuôi, mỗi dòng một lí do.
+trap: Hình vẽ rơi vào trường hợp đặc biệt làm em tin một điều không đúng nói chung.
+trap: Dùng góc mà không để ý vị trí điểm. Nếu có nhiều trường hợp hình vẽ, nêu rõ trường hợp đang xét.
+--- ex | HSG | Vì sao OA vuông góc với EF
+fig: nc-oa-ef
+solFig: nc-oa-ef-giai
+q: Cho tam giác nhọn $ABC$ nội tiếp đường tròn tâm $O$, các đường cao $BE$, $CF$ ($E\in AC$, $F\in AB$). Chứng minh $OA\perp EF$.
+hint: Đường nào luôn vuông góc với $OA$ tại $A$? Nếu $EF$ song song với đường đó thì xong.
+hint: Kẻ tiếp tuyến $Ax$ của $(O)$. So sánh góc $xAB$ với góc $AFE$ qua góc $ACB$.
+# Chuyển "vuông góc" thành "song song"
+? Góc giữa $OA$ và $EF$ khó tính trực tiếp vì giao điểm của chúng không có gì đặc biệt. Nhưng tiếp tuyến tại $A$ thì chắc chắn vuông góc với $OA$. Chứng minh hai đường song song bằng góc so le dễ hơn nhiều.
+Kẻ tiếp tuyến $Ax$ của $(O)$ tại $A$, sao cho tia $Ax$ và $C$ nằm khác phía đối với $AB$. Ta có $OA\perp Ax$.
+# Góc thứ nhất
+Góc tạo bởi tiếp tuyến và dây cung: $\widehat{xAB}=\widehat{ACB}$ (cùng chắn cung $AB$).
+# Góc thứ hai
+$\widehat{BEC}=\widehat{BFC}=90^\circ$ nên $B$, $C$, $E$, $F$ cùng thuộc đường tròn đường kính $BC$.
+Tứ giác $BCEF$ nội tiếp, góc ngoài tại $F$ bằng góc trong đối diện: $\widehat{AFE}=\widehat{ACB}$.
+# Nối lại
+$\widehat{xAB}=\widehat{AFE}$, hai góc này ở vị trí so le trong nên $Ax\parallel EF$. Mà $OA\perp Ax$, vậy $OA\perp EF$.
+end: $OA\perp EF$.
+look: Kết quả này là "viên gạch" dùng lại rất nhiều. Ví dụ, nó cho $S_{OEAF}=\dfrac12OA\cdot EF$, cộng ba tứ giác lại được $2S_{ABC}=R\cdot(DE+EF+FD)$ với $D$ là chân đường cao thứ ba.
+--- ex | HSG | Ba điểm thẳng hàng
+fig: nc-phm
+solFig: nc-phm-giai
+q: Cho tam giác nhọn $ABC$ ($AB<AC$) nội tiếp đường tròn $(O)$, các đường cao $BE$, $CF$ cắt nhau tại $H$, $M$ là trung điểm $BC$. Đường tròn ngoại tiếp tam giác $AEF$ cắt $(O)$ tại điểm $P$ khác $A$. Chứng minh $P$, $H$, $M$ thẳng hàng.
+hint: Đường tròn $(AEF)$ có đường kính nào? Khi đó góc $APH$ bằng bao nhiêu?
+hint: Vẽ đường kính $AK$ của $(O)$. Góc $APK$ bằng bao nhiêu, và tứ giác $BHCK$ là hình gì?
+# Đọc hai đường tròn đi qua A và P
+? $P$ nằm trên hai đường tròn, nên mỗi đường tròn cho một thông tin về $P$. Đường tròn nào biết đường kính thì thông tin là một góc vuông, rất dễ dùng.
+$\widehat{AEH}=\widehat{AFH}=90^\circ$ nên $(AEF)$ có đường kính $AH$. Vậy $\widehat{APH}=90^\circ$, tức $PH\perp AP$.
+Vẽ đường kính $AK$ của $(O)$: $\widehat{APK}=90^\circ$, tức $PK\perp AP$.
+# Suy ra P, H, K thẳng hàng
+Qua $P$ chỉ có một đường thẳng vuông góc với $AP$. $PH$ và $PK$ cùng vuông góc với $AP$ nên $P$, $H$, $K$ thẳng hàng.
+# Đưa M vào
+? Còn thiếu $M$. $M$ là trung điểm $BC$; nếu $M$ cũng là trung điểm $HK$ thì $M$ thuộc đường thẳng $HK$ là xong. Trung điểm chung của hai đường chéo gợi đến hình bình hành.
+$BH\perp AC$ và $CK\perp AC$ (vì $\widehat{ACK}=90^\circ$) nên $BH\parallel CK$. Tương tự $CH\parallel BK$. Vậy $BHCK$ là hình bình hành, hai đường chéo $BC$, $HK$ cắt nhau tại trung điểm $M$ của mỗi đường.
+Do đó $M\in HK$, và $P$, $H$, $M$, $K$ cùng nằm trên một đường thẳng.
+end: $P$, $H$, $M$ thẳng hàng.
+look: Bài này dạy một thói quen: khi có đường tròn ngoại tiếp và góc vuông, hãy vẽ đường kính qua đỉnh. Điểm $K$ không có trong đề, nhưng nhờ nó mọi thứ nối vào nhau.
+look: Nếu đề cho thêm $AP$ cắt $BC$ tại $S$, em thử chứng minh $S$, $E$, $F$ thẳng hàng. Đây là câu hỏi tiếp theo thường gặp.

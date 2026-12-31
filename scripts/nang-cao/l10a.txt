@@ -1,0 +1,303 @@
+=== parabol-thuc-te | 10 | dh,hsg | Parabol trong bài toán thực tế | Parabol thực tế
+brief: Cổng vòm, cầu treo, đường bóng: tự lập phương trình parabol rồi tính.
+seen: Olympic Toán 10 cụm trường THPT số 1 Hà Nội 2026 (pano hình parabol), HSG Toán 10 cụm trường THPT Bắc Ninh 2026 (dây treo cầu), Olympic Toán 10 TP.HCM 2026 (quỹ đạo các cú nhảy), HSG tỉnh Hà Tĩnh lớp 10 năm 2026 (hồ nước có bờ là cung parabol).
+lead: Đề cho một vật có dạng parabol (cổng, dây cáp, quỹ đạo, bờ hồ) mà không cho phương trình. Phần khó không nằm ở parabol, mà ở chỗ em tự chọn hệ trục sao cho phương trình gọn nhất rồi dịch câu hỏi thực tế thành câu hỏi về tọa độ.
+lessons: 10-15, 10-16, 10-22
+f: Parabol đỉnh nằm trên trục tung :: y=ax^2+c
+f: Parabol biết đỉnh I(h; k) :: y=a(x-h)^2+k
+f: Giá trị nhỏ nhất của tam thức (a > 0) :: ax^2+bx+c\ge -\dfrac{\Delta}{4a},\ \text{khi } x=-\dfrac{b}{2a}
+f: Tổng bình phương :: 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}{6}
+know: Từ ba điểm, hoặc từ đỉnh và một điểm, viết được phương trình parabol.
+know: Đổi qua lại giữa "độ cao của vật" và "tung độ của điểm", giữa "cách trục bao xa" và "hoành độ".
+sign: Đề có cổng vòm, cầu treo, dây cáp, tia nước, đường bóng, chảo ăng-ten.
+sign: Chỉ cho vài kích thước (bề rộng, chiều cao), không cho phương trình.
+think: Đặt gốc tọa độ ở đâu để parabol nhận trục tung làm trục đối xứng? Khi đó mất hẳn số hạng bậc nhất.
+think: Điểm nguy hiểm nhất nằm ở đâu? Với cổng vòm, đó là góc trên phía ngoài của xe, không phải giữa xe.
+think: Đề hỏi khoảng cách từ một điểm đến parabol thì bình phương khoảng cách có thành tam thức của một ẩn phụ không?
+step: Vẽ hình, chọn trục tung là trục đối xứng của parabol, ghi mọi kích thước thành tọa độ.
+step: Tìm phương trình parabol từ các tọa độ đã biết.
+step: Dịch câu hỏi: "xe đi lọt" là điểm nào phải nằm dưới parabol, "tổng dây" là tổng các tung độ nào.
+step: Tính, rồi trả lời bằng đơn vị và cách làm tròn của đề.
+trap: Lấy bề rộng cả cổng làm hoành độ, trong khi hoành độ chân cổng chỉ bằng một nửa bề rộng.
+trap: Quên khoảng hở an toàn, dải phân cách hoặc phần dây neo thêm.
+trap: Đếm sai số dây treo: $n$ khoảng thì có $n-1$ dây ở giữa.
+--- ex | ĐH | Hai xe tránh nhau dưới cổng vòm
+fig: nc-cong-xe
+q: Một cổng vòm hình parabol có hai chân cách nhau 8 m, đỉnh cổng cao 6 m so với mặt đường. Mặt đường chia hai chiều bằng dải phân cách rộng 0,4 m nằm chính giữa cổng. Hai xe tải ngược chiều cùng lúc đi qua, mỗi xe rộng 2,2 m và chạy sát dải phân cách. Theo quy định, mọi điểm của xe phải cách vòm ít nhất 0,3 m theo phương thẳng đứng. Hỏi xe được cao tối đa bao nhiêu mét?
+ans: 3.54 | 0.006 | m
+hint: Chọn trục tung đi qua đỉnh cổng, trục hoành là mặt đường. Khi đó hai chân cổng có hoành độ bao nhiêu?
+hint: Càng xa trục, vòm càng thấp. Vậy điểm nào của xe gần vòm nhất?
+# Chọn hệ trục để phương trình gọn
+? Parabol có trục đối xứng. Cho trục đối xứng trùng trục tung thì phương trình không còn số hạng chứa $x$, chỉ còn hai số phải tìm.
+Đặt trục hoành dọc mặt đường, trục tung đi qua đỉnh cổng. Đỉnh cổng là $(0;\ 6)$, hai chân là $(-4;\ 0)$ và $(4;\ 0)$.
+# Tìm phương trình của vòm
+Vòm có dạng $y=ax^2+6$. Thay chân cổng $(4;\ 0)$ vào: $16a+6=0$, suy ra $a=-\dfrac38$.
+$$ y=6-\dfrac38x^2
+# Tìm điểm nguy hiểm nhất của xe
+? Với hai điểm cùng độ cao, điểm nào xa trục hơn thì vòm ở đó thấp hơn. Vì vậy chỉ cần xét mép ngoài của xe; mép ngoài lọt thì cả xe lọt.
+Xe chạy sát dải phân cách nên mép trong cách trục $0,2$ m, mép ngoài cách trục $0,2+2,2=2,4$ m.
+Độ cao của vòm tại đó: $6-\dfrac38\cdot 2,4^2=6-2,16=3,84$ (m).
+# Trừ khoảng hở an toàn
+Xe phải thấp hơn vòm ít nhất $0,3$ m tại mép ngoài, nên chiều cao xe không quá $3,84-0,3=3,54$ (m).
+end: Xe được cao tối đa 3,54 m.
+look: Nếu lấy điểm giữa xe ($x=1,3$) để tính, em sẽ được gần 5,07 m và kết luận sai một cách nguy hiểm. Bài thực tế nào về "đi lọt" cũng bắt đầu bằng câu hỏi: điểm nào vướng trước?
+--- ex | HSG | Tổng độ dài dây treo của cầu
+fig: nc-cau-treo
+q: Hai bên cầu treo có hai dây cáp hình parabol giống nhau. Mỗi dây cáp mắc trên hai trụ cách nhau 60 m. Điểm cao nhất của cáp ở trụ, cách mặt cầu 17 m; điểm thấp nhất ở chính giữa, cách mặt cầu 2 m. Người ta nối cáp với mặt cầu bằng các dây thẳng đứng cách đều nhau 5 m (không tính hai vị trí tại trụ). Mỗi dây cần thêm 0,2 m để neo hai đầu. Tính tổng độ dài dây thẳng đứng cần mua cho cả hai bên cầu (đơn vị mét, làm tròn đến hàng phần mười).
+ans: 140.1 | 0.06 | m
+hint: Đặt gốc tọa độ ở mặt cầu, ngay dưới điểm thấp nhất của cáp. Các dây đứng có hoành độ là những số nào?
+hint: Tổng các bình phương $5^2+10^2+\dots+25^2$ có thừa số chung là 25.
+# Dựng phương trình dây cáp
+Chọn trục hoành dọc mặt cầu, trục tung qua điểm thấp nhất của cáp. Cáp có đỉnh $(0;\ 2)$ và đi qua $(30;\ 17)$.
+Từ $y=ax^2+2$ và $900a+2=17$ ta có $a=\dfrac{1}{60}$, vậy $y=2+\dfrac{x^2}{60}$.
+# Đếm dây cho đúng
+? Chỗ này dễ sai hơn cả phần tính. Hãy viết hẳn các hoành độ ra thay vì chia nhẩm.
+Các dây nằm ở $x=-25;\ -20;\ \dots;\ 0;\ \dots;\ 20;\ 25$, tất cả 11 dây. (60 m chia thành 12 khoảng, có 11 điểm chia ở giữa.)
+# Cộng độ dài của một bên
+Độ dài dây tại $x$ chính là tung độ $2+\dfrac{x^2}{60}$. Hai dây đối xứng nhau dài bằng nhau nên
+$$ S=11\cdot 2+\dfrac{2}{60}\left(5^2+10^2+15^2+20^2+25^2\right)
+Trong ngoặc bằng $25\left(1^2+2^2+3^2+4^2+5^2\right)=25\cdot 55=1375$. Vậy $S=22+\dfrac{2750}{60}\approx 67,833$ (m).
+# Tính cả hai bên và phần neo
+Hai bên có 22 dây, phần neo thêm là $22\cdot 0,2=4,4$ (m).
+Tổng cần mua: $2\cdot 67,833+4,4\approx 140,1$ (m).
+end: Cần mua khoảng 140,1 m dây.
+look: Mấu chốt là nhìn ra độ dài dây chính là tung độ, nhờ đó tổng dây trở thành tổng các bình phương. Nếu cầu có hàng trăm dây, em vẫn làm được nhờ công thức $1^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}{6}$.
+--- ex | HSG | Đường ngắn nhất từ nhà ra bờ hồ
+fig: nc-bo-ho
+q: Trên bản đồ (đơn vị trên mỗi trục là 100 m), bờ hồ là một phần parabol $y=x^2$, nhà của Minh ở điểm $A(0;\ 3)$. Minh muốn làm một con đường thẳng từ nhà đến bờ hồ. Con đường ngắn nhất dài bao nhiêu mét (làm tròn đến hàng đơn vị)?
+ans: 166 | 0.6 | m
+hint: Lấy $M(x;\ x^2)$ trên bờ hồ rồi viết $AM^2$. Biểu thức đó chứa những lũy thừa nào của $x$?
+hint: Đặt $t=x^2$ thì $AM^2$ là một tam thức bậc hai của $t$. Nhớ điều kiện của $t$.
+# Gọi điểm bất kì trên bờ hồ
+? Chưa biết điểm nào gần nhất thì gọi một điểm bất kì. Điểm trên parabol chỉ phụ thuộc một số $x$, nên khoảng cách cũng chỉ phụ thuộc $x$.
+Lấy $M(x;\ x^2)$. Ta có $AM^2=x^2+(x^2-3)^2=x^4-5x^2+9$.
+# Đưa về tam thức bậc hai
+? Độ dài nhỏ nhất khi bình phương của nó nhỏ nhất, nên ta làm việc với $AM^2$ cho mất căn. Biểu thức chỉ chứa $x^2$ và $x^4$, đó là dấu hiệu để đặt ẩn phụ.
+Đặt $t=x^2\ge 0$:
+$$ AM^2=t^2-5t+9=\left(t-\dfrac52\right)^2+\dfrac{11}{4}\ge \dfrac{11}{4}
+# Kiểm tra dấu bằng có xảy ra không
+Dấu bằng khi $t=\dfrac52$. Giá trị này không âm nên nhận được, ứng với $x=\pm\sqrt{\dfrac52}$.
+Vậy $AM$ nhỏ nhất bằng $\sqrt{\dfrac{11}{4}}\approx 1,658$ (đơn vị), tức khoảng $166$ m.
+end: Con đường ngắn nhất dài khoảng 166 m, và có hai vị trí như vậy, đối xứng nhau qua trục $Oy$.
+look: Nhiều bạn đoán điểm gần nhất là gốc $O$ vì nó "thẳng xuống dưới". Nhưng $AO=3$ dài gần gấp đôi. Đoán bằng mắt chỉ để có ý, còn kết luận phải dựa vào bất đẳng thức.
+look: Thử đổi $A$ thành $(0;\ 0,4)$: khi đó $AM^2=t^2+0,2t+0,16$ có đỉnh tại $t=-0,1<0$, không nhận. Trên $t\ge 0$ hàm này đồng biến nên lần này $O$ mới là điểm gần nhất. Điều kiện của ẩn phụ quyết định đáp số.
+
+=== parabol-tham-so | 10 | hsg | Parabol, tam thức bậc hai và tham số | Tam thức có tham số
+brief: Tìm $m$ để giao điểm, nghiệm hoặc dấu của tam thức thỏa điều kiện của đề.
+seen: HSG tỉnh Hà Nam lớp 10 (2022–2023, cả hai ý tương giao và "đúng với mọi x thuộc đoạn"), HSG Toán 10 THPT Quảng Trị 2026, HSG cụm Yên Dũng – Bắc Giang lớp 10 (2022–2023).
+lead: Một chữ $m$ đi kèm parabol hoặc tam thức, đề đòi tìm $m$ để giao điểm, nghiệm hay dấu của tam thức thỏa một điều kiện. Kiến thức chỉ có định lí Viète và dấu của tam thức, nhưng phải chia trường hợp cho đủ.
+lessons: 10-16, 10-17, 10-18
+f: Định lí Viète :: x_1+x_2=-\dfrac ba,\qquad x_1x_2=\dfrac ca
+f: Tam thức luôn dương :: ax^2+bx+c>0\ \forall x\in\mathbb R\iff \begin{cases}a>0\\ \Delta<0\end{cases}
+f: Vuông góc tại O :: OA\perp OB\iff x_Ax_B+y_Ay_B=0
+f: Hoành độ đỉnh :: x_0=-\dfrac{b}{2a}
+know: Phương trình hoành độ giao điểm của đường thẳng và parabol.
+know: Bảng biến thiên của hàm số bậc hai, nhất là trên một đoạn.
+sign: Có "cắt tại hai điểm phân biệt A, B sao cho…", "có hai nghiệm thỏa…".
+sign: Có "đúng với mọi $x$ thuộc đoạn…", "có nghiệm thuộc khoảng…".
+think: Điều kiện của đề có viết được qua $x_1+x_2$ và $x_1x_2$ không? Nếu được thì không cần giải nghiệm.
+think: Miền của $x$ là cả $\mathbb R$ hay chỉ một đoạn? Chỉ một đoạn thì xét đỉnh nằm bên trái, bên trong hay bên phải đoạn.
+think: Giá trị $m$ tìm được có làm hỏng giả thiết không (hai điểm trùng nhau, một điểm rơi vào O)?
+step: Viết phương trình hoành độ giao điểm (hoặc tam thức), ghi điều kiện có nghiệm trước.
+step: Dùng Viète đưa điều kiện đề bài về phương trình, bất phương trình của $m$.
+step: Với bài "mọi $x$ thuộc đoạn", tìm giá trị nhỏ nhất (lớn nhất) trên đoạn theo vị trí của đỉnh.
+step: Đối chiếu với điều kiện ban đầu rồi mới kết luận.
+trap: Tìm được $m$ rồi quên so với $\Delta>0$.
+trap: Dùng điều kiện $\Delta\le 0$ cho bài chỉ yêu cầu đúng trên một đoạn.
+trap: Lấy giá trị nhỏ nhất tại đỉnh trong khi đỉnh nằm ngoài miền của $m$.
+--- ex | HSG | Tam giác OAB vuông tại O
+q: Cho parabol $(P): y=x^2-2x$ và đường thẳng $d: y=2x+m$. Tìm $m$ để $d$ cắt $(P)$ tại hai điểm phân biệt $A$, $B$ sao cho tam giác $OAB$ vuông tại $O$.
+ans: -3 | 0.001 |
+hint: Vuông tại $O$ nghĩa là $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$. Hãy viết tích vô hướng này theo $x_1$, $x_2$.
+hint: $y_1y_2=(2x_1+m)(2x_2+m)$, khai triển ra chỉ còn tổng và tích hai nghiệm.
+# Điều kiện cắt tại hai điểm
+Phương trình hoành độ giao điểm: $x^2-2x=2x+m\iff x^2-4x-m=0$. (1)
+Hai giao điểm phân biệt khi $\Delta'=4+m>0$, tức $m>-4$. Khi đó $x_1+x_2=4$ và $x_1x_2=-m$.
+# Dịch "vuông tại O" thành phương trình
+? Đoạn thẳng $OA$, $OB$ có hệ số góc phụ thuộc nghiệm, tính riêng từng cái rất cồng kềnh. Tích vô hướng thì đối xứng theo $x_1$, $x_2$ nên dùng được Viète.
+$A(x_1;\ 2x_1+m)$, $B(x_2;\ 2x_2+m)$. Điều kiện vuông:
+$$ x_1x_2+(2x_1+m)(2x_2+m)=0\iff 5x_1x_2+2m(x_1+x_2)+m^2=0
+Thay Viète: $-5m+8m+m^2=0\iff m^2+3m=0\iff m=0$ hoặc $m=-3$.
+# Kiểm tra từng giá trị
+? Cả hai giá trị đều lớn hơn $-4$, nhưng khoan kết luận. Đề nói "tam giác $OAB$", vậy $A$, $B$ phải khác $O$.
+Với $m=0$: (1) có nghiệm $x=0$, tức một giao điểm trùng với $O$. Không có tam giác, loại.
+Với $m=-3$: (1) thành $x^2-4x+3=0$, được $A(1;\ -1)$ và $B(3;\ 3)$. Ta có $1\cdot 3+(-1)\cdot 3=0$, đúng.
+end: $m=-3$.
+look: Đẳng thức $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$ vẫn đúng khi $A$ trùng $O$, vì vectơ-không được coi là vuông góc với mọi vectơ. Phép biến đổi không sai, nó chỉ "rộng" hơn đề bài, nên luôn phải thử lại.
+--- ex | HSG | Bất phương trình đúng trên một đoạn
+q: Có bao nhiêu số nguyên $m$ để bất phương trình $x^2-2mx+m+2\ge 0$ đúng với mọi $x$ thuộc đoạn $[0;\ 2]$?
+ans: 5 | 0.001 | số
+hint: "Đúng với mọi $x$ thuộc đoạn" nghĩa là giá trị nhỏ nhất trên đoạn đó không âm.
+hint: Đỉnh có hoành độ $x=m$. Nó có thể nằm trước 0, giữa 0 và 2, hoặc sau 2.
+# Đổi câu hỏi thành câu hỏi về giá trị nhỏ nhất
+? Một đám số đều không âm đúng khi số nhỏ nhất trong đám không âm. Nhờ vậy, vô số điều kiện (mỗi $x$ một điều kiện) gom thành một.
+Đặt $f(x)=x^2-2mx+m+2$. Cần $\min\limits_{[0;2]}f\ge 0$. Parabol quay bề lõm lên, đỉnh có hoành độ $x=m$.
+# Đỉnh nằm bên trái đoạn: m < 0
+Khi đó $f$ đồng biến trên $[0;2]$, nhỏ nhất tại $x=0$: $f(0)=m+2\ge 0\iff m\ge -2$. Kết hợp: $-2\le m<0$.
+# Đỉnh nằm trong đoạn: 0 ≤ m ≤ 2
+Giá trị nhỏ nhất tại đỉnh: $f(m)=-m^2+m+2\ge 0\iff -1\le m\le 2$. Kết hợp: $0\le m\le 2$.
+# Đỉnh nằm bên phải đoạn: m > 2
+Khi đó $f$ nghịch biến trên $[0;2]$, nhỏ nhất tại $x=2$: $f(2)=6-3m\ge 0\iff m\le 2$. Không có giá trị nào.
+# Gom kết quả
+Hợp ba trường hợp: $-2\le m\le 2$, gồm 5 số nguyên $-2;\ -1;\ 0;\ 1;\ 2$.
+end: Có 5 số nguyên $m$.
+look: Nếu dùng $\Delta'\le 0$ (đúng với mọi $x\in\mathbb R$) em chỉ được $-1\le m\le 2$ và mất $m=-2$. Với $m=-2$, tam thức $x^2+4x$ có âm, nhưng phần âm nằm ngoài đoạn $[0;2]$.
+look: Cách khác là cô lập $m$: $x^2+2\ge m(2x-1)$. Cách này gọn khi hệ số của $m$ giữ một dấu; ở đây $2x-1$ đổi dấu tại $x=\dfrac12$ nên vẫn phải chia trường hợp.
+--- ex | HSG | Giá trị nhỏ nhất bị chặn bởi điều kiện có nghiệm
+q: Phương trình $x^2-2(m+1)x+m^2+2=0$ có hai nghiệm $x_1$, $x_2$ (có thể bằng nhau). Tìm giá trị nhỏ nhất của $P=x_1^2+x_2^2$.
+ans: 4.5 | 0.001 |
+hint: Viết $P$ theo $m$. Trước đó, $m$ được phép nhận những giá trị nào?
+# Điều kiện có nghiệm
+$\Delta'=(m+1)^2-(m^2+2)=2m-1\ge 0\iff m\ge \dfrac12$.
+# Viết P theo m
+$P=(x_1+x_2)^2-2x_1x_2=4(m+1)^2-2(m^2+2)=2m^2+8m$.
+# Tìm giá trị nhỏ nhất trên đúng miền của m
+? Phản xạ quen tay là viết $P=2(m+2)^2-8\ge -8$. Nhưng dấu bằng cần $m=-2$, giá trị này không cho phương trình có nghiệm. Mà tổng hai bình phương làm sao âm được, đó là dấu hiệu báo sai.
+Với $m\ge\dfrac12$ thì $m+2\ge\dfrac52>0$, nên $(m+2)^2\ge\dfrac{25}{4}$ và
+$$ P=2(m+2)^2-8\ge 2\cdot\dfrac{25}{4}-8=\dfrac92
+Dấu bằng khi $m=\dfrac12$, lúc đó $x_1=x_2=\dfrac32$ và $P=2\cdot\dfrac94=\dfrac92$, đúng.
+end: Giá trị nhỏ nhất của $P$ là $4,5$.
+look: Tham số luôn mang theo một miền. Trước khi tìm giá trị lớn nhất, nhỏ nhất, hãy hỏi: biến này đang sống ở đâu?
+
+=== phuong-trinh-vo-ti | 10 | hsg | Phương trình chứa căn | Phương trình vô tỉ
+brief: Nhân liên hợp, đặt ẩn phụ, so sánh hai vế để tránh phương trình bậc cao.
+out: Sách giáo khoa chương trình 2018 chỉ học hai dạng $\sqrt{f(x)}=\sqrt{g(x)}$ và $\sqrt{f(x)}=g(x)$. Nhân liên hợp, đặt ẩn phụ không hoàn toàn và đánh giá hai vế là phần mở rộng cho HSG.
+seen: HSG tỉnh Hà Nam lớp 10 (2022–2023), HSG Toán 10 THPT Quảng Trị 2026, HSG tỉnh Đắk Lắk lớp 12 (2025–2026), HSG tỉnh Cà Mau lớp 12 (2025–2026), HSG THPT cấp tỉnh Khánh Hòa (2025–2026, dạng bất phương trình).
+lead: Bình phương hai vế thường đẩy phương trình lên bậc bốn trở lên. Ba con đường tránh việc đó: nhân liên hợp khi đoán được nghiệm đẹp, đặt ẩn phụ khi căn lặp lại, và so sánh hai vế khi một vế có chặn trên, vế kia có chặn dưới.
+lessons: 10-17, 10-18
+f: Hai dạng cơ bản :: \sqrt{f}=g\iff\begin{cases}g\ge 0\\ f=g^2\end{cases}
+f: Nhân liên hợp :: \sqrt u-a=\dfrac{u-a^2}{\sqrt u+a}
+f: Chặn tổng hai căn :: \sqrt u+\sqrt v\le\sqrt{2(u+v)}
+know: Tìm điều kiện xác định trước khi biến đổi.
+know: Phân tích tam thức thành nhân tử khi biết một nghiệm.
+sign: Nhiều căn khác nhau cộng với một đa thức, thử vài số nguyên thấy một số thỏa: nghĩ tới liên hợp.
+sign: Có $x\cdot\sqrt{\dots}$ và phần trong căn xuất hiện lại bên ngoài: nghĩ tới ẩn phụ.
+sign: Vế trái là tổng hai căn có tổng hai biểu thức không đổi, vế phải là tam thức: nghĩ tới đánh giá.
+think: Thử $x=0;\ \pm1;\ 2;\ 3$ xem có nghiệm nào làm các căn thành số nguyên không?
+think: Nếu $x_0$ là nghiệm, mỗi căn trừ đi giá trị của nó tại $x_0$ sẽ sinh ra nhân tử $x-x_0$.
+think: Phần còn lại sau khi đặt nhân tử chung có thể bằng 0 không? Chặn nó bằng điều kiện xác định.
+step: Tìm điều kiện xác định.
+step: Chọn đường đi: liên hợp, ẩn phụ hay đánh giá.
+step: Giải từng nhánh, chứng minh nhánh "xấu" vô nghiệm thay vì bỏ qua.
+step: Thử lại nghiệm vào phương trình gốc.
+trap: Chia hai vế cho $x-x_0$ và làm mất nghiệm.
+trap: Viết "dễ thấy phương trình còn lại vô nghiệm" mà không chứng minh. Thiếu đoạn này thì lời giải chưa trọn, dù đáp số đúng.
+trap: Nhân liên hợp khi mẫu có thể bằng 0.
+--- ex | HSG | Đoán nghiệm rồi nhân liên hợp
+q: Giải phương trình $\sqrt{x+1}+\sqrt{2x+3}=x^2-4$.
+ans: 3 | 0.001 |
+ask: Nghiệm của phương trình là $x=$
+hint: Thử các giá trị làm cả $x+1$ và $2x+3$ là số chính phương.
+hint: Với $x=3$ hai căn bằng 2 và 3. Hãy viết $\sqrt{x+1}-2$ và $\sqrt{2x+3}-3$.
+# Điều kiện
+Cần $x+1\ge 0$ và $2x+3\ge 0$, tức $x\ge -1$.
+# Đoán nghiệm để biết phải trừ số nào
+? Bình phương hai lần sẽ ra phương trình bậc tám. Thay vào đó, ta tìm một nghiệm đẹp. $x+1$ và $2x+3$ cùng là số chính phương khi $x=3$: $2+3=5=9-4$, đúng.
+Vì $x=3$ là nghiệm, ta muốn làm lộ ra thừa số $x-3$ ở mọi số hạng. Căn thứ nhất bằng 2 tại $x=3$ nên trừ 2, căn thứ hai trừ 3, vế phải trừ 5.
+# Nhân liên hợp
+$$ \left(\sqrt{x+1}-2\right)+\left(\sqrt{2x+3}-3\right)=x^2-9
+$$ \dfrac{x-3}{\sqrt{x+1}+2}+\dfrac{2(x-3)}{\sqrt{2x+3}+3}=(x-3)(x+3)
+Chuyển vế và đặt nhân tử chung: $x=3$ hoặc
+$$ \dfrac{1}{\sqrt{x+1}+2}+\dfrac{2}{\sqrt{2x+3}+3}=x+3\qquad(*)
+# Chứng minh (*) vô nghiệm
+? Muốn chứng minh hai vế không bao giờ bằng nhau, hãy so độ lớn. Vế trái là hai phân số có mẫu khá to nên nhỏ; vế phải tối thiểu bằng 2 vì $x\ge -1$.
+Vì $\sqrt{x+1}+2\ge 2$ và $\sqrt{2x+3}+3> 3$, vế trái của (*) nhỏ hơn $\dfrac12+\dfrac23=\dfrac76$.
+Vế phải của (*) ít nhất bằng $-1+3=2>\dfrac76$. Vậy (*) vô nghiệm.
+end: Phương trình có nghiệm duy nhất $x=3$.
+look: Bước chặn (*) là linh hồn của bài. Nếu chặn chưa đủ mạnh, hãy khai thác thêm điều kiện: ở đây vế trái ban đầu dương nên $x^2>4$, kết hợp $x\ge -1$ được $x>2$, khi đó vế phải của (*) còn lớn hơn 5.
+--- ex | HSG | Đặt ẩn phụ không hoàn toàn
+q: Giải phương trình $x^2+5x+4=(x+5)\sqrt{x^2+4}$. Tính tích các nghiệm.
+ans: -21 | 0.001 |
+ask: Tích các nghiệm bằng
+hint: Biểu thức trong căn là $x^2+4$, và $x^2+4$ cũng nằm sẵn ở vế trái.
+hint: Đặt $t=\sqrt{x^2+4}$ rồi coi phương trình là phương trình bậc hai của $t$, còn $x$ tạm coi như tham số.
+# Nhìn ra ẩn phụ
+? Căn nhân với $(x+5)$ nên không thể đặt ẩn phụ cho hết $x$. Nhưng ta có thể giữ cả $x$ và $t$ trong một phương trình, coi $x$ là "tham số". Đó là lí do gọi là ẩn phụ không hoàn toàn.
+Đặt $t=\sqrt{x^2+4}$, $t\ge 2$. Vế trái là $(x^2+4)+5x=t^2+5x$. Phương trình thành
+$$ t^2-(x+5)t+5x=0
+# Phân tích
+Nhẩm hai số có tổng $x+5$, tích $5x$: đó là $x$ và $5$. Vậy $(t-x)(t-5)=0$.
+(Nếu không nhẩm được, tính $\Delta=(x+5)^2-20x=(x-5)^2$, là bình phương nên căn được.)
+# Giải hai nhánh
+Nhánh $t=x$: $\sqrt{x^2+4}=x$ kéo theo $x\ge 0$ và $x^2+4=x^2$, vô lí.
+Nhánh $t=5$: $x^2+4=25\iff x=\pm\sqrt{21}$. Phương trình xác định với mọi $x$ và phép đặt tương đương nên cả hai đều nhận.
+end: $x=\pm\sqrt{21}$, tích hai nghiệm bằng $-21$.
+look: Cách này chạy được vì $\Delta$ là một bình phương. Gặp bài mà $\Delta$ chưa đẹp, hãy tách $x^2$ theo tỉ lệ khác, chẳng hạn viết vế trái thành $k(x^2+4)+\dots$ rồi chọn $k$ để $\Delta$ thành bình phương.
+--- ex | HSG | So sánh hai vế
+q: Giải phương trình $\sqrt{x-1}+\sqrt{9-x}=x^2-10x+29$.
+ans: 5 | 0.001 |
+ask: Nghiệm của phương trình là $x=$
+hint: Hai biểu thức trong căn có tổng bằng 8, không phụ thuộc $x$. Vậy tổng hai căn lớn nhất bằng bao nhiêu?
+hint: Vế phải viết được thành $(x-5)^2+\dots$
+# Nhận ra hai vế "ngược chiều nhau"
+? Tổng hai căn với $(x-1)+(9-x)=8$ không đổi thì có giá trị lớn nhất. Vế phải là tam thức hệ số dương thì có giá trị nhỏ nhất. Nếu hai số đó bằng nhau, phương trình bị "kẹp".
+Điều kiện: $1\le x\le 9$.
+# Chặn vế trái
+Với $a,b\ge 0$ ta có $(a+b)^2\le 2(a^2+b^2)$, vì hiệu hai vế là $(a-b)^2\ge 0$. Áp dụng:
+$$ \left(\sqrt{x-1}+\sqrt{9-x}\right)^2\le 2\cdot 8=16
+nên vế trái $\le 4$, dấu bằng khi $x-1=9-x$, tức $x=5$.
+# Chặn vế phải
+$x^2-10x+29=(x-5)^2+4\ge 4$, dấu bằng khi $x=5$.
+# Kết luận
+Vế trái $\le 4\le$ vế phải, nên hai vế bằng nhau chỉ khi cả hai cùng bằng 4, tức $x=5$. Thử lại: $\sqrt4+\sqrt4=4$, đúng.
+end: $x=5$.
+look: Em có thể tự chế ra bài kiểu này: chọn hai căn có tổng bình phương không đổi, rồi ghép với một tam thức có đỉnh đúng tại chỗ hai căn bằng nhau. Biết cách người ta ra đề thì nhận dạng rất nhanh.
+
+=== he-phuong-trinh | 10 | hsg | Hệ phương trình không bậc nhất | Hệ phương trình
+brief: Hệ đối xứng và hệ có một phương trình phân tích được thành tích.
+out: Hệ phương trình bậc hai hai ẩn không còn trong sách giáo khoa chương trình 2018. Đề HSG vẫn ra đều, nên phần này học riêng cho đội tuyển.
+seen: HSG tỉnh An Giang lớp 12 (2025–2026), HSG tỉnh Đắk Lắk lớp 12 (2025–2026), HSG Toán 11 THPT Số 1 Lê Hồng Phong, Đắk Lắk (2025–2026, hệ đối xứng).
+lead: Hệ khó không phải vì tính nhiều mà vì phải tìm được một mối liên hệ đơn giản giữa $x$ và $y$. Hầu hết các hệ trong đề đều giấu mối liên hệ đó trong một phương trình, hoặc trong hiệu hai phương trình.
+lessons: 10-17, 10-18
+f: Hệ đối xứng loại II :: \begin{cases}f(x;y)=0\\ f(y;x)=0\end{cases}\Rightarrow (x-y)\cdot h(x;y)=0
+f: Tách nhân tử :: x^2-xy-2y^2=(x+y)(x-2y)
+f: Hiệu hai bình phương :: x^2-y^2=(x-y)(x+y)
+know: Phân tích đa thức hai biến thành nhân tử.
+know: Phương pháp thế.
+sign: Đổi chỗ $x$ và $y$ thì hai phương trình đổi chỗ cho nhau: hệ đối xứng loại II, trừ hai vế.
+sign: Một phương trình có vế phải bằng 0, gồm các số hạng bậc hai và bậc một: thử phân tích nhân tử.
+think: Trừ hoặc cộng hai phương trình có làm mất số hạng khó không?
+think: Coi một phương trình là bậc hai theo $x$, $\Delta$ có là bình phương của một biểu thức chứa $y$ không?
+step: Tìm mối liên hệ đơn giản (nhân tử bậc nhất) giữa $x$ và $y$.
+step: Chia trường hợp theo từng nhân tử, thế vào phương trình còn lại.
+step: Giải phương trình một ẩn, trả về đủ cặp $(x;\ y)$.
+step: Thử lại các cặp vào cả hai phương trình.
+trap: Chia hai vế cho $x-y$ và mất nghiệm $x=y$.
+trap: Ghép nhầm cặp: nghiệm là cặp số, không phải danh sách $x$ và danh sách $y$.
+--- ex | HSG | Hệ đối xứng: trừ hai vế
+q: Giải hệ phương trình $\begin{cases}x^2=3x+2y\\ y^2=3y+2x\end{cases}$ Tính tổng tất cả các giá trị $x+y$ lấy trên mọi nghiệm $(x;\ y)$.
+ans: 12 | 0.001 |
+ask: Tổng các giá trị $x+y$ bằng
+hint: Đổi chỗ $x$ và $y$, hệ có thay đổi không?
+hint: Trừ hai phương trình, nhân tử $x-y$ sẽ hiện ra.
+# Nhận dạng
+? Đổi vai $x$ và $y$ thì phương trình trên thành phương trình dưới. Vậy khi $x=y$, hai phương trình là một. Điều đó báo trước rằng hiệu của chúng chia hết cho $x-y$.
+Trừ vế theo vế:
+$$ x^2-y^2=3(x-y)-2(x-y)\iff (x-y)(x+y-1)=0
+# Trường hợp x = y
+Thế vào phương trình đầu: $x^2=5x\iff x=0$ hoặc $x=5$. Hai nghiệm: $(0;\ 0)$ và $(5;\ 5)$.
+# Trường hợp x + y = 1
+Thế $y=1-x$ vào phương trình đầu: $x^2=3x+2-2x\iff x^2-x-2=0\iff x=2$ hoặc $x=-1$. Hai nghiệm: $(2;\ -1)$ và $(-1;\ 2)$.
+# Thử lại
+Với $(2;\ -1)$: $4=6-2$ và $1=-3+4$, đúng cả hai. Các cặp khác thử tương tự.
+Tổng các giá trị $x+y$: $0+10+1+1=12$.
+end: Hệ có bốn nghiệm $(0;0)$, $(5;5)$, $(2;-1)$, $(-1;2)$; tổng cần tìm bằng 12.
+look: Nghiệm của hệ đối xứng luôn đi theo đôi: có $(2;\ -1)$ thì có $(-1;\ 2)$. Nếu bài làm của em thiếu một nửa đôi, chắc chắn đã sót.
+--- ex | HSG | Phân tích một phương trình thành nhân tử
+q: Hệ phương trình $\begin{cases}x^2-xy-2y^2+x+y=0\\ x^2+xy+3y^2=27\end{cases}$ có bao nhiêu nghiệm $(x;\ y)$?
+ans: 4 | 0.001 | nghiệm
+hint: Bốn số hạng đầu của phương trình thứ nhất: ba số hạng bậc hai phân tích được thành tích hai nhị thức.
+hint: $x^2-xy-2y^2=(x+y)(x-2y)$.
+# Chọn phương trình để khai thác
+? Phương trình thứ hai có vế phải là 27, khó tách. Phương trình thứ nhất bằng 0, nếu viết được thành tích thì hệ vỡ thành hai hệ dễ.
+Coi $x^2-xy-2y^2$ là tam thức của $x$: tích hai nghiệm $-2y^2$, tổng $y$, nên hai nghiệm là $2y$ và $-y$. Vậy
+$$ x^2-xy-2y^2+x+y=(x+y)(x-2y)+(x+y)=(x+y)(x-2y+1)
+# Trường hợp x = −y
+Thế vào phương trình hai: $y^2-y^2+3y^2=27\iff y=\pm3$. Hai nghiệm $(-3;\ 3)$ và $(3;\ -3)$.
+# Trường hợp x = 2y − 1
+$(2y-1)^2+(2y-1)y+3y^2=27\iff 9y^2-5y-26=0$.
+$\Delta=25+936=961=31^2$, nên $y=2$ hoặc $y=-\dfrac{13}{9}$. Hai nghiệm $(3;\ 2)$ và $\left(-\dfrac{35}{9};\ -\dfrac{13}{9}\right)$.
+# Kiểm tra trùng nhau
+Bốn cặp đôi một khác nhau, thử lại đều đúng.
+end: Hệ có 4 nghiệm.
+look: Khi không nhẩm được nhân tử, hãy coi cả phương trình là bậc hai theo $x$: $x^2+(1-y)x-2y^2+y=0$ có $\Delta=(1-y)^2+8y^2-4y=(3y-1)^2$. $\Delta$ là bình phương thì chắc chắn phân tích được.

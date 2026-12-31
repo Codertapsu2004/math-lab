@@ -16,7 +16,7 @@ export function parse(h: string): Route {
   if (t) return { k: 'notebook', tab: t[1] || 'tong-quan' };
   t = p.match(/^tai-khoan(?:\/([a-z-]+))?$/);
   if (t) return { k: 'account', sub: t[1] || '' };
-  t = p.match(/^lo-trinh\/nang-cao(?:\/([a-z-]+))?$/);
+  t = p.match(/^lo-trinh\/nang-cao(?:\/([a-z0-9-]+))?$/);
   if (t) return { k: 'adv', id: t[1] || '' };
   t = p.match(/^(?:lo-trinh|on-bai)(?:\/(10|11|12))?(?:\?.*)?$/);
   if (t) return { k: 'path', g: +(t[1] || 0) };

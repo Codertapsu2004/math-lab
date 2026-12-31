@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.9]
+\tikzset{n/.style={draw,rounded corners=3pt,inner sep=4pt,fill=white}}
+\node[n] (O) at (0,0) {Người xem};
+\node[n] (G) at (3.4,1.5) {$G$: bấm giỏ}; \node[n] (N) at (3.4,-1.5) {$\overline G$: không bấm};
+\node[n,fill=orange!25] (GC) at (7.2,2.2) {$C$: chốt}; \node[n] (GK) at (7.2,0.8) {$\overline C$};
+\node[n,fill=orange!25] (NC) at (7.2,-0.8) {$C$: chốt}; \node[n] (NK) at (7.2,-2.2) {$\overline C$};
+\draw (O)--(G) node[midway,above left]{$0{,}4$}; \draw (O)--(N) node[midway,below left]{$0{,}6$};
+\draw (G.east)--(GC.west) node[midway,above]{$0{,}75$}; \draw (G.east)--(GK.west) node[midway,below]{$0{,}25$};
+\draw (N.east)--(NC.west) node[midway,above]{$0{,}15$}; \draw (N.east)--(NK.west) node[midway,below]{$0{,}85$};
+\node[right=3pt of GC,orange!90!black] {$0{,}3$}; \node[right=3pt of NC,orange!90!black] {$0{,}09$};
+\end{tikzpicture}

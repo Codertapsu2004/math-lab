@@ -1,29 +1,80 @@
-/** Lộ trình học · Dạng nâng cao: mỗi dạng câu phân loại mức 8+ chia hai phía,
- *  bên trái là kiến thức cơ bản phải vững (bài SGK, công thức), bên phải là cách làm dạng nâng cao và ví dụ. */
-import { useEffect, useState } from 'react';
-import { ADV, advBySlug } from '../data/advanced';
+/** Lộ trình học · Dạng nâng cao.
+ *  #/lo-trinh/nang-cao/lop-10 (11, 12): danh sách dạng của lớp, lọc theo mục tiêu thi đại học hoặc HSG.
+ *  #/lo-trinh/nang-cao/<slug>: một dạng, gồm kiến thức nền, cách nghĩ và các bài mẫu có gợi ý, lời giải mở dần. */
+import { useEffect, useRef, useState } from 'react';
+import { ADV, advBySlug, advOf, loadAdv, type AdvBody, type AdvEx, type AdvLine, type AdvMeta, type Goal } from '../data/advanced';
 import { READY, titleOf } from '../data/curriculum';
-import { M, MB } from '../ui/M';
+import { MV } from '../ui/M';
 import { Ask } from '../ui/Ask';
-import { Reveal } from '../ui/Reveal';
 import { Fig } from '../ui/Quiz';
 import { useAuth } from '../store/auth';
 import { useLearn, STATE_NAME } from '../store/learn';
 import { PathTabs } from './GradeTabs';
 
-/** Chuỗi có $…$ thành chữ xen công thức. */
+const TEN: Record<Goal, string> = { dh: 'Thi đại học', hsg: 'Ôn HSG' };
+const URL = '#/lo-trinh/nang-cao/';
+const tenBai = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
+
+/** Chuỗi có $…$ thành chữ xen công thức. Dấu câu ngay sau công thức đi liền với công thức, không rơi xuống đầu dòng. */
 function R({ s }: { s: string }) {
   const p = s.split('$');
-  return <>{p.map((x, i) => i % 2 ? <M key={i} t={x} /> : <span key={i}>{x}</span>)}</>;
+  for (let i = 1; i < p.length - 1; i += 2) { const m = /^[,.;:?!)]+/.exec(p[i + 1]); if (m) { p[i] += `\\text{${m[0]}}`; p[i + 1] = p[i + 1].slice(m[0].length); } }
+  return <>{p.map((x, i) => i % 2 ? <MV key={i} t={x} /> : <span key={i}>{x}</span>)}</>;
 }
+const Nhan = ({ goal }: { goal: Goal[] }) => <>{goal.map(g => <span key={g} className={'adv-g g-' + g}>{TEN[g]}</span>)}</>;
+
+function GradeCards({ g }: { g: number }) {
+  return (
+    <nav className="adv-grades" aria-label="Dạng nâng cao theo lớp">
+      {[10, 11, 12].map(x => {
+        const a = advOf(x), n = (k: Goal) => a.filter(y => y.goal.includes(k)).length;
+        return <a key={x} className={'card adv-grade' + (x === g ? ' on' : '')} aria-current={x === g ? 'page' : undefined} href={`${URL}lop-${x}`}><b>Nâng cao lớp {x}</b><span>{a.length} dạng: {n('dh')} thi đại học, {n('hsg')} ôn HSG</span></a>;
+      })}
+    </nav>
+  );
+}
+
+function Overview({ g }: { g: number }) {
+  const [f, setF] = useState<Goal | null>(null);
+  useEffect(() => { document.title = `Dạng nâng cao lớp ${g} · Math Lab`; }, [g]);
+  const all = advOf(g), ds = all.filter(a => !f || a.goal.includes(f));
+  return (
+    <div className="wrap pg adv">
+      <span className="kicker">Lộ trình học</span>
+      <h1>Dạng nâng cao</h1>
+      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi học sinh giỏi các tỉnh, thành phố và đề thi đại học gần đây. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước, kèm lí do vì sao nghĩ tới bước đó.</p>
+      <PathTabs on="adv" />
+      <GradeCards g={g} />
+      <div className="adv-loc" role="group" aria-label="Lọc theo mục tiêu">
+        {([null, 'dh', 'hsg'] as (Goal | null)[]).map(k => <button key={k ?? 'all'} type="button" className={'tg' + (f === k ? ' on' : '')} aria-pressed={f === k} onClick={() => setF(k)}>{k ? TEN[k] : 'Tất cả'} ({k ? all.filter(a => a.goal.includes(k)).length : all.length})</button>)}
+      </div>
+      <ol className="adv-list">
+        {ds.map(a => (
+          <li key={a.slug}><a className="card adv-item" href={URL + a.slug}>
+            <span className="adv-n">{a.n}</span>
+            <b>{a.t}</b>
+            <span className="adv-brief"><R s={a.brief} /></span>
+            <span className="adv-meta"><Nhan goal={a.goal} />{a.out && <span className="adv-g g-out">Có phần ngoài SGK</span>}<span className="muted small">{a.ex} bài mẫu</span></span>
+          </a></li>
+        ))}
+      </ol>
+      <details className="card adv-nguon">
+        <summary>Các dạng này lấy từ đâu?</summary>
+        <p>Math Lab đọc khoảng 60 đề từ năm học 2022–2023 đến 2026–2027: đề HSG tỉnh, thành phố, cụm trường của cả ba lớp, đề Olympic, đề tốt nghiệp THPT 2026, đề tham khảo đánh giá năng lực và đề thi thử. Gần 30 đề đọc được trọn hoặc gần trọn, số còn lại chỉ đọc được một vài câu trích.</p>
+        <p>Vì vậy danh sách cho biết dạng nào đã gặp trong các đề đó, chưa phải thống kê đầy đủ của mọi tỉnh. Cấu trúc đề HSG mỗi tỉnh mỗi khác, em nên xem thêm đề các năm trước của tỉnh mình.</p>
+        <p>Đề bài trong phần này do Math Lab tự soạn theo dạng đã gặp, không chép lại câu trong đề thi. Mọi đáp số đều được tính lại bằng máy.</p>
+      </details>
+    </div>
+  );
+}
+
 /** Câu đúng sai 4 ý như Phần II của đề tốt nghiệp. */
-function DungSai({ q, it, hint }: { q: React.ReactNode; it: [string, boolean][]; hint: string }) {
+function DungSai({ it }: { it: [string, boolean][] }) {
   const [pick, setPick] = useState<(boolean | null)[]>(() => it.map(() => null));
   const [sh, setSh] = useState(false);
   const right = it.filter(([, v], j) => pick[j] === v).length;
   return (
     <div className="ask">
-      <div className="ask-q">{q}</div>
       <div className="tf">
         {it.map(([s, v], j) => (
           <div key={j} className={'tf-row' + (sh ? (pick[j] === v ? ' ok' : ' no') : '')}>
@@ -36,89 +87,145 @@ function DungSai({ q, it, hint }: { q: React.ReactNode; it: [string, boolean][];
       </div>
       <div className="ask-row"><button type="button" className="tg on" disabled={pick.some(c => c === null)} onClick={() => setSh(true)}>Kiểm tra</button></div>
       {sh && right === it.length && <p className="fb ok">Chính xác cả 4 ý!</p>}
-      {sh && right < it.length && <p className="fb no">Đúng {right}/4 ý, xem lại các ý viền đỏ. <R s={'Gợi ý: ' + hint} /></p>}
+      {sh && right < it.length && <p className="fb no">Đúng {right}/4 ý, xem lại các ý viền đỏ. Mở gợi ý bên dưới nếu cần.</p>}
     </div>
   );
 }
-const short = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
 
-export default function Advanced({ id }: { id: string }) {
-  const A = advBySlug(id) ?? ADV[0];
+function Lines({ b }: { b: AdvLine[] }) {
+  return <>{b.map(([k, s], i) => k === 'm' ? <MV key={i} t={s} d /> : k === 'w' ? <p key={i} className="adv-why"><b>Cách nghĩ.</b> <R s={s} /></p> : <p key={i}><R s={s} /></p>)}</>;
+}
+
+/** Bài mẫu: tự làm trước, mở dần gợi ý, rồi mở dần từng bước của lời giải. */
+function Bai({ e, i }: { e: AdvEx; i: number }) {
+  const [h, setH] = useState(0);
+  const [k, setK] = useState(0);
+  const N = e.steps.length, xong = k >= N;
+  return (
+    <article className="card adv-ex" aria-labelledby={'adv-ex-' + i}>
+      <header className="adv-ex-h"><span className="adv-stt">Bài mẫu {i + 1}</span><span className={'adv-g ' + (e.goal === 'HSG' ? 'g-hsg' : 'g-dh')}>{e.goal === 'HSG' ? 'Mức HSG' : 'Mức đề đại học'}</span></header>
+      <h3 id={'adv-ex-' + i}><R s={e.t} /></h3>
+      <div className={e.fig ? 'adv-de co-hinh' : 'adv-de'}>
+        <p className="adv-q"><R s={e.q} /></p>
+        {e.fig && <Fig n={e.fig} />}
+        {e.tf ? <DungSai it={e.tf} />
+          : e.ans !== undefined ? <Ask q={e.ask ? <R s={e.ask} /> : 'Đáp số của em:'} ans={e.ans} tol={e.tol} unit={e.unit ? <R s={e.unit} /> : undefined} hint="Mở gợi ý bên dưới nếu cần." />
+          : <p className="adv-note">Bài chứng minh: em viết thử ra giấy trước, rồi mở lời giải để so từng bước.</p>}
+      </div>
+
+      {h > 0 && <ol className="adv-hints">{e.hints.slice(0, h).map((s, j) => <li key={j}><b>Gợi ý {j + 1}.</b> <R s={s} /></li>)}</ol>}
+      <div className="adv-btns">
+        {h < e.hints.length && <button type="button" className="tg" onClick={() => setH(h + 1)}>{h ? 'Gợi ý tiếp' : 'Xem gợi ý'} ({h}/{e.hints.length})</button>}
+        {k === 0 && <button type="button" className="tg on" onClick={() => setK(1)}>Mở lời giải từng bước</button>}
+      </div>
+
+      {k > 0 && (
+        <div className="adv-sol">
+          <h4>Lời giải</h4>
+          <div className={e.solFig ? 'adv-giai co-hinh' : 'adv-giai'}>
+            {e.solFig && <Fig n={e.solFig} />}
+            <div>
+              <ol className="adv-steps">{e.steps.slice(0, k).map((s, j) => <li key={j}><h5><R s={s.h} /></h5><Lines b={s.b} /></li>)}</ol>
+              {xong && <p className="adv-end"><b>Kết luận.</b> <R s={e.end} /></p>}
+              {xong && e.look.length > 0 && <div className="adv-look"><b>Nhìn lại</b>{e.look.map((s, j) => <p key={j}><R s={s} /></p>)}</div>}
+              <div className="adv-btns">
+                {!xong && <button type="button" className="tg on" onClick={() => setK(k + 1)}>Bước tiếp</button>}
+                {!xong && <button type="button" className="tg" onClick={() => setK(N)}>Hiện hết</button>}
+                <button type="button" className="tg" onClick={() => setK(0)}>Đóng lời giải</button>
+                <span className="muted small">Bước {Math.min(k, N)}/{N}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {e.src && <p className="muted small adv-src">{e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer">{e.src}</a> : e.src}. Số liệu và lời văn do Math Lab soạn lại.</p>}
+    </article>
+  );
+}
+
+function Pick({ A }: { A: AdvMeta }) {
+  const box = useRef<HTMLElement>(null);
+  // Trên điện thoại hàng này cuộn ngang: đưa dạng đang mở vào tầm nhìn.
+  useEffect(() => { const b = box.current, on = b?.querySelector<HTMLElement>('.on'); if (b && on) b.scrollLeft = on.offsetLeft - b.offsetLeft - 12; }, [A.slug]);
+  return (
+    <nav className="adv-pick" aria-label={`Các dạng nâng cao lớp ${A.g}`} ref={box}>
+      {advOf(A.g).map(a => <a key={a.slug} href={URL + a.slug} className={'adv-chip' + (a.slug === A.slug ? ' on' : '')} aria-current={a.slug === A.slug ? 'page' : undefined}><span className="adv-n">{a.n}</span>{a.short}</a>)}
+    </nav>
+  );
+}
+
+function Dang({ A }: { A: AdvMeta }) {
+  const [B, setB] = useState<AdvBody | null>(null);
+  const [err, setErr] = useState(false);
   const mode = useAuth(s => s.mode);
   const L = useLearn();
   const known = mode === 'user' && L.st === 'ok';
-  useEffect(() => { document.title = `Dạng nâng cao: ${A.short} · Math Lab`; }, [A.slug]);
+  useEffect(() => {
+    document.title = `Dạng nâng cao: ${A.short} · Math Lab`;
+    let on = true; setB(null); setErr(false);
+    loadAdv(A.g).then(x => { if (on) setB(x.find(b => b.slug === A.slug) ?? null); }, () => { if (on) setErr(true); });
+    return () => { on = false; };
+  }, [A]);
+  const cung = advOf(A.g), truoc = cung[A.n - 2], sau = cung[A.n];
   return (
     <div className="wrap pg adv">
-      <span className="kicker">Lộ trình học</span>
-      <h1>Các dạng nâng cao mức 8+</h1>
-      <p className="lead">Bảy dạng câu phân loại gặp nhiều nhất trong đề thi thử tốt nghiệp THPT 2025–2026 của các Sở và trường. Mỗi dạng chia hai phía: phía xanh là kiến thức cơ bản phải vững trước, phía cam là cách nhận dạng, hướng tư duy, các bước làm và ví dụ làm ngay trên trang theo dạng đúng sai hoặc trả lời ngắn.</p>
-      <PathTabs on="adv" />
-      <nav className="adv-pick" aria-label="Chọn dạng">
-        {ADV.map(a => (
-          <a key={a.slug} href={'#/lo-trinh/nang-cao/' + a.slug} className={'adv-chip' + (a.slug === A.slug ? ' on' : '')} aria-current={a.slug === A.slug ? 'page' : undefined}>
-            <span className="adv-n">{a.n}</span>{a.short}
-          </a>
-        ))}
-      </nav>
-
+      <p className="adv-crumb"><a href={`${URL}lop-${A.g}`}>← Dạng nâng cao lớp {A.g}</a></p>
+      <Pick A={A} />
       <header className="adv-head">
-        <span className="kick">Dạng {A.n} · gặp {A.freq}</span>
-        <h2>{A.t}</h2>
-        <p className="muted" style={{ margin: 0 }}>{A.seen}</p>
+        <span className="adv-meta"><span className="kick">Lớp {A.g} · Dạng {A.n}</span><Nhan goal={A.goal} /></span>
+        <h1>{A.t}</h1>
+        {B && <p className="lead"><R s={B.lead} /></p>}
       </header>
-
-      <div className="adv-split" key={A.slug}>
-        <section className="card adv-side adv-base" aria-labelledby="adv-base-h">
-          <span className="adv-tag base">Kiến thức cơ bản</span>
-          <h3 id="adv-base-h">Phải vững trước khi luyện dạng này</h3>
-          <h4>Bài học nền</h4>
-          <ul className="adv-ls">
-            {A.lessons.map(l => {
-              const st = known ? L.info(l).state : null;
-              return <li key={l}>{READY[l] ? <a href={READY[l]}>{short(l)}. {titleOf(l)}</a> : <span>{short(l)}. {titleOf(l)} <span className="muted small">(đang soạn)</span></span>}{st && <> <span className={'st st-' + st}>{STATE_NAME[st]}</span></>}</li>;
-            })}
-          </ul>
-          <h4>Công thức cốt lõi</h4>
-          <div className="adv-fs">
-            {A.formulas.map(f => <div key={f.k} className="adv-f"><span className="muted small">{f.k}</span><MB t={f.tex} /></div>)}
-          </div>
-          <h4>Kĩ năng cần có</h4>
-          <ul>{A.know.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
-        </section>
-
-        <section className="card adv-side adv-up" aria-labelledby="adv-up-h">
-          <span className="adv-tag up">Dạng nâng cao</span>
-          <h3 id="adv-up-h">Cách làm và hướng tư duy</h3>
-          <h4>Nhận dạng đề</h4>
-          <ul>{A.sign.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
-          <h4>Hướng tư duy: tự hỏi mình</h4>
-          <ul className="adv-think">{A.think.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
-          <h4>Các bước làm</h4>
-          <ol>{A.steps.map((k, i) => <li key={i}><R s={k} /></li>)}</ol>
-          <h4>Bẫy thường gặp</h4>
-          <ul className="adv-trap">{A.traps.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
-
-          {A.ex.map((e, i) => (
-            <article key={i} className="adv-ex">
-              <div className="adv-ex-h"><b>Ví dụ {i + 1}</b><span className="adv-kind">{e.tf ? 'Phần II · Đúng sai' : 'Phần III · Trả lời ngắn'}</span><a className="muted small" href={e.href} target="_blank" rel="noopener noreferrer">{e.src}</a></div>
-              {e.tf
-                ? <DungSai q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} it={e.tf} hint={e.hint} />
-                : <Ask q={<><R s={e.q} />{e.fig && <Fig n={e.fig} />}</>} ans={e.ans!} tol={e.tol} unit={e.unit} hint={<R s={'Gợi ý: ' + e.hint} />} />}
-              <Reveal q="Xem lời giải từng bước">
-                {e.solFig && <Fig n={e.solFig} />}
-                <ol>{e.sol.map((s, j) => <li key={j}><R s={s} /></li>)}</ol>
-              </Reveal>
-            </article>
-          ))}
-          <p className="muted small" style={{ margin: '14px 0 0' }}>Ví dụ phỏng theo ý tưởng câu trong đề thi thử nêu ở đầu mỗi ví dụ; số liệu và lời văn do Math Lab soạn lại, đáp số đã kiểm tra.</p>
-        </section>
-      </div>
-
-      <nav className="adv-nav">
-        {A.n > 1 && <a className="btn btn-s" href={'#/lo-trinh/nang-cao/' + ADV[A.n - 2].slug}>← Dạng {A.n - 1}. {ADV[A.n - 2].short}</a>}
-        {A.n < ADV.length && <a className="btn btn-s btn-p" href={'#/lo-trinh/nang-cao/' + ADV[A.n].slug}>Dạng {A.n + 1}. {ADV[A.n].short} →</a>}
+      {err && <p className="msg no">Chưa tải được nội dung. Em kiểm tra mạng rồi <a href={URL + A.slug} onClick={e => { e.preventDefault(); location.reload(); }}>tải lại trang</a>.</p>}
+      {!B && !err && <p className="muted">Đang mở…</p>}
+      {B && <>
+        {B.out && <p className="card adv-out"><b>Ngoài sách giáo khoa.</b> <R s={B.out} /></p>}
+        <div className="adv-split">
+          <section className="card adv-side adv-base" aria-labelledby="adv-base-h">
+            <span className="adv-tag base">Kiến thức cơ bản</span>
+            <h2 id="adv-base-h">Phải vững trước khi luyện</h2>
+            <h4>Bài học nền</h4>
+            <ul className="adv-ls">
+              {B.lessons.map(l => {
+                const st = known ? L.info(l).state : null;
+                return <li key={l}>{READY[l] ? <a href={READY[l]}>{tenBai(l)}. {titleOf(l)}</a> : <span>{tenBai(l)}. {titleOf(l)} <span className="muted small">(đang soạn)</span></span>}{st && <> <span className={'st st-' + st}>{STATE_NAME[st]}</span></>}</li>;
+              })}
+            </ul>
+            <h4>Công thức cốt lõi</h4>
+            <div className="adv-fs">{B.formulas.map(f => <div key={f.k} className="adv-f"><span className="muted small">{f.k}</span><MV t={f.tex} d /></div>)}</div>
+            <h4>Kĩ năng cần có</h4>
+            <ul>{B.know.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
+          </section>
+          <section className="card adv-side adv-up" aria-labelledby="adv-up-h">
+            <span className="adv-tag up">Cách nghĩ</span>
+            <h2 id="adv-up-h">Nhận ra dạng và tìm hướng giải</h2>
+            <h4>Nhận dạng đề</h4>
+            <ul>{B.sign.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
+            <h4>Tự hỏi mình</h4>
+            <ul className="adv-think">{B.think.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
+            <h4>Các bước làm</h4>
+            <ol>{B.steps.map((k, i) => <li key={i}><R s={k} /></li>)}</ol>
+            <h4>Bẫy thường gặp</h4>
+            <ul className="adv-trap">{B.traps.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
+            <h4>Đã gặp ở</h4>
+            <p className="small adv-seen"><R s={B.seen} /></p>
+          </section>
+        </div>
+        <h2 className="adv-exs">Bài mẫu có lời giải</h2>
+        <p className="muted">Em tự làm trước. Bí thì mở từng gợi ý, rồi mới mở lời giải; mỗi lần bấm hiện thêm một bước.</p>
+        {B.ex.map((e, i) => <Bai key={A.slug + i} e={e} i={i} />)}
+      </>}
+      <nav className="adv-nav" aria-label="Dạng trước và dạng sau">
+        {truoc && <a className="btn btn-s" href={URL + truoc.slug}>← {truoc.short}</a>}
+        {sau && <a className="btn btn-s btn-p" href={URL + sau.slug}>{sau.short} →</a>}
       </nav>
     </div>
   );
+}
+
+export default function Advanced({ id }: { id: string }) {
+  const pg = useAuth(s => s.profile?.grade);
+  const A = advBySlug(id), m = id.match(/^lop-(10|11|12)$/);
+  if (A) return <Dang A={A} />;
+  return <Overview g={m ? +m[1] : pg || 10} />;
 }

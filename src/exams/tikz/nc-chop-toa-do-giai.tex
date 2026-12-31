@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x={(-0.5cm,-0.42cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.15]
+\draw[thick] (0,0,2.9)--(1.5,0,0);
+\draw[thick] (0,0,2.9)--(0,2.9,0);
+\draw[very thick,blue!70!black] (1.5,0,0)--(0,2.9,0);
+\draw[very thick,dashed,orange!90!black] (0,0,2.9)--(-1.5,0,0);
+\draw[dashed] (-1.5,0,0)--(1.5,0,0);
+\draw[dashed] (-1.5,0,0)--(0,2.9,0);
+\draw[dashed] (0,0,2.9)--(0,0,0);
+\draw[dashed] (0,0,0)--(0,2.9,0);
+\draw[->,thick,blue!70!black] (1.5,0,0)--(2.4,0,0) node[left]{$x$};
+\draw[->,thick,blue!70!black] (0,2.9,0)--(0,3.77,0) node[below]{$y$};
+\draw[->,thick,blue!70!black] (0,0,2.9)--(0,0,3.625) node[left]{$z$};
+\fill (0,0,2.9) circle (1.30pt) node[above right]{$S$};
+\fill (-1.5,0,0) circle (1.30pt) node[above left]{$A$};
+\fill (1.5,0,0) circle (1.30pt) node[above left]{$B$};
+\fill (0,2.9,0) circle (1.30pt) node[below right]{$C$};
+\fill (0,0,0) circle (1.30pt) node[left]{$H$};
+\end{tikzpicture}

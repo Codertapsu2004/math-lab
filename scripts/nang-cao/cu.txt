@@ -1,0 +1,454 @@
+=== xac-suat | 12 | dh | Xác suất có điều kiện, toàn phần và Bayes | Xác suất có điều kiện
+brief: Biết kết quả, hỏi ngược nguyên nhân: sơ đồ cây và công thức Bayes.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (9 trên 39 bài vận dụng đọc được). Thường là câu chặn điểm 9–10 ở Phần III, có khi là ý d của Phần II.
+lead: Đề kể một câu chuyện có hai tầng: nguyên nhân xảy ra trước, kết quả thấy sau. Vẽ được sơ đồ cây là đã xong hơn nửa bài, phần còn lại chỉ là nhân dọc và cộng ngang.
+lessons: 10-26, 11-28, 11-29, 11-30, 12-18, 12-19
+f: Xác suất có điều kiện :: P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}
+f: Công thức nhân :: P(A\cap B)=P(B)\cdot P(A\mid B)
+f: Xác suất toàn phần :: P(A)=P(B)P(A\mid B)+P(\overline B)P(A\mid \overline B)
+f: Bayes :: P(B\mid A)=\dfrac{P(B)P(A\mid B)}{P(A)}
+f: Biến cố đối :: P(\text{ít nhất một})=1-P(\text{không có cái nào})
+know: Phân biệt biến cố giao, biến cố hợp, biến cố độc lập.
+know: Tính xác suất cổ điển bằng đếm: số kết quả thuận lợi chia số kết quả có thể.
+sign: Đề có cụm "biết rằng…", "nếu đã…", "trong số những người…".
+sign: Có hai tầng: một sự việc xảy ra trước (chọn hộp, có bệnh, bấm giỏ hàng) rồi mới đến kết quả quan sát được.
+sign: Đề cho tỉ lệ phần trăm theo từng nhóm.
+think: Sự việc nào xảy ra trước, sự việc nào quan sát được sau? Đó là tầng 1 và tầng 2 của sơ đồ cây.
+think: Đề hỏi xác suất "xuôi" (từ nguyên nhân ra kết quả) hay "ngược" (biết kết quả, hỏi nguyên nhân)? Hỏi ngược là Bayes.
+think: Chữ "biết rằng" đứng trước biến cố nào? Biến cố đó nằm ở mẫu số.
+step: Đặt tên biến cố bằng chữ, viết rõ mỗi chữ nghĩa là gì.
+step: Vẽ sơ đồ cây: tầng 1 là các nguyên nhân, tầng 2 là kết quả; ghi xác suất lên từng nhánh.
+step: Nhân dọc theo nhánh để được xác suất giao; cộng các nhánh cùng kết quả để được xác suất toàn phần.
+step: Hỏi ngược thì lấy nhánh cần tìm chia cho tổng các nhánh cùng kết quả.
+step: Giữ phân số đến cuối, chỉ làm tròn ở bước ghi đáp số.
+trap: Nhầm $P(A\mid B)$ với $P(B\mid A)$.
+trap: Quên nhánh "không xảy ra" khi tính toàn phần.
+trap: Làm tròn ở bước giữa nên lệch ở chữ số cuối.
+--- ex | ĐH | Livestream bán hàng, câu đúng sai
+src: Phỏng theo câu bán hàng livestream, đề liên trường THPT Nghệ An lần 5 (2026)
+href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-lan-5-mon-toan-lien-truong-thpt-nghe-an.html
+solFig: nc-cay-livestream
+q: Trong một buổi livestream, 40% người xem bấm vào giỏ hàng. Người đã bấm giỏ hàng thì 75% chốt đơn; người không bấm thì chỉ 15% chốt đơn. Chọn ngẫu nhiên một người xem.
+tf: Đ | Xác suất người đó không bấm vào giỏ hàng là 0,6.
+tf: S | Biết người đó không bấm vào giỏ hàng, xác suất người đó chốt đơn là 0,85.
+tf: Đ | Xác suất người đó chốt đơn là 0,39.
+tf: S | Biết người đó đã chốt đơn, xác suất người đó đã bấm vào giỏ hàng lớn hơn 0,8.
+hint: Vẽ sơ đồ cây: tầng 1 là bấm hay không bấm giỏ hàng, tầng 2 là chốt hay không chốt đơn. Ghi xác suất lên bốn nhánh.
+hint: Ý d là câu hỏi ngược: biết đã chốt đơn, hỏi có bấm giỏ hàng không. Biến cố "đã chốt đơn" nằm ở mẫu số.
+# Đặt tên biến cố
+Gọi $G$ là biến cố "người đó bấm giỏ hàng", $C$ là biến cố "người đó chốt đơn".
+Đề cho: $P(G)=0,4$, $P(C\mid G)=0,75$, $P(C\mid\overline G)=0,15$.
+? Ba con số phần trăm trong đề không cùng loại. Số 40% tính trên tất cả người xem, còn 75% và 15% chỉ tính trong từng nhóm. Viết kí hiệu ra giấy là để không lẫn hai loại này.
+# Hai ý đọc thẳng từ đề
+a) $P(\overline G)=1-0,4=0,6$. Đúng.
+b) $P(C\mid\overline G)=0,15$. Số $0,85$ là xác suất không chốt đơn. Sai.
+# Nhân dọc hai nhánh dẫn đến chốt đơn
+Bấm giỏ rồi chốt: $P(G\cap C)=0,4\cdot0,75=0,3$.
+Không bấm mà vẫn chốt: $P(\overline G\cap C)=0,6\cdot0,15=0,09$.
+c) Hai nhánh này không thể cùng xảy ra, nên $P(C)=0,3+0,09=0,39$. Đúng.
+# Câu hỏi ngược
+? Biết người đó đã chốt đơn, ta chỉ còn nhìn vào nhóm chốt đơn, chiếm $0,39$. Trong nhóm ấy, phần đến từ người bấm giỏ hàng là $0,3$. Tỉ lệ cần tìm là phần chia cho cả nhóm.
+$$ P(G\mid C)=\dfrac{P(G\cap C)}{P(C)}=\dfrac{0,3}{0,39}\approx0,77<0,8
+d) Sai.
+end: a) Đúng, b) Sai, c) Đúng, d) Sai.
+look: Thử nghĩ bằng số người cho dễ thấy: cứ 100 người xem có 40 người bấm giỏ, 30 người trong số đó chốt đơn; 60 người không bấm, 9 người chốt đơn. Tổng 39 người chốt, 30 người từng bấm giỏ. Công thức Bayes chỉ là phép chia $30:39$.
+--- ex | ĐH | Hai hệ thống cùng báo lỗi
+src: Phỏng theo câu hai hệ thống kiểm định, đề THPT chuyên Trần Đại Nghĩa, TP.HCM (2026)
+href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-tran-dai-nghia-tp-hcm.html
+q: Một nhà máy có 5% sản phẩm lỗi. Hai hệ thống A và B kiểm tra độc lập. Với sản phẩm lỗi, A báo lỗi với xác suất 0,9 và B với xác suất 0,8. Với sản phẩm tốt, A báo nhầm là lỗi với xác suất 0,1 và B với xác suất 0,05. Một sản phẩm bị cả hai hệ thống báo lỗi. Xác suất nó thực ra là sản phẩm tốt bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+ans: 0.12 | 0.006 | 
+hint: Hai hệ thống độc lập nên xác suất cùng báo lỗi là tích hai xác suất, tính riêng cho sản phẩm lỗi và sản phẩm tốt.
+hint: Tầng 1 là sản phẩm lỗi hay tốt (0,05 và 0,95). Tầng 2 là cả hai hệ thống báo lỗi.
+# Dựng sơ đồ hai tầng
+Gọi $L$ là biến cố "sản phẩm lỗi", $H$ là biến cố "cả hai hệ thống báo lỗi". Đề hỏi $P(\overline L\mid H)$.
+$P(L)=0,05$, $P(\overline L)=0,95$.
+# Tính xác suất cùng báo lỗi trong từng trường hợp
+? Hai máy kiểm tra độc lập với nhau khi đã biết sản phẩm thuộc loại nào. Vì vậy phải nhân riêng trong từng loại, không được nhân chung ngay từ đầu.
+Sản phẩm lỗi: $P(H\mid L)=0,9\cdot0,8=0,72$.
+Sản phẩm tốt: $P(H\mid\overline L)=0,1\cdot0,05=0,005$.
+# Nhân dọc, cộng ngang
+Nhánh lỗi: $0,05\cdot0,72=0,036$. Nhánh tốt: $0,95\cdot0,005=0,00475$.
+$P(H)=0,036+0,00475=0,04075$.
+# Hỏi ngược
+$$ P(\overline L\mid H)=\dfrac{0,00475}{0,04075}\approx0,12
+end: Xác suất sản phẩm đó thực ra là tốt khoảng $0,12$.
+look: Khi sản phẩm tốt, xác suất cả hai máy cùng báo nhầm chỉ có $0,5\%$, vậy mà trong số bị báo lỗi vẫn có khoảng 12% là hàng tốt. Lí do là hàng tốt chiếm tới 95%, nên một tỉ lệ rất nhỏ của nó vẫn đáng kể.
+look: Hiện tượng này giải thích vì sao xét nghiệm dương tính với một bệnh hiếm thường phải làm lại lần hai.
+
+=== toi-uu | 12 | dh | Tối ưu thực tế bằng đạo hàm | Tối ưu bằng đạo hàm
+brief: Chi phí ít nhất, thời gian ngắn nhất, thể tích lớn nhất.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (7 trên 39 bài vận dụng đọc được). Thường ở Phần III: bài chi phí, quãng đường, thời gian hoặc thể tích.
+lead: Bài toán thực tế nghe dài nhưng chỉ có một câu hỏi thật sự: chọn đại lượng nào làm $x$. Chọn xong thì viết hàm, tính đạo hàm và so sánh như bài trong sách.
+lessons: 11-31, 11-32, 12-1, 12-2, 12-5
+f: Đạo hàm căn :: \left(\sqrt{u}\right)'=\dfrac{u'}{2\sqrt{u}}
+f: Điểm có thể đạt cực trị :: f'(x)=0\ \text{hoặc}\ f'(x)\ \text{không xác định}
+f: GTLN, GTNN trên đoạn :: \max_{[a;b]} f=\max\{f(a),f(b),f(x_i)\}
+f: Pythagore cho đoạn chéo :: d=\sqrt{x^2+h^2}
+know: Lập bảng biến thiên và đọc giá trị lớn nhất, nhỏ nhất.
+know: Biểu diễn diện tích, thể tích, quãng đường theo một biến.
+sign: Đề hỏi "chi phí ít nhất", "thời gian ngắn nhất", "thể tích lớn nhất".
+sign: Có một điểm chưa biết vị trí trên bờ, trên cạnh hoặc trên đường.
+think: Đại lượng nào tự chọn được? Đó là biến $x$.
+think: Mọi độ dài khác có viết được theo $x$ không? Đoạn chéo thường là cạnh huyền.
+think: $x$ được phép chạy từ đâu đến đâu?
+think: Đề hỏi giá trị của $x$ hay giá trị nhỏ nhất của chi phí?
+step: Vẽ hình, đặt biến $x$ và ghi miền xác định.
+step: Viết hàm cần tối ưu $f(x)$.
+step: Giải $f'(x)=0$, giữ nghiệm nằm trong miền.
+step: So sánh $f$ tại nghiệm đó và hai đầu mút.
+step: Trả lời đúng đại lượng đề hỏi, đúng đơn vị.
+trap: Quên kiểm tra đầu mút.
+trap: Lẫn km/h với phút, triệu với nghìn.
+trap: Ghi giá trị $x$ trong khi đề hỏi chi phí.
+--- ex | ĐH | Đường ống dẫn nước ra đảo
+src: Phỏng theo câu đường ống ra đảo, đề liên trường THPT Nghệ An (tháng 5/2026)
+href: https://toanmath.com/2026/05/de-thi-thu-tot-nghiep-thpt-nam-2026-mon-toan-lien-truong-thpt-nghe-an.html
+fig: nc-ong-nuoc
+q: Một hòn đảo cách bờ biển (coi là đường thẳng) 3 km, chân đường vuông góc từ đảo xuống bờ là H. Nhà máy nước nằm trên bờ, cách H 8 km. Ống trên bờ giá 50 triệu đồng/km, ống dưới nước giá 130 triệu đồng/km. Ống đi dọc bờ đến điểm M rồi đi thẳng ra đảo. Chi phí ít nhất là bao nhiêu triệu đồng?
+ans: 760 | 0.6 | triệu đồng
+hint: Điểm nào tự chọn được vị trí? Đặt khoảng cách từ $H$ đến điểm đó là $x$.
+hint: Đặt $x=HM$. Đoạn dưới nước là cạnh huyền của tam giác vuông có hai cạnh góc vuông $3$ và $x$, dài $\sqrt{x^2+9}$.
+# Chọn ẩn
+? Đảo và nhà máy cố định, chỉ có $M$ di chuyển được. Đo vị trí $M$ từ $H$ chứ không đo từ nhà máy, vì khi đó đoạn dưới nước có công thức gọn nhất.
+Đặt $x=HM$ (km), $0\le x\le8$. Ống trên bờ dài $8-x$, ống dưới nước dài $\sqrt{x^2+9}$.
+# Viết hàm chi phí
+$$ C(x)=50(8-x)+130\sqrt{x^2+9}\quad\text{(triệu đồng)}
+? Đi thẳng từ nhà máy ra đảo thì đường ngắn nhưng toàn ống đắt. Đi dọc bờ đến tận $H$ thì ống đắt ngắn nhất nhưng tổng đường dài. Điểm tốt nhất phải nằm đâu đó ở giữa, đạo hàm cho biết chính xác ở đâu.
+# Tìm điểm làm đạo hàm bằng 0
+$C'(x)=-50+\dfrac{130x}{\sqrt{x^2+9}}$.
+$C'(x)=0\iff13x=5\sqrt{x^2+9}$. Hai vế không âm nên bình phương được: $169x^2=25x^2+225\iff144x^2=225\iff x=1,25$ (lấy $x\ge0$).
+# So sánh với hai đầu mút
+$C(1,25)=50\cdot6,75+130\cdot\sqrt{1,5625+9}=337,5+130\cdot3,25=760$.
+$C(0)=400+390=790$, $C(8)=130\sqrt{73}\approx1110,7$.
+end: Chi phí ít nhất là 760 triệu đồng, khi $M$ cách $H$ 1,25 km.
+look: Từ $C'(x)=0$ ta có $\dfrac{x}{\sqrt{x^2+9}}=\dfrac5{13}$, tức côsin của góc giữa ống dưới nước và bờ đúng bằng tỉ số hai đơn giá. Góc này không phụ thuộc nhà máy ở gần hay xa. Đây cũng là quy luật của khúc xạ ánh sáng.
+--- ex | ĐH | Chạy trên bờ rồi bơi ra phao
+src: Phỏng theo câu chạy rồi bơi, đề Sở GD&ĐT Sơn La lần 5 (2025)
+href: https://toanmath.com/2025/06/de-thi-thu-tot-nghiep-thpt-2025-mon-toan-lan-5-so-gddt-son-la.html
+fig: nc-chay-boi
+q: Một người đứng ở A trên bờ hồ thẳng, cần đến phao B cách bờ 0,3 km. Hình chiếu của B lên bờ cách A 2 km. Người đó chạy trên bờ 10 km/h rồi bơi thẳng ra phao 2 km/h. Thời gian ngắn nhất là bao nhiêu phút (làm tròn đến hàng phần mười)?
+ans: 20.8 | 0.06 | phút
+hint: Đặt $x$ là khoảng cách từ điểm xuống nước đến hình chiếu của B. Quãng chạy và quãng bơi viết theo $x$ thế nào?
+hint: Thời gian bằng quãng đường chia vận tốc. Tính bằng giờ trước, đổi ra phút sau cùng.
+# Chọn ẩn và viết hàm thời gian
+Gọi $x$ (km) là khoảng cách từ điểm xuống nước đến hình chiếu của $B$ trên bờ, $0\le x\le2$.
+Quãng chạy $2-x$, quãng bơi $\sqrt{x^2+0,3^2}=\sqrt{x^2+0,09}$.
+$$ T(x)=\dfrac{2-x}{10}+\dfrac{\sqrt{x^2+0,09}}{2}\quad\text{(giờ)}
+? Bơi chậm hơn chạy năm lần nên quãng bơi phải rất ngắn. Dự đoán trước: người đó sẽ chạy gần đến ngang phao rồi mới xuống nước, tức $x$ nhỏ. Có dự đoán thì tính sai sẽ thấy ngay.
+# Giải đạo hàm bằng 0
+$T'(x)=-\dfrac1{10}+\dfrac{x}{2\sqrt{x^2+0,09}}=0\iff5x=\sqrt{x^2+0,09}\iff24x^2=0,09$.
+$x=\dfrac{0,3}{\sqrt{24}}\approx0,061$ (km), đúng như dự đoán: chỉ cách hình chiếu của phao khoảng 61 m.
+# So sánh và đổi đơn vị
+$T\left(\dfrac{0,3}{\sqrt{24}}\right)=0,2+0,03\sqrt{24}\approx0,3470$ giờ.
+$T(0)=0,2+0,15=0,35$ giờ, $T(2)\approx1,011$ giờ. Nhỏ nhất là $0,3470\cdot60\approx20,8$ phút.
+end: Thời gian ngắn nhất khoảng 20,8 phút.
+look: So với chạy đến đúng ngang phao rồi bơi vuông góc (21 phút), cách tối ưu chỉ nhanh hơn 0,2 phút. Quanh điểm tối ưu, đạo hàm bằng 0 nên hàm số thay đổi rất chậm: lệch một chút cũng không sao.
+
+=== to-hop | 10 | dh | Đếm tổ hợp có ràng buộc | Đếm tổ hợp
+brief: Chia đồ, xếp chỗ có điều kiện "ít nhất", "không quá", "không kề nhau".
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (5 trên 39 bài vận dụng đọc được). Thường là câu điền số khó nhất, như câu chặn điểm 10 của đề chính thức 2026.
+lead: Bài đếm khó không phải vì công thức mà vì điều kiện chặn. Việc của em là biến điều kiện ấy thành một thứ đếm được: đổi biến, đếm phần bù, hoặc chọn thứ tự đi từng vị trí.
+lessons: 10-23, 10-24
+f: Chia kẹo Euler :: x_1+\dots+x_k=n,\ x_i\ge 0:\ \binom{n+k-1}{k-1}\ \text{cách}
+f: Bao hàm – loại trừ :: |A\cup B|=|A|+|B|-|A\cap B|
+f: Tổ hợp, chỉnh hợp :: \binom nk=\dfrac{n!}{k!(n-k)!},\quad A_n^k=\dfrac{n!}{(n-k)!}
+f: Tô màu dãy kề nhau khác màu :: k\cdot (k-1)^{n-1}
+know: Quy tắc cộng khi chia trường hợp, quy tắc nhân khi làm theo công đoạn.
+know: Phân biệt có thứ tự (chỉnh hợp) và không thứ tự (tổ hợp).
+sign: Có điều kiện chặn: "mỗi người từ … đến …", "ít nhất", "không quá".
+sign: Có điều kiện vị trí: "hai ghế kề nhau", "không đứng cạnh nhau".
+sign: Có điều kiện ràng buộc: "chọn A thì phải chọn B".
+think: Các đồ vật giống nhau hay khác nhau? Giống nhau thường là bài chia kẹo.
+think: Chặn dưới thì đổi biến để bỏ đi; chặn trên thì đếm phần vượt rồi trừ.
+think: Đếm trực tiếp khó thì đếm phần bù có dễ hơn không?
+think: Đếm lần lượt từng vị trí, mỗi vị trí còn bao nhiêu lựa chọn?
+step: Viết bài toán thành phương trình hoặc dãy vị trí.
+step: Đổi biến $y=x-a$ để mọi biến bắt đầu từ 0.
+step: Đếm tất cả bằng chia kẹo, trừ các trường hợp vượt chặn trên (bao hàm – loại trừ).
+step: Kiểm tra lại bằng một trường hợp nhỏ dễ đếm tay.
+trap: Đếm trùng khi chia trường hợp chồng lên nhau.
+trap: Quên trường hợp lấy 0 phần tử.
+trap: Dùng chỉnh hợp khi thứ tự không quan trọng.
+--- ex | ĐH | Chia hàng có cả chặn dưới lẫn chặn trên
+src: Phỏng theo câu phân phối hàng, đề liên trường THPT Nghệ An lần 5 (2026)
+href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-lan-5-mon-toan-lien-truong-thpt-nghe-an.html
+q: Một hợp tác xã chia 30 thùng hàng giống nhau cho 4 cửa hàng, mỗi cửa hàng nhận từ 5 đến 10 thùng. Có bao nhiêu cách chia?
+ans: 146 | 0.4 | cách
+hint: Các thùng giống nhau nên chỉ quan tâm số thùng mỗi cửa hàng nhận. Hãy cho mỗi cửa hàng 5 thùng trước.
+hint: Đặt $y_i=x_i-5$ thì $0\le y_i\le5$ và tổng $y_i$ bằng 10. Đếm tất cả khi bỏ chặn trên, rồi trừ phần vi phạm.
+# Viết thành phương trình
+Gọi $x_i$ là số thùng cửa hàng thứ $i$ nhận: $x_1+x_2+x_3+x_4=30$, $5\le x_i\le10$.
+? Thùng hàng giống nhau, cửa hàng khác nhau, nên một cách chia chính là một bộ bốn số. Không dùng chỉnh hợp hay tổ hợp trên các thùng.
+# Bỏ chặn dưới
+Phát trước cho mỗi cửa hàng 5 thùng, còn 10 thùng chia tiếp. Đặt $y_i=x_i-5$: $y_1+y_2+y_3+y_4=10$ với $0\le y_i\le5$.
+# Đếm khi chưa kể chặn trên
+? Xếp 10 thùng thành hàng rồi đặt 3 vách ngăn để tách thành 4 phần. Có 13 vị trí cho thùng và vách, chọn 3 vị trí cho vách. Đó là toàn bộ nội dung của công thức chia kẹo.
+$\binom{13}{3}=286$ cách.
+# Trừ phần vượt chặn trên
+Giả sử $y_1\ge6$. Đặt $z_1=y_1-6$: $z_1+y_2+y_3+y_4=4$, có $\binom73=35$ cách. Bốn cửa hàng có vai trò như nhau nên có $4\cdot35=140$.
+Có bị trừ trùng không? Hai biến cùng $\ge6$ thì tổng $\ge12>10$, không xảy ra. Vậy không trùng.
+$$ 286-140=146
+end: Có 146 cách chia.
+look: Muốn tự kiểm tra cách làm, thử bản nhỏ: chia 5 thùng cho 2 cửa hàng, mỗi nơi nhận từ 1 đến 3. Đếm tay có $(2;3)$ và $(3;2)$. Theo cách trên: $\binom41-2\cdot\binom11=2$, khớp.
+look: Nếu tổng là 32 thùng, phần còn lại sau khi phát là 12 và hai biến có thể cùng $\ge6$. Lúc đó phải cộng trả lại phần bị trừ hai lần.
+--- ex | ĐH | Phát mã đề cho hai ghế kề nhau khác nhau
+src: Phỏng theo câu xếp mã đề, đề THPT chuyên Lê Hồng Phong, TP.HCM (2026)
+href: https://toanmath.com/2026/05/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-le-hong-phong-tp-hcm.html
+q: Một dãy 8 ghế thẳng hàng. Mỗi ghế được phát một trong 3 mã đề sao cho hai ghế kề nhau luôn khác mã. Có bao nhiêu cách phát đề?
+ans: 384 | 0.4 | cách
+hint: Đi từ trái sang phải. Ghế đầu có 3 lựa chọn, ghế thứ hai còn mấy?
+hint: Mỗi ghế sau chỉ cần khác ghế ngay trước, không cần khác những ghế xa hơn.
+# Chọn thứ tự đếm
+? Nếu phát theo thứ tự lộn xộn, đến một ghế nằm giữa hai ghế đã phát thì số lựa chọn lúc là 1, lúc là 2, không nhân được. Đi lần lượt từ trái sang phải thì mỗi ghế mới chỉ kề đúng một ghế đã phát.
+# Đếm từng ghế
+Ghế 1: 3 cách. Mỗi ghế từ 2 đến 8: khác mã của ghế ngay trước, còn 2 cách, bất kể ghế trước mang mã nào.
+$$ 3\cdot2^7=384
+end: Có 384 cách phát đề.
+look: Nếu 8 ghế xếp thành vòng tròn thì ghế 8 còn phải khác ghế 1. Gọi $V_n$ là số cách với $n$ ghế vòng tròn. Trong $3\cdot2^{n-1}$ cách xếp hàng, hoặc ghế cuối khác ghế đầu ($V_n$ cách), hoặc giống ghế đầu, khi đó gộp hai ghế lại được $V_{n-1}$ cách. Vậy $V_n=3\cdot2^{n-1}-V_{n-1}$. Từ $V_3=6$ tính lên $V_8=258$.
+
+=== oxyz | 12 | dh | Hình không gian và Oxyz trong bối cảnh thực | Oxyz thực tế
+brief: Máy bay, ngọn đèn, mái nhà: dịch câu chuyện thực tế sang tọa độ.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (5 trên 39 bài vận dụng đọc được). Thường ở Phần III và ý c, d của câu đúng sai về tọa độ.
+lead: Máy bay, ngọn đèn, mái nhà đều chỉ là điểm, đường thẳng, mặt phẳng, mặt cầu. Bước quyết định là dịch câu chuyện sang tọa độ, sau đó tính như bài trong sách.
+lessons: 11-27, 12-6, 12-7, 12-8, 12-14, 12-15, 12-17
+f: Vị trí theo thời gian :: M(t)=M_0+t\cdot \vec v
+f: Khoảng cách hai điểm :: AB^2=(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2
+f: Khoảng cách điểm – mặt phẳng :: d=\dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}
+f: Mặt cầu :: (x-a)^2+(y-b)^2+(z-c)^2=R^2
+know: Viết phương trình mặt phẳng, đường thẳng, mặt cầu.
+know: Tích vô hướng để kiểm tra vuông góc.
+sign: Máy bay, drone, tia sáng, cảm biến, mái nhà, bể nước.
+sign: Đề hỏi "khi nào", "gần nhất", "bán kính đường tròn tiếp điểm".
+think: Đặt gốc tọa độ ở đâu để nhiều tọa độ bằng 0 nhất?
+think: Có chuyển động không? Nếu có, viết vị trí theo $t$.
+think: Bình phương khoảng cách theo $t$ thường là hàm bậc hai, dùng đỉnh parabol hoặc giải phương trình.
+think: Tiếp xúc với mặt cầu nghĩa là vuông góc với bán kính tại tiếp điểm.
+step: Dựng hệ trục và đổi mọi đơn vị về cùng một loại.
+step: Viết tọa độ các điểm, hoặc vị trí theo $t$ nếu có chuyển động.
+step: Lập biểu thức (khoảng cách, tích vô hướng) và giải.
+step: Kiểm tra điều kiện thực tế: $t\ge 0$, điểm nằm trong vùng cho phép.
+trap: Lẫn dm với cm, phút với giây.
+trap: Quên lấy căn ở bước cuối.
+trap: Chọn nghiệm $t$ lớn trong khi đề hỏi "lần đầu tiên".
+--- ex | ĐH | Hai máy bay lần đầu cách nhau 20 km
+src: Phỏng theo câu hai máy bay, đề khảo sát Sở GD&ĐT Ninh Bình lần 4 (2026)
+href: https://toanmath.com/2026/05/de-khao-sat-toan-12-lan-4-nam-2025-2026-so-gddt-ninh-binh.html
+fig: nc-may-bay
+q: Trong hệ tọa độ (km), máy bay A ở vị trí $(8t;\ 6t;\ 10)$ và máy bay B ở vị trí $(100-6t;\ 8t;\ 9)$ sau $t$ phút. Sau bao nhiêu phút thì khoảng cách giữa hai máy bay lần đầu bằng 20 km (làm tròn đến hàng phần mười)?
+ans: 6 | 0.06 | phút
+hint: Viết vectơ $\overrightarrow{AB}$ theo $t$. Khoảng cách bằng 20 tương đương với $AB^2$ bằng bao nhiêu?
+hint: $\overrightarrow{AB}=(100-14t;\ 2t;\ -1)$. Phương trình bậc hai có hai nghiệm, chữ "lần đầu" chọn nghiệm nào?
+# Viết khoảng cách theo thời gian
+$\overrightarrow{AB}=(100-6t-8t;\ 8t-6t;\ 9-10)=(100-14t;\ 2t;\ -1)$.
+? Làm việc với $AB^2$ thay cho $AB$ để khỏi có căn. Hai số không âm bằng nhau khi và chỉ khi bình phương bằng nhau, nên không mất gì.
+$$ AB^2=(100-14t)^2+4t^2+1=200t^2-2800t+10001
+# Giải phương trình
+$AB=20\iff200t^2-2800t+10001=400\iff200t^2-2800t+9601=0$.
+$\Delta'=1400^2-200\cdot9601=39800$, $t=\dfrac{1400\pm\sqrt{39800}}{200}$, tức $t\approx6,0025$ hoặc $t\approx7,9975$.
+# Hiểu hai nghiệm
+? Hai máy bay tiến lại gần nhau, qua mốc 20 km lần thứ nhất, gần thêm nữa, rồi xa ra và qua mốc 20 km lần thứ hai. "Lần đầu" là nghiệm nhỏ.
+end: Sau khoảng 6,0 phút.
+look: $AB^2$ là tam thức bậc hai của $t$, nhỏ nhất tại $t=7$: $AB^2=201$, $AB\approx14,2$ km. Hai nghiệm vừa tìm nằm đối xứng qua $t=7$, đó là một cách kiểm tra nhanh.
+--- ex | ĐH | Vòng tròn tiếp điểm trên quả cầu
+src: Phỏng theo câu đèn và mặt cầu, đề liên trường THPT chuyên Đà Nẵng lần 3 (2026)
+href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-lan-3-lien-truong-thpt-chuyen-da-nang.html
+fig: nc-den-cau
+q: Quả cầu có phương trình $x^2+y^2+z^2=9$. Một bóng đèn đặt tại $M(t;\ t;\ 6)$. Các tia sáng tiếp xúc quả cầu chạm nó theo một đường tròn nằm trong một mặt phẳng. Biết mặt phẳng đó đi qua $D(2;\ 0;\ 1)$. Tính $OM$ (làm tròn đến hàng phần trăm).
+ans: 6.36 | 0.006 | 
+hint: Tia sáng tiếp xúc quả cầu tại $T$ thì $OT$ và $MT$ có quan hệ gì?
+hint: $\overrightarrow{OT}\perp\overrightarrow{MT}$ suy ra $\overrightarrow{OT}\cdot\overrightarrow{OM}=R^2$. Đây là phương trình một mặt phẳng theo tọa độ của $T$.
+# Dịch chữ "tiếp xúc"
+Quả cầu có tâm $O$, bán kính $R=3$. Tia sáng từ $M$ tiếp xúc quả cầu tại $T$ thì $OT\perp MT$.
+? Ta cần mặt phẳng chứa mọi tiếp điểm, tức cần một phương trình bậc nhất mà mọi $T$ đều thỏa mãn. Điều kiện vuông góc cho tích vô hướng, và tích vô hướng cho đúng loại phương trình đó.
+$0=\overrightarrow{OT}\cdot\overrightarrow{MT}=\overrightarrow{OT}\cdot\left(\overrightarrow{OT}-\overrightarrow{OM}\right)=OT^2-\overrightarrow{OT}\cdot\overrightarrow{OM}$, nên $\overrightarrow{OT}\cdot\overrightarrow{OM}=OT^2=9$.
+# Phương trình mặt phẳng tiếp điểm
+Với $T(x;\ y;\ z)$ và $M(t;\ t;\ 6)$:
+$$ tx+ty+6z=9
+Mọi tiếp điểm thỏa mãn phương trình này, đó chính là mặt phẳng trong đề.
+# Dùng điểm D
+Mặt phẳng đi qua $D(2;\ 0;\ 1)$: $2t+6=9\iff t=1,5$.
+$OM=\sqrt{1,5^2+1,5^2+6^2}=\sqrt{40,5}\approx6,36$.
+end: $OM\approx6,36$.
+look: Kiểm tra $OM>3$: bóng đèn nằm ngoài quả cầu nên mới có tiếp tuyến. Nếu ra $OM<3$ thì phải loại.
+look: Khoảng cách từ $O$ đến mặt phẳng tiếp điểm bằng $\dfrac{R^2}{OM}=\dfrac{9}{\sqrt{40,5}}=\sqrt2$, nên đường tròn tiếp điểm có bán kính $\sqrt{9-2}=\sqrt7$. Đề có thể hỏi tiếp ý này.
+
+=== quy-hoach | 10 | dh | Quy hoạch tuyến tính | Quy hoạch tuyến tính
+brief: Tìm lợi nhuận lớn nhất, chi phí nhỏ nhất với hai đại lượng và vài giới hạn.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (4 trên 39 bài vận dụng đọc được). Thường ở Phần III: bài lợi nhuận hoặc chi phí với hai đại lượng.
+lead: Có hai đại lượng cần chọn, mỗi loại tài nguyên cho một giới hạn. Vẽ miền nghiệm ra, đáp án nằm ở một đỉnh của miền. Phần khó là đọc đề và không bỏ sót ràng buộc.
+lessons: 10-3, 10-4
+f: Miền nghiệm :: ax+by\le c\ \text{là nửa mặt phẳng bờ}\ ax+by=c
+f: Định lí đỉnh :: F=px+qy\ \text{đạt max, min tại một đỉnh của miền}
+know: Biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn.
+know: Tìm giao điểm hai đường thẳng.
+sign: Hai loại sản phẩm, hai loại gói, hai ca làm việc.
+sign: Mỗi loại tiêu tốn tài nguyên khác nhau, tài nguyên có giới hạn.
+think: Hai ẩn là gì? Thường là số lượng mỗi loại.
+think: Mỗi tài nguyên cho một bất phương trình; còn ràng buộc ẩn không âm và giới hạn trên.
+think: Lời giải có cần là số nguyên không?
+step: Lập bảng: hàng là loại sản phẩm, cột là tài nguyên và lợi nhuận.
+step: Viết hệ bất phương trình và hàm mục tiêu.
+step: Vẽ miền nghiệm, tìm tọa độ các đỉnh.
+step: Tính hàm mục tiêu tại từng đỉnh, chọn giá trị lớn nhất hoặc nhỏ nhất.
+trap: Bỏ sót ràng buộc $x\ge 0$, $y\ge 0$ hoặc giới hạn trên.
+trap: Đỉnh có tọa độ lẻ trong khi số sản phẩm phải nguyên.
+--- ex | ĐH | Chi phí ít nhất cho khẩu phần
+src: Phỏng theo câu thực phẩm bổ sung, đề THPT chuyên ĐH Vinh lần 2 (2025)
+href: https://toanmath.com/2025/06/de-thi-thu-tn-thpt-2025-mon-toan-lan-2-truong-thpt-chuyen-dh-vinh-nghe-an.html
+solFig: nc-mien-goi
+q: Gói X chứa 3 đơn vị canxi, 1 đơn vị sắt, 2 đơn vị vitamin, giá 8 nghìn đồng. Gói Y chứa 1 đơn vị canxi, 2 đơn vị sắt, 2 đơn vị vitamin, giá 6 nghìn đồng. Mỗi ngày cần ít nhất 9 đơn vị canxi, 8 đơn vị sắt và 10 đơn vị vitamin, mỗi loại dùng không quá 12 gói. Chi phí mỗi ngày ít nhất là bao nhiêu nghìn đồng?
+ans: 34 | 0.4 | nghìn đồng
+hint: Gọi $x$, $y$ là số gói mỗi loại. Mỗi chất dinh dưỡng cho một bất phương trình.
+hint: Ba đường biên $3x+y=9$, $x+2y=8$, $x+y=5$ cùng đi qua một điểm. Điểm đó là đỉnh quan trọng.
+# Dịch đề thành hệ bất phương trình
+Gọi $x$, $y$ là số gói X, Y dùng mỗi ngày.
+Canxi: $3x+y\ge9$. Sắt: $x+2y\ge8$. Vitamin: $2x+2y\ge10$, tức $x+y\ge5$. Giới hạn: $0\le x\le12$, $0\le y\le12$.
+Chi phí: $F=8x+6y$ (nghìn đồng).
+# Tìm các đỉnh của miền nghiệm
+Giải $3x+y=9$ và $x+2y=8$ được $(2;\ 3)$. Điểm này cũng thỏa mãn $x+y=5$: ba đường biên đồng quy.
+Các đỉnh của miền: $(0;\ 9)$, $(2;\ 3)$, $(8;\ 0)$, $(12;\ 0)$, $(12;\ 12)$, $(0;\ 12)$.
+# Vì sao chỉ cần xét đỉnh
+? Các đường $8x+6y=F$ với $F$ khác nhau là những đường thẳng song song. Giảm dần $F$ tức là tịnh tiến đường thẳng về phía gốc tọa độ. Vị trí cuối cùng còn chạm miền nghiệm luôn đi qua một đỉnh.
+$F(0;\ 9)=54$, $F(2;\ 3)=34$, $F(8;\ 0)=64$. Ba đỉnh còn lại: $96;\ 168;\ 72$.
+end: Chi phí ít nhất là 34 nghìn đồng, với 2 gói X và 3 gói Y.
+look: Ràng buộc vitamin không cắt bớt gì vì đường $x+y=5$ đi đúng qua đỉnh $(2;3)$. Có những ràng buộc "thừa" như vậy, nhưng chỉ biết được sau khi vẽ hình.
+look: Chứng minh không cần hình: $8x+6y=2(3x+y)+2(x+2y)\ge2\cdot9+2\cdot8=34$. Hai hệ số 2 và 2 tìm bằng cách so hệ số của $x$, $y$.
+--- ex | ĐH | Lợi nhuận lớn nhất từ hai máy
+src: Phỏng theo câu lợi nhuận hai máy, đề khảo sát Sở GD&ĐT Thanh Hóa lần 2 (2025)
+href: https://toanmath.com/2025/04/de-khao-sat-chat-luong-toan-12-lan-2-nam-2024-2025-so-gddt-thanh-hoa.html
+solFig: nc-mien-may
+q: Sản phẩm A cần 2 giờ máy I và 1 giờ máy II, lãi 3 triệu đồng. Sản phẩm B cần 1 giờ máy I và 2 giờ máy II, lãi 4 triệu đồng. Mỗi tuần máy I chạy tối đa 40 giờ, máy II tối đa 50 giờ. Lợi nhuận lớn nhất mỗi tuần là bao nhiêu triệu đồng?
+ans: 110 | 0.4 | triệu đồng
+hint: Lập bảng: mỗi sản phẩm tốn bao nhiêu giờ mỗi máy, lãi bao nhiêu.
+hint: Đỉnh quan trọng là giao của $2x+y=40$ và $x+2y=50$. Đừng quên các đỉnh trên hai trục.
+# Dịch đề
+Gọi $x$, $y$ là số sản phẩm A, B mỗi tuần.
+Máy I: $2x+y\le40$. Máy II: $x+2y\le50$. $x\ge0$, $y\ge0$. Lợi nhuận $F=3x+4y$ (triệu đồng).
+# Các đỉnh
+Trên trục hoành: $2x\le40$ và $x\le50$ nên đỉnh là $(20;\ 0)$. Trên trục tung: $y\le40$ và $2y\le50$ nên đỉnh là $(0;\ 25)$.
+? Mỗi trục có hai đường biên cắt qua, chỉ giao điểm gần gốc hơn mới thuộc miền. Lấy nhầm $(50;0)$ hay $(0;40)$ là lỗi thường gặp nhất của dạng này.
+Giao hai đường biên: $2x+y=40$, $x+2y=50\Rightarrow x=10$, $y=20$.
+# So sánh
+$F(0;0)=0$, $F(20;0)=60$, $F(0;25)=100$, $F(10;20)=110$.
+Số sản phẩm $10$ và $20$ đều nguyên nên nhận được luôn.
+end: Lợi nhuận lớn nhất là 110 triệu đồng, với 10 sản phẩm A và 20 sản phẩm B.
+look: Kiểm tra bằng đại số: $3x+4y=\dfrac23(2x+y)+\dfrac53(x+2y)\le\dfrac{80}3+\dfrac{250}3=110$. Hệ số $\dfrac53$ còn có nghĩa thực tế: thêm một giờ máy II thì lãi thêm khoảng $1,67$ triệu đồng.
+
+=== tich-phan | 12 | dh | Tích phân và tốc độ biến thiên cho vật thể | Tích phân, vật thể
+brief: Dung tích bình, chậu có thành cong và tốc độ nước dâng.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (3 trên 39 bài vận dụng đọc được). Thường ở Phần III: dung tích bình, thể tích khối tròn xoay, tốc độ nước dâng.
+lead: Vật thể cong thì cắt thành lát mỏng, tính diện tích mỗi lát rồi cộng lại bằng tích phân. Toàn bộ dạng này xoay quanh một câu hỏi: ở độ cao ấy, mặt cắt có diện tích bao nhiêu?
+lessons: 11-31, 12-11, 12-12, 12-13
+f: Thể tích quay quanh Ox :: V=\pi\int_a^b f^2(x)\,dx
+f: Thể tích theo thiết diện :: V=\int_a^b S(x)\,dx
+f: Tốc độ nước dâng :: \dfrac{dV}{dt}=S(h)\cdot\dfrac{dh}{dt}
+f: Đổi đơn vị :: 1\ \text{lít}=1\ \text{dm}^3=1000\ \text{cm}^3
+know: Tìm phương trình parabol, elip qua điểm và điều kiện tiếp xúc.
+know: Tính tích phân đa thức.
+sign: Bình hoa, chậu, bồn, cốc có thành cong.
+sign: Đề hỏi dung tích (lít) hoặc mực nước dâng nhanh bao nhiêu.
+think: Trục quay là trục nào? Đặt trục tọa độ trùng trục quay.
+think: Đường cong là gì, đi qua những điểm nào? Từ đó tìm hệ số.
+think: Bài tốc độ dâng: thể tích là hàm của mực nước $h$, đạo hàm theo thời gian.
+step: Đặt hệ trục, viết phương trình đường sinh từ dữ kiện.
+step: Lập công thức thể tích theo tích phân.
+step: Tính, rồi đổi sang đơn vị đề hỏi.
+step: Bài tốc độ: tìm $V(h)$, đạo hàm, thay $h$ và lưu lượng.
+trap: Quay quanh Oy mà vẫn dùng công thức quay quanh Ox.
+trap: Quên đổi cm³ sang lít.
+--- ex | ĐH | Tốc độ nước dâng trong chậu parabol
+src: Phỏng theo câu chậu thiết diện parabol, đề THPT chuyên Lê Hồng Phong, TP.HCM (2026)
+href: https://toanmath.com/2026/05/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-le-hong-phong-tp-hcm.html
+fig: nc-chau
+q: Một chậu có lòng là mặt tròn xoay tạo bởi parabol $y=\dfrac{x^2}{10}$ (cm) quay quanh trục Oy. Nước chảy vào chậu 2 lít mỗi phút. Khi mực nước cao 10 cm, mực nước dâng với tốc độ bao nhiêu cm/phút (làm tròn đến hàng phần trăm)?
+ans: 6.37 | 0.006 | cm/phút
+hint: Mặt nước ở độ cao $y$ là hình tròn bán kính $x$ với $x^2=10y$. Diện tích của nó là bao nhiêu?
+hint: Thể tích là hàm của mực nước $h$, còn $h$ là hàm của thời gian. Đạo hàm theo thời gian bằng quy tắc hàm hợp.
+# Mặt cắt ở độ cao y
+Quay quanh $Oy$ nên mặt cắt ngang ở độ cao $y$ là hình tròn bán kính $x$. Từ $y=\dfrac{x^2}{10}$ có $x^2=10y$, diện tích $S(y)=\pi x^2=10\pi y$ (cm²).
+# Thể tích theo mực nước
+$$ V(h)=\int_0^h10\pi y\,dy=5\pi h^2\quad\text{(cm}^3)
+# Nối thể tích với thời gian
+? Đề cho tốc độ của $V$ theo thời gian và hỏi tốc độ của $h$ theo thời gian. Đã có $V$ theo $h$, đạo hàm hai vế theo $t$ sẽ nối hai tốc độ này với nhau.
+$V'(t)=10\pi h\cdot h'(t)$. Lưu lượng 2 lít mỗi phút là $2000$ cm³ mỗi phút.
+Tại $h=10$: $2000=100\pi\cdot h'(t)$, suy ra $h'(t)=\dfrac{20}{\pi}\approx6,37$ (cm/phút).
+end: Mực nước dâng khoảng 6,37 cm/phút.
+look: Công thức chung: tốc độ dâng bằng lưu lượng chia diện tích mặt nước. Ở đây diện tích mặt nước là $S(10)=100\pi$. Có nhận xét này thì không cần tính tích phân, và cũng thấy ngay vì sao chậu càng loe, nước dâng càng chậm.
+--- ex | ĐH | Dung tích bình hoa
+src: Phỏng theo câu bình hoa tròn xoay, đề THPT Gia Định, TP.HCM (2026)
+href: https://toanmath.com/2026/05/de-thi-thu-tot-nghiep-thpt-2026-mon-toan-truong-thpt-gia-dinh-tp-hcm.html
+fig: nc-binh
+q: Một bình hoa cao 20 cm có thành là mặt tròn xoay tạo bởi đường $y=6-\dfrac{(x-10)^2}{50}$ với $0\le x\le 20$ (cm) quay quanh trục Ox (trục của bình). Dung tích của bình là bao nhiêu lít (làm tròn đến hàng phần trăm)?
+ans: 1.81 | 0.006 | lít
+hint: Quay quanh $Ox$: mỗi lát cắt vuông góc với $Ox$ là hình tròn bán kính $y$.
+hint: Biểu thức chứa $(x-10)^2$. Đặt $u=x-10$, cận đối xứng nên tích phân gọn hơn nhiều.
+# Lập tích phân
+$$ V=\pi\int_0^{20}\left(6-\dfrac{(x-10)^2}{50}\right)^2dx
+# Đổi biến cho gọn
+? Khai triển thẳng theo $x$ sẽ ra đa thức bậc 4 đủ các hạng tử. Bình đối xứng qua mặt phẳng $x=10$, nên dời gốc về đó: chỉ còn lũy thừa chẵn, và chỉ cần tính một nửa rồi nhân đôi.
+Đặt $u=x-10$, $u$ chạy từ $-10$ đến $10$. $\left(6-\dfrac{u^2}{50}\right)^2=36-\dfrac{6u^2}{25}+\dfrac{u^4}{2500}$.
+# Tính
+$\displaystyle\int_{-10}^{10}\left(36-\dfrac{6u^2}{25}+\dfrac{u^4}{2500}\right)du=2\left(360-80+8\right)=576$.
+$V=576\pi\approx1809,6$ cm³ $\approx1,81$ lít.
+end: Dung tích khoảng 1,81 lít.
+look: Ước lượng để kiểm tra: bán kính bình chạy từ 4 cm (hai đầu) đến 6 cm (giữa). Hình trụ bán kính 5,4 cm, cao 20 cm có thể tích khoảng 1,83 lít, cùng cỡ với kết quả.
+
+=== cap-so | 11 | dh | Cấp số, giới hạn và lãi kép | Cấp số, lãi kép
+brief: Hình lặp vô hạn, chia phần theo quy luật, gửi tiết kiệm nhiều lần.
+seen: Đề thi thử tốt nghiệp THPT 2025–2026 (4 trên 39 bài vận dụng đọc được). Thường ở Phần III: hình lặp vô hạn, chia phần theo quy luật, gửi tiết kiệm nhiều lần.
+lead: Mỗi bước thêm một lượng, lượng thêm tuân theo quy luật. Tính tay ba bước đầu, quy luật sẽ lộ ra, rồi công thức tổng làm nốt.
+lessons: 11-5, 11-6, 11-7, 11-15, 11-18
+f: Cấp số cộng :: u_n=u_1+(n-1)d,\quad S_n=\dfrac{n(u_1+u_n)}{2}
+f: Cấp số nhân :: u_n=u_1q^{n-1},\quad S_n=u_1\dfrac{1-q^n}{1-q}
+f: Tổng vô hạn :: S=\dfrac{u_1}{1-q}\quad (|q|<1)
+f: Lãi kép :: A=A_0(1+r)^n
+know: Nhận ra dãy cộng thêm một số (cấp số cộng) hay nhân với một số (cấp số nhân).
+know: Tính giới hạn của $q^n$ khi $|q|<1$.
+sign: Hình lặp: mỗi bước thêm hoặc bớt theo tỉ lệ.
+sign: Gửi tiết kiệm nhiều lần, mỗi lần một số tiền khác nhau.
+think: Viết ba số hạng đầu: chúng hơn kém nhau một số hay gấp nhau một số?
+think: Mỗi bước có bao nhiêu phần mới, mỗi phần nhỏ đi bao nhiêu lần?
+think: Mỗi khoản tiền gửi nằm trong ngân hàng bao nhiêu kì?
+step: Tính tay bước 1, 2, 3.
+step: Tìm công bội hoặc công sai.
+step: Áp dụng công thức tổng (hữu hạn hoặc vô hạn).
+step: Bài lãi kép: tính riêng từng khoản rồi cộng.
+trap: Nhầm số kì lãi của khoản gửi sau cùng.
+trap: Quên phần ban đầu khi cộng tổng diện tích.
+--- ex | ĐH | Bông tuyết Koch
+src: Phỏng theo câu bông tuyết Koch, đề liên trường THPT chuyên Đà Nẵng lần 3 (2026)
+href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-lan-3-lien-truong-thpt-chuyen-da-nang.html
+q: Bắt đầu từ tam giác đều cạnh 9 cm. Mỗi bước, trên một phần ba giữa của mỗi cạnh hiện có, dựng ra phía ngoài một tam giác đều nhỏ. Lặp mãi. Diện tích giới hạn của hình là bao nhiêu cm² (làm tròn đến hàng phần mười)?
+ans: 56.1 | 0.06 | cm²
+hint: Bước 1 thêm mấy tam giác, mỗi tam giác bằng bao nhiêu phần tam giác đầu? Sau bước 1 hình có bao nhiêu cạnh?
+hint: Bước $n$ thêm $3\cdot4^{n-1}$ tam giác, mỗi tam giác có diện tích $\dfrac{S_0}{9^n}$.
+# Đếm số cạnh qua từng bước
+Ban đầu có 3 cạnh. Mỗi cạnh bị thay bằng 4 đoạn (hai đoạn cũ ở hai đầu và hai cạnh của tam giác mới), nên sau mỗi bước số cạnh nhân 4: $3;\ 12;\ 48;\dots$
+? Số tam giác thêm ở một bước bằng số cạnh ngay trước bước đó. Vì vậy đếm cạnh dễ hơn đếm tam giác.
+Bước $n$ thêm $3\cdot4^{n-1}$ tam giác.
+# Diện tích mỗi tam giác mới
+Cạnh giảm 3 lần thì diện tích giảm 9 lần. Tam giác ở bước $n$ có diện tích $\dfrac{S_0}{9^n}$, với $S_0=\dfrac{9^2\sqrt3}{4}=\dfrac{81\sqrt3}4$.
+# Tổng phần thêm
+Bước $n$ thêm $3\cdot4^{n-1}\cdot\dfrac{S_0}{9^n}=\dfrac{S_0}{3}\left(\dfrac49\right)^{n-1}$: cấp số nhân có $u_1=\dfrac{S_0}{3}$, $q=\dfrac49<1$.
+$$ \dfrac{u_1}{1-q}=\dfrac{S_0}{3}\cdot\dfrac95=\dfrac{3S_0}5
+# Cộng phần ban đầu
+$S=S_0+\dfrac{3S_0}5=\dfrac{8S_0}5=\dfrac{162\sqrt3}{5}\approx56,1$ (cm²).
+end: Diện tích giới hạn khoảng 56,1 cm².
+look: Chu vi thì khác hẳn: mỗi bước chu vi nhân $\dfrac43>1$ nên lớn vô hạn. Một hình có diện tích hữu hạn mà chu vi vô hạn. Đề có thể hỏi cả hai để xem em có phân biệt $q<1$ với $q>1$ không.
+--- ex | ĐH | Gửi tiết kiệm mỗi năm một khoản khác nhau
+src: Phỏng theo câu gửi tiết kiệm nhiều lần, đề khảo sát Sở GD&ĐT Hải Phòng lần 2 (2025)
+href: https://toanmath.com/2025/05/de-khao-sat-tot-nghiep-thpt-2025-mon-toan-lan-2-so-gddt-hai-phong.html
+q: Đầu mỗi năm, bạn An gửi thêm vào ngân hàng lần lượt 10, 20, 30, 40, 50 triệu đồng (5 năm liền), lãi kép 6% mỗi năm. Cuối năm thứ 5, An có bao nhiêu triệu đồng (làm tròn đến hàng phần mười)?
+ans: 172.3 | 0.06 | triệu đồng
+hint: Vẽ trục thời gian. Khoản gửi đầu năm thứ nhất nằm trong ngân hàng mấy năm? Khoản cuối cùng thì sao?
+hint: Khoản gửi đầu năm thứ $k$ được tính lãi $6-k$ năm.
+# Theo dõi từng khoản
+? Tiền gửi các năm trộn vào nhau nên nhìn số dư thì rối. Hãy theo dõi riêng từng khoản tiền từ lúc gửi đến cuối năm thứ 5, rồi cộng lại.
+Khoản 10 triệu gửi đầu năm 1, đến cuối năm 5 được 5 lần tính lãi. Khoản 50 triệu gửi đầu năm 5 được 1 lần tính lãi. Tổng quát, khoản $10k$ triệu được tính lãi $6-k$ lần.
+# Cộng lại
+$$ A=10\cdot1,06^5+20\cdot1,06^4+30\cdot1,06^3+40\cdot1,06^2+50\cdot1,06
+$A\approx13,382+25,250+35,730+44,944+53,000=172,306$ (triệu đồng).
+end: Cuối năm thứ 5 An có khoảng 172,3 triệu đồng.
+look: Kiểm tra: tổng tiền gửi là 150 triệu, tiền lãi khoảng 22,3 triệu. Số tiền trung bình nằm trong ngân hàng hơn 2 năm một chút, lãi 6% mỗi năm thì cỡ 15% là hợp lí.
+look: Cách tính cuốn chiếu bằng máy tính cầm tay: lấy số dư, cộng khoản gửi mới, nhân $1,06$, lặp 5 lần. Cách này không cần nhớ công thức và khó nhầm số kì lãi.
+

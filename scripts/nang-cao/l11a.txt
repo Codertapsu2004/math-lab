@@ -1,0 +1,231 @@
+=== mo-hinh-luong-giac | 11 | dh,hsg | Mô hình lượng giác: đu quay, thủy triều, dao động | Mô hình lượng giác
+brief: Đu quay, thủy triều, huyết áp: lập công thức rồi tìm thời điểm.
+seen: HSG tỉnh Hà Tĩnh lớp 11 (2025–2026, đánh đu), Olympic Toán 11 TP.HCM 2026 và HSG Cần Thơ lớp 12 (2025–2026, huyết áp), Olympic Toán 11 liên cụm trường THPT Hà Nội 2026 (bánh xe đu quay), HSG Đồng Tháp lớp 12 (2025–2026, mực nước), HSG Hà Nội lớp 12 bảng A (2026–2027).
+lead: Đề cho một đại lượng lặp lại theo thời gian. Có khi cho sẵn công thức, có khi bắt em tự lập. Câu hỏi thường là: lúc nào đạt mức cho trước lần thứ mấy, hoặc trong bao lâu nó còn ở trên một mức.
+lessons: 11-1, 11-3, 11-4
+f: Chuyển động tròn đều :: h(t)=h_0-R\cos\left(\dfrac{2\pi}{T}t\right)\ \text{(xuất phát ở điểm thấp nhất)}
+f: Nghiệm cơ bản :: \sin x=\sin\alpha\iff x=\alpha+k2\pi\ \text{hoặc}\ x=\pi-\alpha+k2\pi
+f: Chu kì :: y=\sin(\omega t+\varphi)\Rightarrow T=\dfrac{2\pi}{|\omega|}
+f: Biên độ :: A=\dfrac{h_{\max}-h_{\min}}{2}
+know: Giải phương trình lượng giác cơ bản và chọn nghiệm trong một khoảng.
+know: Đọc bất phương trình $\sin x\ge a$ trên đường tròn lượng giác.
+sign: Đề có đu quay, guồng nước, thủy triều, con lắc, huyết áp, giờ có ánh sáng.
+sign: Hỏi "lần thứ mấy", "trong bao nhiêu giờ".
+think: Lúc $t=0$ vật ở đâu, đang đi lên hay đi xuống? Điều đó chọn sin hay cos, dấu cộng hay trừ.
+think: Trong một chu kì, mức đề hỏi đạt mấy lần? Tìm hết trong một chu kì trước, rồi cộng thêm bội của chu kì.
+step: Lập hoặc đọc công thức: giá trị trung bình, biên độ, chu kì, vị trí đầu.
+step: Đổi câu hỏi thành phương trình hoặc bất phương trình lượng giác.
+step: Giải trong một chu kì, viết các nghiệm dương theo thứ tự tăng.
+step: Đếm đến lần cần tìm, kiểm tra bằng hình.
+trap: Đếm $k$ thay cho đếm nghiệm: mỗi $k$ có thể cho hai thời điểm.
+trap: Quên điều kiện $t\ge0$.
+trap: Lấy chiều cao tâm thay cho chiều cao thấp nhất.
+--- ex | ĐH | Đạt độ cao cho trước lần thứ năm
+fig: nc-du-quay
+q: Một vòng đu quay có đường kính 40 m, tâm cách mặt đất 22 m, quay đều mỗi vòng hết 12 phút. Lan lên cabin ở vị trí thấp nhất, lúc đó $t=0$. Hỏi sau bao nhiêu phút thì Lan ở độ cao 32 m lần thứ năm?
+ans: 28 | 0.05 | phút
+hint: Độ cao lúc đầu là 2 m, sau nửa vòng là 42 m. Hàm nào bắt đầu ở giá trị thấp nhất rồi tăng dần?
+hint: Mỗi vòng, Lan đi qua độ cao 32 m hai lần: một lần đi lên, một lần đi xuống.
+# Lập công thức độ cao
+? Hàm $\cos$ bắt đầu ở giá trị lớn nhất, nên $-\cos$ bắt đầu ở giá trị nhỏ nhất, đúng với việc Lan xuất phát ở điểm thấp nhất.
+Tâm cao 22 m, bán kính 20 m, chu kì 12 phút nên góc quay sau $t$ phút là $\dfrac{2\pi}{12}t=\dfrac{\pi t}{6}$.
+$$ h(t)=22-20\cos\dfrac{\pi t}{6}
+Thử: $h(0)=2$, $h(6)=42$, hợp lí.
+# Giải trong một vòng
+$h(t)=32\iff\cos\dfrac{\pi t}{6}=-\dfrac12\iff\dfrac{\pi t}{6}=\dfrac{2\pi}{3}$ hoặc $\dfrac{4\pi}{3}$ (trong vòng đầu).
+Vậy $t=4$ (đang đi lên) hoặc $t=8$ (đang đi xuống).
+# Đếm đến lần thứ năm
+Mỗi vòng sau cộng thêm 12 phút: $4;\ 8;\ 16;\ 20;\ 28;\ 32;\dots$ Lần thứ năm là $t=28$.
+end: Lan ở độ cao 32 m lần thứ năm sau 28 phút.
+look: Từ hai nghiệm 4 và 8 em biết thêm: mỗi vòng Lan có 4 phút ở trên độ cao 32 m. Nhiều đề hỏi tiếp đúng câu này.
+--- ex | ĐH | Mực nước ở cảng, câu đúng sai
+q: Mực nước (mét) ở một cảng biển sau $t$ giờ kể từ 0 giờ được mô hình hóa bởi $h(t)=10+4\sin\left(\dfrac{\pi t}{6}-\dfrac{\pi}{3}\right)$ với $0\le t\le24$. Tàu chỉ vào cảng được khi mực nước từ 12 m trở lên.
+tf: Đ | Mực nước cao nhất trong ngày là 14 m.
+tf: S | Mực nước lúc 0 giờ là 10 m.
+tf: Đ | Trong ngày có hai thời điểm mực nước đạt cao nhất, cách nhau 12 giờ.
+tf: S | Trong ngày có tổng cộng 10 giờ tàu vào được cảng.
+hint: Ý b chỉ cần thay $t=0$. Ý d cần giải $\sin u\ge\dfrac12$ rồi đổi về $t$.
+# Ý a và b: đọc công thức
+Vì $\sin$ không vượt quá 1 nên $h\le14$. Dấu bằng khi $\dfrac{\pi t}{6}-\dfrac{\pi}{3}=\dfrac{\pi}{2}$, tức $t=5$, nằm trong ngày. Ý a đúng.
+$h(0)=10+4\sin\left(-\dfrac{\pi}{3}\right)=10-2\sqrt3\approx6,5$. Ý b sai.
+# Ý c: chu kì
+Chu kì $T=\dfrac{2\pi}{\pi/6}=12$ giờ. Cao nhất lúc $t=5$ và $t=17$, cách nhau 12 giờ. Ý c đúng.
+# Ý d: giải bất phương trình
+? Đừng vội giải theo $t$. Đặt góc bên trong là $u$, đọc trên đường tròn lượng giác xem $\sin u\ge\dfrac12$ ứng với cung nào, rồi mới đổi về $t$.
+$h\ge12\iff\sin u\ge\dfrac12\iff\dfrac{\pi}{6}+k2\pi\le u\le\dfrac{5\pi}{6}+k2\pi$ với $u=\dfrac{\pi t}{6}-\dfrac{\pi}{3}$.
+Đổi về $t$: $3+12k\le t\le7+12k$. Trong ngày có hai khoảng: từ 3 đến 7 giờ và từ 15 đến 19 giờ, tổng cộng 8 giờ. Ý d sai.
+end: a) Đúng, b) Sai, c) Đúng, d) Sai.
+look: Độ dài khoảng thời gian chỉ phụ thuộc cung trên đường tròn: cung từ $\dfrac{\pi}{6}$ đến $\dfrac{5\pi}{6}$ chiếm $\dfrac13$ vòng, nên mỗi chu kì 12 giờ có 4 giờ đủ nước. Tính theo cách này chỉ mất vài giây.
+
+=== luong-giac-tham-so | 11 | hsg | Phương trình lượng giác: gom về một hàm, đếm nghiệm theo tham số | Lượng giác có tham số
+brief: Gom về một hàm lượng giác rồi đếm nghiệm theo $m$.
+out: Sách giáo khoa 2018 chỉ yêu cầu phương trình lượng giác cơ bản. Phương trình đưa về bậc hai và có tham số là phần mở rộng.
+seen: HSG tỉnh Hà Nam lớp 11 (2023–2024), HSG cụm Yên Dũng – Bắc Giang lớp 11 (2023–2024), HSG THPT Phú Xuyên B, Hà Nội (2025–2026), HSG THPT Quảng Trị lớp 11 (2025–2026), HSG An Giang lớp 12 (2025–2026).
+lead: Hai kĩ năng nối tiếp nhau: dùng công thức để đưa mọi thứ về một hàm lượng giác, rồi đếm xem mỗi giá trị của hàm đó cho mấy nghiệm trên khoảng đề cho.
+lessons: 11-2, 11-3, 11-4
+f: Nhân đôi :: \cos2x=1-2\sin^2x=2\cos^2x-1
+f: Số nghiệm trên [0; 2π] :: \sin x=s:\ \begin{cases}2\ \text{nghiệm nếu}\ 0<|s|<1\\ 1\ \text{nghiệm nếu}\ s=\pm1\\ 3\ \text{nghiệm nếu}\ s=0\end{cases}
+f: Gộp sin và cos :: a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)
+know: Công thức nhân đôi, hạ bậc, biến tổng thành tích.
+know: Đồ thị $y=\sin x$, $y=\cos x$ trên một chu kì.
+sign: Có cả $\cos2x$ và $\sin x$ (hoặc $\cos x$): đưa về bậc hai.
+sign: "Tìm $m$ để phương trình có đúng … nghiệm trên đoạn …".
+think: Nên đưa về sin hay cos? Chọn hàm xuất hiện lẻ loi ở bậc một.
+think: Phương trình bậc hai có nghiệm "cố định" không phụ thuộc $m$ không?
+think: Một giá trị $s$ ứng với bao nhiêu $x$ trong đoạn đã cho? Vẽ đường ngang $y=s$ cắt đồ thị.
+step: Đưa về phương trình của $s=\sin x$ hoặc $s=\cos x$, kèm $-1\le s\le1$.
+step: Tìm $s$, phân tích thành nhân tử nếu được.
+step: Lập bảng: mỗi $s$ cho mấy nghiệm $x$ trên đoạn đang xét.
+step: Cộng lại, chú ý trường hợp hai giá trị $s$ trùng nhau.
+trap: Quên hai đầu mút của đoạn: trên $[0;2\pi]$, $\sin x=0$ có ba nghiệm.
+trap: Đếm số giá trị $s$ thay vì số nghiệm $x$.
+--- ex | HSG | Tổng các nghiệm trên một khoảng
+q: Tính tổng các nghiệm của phương trình $\cos2x+3\sin x-2=0$ trên khoảng $(0;\ 4\pi)$. Kết quả bằng bao nhiêu lần $\pi$?
+ans: 9 | 0.001 | $\pi$
+hint: $\sin x$ đứng một mình nên đổi $\cos2x$ về $\sin x$.
+hint: Khoảng $(0;4\pi)$ gồm hai chu kì. Tìm nghiệm ở chu kì đầu rồi cộng $2\pi$.
+# Đưa về một hàm
+$\cos2x=1-2\sin^2x$, đặt $s=\sin x$: $1-2s^2+3s-2=0\iff2s^2-3s+1=0\iff s=1$ hoặc $s=\dfrac12$.
+# Tìm nghiệm trong từng chu kì
+$\sin x=1$: $x=\dfrac{\pi}{2};\ \dfrac{5\pi}{2}$.
+$\sin x=\dfrac12$: $x=\dfrac{\pi}{6};\ \dfrac{5\pi}{6};\ \dfrac{13\pi}{6};\ \dfrac{17\pi}{6}$.
+# Cộng
+$\left(\dfrac12+\dfrac52\right)\pi+\dfrac{1+5+13+17}{6}\pi=3\pi+6\pi=9\pi$.
+end: Tổng các nghiệm bằng $9\pi$.
+look: Dùng đối xứng thì nhanh hơn: trong chu kì đầu, mọi nghiệm đối xứng qua $x=\dfrac{\pi}{2}$, ba nghiệm có tổng $3\cdot\dfrac{\pi}{2}$. Chu kì sau, ba nghiệm có tổng $3\cdot\dfrac{5\pi}{2}$. Cộng lại $9\pi$.
+--- ex | HSG | Đếm số giá trị của tham số
+q: Cho phương trình $\cos2x+(2m+1)\sin x-m-1=0$ với $m$ là tham số. Có bao nhiêu giá trị của $m$ để phương trình có đúng ba nghiệm trên đoạn $[0;\ 2\pi]$?
+ans: 2 | 0.001 | giá trị
+hint: Đưa về bậc hai theo $s=\sin x$ rồi thử phân tích thành nhân tử.
+hint: Được $(2s-1)(s-m)=0$. Nghiệm $s=\dfrac12$ luôn có, việc còn lại là xem $\sin x=m$ cho thêm mấy nghiệm.
+# Phân tích thành nhân tử
+Thay $\cos2x=1-2s^2$: $1-2s^2+(2m+1)s-m-1=0\iff2s^2-(2m+1)s+m=0$.
+? $\Delta=(2m+1)^2-8m=(2m-1)^2$ là bình phương, dấu hiệu phân tích được.
+$$ (2s-1)(s-m)=0
+# Phần cố định
+$\sin x=\dfrac12$ luôn cho hai nghiệm $\dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$ trên $[0;2\pi]$. Vậy $\sin x=m$ phải cho thêm đúng một nghiệm mới.
+# Bảng số nghiệm của sin x = m trên [0; 2π]
+$|m|>1$: 0 nghiệm, tổng 2.
+$m=1$: thêm $x=\dfrac{\pi}{2}$, tổng 3. $m=-1$: thêm $x=\dfrac{3\pi}{2}$, tổng 3.
+$m=0$: thêm $0;\ \pi;\ 2\pi$, tổng 5.
+$m=\dfrac12$: trùng với phần cố định, tổng 2.
+Các giá trị còn lại của $m$ trong $(-1;1)$: thêm 2 nghiệm, tổng 4.
+end: Có 2 giá trị: $m=1$ và $m=-1$.
+look: Bảng trên trả lời luôn mọi câu hỏi kiểu "đúng 2, 4, 5 nghiệm". Khi làm bài có tham số, hãy lập đủ bảng rồi mới nhìn lại câu hỏi, đừng chỉ tìm trường hợp đề hỏi.
+
+=== day-truy-hoi | 11 | hsg | Dãy số cho bởi công thức truy hồi: tìm số hạng tổng quát | Dãy số truy hồi
+brief: Tìm công thức của $u_n$ bằng một dãy phụ là cấp số nhân.
+out: Sách giáo khoa chỉ học cấp số cộng, cấp số nhân. Mọi dãy truy hồi trong đề HSG đều được giải bằng cách đổi biến để quay về hai loại này.
+seen: HSG THPT Số 1 Lê Hồng Phong, Đắk Lắk lớp 11 (2025–2026), HSG cụm Yên Dũng – Bắc Giang lớp 11 (2023–2024, ba câu), HSG tỉnh Hà Nam lớp 11 (2023–2024), HSG An Giang lớp 12 (2025–2026), HSG THPT cấp tỉnh Khánh Hòa (2025–2026).
+lead: Công thức truy hồi cho biết số sau tính từ số trước. Muốn biết ngay $u_{2026}$, ta tìm một dãy phụ $v_n$ là cấp số nhân hoặc cấp số cộng.
+lessons: 11-5, 11-6, 11-7
+f: Cấp số nhân :: v_{n+1}=qv_n\Rightarrow v_n=v_1q^{n-1}
+f: Dãy bậc nhất :: u_{n+1}=au_n+b\Rightarrow u_n-\alpha\ \text{là cấp số nhân},\ \alpha=\dfrac{b}{1-a}\ (a\ne1)
+f: Có thêm đa thức của n :: u_{n+1}=au_n+pn+q:\ \text{đặt}\ v_n=u_n-(\alpha n+\beta)
+f: Dạng phân thức :: u_{n+1}=\dfrac{u_n}{cu_n+d}:\ \text{xét}\ \dfrac1{u_n}
+know: Công thức số hạng tổng quát của cấp số cộng, cấp số nhân.
+know: Phương pháp hệ số bất định.
+sign: "Tìm số hạng tổng quát $u_n$", "tính $u_{2024}$".
+sign: Công thức có dạng $u_{n+1}=au_n+f(n)$ hoặc phân thức bậc nhất của $u_n$.
+think: Nếu bỏ phần $f(n)$ đi thì dãy là gì? Phần $f(n)$ có "hấp thụ" vào $u_n$ được không?
+think: Nghịch đảo hai vế có gọn hơn không?
+step: Tính 3, 4 số hạng đầu để cảm nhận quy luật.
+step: Chọn dãy phụ, tìm hệ số bằng cách đồng nhất.
+step: Viết $v_n$, trả về $u_n$.
+step: Thử lại với $n=1$, $n=2$.
+trap: Quên kiểm tra $u_n\ne0$ trước khi lấy nghịch đảo.
+trap: Nhầm $q^{n-1}$ với $q^n$: thử $n=1$ sẽ lộ ngay.
+--- ex | HSG | Khử phần bậc nhất của n
+q: Cho dãy số $(u_n)$ có $u_1=2$ và $u_{n+1}=3u_n-2n+1$ với mọi $n\ge1$. Tính $u_6$.
+ans: 249 | 0.001 |
+hint: Tìm $\alpha$, $\beta$ để $v_n=u_n-\alpha n-\beta$ là cấp số nhân công bội 3.
+hint: Yêu cầu $u_{n+1}-\alpha(n+1)-\beta=3(u_n-\alpha n-\beta)$ với mọi $n$.
+# Nhìn cấu trúc
+? Nếu không có $-2n+1$, dãy là cấp số nhân công bội 3. Phần thừa là bậc nhất của $n$, nên ta thử trừ $u_n$ đi một biểu thức bậc nhất để phần thừa biến mất.
+Tìm $\alpha$, $\beta$ sao cho $u_{n+1}-\alpha(n+1)-\beta=3(u_n-\alpha n-\beta)$.
+Suy ra $u_{n+1}=3u_n-2\alpha n+\alpha-2\beta$. So với đề: $-2\alpha=-2$ và $\alpha-2\beta=1$, được $\alpha=1$, $\beta=0$.
+# Dãy phụ
+$v_n=u_n-n$ là cấp số nhân công bội 3, $v_1=2-1=1$. Vậy $v_n=3^{n-1}$ và
+$$ u_n=n+3^{n-1}
+# Thử lại rồi tính
+$n=2$: công thức cho $2+3=5$; đề cho $3\cdot2-2+1=5$, đúng.
+$u_6=6+3^5=249$.
+end: $u_n=n+3^{n-1}$, $u_6=249$.
+look: Nếu phần thừa là $3^n$ (trùng công bội) thì trừ $\alpha\cdot3^n$ không khử được. Khi đó hãy chia hai vế cho $3^{n+1}$, dãy $\dfrac{u_n}{3^n}$ sẽ thành cấp số cộng.
+--- ex | HSG | Lấy nghịch đảo
+q: Cho dãy số $(u_n)$ có $u_1=1$ và $u_{n+1}=\dfrac{u_n}{3u_n+2}$ với mọi $n\ge1$. Tính $\dfrac{1}{u_8}$.
+ans: 509 | 0.001 |
+hint: Tử chỉ có $u_n$. Nghịch đảo hai vế thì mẫu mới đơn giản thế nào?
+hint: Đặt $v_n=\dfrac1{u_n}$, được $v_{n+1}=2v_n+3$.
+# Vì sao nghịch đảo
+? Phân thức có tử chỉ gồm $u_n$, lật ngược lại thì tách được thành hai số hạng.
+Bằng quy nạp, $u_n>0$ với mọi $n$ nên lấy nghịch đảo được:
+$$ \dfrac{1}{u_{n+1}}=\dfrac{3u_n+2}{u_n}=3+\dfrac{2}{u_n}
+Đặt $v_n=\dfrac1{u_n}$: $v_1=1$, $v_{n+1}=2v_n+3$.
+# Đưa về cấp số nhân
+? Tìm số $\alpha$ đứng yên: $\alpha=2\alpha+3\Rightarrow\alpha=-3$. Đo $v_n$ từ mốc $-3$ thì phần cộng 3 biến mất.
+$v_{n+1}+3=2(v_n+3)$ nên $v_n+3=4\cdot2^{n-1}=2^{n+1}$, tức $v_n=2^{n+1}-3$.
+# Tính
+$\dfrac1{u_8}=2^9-3=509$. Thử $n=2$: $v_2=5$, đề cho $u_2=\dfrac{1}{5}$, đúng.
+end: $u_n=\dfrac{1}{2^{n+1}-3}$, $\dfrac1{u_8}=509$.
+look: Với dạng tổng quát $u_{n+1}=\dfrac{au_n+b}{cu_n+d}$, tìm các số đứng yên $\alpha$, $\beta$ (nghiệm của $x=\dfrac{ax+b}{cx+d}$). Nếu có hai số khác nhau, dãy $\dfrac{u_n-\alpha}{u_n-\beta}$ là cấp số nhân. Câu dãy số trong đề HSG Hà Nam 2023–2024 thuộc loại này.
+
+=== gioi-han-day | 11 | hsg | Giới hạn của dãy số truy hồi | Giới hạn dãy số
+brief: Chứng minh giới hạn tồn tại rồi mới tính, tổng tự triệt tiêu.
+out: Định lí "dãy tăng và bị chặn trên thì có giới hạn hữu hạn" không có trong sách giáo khoa 2018, nhưng được dùng trong bài thi HSG. Nên ghi rõ tên định lí Weierstrass.
+seen: HSG tỉnh Quảng Nam lớp 11 (2023–2024), HSG thành phố Hà Nội 2026–2027 (đề tự luận 8 bài), Olympic 30/4 lớp 11 năm 2026, HSG tỉnh Hà Nam lớp 11 (2023–2024).
+lead: Không tìm được công thức của $u_n$ thì vẫn tính được giới hạn, miễn là chứng minh được giới hạn tồn tại. Đa số điểm của câu này nằm ở phần chứng minh tồn tại.
+lessons: 11-5, 11-15
+f: Định lí Weierstrass :: \text{tăng và bị chặn trên (hoặc giảm và bị chặn dưới)}\Rightarrow\text{có giới hạn hữu hạn}
+f: Nguyên lí kẹp :: |u_n-L|\le v_n,\ v_n\to0\Rightarrow u_n\to L
+f: Lũy thừa :: |q|<1\Rightarrow\lim q^n=0
+f: Sai phân :: \sum_{k=1}^{n}(a_k-a_{k+1})=a_1-a_{n+1}
+know: Chứng minh quy nạp.
+know: Các quy tắc tính giới hạn của tổng, tích, thương.
+sign: "Chứng minh dãy có giới hạn hữu hạn và tìm giới hạn đó".
+sign: Tổng $\sum\dfrac1{\dots}$ của các số hạng, với $u_{n+1}$ là đa thức của $u_n$.
+think: Nếu giới hạn là $L$ thì $L$ phải thỏa phương trình nào? Giải ra để biết dãy sẽ bị chặn bởi số nào.
+think: Số hạng đầu nhỏ hơn hay lớn hơn $L$? Từ đó đoán dãy tăng hay giảm.
+think: Số hạng của tổng có viết được thành hiệu của hai số liên tiếp không?
+step: Ngoài nháp: tìm $L$ từ phương trình $L=f(L)$.
+step: Chứng minh bị chặn bằng quy nạp.
+step: Chứng minh đơn điệu bằng cách xét $u_{n+1}-u_n$.
+step: Kết luận tồn tại giới hạn, chuyển qua giới hạn, giải phương trình, loại nghiệm không hợp.
+trap: Viết "đặt $\lim u_n=L$" khi chưa chứng minh giới hạn tồn tại.
+trap: Dãy không đơn điệu mà vẫn dùng Weierstrass. Lúc đó hãy dùng nguyên lí kẹp.
+--- ex | HSG | Chứng minh tồn tại rồi mới tính
+q: Cho dãy số $(u_n)$ có $u_1=1$, $u_{n+1}=\sqrt{2u_n+3}$ với mọi $n\ge1$. Chứng minh dãy có giới hạn hữu hạn và tìm giới hạn đó.
+ans: 3 | 0.001 |
+ask: $\lim u_n=$
+hint: Ngoài nháp: giải $L=\sqrt{2L+3}$ để biết dãy tiến đến đâu.
+hint: $u_1=1<3$. Hãy chứng minh $0<u_n<3$ và dãy tăng.
+# Ngoài nháp: đoán đích đến
+? Tính thử: $1;\ 2,24;\ 2,73;\ 2,91;\ 2,97$. Dãy tăng dần và có vẻ dừng ở 3. Phương trình $L=\sqrt{2L+3}$ cũng cho $L=3$. Vậy cần chứng minh hai việc: không vượt 3, và luôn tăng.
+# Chứng minh bị chặn
+Ta chứng minh $0<u_n<3$ bằng quy nạp. Với $n=1$: $u_1=1$, đúng.
+Giả sử $0<u_n<3$. Khi đó $3<2u_n+3<9$ nên $\sqrt3<u_{n+1}<3$. Vậy khẳng định đúng với mọi $n$.
+# Chứng minh tăng
+$$ u_{n+1}^2-u_n^2=2u_n+3-u_n^2=(3-u_n)(1+u_n)>0
+Vì các số hạng dương nên $u_{n+1}>u_n$.
+# Tính giới hạn
+Dãy tăng và bị chặn trên bởi 3 nên theo định lí Weierstrass có giới hạn hữu hạn $L$, với $1\le L\le3$.
+Cho $n\to+\infty$ trong $u_{n+1}^2=2u_n+3$: $L^2=2L+3\iff L=3$ hoặc $L=-1$. Vì $L\ge1$ nên $L=3$.
+end: $\lim u_n=3$.
+look: Cách thứ hai không cần Weierstrass: $|u_{n+1}-3|=\dfrac{2|u_n-3|}{\sqrt{2u_n+3}+3}\le\dfrac23|u_n-3|$, suy ra $|u_n-3|\le\left(\dfrac23\right)^{n-1}\cdot2\to0$. Cách này dùng được cả khi dãy không tăng, không giảm.
+--- ex | HSG | Giới hạn của một tổng
+q: Cho dãy số $(u_n)$ có $u_1=\dfrac14$, $u_{n+1}=u_n^2+u_n$ với mọi $n\ge1$. Đặt $S_n=\dfrac{1}{u_1+1}+\dfrac{1}{u_2+1}+\dots+\dfrac{1}{u_n+1}$. Tìm $\lim S_n$.
+ans: 4 | 0.001 |
+hint: $u_{n+1}=u_n(u_n+1)$. Lấy nghịch đảo rồi tách phân số.
+hint: $\dfrac{1}{u_n(u_n+1)}=\dfrac1{u_n}-\dfrac1{u_n+1}$.
+# Làm tổng tự triệt tiêu
+? Tổng nhiều số hạng mà không có công thức thì hi vọng duy nhất là các số hạng khử nhau. Ta cần viết $\dfrac{1}{u_k+1}$ thành hiệu của hai số liên tiếp.
+$$ \dfrac{1}{u_{k+1}}=\dfrac{1}{u_k(u_k+1)}=\dfrac{1}{u_k}-\dfrac{1}{u_k+1}\ \Rightarrow\ \dfrac{1}{u_k+1}=\dfrac1{u_k}-\dfrac1{u_{k+1}}
+(Các số hạng đều dương nên mẫu khác 0.)
+# Thu gọn tổng
+$S_n=\left(\dfrac1{u_1}-\dfrac1{u_2}\right)+\left(\dfrac1{u_2}-\dfrac1{u_3}\right)+\dots+\left(\dfrac1{u_n}-\dfrac1{u_{n+1}}\right)=4-\dfrac{1}{u_{n+1}}$.
+# Chứng minh u_n dần tới vô cực
+? Còn thiếu $\lim\dfrac1{u_{n+1}}$. Trực giác bảo $u_n$ tăng mãi, nhưng "tăng" chưa đủ để ra vô cực, phải chứng minh.
+$u_{n+1}-u_n=u_n^2>0$ nên dãy tăng, do đó $u_n\ge\dfrac14$ và $u_{n+1}-u_n\ge\dfrac{1}{16}$.
+Cộng lại: $u_{n+1}\ge\dfrac14+\dfrac{n}{16}\to+\infty$. Vậy $\dfrac1{u_{n+1}}\to0$.
+end: $\lim S_n=4$.
+look: Đáp số luôn là $\dfrac{1}{u_1}$. Bước chứng minh $u_n\to+\infty$ là chỗ nhiều bài thi mất điểm vì chỉ viết "dãy tăng nên tiến ra vô cực". Dãy ở ví dụ trước cũng tăng mà chỉ tiến đến 3.

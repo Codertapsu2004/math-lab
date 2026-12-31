@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1.05]
+\fill[cyan!22] (-2.3,-0.55)--(-2.3,4.4)--plot[domain=-2.1:2.1,samples=80] (\x,{\x*\x})--(2.3,4.4)--(2.3,-0.55)--cycle;
+\draw[->] (-2.6,0)--(2.8,0) node[below]{$x$};
+\draw[->] (0,-0.7)--(0,4.9) node[left]{$y$};
+\draw[very thick,blue!70!black] plot[domain=-2.1:2.1,samples=80] (\x,{\x*\x});
+\draw[thick,orange!90!black] (0,3)--(1.25,1.5625);
+\filldraw[fill=red!25] (-0.16,3)--(-0.16,3.2)--(0,3.36)--(0.16,3.2)--(0.16,3)--cycle;
+\fill (0,3) circle (1.43pt) node[below left]{$A$};
+\fill (1.25,1.5625) circle (1.43pt) node[below right]{$M$};
+\node[below left] at (0,0) {$O$};
+\node[blue!70!black] at (1.75,0.6) {hồ};
+\node[right] at (2.05,4.2) {$y=x^2$};
+\end{tikzpicture}

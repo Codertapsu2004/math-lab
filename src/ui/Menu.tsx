@@ -10,7 +10,7 @@ const NHOM: Group[] = [
     ['hom-nay', 'Học hôm nay', 'Tiếp tục bài dở và ôn đúng hẹn'],
     ['lo-trinh', 'Lộ trình học', 'Bản đồ kiến thức lớp 10, 11, 12'],
     ['tien-do', 'Tiến độ học tập', 'Kết quả từng bài và nguyên nhân sai'],
-    ['lo-trinh/nang-cao', 'Dạng nâng cao', 'Các dạng toán khó theo chủ đề'],
+    ['lo-trinh/nang-cao', 'Dạng nâng cao', 'Ôn HSG và thi đại học điểm cao, theo lớp 10, 11, 12'],
   ]],
   ['kham-pha', 'Khám phá'],
   ['thuc-hanh', 'Phòng thực hành'],

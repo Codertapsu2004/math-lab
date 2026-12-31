@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (-3,0)--(3.2,0) node[below]{$x$};
+\draw[->] (0,-3)--(0,3.4) node[left]{$y$};
+\draw[dashed] (-2,0)--(-2,-2)--(0,-2) (2,0)--(2,2)--(0,2);
+\draw[very thick,blue!70!black] plot[domain=-2.32:2.32,samples=100] (\x,{0.5*\x*\x*\x-\x});
+\draw[thick,orange!90!black] (-2.7,-2.7)--(2.9,2.9);
+\fill (-2,-2) circle (1.5pt) (2,2) circle (1.5pt) (0,0) circle (1.5pt);
+\node[above] at (-2,0) {$-2$}; \node[below] at (2,0) {$2$};
+\node[right] at (0,-2) {$-2$}; \node[left] at (0,2) {$2$};
+\node at (0.2,-0.62) {$O$};
+\node[blue!70!black,left] at (-0.75,0.85) {$y=f'(x)$};
+\node[orange!90!black,right] at (2.65,2.45) {$y=x$};
+\end{tikzpicture}
