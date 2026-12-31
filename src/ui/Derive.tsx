@@ -29,6 +29,7 @@ export function FormulaCards({ set }: { set: DeriveSet }) {
   return (
     <div className="dv">
       <p className="dv-intro"><Txt s={set.intro} /></p>
+      <p className="dv-road muted small">Mỗi thẻ đi theo bốn câu hỏi: <b>bản chất</b> là gì, <b>từ đâu ra</b>, <b>vì sao đúng</b> (các bước hiện dần), và <b>dùng khi nào</b>.</p>
       {set.cards.map((c, i) => (
         <section key={i} className="dv-card card">
           <header className="dv-h"><span className="dv-n">{i + 1}</span><h3><Txt s={c.name} /></h3><span className={'dv-kind k-' + c.kind}>{KIND[c.kind]}</span></header>
