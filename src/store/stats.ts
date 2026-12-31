@@ -10,7 +10,7 @@ export function viewPath(hashPath: string): string {
 }
 
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })
-const live = () => /\.github\.io$/.test(location.hostname)
+const live = () => /\.(github\.io|pages\.dev)$/.test(location.hostname)
 let last = ''
 
 export function logView(hashPath: string) {
