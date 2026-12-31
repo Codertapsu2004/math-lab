@@ -1,97 +1,129 @@
-import { GRADES, READY, countLessons } from '../data/curriculum';
+/** Trang chủ, cùng bố cục Physics Lab: bảng xanh có ô tìm bài và một hình kéo được, các chủ đề, các chứng minh nổi bật, ba lớp. */
+import { useMemo, useState } from 'react';
+import { GRADES, READY, countLessons, titleOf } from '../data/curriculum';
+import { LAB_LIST } from '../data/labs';
+import { DERIVE } from '../data/derive';
+import { MB } from '../ui/M';
+import { Rich } from '../ui/Quiz';
 import '../styles/home.css';
 
-const AREAS = [
-  { k: 'lab', big: true, c: 'var(--brand)', t: 'Phòng thực hành', n: '79 phòng', chips: ['Đồ thị', 'Hình học', 'Không gian'], d: 'Mỗi bài là một phòng thực hành: kéo thanh trượt, kéo đỉnh, xoay hình và tự rút ra công thức.', h: '#/thuc-hanh', go: 'Vào phòng thực hành', ico: 'M5 26q11-36 22 0M4 27h24' },
-  { k: 'path', big: true, c: 'var(--accent)', t: 'Lộ trình học', n: 'Theo SGK KNTT', chips: ['Bản đồ bài', 'Bài nền', 'Gợi ý học tiếp'], d: 'Mọi bài lớp 10, 11, 12 trên một bản đồ, xếp theo chương sách Kết nối tri thức, chỉ rõ bài nào nên học trước.', h: '#/lo-trinh', go: 'Xem lộ trình', ico: 'M6 24c6 0 6-16 12-16s6 10 8 10M6 24h0M26 18h0' },
-  { k: 'practice', c: 'var(--pink)', t: 'Góc luyện tập', n: 'Không tính giờ', chips: ['Kiểm tra 15 phút', 'Đề học kì', 'In đề'], d: 'Luyện từng bài, đề giữa kì, cuối kì và thi thử theo cấu trúc đề tốt nghiệp môn Toán.', h: '#/luyen-tap', go: 'Vào góc luyện tập', ico: 'M7 16l5 5 13-13M5 27h22' },
-  { k: 'explore', c: 'var(--sun)', t: 'Khám phá', n: 'Toán quanh ta', chips: ['Lãi suất', 'Xác suất', 'Tối ưu'], d: 'Chảo vệ tinh, tiền tiết kiệm, xét nghiệm y tế: câu hỏi đời thường mà Toán trả lời được.', h: '#/kham-pha', go: 'Khám phá', ico: 'M16 5l3.5 7 7.5 1-5.5 5.3 1.3 7.7L16 22.4 9.2 26l1.3-7.7L5 13l7.5-1z' },
-  { k: 'notebook', c: 'var(--mint)', t: 'Sổ tay của tôi', n: 'Có tài khoản', chips: ['Ghi chú', 'Câu sai', 'Tiến độ'], d: 'Bài đã học, ghi chú, câu sai được hẹn ôn lại đúng lúc. Lưu trên tài khoản, dùng chung với Physics Lab.', h: '#/so-tay', go: 'Mở sổ tay', ico: 'M9 5h14v22H9zM13 10h6M13 14h6' },
-];
-const FLOW: [string, string][] = [
-  ['Khởi động', 'Một tình huống thật để tò mò'],
-  ['Khám phá', 'Định nghĩa ngắn, ví dụ nhận biết'],
-  ['Thao tác', 'Làm theo từng bước trên hình'],
-  ['Quan sát', 'Tự rút ra tính chất'],
-  ['Công thức', 'Viết chuẩn như sách, có giải thích'],
-  ['Luyện tập', 'Bài tập chấm ngay, câu mới vô hạn'],
-  ['Kiểm tra', '15 phút, thang 10, có lời giải'],
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const ALL = [10, 11, 12].flatMap(g => GRADES[g].chaps.flatMap(c => c.ls.map(([n, t]) => ({ id: `${g}-${n}`, g, n, t, c: c.t }))));
+
+/** Chủ đề: gom chương của ba lớp theo mạch kiến thức. Mỗi mục là [lớp, số chương La Mã]. */
+const CHU_DE: { t: string; ico: string; ch: [number, string][] }[] = [
+  { t: 'Mệnh đề, tập hợp, bất phương trình', ico: 'M5 6h14M5 12h9M5 18h5 M17 14l3 3-3 3', ch: [[10, 'I'], [10, 'II']] },
+  { t: 'Hàm số và đồ thị', ico: 'M4 20V4M4 20h16 M6 17q5-14 12-10', ch: [[10, 'VI'], [12, 'I']] },
+  { t: 'Lượng giác', ico: 'M3 12h18 M3 12q4.5-9 9 0t9 0', ch: [[10, 'III'], [11, 'I']] },
+  { t: 'Vectơ và tọa độ', ico: 'M4 20 18 6 M18 6h-6 M18 6v6 M4 20h16', ch: [[10, 'IV'], [10, 'VII'], [12, 'II'], [12, 'V']] },
+  { t: 'Hình học không gian', ico: 'M12 3 20 8v8l-8 5-8-5V8z M12 3v18 M4 8l8 5 8-5', ch: [[11, 'IV'], [11, 'VII'], [11, 'VIII']] },
+  { t: 'Dãy số, giới hạn, đạo hàm', ico: 'M4 18h3l3-6 3 3 4-9 3 2', ch: [[11, 'II'], [11, 'III'], [11, 'IX']] },
+  { t: 'Mũ, lôgarit, nguyên hàm, tích phân', ico: 'M4 20q8 0 16-16 M4 20h16 M8 20v-3 M12 20v-7 M16 20v-12', ch: [[11, 'VI'], [12, 'IV']] },
+  { t: 'Thống kê', ico: 'M5 20V12 M10 20V6 M15 20v-9 M20 20V9', ch: [[10, 'V'], [11, 'V'], [12, 'III']] },
+  { t: 'Tổ hợp và xác suất', ico: 'M5 5h14v14H5z M9 9h.01 M15 15h.01 M12 12h.01', ch: [[10, 'VIII'], [10, 'IX'], [11, 'VIII'], [12, 'VI']] },
 ];
 
-function Desk() {
+/** Các chứng minh nổi bật: mở thẳng phần "Công thức từ đâu ra" của bài. */
+const NOI_BAT: [string, string][] = [['10-6', 'Định lí côsin'], ['10-25', 'Nhị thức Newton'], ['11-2', 'Côsin của một hiệu'], ['11-7', 'Tổng n số hạng đầu'], ['11-32', 'Đạo hàm của tích'], ['12-12', 'Tích phân là diện tích']];
+
+/** Hình kéo được trên bảng: parabol y = ax² + bx + c đổi theo ba thanh trượt. */
+function BangParabol() {
+  const [a, setA] = useState(1), [b, setB] = useState(-2), [c, setC] = useState(-3);
+  const W = 420, H = 250, ox = 210, oy = 100, s = 22;
+  const d = useMemo(() => {
+    const pts: string[] = [];
+    for (let x = -8.4; x <= 8.4; x += 0.1) { const y = a * x * x + b * x + c; if (Math.abs(y) < 9) pts.push(`${(ox + x * s).toFixed(1)},${(oy - y * s).toFixed(1)}`); }
+    return pts.length ? 'M' + pts.join('L') : '';
+  }, [a, b, c]);
+  const xv = a ? -b / (2 * a) : 0, yv = a * xv * xv + b * xv + c, D = b * b - 4 * a * c;
+  const f = (v: number) => (Math.round(v * 100) / 100).toString().replace('.', ',').replace('-', '−');
+  const Sl = ({ t, v, set, min, max }: { t: string; v: number; set: (n: number) => void; min: number; max: number }) => (
+    <label className="hm-sl"><span>{t} = <b>{f(v)}</b></span><input type="range" min={min} max={max} step={0.5} value={v} onChange={e => set(+e.target.value)} aria-label={'Hệ số ' + t} /></label>
+  );
   return (
-    <svg className="hm-desk" viewBox="0 0 420 340" aria-label="Hình minh họa: parabol, tam giác, sóng sin và xúc xắc">
-      <rect x="6" y="6" width="408" height="328" rx="22" className="hm-desk-bg" />
-      <g className="hm-grid">{Array.from({ length: 19 }, (_, i) => <line key={'v' + i} x1={30 + i * 20} x2={30 + i * 20} y1="24" y2="316" />)}{Array.from({ length: 15 }, (_, i) => <line key={'h' + i} y1={30 + i * 20} y2={30 + i * 20} x1="24" x2="396" />)}</g>
-      <path d="M30 190H390M130 310V30" className="hm-axis" />
-      <path d="M40 60Q130 330 220 60" className="hm-par" />
-      <circle cx="130" cy="195" r="7" className="hm-v" />
-      <text x="142" y="222" className="hm-f">y = ax² + bx + c</text>
-      <g className="hm-tri"><path d="M300 70l55 80h-95z" /><circle cx="300" cy="70" r="5" /><circle cx="355" cy="150" r="5" /><circle cx="260" cy="150" r="5" /></g>
-      <path d="M232 262q15 -30 30 0t30 0t30 0t30 0t30 0" className="hm-sin" />
-      <g className="hm-die" transform="translate(52 236)"><rect width="56" height="56" rx="12" /><circle cx="16" cy="16" r="5" /><circle cx="28" cy="28" r="5" /><circle cx="40" cy="40" r="5" /></g>
-      <text x="300" y="186" className="hm-f" textAnchor="middle">a² = b² + c² − 2bc·cos A</text>
-    </svg>
+    <figure className="hm-lab">
+      <figcaption className="hm-caption"><span>Parabol và ba hệ số</span><a href="#/bai/10-16?phan=thao-tac&lab=1">Mở phòng thực hành ↗</a></figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Đồ thị y = ${f(a)}x² + ${f(b)}x + ${f(c)}`}>
+        <path d={`M10 ${oy}H${W - 10}M${ox} 10V${H - 10}`} className="hm-ax" />
+        {a !== 0 && Math.abs(yv) < 6 && <><path d={`M${ox + xv * s} 12V${H - 12}`} className="hm-sym" /><circle cx={ox + xv * s} cy={oy - yv * s} r="5.5" className="hm-dinh" /></>}
+        <path d={d} className="hm-par" />
+      </svg>
+      <div className="hm-sls"><Sl t="a" v={a} set={setA} min={-3} max={3} /><Sl t="b" v={b} set={setB} min={-6} max={6} /><Sl t="c" v={c} set={setC} min={-5} max={5} /></div>
+      <p className="hm-doc">{a === 0 ? 'Khi a = 0, đồ thị là đường thẳng, không còn là parabol.'
+        : <>Đỉnh tại x = −b/(2a) = <b>{f(xv)}</b>. Δ = b² − 4ac = <b>{f(D)}</b>, nên parabol {D > 0 ? 'cắt trục hoành tại hai điểm' : D === 0 ? 'tiếp xúc trục hoành' : 'không cắt trục hoành'}. Vì sao đỉnh nằm ở −b/(2a)? Bài 16 chứng minh bằng cách đưa về dạng chính tắc.</>}</p>
+    </figure>
+  );
+}
+
+function Tim() {
+  const [q, setQ] = useState('');
+  const k = norm(q.trim());
+  const kq = k ? ALL.filter(x => READY[x.id] && norm(`${x.t} ${x.c}`).includes(k)).slice(0, 6) : [];
+  const di = (id: string) => { location.hash = '#/bai/' + id; };
+  return (
+    <div className="hm-ask">
+      <form className="search" role="search" onSubmit={e => { e.preventDefault(); if (kq[0]) di(kq[0].id); }}>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm bài học, công thức..." aria-label="Tìm bài học" />
+        <button className="btn">Tìm kiếm</button>
+      </form>
+      {kq.length > 0 && <ol className="hm-kq">{kq.map(x => <li key={x.id}><a href={'#/bai/' + x.id}><b>Bài {x.n}. {x.t}</b><small>Toán {x.g} · {x.c}</small></a></li>)}</ol>}
+      {k && !kq.length && <p className="hm-kq-none">Chưa thấy bài khớp. Thử từ khác, ví dụ: đạo hàm, vectơ, xác suất.</p>}
+      <ul>{['Hàm số bậc hai', 'Định lí côsin', 'Đạo hàm', 'Tích phân'].map(t => <li key={t}><button type="button" onClick={() => setQ(t)}>{t}</button></li>)}</ul>
+    </div>
   );
 }
 
 export default function Home() {
-  const total = [10, 11, 12].reduce((s, g) => s + countLessons(g), 0);
   return (
     <div className="hm">
-      <section className="wrap hm-hero">
-        <div>
-          <span className="kicker">Toán THPT · Kết nối tri thức</span>
-          <h1>Học Toán bằng <em>tay</em>, không chỉ bằng mắt</h1>
-          <p className="lead">Kéo thanh trượt để parabol đổi dáng, kéo đỉnh tam giác để thấy định lí côsin hiện ra, xoay hình chóp để hiểu quan hệ vuông góc. Mỗi bài đọc từ trên xuống, có bài tập chấm ngay và đề luyện thi.</p>
-          <div className="hm-cta">
-            <a className="btn btn-p" href="#/bai/10-16">Học thử bài Hàm số bậc hai</a>
-            <a className="btn" href="#/lo-trinh/10">Xem lộ trình học</a>
+      <section className="hm-bang">
+        <div className="wrap">
+          <div className="hm-mo">
+            <p className="hm-kicker">Toán THPT · Lớp 10 – 12</p>
+            <h1>Hiểu Toán qua <em>từng chứng minh.</em></h1>
+            <p className="hm-dan">Công thức nào cũng có lí do. Kéo hình để thấy quy luật, rồi đi qua chứng minh từng bước để biết vì sao nó đúng.</p>
+            <Tim />
           </div>
-        </div>
-        <Desk />
-      </section>
-      <section className="wrap">
-        <ul className="hm-stats">
-          <li className="card"><b>3</b><span>lớp 10, 11, 12</span></li>
-          <li className="card"><b>{total}</b><span>bài theo SGK</span></li>
-          <li className="card"><b>5</b><span>khu học</span></li>
-          <li className="card"><b>3</b><span>dạng câu hỏi thi</span></li>
-          <li className="card"><b>{Object.keys(READY).length}</b><span>bài đã mở</span></li>
-        </ul>
-      </section>
-      <section className="wrap hm-sec">
-        <h2>Năm khu học</h2>
-        <p className="muted">Mọi khu dùng chung một thanh menu ở đầu trang.</p>
-        <div className="hm-areas">
-          {AREAS.map(a => (
-            <a key={a.k} href={a.h} className={'card hm-area' + (a.big ? ' big' : '')} style={{ ['--c' as string]: a.c }}>
-              <span className="hm-ico"><svg width="30" height="30" viewBox="0 0 32 32"><path d={a.ico} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-              <span className="hm-n">{a.n}</span>
-              <b>{a.t}</b>
-              <span className="muted">{a.d}</span>
-              <span className="hm-chips">{a.chips.map(c => <i key={c}>{c}</i>)}</span>
-              <span className="hm-go">{a.go} →</span>
-            </a>
-          ))}
+          <BangParabol />
         </div>
       </section>
       <section className="wrap hm-sec">
-        <h2>Chọn lớp của bạn</h2>
+        <h2>Khám phá theo chủ đề</h2>
+        <ul className="hm-muc">{CHU_DE.map(cd => {
+          const ids = cd.ch.flatMap(([g, n]) => (GRADES[g].chaps.find(c => c.n === n)?.ls ?? []).map(([k]) => `${g}-${k}`)).filter(id => READY[id]);
+          const pf = ids.filter(id => DERIVE[id]).reduce((s, id) => s + DERIVE[id].cards.length, 0);
+          return <li key={cd.t}><a href={'#/bai/' + ids[0]}>
+            <svg width="46" height="46" viewBox="-5 -5 34 34" fill="none" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={cd.ico} /></svg>
+            <span className="hm-ten"><b>{cd.t}</b><small>{ids.length} bài học · {LAB_LIST.filter(l => ids.includes(l.id)).length} phòng thực hành · {pf} công thức có giải thích</small></span>
+            <span aria-hidden="true">→</span>
+          </a></li>;
+        })}</ul>
+      </section>
+      <section className="wrap hm-sec">
+        <h2>Chứng minh nổi bật</h2>
+        <p className="muted">Mỗi công thức đi kèm bản chất, nguồn gốc, các bước chứng minh hiện dần và lúc nào dùng.</p>
+        <div className="hm-cm">{NOI_BAT.map(([id, ten]) => {
+          const cd = DERIVE[id]?.cards.find(x => x.name === ten) ?? DERIVE[id]?.cards[0];
+          if (!cd) return null;
+          return <a key={id} className="hm-cm-o" href={'#/bai/' + id + '?phan=cong-thuc'}>
+            <div className="hm-cm-f"><MB t={cd.tex} /></div>
+            <b>{cd.name}</b>
+            <span className="muted"><Rich s={cd.essence} /></span>
+            <small>Toán {id.split('-')[0]} · Bài {id.split('-')[1]}. {titleOf(id)} · {cd.steps?.length ?? 0} bước chứng minh</small>
+          </a>;
+        })}</div>
+      </section>
+      <section className="wrap hm-sec">
+        <h2>Chọn lớp của em</h2>
         <div className="hm-grades">
           {[10, 11, 12].map(g => (
             <div key={g} className="card hm-grade">
               <header style={{ background: GRADES[g].color }}><b>Lớp {g}</b><span>{countLessons(g)} bài · {GRADES[g].tag}</span></header>
               <ol>{GRADES[g].chaps.slice(0, 5).map(c => <li key={c.n}>{c.t}</li>)}{GRADES[g].chaps.length > 5 && <li className="muted">và {GRADES[g].chaps.length - 5} chương nữa</li>}</ol>
-              <div className="hm-row"><a className="btn btn-s" href={`#/lo-trinh/${g}`}>Lộ trình lớp {g}</a><a className="btn btn-s" href={`#/luyen-tap/${g}`}>Luyện tập</a></div>
+              <div className="hm-row"><a className="btn btn-s" href={`#/lo-trinh/${g}`}>Lộ trình lớp {g}</a><a className="btn btn-s" href={`#/ngan-hang?lop=${g}`}>Ngân hàng câu hỏi</a></div>
             </div>
           ))}
         </div>
-      </section>
-      <section className="wrap hm-sec">
-        <h2>Một bài học đi thế nào</h2>
-        <ol className="hm-flow">{FLOW.map(([t, d], i) => <li key={t} className="card"><span>{i + 1}</span><b>{t}</b><small>{d}</small></li>)}</ol>
-        <div className="hm-row center"><a className="btn btn-p" href="#/bai/10-16">Xem bài mẫu lớp 10</a></div>
       </section>
     </div>
   );

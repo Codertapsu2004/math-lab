@@ -19,7 +19,7 @@ const tfPts = (k: number) => [0, 0.1, 0.25, 0.5, 1][k];
 const vn = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',');
 
 /** Phương án: khối chữ thì in như lời văn, còn lại dựng công thức. */
-function Opt({ o }: { o: string }) { const t = textOpt(o); return t !== null ? <Rich s={t} /> : <M t={'\\displaystyle ' + o} />; }
+export function Opt({ o }: { o: string }) { const t = textOpt(o); return t !== null ? <Rich s={t} /> : <M t={'\\displaystyle ' + o} />; }
 
 function shuffle(q: Q, rnd: () => number = Math.random): Q {
   const idx = q.opts.map((_, i) => i);

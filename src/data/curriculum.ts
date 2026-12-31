@@ -8,7 +8,7 @@ export const LESSON_LOADERS: Record<string, () => Promise<unknown>> = Object.fro
 export const READY: Record<string, string> = Object.fromEntries(Object.keys(LESSON_LOADERS).map(k => [k, `#/bai/${k}`]));
 export const readyIn = (g: number) => Object.keys(READY).filter(k => k.startsWith(g + '-')).length;
 export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] }> = {
-  10: { color: 'linear-gradient(135deg,#4338ff,#38b6ff)', tag: 'Đại số, hình học phẳng, thống kê, tổ hợp', chaps: [
+  10: { color: '#1c4f40', tag: 'Đại số, hình học phẳng, thống kê, tổ hợp', chaps: [
     { n: 'I', t: 'Mệnh đề và tập hợp', ls: [[1, 'Mệnh đề'], [2, 'Tập hợp và các phép toán trên tập hợp']] },
     { n: 'II', t: 'Bất phương trình và hệ bất phương trình bậc nhất hai ẩn', ls: [[3, 'Bất phương trình bậc nhất hai ẩn'], [4, 'Hệ bất phương trình bậc nhất hai ẩn']] },
     { n: 'III', t: 'Hệ thức lượng trong tam giác', ls: [[5, 'Giá trị lượng giác của một góc từ 0° đến 180°'], [6, 'Hệ thức lượng trong tam giác']] },
@@ -19,7 +19,7 @@ export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] 
     { n: 'VIII', t: 'Đại số tổ hợp', ls: [[23, 'Quy tắc đếm'], [24, 'Hoán vị, chỉnh hợp và tổ hợp'], [25, 'Nhị thức Newton']] },
     { n: 'IX', t: 'Tính xác suất theo định nghĩa cổ điển', ls: [[26, 'Biến cố và định nghĩa cổ điển của xác suất'], [27, 'Thực hành tính xác suất theo định nghĩa cổ điển']] },
   ] },
-  11: { color: 'linear-gradient(135deg,#00a36c,#16c4a8)', tag: 'Lượng giác, dãy số, hình không gian, đạo hàm', chaps: [
+  11: { color: '#2d5f8a', tag: 'Lượng giác, dãy số, hình không gian, đạo hàm', chaps: [
     { n: 'I', t: 'Hàm số lượng giác và phương trình lượng giác', ls: [[1, 'Giá trị lượng giác của góc lượng giác'], [2, 'Công thức lượng giác'], [3, 'Hàm số lượng giác'], [4, 'Phương trình lượng giác cơ bản']] },
     { n: 'II', t: 'Dãy số. Cấp số cộng và cấp số nhân', ls: [[5, 'Dãy số'], [6, 'Cấp số cộng'], [7, 'Cấp số nhân']] },
     { n: 'III', t: 'Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm', ls: [[8, 'Mẫu số liệu ghép nhóm'], [9, 'Các số đặc trưng đo xu thế trung tâm']] },
@@ -30,7 +30,7 @@ export const GRADES: Record<number, { color: string; tag: string; chaps: Chap[] 
     { n: 'VIII', t: 'Các quy tắc tính xác suất', ls: [[28, 'Biến cố hợp, biến cố giao, biến cố độc lập'], [29, 'Công thức cộng xác suất'], [30, 'Công thức nhân xác suất cho hai biến cố độc lập']] },
     { n: 'IX', t: 'Đạo hàm', ls: [[31, 'Định nghĩa và ý nghĩa của đạo hàm'], [32, 'Các quy tắc tính đạo hàm'], [33, 'Đạo hàm cấp hai']] },
   ] },
-  12: { color: 'linear-gradient(135deg,#ff5a36,#ff6fb1)', tag: 'Khảo sát hàm số, tích phân, tọa độ không gian, xác suất', chaps: [
+  12: { color: '#8a3a26', tag: 'Khảo sát hàm số, tích phân, tọa độ không gian, xác suất', chaps: [
     { n: 'I', t: 'Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số', ls: [[1, 'Tính đơn điệu và cực trị của hàm số'], [2, 'Giá trị lớn nhất và giá trị nhỏ nhất của hàm số'], [3, 'Đường tiệm cận của đồ thị hàm số'], [4, 'Khảo sát sự biến thiên và vẽ đồ thị của hàm số'], [5, 'Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn']] },
     { n: 'II', t: 'Vectơ và hệ trục tọa độ trong không gian', ls: [[6, 'Vectơ trong không gian'], [7, 'Hệ trục tọa độ trong không gian'], [8, 'Biểu thức tọa độ của các phép toán vectơ']] },
     { n: 'III', t: 'Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', ls: [[9, 'Khoảng biến thiên và khoảng tứ phân vị'], [10, 'Phương sai và độ lệch chuẩn']] },

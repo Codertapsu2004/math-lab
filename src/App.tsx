@@ -1,9 +1,12 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useRoute, type Route } from './lib/route';
 import Home from './pages/Home';
 import Labs from './pages/Labs';
 import ExamPage from './pages/ExamPage';
 import { startAuth, useAuth } from './store/auth';
+import { ThanhMuc, Ten } from './ui/Menu';
+import Vao from './pages/Vao';
+import { Logo } from './ui/Logo';
 import { logView } from './store/stats';
 import './store/outbox';
 import './styles/hub.css';
@@ -14,6 +17,9 @@ const Practice = lazy(() => import('./pages/Practice'));
 const Notebook = lazy(() => import('./pages/Notebook'));
 const Account = lazy(() => import('./pages/Account'));
 const Stats = lazy(() => import('./pages/Stats'));
+const Today = lazy(() => import('./pages/Today'));
+const Progress = lazy(() => import('./pages/Progress'));
+const Bank = lazy(() => import('./pages/Bank'));
 import { LESSON_LOADERS } from './data/curriculum';
 
 type LP = { part?: string };
@@ -27,54 +33,45 @@ const LIFE: Record<string, React.LazyExoticComponent<(p: LP) => React.ReactEleme
 };
 const LESSONS = Object.fromEntries(Object.entries(LESSON_LOADERS).map(([k, f]) => [k, lazy(f as () => Promise<{ default: (p: LP) => React.ReactElement }>)]));
 
-const NAV: [string, string, Route['k'][]][] = [
-  ['#/kham-pha', 'Khám phá', ['explore', 'life', 'lifeapp']],
-  ['#/lo-trinh', 'Lộ trình học', ['path', 'review', 'lesson', 'adv']],
-  ['#/thuc-hanh', 'Phòng thực hành', ['lab']],
-  ['#/luyen-tap', 'Góc luyện tập', ['practice', 'exam', 'de']],
-  ['#/so-tay', 'Sổ tay của tôi', ['notebook']],
-];
-
-function Acct({ on }: { on: boolean }) {
-  const { mode, profile, email } = useAuth();
-  if (mode === 'off') return null;
-  if (mode === 'loading') return <span className="acct ghost" aria-hidden="true" />;
-  if (mode === 'user') {
-    const name = profile?.display_name || email.split('@')[0];
-    return <a className={'acct' + (on ? ' on' : '')} href="#/tai-khoan" title="Tài khoản của bạn"><span className="acct-av" aria-hidden="true">{(name[0] ?? '?').toUpperCase()}</span><span className="acct-n">{name}</span></a>;
-  }
-  return <a className={'acct in' + (on ? ' on' : '')} href="#/tai-khoan">Đăng nhập</a>;
-}
-export const Logo = () => (
-  <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-    <rect width="40" height="40" rx="11" fill="var(--brand)" />
-    <path d="M7 31h26M12 8v26" stroke="#fff" strokeOpacity=".55" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M9 12q11 32 22 0" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
-    <circle cx="20" cy="27.5" r="3.8" fill="#ffc23d" stroke="#1d1536" strokeWidth="1.4" />
-  </svg>
-);
-
-function Head({ k }: { k: Route['k'] }) {
-  const det = useRef<HTMLDetailsElement>(null);
-  const links = NAV.map(([h, t, ks]) => <a key={h} href={h} className={ks.includes(k) ? 'on' : ''} aria-current={ks.includes(k) ? 'page' : undefined}>{t}</a>);
+function Head({ k, khach }: { k: Route['k']; khach: boolean }) {
   return (
     <header className="head">
       <div className="head-in">
         <a className="logo" href="#/trang-chu" aria-label="Math Lab, về trang chủ"><Logo /><span><b>Math Lab</b><small>Phòng thực hành Toán</small></span></a>
-        <nav aria-label="Điều hướng chính"><a href="#/trang-chu" className={k === 'home' ? 'on' : ''} aria-current={k === 'home' ? 'page' : undefined}>Trang chủ</a>{links}</nav>
-        <Acct on={k === 'account'} />
-        <details className="mnav" ref={det} onClick={e => { if ((e.target as HTMLElement).tagName === 'A') det.current!.open = false; }}>
-          <summary aria-label="Mở menu"><span /><span /><span /></summary>
-          <div className="mnav-panel"><a href="#/trang-chu" className={k === 'home' ? 'on' : ''}>Trang chủ</a>{links}</div>
-        </details>
+        {!khach && <ThanhMuc />}
+        <Ten on={k === 'account'} />
       </div>
     </header>
   );
 }
 
+function Foot() {
+  return (
+    <footer className="foot"><div className="wrap">
+      <div className="foot-cot">
+        <div><b>Math Lab</b><p>Không gian học Toán THPT lớp 10, 11, 12 theo sách Kết nối tri thức với cuộc sống. Mỗi công thức có bản chất, nguồn gốc và chứng minh từng bước.</p></div>
+        <nav aria-label="Giới thiệu"><a href="./chinh-sach/">Giới thiệu và chính sách</a><a href="./giay-phep/">Giấy phép và ghi nguồn</a><a href="./chinh-sach/thong-tin-chu-so-huu.html">Thông tin chủ sở hữu</a><a href="./chinh-sach/khieu-nai.html">Khiếu nại</a></nav>
+        <nav aria-label="Chính sách"><a href="./chinh-sach/bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a><a href="./chinh-sach/dieu-khoan-su-dung.html">Điều khoản sử dụng</a><a href="./chinh-sach/gia-va-thanh-toan.html">Giá và thanh toán</a></nav>
+      </div>
+      <p className="foot-cp">© 2026 Math Lab. Bài giảng, câu hỏi, đề luyện, hình vẽ và giao diện thuộc bản quyền của tác giả. Không sao chép, đăng lại hay dùng cho mục đích thương mại khi chưa được tác giả đồng ý bằng văn bản. Math Lab không liên kết với Nhà xuất bản Giáo dục Việt Nam.</p>
+    </div></footer>
+  );
+}
+
+/** Khách chưa đăng nhập xem thử được một bài học, phòng thực hành của bài đó và một bài Toán đời sống, giống Physics Lab. */
+const xemThu = (r: Route) => (r.k === 'lesson' && r.id === '10-16') || (r.k === 'lifeapp' && r.id === 'gia-ban');
+const nho = (k: string) => { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } };
+
 export default function App() {
   const r = useRoute();
+  const mode = useAuth(st => st.mode);
   useEffect(() => startAuth(), []);
+  // Vừa đăng nhập: về lại trang khách đã định mở.
+  useEffect(() => {
+    if (mode !== 'user') return;
+    const ve = nho('ml-ve');
+    if (ve) { try { sessionStorage.removeItem('ml-ve'); } catch { /* bỏ qua */ } if (/^#\//.test(ve) && ve !== location.hash) location.hash = ve; }
+  }, [mode]);
   const rk = JSON.stringify(r);
   useEffect(() => logView(location.hash.replace(/^#/, '')), [rk]);
   useEffect(() => { if (!((r.k === 'lesson' || r.k === 'lifeapp') && r.part)) window.scrollTo(0, 0); }, [r.k, (r as { g?: number }).g, (r as { id?: string }).id]);
@@ -89,17 +86,28 @@ export default function App() {
     case 'notebook': page = <Notebook tab={r.tab} />; break;
     case 'account': page = <Account sub={r.sub} />; break;
     case 'stats': page = <Stats />; break;
+    case 'today': page = <Today g={r.g} />; break;
+    case 'progress': page = <Progress g={r.g} />; break;
+    case 'bank': page = <Bank g={r.g} id={r.id} />; break;
     case 'lesson': { const L = LESSONS[r.id]; page = L ? <Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở bài…</p></div>}><L part={r.part} /></Suspense> : <Missing />; break; }
     case 'lifeapp': { const L = LIFE[r.id]; page = L ? <Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}><L part={r.part} /></Suspense> : <Missing />; break; }
     case 'de': page = <ExamPage id={r.id} />; break;
     default: page = <Missing />;
   }
+  const khach = mode === 'guest';
+  if (mode === 'loading') return <><Head k={r.k} khach /><main><div className="wrap pg"><p className="muted">Đang mở…</p></div></main></>;
+  if (khach && !xemThu(r)) {
+    const can = !['home', 'account', '404'].includes(r.k);
+    if (can) { try { sessionStorage.setItem('ml-ve', location.hash); } catch { /* bỏ qua */ } }
+    return <Vao sub={r.k === 'account' ? r.sub : ''} can={can} />;
+  }
   return (
-    <>
-      <Head k={r.k === 'lesson' && r.lab ? 'lab' : r.k} />
+    <div className={khach ? 'khach' : ''}>
+      <Head k={r.k === 'lesson' && r.lab ? 'lab' : r.k} khach={khach} />
+      {khach && <div className="khach-bar"><div className="wrap">Em đang xem thử. <a href="#/tai-khoan">Đăng nhập hoặc tạo tài khoản</a> để mở mọi bài và lưu tiến độ.</div></div>}
       <main><Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}>{page}</Suspense></main>
-      <footer className="foot"><div className="wrap">Math Lab · Toán THPT theo SGK Kết nối tri thức với cuộc sống. © 2026 Math Lab, bảo lưu mọi quyền.</div></footer>
-    </>
+      <Foot />
+    </div>
   );
 }
 function Missing() {

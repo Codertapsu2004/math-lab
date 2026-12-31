@@ -1,7 +1,7 @@
 /** Tài khoản (dùng chung với Physics Lab): đăng nhập, đăng kí, quên và đặt lại mật khẩu, hồ sơ, đổi mật khẩu, đăng xuất và đăng xuất khỏi thiết bị khác.
  *  Chỉ hỏi những thông tin cần cho việc học: tên hiển thị, email, lớp, mục tiêu và chủ đề quan tâm. */
 import { useEffect, useState, type FormEvent } from 'react'
-import { saveProfile, sendReset, setPassword, signIn, signOut, signUp, useAuth } from '../store/auth'
+import { saveProfile, setPassword, signIn, signOut, signUp, useAuth } from '../store/auth'
 
 type R = { ok: boolean; msg?: string } | null
 function Msg({ r }: { r: R }) { return r?.msg ? <p className={'msg ' + (r.ok ? 'ok' : 'no')} role="status">{r.msg}</p> : null }
@@ -12,7 +12,7 @@ function useBusy() {
   return { busy, r, run, setR }
 }
 
-function Login() {
+export function Login() {
   const [email, setEmail] = useState(''), [pw, setPw] = useState('')
   const b = useBusy()
   return (
@@ -27,7 +27,7 @@ function Login() {
   )
 }
 
-function Register() {
+export function Register() {
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [pw2, setPw2] = useState(''), [name, setName] = useState(''), [grade, setGrade] = useState(0)
   const b = useBusy()
   const submit = (e: FormEvent) => {
@@ -45,6 +45,7 @@ function Register() {
       <label>Lớp đang học<select value={grade} onChange={e => setGrade(+e.target.value)}><option value={0}>Chưa chọn</option><option value={10}>Lớp 10</option><option value={11}>Lớp 11</option><option value={12}>Lớp 12</option></select></label>
       <label>Mật khẩu<input type="password" autoComplete="new-password" required minLength={8} value={pw} onChange={e => setPw(e.target.value)} /><small>Ít nhất 8 kí tự, nên có cả chữ và số.</small></label>
       <label>Nhập lại mật khẩu<input type="password" autoComplete="new-password" required value={pw2} onChange={e => setPw2(e.target.value)} /></label>
+      <label className="vao-dong-y"><input type="checkbox" required name="dongY" /><span>Tôi đồng ý với <a href="./chinh-sach/dieu-khoan-su-dung.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> và cho phép xử lý dữ liệu của tôi theo <a href="./chinh-sach/bao-ve-du-lieu-ca-nhan.html" target="_blank" rel="noopener">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
       <Msg r={b.r} />
       <button className="btn btn-p" disabled={b.busy}>{b.busy ? 'Đang tạo…' : 'Tạo tài khoản'}</button>
       <p className="small">Đã có tài khoản? <a href="#/tai-khoan">Đăng nhập</a></p>
@@ -52,18 +53,15 @@ function Register() {
   )
 }
 
-function Forgot() {
-  const [email, setEmail] = useState('')
-  const b = useBusy()
+/** Giống Physics Lab: quên mật khẩu thì gửi thư cho quản trị viên để được cấp mật khẩu tạm. */
+export function Forgot() {
   return (
-    <form className="form card" style={{ padding: 22 }} onSubmit={e => { e.preventDefault(); void b.run(() => sendReset(email.trim())) }}>
+    <div className="form card" style={{ padding: 22 }}>
       <h2 style={{ margin: 0 }}>Quên mật khẩu</h2>
-      <p className="muted small" style={{ margin: 0 }}>Nhập email của tài khoản. Hệ thống gửi thư có liên kết để bạn đặt mật khẩu mới.</p>
-      <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
-      <Msg r={b.r} />
-      <button className="btn btn-p" disabled={b.busy}>{b.busy ? 'Đang gửi…' : 'Gửi thư đặt lại mật khẩu'}</button>
+      <p style={{ margin: 0 }}>Em gửi thư đến <a href="mailto:cr7beo12@gmail.com?subject=Math%20Lab%20-%20quen%20mat%20khau">cr7beo12@gmail.com</a> từ đúng địa chỉ đã dùng để đăng kí, ghi rõ là em quên mật khẩu. Quản trị viên sẽ gửi lại cho em một mật khẩu tạm.</p>
+      <p className="muted small" style={{ margin: 0 }}>Đăng nhập xong, em đổi mật khẩu mới ở trang Tài khoản.</p>
       <p className="small"><a href="#/tai-khoan">Quay lại đăng nhập</a></p>
-    </form>
+    </div>
   )
 }
 
