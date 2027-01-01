@@ -45,7 +45,7 @@ export async function loadStats(days: number): Promise<SiteStats> {
   if (!c) throw new Error('Web chưa nối máy chủ.')
   const { data, error } = await c.rpc('site_stats_math', { p_days: days })
   if (error) {
-    if (/does not exist|could not find/i.test(error.message)) throw new Error('Máy chủ chưa có bộ đếm. Thầy chạy tệp 004_math_lab.sql trong Supabase trước nhé.')
+    if (/does not exist|could not find/i.test(error.message)) throw new Error('Máy chủ chưa có bộ đếm. Thầy chạy tệp supabase/cai_dat_math_lab.sql trong Supabase trước nhé.')
     if (/quản trị|thầy cô/i.test(error.message)) throw new Error('Tài khoản này chưa được đặt làm quản trị.')
     throw new Error('Không tải được số liệu: ' + error.message)
   }

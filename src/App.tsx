@@ -45,6 +45,13 @@ function Head({ k, khach }: { k: Route['k']; khach: boolean }) {
   );
 }
 
+/** Báo việc chuyển dữ liệu học cũ sang máy chủ riêng, hiện ở mọi trang cho tới khi học sinh đóng. */
+function Chuyen() {
+  const c = useAuth(s => s.chuyen);
+  if (!c) return null;
+  return <div className={'chuyen ' + c.st} role="status"><p>{c.msg}</p>{c.st !== 'dang' && <button type="button" className="btn btn-s" onClick={() => useAuth.setState({ chuyen: null })}>Đóng</button>}</div>;
+}
+
 function Foot() {
   return (
     <footer className="foot"><div className="wrap">
@@ -107,6 +114,7 @@ export default function App() {
       {khach && <div className="khach-bar"><div className="wrap">Em đang xem thử. <a href="#/tai-khoan">Đăng nhập hoặc tạo tài khoản</a> để mở mọi bài và lưu tiến độ.</div></div>}
       <main><Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}>{page}</Suspense></main>
       <Foot />
+      <Chuyen />
     </div>
   );
 }

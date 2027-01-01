@@ -1,10 +1,11 @@
-/** Đọc và ghi dữ liệu học tập trên máy chủ (dùng chung với Physics Lab; dữ liệu của Math Lab có mã bài bắt đầu bằng chữ m). Mọi hàm trả về kết quả thật từ máy chủ; khi chưa đăng nhập thì báo rõ, không giả vờ đã lưu. */
+/** Đọc và ghi dữ liệu học tập trên máy chủ (dữ liệu của Math Lab có mã bài bắt đầu bằng chữ m). Mọi hàm trả về kết quả thật từ máy chủ; khi chưa đăng nhập thì báo rõ, không giả vờ đã lưu. */
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { getClient } from './client'
 import { useAuth } from './auth'
+import { duMuc } from './muc'
 
 type Res<T> = { ok: true; data: T } | { ok: false; msg: string }
-const fail = (e: unknown): { ok: false; msg: string } => { const m = String((e as Error)?.message ?? e); return { ok: false, msg: /fetch|network/i.test(m) ? 'Chưa kết nối được máy chủ.' : /lesson_progress_(lesson_id|last_step)_check/.test(m) ? 'Máy chủ chưa được cập nhật để lưu tiến trình bài Toán (cần chạy tệp 004_math_lab.sql).' : 'Máy chủ chưa nhận: ' + m } }
+const fail = (e: unknown): { ok: false; msg: string } => { const m = String((e as Error)?.message ?? e); return { ok: false, msg: /fetch|network/i.test(m) ? 'Chưa kết nối được máy chủ.' : /lesson_progress_(lesson_id|last_step)_check/.test(m) ? 'Máy chủ chưa được cập nhật để lưu tiến trình bài Toán (cần chạy tệp supabase/cai_dat_math_lab.sql).' : 'Máy chủ chưa nhận: ' + m } }
 async function db() {
   const c = await getClient(), uid = useAuth.getState().uid
   if (!c || !uid) throw new Error('Cần đăng nhập để lưu')
@@ -70,13 +71,13 @@ export const deleteNote = (id: string) => go(async () => { const { c } = await d
 
 /* ───── câu đã làm và sổ tay sai lầm ───── */
 export interface AnswerRow { question_key: string; lesson_id: string; source: string; level: string; is_correct: boolean; created_at: string }
-export const listAnswers = (n = 1000) => go(async () => { const { c } = await db(); return chk(await c.from('answers').select('question_key,lesson_id,source,level,is_correct,created_at').like('lesson_id', 'm%').order('created_at', { ascending: false }).limit(n)) as AnswerRow[] })
+export const listAnswers = (n = 1000) => go(async () => { const { c } = await db(); return (chk(await c.from('answers').select('question_key,lesson_id,source,level,is_correct,created_at').like('lesson_id', 'm%').order('created_at', { ascending: false }).limit(n)) ?? []).map(x => ({ ...x, level: duMuc(x.level) })) as AnswerRow[] })
 export const answersOf = (key: string) => go(async () => { const { c } = await db(); return chk(await c.from('answers').select('chosen,is_correct,created_at,source').eq('question_key', key).order('created_at', { ascending: false }).limit(50)) as { chosen: unknown; is_correct: boolean; created_at: string; source: string }[] })
 
 export type MistakeCat = 'ly-thuyet' | 'cong-thuc' | 'ban-chat' | 'don-vi' | 'bien-doi' | 'dang-bai' | 'doc-de' | 'khai-niem' | 'doan'
 export const CATS: [MistakeCat, string][] = [['ly-thuyet', 'Chưa hiểu lí thuyết'], ['cong-thuc', 'Nhầm công thức'], ['ban-chat', 'Chưa hiểu bản chất'], ['don-vi', 'Nhầm đơn vị'], ['bien-doi', 'Sai biến đổi toán học'], ['dang-bai', 'Nhận diện sai dạng bài'], ['doc-de', 'Đọc thiếu dữ kiện'], ['khai-niem', 'Nhầm khái niệm'], ['doan', 'Chọn do đoán']]
 export interface Mistake { id: string; question_key: string; lesson_id: string; lesson_title: string; level: string; question: unknown; last_chosen: unknown; wrong_count: number; right_count: number; status: 'can-on' | 'da-hieu' | 'da-vung'; category: MistakeCat | null; note: string; review_step: number; due_at: string; first_wrong_at: string; last_attempt_at: string }
-export const listMistakes = () => go(async () => { const { c } = await db(); return chk(await c.from('mistakes').select('*').like('lesson_id', 'm%').order('last_attempt_at', { ascending: false }).limit(500)) as Mistake[] })
+export const listMistakes = () => go(async () => { const { c } = await db(); return (chk(await c.from('mistakes').select('*').like('lesson_id', 'm%').order('last_attempt_at', { ascending: false }).limit(500)) ?? []).map(x => ({ ...x, level: duMuc(x.level) })) as Mistake[] })
 export const editMistake = (id: string, p: Partial<Pick<Mistake, 'status' | 'category' | 'note' | 'due_at'>>) => go(async () => { const { c } = await db(); const r = chk(await c.from('mistakes').update(p).eq('id', id).select('*').single()) as Mistake; bump(); return r })
 
 /* ───── lần chạy mô phỏng do học sinh lưu ───── */

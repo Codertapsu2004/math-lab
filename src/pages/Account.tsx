@@ -1,7 +1,8 @@
-/** Tài khoản (dùng chung với Physics Lab): đăng nhập, đăng kí, quên và đặt lại mật khẩu, hồ sơ, đổi mật khẩu, đăng xuất và đăng xuất khỏi thiết bị khác.
+/** Tài khoản: đăng nhập, đăng kí, quên và đặt lại mật khẩu, hồ sơ, đổi mật khẩu, đăng xuất và đăng xuất khỏi thiết bị khác.
  *  Chỉ hỏi những thông tin cần cho việc học: tên hiển thị, email, lớp, mục tiêu và chủ đề quan tâm. */
 import { useEffect, useState, type FormEvent } from 'react'
 import { saveProfile, setPassword, signIn, signOut, signUp, useAuth } from '../store/auth'
+import { laRieng } from '../store/config'
 
 type R = { ok: boolean; msg?: string } | null
 function Msg({ r }: { r: R }) { return r?.msg ? <p className={'msg ' + (r.ok ? 'ok' : 'no')} role="status">{r.msg}</p> : null }
@@ -39,7 +40,7 @@ export function Register() {
   return (
     <form className="form card" style={{ padding: 22 }} onSubmit={submit}>
       <h2 style={{ margin: 0 }}>Tạo tài khoản</h2>
-      <p className="muted small" style={{ margin: 0 }}>Math Lab chỉ cần những thông tin dưới đây. Tên hiển thị có thể là biệt danh, không cần họ tên thật. Tài khoản này dùng chung cho Math Lab và Physics Lab.</p>
+      <p className="muted small" style={{ margin: 0 }}>Math Lab chỉ cần những thông tin dưới đây. Tên hiển thị có thể là biệt danh, không cần họ tên thật. {laRieng() ? 'Bạn đã có tài khoản Math Lab hoặc Physics Lab từ trước thì đăng nhập luôn bằng email và mật khẩu đó, không cần tạo lại.' : 'Tài khoản này dùng chung cho Math Lab và Physics Lab.'}</p>
       <label>Tên hiển thị<input required maxLength={60} autoComplete="nickname" value={name} onChange={e => setName(e.target.value)} /></label>
       <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /><small>Dùng để đăng nhập và nhận thư đặt lại mật khẩu.</small></label>
       <label>Lớp đang học<select value={grade} onChange={e => setGrade(+e.target.value)}><option value={0}>Chưa chọn</option><option value={10}>Lớp 10</option><option value={11}>Lớp 11</option><option value={12}>Lớp 12</option></select></label>

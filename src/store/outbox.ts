@@ -3,6 +3,8 @@
 import { getClient } from './client'
 import { useAuth } from './auth'
 import { bump } from './api'
+import { laRieng } from './config'
+import { gonMuc } from './muc'
 
 export interface AnswerIn {
   question_key: string; lesson_id: string; lesson_title: string
@@ -29,7 +31,7 @@ async function send(j: Job): Promise<'saved' | 'queued' | 'error'> {
   const c = await getClient(); if (!c) return 'error'
   const { error } = await c.rpc('record_answer', {
     p_client_id: j.client_id, p_question_key: j.question_key, p_lesson_id: j.lesson_id, p_lesson_title: j.lesson_title, p_source: j.source,
-    p_level: j.level, p_question: j.question, p_chosen: j.chosen, p_is_correct: j.is_correct, p_viewed_solution: !!j.viewed_solution,
+    p_level: laRieng() ? j.level : gonMuc(j.level), p_question: j.question, p_chosen: j.chosen, p_is_correct: j.is_correct, p_viewed_solution: !!j.viewed_solution,
   })
   if (!error) return 'saved'
   return isNetErr(error) ? 'queued' : 'error'

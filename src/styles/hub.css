@@ -219,3 +219,9 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .adv-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
 .adv-nav .btn-p{margin-left:auto;color:var(--on-brand)}
 @media(max-width:560px){.adv-ex,.adv-side{padding:14px}.adv-steps>li{padding-left:0}.adv-steps>li::before{position:static;float:left;margin-right:10px}}
+
+/* báo chuyển dữ liệu học cũ */
+.chuyen{position:fixed;left:50%;bottom:18px;z-index:60;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(620px,calc(100vw - 28px));padding:12px 18px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--edge);border-left:6px solid var(--brand);border-radius:var(--r);box-shadow:0 10px 30px rgb(11 23 18/.22);font-size:16px;line-height:1.5}
+.chuyen p{margin:0}
+.chuyen.loi{border-left-color:var(--bad)}
+.chuyen .btn{flex:none}
