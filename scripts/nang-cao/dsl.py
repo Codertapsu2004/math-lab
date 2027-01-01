@@ -1,7 +1,7 @@
-"""Đọc các tệp DSL (l10a…l12, cu) thành danh sách dạng."""
+"""Đọc các tệp DSL (l10a…l12, cu, hsg10a…hsg12) thành danh sách dạng."""
 import glob, os
 HERE=os.path.dirname(os.path.abspath(__file__))
-ORDER=['l10a','l10b','l10c','l11a','l11b','l12','cu']
+ORDER=['l10a','l10b','l10c','l11a','l11b','l12','cu','hsg10a','hsg10b','hsg11','hsg12']
 def load():
     out=[]
     for name in ORDER:
@@ -13,13 +13,13 @@ def load():
             if s.startswith('=== '):
                 p=[x.strip() for x in s[4:].split('|')]
                 if len(p)!=5: bad('tiêu đề')
-                cur=dict(slug=p[0],g=int(p[1]),goal=p[2].split(','),t=p[3],short=p[4],out=None,brief='',seen='',lead='',lessons=[],f=[],know=[],sign=[],think=[],step=[],trap=[],ex=[],file=name); out.append(cur); ex=None; continue
+                cur=dict(slug=p[0],g=int(p[1]),goal=p[2].split(','),t=p[3],short=p[4],out=None,tin=None,brief='',seen='',lead='',lessons=[],f=[],know=[],sign=[],think=[],step=[],trap=[],ex=[],file=name); out.append(cur); ex=None; continue
             if s.startswith('--- ex'):
                 p=[x.strip() for x in s.split('|',2)]
                 ex=dict(goal=p[1],t=p[2],q='',hints=[],steps=[],end='',look=[],tf=[],ans=None,fig=None,solFig=None,src=None,href=None,ask=None); cur['ex'].append(ex); continue
             k,sep,v=s.partition(': ')
             if ex is None:
-                if k in('out','brief','seen','lead'): cur[k]=v
+                if k in('out','tin','brief','seen','lead'): cur[k]=v
                 elif k=='lessons': cur['lessons']=[x.strip() for x in v.split(',')]
                 elif k=='f':
                     a,b=v.split(' :: '); cur['f'].append((a.strip(),b.strip()))

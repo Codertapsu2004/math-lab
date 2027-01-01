@@ -376,6 +376,24 @@ Tam giác vuông không cân: $264-24=240$.
 $P=\dfrac{240}{2024}=\dfrac{30}{253}\approx0,12$.
 end: Xác suất khoảng $0,12$.
 look: Với đa giác đều 26 đỉnh thì mỗi nửa có 12 đỉnh (số chẵn), không có tam giác vuông cân nào. Tính chất phụ thuộc số đỉnh chia hết cho 4 hay không, đây là chỗ đề hay cài.
+--- ex | HSG | Trò chơi vượt cửa
+src: Phỏng theo trò chơi vượt ải trong đề thi học sinh giỏi Trung Quốc, đề gốc so tổng với $2^n$
+q: Một trò chơi có nhiều cửa. Ở cửa thứ $n$, người chơi gieo một con xúc xắc cân đối $n$ lần và qua cửa nếu tổng số chấm lớn hơn $n^2$. Tính xác suất để một người qua được liên tiếp cả ba cửa đầu tiên, làm tròn đến hàng phần trăm.
+ans: 0.43 | 0.006 |
+hint: Ba cửa dùng những lần gieo khác nhau nên độc lập. Tính xác suất qua từng cửa rồi nhân lại.
+hint: Ở cửa 2 và cửa 3, số cách có tổng nhỏ ít hơn số cách có tổng lớn. Đếm phần không qua được.
+# Cửa 1 và cửa 2
+Cửa 1: cần số chấm lớn hơn 1, xác suất $\dfrac56$.
+Cửa 2: cần tổng hai lần lớn hơn 4. Tổng bằng 2, 3, 4 có lần lượt 1, 2, 3 cách, tổng cộng 6 trên 36. Xác suất qua cửa là $1-\dfrac6{36}=\dfrac56$.
+# Cửa 3
+Cần tổng ba lần lớn hơn 9. Ta đếm số bộ $(a;\ b;\ c)$ có tổng không quá 9.
+? Tổng không quá 9 thì viết thêm một số $d\ge1$ cho đủ 10: $a+b+c+d=10$ với các số nguyên dương. Số nghiệm là $\binom93$ theo cách đặt vách ngăn. Chỉ cần bỏ đi các nghiệm có một số lớn hơn 6.
+Số nghiệm nguyên dương là $\binom93=84$. Trong đó $a\ge7$ thì $b=c=d=1$ và $a=7$, chỉ 1 nghiệm; tương tự với $b$ và $c$. Còn $84-3=81$ bộ.
+Xác suất qua cửa 3 là $1-\dfrac{81}{216}=\dfrac58$.
+# Nhân ba xác suất
+$$ \dfrac56\cdot\dfrac56\cdot\dfrac58=\dfrac{125}{288}\approx0,43
+end: Xác suất qua cả ba cửa đầu khoảng $0,43$.
+look: Có ai qua được mọi cửa không? Ở cửa $n$ tổng lớn nhất là $6n$, nên muốn qua phải có $6n>n^2$, tức $n\le5$. Không ai qua được cửa 6.
 
 === mu-logarit-tham-so | 11 | dh,hsg | Phương trình, bất phương trình mũ và lôgarit có tham số | Mũ, lôgarit có tham số
 brief: Đặt ẩn phụ, giữ đúng miền của ẩn phụ, đếm số nguyên $m$.

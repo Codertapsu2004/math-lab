@@ -1,0 +1,253 @@
+=== truy-hoi-dem | 11 | hsg | Đếm bằng hệ thức truy hồi | Đếm bằng truy hồi
+out: Dãy số cho bằng hệ thức truy hồi có trong SGK lớp 11. Dùng nó để đếm thì SGK không có, nhưng không cần thêm công thức nào.
+brief: Đèn không ba bóng liền cùng màu, lát gạch hành lang: đếm trường hợp $n$ từ các trường hợp nhỏ hơn.
+seen: AIME (Mỹ) 2015 đề II bài 12 (xâu chữ A, B), AIME 2001 đề I bài 14 (bác đưa thư), EGMO 2022 bài 5 (số cách lát bảng bằng domino), HSG quốc gia Việt Nam 2025–2026 bài 4 (dãy $a_{k+3}=a_{k+2}+a_k$), USAJMO 2018 bài 1 (số không có hai chữ số liền nhau giống nhau).
+tin: Đây là quy hoạch động, nhóm bài lớn nhất trong đề HSG quốc gia môn Tin: khoảng 35 trên 119 bài từ 2005 đến 2026 theo thống kê của trang Chuyên Tin Online Judge. Bài Kocke của COCI 2023–2024 vòng 1 cũng là một bài đếm như vậy. Máy tính và em làm cùng một việc là điền bảng từ trái sang phải, máy chỉ điền nhanh hơn.
+lead: Nhiều bài đếm không có công thức tổ hợp nào đếm gọn được, vì mỗi lựa chọn phụ thuộc vào lựa chọn ngay trước. Khi đó hãy nhìn phần cuối (hoặc phần đầu) của dãy, bỏ nó đi, và hỏi phần còn lại là bài toán nào đã đếm rồi.
+lessons: 11-5, 10-23, 10-24
+f: Fibonacci :: F_1=F_2=1,\quad F_{n+1}=F_n+F_{n-1}
+f: Cách lập hệ thức :: a_n=(\text{kết thúc kiểu 1})+(\text{kết thúc kiểu 2})+\dots
+know: Dãy số cho bởi hệ thức truy hồi và cách tính lần lượt từng số hạng.
+know: Quy tắc cộng: các kiểu kết thúc phải rời nhau và phải kể hết.
+sign: "Không có ba ... liên tiếp", "không có hai ... cạnh nhau".
+sign: Lát kín một dải dài bằng các viên nhỏ, lên cầu thang mỗi bước một hoặc hai bậc.
+think: Muốn nối thêm một phần tử vào cuối, em cần nhớ điều gì về phần trước?
+think: Các kiểu kết thúc đã rời nhau chưa, đã đủ chưa?
+think: Có gộp được nhiều dãy phụ thành một hệ thức duy nhất không?
+step: Chia các trường hợp theo cách kết thúc.
+step: Viết hệ thức và tính các số hạng đầu bằng cách liệt kê.
+step: Kiểm tra hệ thức với một số hạng đã liệt kê được bằng tay.
+step: Tính lần lượt đến số hạng cần tìm.
+trap: Sai số hạng đầu thì cả dãy sai.
+trap: Các kiểu kết thúc chồng lên nhau nên đếm trùng.
+trap: Nhớ thiếu thông tin: chỉ nhớ màu bóng cuối là chưa đủ để biết bóng tiếp theo có bị cấm hay không.
+--- ex | HSG | Dây đèn hai màu
+src: Phỏng theo AIME (Mỹ) 2015 đề II bài 12, đề gốc dài 10 và cấm bốn chữ liền nhau
+q: Một dây đèn có 12 bóng xếp thành hàng, mỗi bóng màu đỏ hoặc vàng. Có bao nhiêu cách chọn màu để không có ba bóng liên tiếp nào cùng màu?
+ans: 466 | 0.4 | cách
+hint: Nối thêm một bóng vào cuối. Lúc nào được chọn cả hai màu, lúc nào chỉ còn một màu?
+hint: Chia các dây hợp lệ thành hai loại: hai bóng cuối khác màu và hai bóng cuối cùng màu.
+# Cần nhớ điều gì?
+? Muốn biết bóng tiếp theo được chọn mấy màu, chỉ cần biết hai bóng cuối có cùng màu hay không. Các bóng trước nữa không ảnh hưởng. Vậy chia làm hai loại là đủ.
+Xét các dây hợp lệ có $n$ bóng ($n\ge2$). Gọi $x_n$ là số dây có hai bóng cuối khác màu, $y_n$ là số dây có hai bóng cuối cùng màu.
+# Nối thêm một bóng
+Từ dây loại $x$: thêm bóng khác màu thì được loại $x$, thêm bóng cùng màu thì được loại $y$. Từ dây loại $y$: bắt buộc thêm bóng khác màu, được loại $x$.
+$$ x_{n+1}=x_n+y_n,\qquad y_{n+1}=x_n
+# Gộp thành một hệ thức
+Gọi $s_n=x_n+y_n$ là tổng số dây hợp lệ. Khi đó $x_n=s_{n-1}$, nên
+$$ s_{n+1}=x_{n+1}+y_{n+1}=s_n+s_{n-1}
+# Tính đến 12 bóng
+$s_1=2$, $s_2=4$. Lần lượt: $s_3=6$, $s_4=10$, $s_5=16$, $s_6=26$, $s_7=42$, $s_8=68$, $s_9=110$, $s_{10}=178$, $s_{11}=288$.
+$$ s_{12}=288+178=466
+end: Có 466 cách chọn màu.
+look: Kiểm tra: $s_3=6$ đúng vì có 8 dây ba bóng, bỏ hai dây cùng một màu.
+look: $s_n$ bằng hai lần số Fibonacci thứ $n+1$. Đề AIME cấm bốn bóng liền nhau thì dãy là $2,\ 4,\ 8,\ 14,\ 26,\ \dots$, mỗi số bằng tổng ba số trước, và số thứ 10 là 548.
+--- ex | HSG | Lát hành lang 3 × 8
+solFig: nc-khoi-3
+src: Cùng họ với EGMO 2022 bài 5 (số cách lát bảng bằng domino)
+q: Một hành lang rộng 3 ô, dài 8 ô được lát kín bằng 12 viên gạch kích thước 1 × 2, đặt ngang hoặc dọc. Có bao nhiêu cách lát?
+ans: 153 | 0.4 | cách
+hint: Nhìn từ trái sang, tìm vạch dọc đầu tiên không cắt viên gạch nào. Phần bên trái vạch đó dài bao nhiêu?
+hint: Khối dài 2 có 3 cách lát. Khối dài 4 mà không có vạch cắt ở giữa thì có mấy cách?
+# Cắt hành lang tại vạch đầu tiên
+Gọi $a_n$ là số cách lát hành lang $3\times2n$, quy ước $a_0=1$.
+Đi từ trái sang phải, dừng ở vạch dọc đầu tiên không cắt ngang viên gạch nào. Phần bên trái có diện tích chẵn nên dài một số chẵn, gọi là $2k$. Ta gọi phần này là khối đầu.
+# Đếm khối đầu
+Khối dài 2 có 3 cách: ba viên nằm ngang, hoặc một viên ngang ở hàng trên cùng với hai viên dọc bên dưới, hoặc một viên ngang ở hàng dưới cùng với hai viên dọc bên trên.
+? Khối dài từ 4 trở lên phải "giữ" được để không có vạch nào cắt ở giữa. Cột đầu tiên có ba ô, không thể là ba viên ngang, vì như vậy vạch thứ hai cắt được ngay. Vậy cột đầu có một viên dọc và một viên ngang. Viên ngang ấy kéo theo các viên ngang so le nhau suốt chiều dài, không còn lựa chọn nào khác.
+Chỉ có hai kiểu: viên dọc đầu tiên nằm ở hai hàng trên, hoặc ở hai hàng dưới. Vậy khối dài $2k$ với $k\ge2$ có đúng 2 cách.
+# Lập hệ thức
+$$ a_n=3a_{n-1}+2a_{n-2}+2a_{n-3}+\dots+2a_0
+# Tính
+$a_1=3$; $a_2=9+2=11$; $a_3=33+6+2=41$.
+$$ a_4=3\cdot41+2\cdot11+2\cdot3+2=153
+end: Có 153 cách lát.
+look: Trừ hai hệ thức liên tiếp được dạng gọn $a_n=4a_{n-1}-a_{n-2}$. Thử lại: $4\cdot41-11=153$.
+look: Hành lang $3\times7$ không lát được, vì diện tích 21 là số lẻ. Đó là lí do chỉ xét chiều dài chẵn.
+--- ex | HSG | Bác đưa thư
+src: Phỏng theo AIME (Mỹ) 2001 đề I bài 14, đề gốc có 19 nhà
+q: Mười hai ngôi nhà nằm thành một hàng dọc phố. Bác đưa thư nhận thấy không ngày nào có hai nhà cạnh nhau cùng nhận thư, và cũng không ngày nào có ba nhà liên tiếp cùng không nhận thư. Trong một ngày, có bao nhiêu khả năng về những nhà được nhận thư?
+ans: 49 | 0.4 | khả năng
+hint: Ghi 1 cho nhà nhận thư, 0 cho nhà không nhận. Giữa hai số 1 liền nhau trong dãy có thể có bao nhiêu số 0?
+hint: Đếm trước những dãy kết thúc bằng số 1.
+# Dịch sang dãy 0 và 1
+Ghi 1 nếu nhà nhận thư, 0 nếu không. Điều kiện là không có $11$ và không có $000$. Như vậy giữa hai số 1 kế tiếp có đúng một hoặc hai số 0.
+# Đếm dãy kết thúc bằng 1
+? Số 1 là cái mốc chắc chắn. Biết một số 1 rồi thì số 1 ngay trước nó chỉ có thể cách 2 hoặc 3 chỗ, nên hệ thức chỉ có hai số hạng.
+Gọi $t_n$ là số dãy hợp lệ dài $n$ có số cuối cùng là 1. Bỏ số 1 cuối và các số 0 ngay trước nó, ta được một dãy như vậy dài $n-2$ hoặc $n-3$:
+$$ t_n=t_{n-2}+t_{n-3}\quad(n\ge4)
+Liệt kê: $t_1=1$ (dãy $1$), $t_2=1$ (dãy $01$), $t_3=2$ (dãy $101$ và $001$).
+# Tính tiếp
+$t_4=2$, $t_5=3$, $t_6=4$, $t_7=5$, $t_8=7$, $t_9=9$, $t_{10}=12$, $t_{11}=16$, $t_{12}=21$.
+# Gom các kiểu kết thúc
+Một dãy hợp lệ dài 12 kết thúc bằng $1$, bằng $10$ hoặc bằng $100$. Số dãy tương ứng là $t_{12}$, $t_{11}$, $t_{10}$.
+$$ 21+16+12=49
+end: Có 49 khả năng.
+look: Với 3 nhà, liệt kê được 4 khả năng: $101$, $001$, $010$, $100$. Công thức cho $t_3+t_2+t_1=2+1+1=4$.
+look: Tính tiếp đến 19 nhà được 351, đáp số của đề AIME.
+
+=== trang-thai | 11 | hsg | Xác suất theo trạng thái: bước đi ngẫu nhiên | Xác suất theo trạng thái
+out: SGK lớp 11 có quy tắc cộng và quy tắc nhân xác suất. Lập phương trình cho xác suất tại từng trạng thái thì SGK không có, nhưng chỉ dùng lại đúng hai quy tắc ấy.
+brief: Con kiến bò trên khối hình, tung đồng xu đến khi gặp một dãy mặt: lập phương trình thay cho vẽ cây.
+seen: AIME (Mỹ) 1985 bài 12 (kiến bò trên tứ diện), AIME 1995 bài 15 (5 mặt ngửa trước 2 mặt sấp), AIME 2019 đề II bài 2 (ếch nhảy trên lá sen), AIME 2021 đề II bài 8 (kiến bò trên hình lập phương), đề thi học sinh giỏi Trung Quốc (trò chơi cờ 100 ô).
+tin: Mô hình này tên là xích Markov. Bài Bojanje của COCI 2022–2023 vòng 4 và bài Island Vacation của USACO tháng 1 năm 2024 đều tính xác suất theo trạng thái. Máy lưu xác suất ở từng trạng thái vào một mảng rồi cập nhật sau mỗi bước.
+lead: Vẽ sơ đồ cây cho 6 bước đi thì có hàng trăm nhánh, cho quá trình không biết khi nào dừng thì cây dài vô tận. Nhưng nhiều nhánh đưa đến cùng một tình huống. Gộp chúng lại thành vài trạng thái, rồi viết phương trình giữa các trạng thái.
+lessons: 11-28, 11-30, 11-7, 10-26
+f: Sau một bước :: P(\text{đến }A)=\sum P(\text{đang ở }X)\cdot P(X\to A)
+f: Đến đích từ trạng thái X :: p_X=\sum P(X\to Y)\cdot p_Y
+f: Dãy bậc nhất đưa về cấp số nhân :: u_{n+1}=qu_n+d\ \Rightarrow\ u_n-c=q^n(u_0-c),\ \ c=qc+d
+know: Quy tắc nhân cho hai bước liên tiếp, quy tắc cộng cho các đường rời nhau.
+know: Cấp số nhân và giải hệ phương trình bậc nhất.
+sign: "Mỗi bước chọn ngẫu nhiên một trong ba cạnh", "tung cho đến khi".
+sign: Hỏi xác suất sau đúng $n$ bước, hoặc xác suất điều này xảy ra trước điều kia.
+think: Em cần nhớ gì về quá khứ để biết bước tiếp theo? Càng ít càng tốt.
+think: Các đỉnh nào có vai trò giống nhau để gộp lại?
+think: Hỏi "sau $n$ bước" thì lập truy hồi theo $n$; hỏi "cuối cùng có thắng không" thì lập hệ phương trình.
+step: Liệt kê các trạng thái, vẽ mũi tên kèm xác suất.
+step: Viết phương trình cho từng trạng thái.
+step: Giải, rồi thay vào trạng thái ban đầu.
+step: Kiểm tra bằng trường hợp nhỏ hoặc bằng tổng xác suất.
+trap: Chọn quá nhiều trạng thái, trong khi tính đối xứng cho phép gộp lại.
+trap: Quên trạng thái kết thúc: ở đích thì xác suất bằng 1, ở thế thua thì bằng 0.
+trap: Trong bài tung đồng xu, ra mặt khác thì mất cả chuỗi chứ không lùi một bậc.
+--- ex | HSG | Con kiến trên tứ diện
+fig: nc-kien
+src: Phỏng theo AIME (Mỹ) 1985 bài 12, đề gốc hỏi sau 7 bước
+q: Một con kiến đang ở đỉnh $A$ của tứ diện đều $ABCD$. Mỗi bước, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng rồi bò hết cạnh đó. Xác suất để sau đúng 6 bước con kiến ở đỉnh $A$ bằng $\dfrac{n}{243}$. Tìm $n$.
+ans: 61 | 0.01 |
+ask: $n=$
+hint: Ba đỉnh $B$, $C$, $D$ có vai trò như nhau. Vậy chỉ cần phân biệt "đang ở $A$" và "không ở $A$".
+hint: Muốn ở $A$ sau bước thứ $n+1$ thì sau bước thứ $n$ con kiến phải ở đâu? Từ đó nó về $A$ với xác suất bao nhiêu?
+# Hai trạng thái
+? Có 4 đỉnh nhưng đề chỉ hỏi về $A$. Từ $B$, $C$ hay $D$ thì khả năng về $A$ đều là $\dfrac13$, nên gộp ba đỉnh này làm một.
+Gọi $p_n$ là xác suất để sau $n$ bước con kiến ở $A$. Ban đầu $p_0=1$.
+# Lập truy hồi
+Đang ở $A$ thì bước sau chắc chắn rời $A$. Không ở $A$ thì bước sau về $A$ với xác suất $\dfrac13$:
+$$ p_{n+1}=\dfrac13(1-p_n)
+# Tính sáu bước
+$p_1=0$; $p_2=\dfrac13$; $p_3=\dfrac29$; $p_4=\dfrac7{27}$; $p_5=\dfrac{20}{81}$.
+$$ p_6=\dfrac13\left(1-\dfrac{20}{81}\right)=\dfrac{61}{243}
+end: $n=61$, xác suất bằng $\dfrac{61}{243}\approx0,251$.
+look: Viết $p_{n+1}-\dfrac14=-\dfrac13\left(p_n-\dfrac14\right)$ thì được $p_n=\dfrac14+\dfrac34\left(-\dfrac13\right)^n$. Khi $n$ lớn, xác suất tiến tới $\dfrac14$: đi đủ lâu thì con kiến quên mất nó xuất phát từ đâu.
+look: Nếu vẽ cây thì có $3^6=729$ nhánh.
+--- ex | HSG | Ba mặt ngửa hay hai mặt sấp đến trước?
+solFig: nc-so-do-xu
+src: Phỏng theo AIME (Mỹ) 1995 bài 15, đề gốc là 5 mặt ngửa và 2 mặt sấp
+q: Tung liên tiếp một đồng xu cân đối. Tính xác suất để dãy ba mặt ngửa liên tiếp xuất hiện trước khi có hai mặt sấp liên tiếp.
+ans: 0.3 | 0.002 |
+hint: Tại mỗi thời điểm, điều cần nhớ chỉ là chuỗi mặt giống nhau đang có ở cuối dài bao nhiêu.
+hint: Gọi $x_1$, $x_2$ là xác suất thắng khi vừa có một, hai mặt ngửa liên tiếp; $y$ là xác suất thắng khi vừa có một mặt sấp. Viết ba phương trình.
+# Các trạng thái
+"Thắng" là gặp ba mặt ngửa liên tiếp trước. Khi chưa dừng, mọi chuyện chỉ phụ thuộc vào đuôi của dãy: đang có 1 mặt ngửa, đang có 2 mặt ngửa, hoặc đang có 1 mặt sấp.
+Gọi $x_1$, $x_2$, $y$ là xác suất thắng tính từ ba trạng thái đó.
+# Lập phương trình
+? Mỗi lần tung là một ngã rẽ, mỗi ngả có xác suất $\dfrac12$. Ra mặt khác với chuỗi đang có thì chuỗi cũ mất hết, bắt đầu chuỗi mới dài 1.
+$$ x_2=\dfrac12\cdot1+\dfrac12y
+$$ x_1=\dfrac12x_2+\dfrac12y
+$$ y=\dfrac12x_1+\dfrac12\cdot0
+# Giải hệ
+Thay $x_2$ vào $x_1$: $x_1=\dfrac14+\dfrac34y$. Thay tiếp vào $y$: $y=\dfrac18+\dfrac38y$, suy ra $y=\dfrac15$ và $x_1=\dfrac25$.
+# Lần tung đầu tiên
+Lần đầu ra ngửa thì vào trạng thái $x_1$, ra sấp thì vào trạng thái $y$:
+$$ \dfrac12\cdot\dfrac25+\dfrac12\cdot\dfrac15=\dfrac3{10}
+end: Xác suất bằng $0,3$.
+look: Đề AIME đòi 5 mặt ngửa, xác suất chỉ còn $\dfrac3{34}\approx0,088$. Chỉ cần thêm hai trạng thái là giải được, phương trình vẫn cùng kiểu.
+look: Trò chơi có thể kéo dài mãi không? Xác suất để sau $n$ lần tung vẫn chưa dừng giảm về 0, nên không cần lo trường hợp đó.
+--- ex | HSG | Vào ô 49 hay ô 50
+src: Phỏng theo trò chơi cờ 100 ô trong đề thi học sinh giỏi Trung Quốc; cùng ý với AIME 2019 đề II bài 2
+q: Một bàn cờ có các ô đánh số $0,\ 1,\ 2,\ \dots,\ 50$. Quân cờ xuất phát ở ô 0. Mỗi lượt tung một đồng xu cân đối: ra ngửa thì tiến 1 ô, ra sấp thì tiến 2 ô. Trò chơi dừng khi quân cờ vào ô 49 (thắng) hoặc ô 50 (thua). Tính xác suất thắng, làm tròn đến hàng phần trăm.
+ans: 0.67 | 0.006 |
+hint: Gọi $P_n$ là xác suất để quân cờ có lúc đứng ở ô $n$. Trước khi vào ô $n$, nó đứng ở đâu?
+hint: Xét hiệu $P_n-P_{n-1}$.
+# Trạng thái là ô đang đứng
+Gọi $P_n$ là xác suất để quân cờ có lúc đứng ở ô $n$. Ta có $P_0=1$ và $P_1=\dfrac12$.
+Quân cờ vào ô $n$ từ ô $n-1$ (ra ngửa) hoặc từ ô $n-2$ (ra sấp). Với $2\le n\le49$:
+$$ P_n=\dfrac12P_{n-1}+\dfrac12P_{n-2}
+# Xét hiệu hai số liền nhau
+? Hệ thức có hai số hạng trước, chưa phải cấp số nhân. Trừ hai vế cho $P_{n-1}$ thì còn lại một hiệu liên hệ với hiệu ngay trước nó.
+$$ P_n-P_{n-1}=-\dfrac12\left(P_{n-1}-P_{n-2}\right)
+Vậy các hiệu $P_n-P_{n-1}$ lập thành cấp số nhân với công bội $-\dfrac12$, hiệu đầu tiên $P_1-P_0=-\dfrac12$. Suy ra $P_n-P_{n-1}=\left(-\dfrac12\right)^n$.
+# Cộng các hiệu
+$$ P_{49}=1+\left(-\dfrac12\right)+\left(-\dfrac12\right)^2+\dots+\left(-\dfrac12\right)^{49}=\dfrac23-\dfrac1{3\cdot2^{49}}
+Số hạng sau cùng nhỏ không đáng kể, nên $P_{49}\approx0,67$.
+end: Xác suất thắng khoảng $0,67$, rất gần $\dfrac23$.
+look: Vì sao lại là $\dfrac23$? Mỗi lượt quân cờ tiến trung bình $1,5$ ô, nên nó ghé qua khoảng 2 trong mỗi 3 ô.
+look: Muốn vào ô 50 thì phải từ ô 48 nhảy 2 ô, xác suất $\dfrac12P_{48}\approx\dfrac13$. Hai xác suất cộng lại bằng 1, đúng như mong đợi.
+
+=== xac-suat-hinh-hoc | 11 | hsg | Xác suất hình học: đếm bằng diện tích | Xác suất hình học
+out: SGK chỉ xét phép thử có hữu hạn kết quả. Ở đây kết quả là một điểm bất kì trong một miền, nên thay vì đếm số kết quả ta đo diện tích.
+brief: Hẹn gặp nhau, bẻ que thành ba đoạn, chọn điểm ngẫu nhiên: xác suất là tỉ số hai diện tích.
+seen: AIME (Mỹ) 1998 bài 9 (hai người uống cà phê), AIME 2017 đề II bài 3 (điểm gần một đỉnh nhất), AIME 2020 đề II bài 2 (độ dốc của đường thẳng qua điểm ngẫu nhiên), AIME 2010 đề II bài 2 (khoảng cách đến cạnh hình vuông).
+tin: Khi miền quá phức tạp, máy tính gieo ngẫu nhiên hàng triệu điểm rồi đếm số điểm rơi vào miền. Cách đó gọi là phương pháp Monte Carlo. Chia mặt phẳng thành các vùng "gần điểm nào nhất" như ở bài mẫu 3 là sơ đồ Voronoi, một chủ đề của hình học tính toán.
+lead: Chọn ngẫu nhiên một thời điểm trong một giờ thì có vô số khả năng, không thể đếm. Nhưng nếu mọi điểm đều như nhau thì khả năng rơi vào một phần của miền tỉ lệ với độ lớn của phần đó. Việc còn lại là vẽ đúng miền và tính diện tích.
+lessons: 10-3, 10-4, 10-26
+f: Một số ngẫu nhiên trên đoạn :: P=\dfrac{\text{độ dài phần thuận lợi}}{\text{độ dài cả đoạn}}
+f: Hai số ngẫu nhiên, hoặc một điểm trong miền phẳng :: P=\dfrac{\text{diện tích phần thuận lợi}}{\text{diện tích cả miền}}
+know: Vẽ miền nghiệm của hệ bất phương trình bậc nhất hai ẩn.
+know: Hai số chọn độc lập được xem là tọa độ của một điểm trong hình vuông.
+sign: "Đến vào một lúc bất kì từ 5 giờ đến 6 giờ", "chọn ngẫu nhiên một điểm trong".
+think: Có mấy đại lượng ngẫu nhiên? Một thì vẽ đoạn thẳng, hai thì vẽ hình vuông.
+think: Điều kiện của đề viết thành bất phương trình nào?
+think: Tính phần thuận lợi dễ hơn hay tính phần bù dễ hơn?
+step: Đặt tên các đại lượng ngẫu nhiên và viết miền của chúng.
+step: Viết điều kiện thành bất phương trình rồi vẽ.
+step: Tính diện tích phần thuận lợi, chia cho diện tích cả miền.
+trap: Chỉ xét một thứ tự ($x<y$) rồi quên thứ tự còn lại.
+trap: Hai đại lượng không được chọn đều hoặc không độc lập thì công thức diện tích không dùng được.
+--- ex | HSG | Chờ nhau mười lăm phút
+solFig: nc-hen-gap
+src: Phỏng theo AIME (Mỹ) 1998 bài 9
+q: Hai bạn hẹn nhau ở cổng trường trong khoảng từ 17 giờ đến 18 giờ. Mỗi bạn đến vào một thời điểm ngẫu nhiên trong khoảng đó, độc lập với nhau, chờ đúng 15 phút rồi về. Tính xác suất để hai bạn gặp nhau, làm tròn đến hàng phần trăm.
+ans: 0.44 | 0.006 |
+hint: Gọi $x$, $y$ là số phút sau 17 giờ mà hai bạn đến. Mỗi cặp $(x;\ y)$ là một điểm trong hình vuông cạnh 60.
+hint: Hai bạn gặp nhau khi $|x-y|\le15$. Phần bù là hai hình tam giác.
+# Biến hai thời điểm thành một điểm
+Gọi $x$, $y$ (phút) là thời điểm đến của hai bạn tính từ 17 giờ, $0\le x,\ y\le60$. Mỗi khả năng là một điểm của hình vuông cạnh 60, diện tích 3600.
+# Điều kiện gặp nhau
+Hai bạn gặp nhau khi người đến sau đến trong lúc người đến trước còn chờ, tức là $|x-y|\le15$.
+? Miền $|x-y|\le15$ là một dải chéo, tính diện tích trực tiếp thì phải chia nhỏ. Hai phần bù ở hai góc là hai tam giác vuông cân, tính ngay được.
+# Tính diện tích
+Không gặp nhau khi $y>x+15$ hoặc $y<x-15$: hai tam giác vuông cân cạnh góc vuông 45, tổng diện tích $2\cdot\dfrac12\cdot45^2=2025$.
+$$ P=1-\dfrac{2025}{3600}=\dfrac7{16}\approx0,44
+end: Xác suất gặp nhau là $\dfrac7{16}\approx0,44$.
+look: Chờ 15 phút trong 60 phút mà xác suất gặp nhau gần một nửa, cao hơn cảm giác ban đầu. Nếu chờ 30 phút thì xác suất là $\dfrac34$.
+look: Đề AIME hỏi ngược: biết xác suất là 40%, tìm thời gian chờ. Giải $1-\left(1-\dfrac m{60}\right)^2=0,4$.
+--- ex | HSG | Bẻ que thành ba đoạn
+solFig: nc-be-que
+q: Một que thẳng dài 1 m bị bẻ tại hai điểm thành ba đoạn. Hai điểm bẻ được chọn ngẫu nhiên trên que, độc lập với nhau. Tính xác suất để ba đoạn đó ghép được thành một tam giác.
+ans: 0.25 | 0.004 |
+hint: Ba đoạn có tổng bằng 1. Bất đẳng thức tam giác khi đó tương đương với điều kiện gì về từng đoạn?
+hint: Gọi hai điểm bẻ cách đầu que $x$ và $y$. Xét trước trường hợp $x<y$.
+# Điều kiện để ghép được tam giác
+? Viết ba bất đẳng thức tam giác thì dài. Vì tổng ba đoạn bằng 1 nên "một đoạn nhỏ hơn tổng hai đoạn kia" nghĩa là đoạn đó nhỏ hơn $\dfrac12$.
+Ba đoạn ghép được thành tam giác khi và chỉ khi đoạn nào cũng ngắn hơn $\dfrac12$.
+# Vẽ miền
+Gọi $x$, $y$ là khoảng cách từ đầu que đến hai điểm bẻ. Điểm $(x;\ y)$ nằm trong hình vuông cạnh 1, diện tích 1.
+Với $x<y$, ba đoạn là $x$, $y-x$, $1-y$. Điều kiện:
+$$ x<\dfrac12,\qquad y>\dfrac12,\qquad y-x<\dfrac12
+Miền này là tam giác có ba đỉnh $\left(0;\ \dfrac12\right)$, $\left(\dfrac12;\ \dfrac12\right)$, $\left(\dfrac12;\ 1\right)$, diện tích $\dfrac18$.
+# Cộng trường hợp còn lại
+Trường hợp $x>y$ đối xứng qua đường thẳng $y=x$, cũng có diện tích $\dfrac18$.
+$$ P=\dfrac18+\dfrac18=\dfrac14
+end: Xác suất bằng $0,25$.
+look: Đổi cách bẻ thì xác suất đổi theo: bẻ một lần, lấy đoạn dài hơn rồi bẻ ngẫu nhiên tiếp thì xác suất không còn là $\dfrac14$. Vì thế phải đọc kĩ đề nói "chọn ngẫu nhiên" cái gì.
+--- ex | HSG | Gần đỉnh nào nhất?
+solFig: nc-vung-gan
+src: Phỏng theo AIME (Mỹ) 2017 đề II bài 3
+q: Trong mặt phẳng $Oxy$, tam giác $ABC$ có $A(0;\ 0)$, $B(12;\ 0)$, $C(4;\ 8)$. Chọn ngẫu nhiên một điểm $M$ bên trong tam giác. Tính xác suất để $M$ gần $A$ hơn cả $B$ và $C$, làm tròn đến hàng phần trăm.
+ans: 0.33 | 0.006 |
+hint: Những điểm cách đều $A$ và $B$ nằm trên đường nào?
+hint: Miền cần tìm bị chặn bởi hai đường trung trực của $AB$ và $AC$. Chúng cắt nhau ở điểm nào?
+# Ranh giới của miền
+Điểm gần $A$ hơn $B$ nằm về phía $A$ của đường trung trực đoạn $AB$: $x<6$.
+Trung điểm của $AC$ là $(2;\ 4)$, $\overrightarrow{AC}=(4;\ 8)$. Đường trung trực của $AC$: $x+2y=10$. Điểm gần $A$ hơn $C$ thỏa mãn $x+2y<10$.
+# Hình dạng của miền
+Hai đường trung trực cắt nhau tại tâm đường tròn ngoại tiếp: $x=6$, $y=2$, tức $O(6;\ 2)$, nằm trong tam giác.
+Miền cần tìm là tứ giác có các đỉnh $A(0;\ 0)$, $N(6;\ 0)$, $O(6;\ 2)$, $P(2;\ 4)$, với $N$ và $P$ là trung điểm của $AB$ và $AC$.
+# Tính diện tích
+? Tứ giác này không có dạng quen thuộc nhưng đường chéo $AO$ chia nó thành hai tam giác vuông, vì $ON\perp AB$ và $OP\perp AC$.
+Tam giác $ANO$: $\dfrac12\cdot6\cdot2=6$. Tam giác $APO$: $AP=2\sqrt5$, $OP=\sqrt{4^2+2^2}=2\sqrt5$, diện tích $\dfrac12\cdot2\sqrt5\cdot2\sqrt5=10$.
+Diện tích tam giác $ABC$: $\dfrac12\cdot12\cdot8=48$.
+$$ P=\dfrac{6+10}{48}=\dfrac13\approx0,33
+end: Xác suất bằng $\dfrac13\approx0,33$.
+look: Đáp số $\dfrac13$ ở đây là do số liệu. Tam giác vuông tại $A$ thì xác suất để gần $A$ nhất là $\dfrac12$, vì miền ấy là hình chữ nhật có hai cạnh bằng nửa hai cạnh góc vuông.

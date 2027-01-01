@@ -144,9 +144,10 @@ $T(0)=0,2+0,15=0,35$ giờ, $T(2)\approx1,011$ giờ. Nhỏ nhất là $0,3470\c
 end: Thời gian ngắn nhất khoảng 20,8 phút.
 look: So với chạy đến đúng ngang phao rồi bơi vuông góc (21 phút), cách tối ưu chỉ nhanh hơn 0,2 phút. Quanh điểm tối ưu, đạo hàm bằng 0 nên hàm số thay đổi rất chậm: lệch một chút cũng không sao.
 
-=== to-hop | 10 | dh | Đếm tổ hợp có ràng buộc | Đếm tổ hợp
+=== to-hop | 10 | dh,hsg | Đếm tổ hợp có ràng buộc | Đếm tổ hợp
 brief: Chia đồ, xếp chỗ có điều kiện "ít nhất", "không quá", "không kề nhau".
 seen: Đề thi thử tốt nghiệp THPT 2025–2026 (5 trên 39 bài vận dụng đọc được). Thường là câu điền số khó nhất, như câu chặn điểm 10 của đề chính thức 2026.
+tin: Bài Tất niên trong đề HSG quốc gia môn Tin 2025–2026 hỏi có bao nhiêu dãy khác nhau khi đảo ngược nhiều nhất một đoạn. Bỏ phần xử lí dữ liệu lớn đi, đó là một bài đếm cặp của lớp 10, chính là bài mẫu 3 bên dưới.
 lead: Bài đếm khó không phải vì công thức mà vì điều kiện chặn. Việc của em là biến điều kiện ấy thành một thứ đếm được: đổi biến, đếm phần bù, hoặc chọn thứ tự đi từng vị trí.
 lessons: 10-23, 10-24
 f: Chia kẹo Euler :: x_1+\dots+x_k=n,\ x_i\ge 0:\ \binom{n+k-1}{k-1}\ \text{cách}
@@ -205,6 +206,24 @@ Ghế 1: 3 cách. Mỗi ghế từ 2 đến 8: khác mã của ghế ngay trư�
 $$ 3\cdot2^7=384
 end: Có 384 cách phát đề.
 look: Nếu 8 ghế xếp thành vòng tròn thì ghế 8 còn phải khác ghế 1. Gọi $V_n$ là số cách với $n$ ghế vòng tròn. Trong $3\cdot2^{n-1}$ cách xếp hàng, hoặc ghế cuối khác ghế đầu ($V_n$ cách), hoặc giống ghế đầu, khi đó gộp hai ghế lại được $V_{n-1}$ cách. Vậy $V_n=3\cdot2^{n-1}-V_{n-1}$. Từ $V_3=6$ tính lên $V_8=258$.
+--- ex | HSG | Đảo ngược một đoạn của dãy số
+src: Phỏng theo bài Tất niên, đề chọn HSG quốc gia môn Tin học 2025–2026
+href: https://oj.chuyentin.pro/problem/voi26_tet
+q: Cho dãy chữ số $2\ 0\ 2\ 7\ 2\ 0\ 2\ 8$. Em được chọn một đoạn liên tiếp của dãy rồi viết ngược đoạn đó lại, làm nhiều nhất một lần. Có thể nhận được bao nhiêu dãy khác nhau, tính cả dãy ban đầu?
+ans: 22 | 0.4 | dãy
+hint: Có $\binom82=28$ đoạn dài từ hai chữ số trở lên. Nhưng đảo đoạn $2\ 7\ 2$ thì được gì mới?
+hint: Nếu hai đầu của đoạn là hai chữ số giống nhau, hãy so kết quả với việc đảo đoạn ngắn hơn, bỏ hai đầu.
+# Đoạn có hai đầu giống nhau thì thừa
+? Đếm 28 đoạn rồi trả lời 28 là sai, vì nhiều đoạn khác nhau cho cùng một dãy. Cần tìm đúng những đoạn cho dãy mới và chắc chắn chúng không trùng nhau.
+Nếu hai đầu của đoạn là hai chữ số giống nhau, đảo cả đoạn cho kết quả y như đảo phần bên trong. Phần bên trong lại xét tiếp như vậy. Vì thế chỉ cần xét các đoạn có hai đầu khác nhau, và dãy ban đầu (không đảo).
+# Hai đoạn như thế luôn cho hai dãy khác nhau
+Khi đảo đoạn từ vị trí $i$ đến vị trí $j$ có hai đầu khác nhau, vị trí đầu tiên bị thay đổi là $i$ và vị trí cuối cùng bị thay đổi là $j$. Nhìn dãy kết quả là biết ngay $i$ và $j$, nên hai đoạn khác nhau không thể cho cùng một dãy.
+# Đếm cặp vị trí có chữ số khác nhau
+Tất cả có $\binom82=28$ cặp vị trí. Chữ số 2 xuất hiện 4 lần, cho $\binom42=6$ cặp giống nhau. Chữ số 0 xuất hiện 2 lần, cho 1 cặp. Còn lại $28-6-1=21$ cặp.
+Thêm dãy ban đầu: $21+1=22$.
+end: Có 22 dãy khác nhau.
+look: Dãy gồm 8 chữ số đôi một khác nhau thì được $28+1=29$ dãy. Càng nhiều chữ số lặp lại thì càng ít dãy mới.
+look: Trong đề Tin, dãy dài tới 200 000 số và bị lấy bớt dần, nhưng phần đếm đúng là công thức em vừa tìm ra.
 
 === oxyz | 12 | dh | Hình không gian và Oxyz trong bối cảnh thực | Oxyz thực tế
 brief: Máy bay, ngọn đèn, mái nhà: dịch câu chuyện thực tế sang tọa độ.

@@ -292,6 +292,7 @@ look: Cách hình học: dựng hình bình hành $ACBD$ trong đáy thì $BC\pa
 === dem-cau-hinh | 12 | dh,hsg | Đếm cấu hình: tô màu, điền bảng, chia hết | Đếm cấu hình
 brief: Tô màu bản đồ, điền số vào bảng, điều kiện chia hết.
 seen: Đề tốt nghiệp THPT 2026 (mã 0104: điền số vào bảng theo số dư; đợt 2: tô bảng bằng bốn màu, xếp quân cờ), HSG tỉnh Hà Tĩnh lớp 12 (2026–2027, tô đỉnh bát diện đều), HSG THPT cấp tỉnh Thanh Hóa (2026–2027, bảng 3 × 3), HSG tỉnh Quảng Trị lớp 12 (2026–2027), HSG tỉnh Phú Thọ lớp 12 (2025–2026, chia kẹo).
+tin: Đếm tập con theo số dư của tổng là bài quy hoạch động quen thuộc: giữ số cách ứng với từng số dư rồi cập nhật khi thêm từng phần tử. Bài Binaria trong kì thi olympic tin học Canada (CCO 2023) cũng đếm dãy 0, 1 theo tổng của từng đoạn.
 lead: Đề tốt nghiệp 2026 có câu loại này ở cả hai đợt, và nó cũng là câu tổ hợp quen thuộc của đề HSG. Mỗi đề một hình thức, nhưng chìa khóa giống nhau: chọn thứ tự đếm sao cho mỗi bước có số lựa chọn không phụ thuộc bước trước.
 lessons: 10-23, 10-24, 11-30
 f: Quy tắc nhân :: \text{số lựa chọn mỗi bước không phụ thuộc bước trước}
@@ -344,6 +345,26 @@ Ba ô nhãn 0 nhận ba số $3;6;9$: $3!$ cách. Tương tự với hai nhãn k
 $$ 222\cdot216=47952
 end: Có 47 952 cách xếp.
 look: Xác suất tương ứng là $\dfrac{47952}{9!}\approx0,13$. Câu điền bảng trong đề tốt nghiệp 2026 cũng giải bằng đúng hai tầng này: xếp số dư, rồi hoán vị trong từng nhóm.
+--- ex | HSG | Tập con có tổng chia hết cho 3
+src: Phỏng theo AIME (Mỹ) 2018 đề I bài 12, đề gốc dùng tập 18 số
+q: Cho tập hợp $U=\{1;\ 2;\ 3;\ \dots;\ 12\}$. Có bao nhiêu tập con của $U$ có tổng các phần tử chia hết cho 3? Tập rỗng được tính, với tổng bằng 0.
+ans: 1376 | 0.4 | tập con
+hint: Tổng chia hết cho 3 hay không chỉ phụ thuộc vào số dư của từng phần tử. Mỗi loại số dư có mấy số?
+hint: Chọn $i$ số dư 1 và $j$ số dư 2. Khi nào $i+2j$ chia hết cho 3?
+# Chia các số theo số dư
+Mỗi loại dư 0, dư 1, dư 2 có đúng 4 số. Bốn số chia hết cho 3 chọn hay không cũng được, không ảnh hưởng đến số dư của tổng: có $2^4=16$ cách.
+# Điều kiện với hai loại còn lại
+Chọn $i$ số dư 1 và $j$ số dư 2 thì tổng có cùng số dư với $i+2j$.
+? Viết $i+2j=(i-j)+3j$ thì thấy ngay: tổng chia hết cho 3 khi và chỉ khi $i-j$ chia hết cho 3.
+# Đếm theo số dư của i và j
+Số cách chọn $i$ trong 4 số là $\binom4i$, lần lượt $1,\ 4,\ 6,\ 4,\ 1$. Gom theo số dư của $i$: dư 0 gồm $i=0$ và $i=3$, có $1+4=5$ cách; dư 1 gồm $i=1$ và $i=4$, có $4+1=5$ cách; dư 2 chỉ có $i=2$, có 6 cách.
+Số $j$ cũng vậy. Cần $i$ và $j$ cùng số dư:
+$$ 5\cdot5+5\cdot5+6\cdot6=86
+# Ghép lại
+$$ 16\cdot86=1376
+end: Có 1376 tập con.
+look: Tất cả có $2^{12}=4096$ tập con, một phần ba là khoảng $1365,3$. Đáp số gần bằng nhưng không đúng bằng một phần ba, nên không thể lấy $4096:3$ rồi làm tròn.
+look: Cách khác, làm được cả với tập số bất kì: giữ ba con số là số tập con có tổng dư 0, dư 1, dư 2, rồi cập nhật khi thêm từng phần tử. Máy tính làm theo cách này.
 
 === bat-dang-thuc-dao-ham | 12 | hsg | Giá trị lớn nhất, nhỏ nhất nhiều biến nhờ đạo hàm | Bất đẳng thức bằng đạo hàm
 brief: Dồn về một biến rồi khảo sát, hoặc chặn từng số hạng bằng tiếp tuyến.

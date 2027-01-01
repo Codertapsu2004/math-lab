@@ -147,6 +147,7 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .adv-g{font-size:12.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:var(--r);border:1px solid var(--edge);white-space:nowrap}
 .adv-g.g-dh{background:color-mix(in oklab,var(--sky) 22%,var(--surface))}
 .adv-g.g-hsg{background:color-mix(in oklab,var(--sun) 34%,var(--surface))}
+.adv-g.g-tin{background:color-mix(in oklab,var(--mint) 30%,var(--surface))}
 .adv-g.g-out{background:none;color:var(--muted);border-style:dashed}
 .adv-nguon{margin-top:18px;padding:12px 16px}
 .adv-nguon summary{cursor:pointer;font-weight:700}
@@ -180,7 +181,7 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .adv-f .katex-display{margin:4px 0}
 .adv-think li::marker{content:"? ";font-weight:700;color:var(--brand)}
 .adv-trap li::marker{content:"! ";font-weight:700;color:var(--accent)}
-.adv-seen{margin:0;line-height:1.6;color:var(--muted)}
+.adv-seen{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 .adv-exs{margin:30px 0 4px}
 .adv-ex{margin-top:16px;padding:18px 20px}
 .adv-de>:not(figure),.adv-giai>div,.adv-hints{max-width:820px}

@@ -1,0 +1,77 @@
+=== ki-vong | 12 | hsg | Kì vọng: cộng từng phần và số lần chờ | Kì vọng
+out: Biến ngẫu nhiên rời rạc và kì vọng nằm trong Chuyên đề học tập Toán 12, không có trong SGK chính. Kì vọng hiểu đơn giản là giá trị trung bình khi lặp lại phép thử rất nhiều lần.
+brief: "Trung bình có bao nhiêu", "trung bình phải chờ bao lâu": tách thành từng phần nhỏ rồi cộng lại.
+seen: AIME (Mỹ) 2023 đề I bài 6 (đoán màu lá bài), AIME 2025 đề I bài 13 (số miền trung bình của hình tròn), AIME 2021 đề I bài 12 (ba con ếch), USAMO 1975 bài 5 (lật bài đến con át thứ hai), vòng 1 olympic tin học Iran khóa 25 câu 6 (tích hai con xúc xắc).
+tin: Bài Slučajna cesta của COCI 2023–2024 vòng 3 hỏi kì vọng của một chuyến đi ngẫu nhiên. Trong môn Tin, kì vọng còn dùng để đo thời gian chạy trung bình: thuật toán sắp xếp nhanh được phân tích đúng bằng phép cộng kì vọng như ở bài mẫu 1.
+lead: Tìm cả bảng phân bố xác suất rồi mới tính kì vọng thường rất vất vả. Kì vọng có một tính chất hiếm có: kì vọng của tổng bằng tổng các kì vọng, kể cả khi các phần phụ thuộc lẫn nhau. Nhờ đó ta chỉ cần nhìn từng phần nhỏ.
+lessons: 10-26, 12-18, 12-19
+f: Định nghĩa :: E(X)=x_1p_1+x_2p_2+\dots+x_np_n
+f: Cộng từng phần :: E(X+Y)=E(X)+E(Y)
+f: Biến chỉ nhận 0 hoặc 1 :: E(X)=P(X=1)
+f: Số lần thử trung bình đến khi thành công :: \dfrac1p
+know: Xác suất theo định nghĩa cổ điển và công thức xác suất toàn phần.
+know: Công thức cộng từng phần không đòi hỏi $X$ và $Y$ độc lập.
+sign: "Trung bình có bao nhiêu cặp, bao nhiêu lá, bao nhiêu miền".
+sign: "Trung bình phải thử bao nhiêu lần cho đến khi".
+think: Đại lượng cần tính có phải là tổng của nhiều biến chỉ nhận 0 hoặc 1 không?
+think: Nếu quá trình dài, có chia thành các chặng mà mỗi chặng là "chờ một điều xảy ra" không?
+think: Sau một bước, phần còn lại có phải bài toán cũ với số nhỏ hơn không?
+step: Tách đại lượng thành tổng các phần đơn giản.
+step: Tính kì vọng từng phần, thường là một xác suất.
+step: Cộng lại. Nếu không tách được thì lập truy hồi theo bước đầu tiên.
+trap: Cho rằng phải độc lập mới được cộng kì vọng.
+trap: Nhầm kì vọng với giá trị hay gặp nhất. Kì vọng có thể là một số không bao giờ xảy ra.
+--- ex | HSG | Nam và nữ đứng cạnh nhau
+q: Sáu bạn nam và bốn bạn nữ đứng ngẫu nhiên thành một hàng ngang. Trung bình có bao nhiêu cặp đứng cạnh nhau gồm một nam và một nữ?
+ans: 4.8 | 0.01 | cặp
+hint: Hàng có 9 chỗ kề nhau. Xét riêng một chỗ, xác suất để hai bạn ở đó khác giới là bao nhiêu?
+hint: Chín chỗ ấy không độc lập với nhau, nhưng kì vọng vẫn cộng được.
+# Tách thành chín phần
+? Tính xác suất để có đúng 1, 2, …, 8 cặp nam nữ rồi cộng lại thì rất dài. Trong khi đó, nếu chỉ nhìn một chỗ kề nhau thì câu hỏi trở thành bài xác suất rất dễ.
+Đánh số các chỗ kề nhau từ 1 đến 9. Gọi $X_i=1$ nếu hai bạn ở chỗ thứ $i$ khác giới, $X_i=0$ nếu cùng giới. Số cặp cần tìm là $X=X_1+X_2+\dots+X_9$.
+# Một chỗ kề nhau
+Hai bạn đứng ở chỗ thứ $i$ là hai bạn bất kì trong 10 bạn:
+$$ P(X_i=1)=\dfrac{6\cdot4}{\binom{10}2}=\dfrac{24}{45}=\dfrac8{15}
+Vậy $E(X_i)=\dfrac8{15}$.
+# Cộng lại
+$$ E(X)=9\cdot\dfrac8{15}=4,8
+end: Trung bình có $4,8$ cặp nam nữ đứng cạnh nhau.
+look: Kiểm tra với 1 nam 1 nữ: có 1 chỗ kề nhau và luôn khác giới. Công thức cho $1\cdot\dfrac{1\cdot1}{1}=1$.
+look: Không hàng nào có đúng $4,8$ cặp. Con số này nói rằng nếu xếp rất nhiều lần rồi lấy trung bình thì được xấp xỉ $4,8$.
+--- ex | HSG | Đoán màu lá bài sắp lật
+src: Phỏng theo AIME (Mỹ) 2023 đề I bài 6, đề gốc có ba lá đỏ và ba lá đen
+q: Năm lá bài úp gồm ba lá đỏ và hai lá đen đã được xáo kĩ. Các lá được lật lần lượt. Trước mỗi lần lật, An đoán màu của lá sắp lật, và luôn đoán màu đang còn nhiều lá hơn (nếu hai màu còn bằng nhau thì đoán màu nào cũng được). Trung bình An đoán đúng bao nhiêu lá?
+ans: 3.6 | 0.01 | lá
+hint: Gọi $E(r;\ b)$ là số lá đoán đúng trung bình khi còn $r$ lá đỏ và $b$ lá đen. Sau khi lật một lá thì còn lại bài toán nào?
+hint: Khi chỉ còn một màu, An đoán đúng hết: $E(r;\ 0)=r$.
+# Lập truy hồi theo lá đầu tiên
+? Mỗi lần đoán phụ thuộc vào những lá đã lật nên tách từng phần như bài trước không tiện. Nhưng sau khi lật một lá, tình huống lại là bài toán cũ với ít lá hơn.
+Khi còn $r$ lá đỏ, $b$ lá đen với $r\ge b$, An đoán đỏ và đúng với xác suất $\dfrac r{r+b}$. Sau đó còn $(r-1;\ b)$ hoặc $(r;\ b-1)$:
+$$ E(r;\ b)=\dfrac r{r+b}+\dfrac r{r+b}E(r-1;\ b)+\dfrac b{r+b}E(r;\ b-1)
+# Các trường hợp nhỏ
+$E(1;\ 0)=1$, $E(2;\ 0)=2$, $E(3;\ 0)=3$. Do đối xứng, $E(r;\ b)=E(b;\ r)$.
+$E(1;\ 1)=\dfrac12+1=\dfrac32$.
+$E(2;\ 1)=\dfrac23+\dfrac23\cdot\dfrac32+\dfrac13\cdot2=\dfrac73$.
+$E(2;\ 2)=\dfrac12+\dfrac73=\dfrac{17}6$.
+$E(3;\ 1)=\dfrac34+\dfrac34\cdot\dfrac73+\dfrac14\cdot3=\dfrac{13}4$.
+# Kết quả
+$$ E(3;\ 2)=\dfrac35+\dfrac35\cdot\dfrac{17}6+\dfrac25\cdot\dfrac{13}4=3,6
+end: Trung bình An đoán đúng $3,6$ lá.
+look: Đoán bừa thì trung bình chỉ đúng $2,5$ lá. Nhớ những lá đã lật giúp An đúng thêm hơn một lá.
+look: Đề AIME: $E(3;\ 3)=\dfrac12+E(3;\ 2)=4,1$.
+--- ex | HSG | Sưu tập đủ sáu mẫu thẻ
+q: Mỗi gói bánh có một tấm thẻ thuộc một trong sáu mẫu, các mẫu xuất hiện với khả năng như nhau và độc lập giữa các gói. Trung bình phải mua bao nhiêu gói để có đủ cả sáu mẫu?
+ans: 14.7 | 0.05 | gói
+hint: Đã có $k$ mẫu thì gói tiếp theo cho mẫu mới với xác suất bao nhiêu?
+hint: Chia quá trình thành sáu chặng, mỗi chặng kết thúc khi có thêm một mẫu mới.
+# Chia thành sáu chặng
+? Tổng số gói phải mua có thể là 6, 7, 8, … đến vô tận, lập bảng xác suất rất rối. Chia theo lúc có mẫu mới thì mỗi chặng chỉ là "chờ đến khi gặp may lần đầu".
+Chặng thứ $k+1$ bắt đầu khi đã có $k$ mẫu và kết thúc khi có mẫu mới. Trong chặng này, mỗi gói cho mẫu mới với xác suất $p=\dfrac{6-k}6$.
+# Trung bình một chặng dài bao nhiêu?
+Gọi $m$ là số gói trung bình phải mua để gặp mẫu mới. Gói đầu tiên luôn phải mua. Với xác suất $1-p$ nó không cho mẫu mới và ta lại chờ từ đầu, thêm trung bình $m$ gói nữa:
+$$ m=1+(1-p)m\ \Rightarrow\ m=\dfrac1p
+# Cộng sáu chặng
+$$ \dfrac66+\dfrac65+\dfrac64+\dfrac63+\dfrac62+\dfrac61=1+1,2+1,5+2+3+6=14,7
+end: Trung bình phải mua $14,7$ gói.
+look: Riêng mẫu cuối cùng đã mất trung bình 6 gói, nhiều hơn cả bốn mẫu đầu cộng lại ($5,7$ gói). Ai từng sưu tập thẻ đều thấy điều này.
+look: Với $n$ mẫu, số gói trung bình là $n\left(1+\dfrac12+\dfrac13+\dots+\dfrac1n\right)$.

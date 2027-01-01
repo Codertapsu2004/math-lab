@@ -421,6 +421,259 @@ def _():
     b=0
     for k in range(1,6): b=(b+10*k)*1.06
     return b
+# ---- HSG các nước và môn Tin ----
+@ck('duong-di',0)
+def _():
+    d={}
+    for x in range(7):
+        for y in range(5): d[x,y]=0 if (x,y) in((2,1),(4,3)) else 1 if x==y==0 else d.get((x-1,y),0)+d.get((x,y-1),0)
+    return d[6,4]
+@ck('duong-di',1)
+def _():
+    n=0
+    for c in itertools.combinations(range(10),4):
+        b=0; ok=True
+        for i in range(10):
+            b+=-1 if i in c else 1; ok&=b>=0
+        n+=ok
+    return n
+@ck('duong-di',2)
+def _(): # vét cạn mọi bộ 5 đường chéo đôi một không cắt nhau của bát giác
+    D=[(a,b) for a in range(8) for b in range(a+2,8) if (a,b)!=(0,7)]
+    cat=lambda p,q:p[0]<q[0]<p[1]<q[1] or q[0]<p[0]<q[1]<p[1]
+    return sum(not any(cat(p,q) for p,q in itertools.combinations(c,2)) for c in itertools.combinations(D,5))
+@ck('bu-tru',0)
+def _(): return sum(len(set(f))==4 for f in itertools.product(range(4),repeat=6))
+@ck('bu-tru',1)
+def _(): return sum(all(p[i]!=i for i in range(5)) for p in itertools.permutations(range(5)))
+@ck('bu-tru',2)
+def _(): return sum(all(abs(p[i]-p[i+1])!=1 for i in range(4)) for p in itertools.permutations(range(5)))
+@ck('dem-hai-cach',0)
+def _(): # chặn trên theo công thức, giải đấu vòng tròn đạt được; vét cạn thật với 5 đội (C(5,3)-5·C(2,2)=5)
+    vong=lambda n,w:sum((w[a][b]and w[b][c]and w[c][a])or(w[b][a]and w[c][b]and w[a][c]) for a,b,c in itertools.combinations(range(n),3))
+    P=list(itertools.combinations(range(5),2)); m=0
+    for t in itertools.product((0,1),repeat=10):
+        w=[[0]*5 for _ in range(5)]
+        for (a,b),v in zip(P,t): w[a][b]=v; w[b][a]=1-v
+        m=max(m,vong(5,w))
+    assert m==C(5,3)-5*C(2,2)
+    w=[[1 if 1<=(b-a)%9<=4 else 0 for b in range(9)] for a in range(9)]
+    best=min(sum(C(x,2) for x in s) for s in [(4,)*9]); assert vong(9,w)==C(9,3)-best
+    # tổng bình phương nhỏ nhất khi chia đều: đổi 1 đơn vị giữa hai đội chỉ làm tăng
+    rnd=random.Random(3)
+    for _ in range(20000):
+        v=[0]*9
+        for _ in range(36): v[rnd.randrange(9)]+=1
+        assert sum(C(x,2) for x in v)>=best
+    return vong(9,w)
+@ck('dem-hai-cach',1)
+def _(): # dựng lại lịch thi đấu duy nhất bằng cách ghép đội nhiều trận nhất với đội ít trận nhất
+    import networkx as nx
+    def dung(n): # n tỉnh, tỉnh 0 có đội h1 (người hỏi) và h2
+        G=nx.Graph(); G.add_nodes_from([(t,k) for t in range(n) for k in(1,2)]); con=list(range(n))
+        for t in range(1,n): # (t,1) gặp mọi đội của các tỉnh còn lại
+            con.remove(t)
+            for u in con: G.add_edge((t,1),(u,1)); G.add_edge((t,1),(u,2))
+        return G
+    G=dung(12); ds=sorted(d for v,d in G.degree if v!=(0,1)); assert ds==list(range(23)); return G.degree((0,2))
+@ck('dem-hai-cach',2)
+def _():
+    E=list(itertools.combinations(range(6),2)); T=list(itertools.combinations(range(6),3)); ix={e:i for i,e in enumerate(E)}
+    M=[sum(1<<ix[e] for e in itertools.combinations(t,2)) for t in T]
+    r=min(sum((g&m)in(0,m) for m in M) for g in range(1<<15)); assert r==2,r
+@ck('hoan-vi',0)
+def _():
+    from scipy.optimize import linear_sum_assignment as lsa
+    M=np.array([[s(abs(i-j)) for j in range(32)] for i in range(32)]); r,c=lsa(-M)
+    N=np.array([[abs(i-j)**(1/3) for j in range(54)] for i in range(54)]); a,b=lsa(-N); assert abs(N[a,b].sum()-162)<1e-9
+    return M[r,c].sum()
+@ck('hoan-vi',1)
+def _(): # tìm theo chiều rộng trên mọi hoán vị của 7 số
+    from collections import deque
+    S=(4,1,6,3,7,2,5); D={S:0}; q=deque([S])
+    while q:
+        p=q.popleft()
+        if p==tuple(range(1,8)): r=D[p]; break
+        for i in range(6):
+            t=p[:i]+(p[i+1],p[i])+p[i+2:]
+            if t not in D: D[t]=D[p]+1; q.append(t)
+    D2={S:0}; q=deque([S])
+    while q:
+        p=q.popleft()
+        if p==tuple(range(1,8)): assert D2[p]==5; break
+        for i in range(7):
+            for j in range(i+1,7):
+                l=list(p); l[i],l[j]=l[j],l[i]; t=tuple(l)
+                if t not in D2: D2[t]=D2[p]+1; q.append(t)
+    return r
+@ck('hoan-vi',2)
+def _():
+    f=lambda n:sum(all(max(p[:k])>k for k in range(1,n)) for p in itertools.permutations(range(1,n+1)))
+    assert [f(n) for n in(1,2,3,4,6)]==[1,1,3,13,461]; return f(5)
+def thua(N,S):
+    w=[False]*(N+1)
+    for i in range(1,N+1): w[i]=any(x<=i and not w[i-x] for x in S)
+    return [i for i in range(1,N+1) if not w[i]]
+@ck('tro-choi',0)
+def _(): assert len(thua(2024,(1,4)))==809; return len(thua(2027,(1,3,4)))
+@ck('tro-choi',1)
+def _():
+    from functools import lru_cache
+    @lru_cache(None)
+    def w(t): return any(not w(tuple(sorted(t[:i]+(v,)+t[i+1:]))) for i in range(len(t)) for v in range(t[i]))
+    r=[(x,x-v) for i,x in enumerate((5,6,9)) for v in range(x) if not w(tuple(sorted((5,6,9)[:i]+(v,)+(5,6,9)[i+1:])))]
+    assert len(r)==1 and r[0][0]==9; return r[0][1]
+@ck('tro-choi',2)
+def _(): return len(thua(2027,[x for x in range(1,2028) if str(x)==str(x)[::-1]]))
+def xoay(h): # mọi cách đặt hình h (danh sách ô) sau khi xoay, lật
+    R=set()
+    for _ in range(2):
+        for _ in range(4):
+            a,b=min(x for x,_ in h),min(y for _,y in h); R.add(tuple(sorted((x-a,y-b) for x,y in h))); h=[(y,-x) for x,y in h]
+        h=[(x,-y) for x,y in h]
+    return R
+def phu_kin(n,bo,h): # quay lui: luôn lấp ô trống đầu tiên
+    F_=xoay(h); g=[[0]*n for _ in range(n)]
+    for x,y in bo: g[x][y]=1
+    def di(k):
+        while k<n*n and g[k//n][k%n]: k+=1
+        if k==n*n: return True
+        x,y=divmod(k,n)
+        for f in F_:
+            a,b=f[0]; o=[(x+p-a,y+q-b) for p,q in f]
+            if all(0<=p<n and 0<=q<n and not g[p][q] for p,q in o):
+                for p,q in o: g[p][q]=1
+                if di(k+1): return True
+                for p,q in o: g[p][q]=0
+        return False
+    return di(0)
+@ck('lat-gach',0)
+def _(): # bản nhỏ: bảng 6×6 cũng không lát được bằng 1×4, 8×8 thì được; đếm màu với 10×10
+    I4=[(0,i) for i in range(4)]; assert not phu_kin(6,[],I4) and phu_kin(8,[],I4)
+    den=sum((i//2+j//2)%2==0 for i in range(10) for j in range(10)); assert den==52
+    assert all(sum(((i//2+(j+k)//2)%2==0) for k in range(4))==2 for i in range(10) for j in range(7))
+@ck('lat-gach',1)
+def _():
+    from functools import lru_cache
+    sys.setrecursionlimit(9999); full=(1<<64)-1
+    def duoc(b):
+        @lru_cache(None)
+        def g(m):
+            if m==full: return True
+            i=0
+            while m>>i&1: i+=1
+            r,c=divmod(i,8)
+            return (c<6 and not m>>i&6 and g(m|7<<i)) or (r<6 and not m>>(i+8)&1 and not m>>(i+16)&1 and g(m|1<<i|1<<(i+8)|1<<(i+16)))
+        return g(1<<b)
+    R_=[divmod(b,8) for b in range(64) if duoc(b)]; assert R_==[(2,2),(2,5),(5,2),(5,5)]; return len(R_)
+@ck('lat-gach',2)
+def _():
+    L=[(0,0),(0,1),(1,0)]
+    for n in(2,4): assert all(phu_kin(n,[(i,j)],L) for i in range(n) for j in range(n))
+@ck('quy-trinh',0)
+def _():
+    d=[0]
+    for m in range(1,60): d.append(1+min(d[m-b] for b in(1,7,10) if b<=m))
+    tot=lambda a,b:all((lambda v:v[0]<=v[1])((m//b+m%b//a+m%b%a,x)) for m,x in enumerate(nn(a,b)))
+    def nn(a,b,N=400):
+        e=[0]
+        for m in range(1,N): e.append(1+min(e[m-k] for k in(1,a,b) if k<=m))
+        return e
+    for a in range(2,12):
+        for b in range(a+1,30): assert tot(a,b)==(not any((n-1)*a<b<=n*(a-1) for n in range(2,40))),(a,b)
+    return next(m for m in range(1,60) if m//10+m%10//7+m%10%7>d[m])
+@ck('quy-trinh',1)
+def _():
+    a=list(range(1,101)); i=1
+    while len(a)>1: i%=len(a); a.pop(i); i+=1
+    return a[0]
+@ck('quy-trinh',2)
+def _(): # bài toán ngược trên 6 ứng viên: số so sánh ít nhất để tìm người mạnh nhất, vét cạn cho 2..4 người rồi công thức n-1
+    from functools import lru_cache
+    def it_nhat(n):
+        perms=list(itertools.permutations(range(n)))
+        @lru_cache(None)
+        def g(S):
+            if len({max(range(n),key=lambda i:p[i]) for p in S})==1: return 0
+            return 1+min(max(g(A),g(B)) for i,j in itertools.combinations(range(n),2) for A,B in[(frozenset(p for p in S if p[i]>p[j]),frozenset(p for p in S if p[i]<p[j]))] if A and B)
+        return g(frozenset(perms))
+    assert [it_nhat(n) for n in(2,3,4)]==[1,2,3]; return int(math.log2(64))-1
+@ck('truy-hoi-dem',0)
+def _():
+    k=lambda t:max(len(list(g)) for _,g in itertools.groupby(t))
+    assert sum(k(t)<=3 for t in itertools.product('ab',repeat=10))==548; return sum(k(t)<=2 for t in itertools.product('ab',repeat=12))
+@ck('truy-hoi-dem',1)
+def _():
+    from functools import lru_cache
+    @lru_cache(None)
+    def g(i,m,n=8):
+        if i==3*n: return m==0
+        if m&1: return g(i+1,m>>1,n)
+        t=g(i+1,m>>1|4,n) if i+3<3*n else 0
+        if i%3<2 and not m&2: t+=g(i+1,(m|2)>>1,n)
+        return t
+    assert [g(0,0,n) for n in(2,4,6)]==[3,11,41]; return g(0,0,8)
+@ck('truy-hoi-dem',2)
+def _():
+    f=lambda n:sum('11' not in t and '000' not in t for t in map(''.join,itertools.product('01',repeat=n))); assert f(3)==4 and f(19)==351; return f(12)
+@ck('trang-thai',0)
+def _(): return F(sum(1 for w in itertools.product(range(3),repeat=6) if (lambda v:v==0)(__import__('functools').reduce(lambda u,c:[x for x in range(4) if x!=u][c],w,0))),729)*243
+@ck('trang-thai',1)
+def _(): # cộng dần theo số lần tung, không giải hệ
+    def p(H,T):
+        st={('n',1):F(1,2),('s',1):F(1,2)}; w=F(0)
+        for _ in range(400):
+            t={}
+            for (m,k),v in st.items():
+                for m2 in 'ns':
+                    k2=k+1 if m2==m else 1
+                    if m2=='n' and k2==H: w+=v/2
+                    elif m2=='s' and k2==T: pass
+                    else: t[m2,k2]=t.get((m2,k2),0)+v/2
+            st=t
+        return w
+    assert abs(p(5,2)-F(3,34))<1e-9; return p(3,2)
+@ck('trang-thai',2)
+def _():
+    o=[0.0]*51; o[0]=1
+    for i in range(49): o[i+1]+=o[i]/2; o[i+2]+=o[i]/2
+    assert abs(o[49]+o[50]-1)<1e-12; return o[49]
+@ck('xac-suat-hinh-hoc',0)
+def _():
+    g=(np.arange(2400)+.5)/40; return np.mean(np.abs(g[:,None]-g[None,:])<=15)
+@ck('xac-suat-hinh-hoc',1)
+def _():
+    g=(np.arange(2400)+.5)/2400; x,y=np.minimum(g[:,None],g[None,:]),np.maximum(g[:,None],g[None,:]); return np.mean((x<.5)&(y-x<.5)&(1-y<.5))
+@ck('xac-suat-hinh-hoc',2)
+def _():
+    x,y=np.meshgrid((np.arange(3000)+.5)*12/3000,(np.arange(2000)+.5)*8/2000); t=(y<2*x)&(x+y<12)
+    a=x*x+y*y; return ((a<(x-12)**2+y*y)&(a<(x-4)**2+(y-8)**2)&t).sum()/t.sum()
+@ck('ki-vong',0)
+def _(): return F(sum(sum((i in c)!=(i+1 in c) for i in range(9)) for c in itertools.combinations(range(10),4)),C(10,4))
+@ck('ki-vong',1)
+def _():
+    def tb(r,b):
+        t=n=0
+        for c in itertools.combinations(range(r+b),b):
+            x,y=r,b
+            for i in range(r+b):
+                den=i in c; doan_do=x>=y; t+=(den!=doan_do); x-=not den; y-=den
+            n+=1
+        return F(t,n)
+    assert tb(3,3)==F(41,10); return tb(3,2)
+@ck('ki-vong',2)
+def _(): # E = tổng P(chưa đủ sau n gói), tính bằng bao hàm – loại trừ
+    return sum(1-sum((-1)**k*C(6,k)*((6-k)/6)**n for k in range(7)) for n in range(0,600))
+@ck('to-hop',2)
+def _():
+    t='20272028'; return len({t[:i]+t[i:j][::-1]+t[j:] for i in range(8) for j in range(i+1,9)})
+@ck('dem-cau-hinh',2)
+def _(): return sum(sum(i+1 for i in range(12) if m>>i&1)%3==0 for m in range(4096))
+@ck('xac-suat-doc-lap',3)
+def _():
+    p=F(1)
+    for n in(1,2,3): p*=F(sum(sum(t)>n*n for t in itertools.product(range(1,7),repeat=n)),6**n)
+    return p
 bad=0; done=0
 for a in load():
     for i,e in enumerate(a['ex']):

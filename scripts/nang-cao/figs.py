@@ -223,5 +223,109 @@ fig('nc-cay-livestream',r'''
 \draw (N.east)--(NC.west) node[midway,above]{$0{,}15$}; \draw (N.east)--(NK.west) node[midway,below]{$0{,}85$};
 \node[right=3pt of GC,orange!90!black] {$0{,}3$}; \node[right=3pt of NC,orange!90!black] {$0{,}09$};
 ''','scale=0.9')
+# ---- HSG các nước và môn Tin ----
+o6=lambda c,x,y,a=1,b=1:f'\\fill[{c}] ({x},{y}) rectangle ({x+a},{y+b});\n'
+# lưới đường, hai nút đang sửa
+fig('nc-luoi-duong',r'\draw[gray!70] (0,0) grid (6,4);'+'\n'+rf'\draw[very thick,{BL}] (0,0)--(1,0)--(1,2)--(3,2)--(3,3)--(3,4)--(6,4);'+'\n'
+ +''.join(f'\\fill[white] ({x},{y}) circle (.2); \\draw[{OR},very thick] ({x-.13},{y-.13})--({x+.13},{y+.13}) ({x-.13},{y+.13})--({x+.13},{y-.13}); \\node[below right,{OR}] at ({x+.06},{y-.04}) {{${l}$}};\n' for x,y,l in((2,1,'P'),(4,3,'Q')))
+ +dot(V(0,0),'A','below left')+dot(V(6,4),'B','above right'),'scale=0.85')
+# phép đối xứng qua y=-1
+w=[1,-1,1,1,-1,-1,-1,1,1,1]; h=[0]
+for a in w: h.append(h[-1]+a)
+k=h.index(-1); h2=[-2-v for v in h[:k+1]]
+fig('nc-phan-xa',r'\draw[gray!35] (0,-4) grid (10,3);'+'\n\\draw[->] (0,0)--(10.7,0); \\draw[->] (0,-4.3)--(0,3.5);\n'+rf'\draw[very thick,{OR},dashed] (-.3,-1)--(10.6,-1) node[right]{{$y=-1$}};'+'\n'
+ +f'\\draw[very thick,{BL}] '+'--'.join(f'({i},{v})' for i,v in enumerate(h))+';\n'+f'\\draw[very thick,{G},densely dashed] '+'--'.join(f'({i},{v})' for i,v in enumerate(h2))+';\n'
+ +f'\\fill (0,0) circle (.09) node[left]{{$0$}}; \\fill[{G}] (0,-2) circle (.09) node[left]{{$-2$}}; \\fill (10,{h[-1]}) circle (.09) node[right]{{$2$}}; \\fill[{OR}] ({k},-1) circle (.11);\n','scale=0.55')
+# bát giác và tam giác chứa cạnh 1-8
+p=[V(2.3*math.cos(math.radians(-112.5-45*i)),2.3*math.sin(math.radians(-112.5-45*i))) for i in range(8)]
+fig('nc-bat-giac','\\fill[blue!10] '+'--'.join(P(p[i]) for i in(0,7,4))+'--cycle;\n'+seg(*p,p[0])+seg(p[0],p[4],o='very thick,'+BL)+seg(p[7],p[4],o='very thick,'+BL)
+ +seg(p[0],p[2],o='dashed')+seg(p[2],p[4],o='dashed')+seg(p[4],p[6],o='dashed')+seg(p[0],p[7],o='very thick,'+OR)
+ +''.join(f'\\fill {P(q)} circle (1.5pt); \\node at {P(q*1.14)} {{{i+1}}};\n' for i,q in enumerate(p)),'scale=1')
+# sáu người: hai nhóm ba
+q=[V(0,0),V(1.5,1.1),V(0,2.2)]; r=[V(5.2,0),V(3.7,1.1),V(5.2,2.2)]
+fig('nc-sau-nguoi',''.join(seg(a,b,o='gray,dashed') for a in q for b in r)+''.join(seg(t[i],t[j],o='very thick,'+c) for t,c in((q,BL),(r,BL)) for i,j in((0,1),(1,2),(0,2)))
+ +''.join(f'\\filldraw[fill=white,thick] {P(a)} circle (.17);\n' for a in q+r)
+ +f'\\draw[very thick,{BL}] (.6,-.8)--(1.3,-.8) node[right,black]{{quen}}; \\draw[gray,dashed] (3,-.8)--(3.7,-.8) node[right,black]{{không quen}};\n','scale=0.95')
+# nghịch thế là chỗ cắt: đổi chỗ dần từng cặp cạnh nhau, mỗi lần đổi là một chỗ cắt
+t=[4,1,6,3,7,2,5]; lop=[list(t)]; cat=[]
+while lop[-1]!=sorted(t):
+    u=list(lop[-1]); i=0
+    while i<6:
+        if u[i]>u[i+1]: u[i],u[i+1]=u[i+1],u[i]; cat.append((i+.5,len(lop)-.5)); i+=2
+        else: i+=1
+    lop.append(u)
+assert len(cat)==9
+fig('nc-nghich-the',''.join(f'\\draw[thick,{BL}] '+'--'.join(f'({l.index(v)},{-.62*k})' for k,l in enumerate(lop))+';\n' for v in range(1,8))
+ +''.join(f'\\fill[{OR}] ({x},{-.62*y:.3f}) circle (.085);\n' for x,y in cat)
+ +''.join(f'\\node[above] at ({i},.02) {{{v}}}; \\node[below] at ({i},{-.62*(len(lop)-1)-.02:.2f}) {{{i+1}}};\n' for i,v in enumerate(t)),'scale=0.9')
+# tô theo khối 2×2
+fig('nc-khoi-2x2',''.join(o6('gray!45',2*a,2*b,2,2) for a in range(5) for b in range(5) if (a+b)%2==0)+'\\draw[gray!70] (0,0) grid (10,10);\n\\draw[thick] (0,0) rectangle (10,10);\n'
+ +f'\\draw[very thick,{OR},fill=orange!35,fill opacity=.55,rounded corners=1.5pt] (1.1,7.1) rectangle (4.9,7.9) (6.1,2.1) rectangle (6.9,5.9);\n','scale=0.42')
+# 21 thanh 1×3, bỏ ô (3,3)
+H=[(1,1),(1,2),(3,4),(3,5)]; W=[]
+for r_ in(1,2): W.append((r_,1,0))
+for c_ in(4,5): W.append((1,c_,1))
+for r_ in(4,5): W.append((r_,3,0))
+for c_ in(1,2): W.append((3,c_,1))
+for r_ in range(1,6): W.append((r_,6,0))
+for c_ in range(1,9): W.append((6,c_,1))
+MA=['cyan!28','orange!30','green!25','violet!20']
+b3='\\draw[gray!50] (0,0) grid (8,8);\n'
+for n_,(a,b,v) in enumerate(W):
+    x,y=b-1,8-a; x2,y1=(x+1,y-2) if v else (x+3,y)
+    b3+=f'\\filldraw[fill={MA[(n_ if n_<8 else n_+(n_-8)//5)%4]},thick,rounded corners=1.5pt] ({x+.06},{y1+.06}) rectangle ({x2-.06},{y+.94});\n'
+b3+=f'\\fill[gray!75] (2.03,5.03) rectangle (2.97,5.97);\n\\draw[thick] (0,0) rectangle (8,8);\n'
+b3+=''.join(f'\\node[above,font=\\scriptsize] at ({i+.5},8) {{{i+1}}}; \\node[left,font=\\scriptsize] at (0,{7.5-i}) {{{i+1}}};\n' for i in range(8))
+fig('nc-thanh-3',b3,'scale=0.52')
+# gạch chữ L trên 8×8, ô bị bỏ ở (1,6)
+def chuL(x,y,n,bx,by,muc,ra):
+    if n==1: return
+    m=n//2; cx,cy=x+m,y+m; o=[]
+    con=[]
+    for dx in(0,1):
+        for dy in(0,1):
+            a,b=x+dx*m,y+dy*m
+            if a<=bx<a+m and b<=by<b+m: con.append((a,b,bx,by))
+            else: u,v=cx-1+dx,cy-1+dy; o.append((u,v)); con.append((a,b,u,v))
+    ra.append((muc,o))
+    for a,b,u,v in con: chuL(a,b,m,u,v,muc+1,ra)
+ra=[]; chuL(0,0,8,1,5,0,ra)
+def vien(o):
+    S=set(o); e=[]
+    for x,y in o:
+        for (a,b,c,d,nx,ny) in((x,y,x+1,y,x,y-1),(x+1,y,x+1,y+1,x+1,y),(x+1,y+1,x,y+1,x,y+1),(x,y+1,x,y,x-1,y)):
+            if (nx,ny) not in S: e.append((a,b,c,d))
+    return e
+fig('nc-chu-l',''.join(''.join(o6(['orange!55','cyan!30','green!12'][m],x,y) for x,y in o) for m,o in ra)+'\\fill[gray!75] (1,5) rectangle (2,6);\n'
+ +'\\draw[thick] '+' '.join(f'({a},{b})--({c},{d})' for m,o in ra for a,b,c,d in vien(o))+';\n'+f'\\draw[very thick,{BL},dashed] (4,-.25)--(4,8.25) (-.25,4)--(8.25,4);\n\\draw[very thick] (0,0) rectangle (8,8);\n','scale=0.5')
+# các khối đầu của hành lang 3 hàng
+def gach(x,y,c,r,a,b): return f'\\filldraw[fill=orange!22,thick,rounded corners=1.5pt] ({x+c+.05},{y+r+.05}) rectangle ({x+c+a-.05},{y+r+b-.05});\n'
+K2=[[(0,0,2,1),(0,1,2,1),(0,2,2,1)],[(0,2,2,1),(0,0,1,2),(1,0,1,2)],[(0,0,2,1),(0,1,1,2),(1,1,1,2)]]
+K4=[[(0,1,1,2),(0,0,2,1),(2,0,2,1),(1,1,2,1),(1,2,2,1),(3,1,1,2)],[(0,0,1,2),(0,2,2,1),(2,2,2,1),(1,0,2,1),(1,1,2,1),(3,0,1,2)]]
+b='';x=0
+for k_ in K2: b+=''.join(gach(x,4.6,*u) for u in k_); x+=3.2
+x=0
+for k_ in K4: b+=''.join(gach(x,0,*u) for u in k_); x+=5.4
+fig('nc-khoi-3',b+'\\node[right] at (-.1,8.15) {Khối dài 2: 3 cách};\n\\node[right] at (-.1,3.55) {Khối dài 4 không có vạch cắt: 2 cách};\n','scale=0.52')
+# tứ diện và con kiến
+A_,B_,C_,D_=V(1.9,3.1),V(0,.55),V(2.5,-.5),V(4.2,.9)
+fig('nc-kien',seg(B_,D_,o='thick,dashed')+seg(A_,B_)+seg(A_,C_)+seg(A_,D_)+seg(B_,C_,D_)
+ +''.join(f'\\draw[->,very thick,{OR}] {P(A_+(X-A_)*.1+n)}--{P(A_+(X-A_)*.42+n)} node[midway,{pos},font=\\footnotesize]{{$\\frac13$}};\n' for X,n,pos in((B_,V(-.13,.1),'above left'),(C_,V(.12,.02),'right'),(D_,V(.12,.13),'above right')))
+ +dot(A_,'A','above')+dot(B_,'B','left')+dot(C_,'C','below')+dot(D_,'D','right'),'scale=1')
+# sơ đồ trạng thái của bài tung đồng xu
+nut=lambda x,y,t_,c='white':f'\\node[draw,thick,rounded corners=3pt,fill={c},minimum height=7mm,inner xsep=2.2mm] (n{t_[0]}) at ({x},{y}) {{{t_[1]}}};\n'
+fig('nc-so-do-xu',nut(0,0,('b','Bắt đầu'))+nut(2.5,1.25,('x','1 ngửa'))+nut(5,1.25,('xx','2 ngửa'))+nut(7.4,1.25,('t','Thắng'),'green!22')+nut(3.75,-1.5,('y','1 sấp'))+nut(7.4,-1.5,('th','Thua'),'red!18')
+ +f'\\begin{{scope}}[->,thick]\n\\draw[{BL}] (nb)--(nx); \\draw[{BL}] (nx)--(nxx); \\draw[{BL}] (nxx)--(nt);\n\\draw[{OR}] (nb) to[bend right=14] (ny); \\draw[{OR}] (nx) to[bend right=14] (ny); \\draw[{OR}] (nxx) to[bend left=14] (ny); \\draw[{OR}] (ny)--(nth);\n\\draw[{BL}] (ny) to[bend right=14] (nx);\n\\end{{scope}}\n'
+ +f'\\draw[->,thick,{BL}] (-.6,-2.7)--(.2,-2.7) node[right,black]{{ra ngửa}}; \\draw[->,thick,{OR}] (2.3,-2.7)--(3.1,-2.7) node[right,black]{{ra sấp}}; \\node[right] at (4.9,-2.7) {{(mỗi mũi tên $\\frac12$)}};\n','scale=0.84')
+# hẹn gặp nhau
+fig('nc-hen-gap','\\fill[green!22] (0,0)--(1,0)--(4,3)--(4,4)--(3,4)--(0,1)--cycle;\n\\draw[->] (-.2,0)--(4.7,0) node[below]{$x$}; \\draw[->] (0,-.2)--(0,4.7) node[left]{$y$};\n\\draw[thick] (0,0) rectangle (4,4);\n'
+ +f'\\draw[thick,{G}] (1,0)--(4,3) (0,1)--(3,4);\n\\draw[dashed] (0,0)--(4,4);\n\\node[below] at (1,0) {{15}}; \\node[below] at (4,0) {{60}}; \\node[left] at (0,1) {{15}}; \\node[left] at (0,4) {{60}}; \\node[below left] at (0,0) {{$O$}};\n\\node at (.98,3.5) {{không gặp}}; \\node at (3.05,.5) {{không gặp}}; \\node[fill=green!22,inner sep=1.5pt] at (2,2) {{gặp}};\n','scale=0.95')
+# bẻ que
+fig('nc-be-que','\\fill[green!25] (0,2)--(2,2)--(2,4)--cycle; \\fill[green!25] (2,0)--(2,2)--(4,2)--cycle;\n\\draw[->] (-.2,0)--(4.7,0) node[below]{$x$}; \\draw[->] (0,-.2)--(0,4.7) node[left]{$y$};\n\\draw[thick] (0,0) rectangle (4,4);\n\\draw[dashed] (0,0)--(4,4);\n'
+ +f'\\draw[thick,{G}] (0,2)--(2,2)--(2,4)--cycle (2,0)--(2,2)--(4,2)--cycle;\n\\node[below] at (2,0) {{$\\frac12$}}; \\node[below] at (4,0) {{1}}; \\node[left] at (0,2) {{$\\frac12$}}; \\node[left] at (0,4) {{1}}; \\node[below left] at (0,0) {{$O$}};\n\\node[font=\\footnotesize] at (1.38,2.6) {{$\\frac18$}}; \\node[font=\\footnotesize] at (2.6,1.38) {{$\\frac18$}};\n','scale=0.95')
+# miền gần A nhất
+k_=.45; Z=lambda x,y:V(x*k_,y*k_)
+fig('nc-vung-gan',f'\\fill[green!25] {P(Z(0,0))}--{P(Z(6,0))}--{P(Z(6,2))}--{P(Z(2,4))}--cycle;\n'+seg(Z(0,0),Z(12,0),Z(4,8),Z(0,0))+seg(Z(6,0),Z(6,2),o='thick,'+G)+seg(Z(2,4),Z(6,2),o='thick,'+G)+seg(Z(8,4),Z(6,2),o='thick,dashed')
+ +right(Z(6,0),Z(0,0),Z(6,2),.16)+right(Z(2,4),Z(0,0),Z(6,2),.16)+dot(Z(0,0),'A(0;0)','below')+dot(Z(12,0),'B(12;0)','below')+dot(Z(4,8),'C(4;8)','above')+dot(Z(6,0),'N','below')+dot(Z(2,4),'P','left')+dot(Z(6,2),'O','below right'),'scale=1')
 for n,b in T.items(): open(os.path.join(out,n+'.tex'),'w').write(b)
 print(len(T),'hình')

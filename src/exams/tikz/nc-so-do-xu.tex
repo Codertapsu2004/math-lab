@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.84]
+\node[draw,thick,rounded corners=3pt,fill=white,minimum height=7mm,inner xsep=2.2mm] (nb) at (0,0) {Bắt đầu};
+\node[draw,thick,rounded corners=3pt,fill=white,minimum height=7mm,inner xsep=2.2mm] (nx) at (2.5,1.25) {1 ngửa};
+\node[draw,thick,rounded corners=3pt,fill=white,minimum height=7mm,inner xsep=2.2mm] (nxx) at (5,1.25) {2 ngửa};
+\node[draw,thick,rounded corners=3pt,fill=green!22,minimum height=7mm,inner xsep=2.2mm] (nt) at (7.4,1.25) {Thắng};
+\node[draw,thick,rounded corners=3pt,fill=white,minimum height=7mm,inner xsep=2.2mm] (ny) at (3.75,-1.5) {1 sấp};
+\node[draw,thick,rounded corners=3pt,fill=red!18,minimum height=7mm,inner xsep=2.2mm] (nth) at (7.4,-1.5) {Thua};
+\begin{scope}[->,thick]
+\draw[blue!70!black] (nb)--(nx); \draw[blue!70!black] (nx)--(nxx); \draw[blue!70!black] (nxx)--(nt);
+\draw[orange!90!black] (nb) to[bend right=14] (ny); \draw[orange!90!black] (nx) to[bend right=14] (ny); \draw[orange!90!black] (nxx) to[bend left=14] (ny); \draw[orange!90!black] (ny)--(nth);
+\draw[blue!70!black] (ny) to[bend right=14] (nx);
+\end{scope}
+\draw[->,thick,blue!70!black] (-.6,-2.7)--(.2,-2.7) node[right,black]{ra ngửa}; \draw[->,thick,orange!90!black] (2.3,-2.7)--(3.1,-2.7) node[right,black]{ra sấp}; \node[right] at (4.9,-2.7) {(mỗi mũi tên $\frac12$)};
+\end{tikzpicture}
