@@ -1,0 +1,208 @@
+intro: Mỗi câu có một thứ đếm được theo hai cách. Em thử trả lời trước: thứ đó là trận đấu, cái bắt tay, góc hay bộ ba, và hai cách đếm là gì.
+
+@ Sáu mươi sáu cái bắt tay | 1
+Cuối buổi họp mặt cựu học sinh, hai người bất kì đều bắt tay nhau đúng một lần. Người quay phim đếm được tất cả 66 cái bắt tay.
+Hỏi buổi họp mặt có bao nhiêu người?
+~ans 12 | người
+~sol
+Gọi số người là $n$. Mỗi người bắt tay $n-1$ người khác, cộng lại được $n(n-1)$.
+? Mỗi cái bắt tay có hai người tham gia nên đã được tính hai lần.
+Vậy $\dfrac{n(n-1)}{2}=66$, tức $n(n-1)=132=12\cdot11$. Suy ra $n=12$.
+~chk
+r=[n for n in range(1,50) if len(list(comb(range(n),2)))==66][0]
+
+@ Giải đấu chưa ai gặp hết ai | 1
+Một giải cờ vua có 15 kì thủ. Tính đến cuối tuần, mỗi kì thủ đều đã đấu đúng 8 ván, và không có cặp nào gặp nhau quá một lần.
+Hỏi đã có bao nhiêu ván cờ được chơi?
+~ans 60 | ván
+~sol
+Cộng số ván của 15 kì thủ được $15\cdot8=120$.
+Mỗi ván cờ có hai kì thủ nên được tính hai lần trong tổng đó.
+Số ván đã chơi là $120:2=60$.
+~chk
+E={tuple(sorted((i,(i+d)%15))) for i in range(15) for d in (1,2,3,4)}; assert all(sum(i in e for e in E)==8 for i in range(15)); r=len(E)
+
+@ Có bao nhiêu câu lạc bộ? | 1
+Một lớp có 20 học sinh tham gia các câu lạc bộ của trường. Mỗi bạn tham gia đúng 3 câu lạc bộ, và mỗi câu lạc bộ có đúng 12 bạn của lớp này.
+Hỏi có bao nhiêu câu lạc bộ có học sinh của lớp tham gia?
+~ans 5 | câu lạc bộ
+~sol
+Đếm số thẻ thành viên. Mỗi bạn giữ 3 thẻ nên có $20\cdot3=60$ thẻ.
+? Cũng số thẻ ấy, đếm theo câu lạc bộ thì mỗi câu lạc bộ phát 12 thẻ.
+Số câu lạc bộ là $60:12=5$.
+~chk
+S=list(comb(range(5),3))*2; assert len(S)==20; d=Counter(c for s in S for c in s); assert set(d.values())=={12}; r=len(d)
+
+@ Đường khâu trên quả bóng | 1
+Một quả bóng đá kiểu cổ điển được khâu từ 12 miếng da hình ngũ giác đều và 20 miếng da hình lục giác đều, cạnh bằng nhau. Mỗi đường khâu là một cạnh chung của đúng hai miếng da.
+Hỏi quả bóng có bao nhiêu đường khâu?
+~ans 90 | đường
+~sol
+Đếm số cạnh của từng miếng da: $12\cdot5+20\cdot6=180$ cạnh.
+? Khi khâu lại, hai cạnh của hai miếng da nhập thành một đường khâu, nên mỗi đường khâu được đếm đúng hai lần.
+Số đường khâu là $180:2=90$.
+~chk
+E=90; V=60; r=(12*5+20*6)/2; assert V-r+32==2
+
+@ Đội thứ tám thắng mấy trận? | 2
+Tám đội bóng rổ đấu vòng tròn một lượt, bóng rổ không có kết quả hòa. Khi giải kết thúc, bảy đội có số trận thắng lần lượt là $7;5;5;4;3;2;1$.
+Hỏi đội còn lại thắng bao nhiêu trận?
+~ans 1 | trận
+~sol
+Số trận đấu là $\mathrm C_8^2=28$. Mỗi trận có đúng một đội thắng nên tổng số trận thắng của tám đội bằng 28.
+Bảy đội đã biết thắng tổng cộng $7+5+5+4+3+2+1=27$ trận.
+Đội còn lại thắng $28-27=1$ trận.
+~chk
+r=C(8,2)-(7+5+5+4+3+2+1)
+
+@ Bảng điểm cho biết số trận hòa | 2
+Sáu đội bóng đá đấu vòng tròn một lượt. Đội thắng được 3 điểm, đội thua được 0 điểm, hòa thì mỗi đội được 1 điểm. Khi giải kết thúc, tổng số điểm của sáu đội là 41.
+Hỏi giải có bao nhiêu trận hòa?
+~ans 4 | trận
+~sol
+Có $\mathrm C_6^2=15$ trận đấu.
+? Tính điểm theo đội thì không biết từng đội bao nhiêu, nhưng tính theo trận thì rất gọn: trận có thắng thua đóng góp 3 điểm, trận hòa đóng góp 2 điểm.
+Nếu không có trận hòa thì tổng điểm là $15\cdot3=45$. Mỗi trận hòa làm tổng giảm đi 1.
+Số trận hòa là $45-41=4$.
+~chk
+r=[h for h in range(16) if 3*(15-h)+2*h==41][0]
+
+@ Bảy đội ngang tài ngang sức | 2
+Bảy đội cầu lông đấu vòng tròn một lượt, không có trận hòa, và đội nào cũng thắng đúng 3 trận. Ba đội được gọi là một bộ ba luẩn quẩn nếu đội thứ nhất thắng đội thứ hai, đội thứ hai thắng đội thứ ba và đội thứ ba thắng đội thứ nhất.
+Hỏi giải có bao nhiêu bộ ba luẩn quẩn?
+~fig scale=1
+\foreach \i in {0,...,6}{\coordinate (P\i) at ({90-360/7*\i}:1.6);}\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/0,0/2,1/3,2/4,3/5,4/6,5/0,6/1,0/3,1/4,2/5,3/6,4/0,5/1,6/2}{\draw[->,gray,shorten >=5pt,shorten <=4pt] (P\i)--(P\j);}\draw[->,very thick,cam,shorten >=5pt,shorten <=4pt] (P0)--(P2);\draw[->,very thick,cam,shorten >=5pt,shorten <=4pt] (P2)--(P4);\draw[->,very thick,cam,shorten >=5pt,shorten <=4pt] (P4)--(P0);\foreach \i in {0,...,6}{\filldraw[fill=vang,thick] (P\i) circle (0.15);}
+~ans 14 | bộ ba
+~sol
+Có $\mathrm C_7^3=35$ bộ ba đội.
+? Bộ ba không luẩn quẩn có đúng một đội thắng cả hai đội kia. Đếm theo đội thắng đó thì không sót, không trùng.
+Mỗi đội thắng 3 trận nên thắng cả hai đội kia trong $\mathrm C_3^2=3$ bộ ba. Số bộ ba không luẩn quẩn là $7\cdot3=21$.
+Vậy có $35-21=14$ bộ ba luẩn quẩn.
+~chk
+w=lambda a,b:(b-a)%7 in (1,2,3)
+r=sum((w(a,b) and w(b,c) and w(c,a)) or (w(b,a) and w(c,b) and w(a,c)) for a,b,c in comb(range(7),3))
+
+@ Bàn cờ thiếu số cột | 2
+Trên một bảng ô vuông có 12 hàng và một số cột, người ta đặt các quân cờ, mỗi ô không quá một quân. Biết rằng mỗi hàng có đúng 3 quân, mỗi cột có đúng 4 quân.
+Hỏi bảng có bao nhiêu cột?
+~ans 9 | cột
+~sol
+Đếm số quân cờ theo hàng: $12\cdot3=36$ quân.
+Đếm theo cột: nếu có $c$ cột thì có $4c$ quân.
+Vậy $4c=36$, suy ra $c=9$.
+? Nên kiểm tra rằng có cách đặt thật: chia các hàng thành 4 nhóm 3 hàng, trong mỗi nhóm ba hàng lần lượt đặt quân ở các cột 1 đến 3, 4 đến 6, 7 đến 9.
+~chk
+P={(i,3*(i%3)+k) for i in range(12) for k in range(3)}; c=Counter(j for _,j in P); assert set(c.values())=={4}; r=len(c)
+
+@ Mỗi cặp bạn cùng nhóm đúng một lần | 2
+Lớp học bồi dưỡng có 15 học sinh. Mỗi ngày, thầy chia lớp thành 5 nhóm, mỗi nhóm 3 bạn. Sau một số ngày, thầy nhận thấy hai bạn bất kì đã được học cùng nhóm với nhau đúng một lần.
+Hỏi lớp đã học theo nhóm bao nhiêu ngày?
+~ans 7 | ngày
+~sol
+Đếm số cặp bạn học cùng nhóm. Lớp có $\mathrm C_{15}^2=105$ cặp, mỗi cặp đúng một lần.
+Mỗi nhóm 3 bạn tạo ra 3 cặp, nên mỗi ngày có $5\cdot3=15$ cặp cùng nhóm.
+Số ngày là $105:15=7$.
+? Đây là bài toán nữ sinh đi dạo của Kirkman (năm 1850). Việc chia được đúng 7 ngày như vậy không hiển nhiên, nhưng đã có cách chia.
+~chk
+r=C(15,2)/(5*3)
+
+@ Ca trực không trùng cặp | 2
+Một trạm cứu hộ có 9 nhân viên. Mỗi ca trực cần đúng 3 người. Để ai cũng được làm quen với nhiều người, trạm trưởng yêu cầu hai người bất kì trực chung với nhau nhiều nhất một ca.
+Hỏi có thể xếp được nhiều nhất bao nhiêu ca trực?
+~sfig scale=1
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\coordinate (A\i\j) at ({1.3*\i},{1.3*\j});}}\foreach \i in {0,1,2}{\draw[xanh,thick] (A\i0)--(A\i2);\draw[cam,thick] (A0\i)--(A2\i);}\draw[la,thick] (A00)--(A22);\draw[la,thick] (A02)--(A20);\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\filldraw[fill=white,thick] (A\i\j) circle (0.17);}}
+~ans 12 | ca
+~sol
+Có $\mathrm C_9^2=36$ cặp nhân viên. Mỗi ca 3 người dùng hết 3 cặp, mà mỗi cặp chỉ được dùng nhiều nhất một lần.
+Số ca không vượt quá $36:3=12$.
+? Muốn kết luận 12 thì phải xếp được thật. Ta xếp 9 người thành bảng $3\times3$ rồi tìm các bộ ba "thẳng hàng".
+Lấy 3 ca là 3 hàng, 3 ca là 3 cột, 3 ca là các đường chéo theo một hướng và 3 ca là các đường chéo theo hướng kia, trong đó đường chéo đi ra khỏi bảng thì vòng lại từ mép bên kia.
+Hai người bất kì cùng thuộc đúng một trong 12 bộ ba đó. Vậy xếp được nhiều nhất 12 ca.
+~chk
+L={frozenset(((x+t*a)%3,(y+t*b)%3) for t in range(3)) for x in range(3) for y in range(3) for a,b in((1,0),(0,1),(1,1),(1,2))}
+d=Counter(p for l in L for p in comb(sorted(l),2)); assert set(d.values())=={1} and len(d)==36; r=len(L)
+
+@ Bao nhiêu máy nối với đúng ba máy? | 2
+Một mạng nội bộ có 25 máy tính. Mỗi máy được nối dây trực tiếp với đúng 3 hoặc đúng 4 máy khác, hai máy bất kì nối với nhau nhiều nhất một dây.
+Hỏi có nhiều nhất bao nhiêu máy nối với đúng 3 máy khác?
+~ans 24 | máy
+~sol
+Cộng số dây tại mỗi máy thì mỗi dây được tính hai lần, nên tổng này là số chẵn.
+Gọi $a$ là số máy nối với đúng 3 máy khác. Tổng trên bằng $3a+4(25-a)=100-a$.
+? Tổng phải chẵn nên $a$ phải chẵn. Số chẵn lớn nhất không quá 25 là 24, nhưng còn phải chỉ ra một cách nối.
+Lấy 24 máy, chia thành hai vòng, mỗi vòng 12 máy, nối mỗi máy với hai máy kề nó trong vòng và với máy tương ứng ở vòng kia: mỗi máy nối với đúng 3 máy. Chọn hai dây không có máy chung, tháo ra rồi nối cả bốn đầu dây vào máy thứ 25.
+Khi đó 24 máy vẫn nối với đúng 3 máy, máy thứ 25 nối với 4 máy. Vậy có nhiều nhất 24 máy.
+~chk
+import networkx as nx
+G=nx.circular_ladder_graph(12); E=[(0,1),(4,5)]; G.remove_edges_from(E); G.add_edges_from((24,v) for e in E for v in e)
+c=Counter(d for _,d in G.degree); assert len(G)==25 and set(c)=={3,4}; r=c[3]; assert (3*25)%2==1
+
+@ Giao điểm của các đường chéo | 2
+Một đa giác lồi có 10 đỉnh, trong đó không có ba đường chéo nào cùng đi qua một điểm nằm bên trong đa giác.
+Hỏi các đường chéo cắt nhau tại bao nhiêu điểm nằm bên trong đa giác?
+~fig scale=0.95
+\foreach \i in {0,...,9}{\coordinate (P\i) at ({90-36*\i+4*sin(97*\i)}:{1.7+0.08*cos(61*\i)});}\draw[thick] (P0) \foreach \i in {1,...,9}{--(P\i)}--cycle;\draw[cam,thick] (P0)--(P4) (P2)--(P7);\foreach \i in {0,2,4,7}{\fill[cam] (P\i) circle (0.07);}\draw[gray,dashed] (P0)--(P2)--(P4)--(P7)--cycle;
+~ans 210 | điểm
+~sol
+? Đếm trực tiếp các giao điểm thì dễ sót. Hãy tìm xem mỗi giao điểm do những đỉnh nào tạo ra.
+Mỗi giao điểm bên trong là giao của đúng hai đường chéo, hai đường chéo này có bốn đầu mút khác nhau.
+Ngược lại, với bốn đỉnh bất kì, tứ giác tạo bởi chúng có đúng hai đường chéo cắt nhau tại một điểm bên trong.
+Vậy số giao điểm bằng số cách chọn 4 đỉnh: $\mathrm C_{10}^4=210$.
+~chk
+D=[(a,b) for a in range(10) for b in range(a+2,10) if (a,b)!=(0,9)]; r=sum(1 for p,q in comb(D,2) if p[0]<q[0]<p[1]<q[1] or q[0]<p[0]<q[1]<p[1])
+
+@ Bảy người trong phòng chờ | 3
+Trong phòng chờ có 7 người, hai người bất kì hoặc quen nhau hoặc không quen nhau. Một bộ ba người được gọi là thuần nhất nếu ba người đó đôi một quen nhau hoặc đôi một không quen nhau.
+Hỏi trong phòng luôn có ít nhất bao nhiêu bộ ba thuần nhất, dù quan hệ quen biết thế nào đi nữa?
+~sfig scale=1
+\foreach \i in {0,...,6}{\coordinate (P\i) at ({90-360/7*\i}:1.5);}\foreach \i/\j in {0/2,0/4,0/5,1/3,1/5,1/6,2/4,2/6,3/5,3/6,4/6}{\draw[gray,dashed] (P\i)--(P\j);}\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/0,0/3,1/4,2/5}{\draw[xanh,thick] (P\i)--(P\j);}\foreach \i in {0,...,6}{\filldraw[fill=vang,thick] (P\i) circle (0.14);}
+~ans 4 | bộ ba
+~sol
+Có $\mathrm C_7^3=35$ bộ ba. Nối hai người quen bằng nét liền, không quen bằng nét đứt.
+? Bộ ba không thuần nhất có đúng hai người mà tại đó một cạnh nét liền, một cạnh nét đứt. Ta đếm các góc "khác loại" như vậy.
+Tại một người có $a$ nét liền và $6-a$ nét đứt thì có $a(6-a)\le9$ góc khác loại. Bảy người có không quá 63 góc.
+Mỗi bộ ba không thuần nhất có đúng 2 góc khác loại nên số bộ ba này không quá $\dfrac{63}{2}$, tức là không quá 31. Vậy có ít nhất $35-31=4$ bộ ba thuần nhất.
+Số 4 đạt được: cho 7 người ngồi quanh bàn tròn, ai cũng quen hai người ngồi cạnh mình, thêm ba cặp ngồi xa nhau cũng quen nhau và ba cặp này không chung người nào. Khi đó 6 người quen đúng 3 người, 1 người quen đúng 2 người, số góc khác loại là $6\cdot9+2\cdot4=62$ nên có đúng 31 bộ ba không thuần nhất, còn lại 4 bộ ba thuần nhất.
+~chk
+T=list(comb(range(7),3))
+def so(E): return sum(len({(a,b) in E,(a,c) in E,(b,c) in E})==1 for a,b,c in T)
+E={tuple(sorted((i,(i+1)%7))) for i in range(7)}|{(0,3),(1,4),(2,5)}
+v=so(E); random.seed(1); A=list(comb(range(7),2)); best=v
+for _ in range(60):
+    S={e for e in A if random.random()<.5}; k=so(S); ok=True
+    while ok:
+        ok=False
+        for e in A:
+            n=so(S^{e})
+            if n<k: S=S^{e}; k=n; ok=True
+    best=min(best,k)
+assert best==v; r=v
+
+@ Cắt bánh bằng các dây nối | 3
+Trên mép một chiếc bánh hình tròn có 8 điểm. Người ta cắt bánh theo tất cả các đoạn thẳng nối hai điểm trong 8 điểm đó. Biết rằng không có ba nhát cắt nào cùng đi qua một điểm nằm bên trong bánh.
+Hỏi chiếc bánh bị chia thành bao nhiêu miếng?
+~fig scale=1
+\draw[thick,fill=vang] (0,0) circle (1.7);\foreach \i/\g in {0/92,1/50,2/3,3/-38,4/-88,5/-128,6/-183,7/-221}{\coordinate (P\i) at (\g:1.7);}\foreach \i in {0,...,7}{\foreach \j in {0,...,7}{\ifnum\i<\j\draw[thin] (P\i)--(P\j);\fi}}\foreach \i in {0,...,7}{\fill (P\i) circle (0.06);}
+~ans 99 | miếng
+~sol
+Thêm từng nhát cắt một. Một nhát cắt mới cắt các nhát cũ tại $k$ điểm bên trong thì đi qua $k+1$ miếng, mỗi miếng bị chia đôi, nên số miếng tăng thêm $k+1$.
+? Cộng cho tất cả các nhát cắt: mỗi nhát đóng góp 1, mỗi giao điểm bên trong cũng đóng góp đúng 1, vào lúc nhát sau cắt nhát trước.
+Số miếng bằng $1$ cộng số nhát cắt cộng số giao điểm bên trong.
+Số nhát cắt là $\mathrm C_8^2=28$. Mỗi giao điểm ứng với đúng một cách chọn 4 trong 8 điểm nên có $\mathrm C_8^4=70$ giao điểm.
+Vậy có $1+28+70=99$ miếng.
+~chk
+D=list(comb(range(8),2)); g=sum(1 for p,q in comb(D,2) if p[0]<q[0]<p[1]<q[1]); g+=sum(1 for p,q in comb(D,2) if q[0]<p[0]<q[1]<p[1]); V=8+g; E=len(D)+2*g+8; r=E-V+1
+
+@ Sáu cuộc họp của hội đồng | 3
+Một hội đồng đã tổ chức 6 cuộc họp, mỗi cuộc có đúng 6 thành viên tham dự. Hai cuộc họp bất kì có nhiều nhất một người cùng tham dự cả hai.
+Hỏi hội đồng có ít nhất bao nhiêu thành viên?
+~ans 21 | thành viên
+~sol
+? Cuộc họp thứ hai dùng lại được nhiều nhất 1 người của cuộc thứ nhất, cuộc thứ ba dùng lại được nhiều nhất 1 người của mỗi cuộc trước. Ta đếm số người mới sau mỗi cuộc.
+Cuộc thứ $k$ có nhiều nhất $k-1$ người đã dự các cuộc trước, nên có ít nhất $6-(k-1)=7-k$ người mới.
+Số thành viên ít nhất là $6+5+4+3+2+1=21$.
+Dựng ví dụ với 21 người: với mỗi cặp cuộc họp, chọn riêng một người dự đúng hai cuộc đó, cần $\mathrm C_6^2=15$ người. Khi ấy mỗi cuộc đã có 5 người, thêm cho mỗi cuộc một người chỉ dự cuộc đó, cần 6 người nữa.
+Tổng cộng $15+6=21$ người, mỗi cuộc có 6 người và hai cuộc bất kì có đúng 1 người chung. Vậy hội đồng có ít nhất 21 thành viên.
+~chk
+N=[frozenset(p) for p in comb(range(6),2)]+[frozenset([k]) for k in range(6)]; H=[{i for i,x in enumerate(N) if k in x} for k in range(6)]
+assert all(len(h)==6 for h in H) and all(len(a&b)<=1 for a,b in comb(H,2)); r=len(N); assert r==sum(7-k for k in range(1,7))

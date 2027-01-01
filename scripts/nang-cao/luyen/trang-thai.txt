@@ -1,0 +1,253 @@
+intro: Chọn đúng trạng thái thì bài toán chỉ còn là một hệ phương trình nhỏ. Trạng thái là điều duy nhất em cần biết ở hiện tại để tính tiếp, không cần nhớ quá khứ.
+
+@ Con kiến trên tam giác | 1
+Một con kiến đang ở đỉnh $A$ của tam giác đều $ABC$. Mỗi bước, nó chọn ngẫu nhiên một trong hai cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
+Tính xác suất để sau đúng 5 bước con kiến ở đỉnh $A$, làm tròn đến hàng phần trăm.
+~ans 0,31
+~sol
+Gọi $p_n$ là xác suất con kiến ở $A$ sau $n$ bước, $p_0=1$.
+? Chỉ cần hai trạng thái: đang ở $A$ hoặc không ở $A$. Từ $A$ thì chắc chắn rời đi, từ $B$ hoặc $C$ thì về $A$ với xác suất $\dfrac12$.
+$$ p_{n+1}=\dfrac12(1-p_n)
+Tính lần lượt: $0;\ \dfrac12;\ \dfrac14;\ \dfrac38;\ \dfrac5{16}$.
+Vậy $p_5=\dfrac5{16}\approx0,31$.
+~chk
+p=F(1)
+for _ in range(5): p=(1-p)/2
+r=p
+
+@ Con kiến trên hình vuông | 1
+Một con kiến đang ở đỉnh $A$ của hình vuông $ABCD$. Mỗi bước, nó chọn ngẫu nhiên một trong hai cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
+Tính xác suất để sau đúng 4 bước con kiến ở đỉnh $A$.
+~ans 0,5
+~sol
+? Mỗi bước con kiến đổi giữa hai nhóm đỉnh: nhóm $A,\ C$ và nhóm $B,\ D$. Sau số bước chẵn thì nó ở $A$ hoặc $C$.
+Sau 3 bước, con kiến đang ở $B$ hoặc $D$. Từ $B$ hay từ $D$, bước tiếp theo đều đến $A$ với xác suất $\dfrac12$ và đến $C$ với xác suất $\dfrac12$.
+Vậy sau 4 bước, xác suất ở $A$ bằng $0,5$.
+~chk
+v={0:F(1)}
+for _ in range(4):
+    w=Counter()
+    for x,p in v.items(): w[(x+1)%4]+=p/2; w[(x-1)%4]+=p/2
+    v=w
+r=v[0]
+
+@ Cầu thủ sút phạt ba lần | 1
+Một cầu thủ sút phạt ba lần liên tiếp. Lần đầu anh sút vào với xác suất 0,6. Từ lần thứ hai, nếu lần ngay trước sút vào thì xác suất sút vào là 0,7, nếu lần ngay trước sút hỏng thì xác suất sút vào là 0,4.
+Tính xác suất để cầu thủ sút vào ở lần thứ ba, làm tròn đến hàng phần trăm.
+~fig scale=0.85
+\node[draw,thick,circle,fill=la!20,minimum size=1.35cm] (V) at (0,0) {vào};\node[draw,thick,circle,fill=do!15,minimum size=1.35cm] (H) at (4.4,0) {hỏng};\draw[->,thick] (V) to[bend left=22] node[above] {$0,3$} (H);\draw[->,thick] (H) to[bend left=22] node[below] {$0,4$} (V);\draw[->,thick] (V) to[out=215,in=145,looseness=6] node[left] {$0,7$} (V);\draw[->,thick] (H) to[out=35,in=-35,looseness=6] node[right] {$0,6$} (H);
+~ans 0,57
+~sol
+Trạng thái là kết quả của lần sút gần nhất. Gọi $p_n$ là xác suất sút vào ở lần thứ $n$.
+? Theo công thức xác suất toàn phần, lần sau sút vào theo hai đường: từ "vào" với 0,7 và từ "hỏng" với 0,4.
+$$ p_{n+1}=0,7p_n+0,4(1-p_n)
+Ta có $p_1=0,6$, $p_2=0,7\cdot0,6+0,4\cdot0,4=0,58$.
+Từ đó $p_3=0,7\cdot0,58+0,4\cdot0,42=0,574\approx0,57$.
+~chk
+p=F(6,10)
+for _ in range(2): p=p*F(7,10)+(1-p)*F(4,10)
+r=p
+
+@ Ai ném trúng rổ trước? | 1
+An và Bình lần lượt ném bóng rổ, An ném trước, ai ném trúng trước thì thắng và trò chơi dừng ngay. Mỗi lần ném, An trúng với xác suất 0,3, Bình trúng với xác suất 0,5, các lần ném độc lập.
+Tính xác suất để An thắng, làm tròn đến hàng phần trăm.
+~ans 0,46
+~sol
+Gọi $p$ là xác suất An thắng khi đến lượt An ném.
+? Nếu cả hai cùng ném trượt thì trò chơi trở lại y như lúc đầu, nên $p$ xuất hiện lại trong chính phương trình của nó.
+$$ p=0,3+0,7\cdot0,5\cdot p
+Suy ra $0,65p=0,3$, $p=\dfrac{6}{13}\approx0,46$.
+~chk
+r=F(3,10)/(1-F(7,10)*F(1,2)); assert abs(float(sum(F(3,10)*F(35,100)**k for k in range(60))-r))<1e-9
+
+@ Chơi đến khi một người hết bi | 2
+An có 3 viên bi, Bình có 7 viên bi. Mỗi ván, hai bạn tung một đồng xu cân đối, ai thua đưa cho người kia 1 viên bi. Trò chơi dừng khi một bạn không còn viên bi nào.
+Tính xác suất để An là người lấy được hết bi của Bình.
+~ans 0,3
+~sol
+Trạng thái là số bi $k$ của An, từ 0 đến 10. Gọi $p_k$ là xác suất An lấy được hết bi khi đang có $k$ viên. Ta có $p_0=0$ và $p_{10}=1$.
+? Sau một ván, An có $k-1$ hoặc $k+1$ viên với khả năng như nhau, nên mỗi $p_k$ là trung bình cộng của hai số bên cạnh.
+$$ p_k=\dfrac{p_{k-1}+p_{k+1}}2
+Điều này có nghĩa là $p_0,\ p_1,\ \dots,\ p_{10}$ là một cấp số cộng đi từ 0 đến 1 trong 10 bước, nên $p_k=\dfrac{k}{10}$.
+Vậy xác suất cần tìm là $p_3=0,3$.
+~chk
+A=sp.zeros(11,11); b=sp.zeros(11,1); A[0,0]=1; A[10,10]=1; b[10]=1
+for k in range(1,10): A[k,k]=2; A[k,k-1]=-1; A[k,k+1]=-1
+v=A.LUsolve(b)[3]; r=F(int(v.p),int(v.q))
+
+@ Bước chân bên mép vực | 2
+Một người đứng cách mép vực đúng một bước chân. Mỗi lần, người đó bước về phía vực với xác suất $\dfrac13$, bước ra xa vực với xác suất $\dfrac23$, các bước dài bằng nhau và độc lập. Người đó cứ bước mãi, chỉ dừng khi rơi xuống vực.
+Tính xác suất để người đó rơi xuống vực vào một lúc nào đó.
+~fig scale=0.85
+\fill[xam] (0,-1.6) rectangle (7.4,0);\draw[very thick] (0,-1.6)--(0,0)--(7.4,0);\foreach \x in {1.2,2.4,3.6,4.8,6}{\draw[thick] (\x,0.1)--(\x,-0.1);}\filldraw[fill=cam!60,thick] (1.2,0.35) circle (0.2);\draw[->,thick,do] (1.1,0.72) to[bend right=35] node[above] {$\frac13$} (-0.1,0.72);\draw[->,thick,xanh] (1.3,0.72) to[bend left=35] node[above] {$\frac23$} (2.4,0.72);\node[left] at (-0.25,-0.8) {vực};
+~ans 0,5
+~sol
+Gọi $p$ là xác suất rơi khi đang cách vực đúng một bước.
+? Nếu bước ra xa thì cách vực hai bước. Muốn rơi từ đó thì phải có lúc về lại chỗ cách một bước (xác suất $p$), rồi từ chỗ ấy lại rơi (xác suất $p$). Vậy xác suất rơi khi cách hai bước là $p^2$.
+$$ p=\dfrac13+\dfrac23p^2
+Phương trình $2p^2-3p+1=0$ có hai nghiệm $p=1$ và $p=\dfrac12$.
+Để chọn nghiệm, gọi $q_n$ là xác suất rơi trong $n$ bước đầu: $q_0=0$ và $q_{n+1}\le\dfrac13+\dfrac23q_n^2$. Nếu $q_n\le\dfrac12$ thì $q_{n+1}\le\dfrac13+\dfrac23\cdot\dfrac14=\dfrac12$.
+Vậy $q_n$ không bao giờ vượt quá $\dfrac12$, và xác suất cần tìm là $0,5$.
+~chk
+p=0.0
+for _ in range(4000): p=1/3+2/3*p*p
+r=F(1,2); assert abs(p-.5)<1e-9
+
+@ Thắng hai ván liền là thắng cuộc | 2
+An và Bình chơi cờ nhiều ván, không ván nào hòa. Mỗi ván An thắng với xác suất $\dfrac23$, các ván độc lập. Ai thắng hai ván liên tiếp trước thì thắng cuộc và hai bạn dừng chơi.
+Tính xác suất để An thắng cuộc, làm tròn đến hàng phần trăm.
+~ans 0,76
+~sol
+Gọi $a$ là xác suất An thắng cuộc khi An vừa thắng ván trước, $b$ là xác suất An thắng cuộc khi Bình vừa thắng ván trước.
+? Chỉ cần nhớ ai thắng ván gần nhất. Vừa thắng mà thắng tiếp thì xong, còn thua thì quyền "vừa thắng" chuyển sang người kia.
+$$ a=\dfrac23+\dfrac13b,\qquad b=\dfrac23a
+Thế $b$ vào: $a=\dfrac23+\dfrac29a$ nên $a=\dfrac67$, $b=\dfrac47$.
+Ván đầu tiên An thắng với xác suất $\dfrac23$, thua với xác suất $\dfrac13$, nên xác suất cần tìm là $\dfrac23\cdot\dfrac67+\dfrac13\cdot\dfrac47=\dfrac{16}{21}\approx0,76$.
+~chk
+@lru(None)
+def g(l,n): return F(0) if n==0 else F(2,3)*(1 if l=='A' else g('A',n-1))+F(1,3)*(0 if l=='B' else g('B',n-1))
+r=F(16,21); assert abs(float(g('',80)-r))<1e-12
+
+@ Mẫu nào xuất hiện trước? | 2
+Một đồng xu cân đối được tung liên tiếp, ghi N khi ngửa và S khi sấp. An chọn mẫu NNS, Bình chọn mẫu SNN. Mẫu nào xuất hiện trước (ba chữ liền nhau đúng thứ tự) thì người chọn mẫu đó thắng.
+Tính xác suất để Bình thắng.
+~ans 0,75
+~sol
+? Xét hai lần tung đầu tiên. Nếu cả hai lần đều ngửa thì sao, còn nếu có ít nhất một lần sấp thì sao?
+Nếu hai lần đầu là NN thì mẫu SNN không thể đến trước: cứ còn ngửa thì chờ tiếp, lần sấp đầu tiên tạo ra NNS. An thắng. Khả năng này có xác suất $\dfrac14$.
+Nếu trong hai lần đầu có ít nhất một chữ S thì xét lần đầu tiên xuất hiện NN sau đó. Ngay trước hai chữ N này phải là chữ S (nếu là N thì NN đã xuất hiện sớm hơn), nên SNN xuất hiện trước và Bình thắng.
+Vậy xác suất Bình thắng là $1-\dfrac14=0,75$.
+~chk
+@lru(None)
+def g(s,n):
+    if s[-3:]=='SNN': return F(1)
+    if s[-3:]=='NNS': return F(0)
+    if n==0: return F(3,4) if False else F(0)
+    return (g((s+'N')[-3:],n-1)+g((s+'S')[-3:],n-1))/2
+r=F(3,4); assert abs(float(g('',400)-r))<1e-6
+
+@ Kiến trên hình lập phương | 2
+Một con kiến đang ở đỉnh $A$ của hình lập phương. Mỗi bước, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó. Gọi $A'$ là đỉnh đối diện với $A$ qua tâm hình lập phương.
+Tính xác suất để con kiến đến được $A'$ trước khi quay lại $A$ lần đầu tiên.
+~fig scale=1.25
+\coordinate (A) at (0,0);\coordinate (B) at (2,0);\coordinate (D) at (0.9,0.65);\coordinate (E) at (0,2);\coordinate (C) at (2.9,0.65);\coordinate (F) at (2,2);\coordinate (H) at (0.9,2.65);\coordinate (G) at (2.9,2.65);\draw[thick] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);\draw[dashed] (A)--(D)--(C) (D)--(H);\foreach \p in {B,D,E}{\filldraw[fill=vang,thick] (\p) circle (0.1);}\foreach \p in {C,F,H}{\filldraw[fill=xanh!40,thick] (\p) circle (0.1);}\filldraw[fill=cam] (A) circle (0.11) node[below left] {$A$};\filldraw[fill=la] (G) circle (0.11) node[above right] {$A'$};
+~ans 0,4
+~sol
+Gom các đỉnh theo khoảng cách đến $A$: 3 đỉnh cách một cạnh (vàng), 3 đỉnh cách hai cạnh (xanh), và $A'$ cách ba cạnh.
+? Các đỉnh cùng màu có vai trò như nhau nên chỉ cần hai ẩn. Gọi $x$, $y$ là xác suất đến $A'$ trước khi về $A$ khi đang ở đỉnh vàng, đỉnh xanh.
+Từ đỉnh vàng: một cạnh về $A$, hai cạnh đến đỉnh xanh. Từ đỉnh xanh: hai cạnh đến đỉnh vàng, một cạnh đến $A'$.
+$$ x=\dfrac23y,\qquad y=\dfrac23x+\dfrac13
+Thế vào: $y=\dfrac49y+\dfrac13$ nên $y=\dfrac35$, $x=\dfrac25$.
+Bước đầu tiên từ $A$ luôn đến một đỉnh vàng, nên xác suất cần tìm là $x=0,4$.
+~chk
+V=list(product((0,1),repeat=3)); S=sp.symbols('v0:8'); ix={v:S[i] for i,v in enumerate(V)}
+nb=lambda v:[tuple(v[j]^(i==j) for j in range(3)) for i in range(3)]
+E=[ix[v]-(0 if v==(0,0,0) else 1 if v==(1,1,1) else sum(ix[w] for w in nb(v))/sp.Integer(3)) for v in V]
+z=sp.solve(E,S); t=sum(z[ix[w]] for w in nb((0,0,0)))/3; r=F(int(t.p),int(t.q))
+
+@ Chú ếch có nhảy vào ô số 5? | 2
+Một chú ếch ở ô số 0 trên dãy ô đánh số $0;1;2;3;\dots$. Mỗi lần, chú nhảy tiến 1 ô với xác suất $\dfrac13$ hoặc nhảy tiến 2 ô với xác suất $\dfrac23$, các lần nhảy độc lập.
+Tính xác suất để có lúc chú ếch đứng ở ô số 5, làm tròn đến hàng phần trăm.
+~fig scale=0.95
+\foreach \i in {0,...,6}{\filldraw[fill=nen,thick] (\i,0) rectangle (\i+1,0.8);\node at (\i+0.5,0.4) {\i};}\fill[la!45] (5,0) rectangle (6,0.8);\draw[thick] (5,0) rectangle (6,0.8);\node at (5.5,0.4) {5};\draw[->,thick,xanh] (0.5,0.85) to[bend left=50] (1.45,0.85);\draw[->,thick,cam] (1.55,0.85) to[bend left=50] (3.45,0.85);\draw[->,thick,cam] (3.55,0.85) to[bend left=50] (5.45,0.85);
+~ans 0,55
+~sol
+Gọi $p_n$ là xác suất chú ếch có đứng ở ô $n$. Ta có $p_0=1$, $p_1=\dfrac13$.
+? Muốn đến ô $n$ thì cú nhảy cuối cùng xuất phát từ ô $n-1$ (nhảy 1 ô) hoặc từ ô $n-2$ (nhảy 2 ô).
+$$ p_n=\dfrac13p_{n-1}+\dfrac23p_{n-2}
+Tính lần lượt: $p_2=\dfrac19+\dfrac23=\dfrac79$, $p_3=\dfrac7{27}+\dfrac29=\dfrac{13}{27}$, $p_4=\dfrac{13}{81}+\dfrac{14}{27}=\dfrac{55}{81}$.
+Từ đó $p_5=\dfrac{55}{243}+\dfrac{26}{81}=\dfrac{133}{243}\approx0,55$.
+~chk
+p=[F(1),F(1,3)]
+for i in range(2,6): p.append(p[-1]/3+2*p[-2]/3)
+r=p[5]
+
+@ Năm bạn chuyền bóng | 2
+Năm bạn đứng thành vòng tròn chuyền một quả bóng. Ai có bóng thì chuyền cho một trong bốn bạn còn lại, chọn ngẫu nhiên với khả năng như nhau. Lúc đầu bóng ở tay An.
+Tính xác suất để sau đúng 3 lần chuyền, bóng lại ở tay An, làm tròn đến hàng phần trăm.
+~ans 0,19
+~sol
+Gọi $p_n$ là xác suất bóng ở tay An sau $n$ lần chuyền, $p_0=1$.
+? Bốn bạn kia có vai trò như nhau, nên chỉ cần hai trạng thái: bóng ở tay An, hoặc không. Nếu bóng không ở tay An thì người cầm bóng chuyền cho An với xác suất $\dfrac14$.
+$$ p_{n+1}=\dfrac14(1-p_n)
+Tính lần lượt: $p_1=0$, $p_2=\dfrac14$, $p_3=\dfrac14\cdot\dfrac34=\dfrac3{16}\approx0,19$.
+~chk
+k=sum(1 for s in product(range(5),repeat=3) if s[2]==0 and s[0]!=0 and s[1]!=s[0] and s[2]!=s[1]); r=F(k,4**3)
+
+@ Dừng lại ở lần gieo chẵn | 2
+Gieo liên tiếp một con xúc xắc cân đối cho đến khi được mặt 5 chấm hoặc mặt 6 chấm thì dừng.
+Tính xác suất để tổng số lần đã gieo là một số chẵn.
+~ans 0,4
+~sol
+Mỗi lần gieo, xác suất dừng là $\dfrac26=\dfrac13$, xác suất gieo tiếp là $\dfrac23$.
+Gọi $p$ là xác suất để số lần gieo, tính từ lúc này, là số chẵn.
+? Nếu lần gieo này không dừng thì từ lần sau trở đi cần gieo thêm một số lẻ lần, khả năng đó có xác suất $1-p$.
+$$ p=\dfrac23(1-p)
+Suy ra $\dfrac53p=\dfrac23$, $p=\dfrac25=0,4$.
+~chk
+r=F(2,5); assert abs(sum((2/3)**(2*k-1)/3 for k in range(1,200))-0.4)<1e-9
+
+@ Đỉnh được ghé thăm cuối cùng | 3
+Một con bọ ở đỉnh số 1 của một lục giác đều có các đỉnh đánh số từ 1 đến 6 theo vòng. Mỗi bước, nó bò sang một trong hai đỉnh kề với khả năng như nhau. Con bọ dừng lại khi đã ghé đủ cả 6 đỉnh.
+Tính xác suất để đỉnh số 4, đỉnh đối diện với điểm xuất phát, là đỉnh được ghé cuối cùng.
+~fig scale=0.9
+\foreach \i in {1,...,6}{\coordinate (P\i) at ({90-60*(\i-1)}:1.6);}\draw[thick] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;\foreach \i in {1,...,6}{\filldraw[fill=white,thick] (P\i) circle (0.3);\node at (P\i) {\i};}\filldraw[fill=cam!50,thick] (P1) circle (0.3);\node at (P1) {1};\filldraw[fill=la!40,thick] (P4) circle (0.3);\node at (P4) {4};
+~ans 0,2
+~sol
+Nhiều người đoán đỉnh xa nhất dễ là đỉnh cuối cùng nhất. Hãy tính thử.
+? Đỉnh số 4 là đỉnh cuối cùng khi cả hai đỉnh kề nó, là 3 và 5, đều được ghé trước nó. Xét lúc con bọ lần đầu tiên đến một trong hai đỉnh này.
+Giả sử lúc đó nó ở đỉnh 3. Để đỉnh 4 là cuối cùng, con bọ phải đi vòng qua $2;1;6$ đến đỉnh 5 trước khi bước sang đỉnh 4.
+Coi đường đi này như đoạn thẳng: đứng cách đỉnh 4 một bước, và cách đỉnh 5 (theo chiều kia) bốn bước. Với bước đi cân bằng, xác suất đến đầu xa trước là $\dfrac1{1+4}=\dfrac15$.
+Nếu lần đầu đến đỉnh 5 thì cũng vậy, do đối xứng. Vậy xác suất cần tìm là $0,2$.
+Lập luận này đúng với mọi đỉnh khác đỉnh xuất phát, nên cả 5 đỉnh đều có xác suất như nhau.
+~chk
+v={(0,1):F(1)}; kq=[F(0)]*6; 
+for _ in range(700):
+    w={}
+    for (x,S),p in v.items():
+        for y in ((x+1)%6,(x-1)%6):
+            T=S|1<<y
+            if T==63: kq[y]+=p/2
+            else: w[y,T]=w.get((y,T),0)+p/2
+    v={k:F(float(a)) for k,a in w.items()}
+r=F(1,5); assert abs(float(kq[3])-0.2)<1e-9
+
+@ Trò chơi với bốn đôi tất | 3
+Trong một túi có 4 đôi tất khác nhau, tức là 8 chiếc. Một người lấy ngẫu nhiên từng chiếc ra cầm trên tay, cứ có hai chiếc cùng đôi trên tay thì cất đôi đó đi ngay. Trò chơi dừng khi trên tay có ba chiếc đôi một khác đôi, hoặc khi túi hết tất.
+Tính xác suất để túi hết tất, làm tròn đến hàng phần trăm.
+~ans 0,26
+~sol
+Gọi $p_k$ là xác suất lấy hết túi khi trên tay không có chiếc nào và trong túi còn $k$ đôi. Với $k=2$, không bao giờ có ba chiếc khác đôi nên $p_2=1$.
+? Trạng thái đáng nhớ là "trên tay đang có hai chiếc khác đôi". Lúc đó chiếc tiếp theo phải cùng đôi với một trong hai chiếc này, nếu không thì trò chơi dừng.
+Với $k$ đôi, lấy chiếc đầu tiên rồi nhìn hai chiếc tiếp theo. Trong ba chiếc đầu phải có một đôi, nếu không thì trò chơi dừng. Số cách chọn ba chiếc là $\mathrm C_{2k}^3$, số cách có chứa một đôi là $k(2k-2)$.
+$$ \dfrac{k(2k-2)}{\mathrm C_{2k}^3}=\dfrac{3}{2k-1}
+Sau khi cất một đôi, trên tay còn đúng một chiếc và chiếc cùng đôi với nó vẫn nằm trong túi, y như trạng thái sau khi lấy chiếc đầu tiên của túi có $k-1$ đôi. Vậy $p_k=\dfrac{3}{2k-1}p_{k-1}$.
+Từ đó $p_3=\dfrac35$, $p_4=\dfrac37\cdot\dfrac35=\dfrac9{35}\approx0,26$.
+~chk
+@lru(None)
+def f(d,t):
+    # d: so doi con nguyen trong tui, t: so chiec dang cam
+    if t==3: return F(0)
+    n=2*d+t
+    if n==0: return F(1)
+    return (F(t,n)*f(d,t-1) if t else 0)+(F(2*d,n)*f(d-1,t+1) if d else 0)
+r=f(4,0)
+
+@ Chiếc hộp càng lấy càng nhiều bóng | 3
+Một hộp có 1 quả bóng đỏ và 1 quả bóng xanh. Mỗi lượt, lấy ngẫu nhiên một quả, xem màu rồi trả lại hộp cùng với một quả mới cùng màu đó. Sau 8 lượt, trong hộp có 10 quả.
+Tính xác suất để lúc đó hộp có đúng 5 quả đỏ, làm tròn đến hàng phần trăm.
+~ans 0,11
+~sol
+Tính vài lượt đầu. Sau 1 lượt, số quả đỏ là 1 hoặc 2 với xác suất $\dfrac12$ và $\dfrac12$.
+Sau 2 lượt, số quả đỏ bằng 1 với xác suất $\dfrac12\cdot\dfrac23=\dfrac13$, bằng 3 cũng với xác suất $\dfrac13$, nên bằng 2 với xác suất $\dfrac13$.
+? Có vẻ mọi khả năng luôn có xác suất bằng nhau. Ta chứng minh bằng quy nạp: giả sử khi hộp có $m$ quả, số quả đỏ nhận mỗi giá trị từ 1 đến $m-1$ với xác suất $\dfrac1{m-1}$.
+Khi hộp có $m+1$ quả, số quả đỏ bằng $k$ nếu trước đó có $k-1$ quả đỏ và lấy trúng đỏ, hoặc có $k$ quả đỏ và lấy trúng xanh.
+$$ \dfrac1{m-1}\cdot\dfrac{k-1}m+\dfrac1{m-1}\cdot\dfrac{m-k}m=\dfrac1m
+Vậy khẳng định đúng với mọi $m$. Khi hộp có 10 quả, số quả đỏ nhận mỗi giá trị từ 1 đến 9 với xác suất $\dfrac19\approx0,11$.
+~chk
+v={1:F(1)}
+for m in range(2,10):
+    w=Counter()
+    for k,p in v.items(): w[k+1]+=p*F(k,m); w[k]+=p*F(m-k,m)
+    v=w
+r=v[5]

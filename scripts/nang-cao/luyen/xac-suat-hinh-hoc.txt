@@ -1,0 +1,220 @@
+intro: Mỗi đại lượng ngẫu nhiên là một trục tọa độ. Vẽ miền tất cả khả năng, tô miền thuận lợi, rồi chia hai diện tích cho nhau.
+
+@ Chờ xe buýt | 1
+Ở một bến, cứ đúng 12 phút lại có một chuyến xe buýt. Một hành khách không biết giờ xe chạy, đến bến vào một thời điểm ngẫu nhiên.
+Tính xác suất để hành khách phải chờ không quá 5 phút, làm tròn đến hàng phần trăm.
+~ans 0,42
+~sol
+Thời điểm đến bến là một điểm ngẫu nhiên trên đoạn dài 12 phút giữa hai chuyến xe.
+? Chờ không quá 5 phút nghĩa là đến trong 5 phút cuối cùng của đoạn đó. Ở đây miền là đoạn thẳng nên ta chia độ dài cho độ dài.
+Xác suất bằng $\dfrac5{12}\approx0,42$.
+~chk
+r=F(5,12)
+
+@ Trúng vòng trong của bia | 1
+Một tấm bia hình tròn bán kính 10 cm có một vòng tròn đỏ cùng tâm, bán kính 3 cm. Một mũi tên cắm vào một điểm ngẫu nhiên trên tấm bia, các vị trí có khả năng như nhau.
+Tính xác suất để mũi tên cắm vào vòng đỏ.
+~fig scale=0.16
+\filldraw[fill=nen,thick] (0,0) circle (10);\filldraw[fill=do!45,thick] (0,0) circle (3);\draw[thick] (0,0)--(3,0);\draw[thick] (0,0)--(-7.07,7.07);\node[below] at (1.7,-0.1) {\footnotesize 3};\node[above right] at (-5.3,4.6) {\footnotesize 10};\fill (0,0) circle (0.3);
+~ans 0,09
+~sol
+Miền tất cả khả năng là hình tròn bán kính 10 cm, miền thuận lợi là hình tròn bán kính 3 cm.
+? Xác suất tỉ lệ với diện tích, không tỉ lệ với bán kính. Bán kính bằng $0,3$ lần thì diện tích chỉ bằng $0,3^2$ lần.
+Xác suất bằng $\dfrac{\pi\cdot3^2}{\pi\cdot10^2}=0,09$.
+~chk
+r=F(9,100)
+
+@ Chọn số làm bất phương trình đúng | 1
+Máy tính chọn ngẫu nhiên một số thực $x$ trên đoạn $[0;10]$, mọi vị trí trên đoạn có khả năng như nhau.
+Tính xác suất để số $x$ được chọn thỏa mãn $x^2-7x+10<0$.
+~ans 0,3
+~sol
+Tam thức $x^2-7x+10$ có hai nghiệm 2 và 5, hệ số của $x^2$ dương, nên bất phương trình đúng khi $2<x<5$.
+? Miền thuận lợi là một khoảng dài 3 nằm trọn trong đoạn dài 10. Lấy hay bỏ hai đầu mút không làm thay đổi độ dài.
+Xác suất bằng $\dfrac{3}{10}=0,3$.
+~chk
+k=sum(1 for i in range(100000) if (lambda x:x*x-7*x+10<0)((i+.5)/10000)); r=F(3,10); assert abs(k/1e5-.3)<1e-3
+
+@ Gần một góc phòng | 1
+Một căn phòng có nền là hình vuông cạnh 3 m. Một viên bi lăn trong phòng rồi dừng lại ở một vị trí ngẫu nhiên trên nền, các vị trí có khả năng như nhau. Bỏ qua kích thước viên bi.
+Tính xác suất để viên bi dừng cách một trong bốn góc phòng không quá 1 m, làm tròn đến hàng phần trăm.
+~fig scale=1
+\filldraw[fill=nen,thick] (0,0) rectangle (3,3);\begin{scope}\clip (0,0) rectangle (3,3);\foreach \x in {0,3}{\foreach \y in {0,3}{\filldraw[fill=cam!50,thick] (\x,\y) circle (1);}}\end{scope}\draw[thick] (0,0) rectangle (3,3);\node[below] at (0.5,0) {1 m};\node[left] at (0,1.5) {3 m};
+~ans 0,35
+~sol
+Nền phòng có diện tích $9$ m².
+? Ở mỗi góc, miền thuận lợi là một phần tư hình tròn bán kính 1 m. Bốn phần này không chồng lên nhau vì cạnh phòng dài hơn 2 m, ghép lại đúng bằng một hình tròn.
+Xác suất bằng $\dfrac{\pi\cdot1^2}{9}=\dfrac\pi9\approx0,35$.
+~chk
+r=math.pi/9
+
+@ Hai người hẹn nhau, mỗi người chờ một kiểu | 2
+An và Bình hẹn gặp nhau ở thư viện trong khoảng từ 8 giờ đến 9 giờ. Mỗi người đến vào một thời điểm ngẫu nhiên trong khoảng đó, độc lập với nhau. An đến trước thì chờ Bình 10 phút rồi về, Bình đến trước thì chờ An 20 phút rồi về.
+Tính xác suất để hai người gặp nhau, làm tròn đến hàng phần trăm.
+~sfig scale=0.07
+\fill[la!35] (0,0)--(20,0)--(60,40)--(60,60)--(50,60)--(0,10)--cycle;\draw[thick] (0,0) rectangle (60,60);\draw[thick] (20,0)--(60,40) (0,10)--(50,60);\draw[dashed,gray] (0,0)--(60,60);\node[below] at (0,0) {0};\node[below] at (20,0) {20};\node[below] at (60,0) {60};\node[left] at (0,10) {10};\node[left] at (0,60) {60};\node[below] at (40,-1) {An};\node[left] at (-1,35) {Bình};
+~ans 0,43
+~sol
+Gọi $x$, $y$ là số phút sau 8 giờ mà An, Bình đến. Điểm $(x;y)$ nằm ngẫu nhiên trong hình vuông cạnh 60.
+? An đến trước thì cần $y-x\le10$. Bình đến trước thì cần $x-y\le20$. Hai phía của đường chéo có độ rộng khác nhau.
+Tính phần không gặp dễ hơn: hai tam giác vuông cân ở hai góc, cạnh $60-10=50$ và $60-20=40$.
+$$ P=1-\dfrac{\frac12\cdot50^2+\frac12\cdot40^2}{60^2}=1-\dfrac{2050}{3600}\approx0,43
+Vậy xác suất gặp nhau khoảng $0,43$.
+~chk
+r=1-F(2050,3600); n=600; k=sum(1 for i in range(n) for j in range(n) if -20<=((j-i)/n*60)<=10); assert abs(k/n/n-float(r))<5e-3
+
+@ Nằm ngoài đường tròn | 2
+Chọn ngẫu nhiên một số thực $x$ trên đoạn $[0;2]$ và một số thực $y$ trên đoạn $[0;1]$, hai lần chọn độc lập, mọi vị trí có khả năng như nhau.
+Tính xác suất để $x^2+y^2>1$, làm tròn đến hàng phần trăm.
+~sfig scale=1.7
+\filldraw[fill=la!30,thick] (0,0) rectangle (2,1);\filldraw[fill=white,thick] (0,0)--(1,0) arc (0:90:1)--cycle;\draw[->] (-0.2,0)--(2.4,0) node[right] {$x$};\draw[->] (0,-0.2)--(0,1.3) node[above] {$y$};\node[below] at (1,0) {1};\node[below] at (2,0) {2};\node[left] at (0,1) {1};
+~ans 0,61
+~sol
+Điểm $(x;y)$ nằm ngẫu nhiên trong hình chữ nhật có diện tích $2\cdot1=2$.
+? Điều kiện $x^2+y^2\le1$ nghĩa là điểm cách gốc tọa độ không quá 1. Trong hình chữ nhật, đó là một phần tư hình tròn bán kính 1.
+Phần không thuận lợi có diện tích $\dfrac\pi4$.
+Xác suất bằng $1-\dfrac{\pi/4}{2}=1-\dfrac\pi8\approx0,61$.
+~chk
+r=1-math.pi/8
+
+@ Hai số cách nhau xa | 2
+Hai máy tính, mỗi máy chọn ngẫu nhiên một số thực trên đoạn $[0;1]$, độc lập với nhau, mọi vị trí có khả năng như nhau.
+Tính xác suất để hai số được chọn hơn kém nhau nhiều hơn $0,4$.
+~sfig scale=3
+\fill[la!35] (0.4,0)--(1,0)--(1,0.6)--cycle (0,0.4)--(0,1)--(0.6,1)--cycle;\draw[thick] (0,0) rectangle (1,1);\draw[thick] (0.4,0)--(1,0.6) (0,0.4)--(0.6,1);\node[below] at (0.4,0) {$0,4$};\node[left] at (0,0.4) {$0,4$};\node[below] at (1,0) {1};\node[left] at (0,1) {1};
+~ans 0,36
+~sol
+Gọi hai số là $x$ và $y$. Điểm $(x;y)$ nằm ngẫu nhiên trong hình vuông cạnh 1.
+Điều kiện $|x-y|>0,4$ cho hai miền: $x-y>0,4$ và $y-x>0,4$.
+? Mỗi miền là một tam giác vuông cân có cạnh góc vuông $1-0,4=0,6$. Hai tam giác ghép lại thành một hình vuông cạnh $0,6$.
+Xác suất bằng $0,6^2=0,36$.
+~chk
+r=F(36,100)
+
+@ Đồng xu rơi gọn trong viên gạch | 2
+Nền nhà lát các viên gạch hình vuông cạnh 6 cm. Một đồng xu bán kính 1 cm rơi xuống nền và nằm phẳng ở một vị trí ngẫu nhiên.
+Tính xác suất để đồng xu nằm gọn trong một viên gạch, không chạm vào đường kẻ nào giữa các viên gạch, làm tròn đến hàng phần trăm.
+~fig scale=0.38
+\draw[thick] (0,0) grid[step=6] (12,6);\draw[thick] (0,0) rectangle (12,6);\filldraw[fill=vang,thick] (2.2,3.9) circle (1);\fill (2.2,3.9) circle (0.12);\filldraw[fill=vang,thick] (6.5,2) circle (1);\fill (6.5,2) circle (0.12);
+~ans 0,44
+~sol
+Vị trí của đồng xu được quyết định bởi tâm của nó. Xét viên gạch chứa tâm.
+? Đồng xu không chạm đường kẻ khi tâm cách cả bốn cạnh của viên gạch hơn 1 cm. Các điểm như vậy lập thành một hình vuông nhỏ nằm giữa viên gạch, có cạnh $6-2\cdot1=4$ cm.
+Xác suất bằng $\dfrac{4^2}{6^2}=\dfrac49\approx0,44$.
+~chk
+r=F(16,36)
+
+@ Tổng chi phí không vượt ngân sách | 2
+Một cửa hàng nhận hai khoản chi ngẫu nhiên trong ngày, độc lập với nhau. Khoản thứ nhất là $x$ nghìn đồng với $x$ nằm ngẫu nhiên trên đoạn $[0;100]$, khoản thứ hai là $2y$ nghìn đồng với $y$ nằm ngẫu nhiên trên đoạn $[0;50]$.
+Tính xác suất để tổng hai khoản chi không quá 80 nghìn đồng.
+~sfig scale=0.045
+\fill[la!35] (0,0)--(80,0)--(0,40)--cycle;\draw[thick] (0,0) rectangle (100,50);\draw[thick] (80,0)--(0,40);\draw[->] (-5,0)--(114,0) node[right] {$x$};\draw[->] (0,-5)--(0,62) node[above] {$y$};\node[below] at (80,0) {80};\node[below] at (100,0) {100};\node[left] at (0,40) {40};\node[left] at (0,50) {50};
+~ans 0,32
+~sol
+Điểm $(x;y)$ nằm ngẫu nhiên trong hình chữ nhật có diện tích $100\cdot50=5000$.
+? Điều kiện $x+2y\le80$ là một bất phương trình bậc nhất hai ẩn. Miền nghiệm trong hình chữ nhật là tam giác vuông ở góc dưới bên trái.
+Đường thẳng $x+2y=80$ cắt hai trục tại $(80;0)$ và $(0;40)$, cả hai điểm đều thuộc hình chữ nhật. Tam giác có diện tích $\dfrac12\cdot80\cdot40=1600$.
+Xác suất bằng $\dfrac{1600}{5000}=0,32$.
+~chk
+r=F(1600,5000)
+
+@ Cách xa mọi cạnh của tam giác đều | 2
+Một khu vườn hình tam giác đều có đường tròn nội tiếp bán kính $r$. Một hạt giống rơi xuống một vị trí ngẫu nhiên trong vườn, các vị trí có khả năng như nhau.
+Tính xác suất để hạt giống cách mỗi cạnh của khu vườn nhiều hơn $\dfrac r2$.
+~sfig scale=1
+\filldraw[fill=nen,thick] (90:2)--(210:2)--(330:2)--cycle;\filldraw[fill=la!40,thick] (90:1)--(210:1)--(330:1)--cycle;\draw[dashed] (0,0) circle (1);\fill (0,0) circle (0.05);\draw[thick] (0,0)--(0,-1);\node[right] at (0,-0.72) {\footnotesize$\frac r2$};
+~ans 0,25
+~sol
+? Các điểm cách cả ba cạnh nhiều hơn $\dfrac r2$ lập thành một tam giác đều nhỏ có cùng tâm, ba cạnh song song với ba cạnh khu vườn.
+Khoảng cách từ tâm đến cạnh khu vườn là $r$, đến cạnh tam giác nhỏ là $r-\dfrac r2=\dfrac r2$. Vậy tam giác nhỏ đồng dạng với khu vườn theo tỉ số $\dfrac12$.
+Xác suất bằng tỉ số diện tích, tức là $\left(\dfrac12\right)^2=0,25$.
+~chk
+r=F(1,4); h=3.0; n=900; a=b=0
+for i in range(n):
+    for j in range(n-i):
+        u=(i+1/3)/n; v=(j+1/3)/n; w=1-u-v
+        if w>0:
+            b+=1; a+=min(u,v,w)*h>.5
+assert abs(a/b-.25)<5e-3
+
+@ Gần tâm hơn cả bốn đỉnh | 2
+Một mảnh đất hình vuông có cột cờ ở chính giữa và bốn cây ở bốn đỉnh. Một con chim đậu xuống một vị trí ngẫu nhiên trên mảnh đất, các vị trí có khả năng như nhau.
+Tính xác suất để con chim ở gần cột cờ hơn cả bốn cây.
+~sfig scale=1.3
+\filldraw[fill=nen,thick] (0,0) rectangle (2,2);\filldraw[fill=la!35,thick] (1,0)--(2,1)--(1,2)--(0,1)--cycle;\draw[dashed] (0,0)--(2,2) (0,2)--(2,0);\fill (1,1) circle (0.05);\foreach \x in {0,2}{\foreach \y in {0,2}{\fill[xanh] (\x,\y) circle (0.07);}}
+~ans 0,5
+~sol
+? Gần tâm $O$ hơn đỉnh $A$ nghĩa là nằm cùng phía với $O$ so với đường trung trực của đoạn $OA$.
+Mỗi đường trung trực đi qua trung điểm của hai cạnh kề đỉnh đó, và cắt đi một tam giác vuông cân ở góc.
+Bốn tam giác ở bốn góc, mỗi tam giác có diện tích bằng $\dfrac18$ hình vuông, nên phần còn lại chiếm $1-4\cdot\dfrac18=\dfrac12$.
+Xác suất bằng $0,5$.
+~chk
+n=400; k=0
+for i in range(n):
+    for j in range(n):
+        x=(i+.5)/n; y=(j+.5)/n; k+=(x-.5)**2+(y-.5)**2<min((x-a)**2+(y-b)**2 for a in(0,1) for b in(0,1))
+r=F(1,2); assert abs(k/n/n-.5)<5e-3
+
+@ Hai con tàu và một cầu cảng | 2
+Hai con tàu sẽ đến cùng một cầu cảng vào hai thời điểm ngẫu nhiên trong một ngày 24 giờ, độc lập với nhau. Cầu cảng chỉ nhận được một tàu mỗi lúc. Tàu thứ nhất bốc hàng mất 1 giờ, tàu thứ hai bốc hàng mất 2 giờ, tính từ lúc đến.
+Tính xác suất để không tàu nào phải chờ tàu kia, làm tròn đến hàng phần trăm.
+~ans 0,88
+~sol
+Gọi $x$, $y$ là thời điểm đến của tàu thứ nhất và tàu thứ hai, tính bằng giờ. Điểm $(x;y)$ nằm ngẫu nhiên trong hình vuông cạnh 24.
+? Tàu thứ nhất đến trước thì tàu thứ hai không phải chờ khi $y-x\ge1$. Tàu thứ hai đến trước thì cần $x-y\ge2$. Chú ý đừng đổi chỗ hai số 1 và 2.
+Hai miền đó là hai tam giác vuông cân có cạnh $24-1=23$ và $24-2=22$.
+$$ P=\dfrac{\frac12\cdot23^2+\frac12\cdot22^2}{24^2}=\dfrac{1013}{1152}\approx0,88
+Vậy xác suất cần tìm khoảng $0,88$.
+~chk
+r=F(23**2+22**2,2*24**2)
+
+@ Tam giác có chứa tâm đường tròn không? | 3
+Chọn ngẫu nhiên ba điểm $A$, $B$, $C$ trên một đường tròn tâm $O$, độc lập với nhau, mọi vị trí trên đường tròn có khả năng như nhau.
+Tính xác suất để tâm $O$ nằm bên trong tam giác $ABC$.
+~fig scale=1
+\draw[thick] (0,0) circle (1.6);\filldraw[fill=la!25,thick] (100:1.6)--(215:1.6)--(340:1.6)--cycle;\fill (0,0) circle (0.06) node[below right] {$O$};\node[above] at (100:1.6) {$A$};\node[below left] at (215:1.6) {$B$};\node[right] at (340:1.6) {$C$};
+~sfig scale=2.6
+\fill[la!35] (0.5,0)--(0.5,0.5)--(0,0.5)--cycle;\draw[thick] (0,0)--(1,0)--(0,1)--cycle;\draw[thick] (0.5,0)--(0.5,0.5)--(0,0.5)--cycle;\node[below] at (0.5,0) {$\frac12$};\node[left] at (0,0.5) {$\frac12$};\node[below] at (1,0) {1};\node[left] at (0,1) {1};\node[below] at (0.25,-0.12) {$u$};\node[left] at (-0.12,0.25) {$v$};
+~ans 0,25
+~sol
+Ba điểm chia đường tròn thành ba cung. Coi cả đường tròn dài 1, gọi độ dài ba cung là $u$, $v$ và $1-u-v$.
+? Tâm $O$ nằm trong tam giác khi tam giác nhọn, tức là cả ba cung đều ngắn hơn nửa đường tròn.
+Cố định điểm $A$ và cắt đường tròn tại đó thì hai điểm còn lại là hai điểm ngẫu nhiên trên đoạn dài 1, chia đoạn thành ba phần $u$, $v$, $1-u-v$. Điểm $(u;v)$ nằm ngẫu nhiên trong tam giác vuông $u>0$, $v>0$, $u+v<1$.
+Điều kiện là $u<\dfrac12$, $v<\dfrac12$ và $u+v>\dfrac12$. Ba đường này nối trung điểm các cạnh, miền thuận lợi là tam giác ở giữa.
+Tam giác ở giữa chiếm một phần tư diện tích, nên xác suất bằng $0,25$.
+~chk
+random.seed(5); n=300000; k=0
+for _ in range(n):
+    a,b=sorted((random.random(),random.random())); k+=max(a,b-a,1-b)<.5
+r=F(1,4); assert abs(k/n-.25)<5e-3
+
+@ Ba số có tổng không quá 1 | 3
+Chọn ngẫu nhiên ba số thực $x$, $y$, $z$ trên đoạn $[0;1]$, độc lập với nhau, mọi vị trí có khả năng như nhau.
+Tính xác suất để $x+y+z\le1$, làm tròn đến hàng phần trăm.
+~fig scale=1.9
+\coordinate (O) at (0,0);\coordinate (X) at (-0.55,-0.45);\coordinate (Y) at (1,0);\coordinate (Z) at (0,1);\coordinate (XY) at (0.45,-0.45);\coordinate (XZ) at (-0.55,0.55);\coordinate (YZ) at (1,1);\coordinate (XYZ) at (0.45,0.55);\draw[dashed] (O)--(X) (O)--(Y) (O)--(Z);\fill[la!45,fill opacity=0.7] (X)--(Y)--(Z)--cycle;\draw[thick] (X)--(XY)--(Y)--(YZ)--(Z)--(XZ)--cycle (XYZ)--(XY) (XYZ)--(YZ) (XYZ)--(XZ);\draw[thick,la] (X)--(Y)--(Z)--cycle;\node[left] at (X) {$x$};\node[right] at (Y) {$y$};\node[above] at (Z) {$z$};
+~ans 0,17
+~sol
+? Ba số ngẫu nhiên thì cần ba trục tọa độ, nên phải dùng thể tích thay cho diện tích.
+Điểm $(x;y;z)$ nằm ngẫu nhiên trong hình lập phương cạnh 1, có thể tích bằng 1.
+Miền $x+y+z\le1$ với $x,\ y,\ z\ge0$ là khối chóp có đỉnh ở gốc tọa độ và ba đỉnh còn lại ở vị trí 1 trên ba trục. Khối chóp này có đáy là tam giác vuông diện tích $\dfrac12$, chiều cao 1.
+Thể tích bằng $\dfrac13\cdot\dfrac12\cdot1=\dfrac16$, nên xác suất bằng $\dfrac16\approx0,17$.
+~chk
+r=F(1,6); n=90; k=sum(1 for i in range(n) for j in range(n) for l in range(n) if i+j+l+1.5<=n); assert abs(k/n**3-1/6)<1e-2
+
+@ Đoạn dài nhất chiếm hơn hai phần ba | 3
+Một sợi dây dài 1 m bị cắt tại hai điểm ngẫu nhiên, độc lập với nhau, thành ba đoạn.
+Tính xác suất để đoạn dài nhất dài hơn $\dfrac23$ m, làm tròn đến hàng phần trăm.
+~sfig scale=3
+\fill[la!35] (0.6667,0)--(1,0)--(0.6667,0.3333)--cycle (0,0.6667)--(0,1)--(0.3333,0.6667)--cycle (0,0)--(0.3333,0)--(0,0.3333)--cycle;\draw[thick] (0,0)--(1,0)--(0,1)--cycle;\draw[thick] (0.6667,0)--(0.6667,0.3333) (0,0.6667)--(0.3333,0.6667) (0.3333,0)--(0,0.3333);\node[below] at (0.3333,0) {$\frac13$};\node[below] at (0.6667,0) {$\frac23$};\node[below] at (1,0) {1};\node[left] at (0,0.3333) {$\frac13$};\node[left] at (0,0.6667) {$\frac23$};\node[left] at (0,1) {1};
+~ans 0,33
+~sol
+Gọi độ dài ba đoạn là $u$, $v$ và $1-u-v$. Điểm $(u;v)$ nằm ngẫu nhiên trong tam giác vuông $u>0$, $v>0$, $u+v<1$, có diện tích $\dfrac12$.
+? Hai đoạn không thể cùng dài hơn $\dfrac23$ m, nên ba trường hợp "đoạn thứ nhất", "đoạn thứ hai", "đoạn thứ ba dài hơn $\dfrac23$" không chồng lên nhau.
+Miền $u>\dfrac23$ là một tam giác vuông cân cạnh $\dfrac13$. Miền $v>\dfrac23$ và miền $u+v<\dfrac13$ cũng vậy.
+Mỗi miền có diện tích $\dfrac12\cdot\left(\dfrac13\right)^2=\dfrac1{18}$, chiếm $\dfrac19$ của tam giác lớn. Xác suất bằng $3\cdot\dfrac19=\dfrac13\approx0,33$.
+~chk
+random.seed(7); n=300000; k=0
+for _ in range(n):
+    a,b=sorted((random.random(),random.random())); k+=max(a,b-a,1-b)>2/3
+r=F(1,3); assert abs(k/n-1/3)<5e-3

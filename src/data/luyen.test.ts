@@ -9,7 +9,7 @@ import SIZE from '../exams/tikz-size.json';
 const dec = (t: string) => t.replace(/(\d),(?=\d)/g, '$1{,}');
 const bo = new Map<string, Bo>();
 /** Mười một dạng lấy từ đề HSG các nước và môn Tin, mới có bài mẫu, chưa soạn bộ luyện. Soạn xong dạng nào thì bỏ khỏi đây. */
-const CHUA = ['duong-di', 'bu-tru', 'dem-hai-cach', 'hoan-vi', 'tro-choi', 'lat-gach', 'quy-trinh', 'truy-hoi-dem', 'trang-thai', 'xac-suat-hinh-hoc', 'ki-vong'];
+const CHUA: string[] = [];
 const CO = ADV.filter(a => coBo(a.slug));
 for (const a of CO) bo.set(a.slug, await loadBo(a.slug));
 const moi = (f: (c: Cau, at: string, slug: string) => void) => bo.forEach((b, s) => b.qs.forEach((c, i) => f(c, `${s} câu ${i + 1}`, s)));

@@ -1,0 +1,12 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=1.9]
+\coordinate (O) at (0,0);\coordinate (X) at (-0.55,-0.45);\coordinate (Y) at (1,0);\coordinate (Z) at (0,1);\coordinate (XY) at (0.45,-0.45);\coordinate (XZ) at (-0.55,0.55);\coordinate (YZ) at (1,1);\coordinate (XYZ) at (0.45,0.55);\draw[dashed] (O)--(X) (O)--(Y) (O)--(Z);\fill[la!45,fill opacity=0.7] (X)--(Y)--(Z)--cycle;\draw[thick] (X)--(XY)--(Y)--(YZ)--(Z)--(XZ)--cycle (XYZ)--(XY) (XYZ)--(YZ) (XYZ)--(XZ);\draw[thick,la] (X)--(Y)--(Z)--cycle;\node[left] at (X) {$x$};\node[right] at (Y) {$y$};\node[above] at (Z) {$z$};
+\end{tikzpicture}

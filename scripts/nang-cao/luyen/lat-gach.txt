@@ -1,0 +1,288 @@
+intro: Câu hỏi "lát được hay không" cần hai nửa lời giải: tô màu hoặc đếm để chỉ ra giới hạn, rồi đưa ra một cách lát đạt giới hạn đó. Em nhớ làm đủ cả hai.
+
+@ Gạch vuông lớn nhất | 1
+Một phòng khách hình chữ nhật dài 24 dm, rộng 15 dm được lát kín bằng các viên gạch hình vuông bằng nhau, cạnh là một số nguyên đề-xi-mét, không phải cắt viên nào. Chủ nhà muốn dùng loại gạch to nhất có thể.
+Hỏi cần bao nhiêu viên gạch?
+~ans 40 | viên
+~sol
+Lát kín mà không cắt gạch thì cạnh viên gạch phải là ước của cả 24 và 15.
+? Muốn gạch to nhất thì lấy ước chung lớn nhất. Cách tìm nhanh là chia lấy dư nhiều lần: $24=15+9$, $15=9+6$, $9=6+3$, $6=2\cdot3$.
+Ước chung lớn nhất là 3 nên viên gạch có cạnh 3 dm.
+Số viên gạch là $\dfrac{24}{3}\cdot\dfrac{15}{3}=8\cdot5=40$.
+~chk
+r=min((24//a)*(15//a) for a in range(1,16) if 24%a==0 and 15%a==0)
+
+@ Đặt thật nhiều quân domino | 1
+Trên một bảng $9\times9$ ô vuông, người ta đặt các quân domino, mỗi quân phủ đúng hai ô có chung cạnh, không quân nào chồng lên quân nào.
+Hỏi đặt được nhiều nhất bao nhiêu quân domino?
+~ans 40 | quân
+~sol
+Bảng có 81 ô, mỗi quân phủ 2 ô. Vì $81=2\cdot40+1$ nên đặt được nhiều nhất 40 quân.
+? Giới hạn 40 chỉ có ý nghĩa khi đạt được, nên phải chỉ ra cách đặt.
+Ở mỗi hàng, đặt 4 quân nằm ngang phủ 8 ô đầu: $9\cdot4=36$ quân. Cột cuối cùng còn 9 ô, đặt 4 quân dọc phủ 8 ô.
+Tổng cộng $36+4=40$ quân.
+~chk
+import networkx as nx
+G=nx.grid_2d_graph(9,9); r=len(nx.max_weight_matching(G,maxcardinality=True))
+
+@ Trải chiếu vuông trên sàn | 1
+Sàn một phòng tập được kẻ thành $9\times9$ ô vuông. Người ta trải những chiếc chiếu hình vuông, mỗi chiếc phủ vừa đúng một khối $2\times2$ ô, không chiếc nào chồng lên chiếc nào và không thò ra ngoài sàn.
+Hỏi trải được nhiều nhất bao nhiêu chiếc chiếu?
+~sfig scale=0.48
+\foreach \x in {2,4,6,8}{\foreach \y in {2,4,6,8}{\too{\x}{\y}{cam!55}}}\draw[thin] (0,0) grid (9,9);\draw[very thick] (0,0) rectangle (9,9);\draw[very thick,xanh] (2,3) rectangle (4,5) (5,5) rectangle (7,7) (0,0) rectangle (2,2);
+~ans 16 | chiếc
+~sol
+Chia diện tích thì được $81:4>20$, nhưng con số 20 không đạt được. Cần một giới hạn chặt hơn.
+? Tô màu những ô nằm ở hàng chẵn và cột chẵn. Khối $2\times2$ nào cũng gồm hai hàng liền nhau và hai cột liền nhau, nên luôn chứa đúng một ô được tô.
+Có 4 hàng chẵn và 4 cột chẵn, tức là 16 ô được tô. Mỗi chiếc chiếu cần một ô tô riêng, nên trải được nhiều nhất 16 chiếc.
+Trải được 16 chiếc: xếp kín phần sàn $8\times8$ ở một góc.
+~chk
+S={(i,j) for i in (2,4,6,8) for j in (2,4,6,8)}
+assert all(sum((i+a,j+b) in S for a in(0,1) for b in(0,1))==1 for i in range(1,9) for j in range(1,9)); r=len(S); assert r==(8//2)**2
+
+@ Lát lối vào hai hàng | 1
+Lối vào một ngôi nhà có dạng hình chữ nhật $2\times6$ ô vuông. Người thợ lát kín lối vào bằng các viên gạch $1\times2$, đặt ngang hoặc dọc.
+Hỏi có bao nhiêu cách lát?
+~fig scale=0.8
+\foreach \x/\y/\w/\h in {0/0/1/2,1/1/2/1,1/0/2/1,3/0/1/2,4/0/1/2,5/0/1/2}{\filldraw[fill=vang,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}
+~ans 13 | cách
+~sol
+Gọi $a_n$ là số cách lát hình chữ nhật $2\times n$. Nhìn vào cột cuối cùng.
+Nếu cột cuối là một viên đặt dọc thì phần còn lại có $a_{n-1}$ cách.
+? Nếu cột cuối không có viên dọc thì hai ô của nó thuộc hai viên đặt ngang chồng lên nhau, phủ kín hai cột cuối.
+Khi đó phần còn lại có $a_{n-2}$ cách. Vậy $a_n=a_{n-1}+a_{n-2}$ với $a_1=1$, $a_2=2$.
+Tính tiếp: $3;5;8;13$. Vậy $a_6=13$.
+~chk
+@lru(None)
+def f(n): return 1 if n==0 else 0 if n<0 else f(n-1)+f(n-2)
+import networkx as nx
+def dem(n):
+    def go(u):
+        k=next((c for c in product(range(n),range(2)) if c not in u),None)
+        if k is None: return 1
+        x,y=k; return sum(go(u|{k,q}) for q in((x+1,y),(x,y+1)) if q[0]<n and q[1]<2 and q not in u)
+    return go(frozenset())
+r=dem(6); assert r==f(6)
+
+@ Đánh dấu ô để chặn mọi thanh dài ba | 2
+Trên một khu đất $6\times6$ ô vuông, người ta muốn cắm cờ vào một số ô sao cho bất kì ba ô liên tiếp nào nằm trên cùng một hàng hoặc cùng một cột cũng có ít nhất một ô cắm cờ.
+Hỏi cần cắm ít nhất bao nhiêu lá cờ?
+~sfig scale=0.62
+\foreach \x/\y in {1/2,1/5,2/1,2/4,3/3,3/6,4/2,4/5,5/1,5/4,6/3,6/6}{\too{\x}{\y}{cam!45}}\luoi{6}{6}
+~ans 12 | lá cờ
+~sol
+Chia khu đất thành 12 thanh $1\times3$ không chồng lên nhau (mỗi hàng hai thanh). Mỗi thanh cần ít nhất một lá cờ nên cần ít nhất 12 lá.
+? Để 12 lá là đủ, mỗi thanh ba ô bất kì phải có đúng một cờ. Cách tô ba màu theo đường chéo có đúng tính chất đó.
+Đánh số hàng và cột từ 1 đến 6, cắm cờ vào các ô có tổng số hàng và số cột chia hết cho 3. Ba ô liên tiếp có ba số dư khác nhau nên luôn có đúng một ô được cắm cờ.
+Số ô được cắm là $36:3=12$. Vậy cần ít nhất 12 lá cờ.
+~chk
+S={(i,j) for i in range(1,7) for j in range(1,7) if (i+j)%3==0}
+T=[[(i,j+k) for k in range(3)] for i in range(1,7) for j in range(1,5)]+[[(j+k,i) for k in range(3)] for i in range(1,7) for j in range(1,5)]
+assert all(any(c in S for c in t) for t in T); r=len(S); assert r==36//3
+
+@ Gạch hình chữ T | 2
+Một mặt bàn $6\times6$ ô vuông được ghép bằng các miếng gỗ hình chữ T, mỗi miếng gồm 4 ô như hình vẽ, được phép xoay, không chồng lên nhau và không thò ra ngoài.
+Hỏi đặt được nhiều nhất bao nhiêu miếng?
+~fig scale=0.7
+\foreach \x/\y in {0/1,1/1,2/1,1/0}{\filldraw[fill=vang,thick] (\x,\y) rectangle (\x+1,\y+1);}
+~sfig scale=0.62
+\foreach \c/\L in {xanh!30/{0/0,1/0,2/0,1/1},cam!40/{3/0,4/0,5/0,4/1},la!30/{0/1,0/2,1/2,0/3},vang/{2/1,2/2,3/2,2/3},do!25/{5/1,4/2,5/2,5/3},nen/{1/3,0/4,1/4,1/5},xam/{3/3,2/4,3/4,3/5},cam!18/{4/3,4/4,5/4,4/5}}{\foreach \x/\y in \L{\fill[\c] (\x,5-\y) rectangle (\x+1,6-\y);}}
+\draw[gray!60] (0,0) grid (6,6);\draw[very thick] (0,0) rectangle (6,6);
+\draw[thick] (0,5)--(1,5)--(1,4)--(2,4)--(2,5)--(4,5)--(4,4)--(5,4)--(5,5)--(6,5) (3,6)--(3,4)--(4,4) (2,5)--(3,5) (1,4)--(1,3)--(2,3)--(2,2) (1,4)--(1,3) (2,4)--(2,3) (3,4)--(3,3)--(4,3) (4,4)--(4,3)--(4,2) (5,4)--(5,3) (1,3)--(1,2)--(0,2) (1,2)--(1,1)--(0,1) (1,1)--(1,0) (2,2)--(2,0) (2,2)--(3,2)--(3,3) (3,2)--(3,1)--(2,1) (3,1)--(3,0) (4,2)--(4,0) (4,2)--(5,2)--(5,3) (5,2)--(6,2) (5,2)--(5,1)--(6,1) (5,1)--(5,0);
+~ans 8 | miếng
+~sol
+Diện tích cho phép nhiều nhất $36:4=9$ miếng. Ta kiểm tra xem 9 miếng có được không.
+? Tô bàn cờ: mỗi miếng chữ T phủ 3 ô của màu này và 1 ô của màu kia, luôn là số lẻ ô đen.
+Nếu đặt 9 miếng thì số ô đen bị phủ là tổng của 9 số lẻ, tức là một số lẻ. Nhưng 9 miếng phủ kín bảng, mà bảng có 18 ô đen, là số chẵn. Mâu thuẫn.
+Vậy không đặt được 9 miếng. Hình vẽ ở lời giải cho một cách đặt 8 miếng.
+Đặt được nhiều nhất 8 miếng.
+~chk
+K=[[(0,0),(1,0),(2,0),(1,1)],[(3,0),(4,0),(5,0),(4,1)],[(0,1),(0,2),(1,2),(0,3)],[(2,1),(2,2),(3,2),(2,3)],[(5,1),(4,2),(5,2),(5,3)],[(1,3),(0,4),(1,4),(1,5)],[(3,3),(2,4),(3,4),(3,5)],[(4,3),(4,4),(5,4),(4,5)]]
+A=[c for k in K for c in k]; assert len(set(A))==32 and all(0<=x<6 and 0<=y<6 for x,y in A)
+def laT(k):
+    g=Counter(sum(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for b in k) for a in k); return g=={3:1,1:3}
+assert all(laT(k) for k in K); assert all(sum((x+y)%2 for x,y in k)%2==1 for k in K); r=len(K)
+
+@ Thanh dài bốn trên sàn mười nhân mười | 2
+Một sàn nhảy $10\times10$ ô vuông được đặt các tấm thảm kích thước $1\times4$ ô, nằm ngang hoặc dọc, không chồng lên nhau và không thò ra ngoài. Biết rằng không thể lát kín sàn bằng 25 tấm thảm.
+Hỏi đặt được nhiều nhất bao nhiêu tấm thảm?
+~sfig scale=0.45
+\fill[xanh!25] (0,0) rectangle (4,6);\fill[cam!35] (4,0) rectangle (10,4);\fill[la!25] (6,4) rectangle (10,10);\fill[vang] (0,6) rectangle (6,10);\fill[xam] (4,4) rectangle (6,6);
+\draw[gray!60] (0,0) grid (10,10);\foreach \y in {0,...,6}{\draw[thick] (0,\y)--(4,\y);}\foreach \x in {4,...,10}{\draw[thick] (\x,0)--(\x,4);}\foreach \y in {4,...,10}{\draw[thick] (6,\y)--(10,\y);}\foreach \x in {0,...,6}{\draw[thick] (\x,6)--(\x,10);}\draw[very thick] (0,0) rectangle (10,10);\draw[thick] (4,0)--(4,6) (6,4)--(6,10);
+~ans 24 | tấm
+~sol
+Diện tích cho phép nhiều nhất 25 tấm, nhưng 25 tấm là lát kín, điều này không làm được. Vậy nhiều nhất là 24 tấm.
+? Để đặt được 24 tấm thì chỉ bỏ trống 4 ô. Hãy thử để trống một hình vuông $2\times2$ ở chính giữa.
+Phần còn lại chia được thành bốn hình chữ nhật $4\times6$ xếp vòng quanh hình vuông đó.
+Mỗi hình chữ nhật $4\times6$ lát kín bằng 6 tấm $1\times4$. Tổng cộng $4\cdot6=24$ tấm.
+~chk
+T=[[(x,y) for x in range(4)] for y in range(6)]+[[(x,y) for y in range(4)] for x in range(4,10)]+[[(x,y) for x in range(6,10)] for y in range(4,10)]+[[(x,y) for y in range(6,10)] for x in range(6)]
+A=[c for t in T for c in t]; assert len(A)==len(set(A))==96; r=len(T)
+m=lambda i,j:(i//2+j//2)%2; assert sum(m(i,j)==0 for i in range(10) for j in range(10))!=50
+
+@ Đi hết các phòng của bảo tàng | 2
+Một bảo tàng có 25 phòng xếp thành hình vuông $5\times5$, hai phòng có chung tường thì có cửa thông nhau. Một du khách muốn đi qua tất cả 25 phòng, mỗi phòng đúng một lần.
+Hỏi có bao nhiêu phòng có thể chọn làm phòng xuất phát?
+~fig scale=0.62
+\foreach \x in {0,...,4}{\foreach \y in {0,...,4}{\pgfmathparse{mod(\x+\y,2)}\ifdim\pgfmathresult pt=0pt\fill[nen] (\x,\y) rectangle (\x+1,\y+1);\fi}}\draw[very thick] (0,0) rectangle (5,5);\foreach \x in {1,...,4}{\foreach \y in {0,...,4}{\draw[thick] (\x,\y)--(\x,\y+0.3) (\x,\y+0.7)--(\x,\y+1) (\y,\x)--(\y+0.3,\x) (\y+0.7,\x)--(\y+1,\x);}}
+~ans 13 | phòng
+~sol
+Tô các phòng xen kẽ hai màu như bàn cờ. Phòng ở góc cùng màu với phòng ở giữa, màu này có 13 phòng, màu kia có 12 phòng.
+? Mỗi lần qua cửa là đổi màu. Đi qua 25 phòng thì các màu xen kẽ, nên màu của phòng đầu tiên xuất hiện 13 lần.
+Vậy phải xuất phát từ phòng thuộc màu có 13 phòng.
+Ngược lại, từ mỗi phòng trong 13 phòng đó đều tìm được đường đi: từ phòng ở góc thì đi ngoằn ngoèo theo từng hàng, từ phòng ở giữa thì đi xoắn ốc ra ngoài, các phòng còn lại cũng thử được tương tự.
+Vậy có 13 phòng có thể chọn.
+~chk
+def ham(s,n=5):
+    N=lambda p:[(p[0]+a,p[1]+b) for a,b in((1,0),(-1,0),(0,1),(0,-1)) if 0<=p[0]+a<n and 0<=p[1]+b<n]
+    def go(p,v):
+        if len(v)==n*n: return True
+        return any(go(q,v|{q}) for q in sorted([q for q in N(p) if q not in v],key=lambda q:sum(z not in v for z in N(q))))
+    return go(s,frozenset([s]))
+r=sum(ham((i,j)) for i in range(5) for j in range(5) if (i+j)%2==0); assert sum((i+j)%2==0 for i in range(5) for j in range(5))==13
+
+@ Ô trống duy nhất trên bảng năm nhân năm | 2
+Một bảng $5\times5$ ô vuông được đặt 8 thanh gỗ $1\times3$, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống.
+Hỏi ô trống có thể nằm ở bao nhiêu vị trí?
+~sfig scale=0.75
+\foreach \x/\y/\w/\h/\c in {0/4/3/1/xanh!25,0/3/3/1/cam!35,3/2/1/3/la!25,4/2/1/3/vang,2/1/3/1/xanh!25,2/0/3/1/cam!35,0/0/1/3/la!25,1/0/1/3/vang}{\filldraw[fill=\c,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}\fill[xam] (2,2) rectangle (3,3);\draw[thick] (0,0) rectangle (5,5);
+~ans 1 | vị trí
+~sol
+Đánh số hàng $i$, cột $j$ từ 1 đến 5 và tô ba màu theo số dư của $i+j$ khi chia cho 3. Mỗi thanh phủ mỗi màu đúng một ô, nên 8 thanh phủ mỗi màu 8 ô.
+Từ 1 đến 5 có hai số dư 1, hai số dư 2, một số dư 0. Số ô có $i+j$ chia hết cho 3 là $2\cdot2+2\cdot2+1=9$, hai màu kia mỗi màu 8 ô.
+Vậy ô trống có $i+j$ chia hết cho 3.
+? Lật bảng trái sang phải rồi lập luận lại, ta được thêm điều kiện $i-j$ chia hết cho 3.
+Suy ra cả $i$ và $j$ đều chia hết cho 3, chỉ có thể là $i=j=3$, ô chính giữa. Hình vẽ ở lời giải cho thấy lát được khi ô trống ở giữa.
+Vậy ô trống chỉ có 1 vị trí.
+~chk
+sys_full=(1<<25)-1
+def phu(b):
+    @lru(None)
+    def g(u):
+        if u==sys_full: return True
+        i=(~u&-~u).bit_length()-1; y,x=divmod(i,5); h=7<<i; v=(1|1<<5|1<<10)<<i
+        return (x<3 and not u&h and g(u|h)) or (y<3 and not u&v and g(u|v))
+    return g(1<<b)
+r=sum(phu(b) for b in range(25))
+
+@ Diện tích đẹp mà vẫn không lát được | 2
+Xét các hình chữ nhật kẻ ô vuông có hai cạnh là các số nguyên từ 1 đến 10, không phân biệt chiều dài với chiều rộng (hình $2\times6$ và hình $6\times2$ tính là một). Ta lát bằng các thanh $1\times4$, đặt ngang hoặc dọc, không được cắt.
+Hỏi có bao nhiêu hình có diện tích chia hết cho 4 mà vẫn không lát kín được?
+~sfig scale=0.62
+\foreach \x in {0,...,5}{\foreach \y in {0,...,5}{\pgfmathtruncatemacro{\m}{mod(\x+\y,4)}\ifnum\m=0\fill[xanh!30] (\x,\y) rectangle +(1,1);\fi\ifnum\m=1\fill[cam!40] (\x,\y) rectangle +(1,1);\fi\ifnum\m=2\fill[la!30] (\x,\y) rectangle +(1,1);\fi\ifnum\m=3\fill[vang] (\x,\y) rectangle +(1,1);\fi}}\draw[thin] (0,0) grid (6,6);\draw[very thick] (0,0) rectangle (6,6);\draw[very thick,dashed] (2,6)--(2,0) (0,2)--(2,2);
+~ans 6 | hình
+~sol
+Nếu có một cạnh chia hết cho 4 thì lát được: xếp các thanh dọc theo cạnh đó.
+Nếu không có cạnh nào chia hết cho 4 mà diện tích vẫn chia hết cho 4 thì cả hai cạnh đều chẵn, tức là cả hai cạnh thuộc $2;6;10$.
+? Với những hình này, tô bốn màu theo đường chéo. Mỗi thanh $1\times4$ phủ đủ bốn màu, nên nếu lát được thì bốn màu phải có số ô bằng nhau.
+Cắt hình thành các dải rộng 4, mỗi dải có số ô bốn màu bằng nhau, cuối cùng còn một góc $2\times2$. Góc này có hai ô cùng một màu, mỗi màu khác nhiều nhất một ô. Vậy bốn màu không bằng nhau và không lát được.
+Các hình đó là $2\times2$, $2\times6$, $2\times10$, $6\times6$, $6\times10$, $10\times10$. Có 6 hình.
+~chk
+def mau(a,b): return len(set(Counter((i+j)%4 for i in range(a) for j in range(b)).get(m,0) for m in range(4)))==1
+L=[(a,b) for a in range(1,11) for b in range(a,11) if a*b%4==0 and a%4 and b%4]
+assert all(not mau(a,b) for a,b in L); r=len(L)
+
+@ Lối đi chỉ dùng gạch chữ L | 2
+Một lối đi $2\times9$ ô vuông được lát kín bằng các viên gạch hình chữ L, mỗi viên gồm 3 ô (là hình vuông $2\times2$ bỏ đi một ô), được phép xoay.
+Hỏi có bao nhiêu cách lát?
+~fig scale=0.75
+\draw[gray] (0,0) grid (9,2);\draw[very thick] (0,0) rectangle (9,2);\filldraw[fill=vang,very thick] (0,0)--(2,0)--(2,1)--(1,1)--(1,2)--(0,2)--cycle;\filldraw[fill=cam!35,very thick] (1,1)--(2,1)--(2,0)--(3,0)--(3,2)--(1,2)--cycle;
+~ans 8 | cách
+~sol
+Xét cột đầu tiên. Hai ô của cột này phải thuộc cùng một viên.
+? Nếu hai ô đó thuộc hai viên khác nhau thì mỗi viên cần thêm hai ô ở cột thứ hai, mà cột thứ hai chỉ có hai ô.
+Vậy viên đầu tiên phủ cả cột một và một ô của cột hai: có 2 cách. Ô còn lại của cột hai chỉ phủ được bởi viên chiếm cả cột ba.
+Như vậy ba cột đầu tạo thành một khối $2\times3$ được lát kín bằng 2 viên, có 2 cách. Ba khối liên tiếp có $2^3=8$ cách.
+~chk
+@lru(None)
+def go(u):
+    if u==(1<<18)-1: return 1
+    k=(~u&-~u).bit_length()-1; x=k//2; t=0
+    for a in (x-1,x):
+        if a<0 or a>7: continue
+        V=[(a,0),(a,1),(a+1,0),(a+1,1)]
+        for bo in V:
+            m=sum(1<<(2*p+q) for p,q in V if (p,q)!=bo)
+            if m>>k&1 and not m&u: t+=go(u|m)
+    return t
+r=go(0)
+
+@ Gạch hình thoi trong tam giác | 2
+Một tam giác đều cạnh 6 được chia thành 36 tam giác đều nhỏ cạnh 1. Người ta đặt các viên gạch hình thoi, mỗi viên phủ đúng hai tam giác nhỏ có chung cạnh, không chồng lên nhau.
+Hỏi đặt được nhiều nhất bao nhiêu viên?
+~fig scale=0.75
+\foreach \r in {0,...,5}{\foreach \c in {0,...,\r}{\filldraw[fill=nen,thin] ({\c-\r/2},{-\r*0.866})--({\c-\r/2-0.5},{-(\r+1)*0.866})--({\c-\r/2+0.5},{-(\r+1)*0.866})--cycle;}}\filldraw[fill=cam!50,thick] (-1,{-2*0.866})--(0,{-2*0.866})--(0.5,{-3*0.866})--(-0.5,{-3*0.866})--cycle;
+~ans 15 | viên
+~sol
+Các tam giác nhỏ có hai loại: loại đỉnh hướng lên và loại đỉnh hướng xuống.
+? Hai tam giác có chung cạnh luôn khác loại, nên mỗi viên hình thoi phủ một tam giác hướng lên và một tam giác hướng xuống. Cách tô màu ở đây có sẵn trong hình.
+Số tam giác hướng lên là $1+2+3+4+5+6=21$, số tam giác hướng xuống là $0+1+2+3+4+5=15$.
+Vậy đặt được nhiều nhất 15 viên. Đạt được: ghép mỗi tam giác hướng xuống với tam giác hướng lên nằm ngay bên trái nó trong cùng một hàng.
+~chk
+import networkx as nx
+G=nx.Graph()
+for h in range(6):
+    for c in range(h):
+        G.add_edge(('x',h,c),('l',h,c)); G.add_edge(('x',h,c),('l',h,c+1)); G.add_edge(('x',h,c),('l',h-1,c))
+r=len(nx.max_weight_matching(G,maxcardinality=True))
+
+@ Ô trống trên bảng bảy nhân bảy | 3
+Một bảng $7\times7$ ô vuông được đặt 16 thanh gỗ $1\times3$, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống.
+Hỏi ô trống có thể nằm ở bao nhiêu vị trí?
+~sfig scale=0.6
+\foreach \x in {1,4,7}{\foreach \y in {1,4,7}{\too{\x}{\y}{cam!50}}}\luoi{7}{7}
+~ans 9 | vị trí
+~sol
+Đánh số hàng $i$, cột $j$ từ 1 đến 7, tô theo số dư của $i+j$ khi chia cho 3. Mỗi thanh phủ mỗi màu một ô, nên 16 thanh phủ mỗi màu 16 ô.
+Từ 1 đến 7 có ba số dư 1, hai số dư 2, hai số dư 0. Số ô có $i+j$ chia 3 dư 2 là $3\cdot3+2\cdot(2\cdot2)=17$ (gồm cặp dư $1;1$ và các cặp dư $2;0$, $0;2$). Hai màu kia mỗi màu 16 ô.
+Vậy ô trống có $i+j$ chia 3 dư 2. Lật bảng rồi lập luận tương tự, ô trống có $i-j$ chia hết cho 3.
+Cộng lại, $2i$ chia 3 dư 2 nên $i$ chia 3 dư 1, và $j$ cũng chia 3 dư 1. Có 3 cách chọn $i$ và 3 cách chọn $j$ trong $1;4;7$, được 9 vị trí.
+? Còn phải lát được với cả 9 vị trí. Nếu ô trống ở hàng $i$, cột $j$ thì hàng $i$ bị chia thành hai đoạn có độ dài chia hết cho 3, lát bằng các thanh ngang.
+Số hàng phía trên và số hàng phía dưới hàng $i$ đều chia hết cho 3, nên lát kín bằng các thanh dọc. Vậy có 9 vị trí.
+~chk
+full=(1<<49)-1
+def phu(b):
+    @lru(None)
+    def g(u):
+        if u==full: return True
+        i=(~u&-~u).bit_length()-1; y,x=divmod(i,7); h=7<<i; v=(1|1<<7|1<<14)<<i
+        return (x<5 and not u&h and g(u|h)) or (y<5 and not u&v and g(u|v))
+    return g(1<<b)
+r=sum(phu(b) for b in range(49) if (b//7+b%7+2)%3==2)
+
+@ Lát bảng bốn nhân bốn bằng domino | 3
+Một khay vuông $4\times4$ ô được xếp kín bằng 8 quân domino, mỗi quân phủ hai ô có chung cạnh.
+Hỏi có bao nhiêu cách xếp?
+~fig scale=0.75
+\foreach \x/\y/\w/\h in {0/3/2/1,2/3/2/1,0/1/1/2,1/2/2/1,1/1/2/1,3/1/1/2,0/0/2/1,2/0/2/1}{\filldraw[fill=vang,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}\draw[very thick,do,dashed] (2,-0.3)--(2,4.3);
+~ans 36 | cách
+~sol
+Kẻ vạch dọc chia khay thành hai nửa $4\times2$. Đếm theo số quân nằm ngang bắc qua vạch này.
+? Mỗi nửa có 8 ô, mỗi quân bắc qua vạch lấy của mỗi nửa 1 ô, phần còn lại của nửa đó phải phủ bằng domino nên số quân bắc qua là số chẵn: 0, 2 hoặc 4.
+Không có quân nào bắc qua: mỗi nửa $4\times2$ có 5 cách xếp, được $5\cdot5=25$ cách.
+Bốn quân bắc qua: hai cột ngoài cùng phải xếp dọc, 1 cách.
+Hai quân bắc qua ở hai hàng liền nhau trên cùng: mỗi nửa còn hai cách, được $2\cdot2=4$ cách. Ở hai hàng dưới cùng cũng có 4 cách.
+Hai quân bắc qua ở hai hàng giữa: mỗi nửa 1 cách, được 1 cách. Ở hàng trên cùng và hàng dưới cùng: 1 cách. Ở hàng 1 và 3, hoặc hàng 2 và 4: không xếp được vì hai ô bị lấy cùng màu bàn cờ.
+Tổng cộng $25+1+4+4+1+1=36$ cách.
+~chk
+def go(u):
+    k=next((c for c in product(range(4),range(4)) if c not in u),None)
+    if k is None: return 1
+    x,y=k; return sum(go(u|{k,q}) for q in((x+1,y),(x,y+1)) if q[0]<4 and q[1]<4 and q not in u)
+r=go(frozenset())
+
+@ Xếp viên gạch vào hộp lập phương | 3
+Một chiếc hộp hình lập phương có kích thước trong lòng $3\times3\times3$. Người ta xếp vào hộp các viên gạch kích thước $1\times2\times2$, các cạnh song song với cạnh hộp, mỗi viên chiếm đúng 4 ô lập phương đơn vị.
+Hỏi xếp được nhiều nhất bao nhiêu viên?
+~sfig scale=0.7
+\foreach \z/\L in {0/{0/0/1,0/1/1,0/2/3,1/2/3,1/0/6,2/0/6,1/1/6,2/1/6},1/{0/0/1,0/1/1,0/2/3,1/2/3,2/1/2,2/2/2,1/0/4,2/0/4},2/{2/1/2,2/2/2,1/0/4,2/0/4,0/1/5,0/2/5,1/1/5,1/2/5}}{\begin{scope}[xshift=\z*4cm]\foreach \x/\y/\n in \L{\ifcase\n\or\fill[xanh!30] (\x,\y) rectangle +(1,1);\or\fill[cam!40] (\x,\y) rectangle +(1,1);\or\fill[la!30] (\x,\y) rectangle +(1,1);\or\fill[vang] (\x,\y) rectangle +(1,1);\or\fill[do!25] (\x,\y) rectangle +(1,1);\or\fill[nen] (\x,\y) rectangle +(1,1);\fi\node at (\x+0.5,\y+0.5) {\n};}\draw[thick] (0,0) grid (3,3);\node[below] at (1.5,0) {tầng \the\numexpr\z+1\relax};\end{scope}}
+~ans 6 | viên
+~sol
+Hộp có 27 ô đơn vị, mỗi viên chiếm 4 ô, nên nhiều nhất là 6 viên, còn thừa ít nhất 3 ô.
+? Kể cả không dùng phép chia, ta cũng thấy phải thừa ít nhất 3 ô: mỗi tầng có 9 ô, mà một viên gạch chiếm ở mỗi tầng 0, 2 hoặc 4 ô, đều là số chẵn, nên tầng nào cũng thừa ít nhất một ô.
+Nhận xét này áp dụng được cho cả ba hướng. Vậy nếu xếp được 6 viên thì mỗi tầng, mỗi lớp dọc, mỗi lớp ngang thừa đúng một ô.
+Hình ở lời giải vẽ ba tầng của một cách xếp 6 viên, các ô ghi cùng một số thuộc cùng một viên. Ba ô thừa nằm trên một đường chéo của hộp.
+Vậy xếp được nhiều nhất 6 viên.
+~chk
+V=[((0,0,0),(1,2,2)),((2,1,1),(1,2,2)),((0,2,0),(2,1,2)),((1,0,1),(2,1,2)),((0,1,2),(2,2,1)),((1,0,0),(2,2,1))]
+A=[tuple(a+b for a,b in zip(o,e)) for o,d in V for e in product(*map(range,d))]; assert len(set(A))==24 and all(0<=t<3 for c in A for t in c); r=len(V); assert r==27//4

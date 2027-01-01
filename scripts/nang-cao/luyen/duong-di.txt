@@ -1,0 +1,295 @@
+intro: Bộ này gồm các bài đếm đường đi và những bài thoạt nhìn không có đường đi nào. Em thử vẽ mỗi tình huống thành một đường gấp khúc trên lưới, rồi tìm nút phải qua hoặc vạch không được chạm.
+
+@ Robot ghé trạm sạc | 1
+Sàn một nhà kho được kẻ thành lưới ô vuông. Robot xuất phát từ nút $A(0;0)$ và cần đến nút $B(5;3)$, mỗi bước đi sang phải hoặc đi lên một đơn vị theo các đường kẻ. Trên đường đi, robot phải ghé trạm sạc ở nút $S(2;2)$.
+Hỏi robot có bao nhiêu đường đi?
+~fig scale=0.8
+\luoi{5}{3}\diem{(0,0)}{below left}{$A$}\diem{(5,3)}{above right}{$B$}\filldraw[fill=cam,thick] (2,2) circle (0.13);\node[cam,above left] at (2,2) {$S$};
+~ans 24 | đường
+~sol
+Từ $A$ đến $S$ robot đi 4 bước, trong đó 2 bước đi lên: có $\mathrm C_4^2=6$ đường.
+Từ $S$ đến $B$ robot đi 3 bước sang phải và 1 bước đi lên: có $\mathrm C_4^1=4$ đường.
+Hai chặng độc lập với nhau nên có $6\cdot4=24$ đường.
+~chk
+r=0
+for c in comb(range(8),3):
+    x=y=0; qua=False
+    for i in range(8):
+        if i in c: y+=1
+        else: x+=1
+        qua|=(x,y)==(2,2)
+    r+=qua
+
+@ Drone trong giàn thép | 1
+Một giàn thép hình hộp chữ nhật được ghép từ các khung lập phương cạnh 1 m, dài 3 m, rộng 2 m, cao 1 m. Một chiếc drone bay dọc theo các thanh thép từ một đỉnh của giàn đến đỉnh đối diện (xa nhất) theo đường ngắn nhất.
+Hỏi drone có bao nhiêu đường bay?
+~fig x={(1cm,0cm)},y={(0.45cm,0.32cm)},z={(0cm,1cm)},scale=1.1
+\foreach \y in {0,1,2}{\foreach \z in {0,1}{\draw[gray] (0,\y,\z)--(3,\y,\z);}}\foreach \x in {0,1,2,3}{\foreach \z in {0,1}{\draw[gray] (\x,0,\z)--(\x,2,\z);}\foreach \y in {0,1,2}{\draw[gray] (\x,\y,0)--(\x,\y,1);}}
+\draw[very thick,cam] (0,0,0)--(1,0,0)--(1,1,0)--(1,1,1)--(3,1,1)--(3,2,1);\node[circle,fill,inner sep=1.5pt] at (0,0,0) {};\node[circle,fill,inner sep=1.5pt] at (3,2,1) {};
+~ans 60 | đường
+~sol
+Đường ngắn nhất gồm đúng 6 bước: 3 bước theo chiều dài, 2 bước theo chiều rộng và 1 bước đi lên.
+? Mỗi đường bay là một cách sắp thứ tự sáu bước ấy, các bước cùng hướng không phân biệt với nhau.
+Chọn vị trí cho 3 bước theo chiều dài: $\mathrm C_6^3=20$ cách. Chọn vị trí cho 2 bước theo chiều rộng trong 3 vị trí còn lại: $\mathrm C_3^2=3$ cách. Bước đi lên chiếm vị trí cuối cùng.
+Vậy có $20\cdot3=60$ đường bay.
+~chk
+r=len(set(perm('dddrrc')))
+
+@ Đi qua phố hoa | 1
+Khu phố cổ có các con đường tạo thành lưới ô vuông. Lan đi từ nhà ở $A(0;0)$ đến chợ ở $B(6;4)$, mỗi bước đi sang phải hoặc đi lên một đơn vị. Lan muốn đi qua phố hoa, là đoạn đường nối nút $M(3;1)$ với nút $N(4;1)$.
+Hỏi Lan có bao nhiêu đường đi?
+~fig scale=0.75
+\luoi{6}{4}\draw[line width=2.4pt,cam] (3,1)--(4,1);\diem{(0,0)}{below left}{$A$}\diem{(6,4)}{above right}{$B$}\diem{(3,1)}{below}{$M$}\diem{(4,1)}{below}{$N$}
+~ans 40 | đường
+~sol
+Muốn đi qua phố hoa, Lan phải đến $M$, đi thẳng sang $N$, rồi từ $N$ đi tiếp đến $B$.
+Từ $A$ đến $M$ có 4 bước, trong đó 1 bước đi lên: $\mathrm C_4^1=4$ đường.
+Từ $N$ đến $B$ có 2 bước sang phải và 3 bước đi lên: $\mathrm C_5^2=10$ đường.
+Vậy có $4\cdot1\cdot10=40$ đường.
+~chk
+r=0
+for c in comb(range(10),4):
+    x=y=0
+    for i in range(10):
+        u=(x,y)
+        if i in c: y+=1
+        else: x+=1
+        if u==(3,1) and (x,y)==(4,1): r+=1
+
+@ Một đoạn đường bị rào | 1
+Trên lưới đường ô vuông, xe cứu thương đi từ $A(0;0)$ đến $B(5;4)$, mỗi bước sang phải hoặc đi lên một đơn vị. Đoạn đường nối nút $P(2;2)$ với nút $Q(3;2)$ đang bị rào nên xe không đi được qua đoạn này, nhưng vẫn có thể đi qua từng nút $P$, $Q$ theo hướng khác.
+Hỏi xe có bao nhiêu đường đi?
+~fig scale=0.75
+\luoi{5}{4}\draw[line width=2.4pt,do] (2,2)--(3,2);\node[do] at (2.5,2) {$\times$};\diem{(0,0)}{below left}{$A$}\diem{(5,4)}{above right}{$B$}\diem{(2,2)}{below left}{$P$}\diem{(3,2)}{below right}{$Q$}
+~ans 90 | đường
+~sol
+Nếu không bị rào thì có $\mathrm C_9^4=126$ đường.
+? Đếm đường tránh đoạn $PQ$ rất rối, trong khi đường đi qua đoạn $PQ$ thì tách được thành hai phần.
+Số đường đi qua đoạn $PQ$: từ $A$ đến $P$ có $\mathrm C_4^2=6$ đường, từ $Q$ đến $B$ có $\mathrm C_4^2=6$ đường, tất cả $6\cdot6=36$ đường.
+Vậy xe còn $126-36=90$ đường.
+~chk
+r=0
+for c in comb(range(9),4):
+    x=y=0; ok=True
+    for i in range(9):
+        u=(x,y)
+        if i in c: y+=1
+        else: x+=1
+        if u==(2,2) and (x,y)==(3,2): ok=False
+    r+=ok
+
+@ Hai bạn gặp nhau giữa đường | 2
+Nhà An ở nút $A(0;0)$, nhà Bình ở nút $B(4;4)$ của một lưới đường ô vuông. Cùng một lúc, An đi từ $A$ đến $B$ và Bình đi từ $B$ đến $A$, với tốc độ như nhau. Mỗi bạn chọn ngẫu nhiên một trong các đường ngắn nhất, độc lập với nhau.
+Tính xác suất để hai bạn gặp nhau trên đường, làm tròn kết quả đến hàng phần trăm.
+~fig scale=0.75
+\luoi{4}{4}\draw[dashed,cam,thick] (-0.3,4.3)--(4.3,-0.3);\foreach \i in {0,...,4}{\fill[cam] (\i,4-\i) circle (0.09);}\diem{(0,0)}{below left}{$A$}\diem{(4,4)}{above right}{$B$}
+~ans 0,37
+~sol
+Mỗi bạn đi 8 bước với tốc độ như nhau nên chỉ có thể gặp nhau khi mỗi người đã đi đúng 4 bước, tức là tại một trong năm nút có tổng hai tọa độ bằng 4.
+? Sau 4 bước cả hai đều đứng trên đường chéo ấy, nên hai bạn gặp nhau khi và chỉ khi đứng cùng một nút.
+Xác suất để đường đi của An qua nút $(k;4-k)$ là $\dfrac{\left(\mathrm C_4^k\right)^2}{\mathrm C_8^4}=\dfrac{\left(\mathrm C_4^k\right)^2}{70}$. Với Bình cũng vậy.
+Hai bạn chọn đường độc lập nên xác suất gặp nhau là
+$$ \dfrac{1^4+4^4+6^4+4^4+1^4}{70^2}=\dfrac{1810}{4900}\approx0,37
+~chk
+P=[frozenset(c) for c in comb(range(8),4)]; cnt=Counter(sum(1 for i in range(4) if i in p) for p in P); r=sum(F(v,70)**2 for v in cnt.values())
+
+@ Đổi hướng đúng ba lần | 2
+Một xe chở hàng đi từ góc dưới bên trái đến góc trên bên phải của lưới đường 6 ô ngang, 4 ô dọc, chỉ đi sang phải hoặc đi lên theo các đường kẻ. Mỗi lần rẽ xe phải dừng lại, và tài xế muốn đổi hướng đúng ba lần.
+Hỏi có bao nhiêu đường đi như vậy?
+~fig scale=0.7
+\luoi{6}{4}\draw[line width=2pt,cam] (0,0)--(2,0)--(2,3)--(6,3)--(6,4);\fill (0,0) circle (0.08) (6,4) circle (0.08);
+~ans 30 | đường
+~sol
+Đổi hướng ba lần thì đường đi gồm bốn đoạn thẳng, xen kẽ ngang và dọc: hai đoạn ngang, hai đoạn dọc.
+? Khi đã biết đoạn đầu tiên là ngang hay dọc, chỉ cần biết độ dài các đoạn là vẽ được cả đường.
+Tổng độ dài hai đoạn ngang là 6, mỗi đoạn dài ít nhất 1: có 5 cách chia. Tổng độ dài hai đoạn dọc là 4: có 3 cách chia.
+Đoạn đầu tiên là ngang hoặc dọc, mỗi trường hợp có $5\cdot3=15$ đường. Tất cả có $2\cdot15=30$ đường.
+~chk
+r=0
+for c in comb(range(10),4):
+    w=[i in c for i in range(10)]; r+=sum(w[i]!=w[i+1] for i in range(9))==3
+
+@ Dãy ngoặc đúng | 2
+Một trình soạn thảo kiểm tra các dãy gồm đúng 4 dấu mở ngoặc và 4 dấu đóng ngoặc. Dãy được coi là đúng nếu đọc từ trái sang phải, ở bất kì vị trí nào số dấu đóng cũng không nhiều hơn số dấu mở, chẳng hạn (())()().
+Hỏi có bao nhiêu dãy ngoặc đúng?
+~ans 14 | dãy
+~sol
+Coi dấu mở là bước đi lên, dấu đóng là bước đi xuống. Dãy đúng là đường gấp khúc 8 bước, bắt đầu và kết thúc ở độ cao 0, không bao giờ chạm độ cao $-1$.
+Không kể điều kiện, có $\mathrm C_8^4=70$ đường.
+? Với đường vi phạm, lấy đối xứng phần từ đầu đến lần đầu chạm độ cao $-1$. Điểm xuất phát dời xuống độ cao $-2$.
+Số đường vi phạm bằng số đường đi từ độ cao $-2$ lên độ cao 0 bằng 8 bước, tức là 5 bước lên và 3 bước xuống: $\mathrm C_8^3=56$ đường.
+Vậy có $70-56=14$ dãy đúng.
+~chk
+r=0
+for c in comb(range(8),4):
+    h=0; ok=True
+    for i in range(8):
+        h+=1 if i in c else -1; ok&=h>=0
+    r+=ok
+
+@ Bắt tay quanh bàn tròn | 2
+Mười người ngồi quanh một bàn tròn. Cùng một lúc, mỗi người bắt tay đúng một người khác sao cho không có hai cái bắt tay nào chéo nhau qua mặt bàn.
+Hỏi có bao nhiêu cách bắt tay như vậy?
+~fig scale=1
+\draw[thick,fill=nen] (0,0) circle (1.5);\foreach \i in {0,...,9}{\coordinate (P\i) at ({90-36*\i}:1.5);}
+\draw[very thick,cam] (P0)--(P3) (P1)--(P2) (P4)--(P9) (P5)--(P6) (P7)--(P8);\foreach \i in {0,...,9}{\filldraw[fill=white,thick] (P\i) circle (0.12);}
+~ans 42 | cách
+~sol
+Gọi $a_n$ là số cách bắt tay không chéo nhau của $2n$ người, quy ước $a_0=1$.
+Xét người thứ nhất. Người này bắt tay một người sao cho số người ở mỗi bên của cái bắt tay là chẵn, nếu không sẽ có người phải bắt tay chéo.
+? Cái bắt tay đó chia bàn thành hai phía, hai phía không ảnh hưởng đến nhau. Mỗi phía lại là bài toán ban đầu với ít người hơn.
+$$ a_n=a_0a_{n-1}+a_1a_{n-2}+\dots+a_{n-1}a_0
+Tính lần lượt: $a_1=1$, $a_2=2$, $a_3=2+1+2=5$, $a_4=5+2+2+5=14$.
+$$ a_5=14+5+4+5+14=42
+Vậy có 42 cách bắt tay.
+~chk
+def ghep(L):
+    if not L: yield []; return
+    for i in range(1,len(L)):
+        for m in ghep(L[1:i]+L[i+1:]): yield [(L[0],L[i])]+m
+cheo=lambda p,q:p[0]<q[0]<p[1]<q[1] or q[0]<p[0]<q[1]<p[1]
+r=sum(1 for m in ghep(list(range(10))) if not any(cheo(p,q) for p,q in comb(m,2)))
+
+@ Toa tàu vào ga cụt | 2
+Sáu toa tàu đánh số $1;2;3;4;5;6$ chạy tới theo đúng thứ tự đó. Mỗi toa phải rẽ vào một đường cụt rồi mới ra được đường bên kia, và trong đường cụt, toa nào vào sau thì phải ra trước. Nhân viên được tùy ý chọn lúc cho toa tiếp theo vào hoặc cho toa ngoài cùng ra.
+Hỏi có thể nhận được bao nhiêu thứ tự khác nhau của sáu toa khi ra hết?
+~fig scale=0.8
+\draw[thick] (-5.2,0)--(-0.4,0)--(-0.4,-2)--(0.4,-2)--(0.4,0)--(5,0);\draw[thick] (-5.2,0.6)--(5,0.6);
+\foreach \i in {3,...,6}{\filldraw[fill=vang,thick] ({-0.9-1.05*(\i-3)-0.9},0.08) rectangle ({-0.9-1.05*(\i-3)},0.52);\node at ({-1.35-1.05*(\i-3)},0.3) {\i};}
+\filldraw[fill=nen,thick] (-0.33,-1.9) rectangle (0.33,-1.2);\node at (0,-1.55) {1};\filldraw[fill=nen,thick] (-0.33,-1.1) rectangle (0.33,-0.4);\node at (0,-0.75) {2};
+\draw[->,thick,cam] (1.2,0.3)--(2.6,0.3);\node[right] at (2.6,0.3) {đường ra};
+~ans 132 | thứ tự
+~sol
+Ghi chữ V mỗi khi một toa vào và chữ R mỗi khi một toa ra. Mỗi cách điều khiển là một dãy 6 chữ V, 6 chữ R, trong đó lúc nào số chữ R cũng không vượt quá số chữ V.
+? Hai dãy điều khiển khác nhau cho hai thứ tự ra khác nhau: tại chỗ khác nhau đầu tiên, một bên cho toa ngoài cùng ra ngay, bên kia đẩy thêm toa mới vào trước nó.
+Vậy số thứ tự bằng số dãy 12 bước lên xuống, bắt đầu và kết thúc ở độ cao 0, không xuống dưới 0.
+Dùng phép đối xứng qua độ cao $-1$: $\mathrm C_{12}^6-\mathrm C_{12}^5=924-792=132$.
+~chk
+S=set()
+def di(vao,ngan,ra):
+    if len(ra)==6: S.add(ra); return
+    if vao<=6: di(vao+1,ngan+(vao,),ra)
+    if ngan: di(vao,ngan[:-1],ra+(ngan[-1],))
+di(1,(),()); r=len(S)
+
+@ Quân vua về góc bàn cờ | 2
+Một bàn cờ nhỏ có 4 hàng, 4 cột. Quân vua đứng ở ô góc dưới bên trái và muốn đến ô góc trên bên phải. Mỗi nước, nó đi sang phải một ô, đi lên một ô, hoặc đi chéo lên bên phải một ô.
+Hỏi quân vua có bao nhiêu đường đi?
+~fig scale=0.8
+\luoi{4}{4}\oso{1}{1}{\textbf{V}}\node at (3.5,3.5) {$\star$};\draw[->,thick,cam] (0.8,0.5)--(1.5,0.5);\draw[->,thick,cam] (0.5,0.8)--(0.5,1.5);\draw[->,thick,cam] (0.75,0.75)--(1.45,1.45);
+~sfig scale=0.8
+\luoi{4}{4}\foreach \x/\y/\v in {1/1/1,2/1/1,3/1/1,4/1/1,1/2/1,2/2/3,3/2/5,4/2/7,1/3/1,2/3/5,3/3/13,4/3/25,1/4/1,2/4/7,3/4/25,4/4/63}{\oso{\x}{\y}{\v}}
+~ans 63 | đường
+~sol
+Ghi vào mỗi ô số đường đi từ ô xuất phát đến ô đó.
+? Quân vua vào một ô từ ô bên trái, ô bên dưới hoặc ô chéo dưới bên trái. Ba trường hợp rời nhau nên số ở mỗi ô bằng tổng ba số kia.
+Các ô ở hàng dưới cùng và cột bên trái đều ghi số 1.
+Hàng thứ hai lần lượt là $1;3;5;7$. Hàng thứ ba là $1;5;13;25$. Hàng trên cùng là $1;7;25;63$.
+Vậy có 63 đường đi.
+~chk
+@lru(None)
+def f(x,y): return 1 if x==y==0 else sum(f(x-a,y-b) for a,b in((1,0),(0,1),(1,1)) if x>=a and y>=b)
+r=f(3,3)
+
+@ Nhặt được nhiều hạt dẻ nhất | 2
+Một chú sóc đi trên bảng 4 hàng, 4 cột như hình vẽ, số trong mỗi ô là số hạt dẻ ở ô đó. Sóc bắt đầu từ ô trên cùng bên trái, mỗi bước đi sang phải hoặc đi xuống một ô, kết thúc ở ô dưới cùng bên phải và nhặt hết hạt dẻ ở các ô đi qua.
+Hỏi sóc nhặt được nhiều nhất bao nhiêu hạt dẻ?
+~fig scale=0.85
+\luoi{4}{4}\foreach \x/\y/\v in {1/4/2,2/4/5,3/4/1,4/4/3,1/3/4,2/3/1,3/3/7,4/3/2,1/2/3,2/2/8,3/2/2,4/2/6,1/1/5,2/1/3,3/1/4,4/1/1}{\oso{\x}{\y}{\v}}
+~sfig scale=0.85
+\too{1}{4}{vang}\too{1}{3}{vang}\too{1}{2}{vang}\too{2}{2}{vang}\too{2}{1}{vang}\too{3}{1}{vang}\too{4}{1}{vang}\luoi{4}{4}\foreach \x/\y/\v in {1/4/2,2/4/7,3/4/8,4/4/11,1/3/6,2/3/8,3/3/15,4/3/17,1/2/9,2/2/17,3/2/19,4/2/25,1/1/14,2/1/20,3/1/24,4/1/26}{\oso{\x}{\y}{\v}}
+~ans 26 | hạt
+~sol
+Gọi số ghi mới ở mỗi ô là số hạt nhiều nhất sóc nhặt được khi đi đến ô đó.
+? Sóc vào một ô từ ô bên trên hoặc ô bên trái, nên chỉ cần lấy số lớn hơn trong hai số mới ấy rồi cộng thêm số hạt của ô đang xét. Không phải thử từng đường trong 20 đường.
+Hàng thứ nhất: $2;7;8;11$. Hàng thứ hai: $6;8;15;17$.
+Hàng thứ ba: $9;17;19;25$. Hàng thứ tư: $14;20;24;26$.
+Ví dụ ô ở hàng ba, cột hai: $\max(8;9)+8=17$.
+Vậy sóc nhặt được nhiều nhất 26 hạt.
+~chk
+M=[[2,5,1,3],[4,1,7,2],[3,8,2,6],[5,3,4,1]]; r=0
+for c in comb(range(6),3):
+    i=j=0; t=M[0][0]
+    for k in range(6):
+        if k in c: i+=1
+        else: j+=1
+        t+=M[i][j]
+    r=max(r,t)
+
+@ Cửu giác có một đường cắt định trước | 2
+Một tấm kính hình đa giác lồi có 9 đỉnh, đánh số từ 1 đến 9 theo vòng. Người thợ cắt tấm kính thành 7 tam giác bằng các đường chéo không cắt nhau bên trong, trong đó bắt buộc phải có đường chéo nối đỉnh 1 với đỉnh 4. Biết rằng ngũ giác, lục giác, thất giác lồi lần lượt có 5, 14, 42 cách cắt thành tam giác.
+Hỏi người thợ có bao nhiêu cách cắt?
+~fig scale=1
+\foreach \i in {1,...,9}{\coordinate (P\i) at ({130-40*\i}:1.7);\node at ({130-40*\i}:2) {\i};}\draw[thick] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--(P9)--cycle;\draw[very thick,cam] (P1)--(P4);
+~ans 84 | cách
+~sol
+Đường chéo nối đỉnh 1 với đỉnh 4 chia tấm kính thành hai phần.
+Phần thứ nhất là tứ giác có các đỉnh $1;2;3;4$, cắt thành hai tam giác bằng một trong hai đường chéo: 2 cách.
+Phần thứ hai có các đỉnh $1;4;5;6;7;8;9$, là một thất giác: 42 cách.
+Hai phần cắt độc lập với nhau nên có $2\cdot42=84$ cách.
+~chk
+D=[(a,b) for a in range(1,10) for b in range(a+2,10) if (a,b)!=(1,9) and (a,b)!=(1,4)]
+cheo=lambda p,q:p[0]<q[0]<p[1]<q[1] or q[0]<p[0]<q[1]<p[1]
+D=[d for d in D if not cheo(d,(1,4))]; r=sum(1 for c in comb(D,5) if not any(cheo(p,q) for p,q in comb(c,2)))
+
+@ Hai xe không đi chung nút nào | 3
+Trên lưới đường ô vuông, xe thứ nhất đi từ $A(0;1)$ đến $C(3;4)$, xe thứ hai đi từ $B(1;0)$ đến $D(4;3)$. Mỗi bước, mỗi xe đi sang phải hoặc đi lên một đơn vị. Để không bao giờ vướng nhau, hai đường đi không được có nút chung nào.
+Hỏi có bao nhiêu cách chọn đường đi cho cả hai xe?
+~fig scale=0.75
+\luoi{4}{4}\draw[line width=2pt,xanh] (0,1)--(0,3)--(1,3)--(1,4)--(3,4);\draw[line width=2pt,cam] (1,0)--(1,1)--(3,1)--(3,2)--(4,2)--(4,3);\diem{(0,1)}{left}{$A$}\diem{(1,0)}{below}{$B$}\diem{(3,4)}{above}{$C$}\diem{(4,3)}{right}{$D$}
+~ans 175 | cách
+~sol
+Mỗi xe đi 3 bước sang phải, 3 bước đi lên. Không kể điều kiện, có $\mathrm C_6^3\cdot\mathrm C_6^3=400$ cách chọn.
+? Với hai đường có nút chung, tại nút chung đầu tiên ta cho hai xe đổi phần đường còn lại cho nhau. Khi đó xe xuất phát từ $A$ đến $D$, xe xuất phát từ $B$ đến $C$.
+Phép đổi này làm ngược lại được. Hơn nữa, đường từ $A$ đến $D$ và đường từ $B$ đến $C$ luôn có nút chung, vì $A$ nằm phía trên $B$ còn $D$ nằm phía dưới $C$.
+Vậy số cặp đường có nút chung bằng số cặp gồm một đường từ $A$ đến $D$ và một đường từ $B$ đến $C$.
+Từ $A$ đến $D$ có 4 bước sang phải, 2 bước đi lên: $\mathrm C_6^2=15$ đường. Từ $B$ đến $C$ có 2 bước sang phải, 4 bước đi lên: $15$ đường. Tất cả $15\cdot15=225$ cặp.
+Số cách cần tìm là $400-225=175$.
+~chk
+def duong(x,y,n,m):
+    for c in comb(range(n+m),m):
+        a,b=x,y; S=[(a,b)]
+        for i in range(n+m):
+            if i in c: b+=1
+            else: a+=1
+            S.append((a,b))
+        yield frozenset(S)
+U=list(duong(0,1,3,3)); W=list(duong(1,0,3,3)); r=sum(1 for u in U for w in W if not u&w)
+
+@ Ví điện tử không bao giờ âm | 3
+Mai bắt đầu với một ví điện tử trống. Mỗi ngày trong 8 ngày liên tiếp, Mai hoặc nạp thêm đúng 1 nghìn đồng, hoặc tiêu đúng 1 nghìn đồng, và số dư trong ví không lúc nào được âm. Sau 8 ngày, số dư có thể là bao nhiêu cũng được.
+Hỏi có bao nhiêu kịch bản nạp và tiêu trong 8 ngày đó?
+~ans 70 | kịch bản
+~sol
+Vẽ số dư thành đường gấp khúc bắt đầu từ độ cao 0, mỗi ngày lên hoặc xuống 1. Số dư cuối cùng là $2k$ với $k=0;1;2;3;4$, khi đó có $4+k$ ngày nạp và $4-k$ ngày tiêu.
+Với mỗi $k$, số đường không kể điều kiện là $\mathrm C_8^{4-k}$. Lấy đối xứng qua độ cao $-1$, số đường vi phạm là $\mathrm C_8^{3-k}$ (bằng 0 khi $k=4$).
+? Viết tổng theo $k$ thì các số hạng giữa triệt tiêu lẫn nhau.
+$$ \left(\mathrm C_8^4-\mathrm C_8^3\right)+\left(\mathrm C_8^3-\mathrm C_8^2\right)+\left(\mathrm C_8^2-\mathrm C_8^1\right)+\left(\mathrm C_8^1-\mathrm C_8^0\right)+\mathrm C_8^0=\mathrm C_8^4
+Vậy có $\mathrm C_8^4=70$ kịch bản.
+~chk
+r=0
+for w in product((1,-1),repeat=8):
+    h=0; ok=True
+    for a in w: h+=a; ok&=h>=0
+    r+=ok
+
+@ Lối đi giữa hai hàng rào | 3
+Trên lưới ô vuông, một chú thỏ đi từ $O(0;0)$ đến $M(5;5)$, mỗi bước nhảy sang phải hoặc nhảy lên một đơn vị. Hai hàng rào chạy song song với $OM$ buộc thỏ chỉ được đứng ở những nút $(x;y)$ có $|x-y|\le2$.
+Hỏi thỏ có bao nhiêu đường đi?
+~fig scale=0.75
+\fill[la!12] (0,0)--(2,0)--(5,3)--(5,5)--(3,5)--(0,2)--cycle;\luoi{5}{5}\draw[line width=1.8pt,la] (2.5,0)--(5,2.5) (0,2.5)--(2.5,5);\diem{(0,0)}{below left}{$O$}\diem{(5,5)}{above right}{$M$}
+~ans 162 | đường
+~sol
+Theo dõi hiệu $d=x-y$. Ban đầu $d=0$, mỗi bước $d$ tăng hoặc giảm 1, và $d$ chỉ nhận các giá trị từ $-2$ đến 2. Sau 10 bước phải có $d=0$.
+? Cứ nhìn sau mỗi hai bước thì $d$ luôn chẵn, chỉ còn ba giá trị $-2$, $0$, $2$.
+Gọi $a_n$ là số đường có $d=0$ sau $2n$ bước, $b_n$ là số đường có $d=2$ sau $2n$ bước (bằng số đường có $d=-2$).
+Từ $d=0$, sau hai bước có 2 cách trở về 0, 1 cách đến 2, 1 cách đến $-2$. Từ $d=2$, sau hai bước có 1 cách về 0 và 1 cách trở lại 2.
+$$ a_{n+1}=2a_n+2b_n,\quad b_{n+1}=a_n+b_n
+Suy ra $a_{n+1}=2b_{n+1}$, nên từ $n\ge1$ ta có $a_{n+1}=3a_n$. Vì $a_1=2$ nên $a_5=2\cdot3^4=162$.
+Vậy thỏ có 162 đường đi.
+~chk
+r=0
+for c in comb(range(10),5):
+    d=0; ok=True
+    for i in range(10): d+=1 if i in c else -1; ok&=abs(d)<=2
+    r+=ok

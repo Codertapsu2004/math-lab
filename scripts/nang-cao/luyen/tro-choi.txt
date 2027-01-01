@@ -1,0 +1,240 @@
+intro: Mọi trò chơi ở đây đều không có may rủi. Em lập bảng thắng, thua cho các thế nhỏ trước, đoán quy luật của thế thua, rồi chứng minh cả hai chiều.
+
+@ Lượt đầu bốc mấy viên? | 1
+Trên bàn có 2027 viên bi. Hai người chơi lần lượt bốc, mỗi lượt bốc từ 1 đến 5 viên. Ai bốc được viên cuối cùng thì thắng.
+Hỏi ở lượt đầu tiên, người đi trước phải bốc bao nhiêu viên để chắc chắn thắng?
+~ans 5 | viên
+~sol
+? Nếu để lại cho đối thủ một số bi chia hết cho 6 thì đối thủ bốc $k$ viên, ta bốc $6-k$ viên, và số bi còn lại vẫn chia hết cho 6.
+Cứ như vậy, đối thủ luôn gặp số bi chia hết cho 6, cuối cùng gặp số 0 và thua.
+Vì $2027=6\cdot337+5$ nên lượt đầu tiên phải bốc 5 viên. Bốc số khác thì để lại số bi không chia hết cho 6 và đối thủ dùng được chính cách chơi này.
+~chk
+w=[False]
+for n in range(1,2028): w.append(any(not w[n-k] for k in range(1,6) if k<=n))
+c=[k for k in range(1,6) if not w[2027-k]]; assert len(c)==1; r=c[0]
+
+@ Khi nào người đi sau thắng? | 1
+Một đống có $n$ que diêm. Hai người lần lượt lấy, mỗi lượt lấy từ 1 đến 4 que, ai lấy được que cuối cùng thì thắng.
+Với $n$ từ 1 đến 500, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
+~ans 100 | giá trị
+~sol
+Nếu $n$ chia hết cho 5, người đi trước lấy $k$ que thì người đi sau lấy $5-k$ que. Số que còn lại luôn chia hết cho 5 và người đi sau lấy que cuối cùng.
+Nếu $n$ không chia hết cho 5, người đi trước lấy số que bằng số dư của $n$ khi chia cho 5, rồi chính mình dùng cách trên.
+Vậy cần đếm các số chia hết cho 5 từ 1 đến 500: có $500:5=100$ số.
+~chk
+w=[False]
+for n in range(1,501): w.append(any(not w[n-k] for k in range(1,5) if k<=n))
+r=sum(not w[n] for n in range(1,501))
+
+@ Ai đọc được số 50? | 1
+Hai bạn chơi trò đọc số. Bạn đi trước đọc một số nguyên từ 1 đến 6. Sau đó hai bạn lần lượt đọc, mỗi lượt đọc một số lớn hơn số vừa đọc từ 1 đến 6 đơn vị. Ai đọc được số 50 thì thắng.
+Hỏi bạn đi trước phải đọc số nào đầu tiên để chắc chắn thắng?
+~ans 1
+~sol
+? Đi ngược từ đích: muốn đọc được 50 thì trước đó phải đọc được 43, vì từ 43 đối thủ đọc từ 44 đến 49 và ta đọc tiếp được 50.
+Tương tự, muốn đọc được 43 thì phải đọc được 36. Các số cần giữ là $50;43;36;29;22;15;8;1$, cách nhau 7 đơn vị.
+Số nhỏ nhất là 1, nằm trong khoảng từ 1 đến 6. Vậy bạn đi trước phải đọc số 1.
+~chk
+@lru(None)
+def w(s): return any(s+k==50 or (s+k<50 and not w(s+k)) for k in range(1,7))
+c=[k for k in range(1,7) if not w(k)]; assert len(c)==1; r=c[0]
+
+@ Hai đống sỏi | 1
+Có hai đống sỏi, một đống 17 viên và một đống 25 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng.
+Hỏi ở lượt đầu tiên, người đi trước phải bốc bao nhiêu viên ở đống 25 viên để chắc chắn thắng?
+~ans 8 | viên
+~sol
+? Khi hai đống bằng nhau, người đến lượt bốc ở đống này bao nhiêu thì người kia bốc ở đống còn lại bấy nhiêu, hai đống lại bằng nhau. Người đến lượt đi khi hai đống bằng nhau sẽ thua.
+Vậy người đi trước cần làm cho hai đống bằng nhau: bốc $25-17=8$ viên ở đống 25 viên.
+~chk
+@lru(None)
+def w(a,b): return any(not w(x,b) for x in range(a)) or any(not w(a,y) for y in range(b))
+c=[25-y for y in range(25) if not w(17,y)]; assert len(c)==1; r=c[0]
+
+@ Đừng lấy viên cuối cùng | 2
+Trên bàn có 100 viên kẹo, trong đó viên cuối cùng rất cay. Hai người lần lượt lấy, mỗi lượt lấy từ 1 đến 3 viên, và ai phải lấy viên cuối cùng thì thua.
+Hỏi ở lượt đầu tiên, người đi trước phải lấy bao nhiêu viên để chắc chắn thắng?
+~ans 3 | viên
+~sol
+Thế thua rõ ràng nhất là còn đúng 1 viên khi đến lượt mình.
+? Ai để lại được 1 viên cho đối thủ thì thắng. Từ đó trở ngược, cứ cách 4 viên lại có một thế thua, vì đối thủ lấy $k$ viên thì ta lấy $4-k$ viên.
+Các thế thua là $1;5;9;\dots$, tức là những số chia 4 dư 1.
+Từ 100 viên, số gần nhất phía dưới chia 4 dư 1 là 97. Vậy phải lấy $100-97=3$ viên.
+~chk
+w=[True,False]
+for n in range(2,101): w.append(any(not w[n-k] for k in range(1,4) if k<n))
+c=[k for k in range(1,4) if not w[100-k]]; assert len(c)==1; r=c[0]
+
+@ Chỉ được bốc số chính phương | 2
+Một đống có $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một số chính phương ($1;4;9;16;25;\dots$). Ai đến lượt mà không còn viên nào để bốc thì thua.
+Với $n$ từ 1 đến 30, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
+~ans 9 | giá trị
+~sol
+Ghi thắng hoặc thua cho từng thế, bắt đầu từ 0 là thế thua.
+? Thế $n$ là thế thua khi mọi số $n-1$, $n-4$, $n-9$, $n-16$, $n-25$ (nếu không âm) đều là thế thắng.
+Thế 1 thắng vì về được 0. Thế 2 chỉ về được 1 nên thua. Thế 3 về 2, thế 4 về 0 nên đều thắng. Thế 5 về được 4 và 1, đều là thế thắng, nên thua.
+Làm tiếp như vậy, các thế thua từ 1 đến 30 là $2;5;7;10;12;15;17;20;22$.
+Các thế từ 23 đến 30 đều thắng: bốc $1;4;9;16$ hoặc $25$ viên thì về được một thế thua trong danh sách trên (kể cả thế 0).
+Vậy có 9 giá trị.
+~chk
+w=[False]
+for n in range(1,31): w.append(any(not w[n-k*k] for k in range(1,6) if k*k<=n))
+r=sum(not w[n] for n in range(1,31))
+
+@ Chỉ được bốc lũy thừa của 2 | 2
+Một đống có $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một lũy thừa của 2 ($1;2;4;8;16;\dots$). Ai bốc được viên cuối cùng thì thắng.
+Với $n$ từ 1 đến 1000, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
+~ans 333 | giá trị
+~sol
+Với số nhỏ: 1 và 2 là thế thắng vì bốc hết được. Thế 3 chỉ về được 2 và 1 nên là thế thua. Ta đoán thế thua là các số chia hết cho 3.
+? Lũy thừa của 2 không bao giờ chia hết cho 3. Đó là lí do quy luật đúng với mọi $n$.
+Từ số chia hết cho 3, bốc một lũy thừa của 2 thì số còn lại không chia hết cho 3.
+Từ số chia 3 dư 1 thì bốc 1 viên, từ số chia 3 dư 2 thì bốc 2 viên, số còn lại chia hết cho 3.
+Từ 1 đến 1000 có 333 số chia hết cho 3.
+~chk
+w=[False]
+for n in range(1,1001): w.append(any(not w[n-2**k] for k in range(10) if 2**k<=n))
+r=sum(not w[n] for n in range(1,1001))
+
+@ Bẻ thanh sô cô la | 2
+Một thanh sô cô la hình chữ nhật gồm $6\times8$ ô vuông nhỏ. Hai người lần lượt bẻ, mỗi lượt chọn một miếng đang có và bẻ nó thành hai miếng theo một đường kẻ giữa các ô. Trò chơi kết thúc khi không còn bẻ được nữa.
+Hỏi cả hai người bẻ tổng cộng bao nhiêu lượt?
+~fig scale=0.5
+\foreach \x in {0,...,7}{\foreach \y in {0,...,5}{\filldraw[fill=brown!45,thick,rounded corners=1pt] (\x+0.05,\y+0.05) rectangle (\x+0.95,\y+0.95);}}\draw[very thick,do,dashed] (3,-0.4)--(3,6.4);
+~ans 47 | lượt
+~sol
+Lúc đầu có 1 miếng. Lúc kết thúc, mỗi ô là một miếng nên có $6\cdot8=48$ miếng.
+? Dù bẻ kiểu gì, mỗi lượt làm số miếng tăng đúng 1. Đại lượng này không phụ thuộc vào cách chơi.
+Vậy số lượt luôn bằng $48-1=47$. Vì 47 là số lẻ nên người đi trước luôn là người bẻ lượt cuối cùng, không cần chiến thuật gì.
+~chk
+@lru(None)
+def f(a,b):
+    S={f(x,b)|0 for x in ()}
+    K=set()
+    for x in range(1,a//2+1): K.add(1+f(x,b)+f(a-x,b))
+    for y in range(1,b//2+1): K.add(1+f(a,y)+f(a,b-y))
+    if not K: return 0
+    assert len(K)==1; return K.pop()
+r=f(6,8)
+
+@ Đưa quân vua về góc | 2
+Trên bàn cờ $8\times8$ có một quân vua. Hai người lần lượt đi, mỗi lượt đưa quân vua sang trái một ô, xuống dưới một ô, hoặc chéo xuống bên trái một ô. Ai đưa được quân vua vào ô ở góc dưới bên trái thì thắng.
+Nếu quân vua xuất phát ở một trong 63 ô còn lại, có bao nhiêu ô xuất phát để người đi sau có cách chơi chắc thắng?
+~fig scale=0.5
+\draw[thin] (0,0) grid (8,8);\draw[thick] (0,0) rectangle (8,8);\fill[cam!50] (0,0) rectangle (1,1);\node at (0.5,0.5) {$\star$};\node at (5.5,4.5) {\textbf{V}};\draw[->,thick,cam] (5.2,4.5)--(4.4,4.5);\draw[->,thick,cam] (5.5,4.15)--(5.5,3.4);\draw[->,thick,cam] (5.25,4.2)--(4.5,3.45);
+~sfig scale=0.5
+\foreach \x in {0,2,4,6}{\foreach \y in {0,2,4,6}{\fill[vang] (\x,\y) rectangle (\x+1,\y+1);}}\draw[thin] (0,0) grid (8,8);\draw[thick] (0,0) rectangle (8,8);\node at (0.5,0.5) {$\star$};
+~ans 15 | ô
+~sol
+Đánh số cột và hàng từ 0 đến 7, ô đích là $(0;0)$. Ô đích là thế thua với người đến lượt, vì đối thủ vừa thắng.
+? Làm bảng cho vài ô gần đích thì thấy thế thua là những ô có cả hai tọa độ đều chẵn.
+Từ ô có hai tọa độ chẵn, mỗi nước đi làm ít nhất một tọa độ thành lẻ.
+Từ ô có tọa độ lẻ: giảm 1 ở đúng những tọa độ lẻ (một hoặc cả hai) thì được ô có hai tọa độ chẵn, và đó là nước đi hợp lệ.
+Có $4\cdot4=16$ ô có hai tọa độ chẵn. Trừ ô đích còn 15 ô.
+~chk
+@lru(None)
+def w(x,y): return any(not w(x-a,y-b) for a,b in((1,0),(0,1),(1,1)) if x>=a and y>=b)
+r=sum(not w(x,y) for x in range(8) for y in range(8))-1
+
+@ Ba đống, mấy nước đi thắng? | 2
+Có ba đống sỏi gồm 7, 11 và 13 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng.
+Hỏi người đi trước có bao nhiêu nước đi đầu tiên khác nhau mà sau đó chắc chắn thắng?
+~ans 3 | nước đi
+~sol
+Viết số sỏi trong hệ nhị phân: $7=0111$, $11=1011$, $13=1101$.
+? Thế thua là thế cân bằng: đặt thẳng cột, cột nào cũng có chẵn chữ số 1. Người đi trước cần đưa về thế cân bằng.
+Cột thứ nhất có hai số 1, cột thứ hai có hai, cột thứ ba có hai, cột thứ tư có ba. Chỉ cột cuối bị lẻ.
+Cần đổi chữ số ở cột cuối của đúng một đống, từ 1 thành 0 để số sỏi giảm. Cả ba đống đều có chữ số cuối là 1 nên đống nào cũng làm được: bốc 1 viên ở đống 7, đống 11 hoặc đống 13.
+Vậy có 3 nước đi.
+~chk
+@lru(None)
+def w(t): return any(not w(tuple(sorted(t[:i]+(v,)+t[i+1:]))) for i in range(3) for v in range(t[i]))
+T=(7,11,13); r=sum(1 for i in range(3) for v in range(T[i]) if not w(tuple(sorted(T[:i]+(v,)+T[i+1:]))))
+
+@ Trừ đi một ước số | 2
+Trên bảng viết một số nguyên dương $n$. Hai người lần lượt chơi, mỗi lượt chọn một ước nguyên dương $d$ của số đang có trên bảng với $d$ nhỏ hơn số đó, rồi thay số trên bảng bằng hiệu của nó và $d$. Ai đến lượt mà trên bảng là số 1 thì thua.
+Với $n$ từ 1 đến 99, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
+~ans 50 | giá trị
+~sol
+Số 1 là thế thua. Từ 2 chỉ về được 1 nên 2 là thế thắng. Từ 3 chỉ về được 2 nên 3 là thế thua. Ta đoán thế thua là các số lẻ.
+? Số lẻ chỉ có ước lẻ, mà lẻ trừ lẻ thì ra chẵn. Số chẵn luôn có ước 1, trừ 1 thì ra lẻ.
+Vậy từ số lẻ, đi kiểu gì cũng trao số chẵn cho đối thủ. Từ số chẵn, trừ 1 là trao được số lẻ. Số trên bảng giảm dần nên cuối cùng người nhận số lẻ sẽ gặp số 1.
+Từ 1 đến 99 có 50 số lẻ.
+~chk
+w=[None,False]
+for n in range(2,100): w.append(any(not w[n-d] for d in range(1,n) if n%d==0))
+r=sum(not w[n] for n in range(1,100))
+
+@ Lấy đồng xu chia đôi hàng | 2
+Có 15 đồng xu xếp thành một hàng sát nhau, đánh số từ 1 đến 15. Hai người lần lượt lấy, mỗi lượt lấy một đồng xu, hoặc lấy hai đồng xu đang nằm sát nhau (giữa chúng chưa có đồng nào bị lấy đi). Ai lấy được đồng xu cuối cùng thì thắng.
+Người đi trước muốn lượt đầu lấy đúng một đồng, để từ đó bắt chước được mọi nước đi của đối thủ. Người đó phải lấy đồng xu thứ mấy?
+~fig scale=0.62
+\foreach \i in {1,...,15}{\filldraw[fill=vang,thick] (\i,0) circle (0.42);\node at (\i,0) {\footnotesize\i};}
+~ans 8
+~sol
+Muốn bắt chước thì hai phần còn lại ở hai bên phải giống hệt nhau.
+? Khi đó đối thủ lấy một hoặc hai đồng ở bên này thì ta lấy đúng những đồng đối xứng ở bên kia. Hai đồng nằm ở hai bên không còn sát nhau nên đối thủ không thể lấy cùng lúc.
+Lấy đồng ở chính giữa: đồng xu thứ 8, mỗi bên còn 7 đồng.
+Sau mỗi lượt của ta, hai bên vẫn giống nhau, nên ta luôn còn nước đi và là người lấy đồng cuối cùng.
+~chk
+@lru(None)
+def g(n):
+    S=set()
+    for k in (1,2):
+        for i in range(n-k+1): S.add(g(i)^g(n-k-i))
+    m=0
+    while m in S: m+=1
+    return m
+c=[i for i in range(1,16) if g(i-1)^g(15-i)==0]; assert 8 in c; r=[i for i in c if i-1==15-i][0]
+
+@ Không được bốc quá hai lần lượt trước | 3
+Có một đống 20 viên sỏi. Người đi trước bốc bao nhiêu viên cũng được, nhưng không được bốc hết. Từ đó trở đi, mỗi lượt bốc ít nhất 1 viên và nhiều nhất gấp đôi số viên mà đối thủ vừa bốc. Ai bốc được viên cuối cùng thì thắng.
+Hỏi ở lượt đầu tiên, người đi trước bốc ít nhất bao nhiêu viên để có cách chơi chắc thắng?
+~ans 2 | viên
+~sol
+Với số nhỏ, người đi trước thua khi đống có $2;3;5;8;13$ viên. Đó là các số Fibonacci.
+? Mỗi số nguyên dương viết được thành tổng các số Fibonacci không liền nhau trong dãy $1;2;3;5;8;13;21;\dots$. Cách chơi tốt là bốc đúng số nhỏ nhất trong tổng đó.
+Ta có $20=13+5+2$. Người đi trước bốc 2 viên, đối thủ được bốc nhiều nhất 4 viên.
+Số nhỏ nhất còn lại trong tổng là 5, lớn hơn 4, nên đối thủ không lấy hết được phần 5 viên này. Đối thủ bốc thế nào thì ta cũng viết lại phần còn lại thành tổng Fibonacci và bốc được số nhỏ nhất của nó, vì số đó không vượt quá hai lần số viên đối thủ vừa bốc.
+Nếu bốc 1 viên, còn 19 viên và đối thủ được bốc 1 hoặc 2 viên. Vì $19=13+5+1$ nên đối thủ bốc 1 viên và nắm được cách chơi trên.
+Vậy phải bốc ít nhất 2 viên.
+~chk
+@lru(None)
+def w(n,m): return any(k==n or not w(n-k,2*k) for k in range(1,min(n,m)+1))
+c=[k for k in range(1,20) if not w(20-k,2*k)]; r=min(c)
+assert [n for n in range(2,22) if not w(n,n-1)]==[2,3,5,8,13,21]
+
+@ Bốc một đống hoặc bốc đều hai đống | 3
+Có hai đống sỏi. Hai người lần lượt chơi, mỗi lượt hoặc bốc một số viên tùy ý (ít nhất 1) ở một đống, hoặc bốc ở cả hai đống cùng một số viên (ít nhất 1). Ai bốc được viên cuối cùng thì thắng. Biết đống thứ nhất có 8 viên, đống thứ hai có nhiều hơn 8 viên và người đi sau có cách chơi chắc thắng.
+Hỏi đống thứ hai có bao nhiêu viên?
+~ans 13 | viên
+~sol
+Lập danh sách các thế thua $(a;b)$ với $a<b$, bắt đầu từ $(0;0)$.
+Từ $(1;2)$ chỉ về được $(0;2)$, $(1;1)$, $(1;0)$, $(0;1)$, đều là thế thắng, nên $(1;2)$ là thế thua.
+? Hai thế thua không thể có chung một đống bằng nhau, cũng không thể có cùng hiệu $b-a$, vì nếu có thì từ thế lớn đi một nước là về thế nhỏ. Vậy thế thua tiếp theo lấy $a$ là số nhỏ nhất chưa dùng, còn hiệu $b-a$ tăng thêm 1.
+Hiệu 2: số nhỏ nhất chưa dùng là 3, được $(3;5)$. Hiệu 3: $(4;7)$. Hiệu 4: $(6;10)$. Hiệu 5: số nhỏ nhất chưa dùng là 8, được $(8;13)$.
+Vậy đống thứ hai có 13 viên.
+~chk
+@lru(None)
+def w(a,b): return any(not w(x,b) for x in range(a)) or any(not w(a,y) for y in range(b)) or any(not w(a-k,b-k) for k in range(1,min(a,b)+1))
+c=[b for b in range(9,31) if not w(8,b)]; assert len(c)==1; r=c[0]
+
+@ Cộng một hoặc gấp đôi | 3
+Hai bạn An và Bình chọn trước một số nguyên dương $N$. An viết số 1 lên bảng. Sau đó hai bạn lần lượt viết, bắt đầu từ Bình: nếu số vừa viết là $n$ thì bạn đến lượt viết $n+1$ hoặc $2n$, miễn là không vượt quá $N$. Ai viết được số $N$ thì thắng.
+Với $N$ từ 2 đến 100, có bao nhiêu giá trị của $N$ để Bình có cách chơi chắc thắng?
+~ans 7 | giá trị
+~sol
+Nếu $N$ lẻ thì An thắng: An viết số lẻ, Bình buộc phải viết số chẵn (cộng 1 hoặc gấp đôi đều ra số chẵn), rồi An cộng 1. An luôn giữ các số lẻ nên viết được $N$.
+Xét $N$ chẵn. Gọi người thắng tại số $m$ là người mà sau khi viết $m$ thì chắc thắng.
+? Các số lớn hơn $\dfrac N2$ không gấp đôi được nữa, chỉ cộng 1, nên viết số chẵn là thắng. Vậy số $\dfrac N2$ là số nên tránh: viết xong $\dfrac N2$ thì đối thủ gấp đôi và thắng ngay.
+Với các số từ $\dfrac N4$ đến $\dfrac N2$: gấp đôi luôn cho số chẵn lớn hơn $\dfrac N2$ và thắng, nên viết bất kì số nào trong đoạn này (lớn hơn $\dfrac N4$) đều thua.
+Vì thế ai viết được số $\left\lfloor\dfrac N4\right\rfloor$ thì thắng: đối thủ cộng 1 hay gấp đôi đều rơi vào đoạn xấu. Bài toán với $N$ chẵn trở thành bài toán với $\left\lfloor\dfrac N4\right\rfloor$.
+Bắt đầu từ $N=2$ (Bình thắng) và $N=1$ (An thắng), số chẵn $N$ mà Bình thắng thỏa mãn $\left\lfloor\dfrac N4\right\rfloor$ cũng là số Bình thắng.
+Từ 2 được $8$ và $10$. Từ 8 được $32;34$. Từ 10 được $40;42$. Các số tiếp theo lớn hơn 100.
+Vậy có 7 giá trị: $2;8;10;32;34;40;42$.
+~chk
+def B(N):
+    @lru(None)
+    def w(n): return any(x==N or not w(x) for x in {n+1,2*n} if x<=N)
+    return w(1)
+L=[N for N in range(2,101) if B(N)]; r=len(L); assert L==[2,8,10,32,34,40,42]

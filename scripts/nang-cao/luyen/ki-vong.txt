@@ -1,0 +1,225 @@
+intro: Hai công cụ dùng được cho hầu hết các bài: tách đại lượng thành tổng của những phần rất đơn giản rồi cộng kì vọng, hoặc lập phương trình theo bước đầu tiên.
+
+@ Một lượt quay trúng thưởng | 1
+Một vòng quay chia thành 10 ô bằng nhau: 5 ô không có thưởng, 3 ô thưởng 10 nghìn đồng, 1 ô thưởng 20 nghìn đồng và 1 ô thưởng 35 nghìn đồng. Mỗi lượt quay dừng ngẫu nhiên ở một ô.
+Hỏi trung bình một lượt quay nhận được bao nhiêu nghìn đồng?
+~ans 8,5 | nghìn đồng
+~sol
+Gọi $X$ là số tiền thưởng của một lượt, tính bằng nghìn đồng. $X$ nhận các giá trị $0;10;20;35$ với xác suất lần lượt là $0,5;\ 0,3;\ 0,1;\ 0,1$.
+? Kì vọng là trung bình có trọng số: giá trị nào hay xảy ra hơn thì được tính nhiều hơn.
+$$ E(X)=0\cdot0,5+10\cdot0,3+20\cdot0,1+35\cdot0,1=8,5
+Trung bình một lượt quay được 8,5 nghìn đồng. Nếu giá một lượt cao hơn số này thì về lâu dài người chơi lỗ.
+~chk
+r=F(0*5+10*3+20+35,10)
+
+@ Khoanh bừa cả bài trắc nghiệm | 1
+Một bài trắc nghiệm có 20 câu, mỗi câu có 4 phương án và chỉ một phương án đúng. Một bạn không học bài, khoanh ngẫu nhiên cả 20 câu.
+Hỏi trung bình bạn đó đúng bao nhiêu câu?
+~ans 5 | câu
+~sol
+Gọi $X_i$ bằng 1 nếu câu thứ $i$ đúng, bằng 0 nếu sai. Số câu đúng là $X=X_1+X_2+\dots+X_{20}$.
+? Kì vọng của tổng bằng tổng các kì vọng, nên chỉ cần tính cho một câu.
+Mỗi câu đúng với xác suất $\dfrac14$ nên $E(X_i)=\dfrac14$.
+Vậy $E(X)=20\cdot\dfrac14=5$.
+~chk
+r=sum(k*comb_n*F(1,4)**k*F(3,4)**(20-k) for k in range(21) for comb_n in [math.comb(20,k)])
+
+@ Bắn đến khi trúng | 1
+Một xạ thủ bắn vào bia, mỗi phát trúng với xác suất 0,4, các phát độc lập. Anh bắn liên tiếp cho đến khi trúng lần đầu thì dừng.
+Hỏi trung bình anh phải bắn bao nhiêu phát?
+~ans 2,5 | phát
+~sol
+Gọi $E$ là số phát bắn trung bình.
+? Phát đầu tiên luôn phải bắn. Nếu trượt (xác suất 0,6) thì mọi thứ lặp lại như lúc đầu, cần thêm trung bình $E$ phát nữa.
+$$ E=1+0,6E
+Suy ra $0,4E=1$, $E=2,5$. Nói chung, nếu mỗi lần thành công với xác suất $p$ thì trung bình cần $\dfrac1p$ lần.
+~chk
+r=F(5,2); assert abs(sum(k*.4*.6**(k-1) for k in range(1,400))-2.5)<1e-9
+
+@ Bốc trúng quà của chính mình | 1
+Mười bạn trong lớp, mỗi bạn góp một món quà rồi bỏ chung vào một thùng. Các món quà được trộn đều và chia ngẫu nhiên cho 10 bạn, mỗi bạn một món.
+Hỏi trung bình có bao nhiêu bạn nhận lại đúng món quà của mình?
+~ans 1 | bạn
+~sol
+Nếu tính xác suất có đúng 0, 1, 2, … bạn nhận lại quà của mình thì rất dài.
+? Kì vọng của tổng bằng tổng các kì vọng, kể cả khi các phần phụ thuộc lẫn nhau. Vậy chỉ cần xét từng bạn.
+Mỗi bạn nhận lại đúng quà của mình với xác suất $\dfrac1{10}$, nên phần đóng góp của mỗi bạn là $\dfrac1{10}$.
+Tổng cộng $10\cdot\dfrac1{10}=1$ bạn. Kết quả này đúng với mọi số bạn.
+~chk
+n=7; r=F(sum(sum(p[i]==i for i in range(n)) for p in perm(range(n))),fac(n)); assert r==10*F(1,10)
+
+@ Thang máy dừng mấy lần? | 2
+Năm người bước vào thang máy ở tầng trệt của một tòa nhà có 4 tầng lầu. Mỗi người chọn ngẫu nhiên một trong 4 tầng lầu để ra, độc lập với nhau. Thang máy chỉ dừng ở tầng có người ra và không ai vào thêm.
+Hỏi trung bình thang máy dừng bao nhiêu lần, làm tròn đến hàng phần trăm?
+~ans 3,05 | lần
+~sol
+Số lần dừng bằng số tầng có ít nhất một người ra. Xét riêng từng tầng.
+? Một tầng không có ai ra khi cả 5 người đều chọn tầng khác, xác suất là $\left(\dfrac34\right)^5$. Các tầng phụ thuộc nhau, nhưng cộng kì vọng thì không cần độc lập.
+Mỗi tầng được dừng với xác suất $1-\left(\dfrac34\right)^5$.
+$$ E=4\left(1-\dfrac{243}{1024}\right)=\dfrac{781}{256}\approx3,05
+Trung bình thang máy dừng khoảng 3,05 lần.
+~chk
+r=F(sum(len(set(s)) for s in product(range(4),repeat=5)),4**5)
+
+@ Những cặp bạn cùng tháng sinh | 2
+Một nhóm có 8 bạn. Giả sử mỗi bạn sinh vào một trong 12 tháng với khả năng như nhau, độc lập với nhau. Đếm số cặp hai bạn sinh cùng tháng, chẳng hạn ba bạn cùng sinh tháng Năm thì được tính là 3 cặp.
+Hỏi trung bình có bao nhiêu cặp như vậy, làm tròn đến hàng phần trăm?
+~ans 2,33 | cặp
+~sol
+Nhóm có $\mathrm C_8^2=28$ cặp bạn.
+? Tách số cặp cùng tháng sinh thành tổng của 28 phần, mỗi phần ứng với một cặp và chỉ bằng 0 hoặc 1.
+Hai bạn bất kì sinh cùng tháng với xác suất $\dfrac1{12}$: bạn thứ nhất sinh tháng nào cũng được, bạn thứ hai phải trùng.
+Vậy số cặp trung bình là $\dfrac{28}{12}\approx2,33$. Chỉ với 8 bạn mà trung bình đã có hơn hai cặp.
+~chk
+r=F(28,12); q=sum(F(math.comb(8,k))*F(1,12)**k*F(11,12)**(8-k)*F(k*(k-1),2) for k in range(9))*12; assert q==r
+
+@ Lấy số lớn hơn trong hai xúc xắc | 2
+Gieo đồng thời hai con xúc xắc cân đối và ghi lại số chấm lớn hơn (nếu hai mặt bằng nhau thì ghi số chấm đó).
+Hỏi trung bình số được ghi bằng bao nhiêu, làm tròn đến hàng phần trăm?
+~ans 4,47
+~sol
+Gọi $M$ là số được ghi, nhận giá trị từ 1 đến 6.
+? Tính $P(M\le k)$ dễ hơn tính $P(M=k)$: số lớn hơn không quá $k$ khi cả hai mặt đều không quá $k$, có $k^2$ khả năng trong 36.
+Số khả năng để $M=k$ là $k^2-(k-1)^2=2k-1$.
+Nhân từng giá trị $k$ với $2k-1$ rồi cộng lại.
+$$ E(M)=\dfrac{1+6+15+28+45+66}{36}=\dfrac{161}{36}\approx4,47
+Trung bình số được ghi khoảng 4,47, lớn hơn khá nhiều so với 3,5 của một con xúc xắc.
+~chk
+r=F(sum(max(a,b) for a in range(1,7) for b in range(1,7)),36)
+
+@ Đứng từ đầu hàng nhìn được mấy người? | 2
+Sáu bạn có chiều cao đôi một khác nhau đứng ngẫu nhiên thành một hàng dọc. Cô giáo đứng ở đầu hàng và chỉ nhìn thấy những bạn cao hơn tất cả các bạn đứng trước mình.
+Hỏi trung bình cô giáo nhìn thấy bao nhiêu bạn?
+~fig scale=0.75
+\foreach \i/\h/\c in {1/2.1/cam!50,2/1.5/xam,3/2.7/cam!50,4/1.8/xam,5/2.4/xam,6/3.2/cam!50}{\filldraw[fill=\c,thick,rounded corners=3pt] (1.3*\i-0.3,0) rectangle (1.3*\i+0.3,\h-0.5);\filldraw[fill=\c,thick] (1.3*\i,\h-0.24) circle (0.24);}\draw[thick] (-0.9,0)--(8.6,0);\draw[->,thick] (-0.7,1.6)--(0.6,1.6);\node[above] at (-0.2,1.6) {\footnotesize nhìn};
+~ans 2,45 | bạn
+~sol
+Gọi $X_k$ bằng 1 nếu cô nhìn thấy bạn đứng thứ $k$, bằng 0 nếu không.
+? Cô nhìn thấy bạn thứ $k$ khi bạn đó cao nhất trong $k$ bạn đầu hàng. Trong $k$ bạn này, ai cũng có khả năng cao nhất như nhau, nên xác suất là $\dfrac1k$.
+$$ E=1+\dfrac12+\dfrac13+\dfrac14+\dfrac15+\dfrac16=\dfrac{147}{60}=2,45
+Trung bình cô giáo nhìn thấy 2,45 bạn.
+~chk
+t=0
+for p in perm(range(6)):
+    m=-1
+    for x in p:
+        if x>m: t+=1; m=x
+r=F(t,720)
+
+@ Lá đặc biệt đầu tiên nằm ở đâu? | 2
+Một bộ gồm 27 lá bài, trong đó có 3 lá đặc biệt, được xáo kĩ rồi lật lần lượt từng lá từ trên xuống.
+Hỏi trung bình phải lật bao nhiêu lá để gặp lá đặc biệt đầu tiên (tính cả lá đặc biệt đó)?
+~ans 7 | lá
+~sol
+Ba lá đặc biệt chia 24 lá thường thành 4 nhóm: trước lá đặc biệt thứ nhất, giữa thứ nhất và thứ hai, giữa thứ hai và thứ ba, sau lá thứ ba.
+? Do tính đối xứng, bốn nhóm có số lá trung bình bằng nhau, vì mỗi lá thường rơi vào nhóm nào cũng với khả năng $\dfrac14$.
+Trung bình mỗi nhóm có $\dfrac{24}4=6$ lá.
+Vậy trước lá đặc biệt đầu tiên có trung bình 6 lá thường, và phải lật $6+1=7$ lá.
+~chk
+r=F(sum(min(c) for c in comb(range(1,28),3)),math.comb(27,3))
+
+@ Trung bình bao nhiêu cặp ngược? | 2
+Viết các số từ 1 đến 8 theo một thứ tự ngẫu nhiên. Một cặp hai số gọi là cặp ngược nếu số lớn hơn đứng trước số nhỏ hơn. Số cặp ngược chính là số lần đổi chỗ hai số đứng cạnh nhau mà thuật toán sắp xếp nổi bọt phải làm.
+Hỏi trung bình dãy số có bao nhiêu cặp ngược?
+~ans 14 | cặp
+~sol
+Có $\mathrm C_8^2=28$ cặp số.
+? Xét một cặp cố định, chẳng hạn 3 và 7. Trong một thứ tự ngẫu nhiên, 7 đứng trước 3 hay 3 đứng trước 7 có khả năng như nhau.
+Mỗi cặp là cặp ngược với xác suất $\dfrac12$, đóng góp $\dfrac12$ vào kì vọng.
+Vậy trung bình có $28\cdot\dfrac12=14$ cặp ngược, bằng đúng một nửa mức nhiều nhất.
+~chk
+n=8; r=F(sum(sum(p[i]>p[j] for i in range(n) for j in range(i+1,n)) for p in perm(range(n))),fac(n))
+
+@ Chờ hai mặt ngửa liền nhau | 2
+Tung liên tiếp một đồng xu cân đối cho đến khi được hai mặt ngửa liền nhau thì dừng.
+Hỏi trung bình phải tung bao nhiêu lần?
+~ans 6 | lần
+~sol
+Gọi $a$ là số lần tung trung bình khi chưa có gì, $b$ là số lần tung thêm trung bình khi lần vừa rồi ngửa.
+? Trạng thái chỉ là "đang có bao nhiêu mặt ngửa liền nhau ở cuối". Ra sấp thì về lại từ đầu.
+$$ a=1+\dfrac12b+\dfrac12a,\qquad b=1+\dfrac12a
+Từ phương trình thứ nhất $a=2+b$. Thế vào phương trình thứ hai: $b=1+\dfrac12(2+b)$ nên $b=4$.
+Vậy $a=6$ lần.
+~chk
+a,b=sp.symbols('a b'); z=sp.solve([a-1-b/2-a/2,b-1-a/2],[a,b]); r=int(z[a])
+p=[1.0,0.0]; e=0
+for _ in range(3000): e+=sum(p); p=[(p[0]+p[1])/2,p[0]/2]
+assert abs(e-6)<1e-9
+
+@ Được gieo lại một lần | 2
+Trong một trò chơi, bạn gieo một con xúc xắc cân đối và được số điểm bằng số chấm. Nếu không vừa ý, bạn được gieo lại đúng một lần và phải nhận kết quả của lần gieo sau. Bạn luôn chọn theo cách có lợi nhất về trung bình.
+Hỏi trung bình bạn được bao nhiêu điểm?
+~ans 4,25 | điểm
+~sol
+Một lần gieo cho trung bình $\dfrac{1+2+3+4+5+6}6=3,5$ điểm.
+? Nên gieo lại khi nào? Khi số điểm đang có ít hơn số điểm trung bình của lần gieo lại, tức là ít hơn 3,5.
+Vậy được 4, 5, 6 thì giữ, được 1, 2, 3 thì gieo lại.
+Với xác suất $\dfrac12$ bạn giữ, trung bình được $\dfrac{4+5+6}3=5$ điểm. Với xác suất $\dfrac12$ bạn gieo lại, trung bình được 3,5 điểm.
+Kì vọng bằng $\dfrac12\cdot5+\dfrac12\cdot3,5=4,25$ điểm.
+~chk
+r=sum(max(F(k),F(7,2)) for k in range(1,7))/6
+
+@ Đi dạo cho đến khi ra khỏi phố | 3
+Một người đứng ở ngã tư số 3 trên một con phố thẳng có các ngã tư đánh số từ 0 đến 7. Mỗi phút, người đó đi sang ngã tư liền trước hoặc liền sau với khả năng như nhau, và dừng khi đến ngã tư số 0 hoặc số 7.
+Hỏi trung bình sau bao nhiêu phút thì người đó dừng?
+~fig scale=1
+\draw[very thick] (0,0)--(7,0);\foreach \i in {0,...,7}{\filldraw[fill=white,thick] (\i,0) circle (0.2);\node[below] at (\i,-0.25) {\i};}\foreach \i in {0,7}{\filldraw[fill=do!50,thick] (\i,0) circle (0.2);}\filldraw[fill=cam!70,thick] (3,0) circle (0.2);\draw[->,thick,xanh] (2.9,0.3) to[bend right=40] node[above] {$\frac12$} (2.05,0.3);\draw[->,thick,xanh] (3.1,0.3) to[bend left=40] node[above] {$\frac12$} (3.95,0.3);
+~ans 12 | phút
+~sol
+Gọi $e_k$ là số phút trung bình khi đang ở ngã tư số $k$. Ta có $e_0=e_7=0$.
+Sau một phút, người đó ở $k-1$ hoặc $k+1$.
+$$ e_k=1+\dfrac{e_{k-1}+e_{k+1}}2
+? Viết lại thành $(e_{k+1}-e_k)-(e_k-e_{k-1})=-2$: hiệu của hai số liền nhau giảm đều 2 đơn vị, nên $e_k$ là một tam thức bậc hai của $k$ với hệ số cao nhất bằng $-1$.
+Tam thức đó bằng 0 tại $k=0$ và $k=7$, nên $e_k=k(7-k)$. Thử lại thấy thỏa mãn phương trình.
+Vậy $e_3=3\cdot4=12$ phút.
+~chk
+A=sp.zeros(8,8); b=sp.zeros(8,1); A[0,0]=A[7,7]=1
+for k in range(1,7): A[k,k]=2; A[k,k-1]=A[k,k+1]=-1; b[k]=2
+r=int(A.LUsolve(b)[3])
+
+@ Kiến đi tìm đỉnh đối diện | 3
+Một con kiến ở một đỉnh của hình lập phương, hạt đường ở đỉnh đối diện qua tâm hình lập phương. Mỗi bước, kiến chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
+Hỏi trung bình kiến phải bò bao nhiêu cạnh để đến được hạt đường?
+~ans 10 | cạnh
+~sol
+Chỉ cần quan tâm con kiến còn cách hạt đường mấy cạnh. Gọi $a$, $b$, $c$ là số cạnh trung bình phải bò khi còn cách 3, 2, 1 cạnh.
+? Ở khoảng cách 3, cả ba cạnh đều đưa về khoảng cách 2. Ở khoảng cách 2, hai cạnh đưa về gần hơn, một cạnh đưa ra xa. Ở khoảng cách 1, một cạnh đến đích, hai cạnh đưa ra xa.
+$$ a=1+b,\qquad b=1+\dfrac13a+\dfrac23c,\qquad c=1+\dfrac23b
+Thế $a$ và $c$ vào phương trình giữa: $b=1+\dfrac{1+b}3+\dfrac23+\dfrac49b$, tức là $\dfrac29b=2$, $b=9$.
+Vậy $a=10$. Đường ngắn nhất chỉ có 3 cạnh, nhưng đi ngẫu nhiên thì trung bình mất 10 cạnh.
+~chk
+a,b,c=sp.symbols('a b c'); z=sp.solve([a-1-b,b-1-a/3-2*c/3,c-1-2*b/3],[a,b,c]); r=int(z[a])
+p={(0,0,0):1.0}; e=0
+for _ in range(2000):
+    e+=sum(p.values()); w={}
+    for v,q in p.items():
+        for i in range(3):
+            u=tuple(v[j]^(i==j) for j in range(3))
+            if u!=(1,1,1): w[u]=w.get(u,0)+q/3
+    p=w
+assert abs(e-10)<1e-9
+
+@ Nối các đầu dây thành vòng | 3
+Trong một hộp có 5 sợi dây. Mỗi lần, lấy ngẫu nhiên hai đầu dây trong số các đầu còn tự do rồi buộc lại với nhau, làm như vậy cho đến khi không còn đầu dây nào tự do. Kết quả là một số vòng dây kín.
+Hỏi trung bình có bao nhiêu vòng dây, làm tròn đến hàng phần trăm?
+~fig scale=0.7
+\foreach \i/\c in {0/xanh,1/cam,2/la,3/do,4/gray}{\draw[\c,line width=1.6pt] (1.7*\i,0) .. controls (1.7*\i+0.9,0.8) and (1.7*\i-0.5,1.6) .. (1.7*\i+0.4,2.4);\fill[\c] (1.7*\i,0) circle (0.11);\fill[\c] (1.7*\i+0.4,2.4) circle (0.11);}
+~ans 1,79 | vòng
+~sol
+Có 10 đầu dây nên phải buộc 5 lần. Mỗi lần buộc hoặc tạo ra một vòng kín, hoặc nối hai đoạn dây thành một đoạn dài hơn. Dù thế nào, số đoạn dây tự do cũng giảm 1.
+? Khi còn $k$ đoạn dây thì có $2k$ đầu. Lấy một đầu trước, đầu thứ hai là một trong $2k-1$ đầu còn lại, và chỉ một đầu trong đó thuộc cùng đoạn dây. Vậy lần buộc này tạo ra vòng với xác suất $\dfrac1{2k-1}$.
+Cộng kì vọng của 5 lần buộc, ứng với $k=5;4;3;2;1$.
+$$ E=\dfrac19+\dfrac17+\dfrac15+\dfrac13+1\approx1,79
+Trung bình có khoảng 1,79 vòng dây.
+~chk
+r=sum(F(1,2*k-1) for k in range(1,6))
+def go(free,links):
+    if not free: 
+        seen=set(); c=0
+        for s in range(5):
+            if s in seen: continue
+            c+=1; e=2*s
+            while e//2 not in seen: seen.add(e//2); e=links[e^1]
+        return F(c)
+    a=free[0]; return sum(go(tuple(x for x in free[1:] if x!=b),{**links,a:b,b:a}) for b in free[1:])/(len(free)-1)
+assert go(tuple(range(10)),{})==r
