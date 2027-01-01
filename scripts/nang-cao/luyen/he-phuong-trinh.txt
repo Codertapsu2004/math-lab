@@ -1,0 +1,231 @@
+intro: Mỗi hệ trong bộ này che giấu một quan hệ đơn giản giữa các ẩn. Em hãy thử cộng, trừ, chia hai phương trình hoặc phân tích một phương trình thành tích trước khi nghĩ đến phép thế.
+
+@ Màn hình có đường chéo cho trước | 1
+Một tấm bảng quảng cáo hình chữ nhật có diện tích 48 dm² và đường chéo dài 10 dm.
+Hỏi chu vi của tấm bảng là bao nhiêu đềximét?
+~fig scale=0.42
+\filldraw[fill=nen,thick] (0,0) rectangle (8,6);\draw[thick,cam] (0,0)--(8,6) node[midway,above left]{10 dm};
+\node[below] at (4,0) {$x$};\node[right] at (8,3) {$y$};\node at (5.3,1.5) {$S=48$ dm²};
+~ans 28 | dm
+~sol
+Gọi hai kích thước của tấm bảng là $x$, $y$ (dm), $x,y>0$. Ta có hệ
+$$ \begin{cases}xy=48\\ x^2+y^2=100\end{cases}
+? Đề chỉ hỏi chu vi, tức là chỉ cần $x+y$. Không nhất thiết phải tìm riêng từng ẩn.
+Ta có $(x+y)^2=x^2+y^2+2xy=100+96=196$. Vì $x+y>0$ nên $x+y=14$.
+Chu vi của tấm bảng là $2\cdot14=28$ dm (kích thước là 6 dm và 8 dm).
+~chk
+s=[(x,y) for x,y in sp.solve([sp.Symbol('x')*sp.Symbol('y')-48,sp.Symbol('x')**2+sp.Symbol('y')**2-100],[sp.Symbol('x'),sp.Symbol('y')]) if x>0 and y>0]; r=2*sum(s[0])
+
+@ Hệ đối xứng theo tổng và tích | 1
+Cho hai số thực dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+xy=23\\ x^2+y^2=34\end{cases}$
+Tính giá trị của biểu thức $x^3+y^3$.
+~ans 152
+~sol
+Đặt $S=x+y$, $P=xy$ với $S>0$, $P>0$. Hệ trở thành $S+P=23$ và $S^2-2P=34$.
+Thế $P=23-S$ vào phương trình thứ hai: $S^2+2S-80=0\Leftrightarrow S=8$ hoặc $S=-10$. Vì $S>0$ nên $S=8$, $P=15$.
+Ta có $S^2-4P=4\ge0$ nên $x$, $y$ tồn tại (là 3 và 5).
+Vậy $x^3+y^3=S^3-3SP=512-360=152$.
+~chk
+c={round(x**3+y**3,6) for x in np.arange(0.5,10,0.5) for y in np.arange(0.5,10,0.5) if abs(x+y+x*y-23)<1e-9 and abs(x*x+y*y-34)<1e-9}; assert len(c)==1; r=c.pop()
+
+@ Cắt hình vuông thành hai hình chữ nhật | 1
+Một tấm tôn hình vuông được cắt bởi một đường thẳng song song với cạnh thành hai hình chữ nhật có chiều rộng lần lượt là $x$ và $y$ (mét) như hình vẽ. Diện tích hai hình chữ nhật lần lượt là 10 m² và 15 m².
+Tính giá trị của tích $xy$.
+~fig scale=0.72
+\fill[nen] (0,0) rectangle (2,5);\fill[vang] (2,0) rectangle (5,5);\draw[thick] (0,0) rectangle (5,5) (2,0)--(2,5);
+\node at (1,2.5) {10 m²};\node at (3.5,2.5) {15 m²};\node[below] at (1,0) {$x$};\node[below] at (3.5,0) {$y$};\node[left] at (0,2.5) {$x+y$};
+~ans 6
+~sol
+Cạnh của hình vuông là $x+y$. Diện tích hai hình chữ nhật cho ta hệ
+$$ \begin{cases}x(x+y)=10\\ y(x+y)=15\end{cases}
+Cộng hai phương trình: $(x+y)^2=25$. Vì $x,y>0$ nên $x+y=5$.
+Thay lại vào từng phương trình được $x=2$, $y=3$. Vậy $xy=6$.
+~chk
+x=root(lambda x:x*(x+1.5*x)-10,0.1,10); r=x*1.5*x
+
+@ Hai xe cùng đi một quãng đường | 1
+Hai ô tô khởi hành cùng lúc từ thành phố $M$ đến thành phố $N$ cách nhau 120 km. Mỗi giờ ô tô thứ nhất đi nhanh hơn ô tô thứ hai 10 km nên đến $N$ sớm hơn ô tô thứ hai đúng 1 giờ. Vận tốc mỗi xe không đổi trên cả quãng đường.
+Hỏi vận tốc của ô tô thứ nhất là bao nhiêu km/h?
+~ans 40 | km/h
+~sol
+Gọi vận tốc và thời gian đi của ô tô thứ nhất là $v$ (km/h) và $t$ (giờ), $v>10$, $t>0$. Ô tô thứ hai đi với vận tốc $v-10$ trong thời gian $t+1$. Ta có hệ
+$$ \begin{cases}vt=120\\ (v-10)(t+1)=120\end{cases}
+Khai triển phương trình thứ hai: $vt+v-10t-10=120$. Kết hợp với $vt=120$ được $v=10t+10$.
+Thế vào phương trình thứ nhất: $(10t+10)t=120\Leftrightarrow t^2+t-12=0\Leftrightarrow t=3$ (loại $t=-4$).
+Vậy $v=40$ km/h.
+~chk
+r=root(lambda v:120/(v-10)-120/v-1,10.5,200)
+
+@ Hai vòi nước cùng chảy | 1
+Hai vòi nước cùng chảy vào một bể cạn thì sau 6 giờ bể đầy. Nếu chảy riêng thì vòi thứ nhất làm đầy bể nhanh hơn vòi thứ hai 5 giờ. Lưu lượng của mỗi vòi không đổi.
+Hỏi nếu chảy riêng thì vòi thứ nhất làm đầy bể sau bao nhiêu giờ?
+~ans 10 | giờ
+~sol
+Gọi $x$, $y$ (giờ) lần lượt là thời gian vòi thứ nhất, vòi thứ hai chảy riêng đầy bể, $x,y>6$. Trong một giờ, mỗi vòi chảy được $\dfrac1x$ và $\dfrac1y$ bể. Ta có hệ
+$$ \begin{cases}\dfrac1x+\dfrac1y=\dfrac16\\ y-x=5\end{cases}
+Thế $y=x+5$: $6(2x+5)=x(x+5)\Leftrightarrow x^2-7x-30=0\Leftrightarrow x=10$ hoặc $x=-3$.
+Vì $x>6$ nên $x=10$. Vậy vòi thứ nhất chảy riêng trong 10 giờ thì đầy bể.
+~chk
+r=root(lambda x:1/x+1/(x+5)-1/6,6.1,100)
+
+@ Hai xe gặp nhau trên đường | 2
+Cùng một lúc, xe thứ nhất đi từ $A$ đến $B$, xe thứ hai đi từ $B$ đến $A$ trên cùng một con đường, mỗi xe đi với vận tốc không đổi. Sau khi gặp nhau, xe thứ nhất đi tiếp 4 giờ nữa thì đến $B$, xe thứ hai đi tiếp 9 giờ nữa thì đến $A$.
+Hỏi hai xe gặp nhau sau bao nhiêu giờ kể từ lúc khởi hành?
+~fig scale=0.95
+\draw[thick] (0,0)--(8,0);\diem{(0,0)}{below}{$A$}\diem{(8,0)}{below}{$B$}\diem{(4.8,0)}{below}{$G$}
+\draw[->,very thick,xanh] (0.1,0.25)--(4.7,0.25) node[midway,above]{xe 1: $t$ giờ};\draw[->,very thick,xanh,dashed] (4.9,0.25)--(7.9,0.25) node[midway,above]{4 giờ};
+\draw[->,very thick,cam] (7.9,-0.75)--(4.9,-0.75) node[midway,below]{xe 2: $t$ giờ};\draw[->,very thick,cam,dashed] (4.7,-0.75)--(0.1,-0.75) node[midway,below]{9 giờ};
+~ans 6 | giờ
+~sol
+Gọi $u$, $v$ (km/h) lần lượt là vận tốc xe thứ nhất, xe thứ hai và $t$ (giờ) là thời gian từ lúc khởi hành đến lúc gặp nhau tại $G$.
+Đoạn $AG$ được xe thứ nhất đi trong $t$ giờ và xe thứ hai đi trong 9 giờ; đoạn $GB$ được xe thứ hai đi trong $t$ giờ và xe thứ nhất đi trong 4 giờ. Do đó
+$$ \begin{cases}ut=9v\\ vt=4u\end{cases}
+? Có ba ẩn nhưng chỉ hai phương trình. Ta không cần biết $u$, $v$ mà chỉ cần $t$, nên nhân hai phương trình để khử cả $u$ và $v$ cùng lúc.
+Nhân vế với vế: $uvt^2=36uv$. Vì $uv>0$ nên $t^2=36$, $t=6$.
+Vậy hai xe gặp nhau sau 6 giờ.
+~chk
+r=root(lambda t:(9/t)*(4/t)-1,1,50)
+
+@ Hệ đổi vai trò của hai ẩn | 2
+Cho hệ phương trình $\begin{cases}x^3=8x+3y\\ y^3=8y+3x\end{cases}$ với $x$, $y$ là các số thực.
+Hỏi hệ có bao nhiêu nghiệm $(x;y)$?
+~ans 9 | nghiệm
+~sol
+Khi đổi chỗ $x$ và $y$, hai phương trình của hệ đổi chỗ cho nhau. Ta trừ rồi cộng vế với vế:
+$$ \begin{cases}(x-y)(x^2+xy+y^2-5)=0\\ (x+y)(x^2-xy+y^2-11)=0\end{cases}
+? Chỉ trừ hai phương trình rồi kết luận $x=y$ sẽ bỏ sót rất nhiều nghiệm, vì nhân tử còn lại vẫn có thể bằng 0. Hãy xét đủ cả bốn khả năng.
+Nếu $x=y$ thì $x^3=11x$, có 3 nghiệm ứng với $x=0$, $x=\pm\sqrt{11}$.
+Nếu $x=-y$ thì $x^3=5x$, có 3 nghiệm ứng với $x=0$, $x=\pm\sqrt5$; nghiệm $(0;0)$ đã được đếm ở trên nên có thêm 2 nghiệm.
+Nếu $x\ne\pm y$ thì $x^2+xy+y^2=5$ và $x^2-xy+y^2=11$, suy ra $xy=-3$ và $x^2+y^2=8$. Khi đó $(x+y)^2=2$ và $(x-y)^2=14$, cho $2\cdot2=4$ nghiệm.
+Vậy hệ có $3+2+4=9$ nghiệm.
+~chk
+x,y=sp.symbols('x y'); s=sp.solve([x**3-8*x-3*y,y**3-8*y-3*x],[x,y]); r=sum(1 for a,b in s if abs(sp.im(sp.N(a)))<1e-12 and abs(sp.im(sp.N(b)))<1e-12)
+
+@ Một phương trình phân tích được | 2
+Cho hệ phương trình $\begin{cases}x^2+xy-2y^2+3x+6y=0\\ x^2+y^2=5\end{cases}$ với $x$, $y$ là các số thực.
+Hỏi hệ có bao nhiêu nghiệm $(x;y)$ phân biệt?
+~sfig scale=0.75
+\truc{-3.6}{3.6}{-3}{3.6}
+\draw[thick,xanh] (0,0) circle (2.236);\draw[thick,cam] (-3.4,1.7)--(3.4,-1.7) node[right]{$x+2y=0$};\draw[thick,la] (-3.4,-0.4)--(0.4,3.4) node[right]{$y=x+3$};
+\diem{(-2,1)}{left}{$A$}\diem{(2,-1)}{below}{$B$}\diem{(-1,2)}{above left}{$C$}
+~ans 3 | nghiệm
+~sol
+Ta có $x^2+xy-2y^2=(x+2y)(x-y)$ và $3x+6y=3(x+2y)$, nên phương trình thứ nhất trở thành
+$$ (x+2y)(x-y+3)=0
+Trường hợp $x=-2y$: thế vào phương trình thứ hai được $5y^2=5$, $y=\pm1$. Ta có hai nghiệm $(-2;1)$ và $(2;-1)$.
+Trường hợp $y=x+3$: thế vào được $2x^2+6x+4=0$, $x=-1$ hoặc $x=-2$. Ta có hai nghiệm $(-1;2)$ và $(-2;1)$.
+? Nghiệm $(-2;1)$ xuất hiện ở cả hai trường hợp vì nó là giao điểm của hai đường thẳng $x+2y=0$ và $y=x+3$. Không được đếm hai lần.
+Vậy hệ có 3 nghiệm phân biệt: $(-2;1)$, $(2;-1)$, $(-1;2)$.
+~chk
+x,y=sp.symbols('x y',real=True); r=len(set(sp.solve([x**2+x*y-2*y**2+3*x+6*y,x**2+y**2-5],[x,y])))
+
+@ Hệ chứa căn của tích | 2
+Cho hai số thực dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+\sqrt{xy}=14\\ x^2+y^2+xy=84\end{cases}$
+Tính $x^2+y^2$.
+~ans 68
+~sol
+Đặt $S=x+y$ và $Q=\sqrt{xy}$ ($S,Q>0$). Ta có $x^2+y^2+xy=(x+y)^2-xy=S^2-Q^2$.
+? Phương trình thứ hai là hiệu hai bình phương, chứa đúng nhân tử $S+Q$ đã biết ở phương trình thứ nhất.
+$$ (S-Q)(S+Q)=84\Rightarrow S-Q=\dfrac{84}{14}=6
+Kết hợp với $S+Q=14$ được $S=10$, $Q=4$, suy ra $xy=16$.
+Vì $S^2-4xy=36\ge0$ nên $x$, $y$ tồn tại (là 2 và 8). Vậy $x^2+y^2=S^2-2xy=100-32=68$.
+~chk
+s=opt.fsolve(lambda v:[v[0]+v[1]+sqrt(v[0]*v[1])-14,v[0]**2+v[1]**2+v[0]*v[1]-84],[1.5,9]); r=round(float(s[0]**2+s[1]**2),6)
+
+@ Điều kiện để hệ có nghiệm | 2
+Cho hệ phương trình $\begin{cases}x+y=m\\ x^2+y^2=m+6\end{cases}$ với $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để hệ có nghiệm thực?
+~ans 7 | giá trị
+~sol
+Từ hệ suy ra $2xy=(x+y)^2-(x^2+y^2)=m^2-m-6$, tức là $xy=\dfrac{m^2-m-6}{2}$.
+Hai số $x$, $y$ có tổng $S=m$ và tích $P=\dfrac{m^2-m-6}{2}$ tồn tại khi và chỉ khi $S^2\ge4P$.
+$$ m^2\ge2m^2-2m-12\Leftrightarrow m^2-2m-12\le0\Leftrightarrow1-\sqrt{13}\le m\le1+\sqrt{13}
+Vì $\sqrt{13}\approx3,61$ nên các giá trị nguyên là $-2;-1;0;1;2;3;4$, có 7 giá trị.
+~chk
+r=sum(1 for m in range(-50,51) if m+6>=0 and 2*(m+6)>=m*m)
+
+@ Hình tròn và hình thoi trên màn hình | 2
+Trên màn hình tọa độ $Oxy$, một phần mềm vẽ đồng thời đường tròn $x^2+y^2=10$ và đường gấp khúc khép kín $|x|+|y|=4$.
+Hỏi hai hình có bao nhiêu điểm chung?
+~sfig scale=0.62
+\truc{-4.8}{5}{-4.8}{5}
+\draw[thick,xanh] (0,0) circle (3.1623);\draw[thick,cam] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;
+\foreach \a/\b in {1/3,3/1,-1/3,-3/1,1/-3,3/-1,-1/-3,-3/-1}{\node[circle,fill=do,inner sep=1.4pt] at (\a,\b) {};}
+~ans 8 | điểm
+~sol
+Tọa độ điểm chung là nghiệm của hệ $\begin{cases}x^2+y^2=10\\ |x|+|y|=4\end{cases}$
+? Cả hai phương trình chỉ chứa $|x|$ và $|y|$ (vì $x^2=|x|^2$), nên ta giải theo $a=|x|$, $b=|y|$ rồi trả lại dấu.
+Đặt $a=|x|\ge0$, $b=|y|\ge0$: $a+b=4$ và $a^2+b^2=10$, suy ra $2ab=16-10=6$, $ab=3$. Do đó $(a;b)=(1;3)$ hoặc $(3;1)$.
+Mỗi cặp $(a;b)$ dương cho $2\cdot2=4$ điểm $(\pm a;\pm b)$. Vậy hai hình có $2\cdot4=8$ điểm chung.
+~chk
+r=sum(1 for x in range(-4,5) for y in range(-4,5) if x*x+y*y==10 and abs(x)+abs(y)==4)
+
+@ Kích thước của thùng hàng | 2
+Một thùng hàng dạng hình hộp chữ nhật có tổng độ dài tất cả các cạnh là 48 dm, diện tích toàn phần là 88 dm² và thể tích là 48 dm³.
+Hỏi kích thước lớn nhất của thùng hàng là bao nhiêu đềximét?
+~fig scale=0.52
+\filldraw[fill=nen,thick] (0,0)--(6,0)--(6,2)--(0,2)--cycle;\filldraw[fill=nen!60,thick] (0,2)--(1.8,3.2)--(7.8,3.2)--(6,2)--cycle;\filldraw[fill=xam,thick] (6,0)--(7.8,1.2)--(7.8,3.2)--(6,2)--cycle;
+\node[below] at (3,0) {$x$};\node[below right] at (6.9,0.6) {$y$};\node[left] at (0,1) {$z$};
+~ans 6 | dm
+~sol
+Gọi ba kích thước là $x$, $y$, $z$ (dm). Hình hộp có 12 cạnh gồm ba nhóm 4 cạnh bằng nhau, nên ta có hệ
+$$ \begin{cases}x+y+z=12\\ xy+yz+zx=44\\ xyz=48\end{cases}
+? Hệ đối xứng ba ẩn. Tương tự định lí Viète cho phương trình bậc hai, ba số này là ba nghiệm của một phương trình bậc ba.
+Với mọi $t$ ta có $(t-x)(t-y)(t-z)=t^3-12t^2+44t-48$. Vậy $x,y,z$ là ba nghiệm của $t^3-12t^2+44t-48=0$.
+Nhẩm được nghiệm $t=2$, phân tích thành $(t-2)(t^2-10t+24)=0$, suy ra $t\in\{2;4;6\}$.
+Ba kích thước của thùng là 2 dm, 4 dm, 6 dm; kích thước lớn nhất là 6 dm.
+~chk
+r=max(np.roots([1,-12,44,-48]).real)
+r=round(float(r),6)
+
+@ Bình phương rồi cộng lại | 3
+Cho hai số thực $x$, $y$ thỏa mãn hệ $\begin{cases}x^3-3xy^2=2\\ 3x^2y-y^3=11\end{cases}$
+Tính $x^2+y^2$.
+~ans 5
+~sol
+? Giải riêng $x$ và $y$ từ hệ bậc ba này rất khó. Đề chỉ hỏi $x^2+y^2$, nên ta tìm cách kết hợp hai phương trình để tạo ra đúng biểu thức đó.
+Bình phương hai vế của từng phương trình:
+$$ x^6-6x^4y^2+9x^2y^4=4,\qquad9x^4y^2-6x^2y^4+y^6=121
+Cộng lại được
+$$ x^6+3x^4y^2+3x^2y^4+y^6=125\Leftrightarrow(x^2+y^2)^3=125
+Do đó $x^2+y^2=5$. Cặp $(x;y)=(2;1)$ thỏa mãn hệ nên giá trị này đạt được.
+~chk
+s=opt.fsolve(lambda v:[v[0]**3-3*v[0]*v[1]**2-2,3*v[0]**2*v[1]-v[1]**3-11],[1.5,1.5]); assert abs(s[0]**3-3*s[0]*s[1]**2-2)<1e-8; r=round(float(s@s),6)
+
+@ Nhân tử ẩn trong phân thức | 3
+Cho hệ phương trình $\begin{cases}x^2+y^2+\dfrac{6xy}{x+y}=9\\ \sqrt{x+y+1}=x^2-y-1\end{cases}$ với điều kiện $x+y>0$.
+Tính tổng các giá trị của tích $xy$ lấy trên tất cả các nghiệm $(x;y)$ của hệ.
+~ans -16
+~sol
+Đặt $S=x+y>0$, $P=xy$. Phương trình thứ nhất trở thành $S^2-2P+\dfrac{6P}{S}=9$. Nhân hai vế với $S$:
+$$ S^3-9S-2P(S-3)=0\Leftrightarrow(S-3)(S^2+3S-2P)=0
+? Dấu hiệu để đoán nhân tử $S-3$: khi $S=3$ thì $-2P+\dfrac{6P}S=0$ và $S^2=9$, phương trình đúng với mọi $P$.
+Ta có $S^2+3S-2P=x^2+y^2+3(x+y)>0$ vì $x+y>0$. Do đó $S=3$, tức là $y=3-x$.
+Thế vào phương trình thứ hai: $2=x^2-(3-x)-1\Leftrightarrow x^2+x-6=0\Leftrightarrow x=2$ hoặc $x=-3$.
+Hệ có hai nghiệm $(2;1)$ và $(-3;6)$. Tổng các giá trị của $xy$ là $2-18=-16$.
+~chk
+S=0; seen=set()
+for a in np.arange(-8,8,0.5):
+    for b in np.arange(-8,12,0.5):
+        if a+b<=0.2: continue
+        s,i,ok,_=opt.fsolve(lambda v:[v[0]**2+v[1]**2+6*v[0]*v[1]/(v[0]+v[1])-9,sqrt(max(v[0]+v[1]+1,0))-v[0]**2+v[1]+1],[a,b],full_output=True)
+        if ok==1 and s[0]+s[1]>1e-6 and max(abs(i['fvec']))<1e-9: seen.add((round(float(s[0]),5),round(float(s[1]),5)))
+r=sum(a*b for a,b in seen)
+
+@ Hệ hoán vị vòng quanh ba ẩn | 3
+Cho hệ phương trình $\begin{cases}y(1+x^2)=2x\\ z(1+y^2)=2y\\ x(1+z^2)=2z\end{cases}$ với $x$, $y$, $z$ là các số thực.
+Hỏi hệ có bao nhiêu nghiệm $(x;y;z)$?
+~ans 3 | nghiệm
+~sol
+Nếu $x=0$ thì $y=0$, rồi $z=0$; ta được nghiệm $(0;0;0)$. Nếu một trong ba ẩn khác 0 thì cả ba đều khác 0 và cùng dấu, vì $y=\dfrac{2x}{1+x^2}$ cùng dấu với $x$.
+Xét trường hợp $x,y,z>0$.
+? Các phương trình vòng quanh gợi ý nhân cả ba lại hoặc so sánh độ lớn liên tiếp của các ẩn.
+Nhân ba phương trình rồi chia hai vế cho $xyz>0$:
+$$ (1+x^2)(1+y^2)(1+z^2)=8
+Mặt khác, từ phương trình thứ nhất, $y=\dfrac{2x}{1+x^2}\le1$ do $1+x^2\ge2x$. Tương tự $z\le1$, $x\le1$. Suy ra $(1+x^2)(1+y^2)(1+z^2)\le8$, dấu bằng khi $x=y=z=1$.
+Vậy trường hợp này có đúng một nghiệm $(1;1;1)$. Đổi dấu cả ba ẩn thì hệ không đổi, nên trường hợp ba ẩn âm có đúng một nghiệm $(-1;-1;-1)$.
+Hệ có 3 nghiệm.
+~chk
+g=lambda x:2*x/(1+x*x)
+f=lambda x:g(g(g(x)))-x
+xs=np.linspace(-5.001,5.0023,100003); v=f(xs); c=[root(f,xs[i],xs[i+1]) for i in range(len(xs)-1) if v[i]*v[i+1]<0]; r=len({round(t,6)+0.0 for t in c})

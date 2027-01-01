@@ -1,0 +1,208 @@
+intro: Tích phân là công cụ cộng dồn: cộng dồn vận tốc thành quãng đường, cộng dồn diện tích lát cắt thành thể tích, cộng dồn tốc độ thay đổi thành lượng thay đổi. Hãy luôn tự hỏi mình đang cộng dồn đại lượng nào.
+
+@ Xe đạp điện giảm tốc | 1
+Một người đi xe đạp điện với tốc độ 10 m/s thì bóp phanh. Từ lúc đó xe chuyển động chậm dần đều với vận tốc $v(t)=10-4t$ (m/s), trong đó $t$ là thời gian tính bằng giây kể từ lúc bóp phanh.
+Hỏi từ lúc bóp phanh đến khi dừng hẳn, xe đi thêm được bao nhiêu mét?
+~ans 12,5 | m
+~sol
+Xe dừng hẳn khi $v(t)=0\Leftrightarrow t=2,5$.
+Quãng đường xe đi được là tích phân của vận tốc:
+$$ s=\int_0^{2,5}(10-4t)\,\mathrm dt=\left(10t-2t^2\right)\Big|_0^{2,5}=25-12,5=12,5
+Vậy xe đi thêm được 12,5 m.
+~chk
+r=round(quad(lambda t:10-4*t,0,2.5),9)
+
+@ Cổng chào hình parabol | 1
+Một cổng chào có dạng parabol rộng 8 m (tính theo chân cổng) và cao 8 m. Người ta muốn căng một tấm bạt phủ kín cả mặt cổng.
+Hỏi diện tích tấm bạt là bao nhiêu mét vuông (làm tròn kết quả đến hàng phần mười)?
+~fig scale=0.42
+\filldraw[fill=vang,thick] plot[domain=-4:4,samples=80] (\x,{8-\x*\x/2})--cycle;\draw[->] (-5,0)--(5.2,0) node[below]{$x$};\draw[->] (0,0)--(0,9.2) node[left]{$y$};\node[below left] at (0,0) {$O$};\node[below] at (-4,0) {$-4$};\node[below] at (4,0) {4};\node[above right] at (0,8) {8};
+~ans 42,7 | m²
+~sol
+Chọn hệ trục $Oxy$ có gốc $O$ ở chính giữa chân cổng. Parabol đi qua $(0;8)$ và $(\pm4;0)$ nên có phương trình $y=8-\dfrac{x^2}2$.
+Diện tích tấm bạt là
+$$ S=\int_{-4}^4\left(8-\dfrac{x^2}2\right)\mathrm dx=\left(8x-\dfrac{x^3}6\right)\Big|_{-4}^4=\dfrac{128}3\approx42,7
+Vậy cần khoảng 42,7 m² bạt.
+~chk
+r=quad(lambda x:8-x*x/2,-4,4)
+
+@ Bể nước bị rò rỉ | 1
+Một bể chứa 500 lít nước thì bị thủng ở đáy. Sau $t$ phút ($0\le t\le30$), nước chảy ra với tốc độ $20-0,5t$ (lít/phút).
+Hỏi sau 20 phút, trong bể còn lại bao nhiêu lít nước?
+~ans 200 | lít
+~sol
+Lượng nước chảy ra trong 20 phút đầu là
+$$ \int_0^{20}(20-0,5t)\,\mathrm dt=\left(20t-0,25t^2\right)\Big|_0^{20}=400-100=300
+Trong bể còn lại $500-300=200$ lít nước.
+~chk
+r=round(500-quad(lambda t:20-.5*t,0,20),8)
+
+@ Hoa văn giữa hai đường cong | 1
+Một viên gạch hình vuông cạnh 1 dm được đặt trong hệ trục $Oxy$ như hình vẽ. Phần tô màu là hình phẳng giới hạn bởi hai đường cong $y=x^2$ và $y=\sqrt x$.
+Hỏi phần tô màu chiếm bao nhiêu phần trăm diện tích viên gạch (làm tròn kết quả đến hàng đơn vị)?
+~fig scale=3.6
+\fill[vang] plot[domain=0:1,samples=60] (\x,{\x*\x})--plot[domain=1:0,samples=120] ({\x*\x},\x)--cycle;\draw[thick] (0,0) rectangle (1,1);\draw[->] (0,0)--(1.3,0) node[below]{$x$};\draw[->] (0,0)--(0,1.25) node[left]{$y$};\draw[thick,cam] plot[domain=0:1,samples=60] (\x,{\x*\x});\draw[thick,xanh] plot[domain=0:1,samples=60] ({\x*\x},\x);\node[below left] at (0,0) {$O$};\node[below] at (1,0) {1};\node[left] at (0,1) {1};
+~ans 33 | %
+~sol
+Hai đường cong cắt nhau tại các điểm có hoành độ $x=0$ và $x=1$; trên khoảng $(0;1)$ ta có $\sqrt x>x^2$. Diện tích phần tô màu là
+$$ S=\int_0^1\left(\sqrt x-x^2\right)\mathrm dx=\left(\dfrac23x^{\frac32}-\dfrac{x^3}3\right)\Big|_0^1=\dfrac13
+Diện tích viên gạch là 1 dm² nên phần tô màu chiếm $\dfrac13\approx33\%$.
+~chk
+r=100*quad(lambda x:sqrt(x)-x*x,0,1)
+
+@ Lều trại có mặt cắt ngang hình vuông | 2
+Một chiếc lều có đáy là hình vuông cạnh 4 m và cao 4 m. Bốn cạnh bên là bốn đường cong bằng nhau đi từ bốn đỉnh của đáy lên đỉnh lều. Cắt lều bằng mặt phẳng nằm ngang cách mặt đất $x$ mét ($0\le x\le4$), ta luôn được một hình vuông có độ dài cạnh bằng $2\sqrt{4-x}$ (mét).
+Tính thể tích bên trong lều theo đơn vị mét khối.
+~fig scale=0.8
+\draw[thick] plot[domain=0:4,samples=70] ({-1-1*sqrt(4-\x)},{\x-0.3*sqrt(4-\x)});\draw[thick] plot[domain=0:4,samples=70] ({-1+0.55*sqrt(4-\x)},{\x-0.3*sqrt(4-\x)});\draw[thick] plot[domain=0:4,samples=70] ({-1+1*sqrt(4-\x)},{\x+0.3*sqrt(4-\x)});\draw[dashed] plot[domain=0:4,samples=70] ({-1-0.55*sqrt(4-\x)},{\x+0.3*sqrt(4-\x)});
+\draw[thick] (-3,-0.6)--(0.1,-0.6)--(1,0.6);\draw[dashed] (-3,-0.6)--(-2.1,0.6)--(1,0.6);\filldraw[fill=vang,fill opacity=0.7,draw=cam,thick] ({-1-sqrt(2.2)},{1.8-0.3*sqrt(2.2)})--({-1+0.55*sqrt(2.2)},{1.8-0.3*sqrt(2.2)})--({-1+sqrt(2.2)},{1.8+0.3*sqrt(2.2)})--({-1-0.55*sqrt(2.2)},{1.8+0.3*sqrt(2.2)})--cycle;
+\draw[->] (2.2,0)--(2.2,4.5) node[right]{$x$};\draw (2.1,0)--(2.3,0) node[right]{0} (2.1,1.8)--(2.3,1.8) node[right]{$x$} (2.1,4)--(2.3,4) node[right]{4};\draw[dashed,gray] (0.6,1.8)--(2.1,1.8);
+~ans 32 | m³
+~sol
+Thiết diện của lều ở độ cao $x$ là hình vuông cạnh $2\sqrt{4-x}$ nên có diện tích $S(x)=4(4-x)$.
+Thể tích của vật thể bằng tích phân diện tích thiết diện:
+$$ V=\int_0^44(4-x)\,\mathrm dx=\left(16x-2x^2\right)\Big|_0^4=32
+Vậy thể tích bên trong lều là 32 m³.
+~chk
+r=round(quad(lambda x:4*(4-x),0,4),8)
+
+@ Khoét quả cầu gỗ | 2
+Từ một quả cầu gỗ bán kính 5 cm, người ta khoan một lỗ hình trụ xuyên qua tâm, trục của lỗ trùng với một đường kính, bán kính lỗ bằng 3 cm, để làm hạt cườm.
+Hỏi thể tích phần gỗ còn lại là bao nhiêu xentimét khối (làm tròn kết quả đến hàng đơn vị)?
+~fig scale=0.48
+\fill[cam!30] plot[domain=-4:4,samples=80] (\x,{sqrt(25-\x*\x)})--(4,3)--(-4,3)--cycle;\fill[cam!30] plot[domain=-4:4,samples=80] (\x,{-sqrt(25-\x*\x)})--(4,-3)--(-4,-3)--cycle;\draw[thick] (0,0) circle (5);\draw[thick] (-4,3)--(4,3) (-4,-3)--(4,-3);\draw[dashed] (-4,-3)--(-4,3) (4,-3)--(4,3);
+\draw[->] (-6.3,0)--(6.5,0) node[below]{$x$};\draw[->] (0,-5.8)--(0,6.2) node[left]{$y$};\node[below left] at (0,0) {$O$};\draw[->,cam] (0,0)--(130:5) node[midway,below left]{5};\node[above right] at (0,1.1) {3};
+~ans 268 | cm³
+~sol
+Chọn trục $Ox$ trùng với trục của lỗ khoan, gốc $O$ là tâm quả cầu. Phần gỗ còn lại là khối tròn xoay sinh bởi hình phẳng giới hạn bởi $y=\sqrt{25-x^2}$ và $y=3$ khi quay quanh $Ox$.
+Giao điểm: $\sqrt{25-x^2}=3\Leftrightarrow x=\pm4$.
+$$ V=\pi\int_{-4}^4\left[(25-x^2)-9\right]\mathrm dx=\pi\left(16x-\dfrac{x^3}3\right)\Big|_{-4}^4=\dfrac{256\pi}3\approx268
+Vậy thể tích phần gỗ còn lại khoảng 268 cm³.
+~chk
+r=pi*quad(lambda x:16-x*x,-4,4)
+
+@ Nêm gỗ cắt từ khối trụ | 2
+Từ một khúc gỗ hình trụ có bán kính đáy 3 cm, người ta cắt bằng một mặt phẳng đi qua một đường kính của đáy và tạo với mặt đáy một góc $45^\circ$ để lấy ra một cái nêm.
+Tính thể tích của cái nêm theo đơn vị xentimét khối.
+~fig x={(1cm,0cm)},y={(-0.45cm,-0.42cm)},z={(0cm,0.95cm)},scale=0.95
+\draw[thick] plot[domain=0:180,samples=60] ({3*cos(\x)},{3*sin(\x)},0);\draw[dashed] (-3,0,0)--(3,0,0);\filldraw[fill=vang,fill opacity=0.6,draw=black,thick] plot[domain=0:180,samples=60] ({3*cos(\x)},{3*sin(\x)},{3*sin(\x)})--cycle;
+\filldraw[fill=cam!40,fill opacity=0.8,draw=cam,thick] (1.2,0,0)--(1.2,2.75,0)--(1.2,2.75,2.75)--cycle;\diem{(0,0,0)}{above left}{$O$}\draw[->] (3,0,0)--(4.2,0,0) node[below]{$x$};
+~ans 18 | cm³
+~sol
+Chọn trục $Ox$ trùng với đường kính nói trên, gốc $O$ là tâm đáy. Cắt nêm bằng mặt phẳng vuông góc với $Ox$ tại điểm có hoành độ $x$ ($-3\le x\le3$), thiết diện là tam giác vuông.
+? Một cạnh góc vuông nằm trong đáy, dài $\sqrt{9-x^2}$. Vì góc của mặt cắt với đáy là $45^\circ$ nên cạnh góc vuông kia cũng dài $\sqrt{9-x^2}$.
+Diện tích thiết diện là $S(x)=\dfrac12(9-x^2)$. Do đó
+$$ V=\int_{-3}^3\dfrac12(9-x^2)\,\mathrm dx=\int_0^3(9-x^2)\,\mathrm dx=27-9=18
+Vậy thể tích cái nêm là 18 cm³.
+~chk
+r=round(quad(lambda x:(9-x*x)/2,-3,3),8)
+
+@ Hai xe đuổi nhau | 2
+Hai xe máy $A$ và $B$ xuất phát cùng lúc, cùng vị trí và chạy cùng chiều trên một đường thẳng. Vận tốc (m/s) của hai xe theo thời gian $t$ (giây) lần lượt là $v_A(t)=3t^2$ và $v_B(t)=24t-3t^2$ với $0\le t\le8$.
+Hỏi trong thời gian đó, khoảng cách lớn nhất giữa hai xe khi xe $B$ còn ở phía trước là bao nhiêu mét?
+~fig x=0.75cm,y=0.055cm
+\fill[vang] plot[domain=0:4,samples=50] (\x,{24*\x-3*\x*\x})--plot[domain=4:0,samples=50] (\x,{3*\x*\x})--cycle;\draw[->] (0,0)--(6.6,0) node[below]{$t$};\draw[->] (0,0)--(0,72) node[left]{$v$};\draw[thick,xanh] plot[domain=0:4.7,samples=60] (\x,{3*\x*\x}) node[right]{$v_A$};\draw[thick,cam] plot[domain=0:6.2,samples=60] (\x,{24*\x-3*\x*\x}) node[right]{$v_B$};\draw[dashed] (4,0)--(4,48)--(0,48);\node[below] at (4,0) {4};\node[left] at (0,48) {48};\node[below left] at (0,0) {$O$};
+~ans 64 | m
+~sol
+Ta có $v_B(t)-v_A(t)=24t-6t^2=6t(4-t)$. Trong 4 giây đầu xe $B$ chạy nhanh hơn nên khoảng cách tăng dần; sau đó xe $A$ nhanh hơn nên khoảng cách giảm.
+Khoảng cách lớn nhất khi xe $B$ ở phía trước đạt được lúc $t=4$:
+$$ \int_0^4(24t-6t^2)\,\mathrm dt=\left(12t^2-2t^3\right)\Big|_0^4=192-128=64
+Vậy khoảng cách lớn nhất đó là 64 m (bằng diện tích phần tô màu trên hình).
+~chk
+r=round(gmax(lambda T:12*T*T-2*T**3,0,8),7)
+
+@ Mô hình quả bóng bầu dục | 2
+Một quả bóng bầu dục được mô phỏng bằng khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi elip $\dfrac{x^2}{36}+\dfrac{y^2}9=1$ quanh trục $Ox$ (đơn vị trên mỗi trục là xentimét).
+Hỏi thể tích của mô hình là bao nhiêu xentimét khối (làm tròn kết quả đến hàng đơn vị)?
+~fig scale=0.5
+\filldraw[fill=cam!25,thick] (0,0) ellipse (6 and 3);\draw[dashed] (0,3) arc (90:-90:0.9 and 3);\draw (0,3) arc (90:270:0.9 and 3);\draw[->] (-7,0)--(7.3,0) node[below]{$x$};\draw[->] (0,-3.7)--(0,4.2) node[left]{$y$};\node[below right] at (6,0) {6};\node[below left] at (-6,0) {$-6$};\node[above right] at (0,3) {3};
+~ans 226 | cm³
+~sol
+Từ phương trình elip, $y^2=9\left(1-\dfrac{x^2}{36}\right)=9-\dfrac{x^2}{4}$ với $-6\le x\le6$. Thể tích khối tròn xoay là
+$$ V=\pi\int_{-6}^6\left(9-\dfrac{x^2}4\right)\mathrm dx=\pi\left(9x-\dfrac{x^3}{12}\right)\Big|_{-6}^6=72\pi\approx226
+Vậy thể tích của mô hình khoảng 226 cm³.
+~chk
+r=pi*quad(lambda x:9-x*x/4,-6,6)
+
+@ Nhiệt độ trung bình trong ngày | 2
+Nhiệt độ ngoài trời (°C) tại một địa điểm vào lúc $t$ giờ được mô hình hóa bởi hàm số $T(t)=24+6\sin\dfrac{\pi(t-8)}{12}$ với $0\le t\le24$. Nhiệt độ trung bình trên khoảng thời gian từ $a$ giờ đến $b$ giờ bằng $\dfrac1{b-a}\displaystyle\int_a^bT(t)\,\mathrm dt$.
+Hỏi nhiệt độ trung bình từ 8 giờ đến 20 giờ là bao nhiêu độ C (làm tròn kết quả đến hàng phần mười)?
+~ans 27,8 | °C
+~sol
+Nhiệt độ trung bình là
+$$ \dfrac1{12}\int_8^{20}T(t)\,\mathrm dt=24+\dfrac12\int_8^{20}\sin\dfrac{\pi(t-8)}{12}\,\mathrm dt
+Một nguyên hàm của $\sin\dfrac{\pi(t-8)}{12}$ là $-\dfrac{12}\pi\cos\dfrac{\pi(t-8)}{12}$ nên
+$$ \int_8^{20}\sin\dfrac{\pi(t-8)}{12}\,\mathrm dt=-\dfrac{12}\pi(\cos\pi-\cos0)=\dfrac{24}\pi
+Nhiệt độ trung bình bằng $24+\dfrac{12}\pi\approx27,8$ °C.
+~chk
+r=quad(lambda t:24+6*sin(pi*(t-8)/12),8,20)/12
+
+@ Chia đôi mảnh đất | 2
+Một mảnh đất có dạng hình phẳng giới hạn bởi parabol $y=4-x^2$ và trục hoành (đơn vị trên mỗi trục là 10 m). Người ta chia mảnh đất thành hai phần có diện tích bằng nhau bằng một hàng rào nằm trên đường thẳng $y=k$, $0<k<4$.
+Tìm $k$ (làm tròn kết quả đến hàng phần trăm).
+~fig scale=0.9
+\fill[vang] plot[domain=-1.5875:1.5875,samples=60] (\x,{4-\x*\x})--cycle;\fill[nen] plot[domain=-2:-1.5875,samples=20] (\x,{4-\x*\x})--plot[domain=1.5875:2,samples=20] (\x,{4-\x*\x})--cycle;\draw[thick,cam] (-1.5875,1.48)--(1.5875,1.48);\draw[->] (-3,0)--(3.2,0) node[below]{$x$};\draw[->] (0,0)--(0,4.7) node[left]{$y$};\draw[thick] plot[domain=-2:2,samples=70] (\x,{4-\x*\x});\node[below] at (-2,0) {$-2$};\node[below] at (2,0) {2};\node[above right] at (0,4) {4};\node[below left] at (0,1.5) {$k$};\node[below] at (0,0) {$O$};
+~ans 1,48
+~sol
+Diện tích toàn bộ mảnh đất (theo đơn vị diện tích trên hệ trục) là $\displaystyle\int_{-2}^2(4-x^2)\,\mathrm dx=\dfrac{32}3$.
+Đường thẳng $y=k$ cắt parabol tại $x=\pm\sqrt{4-k}$. Đặt $a=\sqrt{4-k}$, phần phía trên đường thẳng có diện tích
+$$ \int_{-a}^a(4-x^2-k)\,\mathrm dx=\int_{-a}^a(a^2-x^2)\,\mathrm dx=\dfrac{4a^3}3
+Yêu cầu bài toán: $\dfrac{4a^3}3=\dfrac{16}3\Leftrightarrow a^3=4\Leftrightarrow a=\sqrt[3]4$.
+Vậy $k=4-a^2=4-\sqrt[3]{16}\approx1,48$.
+~chk
+r=root(lambda k:4*(4-k)**1.5/3-16/3,0,4)
+
+@ Thả diều và hai lần đổi chiều | 2
+Một con diều chuyển động lên xuống theo phương thẳng đứng với vận tốc $v(t)=t^2-6t+5$ (m/s), $0\le t\le6$ (giây), chiều dương hướng lên.
+Hỏi tổng quãng đường con diều đi được trong 6 giây đó là bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
+~ans 15,3 | m
+~sol
+? Quãng đường khác với độ dịch chuyển: những lúc vận tốc âm, diều đi xuống nhưng quãng đường vẫn tăng. Vì vậy phải lấy tích phân của $|v(t)|$.
+Ta có $v(t)=(t-1)(t-5)$, dương trên $[0;1)$ và $(5;6]$, âm trên $(1;5)$. Một nguyên hàm của $v$ là $F(t)=\dfrac{t^3}3-3t^2+5t$ với
+$$ F(0)=0,\quad F(1)=\dfrac73,\quad F(5)=-\dfrac{25}3,\quad F(6)=-6
+Quãng đường là $\dfrac73+\left(\dfrac73+\dfrac{25}3\right)+\left(-6+\dfrac{25}3\right)=\dfrac73+\dfrac{32}3+\dfrac73=\dfrac{46}3\approx15,3$ m.
+~chk
+r=quad(lambda t:abs(t*t-6*t+5),0,6)
+
+@ Cột nước trong bồn hình cầu | 3
+Một bồn chứa nước hình cầu có bán kính trong 2 m. Mực nước trong bồn, tính từ đáy bồn, cao 3 m.
+Hỏi lượng nước chiếm bao nhiêu phần trăm dung tích của bồn (làm tròn kết quả đến hàng phần mười)?
+~fig scale=1
+\fill[cyan!25] (30:2) arc (30:-210:2)--cycle;\draw[thick] (0,0) circle (2);\draw[thick,xanh] (-1.732,1)--(1.732,1);\draw[dashed] (-1.732,1) arc (180:0:1.732 and 0.3);\draw[xanh] (-1.732,1) arc (180:360:1.732 and 0.3);\diem{(0,0)}{right}{$O$}\draw[dashed] (0,0)--(0,-2);\kt{(2.7,-2)}{(2.7,1)}{3 m}{right}\node[left] at (0,-1) {2 m};
+~ans 84,4 | %
+~sol
+Chọn trục $Oy$ thẳng đứng, gốc $O$ là tâm bồn. Thiết diện của bồn ở độ cao $y$ là hình tròn bán kính $\sqrt{4-y^2}$, diện tích $\pi(4-y^2)$.
+Mực nước cao 3 m tính từ đáy (độ cao $y=-2$) nên nước chiếm phần từ $y=-2$ đến $y=1$:
+$$ V=\pi\int_{-2}^1(4-y^2)\,\mathrm dy=\pi\left(4y-\dfrac{y^3}3\right)\Big|_{-2}^1=\pi\left(\dfrac{11}3+\dfrac{16}3\right)=9\pi
+Dung tích bồn là $\dfrac43\pi\cdot2^3=\dfrac{32\pi}3$. Tỉ lệ cần tìm là $9:\dfrac{32}3=\dfrac{27}{32}\approx84,4\%$.
+~chk
+r=100*quad(lambda y:4-y*y,-2,1)/(32/3)
+
+@ Hàm số có phần đối xứng | 3
+Cho hàm số $y=f(x)$ liên tục trên $\mathbb R$ và thỏa mãn $f(x)+f(2-x)=x^2-2x+6$ với mọi $x\in\mathbb R$.
+Tính $\displaystyle\int_0^2f(x)\,\mathrm dx$ (làm tròn kết quả đến hàng phần trăm).
+~ans 5,33
+~sol
+? Không tìm được công thức của $f$, nhưng $x$ và $2-x$ đối xứng nhau trên đoạn $[0;2]$ nên $f(x)$ và $f(2-x)$ có cùng tích phân trên đoạn này.
+Đặt $t=2-x$ thì $\mathrm dx=-\mathrm dt$ và $\displaystyle\int_0^2f(2-x)\,\mathrm dx=\int_0^2f(t)\,\mathrm dt$. Lấy tích phân hai vế của đẳng thức đã cho trên đoạn $[0;2]$:
+$$ 2\int_0^2f(x)\,\mathrm dx=\int_0^2(x^2-2x+6)\,\mathrm dx=\dfrac83-4+12=\dfrac{32}3
+Vậy $\displaystyle\int_0^2f(x)\,\mathrm dx=\dfrac{16}3\approx5,33$.
+~chk
+r=quad(lambda x:x*x-2*x+6,0,2)/2
+
+@ Đèn lồng tạo bởi hai khối trụ | 3
+Hai ống trụ có cùng bán kính đáy 3 cm, hai trục cắt nhau và vuông góc với nhau. Phần chung của hai khối trụ được dùng làm khuôn cho một chiếc đèn lồng.
+Tính thể tích phần chung đó theo đơn vị xentimét khối.
+~sfig scale=0.62
+\begin{scope}\draw[thick] (0,0) circle (3);\draw[cam,very thick] (-2.236,2)--(2.236,2);\draw[dashed] (0,0)--(2.236,2) node[midway,below right]{3};\draw[dashed] (0,0)--(0,2) node[midway,left]{$|x|$};\diem{(0,0)}{below}{$O$}\node[above] at (0,2) {$2\sqrt{9-x^2}$};\node at (0,-3.7) {\footnotesize nhìn theo trục của một ống};\end{scope}
+\begin{scope}[shift={(9,0)}]\filldraw[fill=nen!60,thick] (-3,-3) rectangle (3,3);\draw[gray] (-3,-3)--(3,3) (-3,3)--(3,-3);\filldraw[fill=vang,draw=cam,very thick] (-2.236,-2.236) rectangle (2.236,2.236);\node at (0,0) {$S(x)$};\node at (0,-3.7) {\footnotesize nhìn vuông góc với hai trục};\end{scope}
+~ans 144 | cm³
+~sol
+Chọn trục $Ox$ vuông góc với cả hai trục của hai ống, gốc $O$ là giao điểm của hai trục đó. Cắt phần chung bằng mặt phẳng vuông góc với $Ox$ tại hoành độ $x$, $-3\le x\le3$.
+Mặt phẳng này song song với trục của mỗi ống và cách các trục đó một khoảng $|x|$, nên cắt mỗi khối trụ theo một dải có bề rộng $2\sqrt{9-x^2}$.
+? Hai dải vuông góc với nhau, cùng bề rộng, nên phần chung của chúng là một hình vuông. Đây là lí do chọn hướng cắt này chứ không cắt theo hướng khác.
+Diện tích thiết diện là $S(x)=4(9-x^2)$. Do đó
+$$ V=\int_{-3}^34(9-x^2)\,\mathrm dx=8\int_0^3(9-x^2)\,\mathrm dx=8\cdot18=144
+Vậy thể tích phần chung là 144 cm³.
+~chk
+r=round(quad(lambda x:4*(9-x*x),-3,3),8)

@@ -1,0 +1,217 @@
+intro: Tham số làm đồ thị di chuyển, còn các điểm cực trị đi theo nó. Trước tiên hãy viết điều kiện để có cực trị, sau đó mới dịch yêu cầu của đề thành phương trình theo m, và cuối cùng đối chiếu lại với điều kiện.
+
+@ Cực đại tại một điểm cho trước | 1
+Cho hàm số $y=x^3-3mx^2+3(m^2-1)x+5$ với $m$ là tham số thực.
+Tìm giá trị của $m$ để hàm số đạt cực đại tại $x=1$.
+~ans 2
+~sol
+Ta có $y'=3x^2-6mx+3(m^2-1)=3(x-m+1)(x-m-1)$.
+Vì $y'$ có hai nghiệm $m-1<m+1$ và hệ số của $x^2$ dương nên $y'$ đổi dấu từ dương sang âm khi qua $x=m-1$. Hàm số đạt cực đại tại $x=m-1$.
+Yêu cầu bài toán tương đương với $m-1=1\Leftrightarrow m=2$.
+? Nếu chỉ giải $y'(1)=0$ thì được $m=0$ hoặc $m=2$. Với $m=0$, $x=1$ lại là điểm cực tiểu nên phải loại.
+~chk
+L=[m for m in range(-9,10) if 3-6*m+3*(m*m-1)==0 and 6-6*m<0];assert len(L)==1;r=L[0]
+
+@ Nhiệt độ luôn tăng | 1
+Trong một quy trình nung, nhiệt độ của lò (tính theo đơn vị trăm độ C) được mô hình hóa bởi hàm số $y=\dfrac{x^3}3-mx^2+(3m+4)x+1$ với $x$ là thời gian. Người kĩ sư muốn chọn tham số nguyên $m$ sao cho hàm số này đồng biến trên $\mathbb R$.
+Hỏi có bao nhiêu giá trị của $m$ thỏa mãn?
+~ans 6 | giá trị
+~sol
+Ta có $y'=x^2-2mx+3m+4$. Hàm số bậc ba đồng biến trên $\mathbb R$ khi và chỉ khi $y'\ge0$ với mọi $x$.
+Hệ số của $x^2$ dương nên điều kiện là
+$$ \Delta'=m^2-3m-4\le0\Leftrightarrow-1\le m\le4
+Các giá trị nguyên là $-1;0;1;2;3;4$, có 6 giá trị.
+~chk
+r=sum(1 for m in range(-50,51) if m*m-3*m-4<=0)
+
+@ Ba điểm cực trị tạo tam giác vuông cân | 1
+Đồ thị của hàm số $y=x^4-2(m+2)x^2+5$ có ba điểm cực trị $A$, $B$, $C$ như hình vẽ, trong đó $A$ thuộc trục tung.
+Tìm $m$ để tam giác $ABC$ vuông cân tại $A$.
+~fig x=1.7cm,y=1.5cm
+\draw[->] (-2,0)--(2.1,0) node[below]{$x$};\draw[->] (0,-0.3)--(0,3) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.62:1.62,samples=90] (\x,{\x*\x*\x*\x-2*\x*\x+1.8});\draw[cam,thick] (0,1.8)--(-1,0.8)--(1,0.8)--cycle;\diem{(0,1.8)}{above right}{$A$}\diem{(-1,0.8)}{below}{$B$}\diem{(1,0.8)}{below}{$C$}\node[below left] at (0,0) {$O$};
+~ans -1
+~sol
+Đặt $a=m+2$. Ta có $y'=4x^3-4ax=4x(x^2-a)$. Hàm số có ba điểm cực trị khi $a>0$, khi đó
+$$ A(0;5),\quad B(-\sqrt a;5-a^2),\quad C(\sqrt a;5-a^2)
+Tam giác $ABC$ cân tại $A$. Nó vuông tại $A$ khi $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$:
+$$ -a+a^4=0\Leftrightarrow a^3=1\Leftrightarrow a=1\quad(\text{do }a>0)
+Vậy $m=a-2=-1$.
+~chk
+r=root(lambda a:-a+a**4,.3,5)-2;r=round(r,9)
+
+@ Cực đại và cực tiểu ở hai phía trục tung | 1
+Cho hàm số $y=x^3-3x^2+3(m-5)x+2$ với $m$ là tham số nguyên dương.
+Hỏi có bao nhiêu giá trị của $m$ để đồ thị hàm số có hai điểm cực trị nằm về hai phía của trục tung?
+~ans 4 | giá trị
+~sol
+Ta có $y'=3x^2-6x+3(m-5)=3(x^2-2x+m-5)$.
+Hai điểm cực trị nằm về hai phía của trục tung khi phương trình $x^2-2x+m-5=0$ có hai nghiệm trái dấu, tức là tích hai nghiệm âm:
+$$ m-5<0\Leftrightarrow m<5
+(Khi đó $\Delta'>0$ tự động thỏa mãn.) Vì $m$ nguyên dương nên $m\in\{1;2;3;4\}$, có 4 giá trị.
+~chk
+r=sum(1 for m in range(1,60) if 1-(m-5)>0 and (1-sqrt(6-m))*(1+sqrt(6-m))<0)
+
+@ Tổng bình phương hoành độ hai điểm cực trị | 2
+Cho hàm số $y=\dfrac{x^3}3-mx^2+(2m+3)x-1$ với $m$ là tham số thực.
+Tìm $m$ để hàm số có hai điểm cực trị $x_1$, $x_2$ thỏa mãn $x_1^2+x_2^2=18$.
+~ans -2
+~sol
+Ta có $y'=x^2-2mx+2m+3$. Hàm số có hai điểm cực trị khi
+$$ \Delta'=m^2-2m-3>0\Leftrightarrow m<-1\text{ hoặc }m>3
+Theo định lí Viète, $x_1+x_2=2m$ và $x_1x_2=2m+3$. Do đó
+$$ x_1^2+x_2^2=4m^2-2(2m+3)=18\Leftrightarrow m^2-m-6=0\Leftrightarrow m=3\text{ hoặc }m=-2
+Đối chiếu điều kiện: $m=3$ bị loại (khi đó $y'$ có nghiệm kép). Vậy $m=-2$.
+~chk
+L=[m for m in range(-50,51) if m*m-2*m-3>0 and 4*m*m-2*(2*m+3)==18];assert len(L)==1;r=L[0]
+
+@ Đồng biến từ một mốc trở đi | 2
+Cho hàm số $y=x^3-3(m+1)x^2+3m(m+2)x+4$ với $m$ là tham số nguyên thuộc đoạn $[-10;10]$.
+Hỏi có bao nhiêu giá trị của $m$ để hàm số đồng biến trên khoảng $(2;+\infty)$?
+~fig x=0.9cm,y=0.5cm
+\fill[vang] (3.2,-0.9) rectangle (6.2,3);\draw[->] (-1.5,0)--(6.6,0) node[below]{$x$};\draw[thick,xanh] plot[domain=-0.75:2.75,samples=60] (\x,{(\x)*(\x-2)});\draw[dashed] (3.2,-1)--(3.2,3);\node[below] at (3.2,-0.9) {2};\node[below left] at (0.1,0) {$m$};\node[below right] at (1.9,0) {$m+2$};\node[left] at (-0.85,2) {$y'$};
+~ans 11 | giá trị
+~sol
+Ta có $y'=3x^2-6(m+1)x+3m(m+2)=3(x-m)(x-m-2)$.
+$y'\ge0$ khi $x\le m$ hoặc $x\ge m+2$, nên hàm số đồng biến trên $(-\infty;m]$ và $[m+2;+\infty)$.
+? Khoảng $(2;+\infty)$ kéo dài vô hạn về bên phải nên chỉ có thể nằm trong $[m+2;+\infty)$.
+Điều kiện là $m+2\le2\Leftrightarrow m\le0$. Trong đoạn $[-10;10]$ có các giá trị $-10;-9;\ldots;0$, gồm 11 giá trị.
+~chk
+r=sum(1 for m in range(-10,11) if all((x-m)*(x-m-2)>=-1e-9 for x in np.linspace(2.0001,60,20001)))
+
+@ Hàm phân thức nghịch biến trên một khoảng | 2
+Cho hàm số $y=\dfrac{mx+9}{x+m}$ với $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để hàm số nghịch biến trên khoảng $(0;2)$?
+~ans 4 | giá trị
+~sol
+Tập xác định: $x\ne-m$. Ta có $y'=\dfrac{m^2-9}{(x+m)^2}$.
+Hàm số nghịch biến trên $(0;2)$ khi đồng thời có hai điều kiện:
+$$ \begin{cases}m^2-9<0\\ -m\notin(0;2)\end{cases}\Leftrightarrow\begin{cases}-3<m<3\\ m\ge0\text{ hoặc }m\le-2\end{cases}
+Các giá trị nguyên thỏa mãn là $-2;0;1;2$, có 4 giá trị.
+? Điều kiện thứ hai hay bị quên: nếu $-m$ nằm trong khoảng $(0;2)$ thì hàm số không xác định tại đó, nên không thể nói hàm số nghịch biến trên cả khoảng.
+~chk
+r=sum(1 for m in range(-20,21) if m*m<9 and not 0<-m<2)
+
+@ Khoảng cách giữa hai điểm cực trị | 2
+Cho hàm số $y=\dfrac{x^2+mx+1}{x-1}$ với $m$ là tham số thực.
+Tìm $m$ để đồ thị hàm số có hai điểm cực trị cách nhau một khoảng bằng 10.
+~ans 3
+~sol
+Chia đa thức: $y=x+m+1+\dfrac{m+2}{x-1}$, suy ra $y'=1-\dfrac{m+2}{(x-1)^2}$.
+Hàm số có hai điểm cực trị khi $m+2>0$, tại $x=1\pm\sqrt{m+2}$. Tại các điểm này, $\dfrac{m+2}{x-1}=x-1$ nên tung độ là $y=2x+m$.
+? Hai điểm cực trị nằm trên đường thẳng $y=2x+m$ có hệ số góc 2, nên khi hoành độ lệch nhau $\Delta x$ thì tung độ lệch nhau $2\Delta x$.
+Hoành độ lệch nhau $2\sqrt{m+2}$. Khoảng cách giữa hai điểm là
+$$ \sqrt{(2\sqrt{m+2})^2(1+2^2)}=\sqrt{20(m+2)}=10\Leftrightarrow m+2=5\Leftrightarrow m=3
+Giá trị này thỏa mãn điều kiện. Vậy $m=3$.
+~chk
+def d(m):
+    f=lambda x:(x*x+m*x+1)/(x-1);a,b=1-sqrt(m+2),1+sqrt(m+2);return hypot(a-b,f(a)-f(b))
+r=round(root(lambda m:d(m)-10,-1.9,50),8)
+
+@ Tam giác có diện tích cho trước | 2
+Đồ thị của hàm số $y=x^4-2mx^2+3$ ($m$ là tham số) có ba điểm cực trị là ba đỉnh của một tam giác có diện tích bằng 32.
+Tìm giá trị của $m$.
+~sfig x=1.5cm,y=1.1cm
+\draw[->] (-2.1,0)--(2.2,0) node[below]{$x$};\draw[->] (0,-2)--(0,2.4) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.79:1.79,samples=90] (\x,{\x*\x*\x*\x-2.5*\x*\x+0.6});\draw[cam,thick] (0,0.6)--(-1.118,-0.9625)--(1.118,-0.9625)--cycle;\diem{(0,0.6)}{above right}{$A$}\diem{(-1.118,-0.9625)}{below}{$B$}\diem{(1.118,-0.9625)}{below}{$C$}\diem{(0,-0.9625)}{below left}{$H$}
+~ans 4
+~sol
+Ta có $y'=4x(x^2-m)$. Đồ thị có ba điểm cực trị khi $m>0$: $A(0;3)$, $B(-\sqrt m;3-m^2)$, $C(\sqrt m;3-m^2)$.
+Tam giác $ABC$ cân tại $A$, có đáy $BC=2\sqrt m$ và chiều cao $AH=m^2$ nên
+$$ S=\dfrac12\cdot2\sqrt m\cdot m^2=m^2\sqrt m=32
+Đặt $t=\sqrt m>0$ thì $t^5=32\Leftrightarrow t=2$. Vậy $m=4$.
+~chk
+r=round(root(lambda m:m**2.5-32,.1,50),8)
+
+@ Đồ thị lật lên có năm điểm cực trị | 2
+Cho hàm số $y=\left|3x^4-4x^3-12x^2+m\right|$ với $m$ là tham số nguyên dương.
+Hỏi có bao nhiêu giá trị của $m$ để hàm số có đúng 5 điểm cực trị?
+~ans 27 | giá trị
+~sol
+Xét $h(x)=3x^4-4x^3-12x^2+m$ có $h'(x)=12x(x+1)(x-2)$. Hàm số $h$ có 3 điểm cực trị với các giá trị cực trị
+$$ h(-1)=m-5,\quad h(0)=m,\quad h(2)=m-32
+Số điểm cực trị của $|h|$ bằng 3 cộng với số nghiệm của $h(x)=0$ mà tại đó $h$ đổi dấu. Cần có đúng 2 nghiệm như vậy.
+Vì $m>0$ nên giá trị cực đại $h(0)>0$. Giá trị cực tiểu âm cho 2 lần đổi dấu quanh điểm cực tiểu đó, còn giá trị cực tiểu không âm thì không cho lần đổi dấu nào.
+Hai giá trị cực tiểu là $m-32<m-5$, nên cần $m-32<0\le m-5\Leftrightarrow5\le m<32$.
+Các giá trị $m=5;6;\ldots;31$, có 27 giá trị.
+~chk
+def cnt(m):
+    xs=np.linspace(-3.0031,4.0017,200001);h=3*xs**4-4*xs**3-12*xs**2+m;return 3+int((h[1:]*h[:-1]<0).sum())
+r=sum(1 for m in range(1,80) if cnt(m)==5)
+
+@ Mức thuế thu được nhiều nhất | 2
+Một doanh nghiệp bán $x$ nghìn sản phẩm thì có lợi nhuận trước thuế là $-2x^2+80x-100$ (triệu đồng). Nhà nước thu thuế $t$ nghìn đồng trên mỗi sản phẩm bán ra, $0<t<80$. Với mỗi mức thuế $t$, doanh nghiệp luôn chọn $x$ để lợi nhuận sau thuế lớn nhất.
+Hỏi mức thuế $t$ bằng bao nhiêu nghìn đồng trên một sản phẩm thì tổng số tiền thuế thu được lớn nhất?
+~ans 40 | nghìn đồng
+~sol
+Bán $x$ nghìn sản phẩm thì tiền thuế là $tx$ (triệu đồng). Lợi nhuận sau thuế là $L(x)=-2x^2+(80-t)x-100$.
+Ta có $L'(x)=-4x+80-t=0\Leftrightarrow x=\dfrac{80-t}4$. Đây là lượng hàng doanh nghiệp sẽ chọn.
+? Lượng hàng bán ra phụ thuộc vào mức thuế. Thuế quá thấp hay quá cao đều thu được ít tiền, nên bài toán có hai tầng tối ưu: doanh nghiệp chọn $x$ theo $t$, Nhà nước chọn $t$.
+Tổng số tiền thuế là
+$$ T(t)=t\cdot\dfrac{80-t}4=\dfrac{-t^2+80t}4,\qquad T'(t)=\dfrac{80-2t}4=0\Leftrightarrow t=40
+Hàm số $T$ đạt giá trị lớn nhất tại $t=40$. Vậy mức thuế cần tìm là 40 nghìn đồng trên một sản phẩm.
+~chk
+r=max(range(1,80),key=lambda t:t*max(np.linspace(0,40,4001),key=lambda x:-2*x*x+(80-t)*x-100))
+
+@ Hai điểm cực trị đối xứng qua một đường thẳng | 2
+Cho hàm số $y=x^3-3mx^2+4m^3$ với $m$ là tham số dương.
+Tìm $m$ để hai điểm cực trị của đồ thị hàm số đối xứng với nhau qua đường thẳng $y=x$ (làm tròn kết quả đến hàng phần trăm).
+~fig x=1.15cm,y=1.15cm
+\draw[->] (-1.3,0)--(3.3,0) node[below]{$x$};\draw[->] (0,-0.8)--(0,3) node[left]{$y$};\draw[dashed] (-0.7,-0.7)--(2.7,2.7) node[right]{$y=x$};\draw[thick,xanh] plot[domain=-0.62:2.12,samples=80] (\x,{\x*\x*\x-3*0.7071*\x*\x+1.4142});\diem{(0,1.4142)}{above right}{$A$}\diem{(1.4142,0)}{below}{$B$}\node[below right] at (0,0) {$O$};
+~ans 0,71
+~sol
+Ta có $y'=3x^2-6mx=3x(x-2m)$. Với $m>0$, đồ thị có hai điểm cực trị $A(0;4m^3)$ và $B(2m;0)$.
+Hai điểm đối xứng qua đường thẳng $y=x$ khi hoành độ của điểm này bằng tung độ của điểm kia. Vì $A$ có hoành độ 0 và $B$ có tung độ 0 nên chỉ cần
+$$ 4m^3=2m\Leftrightarrow m^2=\dfrac12\Leftrightarrow m=\dfrac{\sqrt2}2\approx0,71\quad(\text{do }m>0)
+Vậy $m\approx0,71$.
+~chk
+r=root(lambda m:4*m**3-2*m,.2,5)
+
+@ Chọn hằng số để sai lệch nhỏ nhất | 3
+Một kĩ sư hiệu chỉnh cảm biến bằng cách cộng thêm một hằng số $m$ vào số đo. Sau khi hiệu chỉnh, sai lệch của cảm biến tại nhiệt độ $x$ là $\left|x^3-3x^2+m\right|$ với $x\in[-1;4]$. Kĩ sư muốn sai lệch lớn nhất trên đoạn này nhỏ nhất có thể.
+Hỏi phải chọn $m$ bằng bao nhiêu?
+~sfig x=1.1cm,y=0.24cm
+\fill[nen] (-1,-10) rectangle (4,10);\draw[->] (-1.9,0)--(4.9,0) node[below]{$x$};\draw[->] (0,-12.5)--(0,13) node[left]{$y$};\draw[dashed,cam] (-1.3,10)--(4.4,10) node[right]{10} (-1.3,-10)--(4.4,-10) node[right]{$-10$};\draw[thick,xanh] plot[domain=-1:4,samples=90] (\x,{\x*\x*\x-3*\x*\x-6});\node[below left] at (0,0) {$O$};
+~ans -6
+~sol
+Xét $f(x)=x^3-3x^2$ trên đoạn $[-1;4]$: $f'(x)=3x(x-2)$, $f(-1)=-4$, $f(0)=0$, $f(2)=-4$, $f(4)=16$. Vậy $f(x)$ nhận mọi giá trị thuộc đoạn $[-4;16]$.
+Do đó $f(x)+m$ nhận mọi giá trị thuộc $[m-4;m+16]$ và sai lệch lớn nhất là
+$$ M=\max\{|m-4|;|m+16|\}
+? Cộng $m$ chỉ dịch chuyển đoạn giá trị có độ dài 20 dọc theo trục số. Muốn điểm xa gốc nhất gần gốc nhất có thể thì phải đặt đoạn đó cân đối quanh số 0.
+Ta có $2M\ge|4-m|+|m+16|\ge20$ nên $M\ge10$. Dấu bằng xảy ra khi $4-m=m+16\Leftrightarrow m=-6$.
+Vậy phải chọn $m=-6$, khi đó sai lệch lớn nhất bằng 10.
+~chk
+xs=np.linspace(-1,4,20001);f=xs**3-3*xs**2;s=opt.minimize_scalar(lambda m:np.abs(f+m).max(),bounds=(-40,40),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
+
+@ Ba giao điểm cách đều nhau | 3
+Đồ thị của hàm số $y=x^3-3x^2-9x+m$ cắt trục hoành tại ba điểm phân biệt $A$, $B$, $C$ (theo thứ tự hoành độ tăng dần) sao cho $AB=BC$.
+Tìm giá trị của tham số $m$.
+~fig x=0.75cm,y=0.13cm
+\draw[->] (-4,0)--(6.2,0) node[below]{$x$};\draw[thick,xanh] plot[domain=-3.25:5.25,samples=100] (\x,{\x*\x*\x-3*\x*\x-9*\x+11});\diem{(-2.464,0)}{above left}{$A$}\diem{(1,0)}{above right}{$B$}\diem{(4.464,0)}{above left}{$C$}
+~ans 11
+~sol
+Gọi $x_1<x_2<x_3$ là ba nghiệm của phương trình $x^3-3x^2-9x+m=0$. Điều kiện $AB=BC$ nghĩa là $x_1+x_3=2x_2$.
+Theo định lí Viète cho phương trình bậc ba, $x_1+x_2+x_3=3$, suy ra $3x_2=3$ và $x_2=1$.
+Thay $x=1$ vào phương trình: $1-3-9+m=0\Leftrightarrow m=11$.
+? Đây mới là điều kiện cần. Phải thử lại xem với $m=11$ phương trình có thực sự đủ ba nghiệm phân biệt hay không.
+Thử lại: $x^3-3x^2-9x+11=(x-1)(x^2-2x-11)$ có ba nghiệm phân biệt $1$ và $1\pm2\sqrt3$, thỏa mãn. Vậy $m=11$.
+~chk
+R=sorted(np.roots([1,-3,-9,11]).real);assert abs(R[0]+R[2]-2*R[1])<1e-9 and R[0]<R[1]<R[2];r=11
+
+@ Dây cung và tam giác có diện tích lớn nhất | 3
+Cho hàm số $y=x^3-3mx+2$ với $m$ là tham số dương. Đường thẳng $\Delta$ đi qua hai điểm cực trị của đồ thị hàm số cắt đường tròn tâm $I(2;1)$ bán kính 2 tại hai điểm phân biệt $M$, $N$.
+Tìm $m$ để diện tích tam giác $IMN$ lớn nhất (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=1.15
+\coordinate (I) at (2,1);\draw[thick,fill=nen!60] (I) circle (2);\coordinate (M) at (0.1303,1.710);\coordinate (N) at (1.290,-0.870);\draw[dashed] (M)--(I)--(N);\draw[->] (-0.7,0)--(4.6,0) node[below]{$x$};\draw[->] (0,-1.3)--(0,3.4) node[left]{$y$};\draw[thick,cam] (-0.35,2.78)--(1.75,-1.9);\diem{(I)}{right}{$I$}\gv{M}{I}{N}\diem{(M)}{above right}{$M$}\diem{(N)}{below left}{$N$}\diem{(0,0)}{below left}{$O$}\node[cam,right] at (1.7,-1.7) {$\Delta$};
+~ans 1,11
+~sol
+Ta có $y'=3x^2-3m$. Với $m>0$ hàm số có hai điểm cực trị. Lấy $y$ chia cho $y'$:
+$$ x^3-3mx+2=\dfrac x3(3x^2-3m)-2mx+2
+Tại các điểm cực trị $y'=0$ nên tọa độ của chúng thỏa mãn $y=-2mx+2$. Vậy $\Delta:2mx+y-2=0$.
+Diện tích tam giác $IMN$ là $S=\dfrac12\cdot IM\cdot IN\cdot\sin\widehat{MIN}=2\sin\widehat{MIN}\le2$.
+? Diện tích lớn nhất khi góc ở tâm bằng $90^\circ$, không phải khi dây cung dài nhất. Khi đó khoảng cách từ $I$ đến dây cung bằng $\dfrac{R}{\sqrt2}$.
+Dấu bằng xảy ra khi $d(I,\Delta)=\sqrt2$:
+$$ \dfrac{|4m-1|}{\sqrt{4m^2+1}}=\sqrt2\Leftrightarrow(4m-1)^2=2(4m^2+1)\Leftrightarrow8m^2-8m-1=0
+Vì $m>0$ nên $m=\dfrac{2+\sqrt6}4\approx1,11$.
+~chk
+def S(m):
+    d=abs(4*m-1)/sqrt(4*m*m+1);return 0 if d>=2 else d*sqrt(4-d*d)
+s=max(np.linspace(.01,9,900001),key=S);r=float(s)

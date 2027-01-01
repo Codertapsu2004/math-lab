@@ -1,0 +1,270 @@
+intro: Tham số $m$ xuất hiện trong phương trình, bất phương trình, đồ thị và cả trong vài tình huống thực tế. Trước khi kết luận, em hãy kiểm tra hai điều: hệ số bậc hai có thể bằng 0 không, và giá trị $m$ tìm được có thỏa mãn mọi điều kiện ban đầu không.
+
+@ Tam thức luôn dương | 1
+Cho hàm số bậc hai $f(x)=x^2-2(m-1)x+m+5$, trong đó $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để đồ thị hàm số $y=f(x)$ nằm hoàn toàn phía trên trục hoành?
+~ans 4 | giá trị
+~sol
+Đồ thị nằm hoàn toàn phía trên trục hoành khi và chỉ khi $f(x)>0$ với mọi $x$. Tam thức $f(x)$ có hệ số bậc hai bằng $1>0$ nên điều này xảy ra khi và chỉ khi $\Delta'<0$.
+$$ \Delta'=(m-1)^2-(m+5)=m^2-3m-4<0\Leftrightarrow-1<m<4
+Các giá trị nguyên của $m$ là $0;1;2;3$, tổng cộng có 4 giá trị.
+~chk
+r=sum(1 for m in range(-50,51) if (m-1)**2-(m+5)<0)
+
+@ Hệ số bậc hai chứa tham số | 1
+Xét bất phương trình $(m-2)x^2-2(m-2)x+5>0$ với ẩn $x$ và tham số $m$ là số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để bất phương trình nghiệm đúng với mọi số thực $x$?
+~ans 5 | giá trị
+~sol
+? Hệ số của $x^2$ có thể bằng 0. Khi đó vế trái không còn là tam thức bậc hai, không được dùng $\Delta$, nên phải xét riêng.
+Với $m=2$, bất phương trình trở thành $5>0$, đúng với mọi $x$. Vậy $m=2$ thỏa mãn.
+Với $m\ne2$, bất phương trình đúng với mọi $x$ khi và chỉ khi $m-2>0$ và
+$$ \Delta'=(m-2)^2-5(m-2)<0\Leftrightarrow2<m<7
+Kết hợp hai trường hợp: $2\le m<7$, gồm 5 giá trị nguyên $2;3;4;5;6$.
+~chk
+r=sum(1 for m in range(-50,51) if m==2 or (m>2 and (m-2)**2-5*(m-2)<0))
+
+@ Hai giao điểm gần nhau nhất | 1
+Cho parabol $(P_m): y=x^2-mx+m-2$, trong đó $m$ là tham số thực. Với mọi giá trị của $m$, parabol luôn cắt trục hoành tại hai điểm phân biệt $A$ và $B$.
+Tính độ dài nhỏ nhất của đoạn thẳng $AB$ khi $m$ thay đổi.
+~ans 2
+~sol
+Hoành độ của $A$, $B$ là hai nghiệm $x_1,x_2$ của phương trình $x^2-mx+m-2=0$. Ta có $\Delta=m^2-4m+8=(m-2)^2+4>0$ với mọi $m$, $x_1+x_2=m$ và $x_1x_2=m-2$.
+? Hai điểm nằm trên trục hoành nên $AB=|x_1-x_2|$. Bình phương lên thì biểu diễn được qua tổng và tích hai nghiệm.
+$$ AB^2=(x_1+x_2)^2-4x_1x_2=m^2-4(m-2)=(m-2)^2+4\ge4
+Vậy $AB\ge2$, dấu bằng xảy ra khi $m=2$. Độ dài nhỏ nhất của $AB$ bằng 2.
+~chk
+r=gmin(lambda m:abs(np.diff(np.roots([1,-m,m-2]).real)[0]),-10,10)
+
+@ Điểm cho trước là trung điểm | 1
+Cho parabol $(P): y=x^2$ và điểm $I(1;3)$. Đường thẳng $d$ đi qua $I$, có hệ số góc $m$ và cắt $(P)$ tại hai điểm phân biệt $A$, $B$.
+Tìm giá trị của $m$ để $I$ là trung điểm của đoạn thẳng $AB$.
+~fig x=1cm,y=0.5cm
+\truc{-2.1}{3.4}{-0.8}{8.6}
+\draw[very thick,xanh] plot[domain=-1.9:2.85,samples=60] (\x,{\x*\x});
+\draw[thick,cam] (-1.5,-2)--(3.1,7.2);
+\diem{(1,3)}{below right}{$I$}\diem{(-0.414,0.172)}{above left}{$A$}\diem{(2.414,5.828)}{left}{$B$}
+~ans 2
+~sol
+Đường thẳng $d$ có phương trình $y=m(x-1)+3$. Hoành độ của $A$, $B$ là nghiệm của phương trình
+$$ x^2=m(x-1)+3\Leftrightarrow x^2-mx+m-3=0
+Ta có $\Delta=m^2-4m+12=(m-2)^2+8>0$ nên $d$ luôn cắt $(P)$ tại hai điểm phân biệt, với $x_A+x_B=m$.
+Vì $A$, $B$, $I$ cùng nằm trên $d$ nên $I$ là trung điểm của $AB$ khi và chỉ khi $x_A+x_B=2x_I$, tức là $m=2$.
+~chk
+m=sp.symbols('m'); r=sp.solve(m-2,m)[0]
+x=np.roots([1,-float(r),float(r)-3]); assert abs(x.mean()-1)<1e-9 and abs((x**2).mean()-3)<1e-9
+
+@ Hai nghiệm là hai cạnh góc vuông | 2
+Một tấm gỗ hình tam giác vuông có độ dài hai cạnh góc vuông (đơn vị đềximét) là hai nghiệm của phương trình $x^2-(m+4)x+3m+3=0$, trong đó $m$ là số thực. Biết cạnh huyền của tấm gỗ dài 5 dm.
+Tìm $m$.
+~ans 3
+~sol
+Gọi hai cạnh góc vuông là $x_1,x_2>0$. Theo định lí Viète, $x_1+x_2=m+4$ và $x_1x_2=3m+3$. Theo định lí Pythagore, $x_1^2+x_2^2=25$.
+$$ (m+4)^2-2(3m+3)=25\Leftrightarrow m^2+2m-15=0\Leftrightarrow m=3\text{ hoặc }m=-5
+? Hai nghiệm là độ dài nên phải tồn tại và phải dương. Định lí Viète không tự bảo đảm điều đó, cần thử lại.
+Với $m=-5$, phương trình là $x^2+x-12=0$ có nghiệm $3$ và $-4$, không thỏa mãn vì có nghiệm âm.
+Với $m=3$, phương trình là $x^2-7x+12=0$ có nghiệm $3$ và $4$, thỏa mãn.
+Vậy $m=3$.
+~chk
+c=[]
+for m in range(-20,21):
+    D=(m+4)**2-4*(3*m+3)
+    if D>=0:
+        u,v=((m+4)+sqrt(D))/2,((m+4)-sqrt(D))/2
+        if u>0 and v>0 and abs(u*u+v*v-25)<1e-9: c.append(m)
+assert len(c)==1; r=c[0]
+
+@ Đúng một nghiệm trong khoảng | 2
+Cho phương trình $x^2-4x+m=0$ với $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng một nghiệm thuộc khoảng $(0;3)$?
+~sfig x=1cm,y=0.75cm
+\truc{-0.6}{4.3}{-0.6}{4.9}
+\draw[very thick,xanh] plot[domain=0:3,samples=60] (\x,{4*\x-\x*\x});\draw[dashed,gray] plot[domain=3:4,samples=20] (\x,{4*\x-\x*\x});
+\draw[cam,thick] (-0.4,2.3)--(4,2.3) node[right]{$y=m$};
+\draw[dashed] (3,0)--(3,3)--(0,3) (2,0)--(2,4)--(0,4);
+\node[below] at (2,0) {2};\node[below] at (3,0) {3};\node[left] at (0,3) {3};\node[left] at (0,4) {4};
+\filldraw[fill=white] (0,0) circle (1.4pt) (3,3) circle (1.4pt);
+~ans 4 | giá trị
+~sol
+Viết phương trình thành $m=4x-x^2$. Số nghiệm của phương trình trong khoảng $(0;3)$ bằng số giao điểm của đường thẳng $y=m$ với đồ thị hàm số $g(x)=4x-x^2$ trên khoảng đó.
+? Cô lập tham số giúp ta chỉ phải khảo sát một hàm số cố định thay vì so sánh các nghiệm chứa $m$ với 0 và 3.
+Trên $(0;3)$, hàm số $g$ đồng biến từ $0$ lên $g(2)=4$, sau đó nghịch biến từ 4 xuống $g(3)=3$; hai giá trị $0$ và $3$ ở hai đầu không đạt được.
+Đường thẳng $y=m$ cắt đồ thị tại đúng một điểm khi $m=4$ hoặc $0<m\le3$. Với $3<m<4$ có hai giao điểm.
+Các giá trị nguyên là $1;2;3;4$, tổng cộng có 4 giá trị.
+~chk
+n=0
+for m in range(-30,31):
+    D=4-m
+    if D<0: continue
+    s={2+sqrt(D),2-sqrt(D)}; n+=sum(1 for x in s if 1e-9<x<3-1e-9)==1
+r=n
+
+@ Bốn nghiệm với dấu giá trị tuyệt đối | 2
+Cho phương trình $x^2-6|x|+5=m$ với $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng bốn nghiệm phân biệt?
+~sfig x=0.55cm,y=0.42cm
+\truc{-7}{7.3}{-5}{7}
+\draw[very thick,xanh] plot[domain=0:6.3,samples=60] (\x,{\x*\x-6*\x+5}) plot[domain=-6.3:0,samples=60] (\x,{\x*\x+6*\x+5});
+\draw[thick,cam] (-6.8,2)--(6.8,2) node[right]{$y=m$};
+\draw[dashed] (-3,0)--(-3,-4)--(3,-4)--(3,0);\node[below right] at (0,-4) {$-4$};\node[above right] at (0,5) {$5$};
+~ans 8 | giá trị
+~sol
+Hàm số $g(x)=x^2-6|x|+5$ là hàm số chẵn. Với $x\ge0$, $g(x)=x^2-6x+5=(x-3)^2-4$.
+? Vì hàm số chẵn nên đồ thị đối xứng qua trục tung. Chỉ cần vẽ phần $x\ge0$ rồi lấy đối xứng.
+Trên nửa khoảng $[0;+\infty)$, $g$ giảm từ $g(0)=5$ xuống $g(3)=-4$ rồi tăng lên $+\infty$.
+Phương trình có bốn nghiệm phân biệt khi và chỉ khi đường thẳng $y=m$ cắt phần đồ thị bên phải trục tung tại hai điểm có hoành độ dương, tức là $-4<m<5$.
+Các giá trị nguyên là $-3;-2;-1;0;1;2;3;4$, có 8 giá trị.
+~chk
+n=0
+for m in range(-30,31):
+    s=set()
+    D=9-5+m
+    if D>=0:
+        for t in (3+sqrt(D),3-sqrt(D)):
+            if t>=0: s|={round(t,9)+0.0,round(-t,9)+0.0}
+    n+=len(s)==4
+r=n
+
+@ Thiết bị bay vượt qua bức tường | 2
+Một thiết bị bay được phóng từ gốc tọa độ $O$ trên mặt đất, quỹ đạo là parabol $y=-x^2+2mx$ (đơn vị trên mỗi trục là 10 mét), trong đó $m>0$ là thông số điều chỉnh được. Phía trước có một tòa nhà với mặt cắt là hình chữ nhật chiếm các vị trí từ $x=2$ đến $x=4$ và cao 4 đơn vị. Thiết bị không được bay thấp hơn nóc tòa nhà trong đoạn này (được phép vừa chạm nóc).
+Tìm giá trị nhỏ nhất của $m$.
+~fig x=0.95cm,y=0.5cm
+\truc{-0.6}{6.4}{-0.9}{8.8}
+\filldraw[fill=xam,thick] (2,0) rectangle (4,4);
+\draw[very thick,xanh] plot[domain=0:5.6,samples=80] (\x,{-\x*\x+5.6*\x});
+\node[below] at (2,0) {2};\node[below] at (4,0) {4};\draw[dashed] (0,4)--(2,4);\node[left] at (0,4) {4};
+~ans 2,5
+~sol
+Yêu cầu của đề là $f(x)=-x^2+2mx\ge4$ với mọi $x\in[2;4]$.
+? Parabol quay bề lõm xuống dưới, nên trên một đoạn, giá trị nhỏ nhất luôn đạt tại một trong hai đầu đoạn. Chỉ cần hai góc của nóc nhà nằm dưới quỹ đạo.
+Điều kiện trở thành $f(2)\ge4$ và $f(4)\ge4$:
+$$ -4+4m\ge4\Leftrightarrow m\ge2;\qquad-16+8m\ge4\Leftrightarrow m\ge2,5
+Kết hợp lại được $m\ge2,5$. Giá trị nhỏ nhất của $m$ là 2,5; khi đó quỹ đạo vừa chạm góc phải của nóc nhà.
+~chk
+r=max((4+x*x)/(2*x) for x in np.linspace(2,4,20001))
+
+@ Hai nghiệm đều là số nguyên | 2
+Xét các số nguyên $m$ sao cho phương trình $x^2-mx+m+5=0$ có hai nghiệm đều là số nguyên.
+Tính tổng tất cả các giá trị của $m$.
+~ans 8
+~sol
+Gọi hai nghiệm nguyên là $x_1,x_2$. Theo định lí Viète, $x_1+x_2=m$ và $x_1x_2=m+5$.
+? Khử $m$ giữa hai hệ thức sẽ được một phương trình nghiệm nguyên. Thêm bớt 1 để đưa về dạng tích.
+Trừ hai hệ thức: $x_1x_2-x_1-x_2=5\Leftrightarrow(x_1-1)(x_2-1)=6$.
+Không mất tính tổng quát, giả sử $x_1\le x_2$. Các cặp $(x_1-1;x_2-1)$ có thể là $(1;6)$, $(2;3)$, $(-6;-1)$, $(-3;-2)$.
+Tương ứng $(x_1;x_2)$ là $(2;7)$, $(3;4)$, $(-5;0)$, $(-2;-1)$, cho $m$ bằng $9$; $7$; $-5$; $-3$.
+Tổng các giá trị của $m$ là $9+7-5-3=8$.
+~chk
+S=0
+for m in range(-500,501):
+    D=m*m-4*(m+5)
+    if D>=0 and isqrt(D)**2==D and (m+isqrt(D))%2==0: S+=m
+r=S
+
+@ Hai phương trình có nghiệm chung | 2
+Cho hai phương trình $x^2+mx+8=0$ và $x^2+2x+4m=0$ với $m$ là tham số thực khác 2.
+Tìm $m$ để hai phương trình có ít nhất một nghiệm chung.
+~ans -6
+~sol
+Giả sử $x_0$ là nghiệm chung. Khi đó $x_0^2+mx_0+8=0$ và $x_0^2+2x_0+4m=0$.
+? Hai phương trình có cùng hệ số của $x^2$, trừ đi sẽ mất bình phương và ta tìm được ngay $x_0$.
+Trừ vế với vế:
+$$ (m-2)x_0+8-4m=0\Leftrightarrow(m-2)(x_0-4)=0
+Vì $m\ne2$ nên $x_0=4$. Thay vào phương trình thứ nhất: $16+4m+8=0$, suy ra $m=-6$.
+Thử lại: với $m=-6$, hai phương trình là $x^2-6x+8=0$ (nghiệm 2 và 4) và $x^2+2x-24=0$ (nghiệm 4 và $-6$), có nghiệm chung là 4.
+~chk
+m,x=sp.symbols('m x',real=True)
+s=[a for a in sp.solve([x**2+m*x+8,x**2+2*x+4*m],[m,x],dict=True) if a[m]!=2]
+assert len(s)==1; r=s[0][m]
+
+@ Số 2 nằm giữa hai nghiệm | 2
+Một cảm biến ghi nhận hai thời điểm (giây) là hai nghiệm $x_1<x_2$ của phương trình $x^2-(2m+1)x+m^2-3=0$, trong đó $m$ là số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để thời điểm $x=2$ nằm giữa hai thời điểm đó, tức là $x_1<2<x_2$?
+~ans 5 | giá trị
+~sol
+Đặt $f(x)=x^2-(2m+1)x+m^2-3$. Tam thức có hệ số bậc hai dương nên $f(x)<0$ khi và chỉ khi $x$ nằm giữa hai nghiệm.
+? Nhờ nhận xét này, điều kiện $x_1<2<x_2$ chỉ còn là $f(2)<0$, không cần tính $\Delta$ vì khi $f(2)<0$ thì phương trình chắc chắn có hai nghiệm phân biệt.
+$$ f(2)=4-2(2m+1)+m^2-3=m^2-4m-1<0\Leftrightarrow2-\sqrt5<m<2+\sqrt5
+Vì $\sqrt5\approx2,24$ nên các giá trị nguyên của $m$ là $0;1;2;3;4$, có 5 giá trị.
+~chk
+n=0
+for m in range(-50,51):
+    D=(2*m+1)**2-4*(m*m-3)
+    if D>0 and ((2*m+1)-sqrt(D))/2<2<((2*m+1)+sqrt(D))/2: n+=1
+r=n
+
+@ Giá trị nhỏ nhất trên một đoạn cho trước | 3
+Cho hàm số $f(x)=x^2-2mx+3$ với $m$ là tham số thực. Biết giá trị nhỏ nhất của hàm số trên đoạn $[0;2]$ bằng $-6$.
+Tìm $m$.
+~ans 3,25
+~sol
+Parabol $y=f(x)$ có bề lõm quay lên trên, đỉnh có hoành độ $x=m$.
+? Nếu lấy ngay giá trị ở đỉnh $3-m^2=-6$ thì được $m=\pm3$, nhưng khi đó đỉnh không nằm trong đoạn $[0;2]$. Phải xét vị trí của đỉnh so với đoạn.
+Trường hợp $m<0$: $f$ đồng biến trên $[0;2]$, giá trị nhỏ nhất là $f(0)=3\ne-6$, loại.
+Trường hợp $0\le m\le2$: giá trị nhỏ nhất là $f(m)=3-m^2\ge-1$, không thể bằng $-6$, loại.
+Trường hợp $m>2$: $f$ nghịch biến trên $[0;2]$, giá trị nhỏ nhất là $f(2)=7-4m$. Giải $7-4m=-6$ được $m=3,25$ (thỏa mãn $m>2$).
+Vậy $m=3,25$.
+~chk
+mn=lambda m:min(x*x-2*m*x+3 for x in np.linspace(0,2,401))
+r=root(lambda m:mn(m)+6,0,10)
+
+@ Bốn nghiệm lập thành cấp số cộng | 3
+Phương trình $x^4-2(m+1)x^2+2m+1=0$ với $m$ là số nguyên có bốn nghiệm phân biệt. Khi sắp xếp theo thứ tự tăng dần và biểu diễn trên trục số, bốn nghiệm này cách đều nhau, tức là hiệu của hai nghiệm liên tiếp luôn bằng nhau.
+Tìm $m$.
+~sfig scale=1
+\draw[->] (-4,0)--(4.3,0) node[below]{$x$};
+\foreach \x/\l in {-3/-b,-1/-a,1/a,3/b}{\node[circle,fill=xanh,inner sep=1.5pt] at (\x,0) {};\node[below=3pt] at (\x,0) {$\l$};}
+\draw (0,0.08)--(0,-0.08) node[below=2pt]{0};
+\foreach \x in {-3,-1,1}{\draw[cam,<->] (\x,0.3)--({\x+2},0.3) node[midway,above]{$2a$};}
+~ans 4
+~sol
+Đặt $t=x^2\ge0$, ta được $t^2-2(m+1)t+2m+1=0$. Tổng các hệ số bằng 0 nên phương trình có nghiệm $t=1$ và $t=2m+1$.
+Phương trình đã cho có bốn nghiệm phân biệt khi $2m+1>0$ và $2m+1\ne1$.
+? Bốn nghiệm đối xứng nhau qua 0, nên có dạng $-b<-a<a<b$. Cách đều nghĩa là $b-a=2a$, tức là $b=3a$ hay $b^2=9a^2$.
+Vậy trong hai số $1$ và $2m+1$, số này gấp 9 lần số kia.
+Nếu $2m+1=9$ thì $m=4$. Nếu $9(2m+1)=1$ thì $m=-\dfrac49$, không phải số nguyên.
+Vậy $m=4$; khi đó bốn nghiệm là $-3;-1;1;3$.
+~chk
+c=[]
+for m in range(-30,200):
+    t=2*m+1
+    if t>0 and t!=1:
+        x=sorted([1,-1,sqrt(t),-sqrt(t)])
+        if abs(x[1]-x[0]-x[2]+x[1])<1e-9: c.append(m)
+assert len(c)==1; r=c[0]
+
+@ Đường thẳng tiếp xúc với mọi parabol của họ | 3
+Khi thay đổi lực ném, quỹ đạo của một vật được mô tả bởi họ parabol $(P_m): y=\dfrac12(x-m)^2+m$ với $m$ là số thực tùy ý. Người ta nhận thấy có một đường thẳng dạng $y=x+b$ tiếp xúc với tất cả các parabol của họ.
+Tìm $b$.
+~fig scale=0.8
+\begin{scope}\clip (-3,-3) rectangle (4.5,4.5);
+\foreach \m in {-2,-1,0,1,2}{\draw[xanh,thick] plot[domain=-5:6,samples=80] (\x,{0.5*(\x-\m)*(\x-\m)+\m});}
+\draw[cam,very thick] (-4,-4.5)--(6,5.5);\end{scope}
+\truc{-3.2}{5}{-3.2}{5}
+\node[cam,right] at (4.3,3.6) {$y=x+b$};
+~ans -0,5
+~sol
+Phương trình hoành độ giao điểm của $(P_m)$ và đường thẳng $y=x+b$ là
+$$ \dfrac12(x-m)^2+m=x+b\Leftrightarrow(x-m)^2-2(x-m)-2b=0
+? Các số hạng $m$ và $x$ gom lại đúng thành $x-m$. Đặt $u=x-m$ thì phương trình không còn chứa $m$, đó là lí do một đường thẳng có thể tiếp xúc với cả họ.
+Đặt $u=x-m$, phương trình trở thành $u^2-2u-2b=0$. Đường thẳng tiếp xúc với $(P_m)$ khi và chỉ khi phương trình này có nghiệm kép: $\Delta'=1+2b=0$.
+Vậy $b=-0,5$, và giá trị này đúng với mọi $m$.
+~chk
+b=-0.5
+for m in (-3,-1,0,2.5,7): assert abs((1+m)**2-4*0.5*(0.5*m*m+m-b))<1e-9
+r=root(lambda b:(1+2)**2-4*0.5*(0.5*4+2-b),-5,5)
+
+@ Biểu thức của hai nghiệm bị chặn | 3
+Phương trình $x^2-2(m-1)x+2m^2-3m+1=0$ với tham số thực $m$ có hai nghiệm $x_1,x_2$ (có thể trùng nhau).
+Biết giá trị lớn nhất của biểu thức $T=\left|x_1+x_2+x_1x_2\right|$ là phân số tối giản $\dfrac ab$ với $a,b$ là các số nguyên dương. Tính $a+b$.
+~ans 17
+~sol
+Phương trình có nghiệm khi
+$$ \Delta'=(m-1)^2-(2m^2-3m+1)=-m^2+m\ge0\Leftrightarrow0\le m\le1
+Theo định lí Viète, $x_1+x_2=2(m-1)$ và $x_1x_2=2m^2-3m+1$, nên $T=|2m^2-m-1|$.
+? Nếu quên điều kiện $0\le m\le1$ thì $T$ không có giá trị lớn nhất. Điều kiện có nghiệm chính là miền của biến $m$.
+Với $0\le m\le1$ ta có $2m^2-m-1=(m-1)(2m+1)\le0$, do đó
+$$ T=1+m-2m^2=\dfrac98-2\left(m-\dfrac14\right)^2\le\dfrac98
+Dấu bằng xảy ra khi $m=\dfrac14$, thuộc đoạn $[0;1]$. Vậy giá trị lớn nhất của $T$ là $\dfrac98$, suy ra $a+b=9+8=17$.
+~chk
+q=F(gmax(lambda m:abs(2*(m-1)+2*m*m-3*m+1),0,1)).limit_denominator(1000); r=q.numerator+q.denominator

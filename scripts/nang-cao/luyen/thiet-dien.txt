@@ -1,0 +1,275 @@
+intro: Muốn dựng thiết diện, hãy tìm lần lượt giao tuyến của mặt phẳng cắt với từng mặt của khối. Khi có yếu tố song song, giao tuyến được xác định ngay mà không cần kéo dài các cạnh.
+
+@ Lát cắt qua trung điểm | 1
+Một khối gỗ hình tứ diện đều $ABCD$ có cạnh 6 cm. Người thợ cưa khối gỗ theo mặt phẳng đi qua trung điểm $M$ của $AB$ và song song với hai cạnh $AC$, $BD$.
+Tính diện tích mặt cắt theo đơn vị xentimét vuông.
+~fig scale=1
+\coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
+\coordinate (M) at ($(A)!0.5!(B)$);\coordinate (N) at ($(B)!0.5!(C)$);\coordinate (P) at ($(C)!0.5!(D)$);\coordinate (Q) at ($(A)!0.5!(D)$);
+\fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D);\draw[cam,thick] (M)--(N) (P)--(Q);\draw[cam,thick,dashed] (N)--(P) (M)--(Q);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{above left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{below right}{$P$}\diem{(Q)}{above right}{$Q$}
+~ans 9 | cm²
+~sol
+Mặt phẳng cắt song song với $AC$ nên cắt mặt phẳng $(ABC)$ theo giao tuyến $MN\parallel AC$, $N$ là trung điểm $BC$. Mặt phẳng cắt song song với $BD$ nên cắt $(BCD)$ theo $NP\parallel BD$, $P$ là trung điểm $CD$; cắt $(ABD)$ theo $MQ\parallel BD$, $Q$ là trung điểm $AD$.
+Theo tính chất đường trung bình, $MN=PQ=\dfrac12AC=3$ và $NP=MQ=\dfrac12BD=3$ nên $MNPQ$ là hình thoi.
+Trong tứ diện đều, hai cạnh đối vuông góc với nhau: $AC\perp BD$. Do đó $MN\perp NP$ và $MNPQ$ là hình vuông cạnh 3 cm.
+Diện tích mặt cắt là 9 cm².
+~chk
+A_,B,C_,D_=[V(*p)*6/sqrt(8) for p in ((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1))]
+M,N,P_=(A_+B)/2,(B+C_)/2,(C_+D_)/2; r=nrm(cross(N-M,P_-N))
+
+@ Cắt chiếc bánh hình chóp | 1
+Một chiếc bánh có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Người ta lấy điểm $M$ trên cạnh $SA$ sao cho $SM=\dfrac25SA$ rồi cắt bánh theo mặt phẳng $(MBC)$. Mặt phẳng này cắt cạnh $SD$ tại $N$.
+Tính tỉ số $\dfrac{MN}{BC}$.
+~fig scale=0.9
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.2,3.8);
+\coordinate (M) at ($(S)!0.4!(A)$);\coordinate (N) at ($(S)!0.4!(D)$);
+\fill[vang] (M)--(N)--(C)--(B)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D);\draw[cam,thick] (N)--(C) (B)--(C);\draw[cam,thick,dashed] (M)--(N) (M)--(B);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(M)}{left}{$M$}\diem{(N)}{right}{$N$}
+~ans 0,4
+~sol
+Hai mặt phẳng $(MBC)$ và $(SAD)$ có điểm chung $M$ và lần lượt chứa hai đường thẳng song song $BC$, $AD$. Do đó giao tuyến của chúng đi qua $M$ và song song với $AD$.
+Giao tuyến này cắt $SD$ tại $N$, suy ra $MN\parallel AD$. Theo định lí Thalès trong tam giác $SAD$,
+$$ \dfrac{MN}{AD}=\dfrac{SM}{SA}=\dfrac25
+Vì $AD=BC$ nên $\dfrac{MN}{BC}=0,4$.
+~chk
+r=2/5
+
+@ Hai cột chống qua ba sàn nhà | 1
+Ba sàn nhà của một công trình nằm trong ba mặt phẳng song song với nhau. Cột chống thẳng thứ nhất cắt ba sàn lần lượt tại $A$, $B$, $C$ với $AB=3,2$ m và $BC=2,4$ m. Cột chống thẳng thứ hai (đặt nghiêng) cắt ba sàn lần lượt tại $A'$, $B'$, $C'$ với $A'B'=4$ m.
+Tính độ dài $B'C'$ theo đơn vị mét.
+~fig scale=0.85
+\foreach \y in {0,1.7,4}{\filldraw[fill=nen!70,draw=gray] (-1,\y)--(4.6,\y)--(5.6,{\y+0.8})--(0,{\y+0.8})--cycle;}
+\draw[very thick,cam] (1,4.4)--(1,0.4);\draw[very thick,xanh] (2.4,4.4)--(4.3,0.4);
+\diem{(1,4.4)}{left}{$A$}\diem{(1,2.1)}{left}{$B$}\diem{(1,0.4)}{left}{$C$}\diem{(2.4,4.4)}{above}{$A'$}\diem{(3.4925,2.1)}{right}{$B'$}\diem{(4.3,0.4)}{right}{$C'$}
+~ans 3 | m
+~sol
+Theo định lí Thalès trong không gian, ba mặt phẳng đôi một song song chắn trên hai đường thẳng những đoạn thẳng tương ứng tỉ lệ:
+$$ \dfrac{A'B'}{AB}=\dfrac{B'C'}{BC}
+Suy ra $B'C'=\dfrac{4\cdot2,4}{3,2}=3$ m.
+~chk
+r=4*2.4/3.2
+
+@ Lát phô mai song song với đáy | 1
+Một miếng phô mai có dạng hình tứ diện $ABCD$. Người ta cắt nó bằng một mặt phẳng song song với mặt $(BCD)$, cắt cạnh $AB$ tại $M$. Mặt cắt thu được có diện tích bằng 36% diện tích tam giác $BCD$.
+Tính tỉ số $\dfrac{AM}{AB}$.
+~fig scale=0.85
+\coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
+\coordinate (M) at ($(A)!0.6!(B)$);\coordinate (N) at ($(A)!0.6!(C)$);\coordinate (P) at ($(A)!0.6!(D)$);
+\fill[vang] (M)--(N)--(P)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D);\draw[cam,thick] (M)--(N)--(P);\draw[cam,thick,dashed] (M)--(P);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{right}{$P$}
+~ans 0,6
+~sol
+Gọi $N$, $P$ là giao điểm của mặt phẳng cắt với $AC$, $AD$. Vì mặt phẳng cắt song song với $(BCD)$ nên $MN\parallel BC$, $NP\parallel CD$, $MP\parallel BD$.
+Đặt $k=\dfrac{AM}{AB}$. Theo định lí Thalès, $\dfrac{MN}{BC}=\dfrac{NP}{CD}=\dfrac{MP}{BD}=k$ nên tam giác $MNP$ đồng dạng với tam giác $BCD$ theo tỉ số $k$.
+Tỉ số diện tích bằng bình phương tỉ số đồng dạng: $k^2=0,36$. Vậy $k=0,6$.
+~chk
+r=sqrt(0.36)
+
+@ Mặt cắt của khối lập phương | 2
+Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 4. Gọi $M$ là trung điểm của cạnh $B'C'$.
+Tính diện tích thiết diện của hình lập phương khi cắt bởi mặt phẳng $(ACM)$.
+~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
+\coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);\coordinate (M) at (2,4,4);
+\draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(D)--(C) (D)--(D1);\draw[dashed,cam,thick] (A)--(C);\draw[cam,thick] (C)--(M);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above left}{$D$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{below right}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(D1)}{above}{$D'$}\diem{(M)}{above right}{$M$}
+~sfig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
+\coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);\coordinate (M) at (2,4,4);\coordinate (N) at (4,2,4);
+\fill[vang] (A)--(C)--(M)--(N)--cycle;\draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(D)--(C) (D)--(D1);\draw[dashed,cam,thick] (A)--(C);\draw[cam,thick] (C)--(M)--(N)--(A);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above left}{$D$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{below right}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(D1)}{above}{$D'$}\diem{(M)}{above right}{$M$}\diem{(N)}{above}{$N$}
+~ans 18
+~sol
+Hai mặt phẳng $(ABCD)$ và $(A'B'C'D')$ song song nên mặt phẳng $(ACM)$ cắt chúng theo hai giao tuyến song song. Giao tuyến với $(ABCD)$ là $AC$, vì vậy giao tuyến với $(A'B'C'D')$ đi qua $M$, song song với $AC$ và cắt $A'B'$ tại trung điểm $N$.
+Thiết diện là tứ giác $ACMN$ có $MN\parallel AC$, $AC=4\sqrt2$, $MN=\dfrac12A'C'=2\sqrt2$.
+Ta có $CM=AN=\sqrt{4^2+2^2}=2\sqrt5$ nên $ACMN$ là hình thang cân. Đường cao của hình thang là
+$$ h=\sqrt{\left(2\sqrt5\right)^2-\left(\dfrac{4\sqrt2-2\sqrt2}{2}\right)^2}=\sqrt{20-2}=3\sqrt2
+Diện tích thiết diện là $\dfrac{(4\sqrt2+2\sqrt2)\cdot3\sqrt2}{2}=18$.
+~chk
+A_,C_,M,N=V(4,0,0),V(0,4,0),V(2,4,4),V(4,2,4); r=(nrm(cross(C_-A_,M-A_))+nrm(cross(M-A_,N-A_)))/2
+
+@ Mặt phẳng song song với một mặt bên | 2
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh 6, các cạnh bên đều bằng 6. Gọi $M$ là trung điểm của $AB$, $(\alpha)$ là mặt phẳng đi qua $M$ và song song với mặt phẳng $(SBC)$.
+Tính diện tích thiết diện của hình chóp cắt bởi $(\alpha)$ (làm tròn kết quả đến hàng phần mười).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.5,3.6);
+\coordinate (M) at ($(A)!0.5!(B)$);\coordinate (N) at ($(C)!0.5!(D)$);\coordinate (P) at ($(S)!0.5!(D)$);\coordinate (Q) at ($(S)!0.5!(A)$);
+\fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D);\draw[cam,thick] (N)--(P);\draw[cam,thick,dashed] (P)--(Q)--(M)--(N);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(M)}{left}{$M$}\diem{(N)}{below right}{$N$}\diem{(P)}{right}{$P$}\diem{(Q)}{left}{$Q$}
+~ans 11,7
+~sol
+Vì $(\alpha)\parallel(SBC)$ nên $(\alpha)$ cắt các mặt của hình chóp theo các giao tuyến song song với giao tuyến tương ứng của $(SBC)$:
+Trong $(ABCD)$: $MN\parallel BC$, $N$ là trung điểm $CD$. Trong $(SAB)$: $MQ\parallel SB$, $Q$ là trung điểm $SA$. Trong $(SCD)$: $NP\parallel SC$, $P$ là trung điểm $SD$.
+Thiết diện là tứ giác $MNPQ$ có $MN=BC=6$; $PQ$ là đường trung bình của tam giác $SAD$ nên $PQ\parallel AD\parallel MN$ và $PQ=3$; $MQ=\dfrac12SB=3$, $NP=\dfrac12SC=3$.
+Vậy $MNPQ$ là hình thang cân có đường cao
+$$ h=\sqrt{3^2-\left(\dfrac{6-3}{2}\right)^2}=\dfrac{3\sqrt3}2
+Diện tích thiết diện là $\dfrac{6+3}2\cdot\dfrac{3\sqrt3}{2}=\dfrac{27\sqrt3}{4}\approx11,7$.
+~chk
+h=sqrt(36-18); A_,B,C_,D_,S=V(0,0,0),V(6,0,0),V(6,6,0),V(0,6,0),V(3,3,h); M,N,P_,Q=(A_+B)/2,(C_+D_)/2,(S+D_)/2,(S+A_)/2
+r=(nrm(cross(N-M,P_-M))+nrm(cross(P_-M,Q-M)))/2
+
+@ Mặt phẳng đi qua một đỉnh và một trung điểm | 2
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SC$. Mặt phẳng $(\alpha)$ chứa $AM$ và song song với $BD$, cắt cạnh $SB$ tại $E$.
+Tính tỉ số $\dfrac{SE}{SB}$ (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.3,3.8);\coordinate (O) at (1.5,-0.7);
+\coordinate (M) at ($(S)!0.5!(C)$);\coordinate (I) at ($(S)!0.6667!(O)$);\coordinate (E) at ($(S)!0.6667!(B)$);\coordinate (F) at ($(S)!0.6667!(D)$);
+\fill[vang] (A)--(E)--(M)--(F)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(O);\draw[cam,thick] (E)--(M)--(F);\draw[cam,thick,dashed] (A)--(M) (E)--(F) (A)--(E) (A)--(F);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(M)}{right}{$M$}\diem{(E)}{left}{$E$}\diem{(F)}{right}{$F$}\diem{(I)}{above left}{$I$}\diem{(O)}{below}{$O$}
+~ans 0,67
+~sol
+Trong mặt phẳng $(SAC)$, gọi $I$ là giao điểm của $AM$ và $SO$. Vì $AM$ và $SO$ là hai đường trung tuyến của tam giác $SAC$ nên $I$ là trọng tâm tam giác đó, suy ra $\dfrac{SI}{SO}=\dfrac23$.
+Mặt phẳng $(\alpha)$ và mặt phẳng $(SBD)$ có điểm chung $I$. Vì $(\alpha)\parallel BD$ nên giao tuyến của hai mặt phẳng này đi qua $I$ và song song với $BD$. Giao tuyến đó cắt $SB$ tại $E$.
+Trong tam giác $SBO$ có $EI\parallel BO$ nên
+$$ \dfrac{SE}{SB}=\dfrac{SI}{SO}=\dfrac23\approx0,67
+~chk
+S=V(1,2,5);A_=V(0,0,0);B=V(4,1,0);D_=V(1,5,0);C_=B+D_; M=(S+C_)/2; n=cross(M-A_,D_-B); r=dot(n,A_-S)/dot(n,B-S)
+
+@ Mặt phẳng qua cạnh đáy lăng trụ | 2
+Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác đều cạnh 4 và cạnh bên bằng 6.
+Tính diện tích thiết diện của lăng trụ khi cắt bởi mặt phẳng $(A'BC)$ (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.85
+\coordinate (A) at (0,0);\coordinate (B) at (1.6,-1.3);\coordinate (C) at (4.4,0);\coordinate (A1) at (0,4.6);\coordinate (B1) at (1.6,3.3);\coordinate (C1) at (4.4,4.6);
+\fill[vang] (A1)--(B)--(C)--cycle;\draw[thick] (A)--(B)--(C)--(C1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(C);\draw[cam,thick] (A1)--(B)--(C);\draw[cam,thick,dashed] (A1)--(C);
+\coordinate (I) at ($(B)!0.5!(C)$);\draw[dashed] (A)--(I)--(A1);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{above}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(I)}{below right}{$I$}
+~ans 13,9
+~sol
+Thiết diện là tam giác $A'BC$. Gọi $I$ là trung điểm của $BC$. Tam giác $ABC$ đều cạnh 4 nên $AI\perp BC$ và $AI=2\sqrt3$.
+Ta có $A'B=A'C$ (hai tam giác vuông $A'AB$, $A'AC$ bằng nhau) nên $A'I\perp BC$.
+Tam giác $A'AI$ vuông tại $A$ nên $A'I=\sqrt{6^2+\left(2\sqrt3\right)^2}=\sqrt{48}=4\sqrt3$.
+Diện tích thiết diện là $\dfrac12\cdot BC\cdot A'I=\dfrac12\cdot4\cdot4\sqrt3=8\sqrt3\approx13,9$.
+~chk
+B,C_,A1=V(0,0,0),V(4,0,0),V(2,2*sqrt(3),6); r=nrm(cross(C_-B,A1-B))/2
+
+@ Mặt nước trong bể nghiêng | 2
+Một bể kính hình hộp chữ nhật không nắp có đáy là hình chữ nhật kích thước 8 dm × 5 dm và chiều cao 6 dm, chứa đầy nước. Người ta nghiêng bể từ từ quanh một cạnh đáy dài 5 dm cho nước chảy bớt ra, đến khi mặt nước vừa đi qua một cạnh đáy như hình vẽ thì dừng.
+Hỏi lúc đó mặt nước trong bể có diện tích bao nhiêu đềximét vuông?
+~fig scale=0.45
+\coordinate (O) at (0,0);\coordinate (A) at (6.4,4.8);\coordinate (B) at (-3.6,4.8);\coordinate (C) at (2.8,9.6);
+\coordinate (O1) at (0.4,1.9);\coordinate (A1) at (6.8,6.7);\coordinate (B1) at (-3.2,6.7);\coordinate (C1) at (3.2,11.5);
+\draw[thick] (-5,-0.4)--(10,-0.4);\fill[cyan!18] (O)--(A)--(B)--cycle;\fill[cyan!45] (B)--(A)--(A1)--(B1)--cycle;
+\draw[dashed,gray] (O)--(O1)--(A1) (O1)--(B1)--(C1)--(A1);\draw[very thick] (B)--(O)--(A)--(C)--cycle;\draw[thick] (A)--(A1)--(C1)--(C) (C1)--(B1)--(B);\draw[xanh,very thick] (B)--(A)--(A1);\draw[xanh,thick] (A1)--(B1)--(B);
+\node[below right] at (3.2,2.4) {8 dm};\node[below left] at (-1.8,2.4) {6 dm};\node[left] at (-3.5,5.8) {5 dm};
+~ans 50 | dm²
+~sol
+Mặt nước luôn nằm trong mặt phẳng nằm ngang. Mặt phẳng này cắt hai mặt bên đối diện (song song với nhau) theo hai đoạn thẳng song song, và chứa một cạnh đáy dài 5 dm của bể.
+Khi mặt nước vừa đi qua cạnh đáy đó, nó cũng đi qua cạnh miệng bể dài 5 dm ở phía đối diện. Vậy mặt nước là hình chữ nhật có một cạnh là 5 dm, cạnh kia là đường chéo của mặt bên kích thước $8\times6$:
+$$ \sqrt{8^2+6^2}=10\text{ (dm)}
+Diện tích mặt nước là $5\cdot10=50$ dm².
+~chk
+r=5*hypot(8,6)
+
+@ Chu vi không đổi | 2
+Cho tứ diện $ABCD$ có $AC=BD=8$. Mặt phẳng $(\alpha)$ thay đổi nhưng luôn song song với hai đường thẳng $AC$ và $BD$, cắt các cạnh $AB$, $BC$, $CD$, $DA$ lần lượt tại $M$, $N$, $P$, $Q$.
+Tính chu vi của tứ giác $MNPQ$.
+~fig scale=0.9
+\coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
+\coordinate (M) at ($(A)!0.35!(B)$);\coordinate (N) at ($(C)!0.35!(B)$);\coordinate (P) at ($(C)!0.35!(D)$);\coordinate (Q) at ($(A)!0.35!(D)$);
+\fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D);\draw[cam,thick] (M)--(N) (P)--(Q);\draw[cam,thick,dashed] (N)--(P) (M)--(Q);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{below right}{$P$}\diem{(Q)}{right}{$Q$}
+~ans 16
+~sol
+Vì $(\alpha)\parallel AC$ nên $MN\parallel AC$ và $PQ\parallel AC$. Vì $(\alpha)\parallel BD$ nên $NP\parallel BD$ và $MQ\parallel BD$. Do đó $MNPQ$ là hình bình hành.
+Đặt $\dfrac{BM}{BA}=k$ với $0<k<1$. Theo định lí Thalès, $\dfrac{MN}{AC}=\dfrac{BM}{BA}=k$ và $\dfrac{MQ}{BD}=\dfrac{AM}{AB}=1-k$.
+$$ MN+MQ=8k+8(1-k)=8
+Chu vi của $MNPQ$ bằng $2(MN+MQ)=16$, không phụ thuộc vị trí của mặt phẳng $(\alpha)$.
+~chk
+r=2*(8*0.3+8*0.7)
+
+@ Đếm số cạnh của thiết diện | 2
+Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $AB$, $AD$, $CC'$.
+Hỏi thiết diện của hình lập phương khi cắt bởi mặt phẳng $(MNP)$ là đa giác có bao nhiêu cạnh?
+~fig x={(-0.65cm,-0.2cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=1
+\coordinate (A) at (0,0,0);\coordinate (B) at (4,0,0);\coordinate (C) at (4,4,0);\coordinate (D) at (0,4,0);\coordinate (A1) at (0,0,4);\coordinate (B1) at (4,0,4);\coordinate (C1) at (4,4,4);\coordinate (D1) at (0,4,4);
+\draw[thick] (B)--(C)--(D)--(D1)--(A1)--(B1)--cycle (B1)--(C1)--(D1) (C)--(C1);\draw[dashed] (B)--(A)--(D) (A)--(A1);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below right}{$C$}\diem{(D)}{right}{$D$}\diem{(A1)}{above}{$A'$}\diem{(B1)}{left}{$B'$}\diem{(C1)}{above left}{$C'$}\diem{(D1)}{right}{$D'$}\diem{(2,0,0)}{above left}{$M$}\diem{(0,2,0)}{below right}{$N$}\diem{(4,4,2)}{right}{$P$}
+~sfig x={(-0.65cm,-0.2cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=1
+\coordinate (A) at (0,0,0);\coordinate (B) at (4,0,0);\coordinate (C) at (4,4,0);\coordinate (D) at (0,4,0);\coordinate (A1) at (0,0,4);\coordinate (B1) at (4,0,4);\coordinate (C1) at (4,4,4);\coordinate (D1) at (0,4,4);\coordinate (M) at (2,0,0);\coordinate (N) at (0,2,0);\coordinate (P) at (4,4,2);\coordinate (R) at (4,0,0.6667);\coordinate (Q) at (0,4,0.6667);\coordinate (E) at (4,-2,0);\coordinate (F) at (-2,4,0);
+\fill[vang] (M)--(N)--(Q)--(P)--(R)--cycle;\draw[thick] (B)--(C)--(D)--(D1)--(A1)--(B1)--cycle (B1)--(C1)--(D1) (C)--(C1);\draw[dashed] (B)--(A)--(D) (A)--(A1);\draw[cam,thick] (R)--(P)--(Q);\draw[cam,thick,dashed] (R)--(M)--(N)--(Q);\draw[gray,dashed] (M)--(E)--(R) (E)--(B) (N)--(F)--(Q) (F)--(D);
+\diem{(A)}{above left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{below right}{$C$}\diem{(D)}{below right}{$D$}\diem{(M)}{above}{$M$}\diem{(N)}{above}{$N$}\diem{(P)}{above right}{$P$}\diem{(R)}{above left}{$R$}\diem{(Q)}{above right}{$Q$}\diem{(E)}{left}{$E$}\diem{(F)}{above}{$F$}
+~ans 5 | cạnh
+~sol
+Trong mặt phẳng $(ABCD)$, đường thẳng $MN$ cắt các đường thẳng $BC$ và $CD$ kéo dài lần lượt tại $E$ và $F$.
+? Mặt phẳng $(MNP)$ đã có điểm $P$ trên các mặt chứa cạnh $CC'$. Ta cần thêm một điểm nữa trên mỗi mặt đó; $E$ và $F$ chính là những điểm như vậy.
+Trong mặt phẳng $(BCC'B')$, đường thẳng $EP$ cắt $BB'$ tại $R$. Trong mặt phẳng $(CDD'C')$, đường thẳng $FP$ cắt $DD'$ tại $Q$.
+Vì $BE=BM=\dfrac12BC$ nên $\dfrac{BR}{CP}=\dfrac{EB}{EC}=\dfrac13$, tức là $R$ nằm trong đoạn $BB'$. Tương tự, $Q$ nằm trong đoạn $DD'$.
+Thiết diện có các đỉnh $M$, $N$, $Q$, $P$, $R$, mặt phẳng không cắt mặt $(A'B'C'D')$. Vậy thiết diện là ngũ giác, có 5 cạnh.
+~chk
+E=[(a,b) for a in product((0,2),repeat=3) for b in product((0,2),repeat=3) if a<b and sum(x!=y for x,y in zip(a,b))==1]
+g=lambda p:2*(p[0]/2)+2*(p[1]/2)-6*(p[2]/2)-1
+r=sum(1 for a,b in E if g(a)*g(b)<0)
+
+@ Tích bốn tỉ số trên tứ diện | 3
+Cho tứ diện $ABCD$. Trên các cạnh $AB$, $BC$, $CD$ lần lượt lấy các điểm $M$, $N$, $P$ sao cho $AM=2MB$, $N$ là trung điểm của $BC$ và $CP=3PD$. Mặt phẳng $(MNP)$ cắt cạnh $AD$ tại $Q$.
+Tính tỉ số $\dfrac{AQ}{AD}$ (làm tròn kết quả đến hàng phần trăm).
+~fig scale=0.95
+\coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.3);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.7);
+\coordinate (M) at ($(A)!0.6667!(B)$);\coordinate (N) at ($(B)!0.5!(C)$);\coordinate (P) at ($(C)!0.75!(D)$);\coordinate (Q) at ($(A)!0.857!(D)$);
+\fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D);\draw[cam,thick] (M)--(N) (P)--(Q);\draw[cam,thick,dashed] (N)--(P) (M)--(Q);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{below right}{$P$}\diem{(Q)}{above right}{$Q$}
+~ans 0,86
+~sol
+? Nếu $MN$ cắt $AC$ tại $I$ thì $I$ thuộc cả $(MNP)$ và $(ACD)$, và $Q$ là giao của $IP$ với $AD$. Áp dụng định lí Menelaus hai lần rồi nhân lại, điểm $I$ sẽ biến mất.
+Vì $\dfrac{AM}{MB}\ne\dfrac{CN}{NB}$ nên $MN$ cắt $AC$ tại $I$. Theo định lí Menelaus trong tam giác $ABC$ với ba điểm thẳng hàng $M$, $N$, $I$:
+$$ \dfrac{MA}{MB}\cdot\dfrac{NB}{NC}\cdot\dfrac{IC}{IA}=1
+Trong tam giác $ACD$ với ba điểm thẳng hàng $I$, $P$, $Q$: $\dfrac{IA}{IC}\cdot\dfrac{PC}{PD}\cdot\dfrac{QD}{QA}=1$.
+Nhân hai đẳng thức:
+$$ \dfrac{MA}{MB}\cdot\dfrac{NB}{NC}\cdot\dfrac{PC}{PD}\cdot\dfrac{QD}{QA}=1\Rightarrow2\cdot1\cdot3\cdot\dfrac{QD}{QA}=1
+Suy ra $\dfrac{QD}{QA}=\dfrac16$, do đó $\dfrac{AQ}{AD}=\dfrac67\approx0,86$.
+~chk
+A_,B,C_,D_=V(1,2,6),V(0,0,0),V(4,-3,0),V(7,2,0); M=A_+(B-A_)*2/3;N=(B+C_)/2;P_=C_+(D_-C_)*3/4; n=cross(N-M,P_-M); r=dot(n,M-A_)/dot(n,D_-A_)
+
+@ Thiết diện có diện tích lớn nhất | 3
+Cho tứ diện $ABCD$ có $AC=6$, $BD=8$, góc giữa hai đường thẳng $AC$ và $BD$ bằng $30^\circ$. Mặt phẳng $(\alpha)$ thay đổi, luôn song song với $AC$ và $BD$, cắt tứ diện theo một thiết diện.
+Tìm diện tích lớn nhất của thiết diện.
+~ans 6
+~sol
+Gọi $M$, $N$, $P$, $Q$ là giao điểm của $(\alpha)$ với $AB$, $BC$, $CD$, $DA$. Ta có $MN\parallel PQ\parallel AC$ và $NP\parallel MQ\parallel BD$ nên thiết diện là hình bình hành.
+Góc giữa hai cạnh $MN$ và $NP$ (tính theo góc giữa hai đường thẳng) bằng góc giữa $AC$ và $BD$, tức là $30^\circ$.
+Đặt $\dfrac{BM}{BA}=k$ với $0<k<1$ thì $MN=6k$, $NP=MQ=8(1-k)$. Diện tích thiết diện là
+$$ S=MN\cdot NP\cdot\sin30^\circ=24k(1-k)\le24\left(\dfrac{k+1-k}{2}\right)^2=6
+Dấu bằng xảy ra khi $k=\dfrac12$, tức là $(\alpha)$ đi qua trung điểm các cạnh. Vậy diện tích lớn nhất bằng 6.
+~chk
+r=round(gmax(lambda k:6*k*8*(1-k)*0.5,0,1),9)
+
+@ Mặt phẳng cắt bốn cạnh bên | 3
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Một mặt phẳng cắt các cạnh $SA$, $SB$, $SC$, $SD$ lần lượt tại $A'$, $B'$, $C'$, $D'$. Biết $\dfrac{SA'}{SA}=\dfrac12$, $\dfrac{SB'}{SB}=\dfrac23$, $\dfrac{SC'}{SC}=\dfrac34$.
+Tính tỉ số $\dfrac{SD'}{SD}$ (làm tròn kết quả đến hàng phần trăm).
+~fig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.3,3.9);\coordinate (O) at (1.5,-0.7);
+\coordinate (A1) at ($(S)!0.5!(A)$);\coordinate (B1) at ($(S)!0.6667!(B)$);\coordinate (C1) at ($(S)!0.75!(C)$);\coordinate (D1) at ($(S)!0.5454!(D)$);\coordinate (I) at ($(S)!0.6!(O)$);
+\fill[vang] (A1)--(B1)--(C1)--(D1)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(O);\draw[cam,thick] (B1)--(C1)--(D1);\draw[cam,thick,dashed] (D1)--(A1)--(B1) (A1)--(C1) (B1)--(D1);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(A1)}{above left}{$A'$}\diem{(B1)}{left}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(D1)}{right}{$D'$}\diem{(O)}{below}{$O$}
+~ans 0,55
+~sol
+Đặt $\overrightarrow{SA}=\dfrac{1}{1/2}\overrightarrow{SA'}=2\overrightarrow{SA'}$, $\overrightarrow{SB}=\dfrac32\overrightarrow{SB'}$, $\overrightarrow{SC}=\dfrac43\overrightarrow{SC'}$, $\overrightarrow{SD}=x\overrightarrow{SD'}$ với $x=\dfrac{SD}{SD'}$.
+? Đáy là hình bình hành nên $\overrightarrow{SA}+\overrightarrow{SC}=\overrightarrow{SB}+\overrightarrow{SD}$ (cùng bằng $2\overrightarrow{SO}$). Thay vào sẽ được liên hệ giữa bốn điểm đồng phẳng $A'$, $B'$, $C'$, $D'$.
+Từ $\overrightarrow{SA}+\overrightarrow{SC}=\overrightarrow{SB}+\overrightarrow{SD}$ ta có
+$$ x\overrightarrow{SD'}=2\overrightarrow{SA'}-\dfrac32\overrightarrow{SB'}+\dfrac43\overrightarrow{SC'}
+Vì $D'$ thuộc mặt phẳng $(A'B'C')$ và $S$ không thuộc mặt phẳng đó nên tổng các hệ số sau khi chia cho $x$ phải bằng 1:
+$$ x=2-\dfrac32+\dfrac43=\dfrac{11}{6}
+Vậy $\dfrac{SD'}{SD}=\dfrac{6}{11}\approx0,55$.
+~chk
+S=V(1,2,5);A_=V(0,0,0);B=V(4,1,0);D_=V(1,5,0);C_=B+D_; a,b,c=S+(A_-S)/2,S+(B-S)*2/3,S+(C_-S)*3/4; n=cross(b-a,c-a); r=dot(n,a-S)/dot(n,D_-S)
+
+@ Dây đèn quấn quanh tháp trang trí | 3
+Một tháp trang trí có dạng hình chóp tứ giác đều $S.ABCD$ với cạnh bên bằng 6 m và $\widehat{ASB}=30^\circ$. Người ta căng một dây đèn xuất phát từ đỉnh $A$, đi qua cả bốn mặt bên (lần lượt cắt các cạnh $SB$, $SC$, $SD$) rồi trở về $A$.
+Hỏi dây đèn ngắn nhất dài bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
+~fig scale=0.95
+\coordinate (A) at (-1.1,-0.5);\coordinate (B) at (1,-1);\coordinate (C) at (1.9,-0.2);\coordinate (D) at (-0.2,0.3);\coordinate (S) at (0.4,4.6);
+\draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B);\draw[dashed] (S)--(D)--(A) (D)--(C);
+\coordinate (E) at ($(S)!0.58!(B)$);\coordinate (F) at ($(S)!0.5!(C)$);\coordinate (G) at ($(S)!0.58!(D)$);\draw[cam,thick] (A)--(E)--(F);\draw[cam,thick,dashed] (F)--(G)--(A);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{below left}{$D$}\diem{(S)}{above}{$S$}
+~sfig scale=0.7
+\coordinate (S) at (0,0);\foreach \i/\n/\p in {0/A/left,1/B/below left,2/C/below,3/D/below right,4/E/right}{\coordinate (\n) at ({210+30*\i}:6);}
+\draw[thick] (S)--(A)--(B)--(C)--(D)--(E)--cycle (S)--(B) (S)--(C) (S)--(D);\draw[cam,very thick] (A)--(E);\draw (210:0.9) arc (210:330:0.9);\node at (262:1.35) {\footnotesize$120^\circ$};
+\diem{(S)}{above}{$S$}\diem{(A)}{left}{$A$}\diem{(B)}{below left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{below right}{$D$}\diem{(E)}{right}{$A_1$}
+~ans 10,4 | m
+~sol
+? Dây đèn nằm trên bốn mặt phẳng khác nhau nên khó so sánh độ dài. Hãy cắt hình chóp dọc theo cạnh $SA$ rồi trải bốn mặt bên ra một mặt phẳng.
+Khi trải phẳng, bốn mặt bên tạo thành bốn tam giác cân đỉnh $S$ kề nhau, mỗi góc ở đỉnh bằng $30^\circ$. Điểm $A$ trở thành hai điểm $A$ và $A_1$ với $SA=SA_1=6$ và $\widehat{ASA_1}=4\cdot30^\circ=120^\circ$.
+Dây đèn trở thành một đường gấp khúc nối $A$ với $A_1$, nên độ dài không nhỏ hơn đoạn thẳng $AA_1$. Đoạn $AA_1$ cắt các cạnh $SB$, $SC$, $SD$ vì $120^\circ<180^\circ$.
+$$ AA_1=\sqrt{6^2+6^2-2\cdot6\cdot6\cdot\cos120^\circ}=6\sqrt3\approx10,4
+Vậy dây đèn ngắn nhất dài khoảng 10,4 m.
+~chk
+r=2*6*sin(radians(60))

@@ -1,0 +1,215 @@
+intro: Khi các bất đẳng thức quen thuộc không dùng được hoặc dấu bằng rơi vào chỗ khác thường, đạo hàm là công cụ chắc chắn nhất. Công việc chính là đưa biểu thức về một biến và xác định đúng tập giá trị của biến đó.
+
+@ Chi phí lưu kho và vận chuyển | 1
+Chi phí mỗi tuần (triệu đồng) của một cửa hàng khi nhập $x$ tấn hàng mỗi lần là $C(x)=x^2+\dfrac{16}x$ với $x>0$.
+Hỏi chi phí nhỏ nhất mỗi tuần là bao nhiêu triệu đồng?
+~ans 12 | triệu đồng
+~sol
+Ta có $C'(x)=2x-\dfrac{16}{x^2}=\dfrac{2(x^3-8)}{x^2}$.
+$C'(x)=0\Leftrightarrow x=2$; $C'(x)<0$ trên $(0;2)$ và $C'(x)>0$ trên $(2;+\infty)$.
+Vậy chi phí nhỏ nhất là $C(2)=4+8=12$ triệu đồng.
+~chk
+r=round(gmin(lambda x:x*x+16/x,.1,30),7)
+
+@ Chia thời gian cho hai việc | 1
+Một học sinh có 4 giờ tự học, dành $a$ giờ cho môn Toán và $b$ giờ cho môn Ngữ văn ($a,b\ge0$, $a+b=4$). Hiệu quả của buổi học được đánh giá bằng biểu thức $H=a^2b$.
+Tìm giá trị lớn nhất của $H$ (làm tròn kết quả đến hàng phần trăm).
+~ans 9,48
+~sol
+Thay $b=4-a$ với $0\le a\le4$: $H(a)=a^2(4-a)=4a^2-a^3$.
+Ta có $H'(a)=8a-3a^2=a(8-3a)=0\Leftrightarrow a=0$ hoặc $a=\dfrac83$.
+So sánh $H(0)=0$, $H(4)=0$ và
+$$ H\left(\dfrac83\right)=\dfrac{64}9\cdot\dfrac43=\dfrac{256}{27}\approx9,48
+Vậy giá trị lớn nhất của $H$ khoảng 9,48.
+~chk
+r=gmax(lambda a:a*a*(4-a),0,4)
+
+@ Số lớn nhất trong một dãy căn | 1
+Xét dãy các số $\sqrt2;\ \sqrt[3]3;\ \sqrt[4]4;\ \sqrt[5]5;\ \ldots;\ \sqrt[n]n;\ \ldots$ với $n$ là số nguyên, $n\ge2$.
+Hỏi số lớn nhất trong dãy ứng với $n$ bằng bao nhiêu?
+~sfig x=0.85cm,y=8.5cm
+\draw[->] (0,0)--(8.6,0) node[below]{$x$};\draw[->] (0.6,-0.03)--(0.6,0.46) node[left]{$y$};\draw[thick,xanh] plot[domain=1:8.2,samples=90] (\x,{ln(\x)/\x}) node[above]{$y=\dfrac{\ln x}x$};\draw[dashed] (2.718,0)--(2.718,0.3679);\node[below] at (2.718,0) {\small$\mathrm e$};\foreach \n in {2,3,4,5,6,7} \fill[cam] (\n,{ln(\n)/\n}) circle (2pt);\node[below] at (2,0) {2};\node[below] at (3.15,0) {3};\node[below] at (4,0) {4};\node[below] at (5,0) {5};
+~ans 3
+~sol
+Ta có $\ln\sqrt[n]n=\dfrac{\ln n}n$. Xét hàm số $f(x)=\dfrac{\ln x}x$ với $x\ge2$:
+$$ f'(x)=\dfrac{1-\ln x}{x^2}
+$f'(x)>0$ khi $x<\mathrm e$ và $f'(x)<0$ khi $x>\mathrm e$. Vì $2<\mathrm e<3$ nên số lớn nhất của dãy chỉ có thể ứng với $n=2$ hoặc $n=3$.
+So sánh bằng lũy thừa bậc 6: $\left(\sqrt2\right)^6=8<9=\left(\sqrt[3]3\right)^6$. Vậy $n=3$.
+~chk
+r=max(range(2,500),key=lambda n:n**(1/n))
+
+@ Đường thẳng dốc nhất nằm dưới đồ thị mũ | 1
+Xét các số thực $k$ sao cho bất đẳng thức $\mathrm e^x\ge kx$ đúng với mọi số thực $x$.
+Tìm giá trị lớn nhất của $k$ (làm tròn kết quả đến hàng phần trăm).
+~sfig x=1.5cm,y=0.72cm
+\draw[->] (-1.6,0)--(2.4,0) node[below]{$x$};\draw[->] (0,-1.2)--(0,5.2) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.5:1.65,samples=60] (\x,{exp(\x)}) node[left]{$y=\mathrm e^x$};\draw[thick,cam] (-0.4,-1.087)--(1.75,4.757) node[below right]{$y=\mathrm ex$};\draw[dashed] (1,0)--(1,2.718)--(0,2.718);\diem{(1,2.718)}{below right}{}\node[below] at (1,0) {1};\node[left] at (0,2.718) {$\mathrm e$};\node[below right] at (0,0) {$O$};
+~ans 2,72
+~sol
+Với $x>0$, bất đẳng thức tương đương với $k\le\dfrac{\mathrm e^x}x$. Xét $g(x)=\dfrac{\mathrm e^x}x$ trên $(0;+\infty)$:
+$$ g'(x)=\dfrac{\mathrm e^x(x-1)}{x^2}=0\Leftrightarrow x=1
+$g'$ đổi dấu từ âm sang dương nên $g(x)\ge g(1)=\mathrm e$. Vậy phải có $k\le\mathrm e$.
+Với $k=\mathrm e$ và $x\le0$ thì $\mathrm e^x>0\ge kx$, bất đẳng thức cũng đúng.
+Vậy giá trị lớn nhất của $k$ là $\mathrm e\approx2,72$.
+~chk
+r=gmin(lambda x:exp(x)/x,.05,9)
+
+@ Dấu bằng không ở chỗ hai số bằng nhau | 2
+Xét các số thực không âm $a$, $b$ thỏa mãn $a+b=4$.
+Tìm giá trị lớn nhất của biểu thức $P=ab\left(a^2-ab+b^2\right)$ (làm tròn kết quả đến hàng phần mười).
+~sfig x=1.15cm,y=0.15cm
+\draw[->] (-0.3,0)--(5,0) node[below]{$t$};\draw[->] (0,-2)--(0,25) node[left]{$P$};\draw[thick,xanh] plot[domain=0:4,samples=60] (\x,{16*\x-3*\x*\x});\draw[dashed] (2.6667,0)--(2.6667,21.333)--(0,21.333) (4,0)--(4,16)--(0,16);\node[below] at (2.6667,0) {$\frac83$};\node[below] at (4,0) {4};\node[left] at (0,21.6) {$\frac{64}3$};\node[left] at (0,15.6) {16};\node[below left] at (0,0) {$O$};
+~ans 21,3
+~sol
+Đặt $t=ab$. Vì $a$, $b$ không âm và $a+b=4$ nên $0\le t\le\left(\dfrac{a+b}2\right)^2=4$.
+Ta có $a^2-ab+b^2=(a+b)^2-3ab=16-3t$, do đó
+$$ P=t(16-3t)=16t-3t^2
+Xét trên đoạn $[0;4]$: $P'(t)=16-6t=0\Leftrightarrow t=\dfrac83$. Ta có $P(0)=0$, $P(4)=16$, $P\left(\dfrac83\right)=\dfrac{64}3$.
+? Nếu đoán dấu bằng xảy ra khi $a=b=2$ thì chỉ được $P=16$. Giá trị $t=\dfrac83$ nhỏ hơn 4 nên vẫn có hai số $a\ne b$ tương ứng.
+Vậy giá trị lớn nhất của $P$ là $\dfrac{64}3\approx21,3$.
+~chk
+r=gmax(lambda a:a*(4-a)*(a*a-a*(4-a)+(4-a)**2),0,4)
+
+@ Phương pháp tiếp tuyến | 2
+Cho ba số thực dương $a$, $b$, $c$ thỏa mãn $a+b+c=3$.
+Tìm giá trị nhỏ nhất của biểu thức $P=a^2+b^2+c^2+\dfrac1a+\dfrac1b+\dfrac1c$.
+~sfig x=1.9cm,y=0.75cm
+\draw[->] (-0.4,0)--(2.9,0) node[below]{$t$};\draw[->] (0,-0.5)--(0,5) node[left]{$y$};\draw[thick,xanh] plot[domain=0.22:2.1,samples=90] (\x,{\x*\x+1/\x}) node[right]{$y=t^2+\dfrac1t$};\draw[thick,cam] (-0.3,0.7)--(2.6,3.6) node[right]{$y=t+1$};\draw[dashed] (1,0)--(1,2);\diem{(1,2)}{above left}{}\node[below] at (1,0) {1};\node[below left] at (0,0) {$O$};
+~ans 6
+~sol
+? Biểu thức là tổng của ba biểu thức giống nhau $f(t)=t^2+\dfrac1t$, còn giả thiết là tổng của ba biến. Hãy so sánh $f(t)$ với tiếp tuyến của nó tại $t=1$.
+Ta có $f(1)=2$, $f'(t)=2t-\dfrac1{t^2}$, $f'(1)=1$ nên tiếp tuyến tại $t=1$ là $y=t+1$. Với $t>0$:
+$$ t^2+\dfrac1t-(t+1)=\dfrac{t^3-t^2-t+1}t=\dfrac{(t-1)^2(t+1)}t\ge0
+Áp dụng cho $a$, $b$, $c$ rồi cộng lại:
+$$ P\ge(a+1)+(b+1)+(c+1)=6
+Dấu bằng xảy ra khi $a=b=c=1$. Vậy giá trị nhỏ nhất của $P$ là 6.
+~chk
+f=lambda t:t*t+1/t
+s=opt.minimize(lambda p:f(p[0])+f(p[1])+f(3-p[0]-p[1]) if min(p)>.01 and p[0]+p[1]<2.99 else 99,[.7,1.4],method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-13));r=round(float(s.fun),6)
+
+@ Phân chia công suất cho hai tổ máy | 2
+Một nhà máy điện cần phát tổng công suất 4 MW từ hai tổ máy. Khi phát $x$ MW, chi phí mỗi giờ của tổ máy thứ nhất là $x^3$ triệu đồng; khi phát $y$ MW, chi phí mỗi giờ của tổ máy thứ hai là $3y^2$ triệu đồng ($x,y\ge0$).
+Hỏi tổng chi phí nhỏ nhất mỗi giờ là bao nhiêu triệu đồng?
+~fig scale=0.95
+\filldraw[fill=nen,thick] (0,1.1) rectangle (2.4,2.1);\filldraw[fill=vang,thick] (0,-0.9) rectangle (2.4,0.1);\node at (1.2,1.6) {Tổ máy 1};\node at (1.2,-0.4) {Tổ máy 2};\filldraw[fill=xam,thick] (5.6,0) rectangle (7.6,1.2);\node at (6.6,0.6) {4 MW};\draw[->,thick] (2.4,1.6)--(4.4,1.6)--(4.4,0.9)--(5.6,0.9);\draw[->,thick] (2.4,-0.4)--(4.4,-0.4)--(4.4,0.3)--(5.6,0.3);\node[above] at (3.4,1.6) {$x$ (MW)};\node[below] at (3.4,-0.4) {$y$ (MW)};\node[left] at (0,1.6) {$x^3$};\node[left] at (0,-0.4) {$3y^2$};
+~ans 20 | triệu đồng
+~sol
+Thay $y=4-x$ với $0\le x\le4$, tổng chi phí là $C(x)=x^3+3(4-x)^2$.
+$$ C'(x)=3x^2-6(4-x)=3(x^2+2x-8)=3(x-2)(x+4)
+Trên đoạn $[0;4]$, $C'(x)=0\Leftrightarrow x=2$; $C'$ đổi dấu từ âm sang dương nên $C$ nhỏ nhất tại $x=2$.
+Giá trị nhỏ nhất là $C(2)=8+12=20$ triệu đồng, khi mỗi tổ máy phát 2 MW.
+? Tại điểm tối ưu, chi phí tăng thêm của hai tổ máy bằng nhau: $3x^2=6y=12$. Nếu không bằng nhau thì chuyển bớt công suất sang tổ máy rẻ hơn sẽ có lợi.
+~chk
+r=round(gmin(lambda x:x**3+3*(4-x)**2,0,4),7)
+
+@ Tổng ba côsin trong tam giác | 2
+Cho tam giác $ABC$ thay đổi. Xét biểu thức $P=\cos A+\cos B+\cos C$.
+Tìm giá trị lớn nhất của $P$.
+~ans 1,5
+~sol
+Ta có $\cos A+\cos B=2\cos\dfrac{A+B}2\cos\dfrac{A-B}2\le2\cos\dfrac{A+B}2=2\sin\dfrac C2$, dấu bằng khi $A=B$.
+Lại có $\cos C=1-2\sin^2\dfrac C2$. Đặt $t=\sin\dfrac C2$ với $0<t<1$:
+$$ P\le2t+1-2t^2=g(t)
+Ta có $g'(t)=2-4t=0\Leftrightarrow t=\dfrac12$, $g'$ đổi dấu từ dương sang âm nên $g(t)\le g\left(\dfrac12\right)=\dfrac32$.
+Dấu bằng xảy ra khi $A=B$ và $\sin\dfrac C2=\dfrac12$, tức là tam giác $ABC$ đều. Vậy giá trị lớn nhất của $P$ là 1,5.
+~chk
+s=opt.minimize(lambda p:-(cos(p[0])+cos(p[1])+cos(pi-p[0]-p[1])),[.8,1.3],tol=1e-13);r=round(-float(s.fun),7)
+
+@ Biểu thức thuần nhất hai biến | 2
+Xét các số thực dương $x$, $y$ thay đổi.
+Tìm giá trị lớn nhất của biểu thức $P=\dfrac{x^2y}{x^3+4y^3}$ (làm tròn kết quả đến hàng phần trăm).
+~ans 0,33
+~sol
+? Tử và mẫu đều có bậc 3 nên $P$ chỉ phụ thuộc vào tỉ số $\dfrac xy$. Nhận ra điều này là đưa được về một biến.
+Chia cả tử và mẫu cho $y^3$ và đặt $t=\dfrac xy>0$:
+$$ P=\dfrac{t^2}{t^3+4}=g(t),\qquad g'(t)=\dfrac{2t(t^3+4)-3t^4}{(t^3+4)^2}=\dfrac{t(8-t^3)}{(t^3+4)^2}
+$g'(t)=0\Leftrightarrow t=2$ và $g'$ đổi dấu từ dương sang âm. Vậy $P\le g(2)=\dfrac4{12}=\dfrac13\approx0,33$.
+Dấu bằng xảy ra khi $x=2y$.
+~chk
+r=gmax(lambda t:t*t/(t**3+4),0,50)
+
+@ Chia băng thông cho hai nhóm người dùng | 2
+Một máy chủ chia băng thông cho hai nhóm người dùng: nhóm thứ nhất nhận phần $x$, nhóm thứ hai nhận phần $1-x$ của tổng băng thông ($0<x<1$). Thời gian chờ tổng cộng (giây) là $T(x)=\dfrac4x+\dfrac9{1-x}$.
+Hỏi thời gian chờ tổng cộng nhỏ nhất là bao nhiêu giây?
+~ans 25 | giây
+~sol
+Ta có $T'(x)=-\dfrac4{x^2}+\dfrac9{(1-x)^2}$ với $0<x<1$.
+$$ T'(x)=0\Leftrightarrow\dfrac{1-x}x=\dfrac32\Leftrightarrow x=\dfrac25
+$T'$ đổi dấu từ âm sang dương khi qua $x=\dfrac25$ nên giá trị nhỏ nhất là
+$$ T\left(\dfrac25\right)=10+15=25
+Vậy thời gian chờ nhỏ nhất là 25 giây.
+~chk
+r=round(gmin(lambda x:4/x+9/(1-x),.01,.99),6)
+
+@ Ràng buộc có cả tổng và tích | 2
+Cho hai số thực dương $x$, $y$ thỏa mãn $x+y+xy=8$.
+Tìm giá trị nhỏ nhất của biểu thức $P=x+y$.
+~ans 4
+~sol
+Từ giả thiết, $y(1+x)=8-x$ nên $y=\dfrac{8-x}{1+x}$; điều kiện $y>0$ cho $0<x<8$. Khi đó
+$$ P=x+\dfrac{8-x}{1+x}=x-1+\dfrac9{1+x}
+Đạo hàm: $P'=1-\dfrac9{(1+x)^2}=0\Leftrightarrow1+x=3\Leftrightarrow x=2$.
+$P'$ đổi dấu từ âm sang dương nên $P$ nhỏ nhất tại $x=2$, khi đó $y=2$ và $P=4$.
+Vậy giá trị nhỏ nhất của $P$ là 4.
+~chk
+r=round(gmin(lambda x:x+(8-x)/(1+x),1e-9,8),8)
+
+@ Tổng có trọng số trên một đường cong mũ | 2
+Xét các số thực $x$, $y$ thỏa mãn $2^x+2^y=4$.
+Tìm giá trị lớn nhất của biểu thức $P=x+3y$ (làm tròn kết quả đến hàng phần trăm).
+~ans 4,75
+~sol
+Đặt $u=2^x$, $v=2^y$ thì $u,v>0$, $u+v=4$ và
+$$ P=\log_2u+3\log_2v=\log_2\left(uv^3\right)
+Vì hàm số $\log_2$ đồng biến nên chỉ cần tìm giá trị lớn nhất của $g(v)=(4-v)v^3=4v^3-v^4$ với $0<v<4$.
+Ta có $g'(v)=12v^2-4v^3=4v^2(3-v)=0\Leftrightarrow v=3$, $g'$ đổi dấu từ dương sang âm nên $g(v)\le g(3)=27$.
+Vậy giá trị lớn nhất của $P$ là $\log_227=3\log_23\approx4,75$, đạt được khi $u=1$, $v=3$.
+~chk
+r=gmax(lambda v:log2((4-v)*v**3),.01,3.99)
+
+@ Giá trị lớn nhất nằm trên biên | 3
+Cho ba số thực không âm $x$, $y$, $z$ thỏa mãn $x+y+z=1$.
+Tìm giá trị lớn nhất của biểu thức $P=xy+yz+zx-3xyz$.
+~sfig x=9cm,y=22cm
+\draw[->] (-0.03,0.2)--(0.42,0.2) node[below]{$z$};\draw[->] (0,0.195)--(0,0.27) node[right]{$y$};\draw[thick,xanh] plot[domain=0:0.3333,samples=60] (\x,{(1-\x+3*\x*\x-3*\x*\x*\x)/4});\draw[dashed] (0.3333,0.2)--(0.3333,0.2222)--(0,0.2222);\node[left] at (0,0.25) {$\frac14$};\node[left] at (0,0.2222) {$\frac29$};\node[below] at (0.3333,0.2) {$\frac13$};\node[right] at (0.13,0.236) {$y=g(z)$};
+~ans 0,25
+~sol
+? Thử $x=y=z=\dfrac13$ được $P=\dfrac29\approx0,222$, nhưng thử $x=y=\dfrac12$, $z=0$ lại được $P=\dfrac14$. Như vậy không thể đoán dấu bằng ở chỗ ba số bằng nhau.
+Vì vai trò của ba số như nhau nên có thể giả sử $z$ nhỏ nhất, khi đó $0\le z\le\dfrac13$ và $1-3z\ge0$.
+Viết $P=z(x+y)+xy(1-3z)$ và dùng $x+y=1-z$, $xy\le\dfrac{(1-z)^2}4$:
+$$ P\le z(1-z)+\dfrac{(1-3z)(1-z)^2}4=\dfrac{1-z+3z^2-3z^3}4=g(z)
+Ta có $g'(z)=\dfrac{-1+6z-9z^2}4=-\dfrac{(3z-1)^2}4\le0$ nên $g$ nghịch biến trên $\left[0;\dfrac13\right]$, suy ra $P\le g(0)=\dfrac14$.
+Dấu bằng xảy ra khi $z=0$, $x=y=\dfrac12$. Vậy giá trị lớn nhất của $P$ là 0,25.
+~chk
+b=0
+for i in range(0,401):
+    for j in range(0,401-i):
+        x,y=i/400,j/400;z=1-x-y;b=max(b,x*y+y*z+z*x-3*x*y*z)
+r=round(b,9)
+
+@ Hằng số tốt nhất | 3
+Xét các số thực $k$ sao cho bất đẳng thức $\mathrm e^x\ge1+x+kx^2$ đúng với mọi $x\ge0$.
+Tìm giá trị lớn nhất của $k$.
+~ans 0,5
+~sol
+Xét $f(x)=\mathrm e^x-1-x-kx^2$ trên $[0;+\infty)$: $f(0)=0$, $f'(x)=\mathrm e^x-1-2kx$, $f'(0)=0$, $f''(x)=\mathrm e^x-2k$.
+Nếu $k\le\dfrac12$ thì $f''(x)\ge1-2k\ge0$ với mọi $x\ge0$. Do đó $f'$ đồng biến, $f'(x)\ge f'(0)=0$, rồi $f$ đồng biến và $f(x)\ge f(0)=0$. Bất đẳng thức đúng.
+? Chưa xong: phải chứng tỏ không có số $k$ lớn hơn nào dùng được.
+Nếu $k>\dfrac12$ thì $f''(x)<0$ khi $0\le x<\ln(2k)$. Trên khoảng đó $f'$ nghịch biến nên $f'(x)<0$, kéo theo $f(x)<f(0)=0$. Bất đẳng thức sai.
+Vậy giá trị lớn nhất của $k$ là 0,5.
+~chk
+r=round(float(min((np.exp(x)-1-x)/x**2 for x in np.linspace(.001,9,90001))),3)
+
+@ Tối ưu qua hai bước đánh giá | 3
+Xét các số thực dương $a$, $b$, $c$ thay đổi.
+Tìm giá trị nhỏ nhất của biểu thức $P=\dfrac a{b+c}+\dfrac b{c+a}+\dfrac{2c}{a+b}$ (làm tròn kết quả đến hàng phần trăm).
+~ans 1,83
+~sol
+? Hai phân thức đầu đối xứng theo $a$, $b$ nên hãy gộp chúng trước để chỉ còn $a+b$ và $c$.
+Theo bất đẳng thức Cauchy – Schwarz:
+$$ \dfrac a{b+c}+\dfrac b{c+a}=\dfrac{a^2}{ab+ac}+\dfrac{b^2}{ab+bc}\ge\dfrac{(a+b)^2}{2ab+c(a+b)}
+Đặt $s=a+b$. Vì $2ab\le\dfrac{s^2}2$ nên vế phải không nhỏ hơn $\dfrac{s^2}{\frac{s^2}2+cs}=\dfrac{2s}{s+2c}$.
+Đặt $t=\dfrac{2c}s>0$ thì $P\ge\dfrac2{1+t}+t=g(t)$. Ta có $g'(t)=1-\dfrac2{(1+t)^2}=0\Leftrightarrow t=\sqrt2-1$, $g'$ đổi dấu từ âm sang dương.
+$$ P\ge g(\sqrt2-1)=\sqrt2+\sqrt2-1=2\sqrt2-1\approx1,83
+Dấu bằng xảy ra khi $a=b$ và $c=(\sqrt2-1)a$. Vậy giá trị nhỏ nhất của $P$ khoảng 1,83.
+~chk
+s=opt.minimize(lambda p:p[0]/(p[1]+1)+p[1]/(1+p[0])+2/(p[0]+p[1]) if min(p)>0 else 99,[1,2],method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-13));r=float(s.fun)

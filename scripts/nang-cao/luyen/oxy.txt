@@ -1,0 +1,235 @@
+intro: Hệ trục tọa độ cho phép đưa bản đồ, tia sáng hay vòm cầu về phương trình. Em hãy tìm tính chất hình học trước, rồi mới viết phương trình để khối lượng tính toán giảm đi nhiều.
+
+@ Trạm phát sóng chung cho ba thôn | 1
+Trên bản đồ có hệ trục tọa độ $Oxy$ (đơn vị trên mỗi trục là kilômét), ba thôn nằm ở các vị trí $A(5;5)$, $B(-1;5)$ và $C(-2;-2)$. Người ta đặt một trạm phát sóng tại điểm $I$ cách đều ba thôn.
+Hỏi khoảng cách từ trạm phát sóng đến mỗi thôn là bao nhiêu kilômét?
+~fig scale=0.5
+\draw[step=1,gray!30,very thin] (-4,-4) grid (8,7);\truc{-4.3}{8.4}{-4.3}{7.4}
+\diem{(5,5)}{above right}{$A$}\diem{(-1,5)}{above left}{$B$}\diem{(-2,-2)}{below left}{$C$}\node[below] at (5,0) {5};\node[left,fill=white,inner sep=1pt] at (-0.1,5) {5};
+~ans 5 | km
+~sol
+Gọi $I(x;y)$. Vì $IA=IB$ mà $A$, $B$ có cùng tung độ nên $I$ nằm trên đường trung trực của $AB$: $x=\dfrac{5+(-1)}2=2$.
+Từ $IA^2=IC^2$ ta có
+$$ (2-5)^2+(y-5)^2=(2+2)^2+(y+2)^2\Leftrightarrow9+y^2-10y+25=16+y^2+4y+4
+Suy ra $14y=14$, $y=1$. Vậy $I(2;1)$.
+Khoảng cách từ trạm đến mỗi thôn là $IA=\sqrt{9+16}=5$ km.
+~chk
+s=opt.fsolve(lambda v:[hypot(v[0]-5,v[1]-5)-hypot(v[0]+1,v[1]-5),hypot(v[0]-5,v[1]-5)-hypot(v[0]+2,v[1]+2)],[1,1]); r=hypot(s[0]-5,s[1]-5)
+
+@ Con tàu đi qua gần ngọn hải đăng | 1
+Trên một hải đồ có hệ trục tọa độ $Oxy$ (đơn vị trên mỗi trục là hải lí), một con tàu chạy thẳng theo đường có phương trình $3x+4y-12=0$. Ngọn hải đăng ở vị trí $K(5;8)$.
+Hỏi trong suốt hành trình, khoảng cách nhỏ nhất từ tàu đến ngọn hải đăng là bao nhiêu hải lí?
+~ans 7 | hải lí
+~sol
+Khoảng cách nhỏ nhất từ một điểm thuộc đường thẳng đến $K$ chính là khoảng cách từ $K$ đến đường thẳng đó:
+$$ d=\dfrac{|3\cdot5+4\cdot8-12|}{\sqrt{3^2+4^2}}=\dfrac{35}{5}=7
+Vậy khoảng cách nhỏ nhất là 7 hải lí.
+~chk
+r=gmin(lambda t:hypot(4*t-5,3-3*t-8),-20,20)
+
+@ Tia sáng phản xạ trên gương | 1
+Trong mặt phẳng tọa độ $Oxy$, một gương phẳng được đặt dọc theo trục hoành. Một tia sáng phát ra từ điểm $A(1;3)$, phản xạ trên gương tại điểm $M$ rồi đi qua điểm $B(7;5)$. Theo định luật phản xạ ánh sáng, góc tới bằng góc phản xạ.
+Tìm hoành độ của điểm $M$.
+~fig scale=0.75
+\truc{-0.6}{8.4}{-0.7}{6.4};\draw[line width=2.4pt,cyan!60] (0.4,0)--(8,0);
+\draw[thick,cam] (1,3)--(3.25,0);\draw[->,thick,cam] (3.25,0)--(7.6,5.8);\draw[dashed] (3.25,0)--(3.25,2.6);
+\diem{(1,3)}{above}{$A$}\diem{(7,5)}{right}{$B$}\diem{(3.25,0)}{below}{$M$}
+~ans 3,25
+~sol
+Lấy $A'(1;-3)$ đối xứng với $A$ qua trục hoành. Do góc tới bằng góc phản xạ nên tia phản xạ nằm trên đường thẳng $A'B$.
+Đường thẳng $A'B$ có vectơ chỉ phương $\overrightarrow{A'B}=(6;8)$, phương trình tham số $x=1+3t$, $y=-3+4t$.
+Cho $y=0$ được $t=\dfrac34$, suy ra $x=1+\dfrac94=3,25$. Vậy $M$ có hoành độ 3,25.
+~chk
+r=root(lambda m:(m-1)/3-(7-m)/5,1,7)
+
+@ Góc giữa hai tuyến phố | 1
+Trên bản đồ quy hoạch có hệ trục tọa độ $Oxy$, hai tuyến phố thẳng được biểu diễn bởi các đường thẳng $d_1:2x-y+3=0$ và $d_2:x-3y-4=0$.
+Hỏi hai tuyến phố này tạo với nhau một góc bao nhiêu độ?
+~ans 45 | độ
+~sol
+Hai đường thẳng có vectơ pháp tuyến lần lượt là $\overrightarrow{n_1}=(2;-1)$ và $\overrightarrow{n_2}=(1;-3)$. Do đó
+$$ \cos(d_1,d_2)=\dfrac{|2\cdot1+(-1)\cdot(-3)|}{\sqrt{5}\cdot\sqrt{10}}=\dfrac{5}{5\sqrt2}=\dfrac{\sqrt2}{2}
+Vậy hai tuyến phố tạo với nhau góc $45^\circ$.
+~chk
+r=degrees(acos(5/sqrt(50)))
+
+@ Căn phòng thì thầm | 1
+Một phòng triển lãm có sàn hình elip với độ dài trục lớn 20 m và độ dài trục nhỏ 12 m. Nhờ tính chất phản xạ của elip, âm thanh phát ra từ một tiêu điểm sẽ hội tụ tại tiêu điểm còn lại. Hai người đứng ở hai tiêu điểm có thể nghe rõ tiếng thì thầm của nhau.
+Hỏi hai người đó đứng cách nhau bao nhiêu mét?
+~fig scale=0.36
+\draw[thick,fill=nen!50] (0,0) ellipse (10 and 6);\draw[dashed] (-10,0)--(10,0) (0,-6)--(0,6);
+\draw[thick,cam,->] (-8,0)--(2.8,5.76);\draw[thick,cam,->] (2.8,5.76)--(8,0.1);\diem{(-8,0)}{below}{$F_1$}\diem{(8,0)}{below}{$F_2$}
+\kt{(-10,-7)}{(10,-7)}{20 m}{below}\kt{(11.2,-6)}{(11.2,6)}{12 m}{right}
+~ans 16 | m
+~sol
+Elip có độ dài trục lớn $2a=20$, trục nhỏ $2b=12$ nên $a=10$, $b=6$.
+Nửa tiêu cự là $c=\sqrt{a^2-b^2}=\sqrt{100-36}=8$.
+Hai người đứng cách nhau $F_1F_2=2c=16$ m.
+~chk
+r=2*sqrt(100-36)
+
+@ Sà lan đi qua gầm cầu | 2
+Vòm của một cây cầu là nửa trên của một elip có trục lớn nằm trên mặt nước. Chiều rộng vòm tại mặt nước là 20 m, điểm cao nhất của vòm cách mặt nước 6 m. Một sà lan chở hàng có mặt cắt ngang phần nổi là hình chữ nhật rộng 12 m, đi qua chính giữa vòm cầu.
+Hỏi phần nổi của sà lan có chiều cao tối đa là bao nhiêu mét để vừa lọt qua vòm cầu?
+~fig scale=0.42
+\fill[cyan!15] (-12,-1.4) rectangle (12,0);\draw[thick] (-12,0)--(12,0);\draw[very thick,xanh] plot[domain=0:180,samples=90] ({10*cos(\x)},{6*sin(\x)});
+\filldraw[fill=vang,thick] (-6,0) rectangle (6,4.8);\draw[dashed] (0,0)--(0,6);\node[above] at (0,6) {6 m};
+\kt{(-6,0.7)}{(6,0.7)}{12 m}{above}\kt{(-10,-2)}{(10,-2)}{20 m}{below}
+~ans 4,8 | m
+~sol
+Chọn hệ trục $Oxy$ có gốc $O$ ở chính giữa vòm cầu trên mặt nước, trục hoành nằm trên mặt nước. Vòm cầu là nửa trên của elip $\dfrac{x^2}{100}+\dfrac{y^2}{36}=1$.
+Sà lan rộng 12 m đi chính giữa nên hai mép có hoành độ $x=\pm6$. Chiều cao của vòm tại đó thỏa mãn
+$$ \dfrac{36}{100}+\dfrac{y^2}{36}=1\Rightarrow y^2=36\cdot\dfrac{64}{100}\Rightarrow y=4,8
+Vòm thấp dần từ giữa ra hai bên nên hai góc trên của sà lan là vị trí dễ chạm nhất. Vậy chiều cao tối đa của phần nổi là 4,8 m.
+~chk
+r=6*sqrt(1-36/100)
+
+@ Định vị tàu bằng hiệu thời gian | 2
+Hai trạm vô tuyến $F_1$ và $F_2$ trên bờ biển cách nhau 100 km, $F_2$ ở phía Đông của $F_1$. Từ độ chênh lệch thời gian nhận tín hiệu, tàu $M$ xác định được mình cách $F_1$ xa hơn cách $F_2$ đúng 60 km. Lúc đó tàu đang ở ngay phía Bắc của trạm $F_2$ (tức là $MF_2\perp F_1F_2$).
+Hỏi tàu cách trạm $F_2$ bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
+~fig x=0.045cm,y=0.045cm
+\draw[->] (-62,0)--(80,0) node[below]{Đông};\draw[->] (0,-8)--(0,72) node[left]{$y$};
+\draw[xanh,thick] plot[domain=0:60,samples=60] ({30*sqrt(1+\x*\x/1600)},\x);
+\diem{(-50,0)}{below}{$F_1$}\diem{(50,0)}{below}{$F_2$}\diem{(50,53.33)}{right}{$M$}\draw[cam,thick] (-50,0)--(50,53.33)--(50,0);\draw (46,0)--(46,4)--(50,4);\node[below left] at (0,0) {$O$};
+~ans 53,3 | km
+~sol
+Chọn gốc $O$ là trung điểm $F_1F_2$, tia $Ox$ hướng về phía Đông (đơn vị: km). Khi đó $F_1(-50;0)$, $F_2(50;0)$.
+Vì $MF_1-MF_2=60$ nên $M$ nằm trên nhánh phải của hypebol có $2a=60$, $2c=100$. Suy ra $a=30$, $c=50$, $b^2=c^2-a^2=1600$.
+Phương trình hypebol là $\dfrac{x^2}{900}-\dfrac{y^2}{1600}=1$. Điểm $M$ có hoành độ 50 nên
+$$ \dfrac{y^2}{1600}=\dfrac{2500}{900}-1=\dfrac{16}{9}\Rightarrow y=\dfrac{160}{3}
+Vậy tàu cách trạm $F_2$ khoảng 53,3 km.
+~chk
+r=root(lambda y:hypot(100,y)-y-60,1,200)
+
+@ Lối đi ngắn nhất qua đài phun nước | 2
+Một công viên hình tròn có bờ rào là đường tròn $(x-2)^2+(y-1)^2=25$ trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là 10 m). Đài phun nước đặt tại điểm $M(4;2)$. Người ta làm một lối đi thẳng qua $M$, nối hai điểm của bờ rào.
+Hỏi lối đi ngắn nhất dài bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
+~sfig scale=0.55
+\truc{-3.6}{8}{-4.6}{7}
+\draw[thick,xanh] (2,1) circle (5);\diem{(2,1)}{left}{$I$}\diem{(4,2)}{right}{$M$}\draw[dashed] (2,1)--(4,2);
+\coordinate (A) at (2,6);\coordinate (B) at (6,-2);\draw[very thick,cam] (A)--(B);\diem{(A)}{above}{$A$}\diem{(B)}{below right}{$B$}\coordinate (I) at (2,1);\coordinate (M) at (4,2);\gv{I}{M}{A}
+~ans 89,4 | m
+~sol
+Đường tròn có tâm $I(2;1)$, bán kính $R=5$ và $IM=\sqrt5<5$ nên $M$ nằm trong công viên.
+Gọi $AB$ là lối đi qua $M$, $d$ là khoảng cách từ $I$ đến $AB$. Khi đó $AB=2\sqrt{25-d^2}$.
+? Dây càng ngắn khi càng xa tâm. Mà $d\le IM$ vì đường vuông góc ngắn hơn đường xiên.
+Do đó $AB\ge2\sqrt{25-IM^2}=2\sqrt{20}=4\sqrt5$, dấu bằng xảy ra khi $AB\perp IM$.
+Mỗi đơn vị ứng với 10 m nên lối đi ngắn nhất dài $40\sqrt5\approx89,4$ m.
+~chk
+r=10*gmin(lambda t:2*sqrt(25-(2*sin(t)-cos(t))**2),0,pi)
+
+@ Tam giác từ đường cao và trung tuyến | 2
+Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;2)$. Đường cao kẻ từ $B$ nằm trên đường thẳng $x-y+4=0$, đường trung tuyến kẻ từ $C$ nằm trên đường thẳng $x+2y-2=0$.
+Tính diện tích của tam giác $ABC$.
+~sfig scale=0.75
+\truc{-4}{5.4}{-1.8}{4.6}
+\draw[dashed] (1,2)--(-0.5,3.5);\draw[thick] (1,2)--(-3,1)--(4,-1)--cycle;\draw[cam,thick] (-3.5,0.5)--(0.3,4.3);\draw[la,thick] (-2,2)--(4.8,-1.4);
+\diem{(1,2)}{above right}{$A$}\diem{(-3,1)}{left}{$B$}\diem{(4,-1)}{below}{$C$}\diem{(-1,1.5)}{above}{$M$}\diem{(-0.5,3.5)}{right}{$H$}
+~ans 7,5
+~sol
+Đường thẳng $AC$ vuông góc với đường cao kẻ từ $B$ nên có dạng $x+y+c=0$. Vì $AC$ đi qua $A(1;2)$ nên $c=-3$, phương trình $AC$ là $x+y-3=0$.
+Điểm $C$ là giao của $AC$ và đường trung tuyến kẻ từ $C$: $\begin{cases}x+y=3\\ x+2y=2\end{cases}$ cho $C(4;-1)$.
+? Điểm $B$ nằm trên đường cao nên chỉ còn một ẩn. Điều kiện để tìm ẩn đó là trung điểm của $AB$ nằm trên trung tuyến kẻ từ $C$.
+Gọi $B(b;b+4)$. Trung điểm của $AB$ là $M\left(\dfrac{b+1}2;\dfrac{b+6}{2}\right)$, thuộc đường thẳng $x+2y-2=0$ nên
+$$ \dfrac{b+1}{2}+(b+6)-2=0\Leftrightarrow3b+9=0\Leftrightarrow b=-3
+Vậy $B(-3;1)$. Ta có $AC=\sqrt{9+9}=3\sqrt2$ và khoảng cách từ $B$ đến $AC$ là $\dfrac{|-3+1-3|}{\sqrt2}=\dfrac5{\sqrt2}$.
+Diện tích tam giác là $S=\dfrac12\cdot3\sqrt2\cdot\dfrac{5}{\sqrt2}=7,5$.
+~chk
+A_,B,C_=np.array([1,2]),np.array([-3,1]),np.array([4,-1]); assert B[0]-B[1]+4==0 and C_[0]+2*C_[1]-2==0 and dot(C_-A_,[1,1])==0
+M=(A_+B)/2; assert M[0]+2*M[1]-2==0; u=B-A_;v=C_-A_; r=abs(u[0]*v[1]-u[1]*v[0])/2
+
+@ Dây căng quanh bồn hoa | 2
+Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là mét), một bồn hoa là hình tròn có bờ là đường tròn $(x-3)^2+(y+1)^2=25$. Từ chiếc cọc ở vị trí $M(8;11)$, người ta căng hai sợi dây thẳng tiếp xúc với bờ bồn hoa tại $A$ và $B$.
+Tính khoảng cách giữa hai tiếp điểm $A$ và $B$ theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+~fig scale=0.38
+\coordinate (I) at (3,-1);\coordinate (M) at (8,11);\draw[thick,fill=vang!60] (I) circle (5);
+\coordinate (A) at ($(I)+({67.38+67.38}:5)$);\coordinate (B) at ($(I)+(0:5)$);
+\draw[thick,cam] (M)--(A) (M)--(B);\draw[dashed] (A)--(B) (I)--(M) (I)--(A);\diem{(I)}{below}{$I$}\diem{(M)}{above}{$M$}\diem{(A)}{left}{$A$}\diem{(B)}{right}{$B$}
+~ans 9,23 | m
+~sol
+Đường tròn có tâm $I(3;-1)$, bán kính $R=5$. Ta có $IM=\sqrt{5^2+12^2}=13$.
+Tam giác $IAM$ vuông tại $A$ nên $MA=\sqrt{13^2-5^2}=12$.
+Gọi $H$ là giao điểm của $AB$ và $IM$. Theo tính chất hai tiếp tuyến cắt nhau, $IM\perp AB$ và $H$ là trung điểm $AB$, tức là $AH$ là đường cao của tam giác vuông $IAM$:
+$$ AH=\dfrac{IA\cdot MA}{IM}=\dfrac{5\cdot12}{13}=\dfrac{60}{13}
+Vậy $AB=2AH=\dfrac{120}{13}\approx9,23$ m.
+~chk
+r=2*5*12/13
+
+@ Quét đường thẳng qua đường tròn | 2
+Trong mặt phẳng tọa độ $Oxy$, cho đường tròn $(C):x^2+y^2-2x+4y-20=0$ và đường thẳng $d:3x+4y+m=0$ với $m$ là tham số nguyên.
+Hỏi có bao nhiêu giá trị của $m$ để $d$ cắt $(C)$ tại hai điểm phân biệt?
+~ans 49 | giá trị
+~sol
+Viết lại $(C):(x-1)^2+(y+2)^2=25$, tâm $I(1;-2)$, bán kính $R=5$.
+Đường thẳng $d$ cắt $(C)$ tại hai điểm phân biệt khi và chỉ khi khoảng cách từ $I$ đến $d$ nhỏ hơn $R$:
+$$ \dfrac{|3-8+m|}{5}<5\Leftrightarrow|m-5|<25\Leftrightarrow-20<m<30
+Các số nguyên $m$ là $-19;-18;\dots;29$, có 49 giá trị.
+~chk
+r=sum(1 for m in range(-300,300) if abs(3-8+m)<25)
+
+@ Khu vườn hình vuông | 2
+Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là mét), một khu vườn hình vuông $ABCD$ có đỉnh $A(4;7)$, lối đi dọc theo đường chéo $BD$ nằm trên đường thẳng $3x+4y-5=0$.
+Tính diện tích của khu vườn theo đơn vị mét vuông.
+~ans 98 | m²
+~sol
+Gọi $O$ là tâm hình vuông. Hai đường chéo của hình vuông vuông góc với nhau tại $O$ nên $AO\perp BD$, do đó $AO$ bằng khoảng cách từ $A$ đến đường thẳng $BD$:
+$$ AO=\dfrac{|3\cdot4+4\cdot7-5|}{\sqrt{9+16}}=\dfrac{35}5=7
+Độ dài đường chéo là $AC=2AO=14$. Diện tích hình vuông bằng nửa tích hai đường chéo:
+$$ S=\dfrac12\cdot14\cdot14=98
+Vậy khu vườn có diện tích 98 m².
+~chk
+r=2*(abs(12+28-5)/5)**2
+
+@ Hệ số 2 trong tổng khoảng cách | 3
+Trong mặt phẳng tọa độ $Oxy$, cho đường tròn $(C):x^2+y^2=16$ và hai điểm $A(8;0)$, $B(5;4)$. Điểm $M$ thay đổi trên $(C)$.
+Tìm giá trị nhỏ nhất của biểu thức $MA+2MB$.
+~sfig scale=0.55
+\truc{-4.8}{9}{-4.8}{5.6}
+\draw[thick,xanh] (0,0) circle (4);\coordinate (M) at (3.480,1.973);
+\draw[dashed] (0,0)--(M);\draw[la,thick] (M)--(8,0);\draw[cam,very thick] (2,0)--(5,4);\diem{(2,0)}{below}{$N$}\diem{(M)}{above}{$M$}\diem{(8,0)}{below}{$A$}\diem{(5,4)}{above}{$B$}
+~ans 10
+~sol
+? Hai khoảng cách mang hệ số khác nhau nên chưa thể dùng bất đẳng thức tam giác. Ta tìm một điểm $N$ cố định sao cho $MA=2MN$ với mọi $M$ trên $(C)$ để đưa về cùng hệ số.
+Xét $N(2;0)$. Với $M(x;y)$ thuộc $(C)$, tức là $x^2+y^2=16$, ta có
+$$ 4MN^2=4(x-2)^2+4y^2=4(x^2+y^2)-16x+16=80-16x
+$$ MA^2=(x-8)^2+y^2=x^2+y^2-16x+64=80-16x
+Vậy $MA=2MN$ với mọi $M$ thuộc $(C)$. Do đó
+$$ MA+2MB=2(MN+MB)\ge2NB=2\sqrt{3^2+4^2}=10
+Vì $ON=2<4$ và $OB=\sqrt{41}>4$ nên đoạn $NB$ cắt $(C)$; dấu bằng xảy ra khi $M$ là giao điểm đó. Giá trị nhỏ nhất là 10.
+~chk
+r=gmin(lambda t:hypot(4*cos(t)-8,4*sin(t))+2*hypot(4*cos(t)-5,4*sin(t)-4),0,7,8001)
+
+@ Trực tâm và tâm đường tròn ngoại tiếp | 3
+Trong mặt phẳng tọa độ $Oxy$, tam giác $ABC$ có đỉnh $A(-2;6)$, trực tâm $H(4;8)$ và tâm đường tròn ngoại tiếp $I(1;2)$.
+Tính độ dài cạnh $BC$ (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=0.45
+\coordinate (I) at (1,2);\coordinate (A) at (-2,6);\coordinate (M) at (4,3);\coordinate (B) at (2.7753,6.6742);\coordinate (C) at (5.2247,-0.6742);\coordinate (D) at (4,-2);
+\draw[xanh] (I) circle (5);\draw[thick] (A)--(B)--(C)--cycle;\diem{(I)}{below}{$I$}\diem{(A)}{left}{$A$}\diem{(M)}{right}{$M$}\diem{(B)}{above left}{$B$}\diem{(C)}{right}{$C$}\diem{(4,8)}{right}{$H$}
+\draw[->,cam,thick] (A)--(4,8);\draw[->,cam,thick] (I)--(M);
+~ans 7,75
+~sol
+Gọi $M$ là trung điểm $BC$.
+? Tính chất quen thuộc $\overrightarrow{AH}=2\overrightarrow{IM}$ nối ba điểm đã biết với trung điểm $M$, trong khi $B$ và $C$ chưa biết gì.
+Chứng minh nhanh: kẻ đường kính $AD$. Ta có $BH\parallel DC$ (cùng vuông góc với $AC$) và $CH\parallel DB$ (cùng vuông góc với $AB$) nên $BHCD$ là hình bình hành, $M$ là trung điểm $HD$. Trong tam giác $AHD$, $IM$ là đường trung bình nên $\overrightarrow{AH}=2\overrightarrow{IM}$.
+Ta có $\overrightarrow{AH}=(6;2)$, suy ra $\overrightarrow{IM}=(3;1)$ và $IM^2=10$.
+Bán kính đường tròn ngoại tiếp thỏa mãn $R^2=IA^2=9+16=25$. Vì $IM\perp BC$ nên
+$$ BC=2\sqrt{R^2-IM^2}=2\sqrt{15}\approx7,75
+~chk
+r=2*sqrt(25-10)
+B,C_=np.array([2.77526,6.67423]),np.array([5.22474,-0.67423]); A_=np.array([-2,6]);H=np.array([4,8]); assert abs(dot(H-A_,B-C_))<1e-3 and abs(dot(H-B,A_-C_))<1e-3
+
+@ Sân khấu trong khu vườn elip | 3
+Một khu vườn có bờ là elip $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$ trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là 10 m). Người ta dựng một sân khấu hình chữ nhật có bốn đỉnh nằm trên bờ vườn và các cạnh song song với hai trục của elip.
+Hỏi diện tích lớn nhất của sân khấu là bao nhiêu mét vuông?
+~fig scale=0.62
+\truc{-5.8}{6}{-3.6}{3.9}
+\draw[thick,xanh] (0,0) ellipse (5 and 3);\filldraw[fill=vang,thick] (-4,-1.8) rectangle (4,1.8);\diem{(4,1.8)}{above right}{$M(x;y)$}\node[below left] at (0,0) {$O$};
+~ans 3000 | m²
+~sol
+Gọi $M(x;y)$ với $x,y>0$ là đỉnh ở góc phần tư thứ nhất. Do elip nhận hai trục làm trục đối xứng nên hình chữ nhật có hai cạnh $2x$, $2y$ và diện tích $S=4xy$ (đơn vị diện tích).
+? Ràng buộc là tổng hai bình phương bằng 1, mục tiêu là tích $xy$. Áp dụng AM–GM cho chính hai số hạng trong phương trình elip.
+$$ 1=\dfrac{x^2}{25}+\dfrac{y^2}{9}\ge2\cdot\dfrac x5\cdot\dfrac y3=\dfrac{2xy}{15}\Rightarrow xy\le\dfrac{15}{2}
+Suy ra $S\le30$. Dấu bằng xảy ra khi $\dfrac x5=\dfrac y3=\dfrac{1}{\sqrt2}$.
+Mỗi đơn vị diện tích ứng với $10\cdot10=100$ m² nên diện tích lớn nhất là $30\cdot100=3000$ m².
+~chk
+r=round(100*gmax(lambda t:4*5*cos(t)*3*sin(t),0,pi/2),5)

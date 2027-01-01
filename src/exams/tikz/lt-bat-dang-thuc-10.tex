@@ -1,0 +1,15 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.72]
+\fill[cyan!15] (-0.8,-1) rectangle (8.8,0);\draw[very thick] (-0.8,0)--(8.8,0);
+\draw[dashed] (0,0)--(0,2) node[midway,left]{2 km} (8,0)--(8,4) node[midway,right]{4 km};
+\draw[thick,cam] (0,2)--(3.4,0)--(8,4);\diem{(0,2)}{above}{$A$}\diem{(8,4)}{above}{$B$}\diem{(3.4,0)}{below}{$M$}
+\kt{(0,-0.7)}{(8,-0.7)}{8 km}{below}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.075]
+\coordinate (A) at (0,0);\coordinate (B) at (210:30);\coordinate (C) at (330:60);
+\filldraw[fill=nen!60,thick] (A)--(B)--(C)--cycle;\draw[very thick,cam] (A)--(0,-20);
+\draw (210:6) arc (210:270:6);\draw (270:7) arc (270:330:7);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(0,-20)}{below}{$D$}
+\node[above left] at (210:15) {30 m};\node[above right] at (330:30) {60 m};
+\end{tikzpicture}

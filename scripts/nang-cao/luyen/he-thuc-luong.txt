@@ -1,0 +1,280 @@
+intro: Định lí côsin và định lí sin biến mọi phép đo gián tiếp thành một tam giác giải được. Trước khi tính, em hãy vẽ hình, ghi rõ yếu tố đã biết và chọn tam giác chứa nhiều dữ kiện nhất.
+
+@ Hai đầu kim đồng hồ | 1
+Một chiếc đồng hồ treo tường có kim phút dài 10 cm và kim giờ dài 6 cm (tính từ trục quay đến đầu kim).
+Hỏi vào đúng 4 giờ, khoảng cách giữa hai đầu kim là bao nhiêu xentimét?
+~fig scale=0.24
+\draw[thick,fill=nen!40] (0,0) circle (11.5);
+\foreach \i in {1,...,12}{\node at ({90-30*\i}:10.4) {\footnotesize\i};}
+\draw[line width=1.6pt,xanh] (0,0)--(90:9);\draw[line width=2.4pt,cam] (0,0)--(-30:5.6);\fill (0,0) circle (0.3);
+\draw[dashed] (90:9)--(-30:5.6);
+~ans 14 | cm
+~sol
+Mặt đồng hồ được chia thành 12 khoảng bằng nhau, mỗi khoảng ứng với góc $360^\circ:12=30^\circ$. Lúc 4 giờ đúng, kim phút chỉ số 12, kim giờ chỉ số 4 nên hai kim tạo với nhau góc $4\cdot30^\circ=120^\circ$.
+Gọi $d$ (cm) là khoảng cách giữa hai đầu kim. Theo định lí côsin,
+$$ d^2=10^2+6^2-2\cdot10\cdot6\cdot\cos120^\circ=136+60=196
+Vậy $d=14$ cm.
+~chk
+r=sqrt(100+36-120*cos(radians(120)))
+
+@ Đo khoảng cách qua đầm lầy | 1
+Hai vị trí $A$ và $B$ nằm ở hai phía của một đầm lầy nên không thể đo trực tiếp khoảng cách. Người đo đứng ở vị trí $C$ nhìn thấy cả $A$ và $B$, đo được $CA=80$ m, $CB=50$ m và $\widehat{ACB}=60^\circ$.
+Tính khoảng cách $AB$ theo đơn vị mét.
+~fig scale=0.065
+\coordinate (C) at (0,0);\coordinate (A) at (80,0);\coordinate (B) at (60:50);
+\fill[cyan!20] (54,23) ellipse (17 and 11);\node[right] at (70,30) {đầm lầy};\draw[->,thin] (70,30)--(62,27);
+\draw[thick] (A)--(C)--(B);\draw[thick,dashed,cam] (A)--(B);
+\draw (11,0) arc (0:60:11);\node at (30:18) {$60^\circ$};
+\diem{(C)}{left}{$C$}\diem{(A)}{right}{$A$}\diem{(B)}{above}{$B$}\node[below] at (40,0) {80 m};\node[left] at (11,23) {50 m};
+~ans 70 | m
+~sol
+Áp dụng định lí côsin trong tam giác $ABC$:
+$$ AB^2=CA^2+CB^2-2\,CA\cdot CB\cdot\cos60^\circ=6400+2500-4000=4900
+Vậy $AB=70$ m.
+~chk
+r=sqrt(6400+2500-2*80*50*cos(radians(60)))
+
+@ Đo chiều cao của tháp | 1
+Để đo chiều cao của một ngọn tháp $CH$ thẳng đứng, người ta chọn hai điểm $A$, $B$ trên mặt đất cách nhau 40 m sao cho $A$, $B$ và chân tháp $H$ thẳng hàng ($B$ nằm giữa $A$ và $H$). Góc nâng nhìn đỉnh tháp $C$ từ mặt đất tại $A$ là $30^\circ$, tại $B$ là $45^\circ$.
+Tính chiều cao của tháp theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.062
+\coordinate (H) at (94.6,0);\coordinate (A) at (0,0);\coordinate (B) at (40,0);\coordinate (C) at (94.6,54.6);
+\draw[thick] (-4,0)--(102,0);\draw[line width=2pt,xanh] (H)--(C);\draw (A)--(C)--(B);
+\draw (12,0) arc (0:30:12);\node at (15:18) {$30^\circ$};\draw (50,0) arc (0:45:10);\node at (57,5.5) {$45^\circ$};
+\draw (90.6,0)--(90.6,4)--(94.6,4);
+\diem{(A)}{below}{$A$}\diem{(B)}{below}{$B$}\diem{(H)}{below}{$H$}\diem{(C)}{above}{$C$}\kt{(0,-11)}{(40,-11)}{40 m}{below}
+~ans 54,6 | m
+~sol
+Đặt $CH=h$ (m), $h>0$. Tam giác $BHC$ vuông tại $H$ có $\widehat{CBH}=45^\circ$ nên $BH=h$.
+Tam giác $AHC$ vuông tại $H$ có $\widehat{CAH}=30^\circ$ nên $AH=h\cot30^\circ=h\sqrt3$.
+Vì $B$ nằm giữa $A$ và $H$ nên $AH-BH=AB$, tức là
+$$ h(\sqrt3-1)=40\Rightarrow h=\dfrac{40}{\sqrt3-1}=20(\sqrt3+1)\approx54,6
+Vậy tháp cao khoảng 54,6 m.
+~chk
+r=40/(1/tan(radians(30))-1)
+
+@ Hai tàu rời cảng | 1
+Hai tàu cùng rời một cảng vào lúc 7 giờ và chạy thẳng đều theo hai hướng tạo với nhau góc $120^\circ$. Tàu thứ nhất chạy với tốc độ 15 km/h, tàu thứ hai chạy với tốc độ 25 km/h.
+Hỏi sau bao nhiêu giờ kể từ lúc khởi hành thì hai tàu cách nhau 105 km?
+~ans 3 | giờ
+~sol
+Sau $t$ giờ ($t>0$), hai tàu cách cảng lần lượt $15t$ và $25t$ (km). Theo định lí côsin, khoảng cách $d$ giữa hai tàu thỏa mãn
+$$ d^2=(15t)^2+(25t)^2-2\cdot15t\cdot25t\cdot\cos120^\circ=1225t^2
+Suy ra $d=35t$.
+? Hai tàu chạy đều từ cùng một điểm nên tam giác tạo thành luôn đồng dạng với chính nó, vì vậy khoảng cách tỉ lệ thuận với thời gian.
+Hai tàu cách nhau 105 km khi $35t=105$, tức là $t=3$. Vậy sau 3 giờ hai tàu cách nhau 105 km.
+~chk
+r=root(lambda t:sqrt((15*t)**2+(25*t)**2-2*15*25*t*t*cos(radians(120)))-105,0.1,50)
+
+@ Khôi phục chiếc đĩa cổ | 1
+Các nhà khảo cổ tìm thấy một mảnh vỡ của một chiếc đĩa cổ hình tròn. Trên vành của mảnh vỡ, họ lấy ba điểm $A$, $B$, $C$ và đo được $AB=10$ cm, $BC=14$ cm, $CA=16$ cm.
+Hỏi bán kính của chiếc đĩa ban đầu là bao nhiêu xentimét (làm tròn kết quả đến hàng phần trăm)?
+~fig scale=0.28
+\coordinate (O) at (0,0);\def\R{8.083}
+\coordinate (A) at (200:\R);\coordinate (B) at (123.6:\R);\coordinate (C) at (3.6:\R);
+\draw[dashed,gray] (O) circle (\R);\fill[vang!70] (A) arc (200:3.6:\R)--(5,-2)--(2,-0.6)--(-1,-2.6)--(-4,-1.6)--cycle;\draw[thick] (A) arc (200:3.6:\R)--(5,-2)--(2,-0.6)--(-1,-2.6)--(-4,-1.6)--cycle;
+\draw[xanh] (A)--(B)--(C)--cycle;
+\diem{(A)}{left}{$A$}\diem{(B)}{above}{$B$}\diem{(C)}{right}{$C$}
+~ans 8,08 | cm
+~sol
+Vành đĩa là đường tròn ngoại tiếp tam giác $ABC$, nên cần tính bán kính $R$ của đường tròn này.
+Ta có $\cos A=\dfrac{AB^2+AC^2-BC^2}{2\,AB\cdot AC}=\dfrac{100+256-196}{320}=\dfrac12$, suy ra $\widehat A=60^\circ$.
+Theo định lí sin,
+$$ R=\dfrac{BC}{2\sin A}=\dfrac{14}{\sqrt3}\approx8,08
+Vậy bán kính chiếc đĩa khoảng 8,08 cm.
+~chk
+a,b,c=14,16,10; p=20; S=sqrt(p*(p-a)*(p-b)*(p-c)); r=a*b*c/(4*S)
+
+@ Bồn hoa lớn nhất trong khu đất tam giác | 2
+Một khu đất có dạng tam giác với độ dài ba cạnh là 13 m, 14 m và 15 m. Người ta muốn làm bên trong khu đất một bồn hoa hình tròn có diện tích lớn nhất.
+Hỏi bán kính của bồn hoa là bao nhiêu mét?
+~sfig scale=0.38
+\coordinate (B) at (0,0);\coordinate (C) at (14,0);\coordinate (A) at (5,12);
+\filldraw[fill=nen!60,thick] (A)--(B)--(C)--cycle;\filldraw[fill=vang,draw=cam,thick] (6,4) circle (4);\diem{(6,4)}{above}{$I$}\draw[dashed] (6,4)--(6,0) node[midway,right]{$r$};
+\node[below] at (9.5,0) {14};\node[left] at (2.3,6) {13};\node[right] at (9.7,6) {15};
+~ans 4 | m
+~sol
+Giả sử bồn hoa là hình tròn tâm $K$, bán kính $\rho$ nằm trong tam giác $ABC$. Khoảng cách từ $K$ đến mỗi cạnh không nhỏ hơn $\rho$, nên
+$$ S_{ABC}=S_{KAB}+S_{KBC}+S_{KCA}\ge\dfrac12\rho(AB+BC+CA)=p\rho
+trong đó $p$ là nửa chu vi. Suy ra $\rho\le\dfrac Sp$, dấu bằng xảy ra khi hình tròn tiếp xúc cả ba cạnh. Vậy bồn hoa lớn nhất là hình tròn nội tiếp tam giác.
+Ta có $p=21$ và theo công thức Heron, $S=\sqrt{21\cdot8\cdot7\cdot6}=84$.
+Bán kính cần tìm là $r=\dfrac{84}{21}=4$ m.
+~chk
+p=21; r=sqrt(21*8*7*6)/p
+
+@ Cây thông nghiêng | 2
+Sau một trận bão, thân của một cây thông bị nghiêng $8^\circ$ so với phương thẳng đứng, nghiêng về phía bóng của nó. Khi tia nắng tạo với mặt đất góc $35^\circ$, bóng của cây trên mặt đất nằm ngang dài 20 m.
+Tính chiều dài của thân cây theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.3
+\coordinate (O) at (0,0);\coordinate (B) at (20,0);\coordinate (T) at (82:12.875);
+\draw[thick] (-2,0)--(22,0);\draw[line width=2.4pt,la] (O)--(T);\draw[cam,thick] (-1.5,14.73)--(B);\draw[dashed] (O)--(0,13.5);
+\draw (0,6) arc (90:82:6);\node at (-1.1,6.6) {$8^\circ$};\draw[thin] (-0.5,6.3)--(0.3,5.6);\draw (17,0) arc (180:145:3);\node at (15.4,1.3) {$35^\circ$};
+\diem{(O)}{below}{$O$}\diem{(B)}{below}{$B$}\diem{(T)}{above right}{$T$}\kt{(0,-2)}{(20,-2)}{20 m}{below}
+~ans 12,9 | m
+~sol
+Gọi $O$ là gốc cây, $T$ là ngọn cây, $B$ là đầu bóng. Vì thân cây nghiêng $8^\circ$ về phía bóng nên $\widehat{TOB}=90^\circ-8^\circ=82^\circ$. Góc giữa tia nắng và mặt đất là $\widehat{TBO}=35^\circ$.
+Suy ra $\widehat{OTB}=180^\circ-82^\circ-35^\circ=63^\circ$.
+Áp dụng định lí sin trong tam giác $OTB$:
+$$ \dfrac{OT}{\sin35^\circ}=\dfrac{OB}{\sin63^\circ}\Rightarrow OT=\dfrac{20\sin35^\circ}{\sin63^\circ}\approx12,9
+Vậy thân cây dài khoảng 12,9 m.
+~chk
+r=20*sin(radians(35))/sin(radians(63))
+
+@ Đo chiều cao ngọn núi từ hai điểm | 2
+Người ta đo chiều cao $h$ của một ngọn núi có đỉnh $C$ và hình chiếu của đỉnh trên mặt phẳng nằm ngang là $H$. Trên mặt phẳng nằm ngang đó, chọn hai điểm $A$ và $B$ cách nhau 100 m, đo được $\widehat{HAB}=75^\circ$, $\widehat{HBA}=60^\circ$ và góc nâng nhìn đỉnh $C$ từ $A$ là $30^\circ$.
+Tính chiều cao $h$ theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.85
+\coordinate (A) at (0,0);\coordinate (B) at (4.2,-0.9);\coordinate (H) at (3.6,1.6);\coordinate (C) at (3.6,4.6);
+\filldraw[fill=nen!60,draw=gray] (-1,-1.5)--(5.2,-1.5)--(6.6,2.2)--(0.6,2.2)--cycle;
+\draw[thick] (A)--(B);\draw[dashed] (A)--(H)--(B);\draw[very thick,xanh] (H)--(C);\draw[cam,thick] (A)--(C);
+\diem{(A)}{left}{$A$}\diem{(B)}{below right}{$B$}\diem{(H)}{right}{$H$}\diem{(C)}{above}{$C$}
+\node[below] at (2.1,-0.45) {100 m};\node[right] at (3.6,3.1) {$h$};\node at (1.15,0.95) {\footnotesize$30^\circ$};\node at (0.95,0.1) {\footnotesize$75^\circ$};\node at (3.65,-0.35) {\footnotesize$60^\circ$};
+~ans 70,7 | m
+~sol
+? Chiều cao nằm trong tam giác vuông $AHC$, ở đó đã biết góc $30^\circ$ nhưng chưa biết cạnh nào. Cạnh chung $AH$ lại tính được từ tam giác $HAB$ nằm trên mặt đất.
+Trong tam giác $HAB$: $\widehat{AHB}=180^\circ-75^\circ-60^\circ=45^\circ$. Theo định lí sin,
+$$ AH=\dfrac{AB\sin60^\circ}{\sin45^\circ}=50\sqrt6\ \text{(m)}
+Vì $CH$ vuông góc với mặt phẳng nằm ngang nên tam giác $AHC$ vuông tại $H$, do đó
+$$ h=AH\tan30^\circ=50\sqrt6\cdot\dfrac{\sqrt3}{3}=50\sqrt2\approx70,7
+Vậy ngọn núi cao khoảng 70,7 m.
+~chk
+r=100*sin(radians(60))/sin(radians(45))*tan(radians(30))
+
+@ Con đường chia đôi góc vườn | 2
+Một mảnh vườn hình tam giác $ABC$ có $AB=30$ m, $AC=60$ m và $\widehat{BAC}=120^\circ$. Người ta làm một con đường thẳng từ $A$ đến điểm $D$ trên cạnh $BC$ sao cho $AD$ là đường phân giác của góc $BAC$.
+Tính độ dài con đường $AD$ theo đơn vị mét.
+~fig scale=0.075
+\coordinate (A) at (0,0);\coordinate (B) at (210:30);\coordinate (C) at (330:60);
+\filldraw[fill=nen!60,thick] (A)--(B)--(C)--cycle;\draw[very thick,cam] (A)--(0,-20);
+\draw (210:6) arc (210:270:6);\draw (270:7) arc (270:330:7);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(0,-20)}{below}{$D$}
+\node[above left] at (210:15) {30 m};\node[above right] at (330:30) {60 m};
+~ans 20 | m
+~sol
+? Có thể tính $BC$, rồi $BD$, rồi dùng định lí côsin. Cách ngắn hơn là so sánh diện tích, vì $AD$ xuất hiện trong diện tích của cả hai tam giác nhỏ.
+Ta có $\widehat{BAD}=\widehat{DAC}=60^\circ$ và $S_{ABC}=S_{ABD}+S_{ADC}$, nên
+$$ \dfrac12\cdot30\cdot60\cdot\sin120^\circ=\dfrac12\cdot30\cdot AD\cdot\sin60^\circ+\dfrac12\cdot60\cdot AD\cdot\sin60^\circ
+Vì $\sin120^\circ=\sin60^\circ$ nên $1800=90\,AD$, suy ra $AD=20$ m.
+~chk
+r=2*30*60*cos(radians(60))/90
+
+@ Hai đường trung tuyến vuông góc | 2
+Cho tam giác $ABC$ có $AB=19$, $AC=22$. Biết hai đường trung tuyến kẻ từ $B$ và từ $C$ vuông góc với nhau.
+Tính độ dài cạnh $BC$.
+~fig scale=0.3
+\coordinate (B) at (0,0);\coordinate (C) at (13,0);\coordinate (A) at (1.769,18.917);\coordinate (M) at (7.385,9.459);\coordinate (N) at (0.885,9.459);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (B)--(M) (C)--(N);
+\coordinate (G) at (4.923,6.306);\gv{B}{G}{N}
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(M)}{right}{$M$}\diem{(N)}{left}{$N$}\diem{(G)}{above}{$G$}
+~ans 13
+~sol
+Gọi $BM$, $CN$ là hai đường trung tuyến, $G$ là trọng tâm. Đặt $BC=a$, $CA=b=22$, $AB=c=19$.
+Tam giác $GBC$ vuông tại $G$ nên $GB^2+GC^2=a^2$. Mà $GB=\dfrac23BM$, $GC=\dfrac23CN$ nên
+$$ \dfrac49\left(BM^2+CN^2\right)=a^2
+Theo công thức độ dài đường trung tuyến, $BM^2=\dfrac{2a^2+2c^2-b^2}{4}$ và $CN^2=\dfrac{2a^2+2b^2-c^2}{4}$. Thay vào:
+$$ \dfrac{4a^2+b^2+c^2}{9}=a^2\Leftrightarrow b^2+c^2=5a^2
+Do đó $5a^2=22^2+19^2=845$, $a^2=169$. Vậy $BC=13$.
+~chk
+def g(a):
+    B=np.array([0,0.]);C_=np.array([a,0.]);x=(19**2-22**2+a*a)/(2*a);A_=np.array([x,sqrt(19**2-x*x)]);return dot((A_+C_)/2-B,(A_+B)/2-C_)
+r=root(g,4,40)
+
+@ Diện tích công viên hình tứ giác | 2
+Một công viên có dạng tứ giác lồi $ABCD$ nội tiếp được trong một đường tròn, với $AB=8$, $BC=3$, $CD=5$, $DA=5$ (đơn vị: trăm mét).
+Tính diện tích của công viên theo đơn vị hecta, biết $(100\text{ m})^2=1$ hecta (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.5
+\coordinate (A) at (0,0);\coordinate (B) at (8,0);\coordinate (D) at (60:5);\coordinate (C) at (7.786,2.969);
+\begin{scope}\draw[dashed,gray] (4,0.577) circle (4.041);\end{scope}
+\filldraw[fill=nen!60,thick] (A)--(B)--(C)--(D)--cycle;\draw[dashed] (B)--(D);
+\diem{(A)}{left}{$A$}\diem{(B)}{right}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above}{$D$}
+\node[below] at (4,0) {8};\node[right] at (7.9,1.5) {3};\node[above] at (5.1,3.65) {5};\node[left] at (1.2,2.3) {5};
+~ans 23,8 | ha
+~sol
+Tứ giác nội tiếp nên $\widehat A+\widehat C=180^\circ$, suy ra $\cos C=-\cos A$ và $\sin C=\sin A$.
+Tính $BD^2$ theo hai cách từ hai tam giác $ABD$ và $CBD$:
+$$ 64+25-80\cos A=9+25+30\cos A\Leftrightarrow110\cos A=55\Leftrightarrow\cos A=\dfrac12
+Suy ra $\sin A=\sin C=\dfrac{\sqrt3}2$. Diện tích công viên là
+$$ S=\dfrac12\cdot8\cdot5\cdot\dfrac{\sqrt3}{2}+\dfrac12\cdot3\cdot5\cdot\dfrac{\sqrt3}2=\dfrac{55\sqrt3}{4}\approx23,8
+Vậy diện tích công viên khoảng 23,8 hecta.
+~chk
+a,b,c,d=8,3,5,5; s=(a+b+c+d)/2; r=sqrt((s-a)*(s-b)*(s-c)*(s-d))
+
+@ Chỗ đứng xem màn hình tốt nhất | 2
+Một màn hình lớn được treo thẳng đứng trên tường. So với đường thẳng nằm ngang đi qua mắt người xem, mép dưới $A$ của màn hình cao hơn 1,8 m và mép trên $B$ cao hơn 5 m. Người xem muốn chọn chỗ đứng $M$ để góc nhìn $\widehat{AMB}$ lớn nhất.
+Hỏi khi đó người xem đứng cách tường bao nhiêu mét?
+~fig scale=0.75
+\draw[thick] (0,-0.9)--(0,5.9);\draw[line width=3pt,xanh] (0,1.8)--(0,5);\draw[dashed] (0,0)--(5.4,0);
+\draw[cam,thick] (0,1.8)--(4.2,0)--(0,5);\diem{(4.2,0)}{below}{$M$}\diem{(0,1.8)}{left}{$A$}\diem{(0,5)}{left}{$B$}\diem{(0,0)}{below left}{$H$}
+\kt{(-0.9,0)}{(-0.9,1.8)}{1,8 m}{left}\kt{(-2.6,0)}{(-2.6,5)}{5 m}{left}
+~sfig scale=0.75
+\draw[thick] (0,-0.6)--(0,7);\draw[line width=3pt,xanh] (0,1.8)--(0,5);\draw[dashed] (-0.6,0)--(7,0);
+\draw[la,thick] (3,3.4) circle (3.4);\draw[cam,thick] (0,1.8)--(3,0)--(0,5);\diem{(3,0)}{below}{$M$}\diem{(0,1.8)}{left}{$A$}\diem{(0,5)}{left}{$B$}\diem{(0,0)}{below left}{$H$}\diem{(3,3.4)}{right}{$I$}\draw[dashed] (3,3.4)--(3,0);
+~ans 3 | m
+~sol
+Gọi $H$ là giao của đường ngang tầm mắt với tường: $HA=1,8$, $HB=5$, $AB=3,2$. Xét đường tròn đi qua $A$, $B$, $M$ có bán kính $R$. Theo định lí sin,
+$$ \sin\widehat{AMB}=\dfrac{AB}{2R}=\dfrac{1,6}{R}
+Góc $\widehat{AMB}$ nhọn (vì nhỏ hơn góc nhọn $\widehat{HMB}$), nên góc này lớn nhất khi $R$ nhỏ nhất.
+? Tâm $I$ của đường tròn luôn nằm trên đường trung trực của $AB$, cách đường ngang tầm mắt $\dfrac{1,8+5}{2}=3,4$ m. Đường tròn phải chạm hoặc cắt đường ngang đó tại $M$, nên bán kính không thể nhỏ hơn 3,4.
+Ta có $R=IM\ge d(I,HM)=3,4$. Dấu bằng xảy ra khi đường tròn tiếp xúc với đường ngang tại $M$, lúc đó $IM\perp HM$.
+Khi đó $HM$ bằng khoảng cách từ $I$ đến tường: $HM=\sqrt{R^2-\left(\dfrac{AB}2\right)^2}=\sqrt{3,4^2-1,6^2}=3$.
+Vậy người xem đứng cách tường 3 m.
+~chk
+s=opt.minimize_scalar(lambda x:-(atan(5/x)-atan(1.8/x)),bounds=(0.2,30),method='bounded',options=dict(xatol=1e-9)); r=round(float(s.x),5)
+
+@ Góc lớn nhất có thể đạt được | 3
+Cho tam giác $ABC$ thay đổi nhưng luôn thỏa mãn $BC^2+CA^2=2AB^2$.
+Hỏi số đo lớn nhất của góc $C$ là bao nhiêu độ?
+~ans 60 | độ
+~sol
+Đặt $BC=a$, $CA=b$, $AB=c$. Theo giả thiết $c^2=\dfrac{a^2+b^2}{2}$.
+? Góc càng lớn thì côsin càng nhỏ. Ta tìm giá trị nhỏ nhất của $\cos C$.
+$$ \cos C=\dfrac{a^2+b^2-c^2}{2ab}=\dfrac{a^2+b^2}{4ab}\ge\dfrac{2ab}{4ab}=\dfrac12
+Do $0^\circ<\widehat C<180^\circ$ và côsin giảm khi góc tăng trên khoảng này nên $\widehat C\le60^\circ$.
+Dấu bằng xảy ra khi $a=b$, kéo theo $c=a$, tức là tam giác $ABC$ đều. Vậy góc $C$ lớn nhất bằng $60^\circ$.
+~chk
+r=max(degrees(acos((a*a+1-(a*a+1)/2)/(2*a))) for a in np.linspace(0.5,2,3001) if abs((a*a+1)/(4*a))<=1)
+
+@ Ba cạnh là ba số nguyên liên tiếp | 3
+Tam giác $ABC$ có độ dài ba cạnh là ba số nguyên dương liên tiếp và số đo góc lớn nhất gấp đôi số đo góc nhỏ nhất.
+Tính chu vi của tam giác $ABC$.
+~ans 15
+~sol
+Gọi ba cạnh là $n-1$, $n$, $n+1$ với $n$ nguyên, $n\ge3$ (để thỏa mãn bất đẳng thức tam giác). Góc nhỏ nhất $\alpha$ đối diện cạnh $n-1$, góc lớn nhất $2\alpha$ đối diện cạnh $n+1$.
+Theo định lí sin, $\dfrac{n-1}{\sin\alpha}=\dfrac{n+1}{\sin2\alpha}=\dfrac{n+1}{2\sin\alpha\cos\alpha}$, suy ra $\cos\alpha=\dfrac{n+1}{2(n-1)}$.
+? Công thức $\sin2\alpha=2\sin\alpha\cos\alpha$ cho ta $\cos\alpha$ theo $n$. Định lí côsin cho thêm một biểu thức nữa của $\cos\alpha$. So sánh hai biểu thức là tìm được $n$.
+Theo định lí côsin,
+$$ \cos\alpha=\dfrac{n^2+(n+1)^2-(n-1)^2}{2n(n+1)}=\dfrac{n^2+4n}{2n(n+1)}=\dfrac{n+4}{2(n+1)}
+Do đó $(n+1)^2=(n-1)(n+4)\Leftrightarrow n^2+2n+1=n^2+3n-4\Leftrightarrow n=5$.
+Ba cạnh của tam giác là $4;5;6$, chu vi bằng 15.
+~chk
+L=[]
+for n in range(3,300):
+    a,b,c=n-1,n,n+1; A_=acos((b*b+c*c-a*a)/(2*b*c)); C_=acos((a*a+b*b-c*c)/(2*a*b))
+    if abs(C_-2*A_)<1e-9: L.append(3*n)
+assert len(L)==1; r=L[0]
+
+@ Hành trình ngắn nhất giữa hai con sông | 3
+Hai đoạn sông thẳng gặp nhau tại $O$ và tạo với nhau góc $45^\circ$. Một trạm nghiên cứu đặt tại điểm $P$ nằm trong góc giữa hai sông, cách $O$ một khoảng 10 km. Mỗi ngày, một nhân viên đi từ $P$ đến điểm $M$ trên sông thứ nhất lấy mẫu nước, đi tiếp đến điểm $N$ trên sông thứ hai lấy mẫu nước rồi trở về $P$.
+Hỏi quãng đường ngắn nhất là bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
+~fig scale=0.5
+\draw[line width=3pt,cyan!45] (0,0)--(12,0) (0,0)--(45:12);
+\diem{(0,0)}{left}{$O$}\diem{(20:10)}{right}{$P$}\diem{(7.2,0)}{below}{$M$}\diem{(45:7.4)}{above left}{$N$}
+\draw[thick,cam] (20:10)--(7.2,0)--(45:7.4)--cycle;\draw[dashed] (0,0)--(20:10);\draw (1.5,0) arc (0:45:1.5);\node at (22:2.3) {\footnotesize$45^\circ$};
+~sfig scale=0.45
+\draw[line width=3pt,cyan!45] (0,0)--(12,0) (0,0)--(45:12);
+\coordinate (P) at (20:10);\coordinate (P1) at (-20:10);\coordinate (P2) at (70:10);
+\coordinate (M) at (7.733,0);\coordinate (N) at (45:7.802);
+\draw[dashed] (P)--(P1) (P)--(P2);\draw[dashed,gray] (0,0)--(P) (0,0)--(P1) (0,0)--(P2);\draw[very thick,la] (P1)--(P2);
+\path[name path=a] (P1)--(P2);\diem{(0,0)}{left}{$O$}\diem{(P)}{right}{$P$}\diem{(P1)}{right}{$P_1$}\diem{(P2)}{above}{$P_2$}
+\diem{(7.802,0)}{below right}{$M$}\diem{(45:7.255)}{above right}{$N$}
+~ans 14,1 | km
+~sol
+? Quãng đường gấp khúc khép kín đi qua hai đường thẳng. Ta lấy đối xứng điểm $P$ qua từng đường để "duỗi thẳng" đường gấp khúc.
+Gọi $P_1$, $P_2$ lần lượt là điểm đối xứng với $P$ qua sông thứ nhất và sông thứ hai. Khi đó $PM=P_1M$, $NP=NP_2$ nên
+$$ PM+MN+NP=P_1M+MN+NP_2\ge P_1P_2
+Dấu bằng xảy ra khi $M$, $N$ là giao điểm của đoạn $P_1P_2$ với hai bờ sông.
+Ta có $OP_1=OP=OP_2=10$. Gọi hai góc mà $OP$ tạo với hai sông là $\alpha$ và $\beta$ thì $\alpha+\beta=45^\circ$ và $\widehat{P_1OP_2}=2\alpha+2\beta=90^\circ$.
+Vậy $P_1P_2=10\sqrt2\approx14,1$ km. Kết quả không phụ thuộc vị trí của $P$ trong góc, chỉ phụ thuộc khoảng cách $OP$.
+~chk
+P=10*np.array([cos(0.35),sin(0.35)]); u=np.array([cos(pi/4),sin(pi/4)])
+r=nm(lambda v:nrm(P-np.array([v[0],0]))+nrm(np.array([v[0],0])-v[1]*u)+nrm(P-v[1]*u),[[5,5],[7,7]])

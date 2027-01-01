@@ -1,0 +1,16 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.065]
+\coordinate (C) at (0,0);\coordinate (A) at (80,0);\coordinate (B) at (60:50);
+\fill[cyan!20] (54,23) ellipse (17 and 11);\node[right] at (70,30) {đầm lầy};\draw[->,thin] (70,30)--(62,27);
+\draw[thick] (A)--(C)--(B);\draw[thick,dashed,cam] (A)--(B);
+\draw (11,0) arc (0:60:11);\node at (30:18) {$60^\circ$};
+\diem{(C)}{left}{$C$}\diem{(A)}{right}{$A$}\diem{(B)}{above}{$B$}\node[below] at (40,0) {80 m};\node[left] at (11,23) {50 m};
+\end{tikzpicture}

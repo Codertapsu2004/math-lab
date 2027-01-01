@@ -1,0 +1,308 @@
+intro: Các câu đều quy về một hệ bất phương trình bậc nhất hai ẩn. Em hãy gọi ẩn kèm điều kiện, viết đủ ràng buộc, vẽ miền nghiệm rồi mới so sánh giá trị tại các đỉnh. Ba câu cuối có thêm một yêu cầu khiến đỉnh không còn là nơi duy nhất cần xét.
+
+@ Xưởng mộc đóng bàn và tủ | 1
+Một xưởng mộc sản xuất bàn và tủ. Mỗi chiếc bàn cần 5 giờ cưa, 2 giờ sơn và cho lãi 600 nghìn đồng. Mỗi chiếc tủ cần 4 giờ cưa, 3 giờ sơn và cho lãi 700 nghìn đồng. Trong một tháng, bộ phận cưa làm việc không quá 200 giờ và bộ phận sơn làm việc không quá 115 giờ. Giả sử mọi sản phẩm làm ra đều bán hết.
+Hỏi lợi nhuận lớn nhất mà xưởng thu được trong một tháng là bao nhiêu triệu đồng?
+~sfig x=0.11cm,y=0.11cm
+\fill[nen] (0,0)--(40,0)--(20,25)--(0,38.333)--cycle;
+\truc{-4}{64}{-4}{58}
+\draw[thick,xanh] (-1,51.25)--(42,-2.5) node[pos=0.06,right]{$5x+4y=200$};
+\draw[thick,cam] (-3,40.333)--(61,-2.333) node[pos=0.86,above right]{$2x+3y=115$};
+\diem{(20,25)}{above right}{$M$}\node[below left] at (40,0) {$40$};
+~ans 29,5 | triệu đồng
+~sol
+Gọi $x$, $y$ lần lượt là số bàn và số tủ sản xuất trong tháng ($x,y\in\mathbb N$). Các ràng buộc là
+$$ 5x+4y\le200,\quad 2x+3y\le115,\quad x\ge0,\quad y\ge0
+Lợi nhuận là $F=0,6x+0,7y$ (triệu đồng).
+Miền nghiệm là một tứ giác có các đỉnh $O(0;0)$, $A(40;0)$, $M(20;25)$ và $B\left(0;\dfrac{115}{3}\right)$.
+Ta có $F(O)=0$, $F(A)=24$, $F(M)=12+17,5=29,5$ và $F(B)=\dfrac{80,5}{3}<27$.
+Giá trị lớn nhất đạt tại $M(20;25)$, tọa độ của $M$ là số nguyên nên phương án này thực hiện được: sản xuất 20 bàn và 25 tủ, lãi 29,5 triệu đồng.
+~chk
+r=max(0.6*x+0.7*y for x in range(60) for y in range(60) if 5*x+4*y<=200 and 2*x+3*y<=115)
+
+@ Vườn dưa và vườn bắp | 1
+Bác Năm có 8 ha đất để trồng dưa hấu và bắp. Mỗi hecta dưa hấu cần 30 ngày công và cho lãi 40 triệu đồng mỗi vụ; mỗi hecta bắp cần 10 ngày công và cho lãi 25 triệu đồng mỗi vụ. Gia đình bác chỉ sắp xếp được nhiều nhất 180 ngày công và phải trồng ít nhất 2 ha bắp để làm thức ăn chăn nuôi.
+Hỏi số tiền lãi lớn nhất bác Năm có thể thu được trong một vụ là bao nhiêu triệu đồng?
+~ans 275 | triệu đồng
+~sol
+Gọi $x$, $y$ lần lượt là số hecta trồng dưa hấu và trồng bắp. Ta có hệ
+$$ x+y\le8,\quad 30x+10y\le180,\quad x\ge0,\quad y\ge2
+Bất phương trình thứ hai rút gọn thành $3x+y\le18$. Tiền lãi là $F=40x+25y$ (triệu đồng).
+Giao của $x+y=8$ và $3x+y=18$ là $(5;3)$. Giao của $3x+y=18$ và $y=2$ là $\left(\dfrac{16}{3};2\right)$. Miền nghiệm là tứ giác có các đỉnh $(0;2)$, $(0;8)$, $(5;3)$, $\left(\dfrac{16}3;2\right)$.
+Giá trị của $F$ tại các đỉnh lần lượt là $50$; $200$; $275$; $\dfrac{640}{3}+50\approx263,3$.
+Vậy tiền lãi lớn nhất là 275 triệu đồng khi trồng 5 ha dưa hấu và 3 ha bắp.
+~chk
+from scipy.optimize import linprog
+r=-linprog([-40,-25],A_ub=[[1,1],[30,10]],b_ub=[8,180],bounds=[(0,None),(2,None)]).fun
+
+@ Trộn thức ăn cho đàn bò | 1
+Một trang trại trộn hai loại thức ăn A và B cho đàn bò. Mỗi bao loại A giá 30 nghìn đồng, chứa 4 đơn vị đạm, 1 đơn vị xơ và 1 đơn vị khoáng. Mỗi bao loại B giá 20 nghìn đồng, chứa 1 đơn vị đạm, 1 đơn vị xơ và 3 đơn vị khoáng. Mỗi ngày đàn bò cần ít nhất 20 đơn vị đạm, 11 đơn vị xơ và 15 đơn vị khoáng.
+Hỏi chi phí thức ăn ít nhất cho một ngày là bao nhiêu nghìn đồng?
+~sfig x=0.32cm,y=0.24cm
+\fill[nen] (0,20)--(3,8)--(9,2)--(15,0)--(18,0)--(18,23)--(0,23)--cycle;
+\truc{-1.5}{19.5}{-2}{25}
+\draw[thick,xanh] (-0.5,22)--(5.4,-1.6) node[pos=0.12,right]{$4x+y=20$};
+\draw[thick,cam] (-1,12)--(12.5,-1.5) node[pos=0.55,above right]{$x+y=11$};
+\draw[thick,la] (-1,5.333)--(18.5,-1.167) node[pos=0.82,above right]{$x+3y=15$};
+\diem{(3,8)}{right}{$M$}\diem{(9,2)}{above right}{$N$}
+~ans 250 | nghìn đồng
+~sol
+Gọi $x$, $y$ lần lượt là số bao loại A và loại B dùng trong một ngày. Ta có
+$$ 4x+y\ge20,\quad x+y\ge11,\quad x+3y\ge15,\quad x\ge0,\quad y\ge0
+Chi phí là $F=30x+20y$ (nghìn đồng).
+Miền nghiệm không bị chặn, có các đỉnh $(0;20)$, $M(3;8)$, $N(9;2)$ và $(15;0)$.
+? Miền không bị chặn nên phải chắc chắn $F$ có giá trị nhỏ nhất. Ở đây các hệ số của $F$ đều dương và $x,y\ge0$, nên khi đi xa gốc tọa độ thì $F$ tăng; giá trị nhỏ nhất tồn tại và đạt tại một đỉnh.
+Ta có $F(0;20)=400$, $F(M)=90+160=250$, $F(N)=270+40=310$, $F(15;0)=450$.
+Chi phí ít nhất là 250 nghìn đồng, khi dùng 3 bao loại A và 8 bao loại B.
+~chk
+r=min(30*x+20*y for x in range(40) for y in range(40) if 4*x+y>=20 and x+y>=11 and x+3*y>=15)
+
+@ Quầy trà trong hội chợ | 1
+Nhóm học sinh mở quầy bán trà đào và trà sữa. Mỗi li trà đào cần 200 ml nước trà và 30 g đường, lãi 12 nghìn đồng. Mỗi li trà sữa cần 150 ml nước trà và 45 g đường, lãi 15 nghìn đồng. Nhóm chuẩn bị được 6 lít nước trà và 1,35 kg đường.
+Hỏi nhóm có thể lãi nhiều nhất bao nhiêu nghìn đồng?
+~ans 480 | nghìn đồng
+~sol
+Gọi $x$, $y$ lần lượt là số li trà đào và trà sữa. Đổi 6 lít $=6000$ ml và 1,35 kg $=1350$ g, ta có
+$$ 200x+150y\le6000,\quad 30x+45y\le1350,\quad x\ge0,\quad y\ge0
+Rút gọn: $4x+3y\le120$ và $2x+3y\le90$. Tiền lãi là $F=12x+15y$ (nghìn đồng).
+Các đỉnh của miền nghiệm là $(0;0)$, $(30;0)$, $(15;20)$, $(0;30)$.
+Giá trị của $F$ tại các đỉnh là $0$; $360$; $480$; $450$.
+Vậy nhóm lãi nhiều nhất 480 nghìn đồng khi pha 15 li trà đào và 20 li trà sữa.
+~chk
+r=max(12*x+15*y for x in range(60) for y in range(60) if 200*x+150*y<=6000 and 30*x+45*y<=1350)
+
+@ Đọc miền nghiệm từ hình vẽ | 2
+Một công ty du lịch mỗi ngày tổ chức $x$ tour loại A và $y$ tour loại B. Các ràng buộc về xe, hướng dẫn viên và giờ hoạt động xác định miền nghiệm là ngũ giác được tô màu trong hình vẽ (mỗi ô vuông nhỏ có cạnh ứng với 1 đơn vị trên trục). Mỗi tour loại A lãi 2 triệu đồng, mỗi tour loại B lãi 5 triệu đồng.
+Hỏi lợi nhuận lớn nhất trong một ngày của công ty là bao nhiêu triệu đồng?
+~fig scale=0.62
+\fill[nen] (0,0)--(0,5)--(3,6)--(7,4)--(8,0)--cycle;
+\draw[gray!50,thin] (0,0) grid (9,7);
+\truc{-0.6}{9.8}{-0.6}{7.8}
+\draw[very thick,xanh] (0,0)--(0,5)--(3,6)--(7,4)--(8,0)--cycle;
+\foreach \i in {1,...,9}{\node[below] at (\i,0) {\footnotesize\i};}\foreach \i in {1,...,7}{\node[left] at (0,\i) {\footnotesize\i};}
+\foreach \p in {(0,5),(3,6),(7,4),(8,0)}{\node[circle,fill,inner sep=1.3pt] at \p {};}
+~ans 36 | triệu đồng
+~sol
+Lợi nhuận mỗi ngày là $F=2x+5y$ (triệu đồng).
+Đọc trên hình, miền nghiệm có năm đỉnh là $(0;0)$, $(0;5)$, $(3;6)$, $(7;4)$, $(8;0)$.
+? Ta không cần biết phương trình các đường biên. Biểu thức bậc nhất trên miền đa giác luôn đạt giá trị lớn nhất tại một đỉnh, nên chỉ cần tọa độ các đỉnh.
+Giá trị của $F$ tại năm đỉnh lần lượt là $0$; $25$; $36$; $34$; $16$.
+Lợi nhuận lớn nhất là 36 triệu đồng, khi tổ chức 3 tour loại A và 6 tour loại B.
+~chk
+P=[(0,0),(0,5),(3,6),(7,4),(8,0)]
+ins=lambda x,y:all((P[(i+1)%5][0]-P[i][0])*(y-P[i][1])-(P[(i+1)%5][1]-P[i][1])*(x-P[i][0])<=0 for i in range(5))
+r=max(2*x+5*y for x in range(10) for y in range(8) if ins(x,y))
+
+@ Thuê xe đi cứu trợ | 2
+Một đoàn cứu trợ gồm 180 tình nguyện viên mang theo 11,2 tấn hàng, cần thuê xe để đi trong một chuyến. Xe loại A chở được nhiều nhất 30 người và 0,8 tấn hàng, giá thuê 5 triệu đồng một xe. Xe loại B chở được nhiều nhất 15 người và 2 tấn hàng, giá thuê 4 triệu đồng một xe. Nơi cho thuê chỉ còn 8 xe loại A và 9 xe loại B.
+Hỏi chi phí thuê xe thấp nhất là bao nhiêu triệu đồng?
+~sfig scale=0.62
+\fill[nen] (1.5,9)--(4,4)--(8,2.4)--(8,9)--cycle;
+\draw[gray!45,thin] (0,0) grid (9,10);
+\truc{-0.6}{10}{-0.6}{10.8}
+\draw[thick,xanh] (1,10)--(6,0) node[pos=0.72,left=1pt]{$2x+y=12$};
+\draw[thick,cam] (0,5.6)--(9,2) node[right]{$2x+5y=28$};
+\draw[thick,la] (8,0)--(8,10) node[above]{$x=8$} (0,9)--(9,9) node[right]{$y=9$};
+\diem{(4,4)}{below left}{$M$}
+~ans 36 | triệu đồng
+~sol
+Gọi $x$, $y$ lần lượt là số xe loại A và loại B ($x,y\in\mathbb N$, $x\le8$, $y\le9$). Đủ chỗ cho người: $30x+15y\ge180\Leftrightarrow2x+y\ge12$. Đủ sức chở hàng: $0,8x+2y\ge11,2\Leftrightarrow2x+5y\ge28$.
+Chi phí là $F=5x+4y$ (triệu đồng).
+Các đỉnh của miền nghiệm là $M(4;4)$, $(8;2,4)$, $(8;9)$ và $(1,5;9)$. Giá trị của $F$ tại đó lần lượt là $36$; $49,6$; $76$; $43,5$.
+Giá trị nhỏ nhất là 36, đạt tại $M(4;4)$ có tọa độ nguyên nên phương án thực hiện được.
+Vậy chi phí thấp nhất là 36 triệu đồng, khi thuê 4 xe mỗi loại.
+~chk
+r=min(5*x+4*y for x in range(9) for y in range(10) if 30*x+15*y>=180 and 0.8*x+2*y>=11.2-1e-9)
+
+@ Chiến dịch quảng cáo trên mạng | 2
+Một cửa hàng dành 24 triệu đồng để quảng cáo trên mạng xã hội trong một tháng. Mỗi video có chi phí 3 triệu đồng và mang về trung bình 12 nghìn lượt xem. Mỗi bài viết có chi phí 1 triệu đồng và mang về trung bình 5 nghìn lượt xem. Nhóm nội dung chỉ làm được nhiều nhất 6 video và tổng số video, bài viết không quá 14.
+Hỏi số lượt xem trung bình lớn nhất mà cửa hàng có thể đạt được là bao nhiêu nghìn lượt?
+~ans 105 | nghìn lượt
+~sol
+Gọi $x$, $y$ lần lượt là số video và số bài viết ($x,y\in\mathbb N$). Các ràng buộc là
+$$ 3x+y\le24,\quad x+y\le14,\quad x\le6,\quad y\ge0
+Tổng số lượt xem là $F=12x+5y$ (nghìn lượt).
+Các đỉnh của miền nghiệm là $(0;0)$, $(6;0)$, $(6;6)$, $(5;9)$, $(0;14)$.
+Giá trị tương ứng của $F$ là $0$; $72$; $102$; $105$; $70$.
+Vậy số lượt xem lớn nhất là 105 nghìn lượt, khi làm 5 video và 9 bài viết. Nếu chọn nhiều video nhất có thể (6 video) thì kết quả lại kém hơn.
+~chk
+r=max(12*x+5*y for x in range(7) for y in range(15) if 3*x+y<=24 and x+y<=14)
+
+@ Chia tiền đầu tư vào ba kênh | 2
+Cô Hương có 500 triệu đồng và muốn chia hết số tiền này vào ba kênh trong một năm: gửi tiết kiệm lãi 5%, mua trái phiếu lãi 7% và mua chứng chỉ quỹ với lợi nhuận dự kiến 10%. Để giảm rủi ro, cô đặt ra các nguyên tắc: gửi tiết kiệm ít nhất 100 triệu đồng, mua chứng chỉ quỹ không quá 120 triệu đồng và số tiền mua chứng chỉ quỹ không vượt quá một nửa số tiền mua trái phiếu.
+Hỏi số tiền lãi dự kiến lớn nhất sau một năm là bao nhiêu triệu đồng?
+~sfig x=0.0145cm,y=0.03cm
+\fill[nen] (0,0)--(240,120)--(280,120)--(400,0)--cycle;
+\truc{-25}{450}{-15}{165}
+\draw[thick,cam] (0,0)--(300,150) node[above left]{$y=\frac x2$};
+\draw[thick,la] (-15,120)--(420,120) node[above left]{$y=120$};
+\draw[thick,xanh] (255,145)--(412,-12) node[pos=0.5,right=2pt]{$x+y=400$};
+\diem{(280,120)}{above right}{$M$}
+~ans 36,6 | triệu đồng
+~sol
+? Có ba đại lượng nhưng tổng của chúng cố định là 500, nên chỉ cần hai ẩn.
+Gọi $x$, $y$ (triệu đồng) lần lượt là số tiền mua trái phiếu và mua chứng chỉ quỹ. Số tiền gửi tiết kiệm là $500-x-y$. Các ràng buộc là
+$$ x+y\le400,\quad 0\le y\le120,\quad y\le\dfrac x2
+Tiền lãi là $F=0,05(500-x-y)+0,07x+0,1y=25+0,02x+0,05y$.
+Các đỉnh của miền nghiệm là $(0;0)$, $(240;120)$, $M(280;120)$, $(400;0)$, giá trị của $F$ lần lượt là $25$; $35,8$; $36,6$; $33$.
+Vậy tiền lãi dự kiến lớn nhất là 36,6 triệu đồng, khi mua 280 triệu trái phiếu, 120 triệu chứng chỉ quỹ và gửi tiết kiệm 100 triệu.
+~chk
+from scipy.optimize import linprog
+r=-linprog([-.05,-.07,-.1],A_eq=[[1,1,1]],b_eq=[500],A_ub=[[0,-.5,1]],b_ub=[0],bounds=[(100,None),(0,None),(0,120)]).fun
+
+@ Hai kho hàng, hai siêu thị | 2
+Một công ty có hai kho gạo: kho I chứa 30 tấn, kho II chứa 25 tấn. Công ty cần chuyển đủ 22 tấn cho siêu thị A và 28 tấn cho siêu thị B. Cước vận chuyển mỗi tấn gạo từ các kho đến các siêu thị (đơn vị: trăm nghìn đồng) được ghi trên sơ đồ.
+Hỏi tổng cước vận chuyển thấp nhất là bao nhiêu triệu đồng?
+~fig scale=1
+\node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (I) at (0,1.8) {Kho I: 30 t};
+\node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (J) at (0,0) {Kho II: 25 t};
+\node[draw,thick,fill=vang,minimum width=2.3cm,minimum height=0.8cm] (A) at (5.2,1.8) {Siêu thị A: 22 t};
+\node[draw,thick,fill=vang,minimum width=2.3cm,minimum height=0.8cm] (B) at (5.2,0) {Siêu thị B: 28 t};
+\draw[->,thick] (I)--(A) node[midway,above]{5};
+\draw[->,thick] (I.south east)--(B.north west) node[pos=0.25,above right=-1pt]{8};
+\draw[->,thick] (J.north east)--(A.south west) node[pos=0.25,below right=-1pt]{6};
+\draw[->,thick] (J)--(B) node[midway,below]{7};
+~ans 30,9 | triệu đồng
+~sol
+? Có bốn tuyến đường nhưng nhu cầu của hai siêu thị cố định, nên biết lượng gạo đi từ kho I là biết lượng gạo đi từ kho II.
+Gọi $x$, $y$ (tấn) lần lượt là lượng gạo chuyển từ kho I đến siêu thị A và siêu thị B. Khi đó kho II chuyển đến A là $22-x$, đến B là $28-y$.
+Các ràng buộc: $0\le x\le22$, $0\le y\le28$; kho I có 30 tấn nên $x+y\le30$; kho II có 25 tấn nên $(22-x)+(28-y)\le25\Leftrightarrow x+y\ge25$.
+Tổng cước là $F=5x+8y+6(22-x)+7(28-y)=328-x+y$ (trăm nghìn đồng).
+Muốn $F$ nhỏ nhất cần $x$ lớn và $y$ nhỏ. Vì $x\le22$ và $y\ge25-x\ge3$ nên $F\ge328-22+3=309$, dấu bằng xảy ra khi $x=22$, $y=3$ (thỏa mãn mọi ràng buộc).
+Vậy tổng cước thấp nhất là 309 trăm nghìn đồng, tức là 30,9 triệu đồng.
+~chk
+r=min(5*x+8*y+6*(22-x)+7*(28-y) for x in range(23) for y in range(29) if x+y<=30 and 50-x-y<=25)/10
+
+@ Nhà máy điện dùng hai loại than | 2
+Một nhà máy nhiệt điện nhỏ trộn hai loại than để đốt. Mỗi tấn than loại I giá 2 triệu đồng, tạo ra 20 đơn vị điện và thải 3 đơn vị khí độc. Mỗi tấn than loại II giá 2,1 triệu đồng, tạo ra 15 đơn vị điện và thải 1 đơn vị khí độc. Mỗi ngày nhà máy phải sản xuất ít nhất 300 đơn vị điện và không được thải quá 30 đơn vị khí độc.
+Hỏi chi phí mua than thấp nhất mỗi ngày là bao nhiêu triệu đồng?
+~sfig x=0.3cm,y=0.19cm
+\fill[nen] (0,20)--(6,12)--(0,30)--cycle;
+\truc{-1.5}{17}{-2}{33}
+\draw[thick,xanh] (-0.75,21)--(16,-1.333) node[pos=0.72,above right]{$4x+3y=60$};
+\draw[thick,cam] (-0.5,31.5)--(10.5,-1.5) node[pos=0.2,right]{$3x+y=30$};
+\diem{(6,12)}{right}{$M$}\node[left] at (0,20) {$20$};\node[left] at (0,30) {$30$};
+~ans 37,2 | triệu đồng
+~sol
+Gọi $x$, $y$ (tấn) lần lượt là lượng than loại I và loại II dùng trong một ngày. Ta có $20x+15y\ge300\Leftrightarrow4x+3y\ge60$ và $3x+y\le30$, $x\ge0$, $y\ge0$.
+Chi phí là $F=2x+2,1y$ (triệu đồng).
+? Than loại I cho nhiều điện hơn trên mỗi đồng chi phí, nhưng lại bị giới hạn bởi khí thải. Vì vậy phương án tốt nhất nằm ở chỗ hai ràng buộc gặp nhau chứ không phải dùng toàn than loại I.
+Miền nghiệm là tam giác có các đỉnh $(0;20)$, $(0;30)$ và $M(6;12)$.
+Giá trị của $F$ tại các đỉnh lần lượt là $42$; $63$; $12+25,2=37,2$.
+Vậy chi phí thấp nhất là 37,2 triệu đồng mỗi ngày, khi dùng 6 tấn loại I và 12 tấn loại II.
+~chk
+from scipy.optimize import linprog
+r=linprog([2,2.1],A_ub=[[-20,-15],[3,1]],b_ub=[-300,30],bounds=[(0,None),(0,None)]).fun
+
+@ Đếm phương án mua vé | 2
+Một nhóm bạn có 300 nghìn đồng để mua vé trò chơi trong công viên. Vé loại I giá 20 nghìn đồng, vé loại II giá 30 nghìn đồng. Nhóm muốn mua mỗi loại ít nhất 1 vé, tổng số vé không quá 12 và không nhất thiết phải dùng hết tiền.
+Hỏi nhóm có bao nhiêu phương án mua vé khác nhau?
+~sfig scale=0.5
+\fill[nen] (1,1)--(11,1)--(6,6)--(1,9.333)--cycle;
+\draw[gray!45,thin] (0,0) grid (13,11);
+\truc{-0.6}{14}{-0.6}{11.9}
+\draw[thick,xanh] (0,10)--(13.5,1) node[right]{$2x+3y=30$};
+\draw[thick,cam] (1.5,10.5)--(12.3,-0.3) node[pos=0.06,right=1pt]{$x+y=12$};
+\draw[thick,la] (1,0)--(1,10.8) (0,1)--(12.8,1);
+\foreach \y/\m in {1/11,2/10,3/9,4/8,5/7,6/6,7/4,8/3,9/1}{\foreach \x in {1,...,\m}{\node[circle,fill=xanh,inner sep=0.9pt] at (\x,\y) {};}}
+~ans 59 | phương án
+~sol
+Gọi $x$, $y$ lần lượt là số vé loại I và loại II. Ta có $20x+30y\le300\Leftrightarrow2x+3y\le30$, $x+y\le12$, $x\ge1$, $y\ge1$ và $x,y$ nguyên.
+? Mỗi phương án là một điểm có tọa độ nguyên trong miền nghiệm. Ta đếm theo từng hàng ngang, tức là cố định $y$ rồi đếm $x$.
+Với $y$ cố định, $x$ không vượt quá cả $12-y$ và $\dfrac{30-3y}{2}$. Với $y\le6$ thì $12-y$ nhỏ hơn hoặc bằng số còn lại, với $y\ge7$ thì ngược lại.
+Với $y=1;2;3;4;5;6$, số giá trị của $x$ lần lượt là $11;10;9;8;7;6$, tổng là 51.
+Với $y=7$: $x\le4,5$ có 4 giá trị. Với $y=8$: $x\le3$ có 3 giá trị. Với $y=9$: $x\le1,5$ có 1 giá trị. Với $y=10$: không có giá trị nào.
+Vậy có $51+4+3+1=59$ phương án.
+~chk
+r=sum(1 for x in range(1,20) for y in range(1,20) if 2*x+3*y<=30 and x+y<=12)
+
+@ Đỉnh của miền nghiệm không nguyên | 3
+Một cửa hàng nhập hai loại máy lọc nước. Mỗi máy loại lớn cần 5 m² mặt bằng trưng bày và 3 triệu đồng tiền đặt cọc, lãi 7 trăm nghìn đồng. Mỗi máy loại nhỏ cần 3 m² mặt bằng và 5 triệu đồng tiền đặt cọc (do là hàng nhập khẩu), lãi 9 trăm nghìn đồng. Cửa hàng có 38 m² mặt bằng và 40 triệu đồng để đặt cọc.
+Hỏi cửa hàng có thể lãi nhiều nhất bao nhiêu trăm nghìn đồng?
+~sfig scale=0.62
+\fill[nen] (0,0)--(7.6,0)--(4.375,5.375)--(0,8)--cycle;
+\draw[gray!45,thin] (0,0) grid (10,9);
+\truc{-0.6}{11}{-0.6}{9.8}
+\draw[thick,xanh] (2.2,9)--(7.9,-0.5) node[pos=0,above]{$5x+3y=38$};
+\draw[thick,cam] (-0.4,8.24)--(10,2) node[right]{$3x+5y=40$};
+\diem{(4.375,5.375)}{right}{$M$}\node[circle,fill=do,inner sep=1.5pt] at (3,6) {};\node[do,below left] at (3,6) {$(3;6)$};
+~ans 75 | trăm nghìn đồng
+~sol
+Gọi $x$, $y$ lần lượt là số máy loại lớn và loại nhỏ ($x,y\in\mathbb N$). Ta có $5x+3y\le38$, $3x+5y\le40$ và cần $F=7x+9y$ lớn nhất.
+Đỉnh $M$ là giao của hai đường biên có tọa độ $\left(\dfrac{35}{8};\dfrac{43}{8}\right)$, tại đó $F=79$. Tuy nhiên số máy phải nguyên nên không thể lấy phương án này.
+? Làm tròn xuống thành $(4;5)$ được $F=73$, nhưng chưa chắc đó là phương án tốt nhất. Ta xét lần lượt từng giá trị nguyên của một ẩn, với mỗi giá trị lấy ẩn kia lớn nhất có thể.
+Với $y=8$ thì $x=0$, $F=72$. Với $y=7$ thì $x\le1$, $F\le70$. Với $y=6$ thì $x\le3$, $F\le75$. Với $y=5$ thì $x\le4$, $F\le73$. Với $y=4$ thì $x\le5$, $F\le71$.
+Với $y\le3$ thì $x\le7$ và $5x+3y\le38$ nên $7x+9y\le\dfrac75(38-3y)+9y=53,2+4,8y\le67,6$.
+Vậy lãi nhiều nhất là 75 trăm nghìn đồng, khi nhập 3 máy loại lớn và 6 máy loại nhỏ.
+~chk
+r=max(7*x+9*y for x in range(20) for y in range(20) if 5*x+3*y<=38 and 3*x+5*y<=40)
+
+@ Giá trung bình của một mẻ cà phê | 3
+Một xưởng rang trộn $x$ kg cà phê Arabica giá 300 nghìn đồng/kg với $y$ kg cà phê Robusta giá 180 nghìn đồng/kg trong mỗi mẻ. Do máy rang và yêu cầu về hương vị, các khối lượng phải thỏa mãn $2x+y\le64$, $x\ge10$, $y\ge8$ và $x+y\ge20$.
+Hỏi giá trung bình lớn nhất của một kilôgam cà phê sau khi trộn là bao nhiêu nghìn đồng (làm tròn kết quả đến hàng đơn vị)?
+~sfig x=0.13cm,y=0.1cm
+\fill[nen] (10,10)--(12,8)--(28,8)--(10,44)--cycle;
+\truc{-3}{38}{-4}{56}
+\draw[thick,xanh] (6,52)--(33.5,-3) node[pos=0.12,right]{$2x+y=64$};
+\draw[thick,cam] (10,-2)--(10,52) node[above]{$x=10$};
+\draw[thick,la] (-1,8)--(37,8) node[right]{$y=8$};
+\draw[thick,do] (-1,21)--(23,-3) node[pos=0,left]{$x+y=20$};
+\draw[dashed,thick] (0,0)--(35,10);
+\diem{(28,8)}{above right}{$M$}
+~ans 273 | nghìn đồng
+~sol
+Giá trung bình của một kilôgam là
+$$ T=\dfrac{300x+180y}{x+y}=180+\dfrac{120x}{x+y}=180+\dfrac{120}{1+\dfrac yx}
+? Hàm mục tiêu không còn là biểu thức bậc nhất nên không thể chỉ tính $T$ tại các đỉnh theo thói quen. Tuy vậy $T$ chỉ phụ thuộc vào tỉ số $\dfrac yx$, là hệ số góc của đường thẳng nối gốc tọa độ với điểm $(x;y)$.
+$T$ lớn nhất khi $\dfrac yx$ nhỏ nhất. Ta có $y\ge8$ và $x\le\dfrac{64-y}{2}$, nên
+$$ \dfrac yx\ge\dfrac{2y}{64-y}\ge\dfrac{16}{56}=\dfrac27
+vì $\dfrac{2y}{64-y}$ tăng theo $y$. Dấu bằng xảy ra tại $M(28;8)$, điểm này thỏa mãn mọi ràng buộc.
+Khi đó $T=180+\dfrac{120}{1+\frac27}=180+\dfrac{840}{9}\approx273,3$. Làm tròn đến hàng đơn vị được 273 nghìn đồng.
+~chk
+r=max((300*x+180*y)/(x+y) for x in np.arange(10,33,0.25) for y in np.arange(8,60,0.25) if 2*x+y<=64 and x+y>=20)
+
+@ Trạm cứu hộ gần trung tâm nhất | 3
+Trên bản đồ hệ trục $Oxy$ (đơn vị trên mỗi trục là 1 km), trung tâm điều hành đặt tại gốc tọa độ $O$. Khu đất được phép xây trạm cứu hộ gồm các điểm $(x;y)$ thỏa mãn $2x+y\ge8$, $x+3y\ge9$, $x\ge0$ và $y\ge0$.
+Hỏi trạm cứu hộ có thể đặt cách trung tâm điều hành một khoảng nhỏ nhất bằng bao nhiêu kilômét (làm tròn kết quả đến hàng phần trăm)?
+~sfig scale=0.6
+\fill[nen] (0,8)--(3,2)--(9,0)--(10,0)--(10,9)--(0,9)--cycle;
+\truc{-0.8}{10.8}{-0.9}{9.8}
+\draw[thick,xanh] (-0.4,8.8)--(4.4,-0.8) node[pos=0.1,right]{$2x+y=8$};
+\draw[thick,cam] (-0.8,3.267)--(10.4,-0.467) node[pos=0.72,above right]{$x+3y=9$};
+\draw[dashed,thick] (0,0)--(3,2);
+\draw[do,thick] (-8:3.606) arc (-8:98:3.606);
+\diem{(3,2)}{above right}{$M$}
+~ans 3,61 | km
+~sol
+Gọi vị trí trạm là $N(x;y)$. Khoảng cách đến trung tâm là $ON=\sqrt{x^2+y^2}$.
+? Nhiều bạn lấy ngay khoảng cách từ $O$ đến một đường biên. Cách đó chỉ đúng nếu hình chiếu vuông góc của $O$ thuộc khu đất, nên phải kiểm tra.
+Hình chiếu của $O$ trên đường thẳng $2x+y=8$ là $(3,2;1,6)$, điểm này có $x+3y=8<9$ nên không thuộc khu đất. Hình chiếu của $O$ trên đường thẳng $x+3y=9$ là $(0,9;2,7)$, có $2x+y=4,5<8$ nên cũng không thuộc khu đất.
+Ta dự đoán điểm gần nhất là giao $M(3;2)$ của hai đường biên. Thật vậy, với mọi điểm $N(x;y)$ của khu đất, kết hợp hai điều kiện ta có
+$$ 3x+2y=\dfrac75(2x+y)+\dfrac15(x+3y)\ge\dfrac75\cdot8+\dfrac15\cdot9=13
+Mặt khác $(3x+2y)^2\le(3^2+2^2)(x^2+y^2)$, suy ra $x^2+y^2\ge\dfrac{13^2}{13}=13$. Dấu bằng xảy ra tại $M(3;2)$.
+Vậy khoảng cách nhỏ nhất là $\sqrt{13}\approx3,61$ km.
+~chk
+from scipy.optimize import minimize
+r=min(sqrt(minimize(lambda p:p[0]**2+p[1]**2,s,constraints=[dict(type='ineq',fun=lambda p:2*p[0]+p[1]-8),dict(type='ineq',fun=lambda p:p[0]+3*p[1]-9)],bounds=[(0,None),(0,None)]).fun) for s in ([5,5],[1,8],[8,1]))
+
+@ Khi giá bán thay đổi | 3
+Một cơ sở sản xuất mỗi ngày làm $x$ sản phẩm loại A và $y$ sản phẩm loại B với các ràng buộc $x+2y\le16$, $x+y\le10$, $2x+y\le18$, $x\ge0$, $y\ge0$. Mỗi sản phẩm loại B lãi 50 nghìn đồng, mỗi sản phẩm loại A lãi $m$ nghìn đồng, trong đó $m$ là số nguyên dương thay đổi theo thị trường. Hiện nay cơ sở làm 4 sản phẩm loại A và 6 sản phẩm loại B mỗi ngày.
+Hỏi có bao nhiêu giá trị của $m$ để phương án hiện nay vẫn cho lợi nhuận lớn nhất?
+~sfig scale=0.52
+\fill[nen] (0,0)--(0,8)--(4,6)--(8,2)--(9,0)--cycle;
+\truc{-0.8}{11.5}{-0.8}{10}
+\draw[thick,xanh] (-0.6,8.3)--(11,2.5) node[right]{$x+2y=16$};
+\draw[thick,cam] (0.5,9.5)--(10.4,-0.4) node[pos=0.02,right]{$x+y=10$};
+\draw[thick,la] (4.5,9)--(9.3,-0.6) node[pos=0.05,right]{$2x+y=18$};
+\diem{(0,8)}{left}{$A$}\diem{(4,6)}{below left}{$B$}\diem{(8,2)}{below left}{$C$}\diem{(9,0)}{below left}{$D$}
+~ans 26 | giá trị
+~sol
+Miền nghiệm là ngũ giác có các đỉnh $O(0;0)$, $A(0;8)$, $B(4;6)$, $C(8;2)$, $D(9;0)$. Lợi nhuận là $F=mx+50y$ (nghìn đồng).
+Phương án hiện nay ứng với đỉnh $B$, $F(B)=4m+300$. Đỉnh $B$ cho lợi nhuận lớn nhất khi $F(B)$ không nhỏ hơn giá trị tại các đỉnh còn lại.
+So với $A$: $4m+300\ge400\Leftrightarrow m\ge25$.
+So với $C$: $4m+300\ge8m+100\Leftrightarrow m\le50$.
+So với $D$: $4m+300\ge9m\Leftrightarrow m\le60$. So với $O$: luôn đúng vì $m>0$.
+Vậy $25\le m\le50$, có $50-25+1=26$ giá trị nguyên của $m$.
+~chk
+V=[(0,0),(0,8),(4,6),(8,2),(9,0)]
+r=sum(1 for m in range(1,500) if 4*m+300==max(m*x+50*y for x,y in V))
