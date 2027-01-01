@@ -123,6 +123,1326 @@
   129.2,
   153.2
  ],
+ "lt-bat-dang-thuc-01": [
+  195.3,
+  118.5
+ ],
+ "lt-bat-dang-thuc-05": [
+  153.3,
+  108.6
+ ],
+ "lt-bat-dang-thuc-06-g": [
+  159.5,
+  151.4
+ ],
+ "lt-bat-dang-thuc-09": [
+  134.6,
+  108.7
+ ],
+ "lt-bat-dang-thuc-10": [
+  221.4,
+  125
+ ],
+ "lt-bat-dang-thuc-13-g": [
+  217.5,
+  141.8
+ ],
+ "lt-bat-dang-thuc-dao-ham-03-g": [
+  222,
+  133.5
+ ],
+ "lt-bat-dang-thuc-dao-ham-04-g": [
+  180.2,
+  142.2
+ ],
+ "lt-bat-dang-thuc-dao-ham-05-g": [
+  188.5,
+  134.1
+ ],
+ "lt-bat-dang-thuc-dao-ham-06-g": [
+  209.1,
+  132.9
+ ],
+ "lt-bat-dang-thuc-dao-ham-07": [
+  229.5,
+  89.4
+ ],
+ "lt-bat-dang-thuc-dao-ham-13-g": [
+  129.7,
+  71.2
+ ],
+ "lt-cap-so-01": [
+  160.2,
+  86.6
+ ],
+ "lt-cap-so-02": [
+  205.5,
+  95.5
+ ],
+ "lt-cap-so-03": [
+  106.8,
+  119
+ ],
+ "lt-cap-so-05": [
+  215.3,
+  70.3
+ ],
+ "lt-cap-so-08": [
+  158.1,
+  99.8
+ ],
+ "lt-cap-so-10": [
+  135.3,
+  73.7
+ ],
+ "lt-cap-so-15": [
+  208.7,
+  111
+ ],
+ "lt-cuc-tri-oxyz-02-g": [
+  168.1,
+  164.4
+ ],
+ "lt-cuc-tri-oxyz-04-g": [
+  242.9,
+  106.8
+ ],
+ "lt-cuc-tri-oxyz-05": [
+  147.1,
+  198.9
+ ],
+ "lt-cuc-tri-oxyz-08": [
+  279.3,
+  214.5
+ ],
+ "lt-cuc-tri-oxyz-10-g": [
+  172.2,
+  120.5
+ ],
+ "lt-cuc-tri-oxyz-11-g": [
+  160.7,
+  160.7
+ ],
+ "lt-cuc-tri-oxyz-14-g": [
+  173.4,
+  204.2
+ ],
+ "lt-cuc-tri-tham-so-03": [
+  207.7,
+  163.6
+ ],
+ "lt-cuc-tri-tham-so-06": [
+  216.8,
+  72.1
+ ],
+ "lt-cuc-tri-tham-so-09-g": [
+  193,
+  156
+ ],
+ "lt-cuc-tri-tham-so-12": [
+  163.8,
+  134.2
+ ],
+ "lt-cuc-tri-tham-so-13-g": [
+  223.8,
+  183.8
+ ],
+ "lt-cuc-tri-tham-so-14": [
+  227,
+  194.5
+ ],
+ "lt-cuc-tri-tham-so-15-g": [
+  182.9,
+  183.3
+ ],
+ "lt-day-truy-hoi-02": [
+  247.3,
+  78.8
+ ],
+ "lt-day-truy-hoi-03": [
+  197.9,
+  90.3
+ ],
+ "lt-day-truy-hoi-05": [
+  175.2,
+  141.5
+ ],
+ "lt-day-truy-hoi-06": [
+  163.5,
+  45.5
+ ],
+ "lt-day-truy-hoi-15": [
+  106.8,
+  111.4
+ ],
+ "lt-dem-cau-hinh-01": [
+  166.8,
+  59.9
+ ],
+ "lt-dem-cau-hinh-02": [
+  112.5,
+  104.4
+ ],
+ "lt-dem-cau-hinh-03": [
+  156.6,
+  129
+ ],
+ "lt-dem-cau-hinh-05": [
+  180.1,
+  54.9
+ ],
+ "lt-dem-cau-hinh-06": [
+  102.6,
+  70
+ ],
+ "lt-dem-cau-hinh-07": [
+  233.4,
+  92
+ ],
+ "lt-dem-cau-hinh-08": [
+  105.6,
+  94.3
+ ],
+ "lt-dem-cau-hinh-09": [
+  141.2,
+  138.8
+ ],
+ "lt-dem-cau-hinh-10": [
+  87.1,
+  86.3
+ ],
+ "lt-dem-cau-hinh-11": [
+  157.9,
+  73.2
+ ],
+ "lt-dem-cau-hinh-12": [
+  131.5,
+  108.2
+ ],
+ "lt-dem-cau-hinh-13": [
+  96.5,
+  96.6
+ ],
+ "lt-dem-cau-hinh-14": [
+  135.1,
+  119.4
+ ],
+ "lt-dem-cau-hinh-15": [
+  85.6,
+  85.6
+ ],
+ "lt-dirichlet-05-g": [
+  206.4,
+  53.9
+ ],
+ "lt-dirichlet-07": [
+  118.8,
+  118.8
+ ],
+ "lt-dirichlet-08-g": [
+  145.3,
+  114.1
+ ],
+ "lt-dirichlet-08": [
+  228.4,
+  113.9
+ ],
+ "lt-dirichlet-09-g": [
+  118.6,
+  118.6
+ ],
+ "lt-dirichlet-09": [
+  201.1,
+  118.2
+ ],
+ "lt-dirichlet-11": [
+  144.9,
+  85.3
+ ],
+ "lt-dirichlet-13": [
+  217.9,
+  44.2
+ ],
+ "lt-dirichlet-14-g": [
+  167.5,
+  73
+ ],
+ "lt-gioi-han-day-06": [
+  154,
+  89.3
+ ],
+ "lt-gioi-han-day-07": [
+  106.8,
+  105.4
+ ],
+ "lt-gioi-han-day-09-g": [
+  238.6,
+  192.6
+ ],
+ "lt-gioi-han-day-10": [
+  203.8,
+  74.1
+ ],
+ "lt-gioi-han-day-11": [
+  159.6,
+  100
+ ],
+ "lt-gioi-han-day-15": [
+  201.5,
+  119.4
+ ],
+ "lt-gioi-han-lien-tuc-01-g": [
+  206.4,
+  135.6
+ ],
+ "lt-gioi-han-lien-tuc-02": [
+  219.8,
+  150.6
+ ],
+ "lt-gioi-han-lien-tuc-08": [
+  151.7,
+  118.7
+ ],
+ "lt-gioi-han-lien-tuc-11-g": [
+  214.2,
+  159.1
+ ],
+ "lt-gioi-han-lien-tuc-12": [
+  239.4,
+  108.5
+ ],
+ "lt-ham-dac-trung-03": [
+  180.5,
+  161.1
+ ],
+ "lt-ham-dac-trung-06-g": [
+  246.1,
+  191.6
+ ],
+ "lt-ham-dac-trung-07-g": [
+  228.7,
+  130.7
+ ],
+ "lt-ham-dac-trung-10-g": [
+  173.4,
+  129.8
+ ],
+ "lt-ham-dac-trung-12-g": [
+  165.5,
+  133.7
+ ],
+ "lt-ham-dac-trung-14-g": [
+  232.1,
+  173.6
+ ],
+ "lt-ham-hop-01": [
+  182.1,
+  99.1
+ ],
+ "lt-ham-hop-02": [
+  177.1,
+  224.6
+ ],
+ "lt-ham-hop-03": [
+  222.3,
+  105.9
+ ],
+ "lt-ham-hop-04": [
+  187.8,
+  137.9
+ ],
+ "lt-ham-hop-05-g": [
+  237.9,
+  40.5
+ ],
+ "lt-ham-hop-06-g": [
+  247.8,
+  38.4
+ ],
+ "lt-ham-hop-10": [
+  187.8,
+  137.9
+ ],
+ "lt-ham-hop-12-g": [
+  228.6,
+  116.6
+ ],
+ "lt-ham-hop-14-g": [
+  207.9,
+  155.3
+ ],
+ "lt-he-phuong-trinh-01": [
+  111.3,
+  86.5
+ ],
+ "lt-he-phuong-trinh-03": [
+  134.6,
+  118.9
+ ],
+ "lt-he-phuong-trinh-06": [
+  230.6,
+  64.7
+ ],
+ "lt-he-phuong-trinh-08-g": [
+  202.9,
+  150.6
+ ],
+ "lt-he-phuong-trinh-11-g": [
+  182.3,
+  182.5
+ ],
+ "lt-he-phuong-trinh-12": [
+  130.9,
+  62.3
+ ],
+ "lt-he-thuc-luong-01": [
+  161.3,
+  161.3
+ ],
+ "lt-he-thuc-luong-02": [
+  185.1,
+  108.4
+ ],
+ "lt-he-thuc-luong-03": [
+  191.1,
+  143.9
+ ],
+ "lt-he-thuc-luong-05": [
+  154.2,
+  136.9
+ ],
+ "lt-he-thuc-luong-06-g": [
+  155.6,
+  146.3
+ ],
+ "lt-he-thuc-luong-07": [
+  208.9,
+  159.3
+ ],
+ "lt-he-thuc-luong-08": [
+  187.5,
+  163.1
+ ],
+ "lt-he-thuc-luong-09": [
+  196,
+  84.8
+ ],
+ "lt-he-thuc-luong-10": [
+  140.9,
+  181.9
+ ],
+ "lt-he-thuc-luong-11": [
+  143.4,
+  126.6
+ ],
+ "lt-he-thuc-luong-12-g": [
+  166.7,
+  166.4
+ ],
+ "lt-he-thuc-luong-12": [
+  196.5,
+  149.3
+ ],
+ "lt-he-thuc-luong-15-g": [
+  171.7,
+  186
+ ],
+ "lt-he-thuc-luong-15": [
+  188.7,
+  137.7
+ ],
+ "lt-hinh-phang-01": [
+  118.2,
+  166.3
+ ],
+ "lt-hinh-phang-02-g": [
+  231.2,
+  254.7
+ ],
+ "lt-hinh-phang-02": [
+  193.3,
+  65.3
+ ],
+ "lt-hinh-phang-03": [
+  145.6,
+  137.6
+ ],
+ "lt-hinh-phang-04": [
+  127.6,
+  117.5
+ ],
+ "lt-hinh-phang-05": [
+  129.6,
+  140.2
+ ],
+ "lt-hinh-phang-06": [
+  146,
+  136.6
+ ],
+ "lt-hinh-phang-07": [
+  138.1,
+  117.8
+ ],
+ "lt-hinh-phang-08": [
+  210.3,
+  132.3
+ ],
+ "lt-hinh-phang-09": [
+  121.7,
+  169.4
+ ],
+ "lt-hinh-phang-10": [
+  166.1,
+  130
+ ],
+ "lt-hinh-phang-11": [
+  171.5,
+  123.8
+ ],
+ "lt-hinh-phang-12": [
+  194.1,
+  111.3
+ ],
+ "lt-hinh-phang-13-g": [
+  165.3,
+  182.2
+ ],
+ "lt-hinh-phang-14-g": [
+  150,
+  120
+ ],
+ "lt-hinh-phang-14": [
+  110.8,
+  145.6
+ ],
+ "lt-hinh-phang-15-g": [
+  117.3,
+  132.2
+ ],
+ "lt-hinh-phang-15": [
+  129.2,
+  126.2
+ ],
+ "lt-khoang-cach-goc-01": [
+  184.1,
+  128.1
+ ],
+ "lt-khoang-cach-goc-02": [
+  193.4,
+  119.2
+ ],
+ "lt-khoang-cach-goc-04": [
+  134.9,
+  145.6
+ ],
+ "lt-khoang-cach-goc-05": [
+  215.1,
+  131.5
+ ],
+ "lt-khoang-cach-goc-06-g": [
+  153.7,
+  170.7
+ ],
+ "lt-khoang-cach-goc-07": [
+  196.8,
+  174.4
+ ],
+ "lt-khoang-cach-goc-08-g": [
+  181.8,
+  162.6
+ ],
+ "lt-khoang-cach-goc-09": [
+  190.7,
+  179.9
+ ],
+ "lt-khoang-cach-goc-10-g": [
+  135.6,
+  175.9
+ ],
+ "lt-khoang-cach-goc-11-g": [
+  181.8,
+  162.6
+ ],
+ "lt-khoang-cach-goc-12-g": [
+  158.5,
+  147.9
+ ],
+ "lt-khoang-cach-goc-13-g": [
+  159.1,
+  162.6
+ ],
+ "lt-khoang-cach-goc-14": [
+  216.1,
+  154.1
+ ],
+ "lt-khoang-cach-goc-15": [
+  213.1,
+  128.6
+ ],
+ "lt-luong-giac-tham-so-01-g": [
+  296.9,
+  107.7
+ ],
+ "lt-luong-giac-tham-so-05-g": [
+  187.8,
+  173.6
+ ],
+ "lt-luong-giac-tham-so-08": [
+  185.3,
+  129.4
+ ],
+ "lt-luong-giac-tham-so-09": [
+  265.7,
+  114
+ ],
+ "lt-luong-giac-tham-so-12-g": [
+  137.4,
+  125.3
+ ],
+ "lt-mo-hinh-luong-giac-04": [
+  242.9,
+  106.3
+ ],
+ "lt-mo-hinh-luong-giac-05-g": [
+  383.4,
+  126
+ ],
+ "lt-mo-hinh-luong-giac-06": [
+  308.8,
+  137.2
+ ],
+ "lt-mo-hinh-luong-giac-07": [
+  142.4,
+  132.9
+ ],
+ "lt-mo-hinh-luong-giac-09-g": [
+  205.6,
+  131.9
+ ],
+ "lt-mo-hinh-luong-giac-10": [
+  259.5,
+  135.2
+ ],
+ "lt-mo-hinh-luong-giac-12": [
+  250.5,
+  147.8
+ ],
+ "lt-mo-hinh-luong-giac-13-g": [
+  229.6,
+  108.1
+ ],
+ "lt-mo-hinh-luong-giac-15": [
+  163.8,
+  150.7
+ ],
+ "lt-mu-logarit-tham-so-05": [
+  247.3,
+  176.6
+ ],
+ "lt-mu-logarit-tham-so-09-g": [
+  194.9,
+  171.5
+ ],
+ "lt-mu-logarit-tham-so-11": [
+  169.4,
+  145
+ ],
+ "lt-mu-logarit-tham-so-14-g": [
+  270.9,
+  39.7
+ ],
+ "lt-mu-logarit-tham-so-15-g": [
+  230.9,
+  148.6
+ ],
+ "lt-nhi-thuc-02": [
+  127.8,
+  126.9
+ ],
+ "lt-nhi-thuc-03": [
+  89.4,
+  83.8
+ ],
+ "lt-nhi-thuc-07": [
+  200,
+  72.4
+ ],
+ "lt-nhi-thuc-12": [
+  221.6,
+  48.5
+ ],
+ "lt-nhi-thuc-15": [
+  120.7,
+  105.3
+ ],
+ "lt-oxy-01": [
+  190.1,
+  176.1
+ ],
+ "lt-oxy-03": [
+  202.6,
+  161.3
+ ],
+ "lt-oxy-05": [
+  247.5,
+  149.7
+ ],
+ "lt-oxy-06": [
+  290.5,
+  124.4
+ ],
+ "lt-oxy-07": [
+  199.3,
+  118.4
+ ],
+ "lt-oxy-08-g": [
+  191,
+  191.2
+ ],
+ "lt-oxy-09-g": [
+  210,
+  146.4
+ ],
+ "lt-oxy-10": [
+  125.4,
+  199.5
+ ],
+ "lt-oxy-13-g": [
+  225.3,
+  172.4
+ ],
+ "lt-oxy-14-g": [
+  134.9,
+  149.6
+ ],
+ "lt-oxy-15": [
+  217.5,
+  142.1
+ ],
+ "lt-oxyz-03": [
+  220.2,
+  235.7
+ ],
+ "lt-oxyz-05": [
+  238.2,
+  161.2
+ ],
+ "lt-oxyz-06-g": [
+  226.2,
+  160.7
+ ],
+ "lt-oxyz-07-g": [
+  172.8,
+  116.6
+ ],
+ "lt-oxyz-09": [
+  191.1,
+  166.2
+ ],
+ "lt-oxyz-11-g": [
+  259.9,
+  208.9
+ ],
+ "lt-oxyz-15-g": [
+  188.7,
+  142.5
+ ],
+ "lt-parabol-tham-so-04": [
+  166,
+  160.7
+ ],
+ "lt-parabol-tham-so-06-g": [
+  166.9,
+  127.2
+ ],
+ "lt-parabol-tham-so-07-g": [
+  251.6,
+  154.5
+ ],
+ "lt-parabol-tham-so-08": [
+  198.6,
+  147.8
+ ],
+ "lt-parabol-tham-so-13-g": [
+  245.4,
+  42
+ ],
+ "lt-parabol-tham-so-14": [
+  218.7,
+  196.3
+ ],
+ "lt-parabol-thuc-te-01": [
+  226.6,
+  197.2
+ ],
+ "lt-parabol-thuc-te-02": [
+  177.9,
+  145.2
+ ],
+ "lt-parabol-thuc-te-03": [
+  173.8,
+  153.2
+ ],
+ "lt-parabol-thuc-te-04": [
+  193,
+  112.5
+ ],
+ "lt-parabol-thuc-te-05": [
+  175.9,
+  163.7
+ ],
+ "lt-parabol-thuc-te-06-g": [
+  279.8,
+  158
+ ],
+ "lt-parabol-thuc-te-07-g": [
+  250,
+  88.4
+ ],
+ "lt-parabol-thuc-te-08": [
+  240.1,
+  144.8
+ ],
+ "lt-parabol-thuc-te-09": [
+  303.2,
+  107.4
+ ],
+ "lt-parabol-thuc-te-10": [
+  208.4,
+  143
+ ],
+ "lt-parabol-thuc-te-12": [
+  210.9,
+  176.6
+ ],
+ "lt-parabol-thuc-te-13": [
+  214.2,
+  228
+ ],
+ "lt-parabol-thuc-te-14": [
+  207.7,
+  135
+ ],
+ "lt-parabol-thuc-te-15": [
+  250.8,
+  144.3
+ ],
+ "lt-phuong-trinh-ham-05-g": [
+  131.3,
+  122
+ ],
+ "lt-phuong-trinh-ham-09": [
+  230.1,
+  73.5
+ ],
+ "lt-phuong-trinh-ham-14-g": [
+  260.6,
+  46.9
+ ],
+ "lt-phuong-trinh-vo-ti-01": [
+  213.3,
+  253.7
+ ],
+ "lt-phuong-trinh-vo-ti-02": [
+  256,
+  142.4
+ ],
+ "lt-phuong-trinh-vo-ti-09-g": [
+  165.1,
+  55.6
+ ],
+ "lt-phuong-trinh-vo-ti-12": [
+  228.9,
+  116.1
+ ],
+ "lt-phuong-trinh-vo-ti-14": [
+  303.5,
+  104.6
+ ],
+ "lt-quy-hoach-01-g": [
+  244.1,
+  203.9
+ ],
+ "lt-quy-hoach-03-g": [
+  208.6,
+  194
+ ],
+ "lt-quy-hoach-05": [
+  196.3,
+  160.2
+ ],
+ "lt-quy-hoach-06-g": [
+  235.4,
+  212.9
+ ],
+ "lt-quy-hoach-08-g": [
+  211.6,
+  163.4
+ ],
+ "lt-quy-hoach-09": [
+  214.4,
+  80.6
+ ],
+ "lt-quy-hoach-10-g": [
+  175.3,
+  200.8
+ ],
+ "lt-quy-hoach-11-g": [
+  268.5,
+  191.7
+ ],
+ "lt-quy-hoach-12-g": [
+  252.9,
+  195.3
+ ],
+ "lt-quy-hoach-13-g": [
+  222.7,
+  181.8
+ ],
+ "lt-quy-hoach-14-g": [
+  207.7,
+  192.3
+ ],
+ "lt-quy-hoach-15-g": [
+  234.7,
+  170.5
+ ],
+ "lt-so-hoc-01": [
+  216.2,
+  75.8
+ ],
+ "lt-so-hoc-02": [
+  232.2,
+  139.8
+ ],
+ "lt-so-hoc-07-g": [
+  139,
+  154.3
+ ],
+ "lt-so-hoc-09-g": [
+  127.2,
+  126.2
+ ],
+ "lt-so-hoc-11": [
+  138.9,
+  42.2
+ ],
+ "lt-so-hoc-15": [
+  249.2,
+  144
+ ],
+ "lt-the-tich-02": [
+  193.7,
+  138.6
+ ],
+ "lt-the-tich-03": [
+  117.3,
+  121.5
+ ],
+ "lt-the-tich-04": [
+  152.3,
+  153
+ ],
+ "lt-the-tich-05": [
+  162.8,
+  114.8
+ ],
+ "lt-the-tich-06": [
+  160.7,
+  121.3
+ ],
+ "lt-the-tich-09": [
+  166.4,
+  150.2
+ ],
+ "lt-the-tich-10": [
+  102.6,
+  136.6
+ ],
+ "lt-the-tich-11": [
+  192.6,
+  168
+ ],
+ "lt-the-tich-12": [
+  196.8,
+  174.4
+ ],
+ "lt-the-tich-14": [
+  212.8,
+  105.7
+ ],
+ "lt-the-tich-15": [
+  143,
+  147.9
+ ],
+ "lt-thiet-dien-01": [
+  172.7,
+  164
+ ],
+ "lt-thiet-dien-02": [
+  184.1,
+  160.6
+ ],
+ "lt-thiet-dien-03": [
+  163.4,
+  123.2
+ ],
+ "lt-thiet-dien-04": [
+  151.5,
+  143.6
+ ],
+ "lt-thiet-dien-05-g": [
+  196.8,
+  174.4
+ ],
+ "lt-thiet-dien-05": [
+  196.8,
+  174.4
+ ],
+ "lt-thiet-dien-06-g": [
+  192.6,
+  162.6
+ ],
+ "lt-thiet-dien-07-g": [
+  192.6,
+  168
+ ],
+ "lt-thiet-dien-08": [
+  141.2,
+  163.7
+ ],
+ "lt-thiet-dien-09": [
+  203.9,
+  156.6
+ ],
+ "lt-thiet-dien-10": [
+  158.5,
+  150.4
+ ],
+ "lt-thiet-dien-11-g": [
+  303.3,
+  146.8
+ ],
+ "lt-thiet-dien-11": [
+  223.4,
+  158.9
+ ],
+ "lt-thiet-dien-12": [
+  165.6,
+  162.6
+ ],
+ "lt-thiet-dien-14": [
+  192.6,
+  170.7
+ ],
+ "lt-thiet-dien-15-g": [
+  239.9,
+  147
+ ],
+ "lt-thiet-dien-15": [
+  110.6,
+  178.8
+ ],
+ "lt-tich-phan-02": [
+  131.6,
+  133.1
+ ],
+ "lt-tich-phan-04": [
+  156.7,
+  150.6
+ ],
+ "lt-tich-phan-05": [
+  136.6,
+  125.3
+ ],
+ "lt-tich-phan-06": [
+  184.3,
+  173.6
+ ],
+ "lt-tich-phan-07": [
+  212,
+  81.5
+ ],
+ "lt-tich-phan-08": [
+  169.7,
+  134.4
+ ],
+ "lt-tich-phan-09": [
+  217,
+  122.3
+ ],
+ "lt-tich-phan-11": [
+  168.3,
+  143.5
+ ],
+ "lt-tich-phan-13": [
+  161.9,
+  125.8
+ ],
+ "lt-tich-phan-15-g": [
+  271.1,
+  129.7
+ ],
+ "lt-to-hop-01": [
+  227.9,
+  35.6
+ ],
+ "lt-to-hop-02": [
+  142.9,
+  71.7
+ ],
+ "lt-to-hop-04": [
+  162.7,
+  126.3
+ ],
+ "lt-to-hop-06": [
+  129.9,
+  42
+ ],
+ "lt-to-hop-07-g": [
+  156.9,
+  32
+ ],
+ "lt-to-hop-08": [
+  31.3,
+  142.3
+ ],
+ "lt-to-hop-10": [
+  102.3,
+  102.1
+ ],
+ "lt-to-hop-12": [
+  190.9,
+  95.5
+ ],
+ "lt-to-hop-13-g": [
+  178.6,
+  124.2
+ ],
+ "lt-to-hop-14": [
+  105.9,
+  106.3
+ ],
+ "lt-toa-do-hoa-01": [
+  212.1,
+  158.3
+ ],
+ "lt-toa-do-hoa-02": [
+  195.1,
+  154.2
+ ],
+ "lt-toa-do-hoa-03": [
+  190.1,
+  190.6
+ ],
+ "lt-toa-do-hoa-04": [
+  148.6,
+  138.6
+ ],
+ "lt-toa-do-hoa-05": [
+  192.6,
+  154
+ ],
+ "lt-toa-do-hoa-06": [
+  180.3,
+  158.9
+ ],
+ "lt-toa-do-hoa-07": [
+  184.1,
+  181
+ ],
+ "lt-toa-do-hoa-08": [
+  281.7,
+  100.3
+ ],
+ "lt-toa-do-hoa-09": [
+  209.7,
+  158.6
+ ],
+ "lt-toa-do-hoa-10": [
+  204.7,
+  188.4
+ ],
+ "lt-toa-do-hoa-11": [
+  190.1,
+  190.6
+ ],
+ "lt-toa-do-hoa-13": [
+  180.9,
+  165.8
+ ],
+ "lt-toa-do-hoa-14-g": [
+  190.1,
+  190.6
+ ],
+ "lt-toa-do-hoa-14": [
+  190.1,
+  190.6
+ ],
+ "lt-toa-do-hoa-15": [
+  189.4,
+  173.9
+ ],
+ "lt-toi-uu-01": [
+  152.3,
+  164.4
+ ],
+ "lt-toi-uu-04": [
+  154.9,
+  100.5
+ ],
+ "lt-toi-uu-05": [
+  181.7,
+  87
+ ],
+ "lt-toi-uu-06": [
+  89.8,
+  89.8
+ ],
+ "lt-toi-uu-07": [
+  98.3,
+  98.3
+ ],
+ "lt-toi-uu-08": [
+  169.8,
+  106.1
+ ],
+ "lt-toi-uu-11": [
+  240.6,
+  72.4
+ ],
+ "lt-toi-uu-12": [
+  111.8,
+  112.2
+ ],
+ "lt-toi-uu-13": [
+  201.9,
+  122.1
+ ],
+ "lt-toi-uu-14": [
+  170.8,
+  66.6
+ ],
+ "lt-toi-uu-15": [
+  134.6,
+  173.7
+ ],
+ "lt-vecto-01": [
+  141.9,
+  105.7
+ ],
+ "lt-vecto-02": [
+  148,
+  111.8
+ ],
+ "lt-vecto-03": [
+  199.9,
+  140.6
+ ],
+ "lt-vecto-04": [
+  197.5,
+  109.6
+ ],
+ "lt-vecto-05": [
+  171.6,
+  133
+ ],
+ "lt-vecto-06": [
+  179.2,
+  134.3
+ ],
+ "lt-vecto-07": [
+  174.7,
+  130.1
+ ],
+ "lt-vecto-08-g": [
+  159.6,
+  136.8
+ ],
+ "lt-vecto-10": [
+  90,
+  182
+ ],
+ "lt-vecto-11": [
+  151.5,
+  133
+ ],
+ "lt-vecto-12": [
+  136,
+  131.6
+ ],
+ "lt-vecto-13-g": [
+  110.8,
+  110.4
+ ],
+ "lt-vecto-15": [
+  177.8,
+  113.2
+ ],
+ "lt-xac-suat-01-g": [
+  169.9,
+  134.2
+ ],
+ "lt-xac-suat-02": [
+  287.8,
+  76.7
+ ],
+ "lt-xac-suat-03-g": [
+  169.9,
+  143.4
+ ],
+ "lt-xac-suat-05-g": [
+  169.9,
+  134.2
+ ],
+ "lt-xac-suat-06": [
+  209.8,
+  122.2
+ ],
+ "lt-xac-suat-08": [
+  203.7,
+  108.8
+ ],
+ "lt-xac-suat-09-g": [
+  169.9,
+  118.4
+ ],
+ "lt-xac-suat-11": [
+  247.8,
+  70.6
+ ],
+ "lt-xac-suat-14": [
+  331.7,
+  69.5
+ ],
+ "lt-xac-suat-15-g": [
+  169.9,
+  118.4
+ ],
+ "lt-xac-suat-doc-lap-02": [
+  203.8,
+  63.5
+ ],
+ "lt-xac-suat-doc-lap-04-g": [
+  158,
+  156.8
+ ],
+ "lt-xac-suat-doc-lap-08": [
+  129,
+  105.3
+ ],
+ "lt-xac-suat-doc-lap-10": [
+  186.2,
+  70.4
+ ],
+ "lt-xac-suat-doc-lap-12-g": [
+  246.6,
+  43.8
+ ],
+ "lt-xac-suat-doc-lap-14": [
+  104.9,
+  95.4
+ ],
  "nc-bat-giac": [
   152.5,
   153.7

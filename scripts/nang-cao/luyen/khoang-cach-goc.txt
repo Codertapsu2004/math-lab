@@ -1,0 +1,245 @@
+intro: Góc và khoảng cách trong không gian luôn được đưa về một tam giác vuông trong mặt phẳng. Việc khó nhất là tìm đúng hình chiếu, vì vậy hãy tìm đường vuông góc trước khi tính.
+
+@ Độ dốc của kim tự tháp | 1
+Một kim tự tháp có dạng hình chóp tứ giác đều với cạnh đáy dài 230 m và chiều cao 147 m.
+Hỏi mỗi mặt bên của kim tự tháp tạo với mặt đáy một góc bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?
+~fig scale=0.9
+\coordinate (A) at (0,0);\coordinate (B) at (-1.4,-1.3);\coordinate (C) at (3.2,-1.3);\coordinate (D) at (4.6,0);\coordinate (O) at (1.6,-0.65);\coordinate (S) at (1.6,2.6);\coordinate (M) at (3.9,-0.65);
+\draw[thick,fill=vang!60] (S)--(C)--(D)--cycle;\draw[thick] (S)--(B)--(C)--(S);\draw[dashed] (S)--(A)--(B) (A)--(D) (S)--(O)--(M);\draw[cam,thick] (S)--(M);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(O)}{below}{$O$}\diem{(M)}{below right}{$M$}\node[below] at (0.9,-1.3) {230 m};
+~ans 52 | độ
+~sol
+Gọi $S$ là đỉnh, $O$ là tâm đáy, $M$ là trung điểm cạnh $CD$. Ta có $SO\perp(ABCD)$, $OM\perp CD$ và $SM\perp CD$.
+Góc giữa mặt bên $(SCD)$ và mặt đáy là góc giữa hai đường thẳng cùng vuông góc với giao tuyến $CD$ tại $M$, tức là $\widehat{SMO}$.
+$$ \tan\widehat{SMO}=\dfrac{SO}{OM}=\dfrac{147}{115}\Rightarrow\widehat{SMO}\approx52^\circ
+~chk
+r=degrees(atan(147/115))
+
+@ Góc giữa hai mái nhà | 1
+Mặt trước của một ngôi nhà có phần mái là tam giác $ABC$ cân tại $A$ với $AB=AC=5$ m, $BC=6$ m. Hai mái nhà là hai hình chữ nhật có chung cạnh là nóc nhà, nóc nhà vuông góc với mặt phẳng $(ABC)$.
+Tính số đo góc nhị diện tạo bởi hai mái nhà theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
+~fig scale=0.62
+\coordinate (B) at (0,0);\coordinate (C) at (6,0);\coordinate (A) at (3,4);\coordinate (v) at (4,1.6);
+\filldraw[fill=vang,thick] (A)--(C)--($(C)+(v)$)--($(A)+(v)$)--cycle;\filldraw[fill=nen,thick] (A)--(B)--(C)--cycle;\draw[dashed,gray] (B)--($(B)+(v)$)--($(A)+(v)$) ($(B)+(v)$)--($(C)+(v)$);
+\draw[cam,very thick] (A)--($(A)+(v)$);\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below right}{$C$}\node[left] at (1.4,2) {5 m};\node[below] at (3,0) {6 m};\node[above left] at (5.4,5) {nóc nhà};
+~ans 73,7 | độ
+~sol
+Nóc nhà là cạnh của góc nhị diện và vuông góc với mặt phẳng $(ABC)$ tại $A$, nên $AB$ và $AC$ cùng vuông góc với nóc nhà. Vậy góc phẳng của góc nhị diện là $\widehat{BAC}$.
+Theo định lí côsin trong tam giác $ABC$:
+$$ \cos\widehat{BAC}=\dfrac{5^2+5^2-6^2}{2\cdot5\cdot5}=\dfrac{7}{25}
+Suy ra $\widehat{BAC}\approx73,7^\circ$.
+~chk
+r=degrees(acos(14/50))
+
+@ Đường chéo của chiếc hộp | 1
+Một chiếc hộp có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=3$ dm, $AD=4$ dm và $AA'=5$ dm. Người ta đặt một thanh kim loại thẳng nối hai đỉnh $A$ và $C'$.
+Hỏi thanh kim loại tạo với mặt đáy $(ABCD)$ một góc bao nhiêu độ?
+~ans 45 | độ
+~sol
+Vì $CC'\perp(ABCD)$ nên hình chiếu vuông góc của $AC'$ trên mặt phẳng $(ABCD)$ là $AC$. Góc cần tìm là $\widehat{C'AC}$.
+Ta có $AC=\sqrt{3^2+4^2}=5$ và $CC'=AA'=5$. Tam giác $ACC'$ vuông cân tại $C$.
+Vậy thanh kim loại tạo với mặt đáy góc $45^\circ$.
+~chk
+r=degrees(atan(5/hypot(3,4)))
+
+@ Giá ba chân của máy ảnh | 1
+Một giá ba chân có ba chân dài bằng nhau và bằng 1,5 m, chụm lại tại đỉnh $S$. Khi đặt trên sàn phẳng, ba đầu chân giá tạo thành một tam giác đều cạnh 1,2 m.
+Hỏi đỉnh $S$ của giá cách mặt sàn bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
+~fig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (1.6,-1.1);\coordinate (C) at (3.9,0);\coordinate (S) at (1.83,3.3);\coordinate (G) at (1.83,-0.37);\coordinate (I) at ($(B)!0.5!(C)$);
+\fill[nen!60] (A)--(B)--(C)--cycle;\draw[line width=1.8pt] (S)--(A) (S)--(B) (S)--(C);\draw[gray] (A)--(B)--(C);\draw[dashed,gray] (A)--(C) (A)--(I);\draw[dashed,cam,thick] (S)--(G);\filldraw[fill=xam,thick] (1.5,3.3) rectangle (2.16,3.7);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\node[left] at (1.45,3.25) {$S$};\diem{(G)}{below right}{$G$}
+~ans 1,33 | m
+~sol
+Gọi $A$, $B$, $C$ là ba đầu chân giá. Vì $SA=SB=SC$ và tam giác $ABC$ đều nên $S.ABC$ là hình chóp tam giác đều, hình chiếu của $S$ trên mặt sàn là trọng tâm $G$ của tam giác $ABC$.
+Ta có $AG=\dfrac23\cdot\dfrac{1,2\sqrt3}{2}=\dfrac{1,2}{\sqrt3}$ nên $AG^2=0,48$.
+Khoảng cách từ $S$ đến mặt sàn là
+$$ SG=\sqrt{SA^2-AG^2}=\sqrt{2,25-0,48}=\sqrt{1,77}\approx1,33
+Vậy đỉnh giá cách mặt sàn khoảng 1,33 m.
+~chk
+r=sqrt(1.5**2-1.2**2/3)
+
+@ Đi chéo lên sườn dốc | 2
+Một sườn đồi phẳng tạo với mặt phẳng nằm ngang góc $30^\circ$. Để đỡ mệt, người đi bộ không leo theo đường dốc nhất mà đi theo đường thẳng nằm trên sườn đồi và tạo với đường dốc nhất một góc $45^\circ$.
+Hỏi đường đi của người đó tạo với mặt phẳng nằm ngang một góc bao nhiêu độ (làm tròn kết quả đến hàng phần mười)?
+~fig x={(1cm,0cm)},y={(0.55cm,0.42cm)},z={(0cm,1cm)},scale=0.8
+\coordinate (A) at (0,0,0);\coordinate (P) at (6,0,0);\coordinate (Q) at (6,5,3);\coordinate (R) at (0,5,3);\coordinate (P1) at (6,5,0);\coordinate (R1) at (0,5,0);
+\filldraw[fill=nen!60,draw=gray] (A)--(P)--(P1)--(R1)--cycle;\filldraw[fill=vang!70,draw=black,thick,fill opacity=0.8] (A)--(P)--(Q)--(R)--cycle;\draw[gray] (P1)--(Q) (R1)--(R);
+\draw[->,very thick,xanh] (A)--(0,4.33,2.6);\draw[->,very thick,cam] (A)--(3.6,3.118,1.872);\diem{(A)}{below left}{$A$}\node[left] at (0,4.33,2.6) {\footnotesize đường dốc nhất};\node[right] at (3.7,3.1,1.9) {\footnotesize đường đi};
+~ans 20,7 | độ
+~sol
+Gọi $A$ là điểm xuất phát, $B$ là một điểm trên đường đi với $AB=d$, $H$ là hình chiếu của $B$ trên mặt phẳng nằm ngang đi qua $A$. Góc cần tìm là $\widehat{BAH}=\varphi$ với $\sin\varphi=\dfrac{BH}{d}$.
+Gọi $K$ là hình chiếu của $B$ trên đường thẳng nằm ngang qua $A$ thuộc sườn đồi. Khi đó $BK$ song song với đường dốc nhất nên $BK=d\cos45^\circ$.
+Vì $BK$ vuông góc với giao tuyến $AK$ của sườn đồi và mặt ngang nên $\widehat{BKH}=30^\circ$, suy ra $BH=BK\sin30^\circ=d\cos45^\circ\sin30^\circ$.
+$$ \sin\varphi=\cos45^\circ\cdot\sin30^\circ=\dfrac{\sqrt2}4\Rightarrow\varphi\approx20,7^\circ
+~chk
+r=degrees(asin(cos(pi/4)*sin(pi/6)))
+
+@ Từ một đỉnh đến mặt bên đối diện | 2
+Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC)$, $SA=4$ và đáy $ABC$ là tam giác đều cạnh 4.
+Tính khoảng cách từ $A$ đến mặt phẳng $(SBC)$ (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (1.7,-1.5);\coordinate (C) at (4.6,0);\coordinate (S) at (0,3.8);\coordinate (M) at ($(B)!0.5!(C)$);\coordinate (H) at ($(S)!0.571!(M)$);
+\draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B);\draw[dashed] (A)--(C) (A)--(M);\draw[thick] (S)--(M);\draw[cam,thick,dashed] (A)--(H);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(S)}{above}{$S$}\diem{(M)}{below right}{$M$}\diem{(H)}{above right}{$H$}\gv{A}{H}{S}
+~ans 2,62
+~sol
+Gọi $M$ là trung điểm của $BC$. Ta có $AM\perp BC$ và $SA\perp BC$ nên $BC\perp(SAM)$.
+Kẻ $AH\perp SM$ tại $H$. Vì $AH\subset(SAM)$ nên $AH\perp BC$, do đó $AH\perp(SBC)$ và $AH$ là khoảng cách cần tìm.
+Tam giác $SAM$ vuông tại $A$ có $SA=4$, $AM=2\sqrt3$:
+$$ AH=\dfrac{SA\cdot AM}{\sqrt{SA^2+AM^2}}=\dfrac{8\sqrt3}{\sqrt{28}}\approx2,62
+~chk
+A_=V(0,0,0);B=V(4,0,0);C_=V(2,2*sqrt(3),0);S=V(0,0,4);n=cross(B-S,C_-S);r=abs(dot(n,A_-S))/nrm(n)
+
+@ Hai đường ống chéo nhau | 2
+Trong một phòng máy có dạng hình lập phương $ABCD.A'B'C'D'$ cạnh 6 m, người ta lắp một đường ống thẳng dọc theo đường chéo $BD$ của sàn và một đường ống thẳng dọc theo đường chéo $AC'$ của phòng. Coi đường ống như các đoạn thẳng.
+Tính khoảng cách giữa hai đường ống theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
+\coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);
+\draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(D)--(C) (D)--(D1);\draw[cam,very thick] (B)--(D);\draw[xanh,very thick] (A)--(C1);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above left}{$D$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{below right}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(D1)}{above}{$D'$}
+~ans 2,45 | m
+~sol
+Gọi $O$ là giao điểm của $AC$ và $BD$. Ta có $BD\perp AC$ và $BD\perp CC'$ nên $BD\perp(ACC')$ tại $O$.
+Trong mặt phẳng $(ACC')$, kẻ $OH\perp AC'$ tại $H$. Vì $BD\perp(ACC')$ nên $BD\perp OH$. Vậy $OH$ là đoạn vuông góc chung của $BD$ và $AC'$.
+Hai tam giác vuông $AHO$ và $ACC'$ có chung góc $A$ nên đồng dạng:
+$$ \dfrac{OH}{CC'}=\dfrac{AO}{AC'}\Rightarrow OH=\dfrac{6\cdot3\sqrt2}{6\sqrt3}=\sqrt6\approx2,45
+Vậy khoảng cách giữa hai đường ống khoảng 2,45 m.
+~chk
+A_,B,D_,C1=V(0,0,0),V(6,0,0),V(0,6,0),V(6,6,6);n=cross(D_-B,C1-A_);r=abs(dot(n,B-A_))/nrm(n)
+
+@ Góc giữa mặt phẳng chéo và đáy | 2
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh 2, $SA$ vuông góc với mặt phẳng đáy và $SA=2$.
+Tính góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (2.6,-1.4);\coordinate (D) at (4.1,0);\coordinate (S) at (0,3.6);\coordinate (O) at (1.3,-0.7);
+\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C) (B)--(D);\draw[cam,thick,dashed] (S)--(O);
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(O)}{below}{$O$}
+~ans 54,7 | độ
+~sol
+Gọi $O$ là tâm của hình vuông. Giao tuyến của hai mặt phẳng là $BD$.
+Ta có $BD\perp AC$ và $BD\perp SA$ nên $BD\perp(SAC)$, suy ra $BD\perp SO$ và $BD\perp AO$.
+Góc giữa hai mặt phẳng là góc giữa $SO$ và $AO$, tức là $\widehat{SOA}$ (góc nhọn vì tam giác $SAO$ vuông tại $A$).
+$$ \tan\widehat{SOA}=\dfrac{SA}{AO}=\dfrac{2}{\sqrt2}=\sqrt2\Rightarrow\widehat{SOA}\approx54,7^\circ
+~chk
+n=cross(V(2,0,-2),V(0,2,-2));r=degrees(acos(abs(n[2])/nrm(n)))
+
+@ Tấm kính ở góc phòng | 2
+Ở góc $O$ của một căn phòng, hai bức tường và sàn nhà đôi một vuông góc với nhau. Người ta đặt một tấm kính phẳng hình tam giác $ABC$ sao cho $A$, $B$, $C$ nằm trên ba đường giao tuyến xuất phát từ $O$ với $OA=2$ m, $OB=3$ m, $OC=6$ m.
+Tính khoảng cách từ góc phòng $O$ đến tấm kính theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+~fig x={(-0.6cm,-0.48cm)},y={(1cm,-0.06cm)},z={(0cm,0.75cm)},scale=0.95
+\coordinate (O) at (0,0,0);\coordinate (A) at (2.6,0,0);\coordinate (B) at (0,3.2,0);\coordinate (C) at (0,0,5);
+\draw[->] (O)--(4.2,0,0);\draw[->] (O)--(0,4.4,0);\draw[->] (O)--(0,0,6);\fill[cyan!30,opacity=0.7] (A)--(B)--(C)--cycle;\draw[thick,xanh] (A)--(B)--(C)--cycle;
+\diem{(O)}{above right}{$O$}\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}
+~ans 1,6 | m
+~sol
+Kẻ $OK\perp BC$ tại $K$ trong mặt phẳng $(OBC)$, rồi kẻ $OH\perp AK$ tại $H$. Vì $OA\perp(OBC)$ nên $OA\perp BC$, kết hợp $OK\perp BC$ suy ra $BC\perp(OAK)$, do đó $BC\perp OH$. Vậy $OH\perp(ABC)$.
+Áp dụng hệ thức lượng trong các tam giác vuông $OBC$ và $OAK$:
+$$ \dfrac{1}{OH^2}=\dfrac1{OA^2}+\dfrac1{OK^2}=\dfrac1{OA^2}+\dfrac1{OB^2}+\dfrac1{OC^2}=\dfrac14+\dfrac19+\dfrac1{36}=\dfrac{7}{18}
+Suy ra $OH=\sqrt{\dfrac{18}7}\approx1,6$ m.
+~chk
+r=1/sqrt(1/4+1/9+1/36)
+
+@ Góc giữa đường thẳng và mặt bên | 2
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, $SA$ vuông góc với mặt phẳng đáy và $SA=2AB$.
+Tính góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
+~sfig scale=0.9
+\coordinate (A) at (0,0);\coordinate (B) at (-1.3,-1.2);\coordinate (C) at (1.5,-1.2);\coordinate (D) at (2.8,0);\coordinate (S) at (0,4.6);
+\fill[vang] (S)--(A)--(B)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle;\draw[dashed] (S)--(A)--(B) (A)--(D);\draw[cam,very thick] (S)--(C);\gv{S}{B}{C}
+\diem{(A)}{right}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}
+~ans 24,1 | độ
+~sol
+Đặt $AB=a$, $SA=2a$.
+Ta có $BC\perp AB$ và $BC\perp SA$ nên $BC\perp(SAB)$. Do đó $SB$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(SAB)$, góc cần tìm là $\widehat{CSB}$.
+Tam giác $SBC$ vuông tại $B$ có $BC=a$, $SB=\sqrt{SA^2+AB^2}=a\sqrt5$ nên
+$$ \tan\widehat{CSB}=\dfrac{BC}{SB}=\dfrac{1}{\sqrt5}\Rightarrow\widehat{CSB}\approx24,1^\circ
+~chk
+r=degrees(asin(1/sqrt(1+1+4)))
+
+@ Khoảng cách giữa cạnh bên và đường chéo đáy | 2
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh 2, $SA$ vuông góc với mặt phẳng đáy và $SA=2$.
+Tính khoảng cách giữa hai đường thẳng $SC$ và $BD$ (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (2.6,-1.4);\coordinate (D) at (4.1,0);\coordinate (S) at (0,3.6);\coordinate (O) at (1.3,-0.7);\coordinate (H) at ($(C)!0.3333!(S)$);
+\draw[thick] (S)--(B)--(C)--(D)--cycle;\draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C);\draw[xanh,thick,dashed] (B)--(D);\draw[xanh,thick] (S)--(C);\draw[cam,thick,dashed] (O)--(H);\gv{O}{H}{S}
+\diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(O)}{below}{$O$}\diem{(H)}{right}{$H$}
+~ans 0,82
+~sol
+Gọi $O$ là tâm hình vuông. Ta có $BD\perp AC$, $BD\perp SA$ nên $BD\perp(SAC)$ tại $O$.
+Trong mặt phẳng $(SAC)$, kẻ $OH\perp SC$ tại $H$. Vì $BD\perp(SAC)$ nên $BD\perp OH$, do đó $OH$ là đoạn vuông góc chung của $SC$ và $BD$.
+Hai tam giác vuông $CHO$ và $CAS$ đồng dạng (chung góc $C$). Với $CO=\sqrt2$, $SC=\sqrt{SA^2+AC^2}=\sqrt{4+8}=2\sqrt3$:
+$$ OH=\dfrac{SA\cdot CO}{SC}=\dfrac{2\sqrt2}{2\sqrt3}=\dfrac{\sqrt6}{3}\approx0,82
+~chk
+S,C_,B,D_=V(0,0,2),V(2,2,0),V(2,0,0),V(0,2,0);n=cross(C_-S,D_-B);r=abs(dot(n,B-S))/nrm(n)
+
+@ Góc giữa hai mặt của hộp sữa | 2
+Một loại hộp sữa giấy có dạng tứ diện đều $ABCD$.
+Hỏi hai mặt bất kì của hộp sữa tạo với nhau một góc bao nhiêu độ (làm tròn kết quả đến hàng phần mười)? Biết góc giữa hai mặt phẳng là góc không vượt quá $90^\circ$.
+~sfig scale=0.9
+\coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.3);\coordinate (D) at (5,0);\coordinate (A) at (2.37,3.4);\coordinate (M) at ($(C)!0.5!(D)$);\coordinate (G) at (2.37,-0.43);
+\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D) (B)--(M) (A)--(G);\draw[cam,thick] (A)--(M);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{below right}{$M$}\diem{(G)}{below}{$G$}
+~ans 70,5 | độ
+~sol
+Gọi cạnh của tứ diện là $a$, $M$ là trung điểm của $CD$. Hai tam giác $ACD$ và $BCD$ đều nên $AM\perp CD$ và $BM\perp CD$. Góc giữa hai mặt phẳng $(ACD)$ và $(BCD)$ là góc giữa $AM$ và $BM$.
+Gọi $G$ là trọng tâm tam giác $BCD$. Vì $ABCD$ là tứ diện đều nên $AG\perp(BCD)$, tam giác $AGM$ vuông tại $G$.
+Ta có $AM=BM=\dfrac{a\sqrt3}2$ và $GM=\dfrac13BM$, do đó
+$$ \cos\widehat{AMG}=\dfrac{GM}{AM}=\dfrac13\Rightarrow\widehat{AMG}\approx70,5^\circ
+~chk
+r=degrees(acos(1/3))
+
+@ Mặt bên vuông góc với đáy | 3
+Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh 4. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với mặt phẳng đáy.
+Tính góc giữa hai mặt phẳng $(SAC)$ và $(ABC)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
+~sfig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (2.2,-1.6);\coordinate (C) at (4.8,0);\coordinate (H) at ($(A)!0.5!(B)$);\coordinate (S) at (1.1,3.4);\coordinate (K) at ($(A)!0.25!(C)$);\coordinate (M) at ($(A)!0.5!(C)$);
+\draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B) (S)--(H);\draw[dashed] (A)--(C) (H)--(K) (B)--(M);\draw[cam,thick,dashed] (S)--(K);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(S)}{above}{$S$}\diem{(H)}{below left}{$H$}\diem{(K)}{above right}{$K$}\diem{(M)}{above}{$M$}
+~ans 63,4 | độ
+~sol
+? Hai mặt phẳng vuông góc cho ta ngay đường cao của hình chóp: đó là đường cao của tam giác $SAB$ kẻ từ $S$.
+Gọi $H$ là trung điểm của $AB$. Tam giác $SAB$ đều nên $SH\perp AB$, mà $(SAB)\perp(ABC)$ nên $SH\perp(ABC)$ và $SH=2\sqrt3$.
+Kẻ $HK\perp AC$ tại $K$. Ta có $AC\perp HK$, $AC\perp SH$ nên $AC\perp(SHK)$, suy ra $AC\perp SK$. Góc giữa hai mặt phẳng $(SAC)$ và $(ABC)$ là $\widehat{SKH}$.
+Trong tam giác đều $ABC$, đường cao $BM=2\sqrt3$. Vì $H$ là trung điểm $AB$ và $HK\parallel BM$ nên $HK=\dfrac12BM=\sqrt3$.
+$$ \tan\widehat{SKH}=\dfrac{SH}{HK}=\dfrac{2\sqrt3}{\sqrt3}=2\Rightarrow\widehat{SKH}\approx63,4^\circ
+~chk
+A_,B,C_,S=V(0,0,0),V(4,0,0),V(2,2*sqrt(3),0),V(2,0,2*sqrt(3));n=cross(S-A_,C_-A_);r=degrees(acos(abs(n[2])/nrm(n)))
+
+@ Tấm bạt che nắng hình tam giác | 3
+Một tấm bạt phẳng hình tam giác $ABC$ được căng trên ba cột thẳng đứng. Chân ba cột lần lượt là $A'$, $B'$, $C'$ trên mặt sân nằm ngang, tạo thành tam giác vuông tại $A'$ với $A'B'=3$ m, $A'C'=4$ m. Độ cao của ba điểm $A$, $B$, $C$ so với mặt sân lần lượt là 3 m, 4 m và 5 m.
+Tính diện tích của tấm bạt theo đơn vị mét vuông.
+~fig x={(-0.9cm,-0.25cm)},y={(1cm,-0.08cm)},z={(0cm,0.95cm)},scale=0.95
+\coordinate (A1) at (0,0,0);\coordinate (B1) at (3,0,0);\coordinate (C1) at (0,4,0);\coordinate (A) at (0,0,3);\coordinate (B) at (3,0,4);\coordinate (C) at (0,4,5);
+\fill[nen] (A1)--(B1)--(C1)--cycle;\draw[dashed] (B1)--(A1)--(C1);\draw (B1)--(C1);\draw[very thick,gray] (B1)--(B) (C1)--(C);\draw[very thick,gray,dashed] (A1)--(A);\filldraw[fill=vang,draw=cam,thick,fill opacity=0.85] (A)--(B)--(C)--cycle;
+\diem{(A1)}{above left}{$A'$}\diem{(B1)}{left}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(A)}{below right}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}
+~ans 7 | m²
+~sol
+Tính ba cạnh của tam giác $ABC$ nhờ các hình thang vuông. Kẻ qua $A$ đường thẳng song song với $A'B'$, ta được $AB^2=A'B'^2+(4-3)^2=10$. Tương tự $AC^2=4^2+(5-3)^2=20$.
+Vì $B'C'=5$ nên $BC^2=5^2+(5-4)^2=26$.
+Theo định lí côsin, $\cos A=\dfrac{10+20-26}{2\sqrt{10}\cdot\sqrt{20}}=\dfrac{2}{\sqrt{200}}$, suy ra $\sin A=\sqrt{1-\dfrac{4}{200}}=\dfrac{14}{\sqrt{200}}$.
+$$ S_{ABC}=\dfrac12\cdot AB\cdot AC\cdot\sin A=\dfrac12\cdot\sqrt{200}\cdot\dfrac{14}{\sqrt{200}}=7
+? Hình chiếu của tấm bạt trên sân có diện tích 6 m². Tỉ số $\dfrac67$ chính là côsin của góc giữa tấm bạt và mặt sân.
+Vậy tấm bạt có diện tích 7 m².
+~chk
+r=nrm(cross(V(3,0,1),V(0,4,2)))/2
+
+@ Lăng trụ xiên | 3
+Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh 4. Hình chiếu vuông góc của $A'$ trên mặt phẳng $(ABC)$ trùng với trọng tâm $G$ của tam giác $ABC$. Khoảng cách giữa hai đường thẳng $AA'$ và $BC$ bằng $\sqrt3$.
+Hỏi cạnh bên $AA'$ tạo với mặt đáy một góc bao nhiêu độ?
+~fig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (1.9,-1.5);\coordinate (C) at (4.8,0);\coordinate (M) at ($(B)!0.5!(C)$);\coordinate (G) at ($(A)!0.6667!(M)$);\coordinate (A1) at ($(G)+(0,2.7)$);\coordinate (B1) at ($(B)+(A1)$);\coordinate (C1) at ($(C)+(A1)$);\coordinate (K) at ($(A)!0.62!(A1)$);
+\draw[thick] (A)--(B)--(C)--(C1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(C) (A)--(M) (A1)--(G);\draw[cam,thick,dashed] (M)--(K);
+\diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(A1)}{above}{$A'$}\diem{(B1)}{below right}{$B'$}\diem{(C1)}{above}{$C'$}\diem{(M)}{below right}{$M$}\diem{(G)}{below}{$G$}\diem{(K)}{above left}{$K$}
+~ans 30 | độ
+~sol
+Gọi $M$ là trung điểm của $BC$. Ta có $A'G\perp BC$ và $AM\perp BC$ nên $BC\perp(A'AM)$.
+Trong mặt phẳng $(A'AM)$, kẻ $MK\perp AA'$ tại $K$. Khi đó $MK\perp AA'$ và $MK\perp BC$ nên $MK$ là đoạn vuông góc chung, $MK=\sqrt3$.
+Hình chiếu của $AA'$ trên mặt đáy là $AG$, nằm trên đường thẳng $AM$. Vậy góc cần tìm là $\widehat{A'AM}$.
+Tam giác $AKM$ vuông tại $K$ có $AM=\dfrac{4\sqrt3}2=2\sqrt3$ nên
+$$ \sin\widehat{KAM}=\dfrac{MK}{AM}=\dfrac{\sqrt3}{2\sqrt3}=\dfrac12
+Vậy cạnh bên tạo với mặt đáy góc $30^\circ$.
+~chk
+A_,B,C_=V(0,0,0),V(4,0,0),V(2,2*sqrt(3),0);G=(A_+B+C_)/3
+def d(h):
+    A1=G+V(0,0,h);n=cross(A1-A_,C_-B);return abs(dot(n,B-A_))/nrm(n)
+h=root(lambda h:d(h)-sqrt(3),0.05,20);r=degrees(atan(h/nrm(G)))

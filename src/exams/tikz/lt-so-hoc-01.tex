@@ -1,0 +1,12 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[x=0.085cm,y=0.9cm]
+\draw[->] (0,0)--(66,0);\node[left] at (-1,0) {dãy 1};\filldraw[fill=vang] (0,0) circle (2.6pt);\node[below] at (0,-0.05) {\scriptsize 0};\filldraw[fill=vang] (12,0) circle (2.6pt);\node[below] at (12,-0.05) {\scriptsize 12};\filldraw[fill=vang] (24,0) circle (2.6pt);\node[below] at (24,-0.05) {\scriptsize 24};\filldraw[fill=vang] (36,0) circle (2.6pt);\node[below] at (36,-0.05) {\scriptsize 36};\filldraw[fill=vang] (48,0) circle (2.6pt);\node[below] at (48,-0.05) {\scriptsize 48};\filldraw[fill=vang] (60,0) circle (2.6pt);\node[below] at (60,-0.05) {\scriptsize 60};\draw[->] (0,-1)--(66,-1);\node[left] at (-1,-1) {dãy 2};\filldraw[fill=cam] (0,-1) circle (2.6pt);\node[below] at (0,-1.05) {\scriptsize 0};\filldraw[fill=cam] (18,-1) circle (2.6pt);\node[below] at (18,-1.05) {\scriptsize 18};\filldraw[fill=cam] (36,-1) circle (2.6pt);\node[below] at (36,-1.05) {\scriptsize 36};\filldraw[fill=cam] (54,-1) circle (2.6pt);\node[below] at (54,-1.05) {\scriptsize 54};\draw[->] (0,-2)--(66,-2);\node[left] at (-1,-2) {dãy 3};\filldraw[fill=la] (0,-2) circle (2.6pt);\node[below] at (0,-2.05) {\scriptsize 0};\filldraw[fill=la] (20,-2) circle (2.6pt);\node[below] at (20,-2.05) {\scriptsize 20};\filldraw[fill=la] (40,-2) circle (2.6pt);\node[below] at (40,-2.05) {\scriptsize 40};\filldraw[fill=la] (60,-2) circle (2.6pt);\node[below] at (60,-2.05) {\scriptsize 60};\node[right] at (66,-2) {\footnotesize giây};
+\end{tikzpicture}

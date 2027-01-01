@@ -1,0 +1,12 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}[shift={(0,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=cyan!60] (2.21,0.32) circle (0.26);\filldraw[fill=cyan!60] (0.38,0.9) circle (0.26);\node[below] at (1.3,0) {Hộp I};\end{scope}\begin{scope}[shift={(5,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=do!75] (2.21,0.32) circle (0.26);\filldraw[fill=cyan!60] (0.38,0.9) circle (0.26);\filldraw[fill=cyan!60] (0.99,0.9) circle (0.26);\filldraw[fill=cyan!60] (1.6,0.9) circle (0.26);\node[below] at (1.3,0) {Hộp II};\end{scope}\draw[->,very thick,cam] (1.3,2.1) to[out=60,in=120] (6.2,2.1);
+\end{tikzpicture}

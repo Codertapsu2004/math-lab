@@ -1,0 +1,15 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.9]
+\draw[line width=2pt] (-3.2,-0.8)--(-3.2,0.8);\draw[line width=2pt] (3.46,2.6)--(3.46,1);
+\draw[thick] (-3.2,0)--(0,0);\draw[thick] (0,0)--(3.46,2);\draw[dashed] (0,0)--(2.4,0);\draw (0.9,0) arc (0:30:0.9);\node at (15:1.35) {\footnotesize$30^\circ$};
+\draw (0,0)--(0,-0.8);\filldraw[fill=vang] (-0.35,-1.3)--(0.35,-1.3)--(0.2,-0.8)--(-0.2,-0.8)--cycle;\draw[->,very thick,do] (0,-1.3)--(0,-2.4) node[right]{$\overrightarrow P$};
+\diem{(0,0)}{above left}{$C$}\diem{(-3.2,0)}{left}{$A$}\diem{(3.46,2)}{right}{$B$}
+\end{tikzpicture}

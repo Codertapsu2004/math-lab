@@ -1,0 +1,263 @@
+intro: Mỗi câu kể một tình huống có ít nhất một ràng buộc. Em hãy viết ràng buộc đó ra giấy bằng kí hiệu, rồi chọn công cụ: vách ngăn, đếm phần bù, buộc các phần tử thành khối hay bao hàm – loại trừ.
+
+@ Bốn người bạn không ngồi cạnh nhau | 1
+Một hàng ghế trong rạp chiếu phim có 10 ghế trống xếp thẳng hàng. Bốn người bạn vào xem phim và muốn ngồi trong hàng ghế này sao cho không có hai người nào ngồi ở hai ghế cạnh nhau.
+Hỏi bốn người bạn có bao nhiêu cách chọn chỗ ngồi?
+~fig scale=0.8
+\foreach \i in {1,...,10}{\filldraw[fill=white,thick,rounded corners=1.5pt] ({\i-1+0.08},0) rectangle ({\i-0.08},0.85); \node[below,gray] at ({\i-0.5},0) {\footnotesize\i};}
+\foreach \i/\n in {2/A,5/B,7/C,10/D}{\filldraw[fill=vang,thick,rounded corners=1.5pt] ({\i-1+0.08},0) rectangle ({\i-0.08},0.85); \node at ({\i-0.5},0.42) {\n};}
+~ans 840 | cách
+~sol
+? Nếu chọn ghế trước rồi mới kiểm tra điều kiện thì phải loại rất nhiều trường hợp. Ta xếp ngược lại: đặt 6 ghế trống thành hàng rồi chèn 4 ghế có người vào các khoảng giữa chúng.
+Sáu ghế trống tạo ra 7 khoảng (5 khoảng ở giữa và 2 khoảng ở hai đầu). Mỗi khoảng chèn nhiều nhất một ghế có người thì không có hai người ngồi cạnh nhau. Số cách chọn 4 khoảng là $\mathrm C_7^4=35$.
+Xếp bốn người vào bốn ghế đã chọn có $4!=24$ cách.
+Vậy có $35\cdot24=840$ cách chọn chỗ ngồi.
+~chk
+r=sum(1 for p in perm(range(10),4) if all(abs(a-b)>1 for a,b in comb(p,2)))
+
+@ Xếp sách theo môn | 1
+Trên một ngăn kệ sách dài, thủ thư cần xếp thẳng hàng 4 quyển sách Toán khác nhau, 3 quyển sách Vật lí khác nhau và 2 quyển sách Hóa học khác nhau. Các quyển sách cùng môn phải đứng liền nhau.
+Hỏi thủ thư có bao nhiêu cách xếp?
+~fig scale=0.9
+\foreach \i/\c/\h in {0/xanh!35/1.6,1/xanh!35/1.45,2/xanh!35/1.7,3/xanh!35/1.5,4/vang/1.55,5/vang/1.75,6/vang/1.5,7/cam!40/1.65,8/cam!40/1.45}{\filldraw[fill=\c,thick] ({0.55*\i},0) rectangle ({0.55*\i+0.5},\h);}
+\draw[very thick] (-0.2,0)--(5.2,0);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.1)--(2.15,-0.1) node[midway,below=4pt]{Toán};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (2.2,-0.1)--(3.8,-0.1) node[midway,below=4pt]{Vật lí};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (3.85,-0.1)--(4.9,-0.1) node[midway,below=4pt]{Hóa học};
+~ans 1728 | cách
+~sol
+? "Đứng liền nhau" nghĩa là các quyển cùng môn có thể coi như buộc thành một khối.
+Coi mỗi môn là một khối. Xếp ba khối thành hàng có $3!=6$ cách.
+Trong khối Toán có $4!=24$ cách xếp, trong khối Vật lí có $3!=6$ cách, trong khối Hóa học có $2!=2$ cách.
+Số cách xếp là $6\cdot24\cdot6\cdot2=1728$.
+~chk
+g=[0,0,0,0,1,1,1,2,2]
+r=sum(1 for p in perm(range(9)) if sum(g[p[i]]!=g[p[i+1]] for i in range(8))==2)
+
+@ Chia vở có điều kiện riêng | 1
+Cô giáo có 12 quyển vở giống hệt nhau để thưởng cho bốn bạn An, Bình, Chi, Dũng. Mỗi bạn đều được nhận ít nhất 1 quyển, riêng An đạt thành tích cao nhất nên được nhận ít nhất 3 quyển. Cô giáo phát hết số vở.
+Hỏi cô giáo có bao nhiêu cách chia vở?
+~ans 84 | cách
+~sol
+Gọi $x_1,x_2,x_3,x_4$ lần lượt là số vở của An, Bình, Chi, Dũng. Ta cần đếm số nghiệm nguyên của $x_1+x_2+x_3+x_4=12$ với $x_1\ge3$ và $x_2,x_3,x_4\ge1$.
+? Chặn dưới được xử lí bằng cách phát trước cho mỗi bạn số vở tối thiểu, phần còn lại chia tự do.
+Phát trước cho An 3 quyển, mỗi bạn còn lại 1 quyển, hết 6 quyển. Còn 6 quyển chia tùy ý cho bốn bạn, có thể có bạn không nhận thêm.
+Xếp 6 quyển vở thành hàng cùng với 3 vách ngăn, số cách chọn vị trí cho vách ngăn là $\mathrm C_9^3=84$.
+Vậy có 84 cách chia.
+~chk
+r=sum(1 for a in range(3,13) for b in range(1,13) for c in range(1,13) if 12-a-b-c>=1)
+
+@ Tam giác từ các điểm trên ba cạnh | 1
+Trên ba cạnh của tam giác $ABC$, người ta đánh dấu các điểm không trùng với đỉnh: cạnh $AB$ có 3 điểm, cạnh $BC$ có 5 điểm, cạnh $CA$ có 4 điểm như hình vẽ.
+Hỏi có bao nhiêu tam giác có ba đỉnh là ba trong số 12 điểm được đánh dấu?
+~fig scale=1
+\coordinate (A) at (1.7,3.4);\coordinate (B) at (0,0);\coordinate (C) at (4.6,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\foreach \i in {1,2,3}{\node[circle,fill=xanh,inner sep=1.5pt] at ($(A)!\i/4!(B)$) {};}
+\foreach \i in {1,...,5}{\node[circle,fill=cam,inner sep=1.5pt] at ($(B)!\i/6!(C)$) {};}
+\foreach \i in {1,...,4}{\node[circle,fill=la,inner sep=1.5pt] at ($(C)!\i/5!(A)$) {};}
+\draw[dashed] ($(A)!2/4!(B)$)--($(B)!4/6!(C)$)--($(C)!3/5!(A)$)--cycle;
+\node[above] at (A) {$A$};\node[below left] at (B) {$B$};\node[below right] at (C) {$C$};
+~ans 205 | tam giác
+~sol
+Ba điểm tạo thành một tam giác khi và chỉ khi chúng không thẳng hàng. Chọn 3 trong 12 điểm có $\mathrm C_{12}^3=220$ cách.
+? Trong 12 điểm đã cho, chỉ những bộ ba cùng nằm trên một cạnh mới thẳng hàng, vì một đường thẳng không chứa cạnh nào chỉ cắt mỗi cạnh tại nhiều nhất một điểm và không thể cắt cả ba cạnh tại ba điểm khác đỉnh.
+Số bộ ba điểm cùng nằm trên một cạnh là $\mathrm C_3^3+\mathrm C_5^3+\mathrm C_4^3=1+10+4=15$.
+Vậy có $220-15=205$ tam giác.
+~chk
+P=[]
+A,B,Cc=(17,34),(0,0),(46,0)
+g=lambda p,q,k,n:(F(p[0]*(n-k)+q[0]*k,n),F(p[1]*(n-k)+q[1]*k,n))
+P=[g(A,B,i,4) for i in (1,2,3)]+[g(B,Cc,i,6) for i in range(1,6)]+[g(Cc,A,i,5) for i in range(1,5)]
+r=sum(1 for a,b,c in comb(P,3) if (b[0]-a[0])*(c[1]-a[1])!=(c[0]-a[0])*(b[1]-a[1]))
+
+@ Hai người không cùng nhóm | 2
+Câu lạc bộ thiện nguyện có 6 bạn nam và 5 bạn nữ. Cần chọn 5 bạn đi khảo sát, trong đó có ít nhất 2 nam và ít nhất 2 nữ. Bạn Huy (nam) và bạn Lan (nữ) trùng lịch thi nên không thể cùng có mặt trong nhóm khảo sát.
+Hỏi có bao nhiêu cách chọn nhóm khảo sát?
+~ans 280 | cách
+~sol
+Nhóm 5 người có ít nhất 2 nam và 2 nữ chỉ có hai kiểu: 2 nam 3 nữ hoặc 3 nam 2 nữ. Nếu bỏ qua điều kiện về Huy và Lan thì số cách chọn là
+$$ \mathrm C_6^2\mathrm C_5^3+\mathrm C_6^3\mathrm C_5^2=150+200=350
+? Điều kiện "không cùng có mặt" gồm ba khả năng, trong khi trái với nó chỉ có một khả năng là cả hai cùng có mặt. Đếm phần bù sẽ gọn hơn.
+Nếu cả Huy và Lan đều được chọn: kiểu 2 nam 3 nữ cần thêm 1 nam trong 5 nam còn lại và 2 nữ trong 4 nữ còn lại, có $5\cdot6=30$ cách; kiểu 3 nam 2 nữ cần thêm 2 nam và 1 nữ, có $10\cdot4=40$ cách.
+Số cách chọn thỏa mãn là $350-(30+40)=280$.
+~chk
+r=sum(1 for c in comb(range(11),5) if 2<=sum(x<6 for x in c)<=3 and not(0 in c and 6 in c))
+
+@ Biển số có các chữ số không giảm | 2
+Phần số của một biển số xe gồm 4 chữ số từ 0000 đến 9999. Anh Nam thích những biển số mà các chữ số đọc từ trái sang phải không giảm, tức là mỗi chữ số lớn hơn hoặc bằng chữ số đứng trước nó, chẳng hạn 0379 hoặc 2558.
+Hỏi có bao nhiêu biển số như vậy?
+~fig scale=1
+\filldraw[fill=white,very thick,rounded corners=4pt] (0,0) rectangle (4.4,1.3);
+\foreach \i/\d in {0/2,1/5,2/5,3/8}{\node at ({0.7+\i},0.65) {\Huge \d};}
+\foreach \i in {0,1,2}{\node[cam] at ({1.2+\i},0.65) {$\le$};}
+~ans 715 | biển số
+~sol
+? Khi đã biết bốn chữ số được dùng (kể cả lặp lại), thứ tự của chúng hoàn toàn xác định vì phải xếp không giảm. Vậy chỉ cần đếm xem mỗi chữ số từ 0 đến 9 xuất hiện mấy lần.
+Gọi $x_0,x_1,\dots,x_9$ là số lần xuất hiện của các chữ số $0;1;\dots;9$. Ta có $x_0+x_1+\dots+x_9=4$ với các $x_i\ge0$.
+Đây là bài toán chia 4 vật giống nhau cho 10 ngăn, số cách là $C_{4+9}^9=\mathrm C_{13}^4=715$.
+Vậy có 715 biển số thỏa mãn.
+~chk
+r=sum(1 for n in range(10000) if list(f'{n:04d}')==sorted(f'{n:04d}'))
+
+@ Xếp hàng chụp ảnh | 2
+Có 4 bạn nam và 3 bạn nữ xếp thành một hàng ngang để chụp ảnh. Người chụp yêu cầu hai bạn nữ bất kì không đứng cạnh nhau và người đứng đầu hàng bên trái phải là một bạn nam.
+Hỏi có bao nhiêu cách xếp hàng?
+~sfig scale=0.9
+\foreach \i in {0,...,3}{\filldraw[fill=xanh!30,thick] ({1.5*\i},0) circle (0.32); \node at ({1.5*\i},0) {nam};}
+\foreach \i in {0,...,3}{\draw[cam,very thick] ({1.5*\i+0.5},-0.25)--({1.5*\i+1},-0.25); \node[cam,below] at ({1.5*\i+0.75},-0.25) {?};}
+~ans 576 | cách
+~sol
+Xếp 4 bạn nam thành hàng trước, có $4!=24$ cách.
+? Các bạn nữ không đứng cạnh nhau nên mỗi bạn nữ đứng ở một khoảng giữa các bạn nam hoặc ở đầu hàng. Điều kiện về người đứng đầu làm mất đi đúng một khoảng.
+Bốn bạn nam tạo ra 5 vị trí có thể chèn: bên trái, 3 khoảng giữa và bên phải. Vì người đầu hàng bên trái là nam nên không được chèn vào vị trí bên trái, còn 4 vị trí.
+Chọn vị trí và xếp 3 bạn nữ vào đó: $A_4^3=24$ cách.
+Số cách xếp hàng là $24\cdot24=576$.
+~chk
+r=sum(1 for p in perm(range(7)) if p[0]<4 and not any(p[i]>3 and p[i+1]>3 for i in range(6)))
+
+@ Tín hiệu cờ trên tàu | 2
+Trên cột cờ của một con tàu có 7 vị trí treo cờ theo chiều dọc. Thủy thủ có 2 lá cờ đỏ, 2 lá cờ vàng và 3 lá cờ xanh; các lá cờ cùng màu giống hệt nhau. Mỗi cách treo hết 7 lá cờ vào 7 vị trí là một tín hiệu. Quy ước hàng hải của tàu không cho phép hai lá cờ đỏ ở hai vị trí liền nhau.
+Hỏi có bao nhiêu tín hiệu khác nhau?
+~fig scale=0.62
+\draw[very thick] (0,-0.5)--(0,7.3);
+\foreach \i/\c in {6/do!60,5/xanh!50,4/vang,3/do!60,2/xanh!50,1/xanh!50,0/vang}{\filldraw[fill=\c,thick] (0,\i)--(1.5,{\i+0.4})--(0,{\i+0.8})--cycle;}
+~ans 150 | tín hiệu
+~sol
+Trước hết treo 5 lá cờ không phải màu đỏ gồm 2 vàng và 3 xanh. Số thứ tự khác nhau là $\dfrac{5!}{2!\cdot3!}=10$.
+? Hai lá cờ đỏ phải tách nhau, nên ta treo các lá cờ khác trước rồi chèn cờ đỏ vào các khe.
+Năm lá cờ này tạo ra 6 khe (kể cả trên cùng và dưới cùng). Chọn 2 khe khác nhau cho hai lá cờ đỏ giống nhau: $\mathrm C_6^2=15$ cách.
+Vậy có $10\cdot15=150$ tín hiệu.
+~chk
+r=sum(1 for s in set(perm('ddvvxxx')) if 'dd' not in ''.join(s))
+
+@ Ba nhóm, ba chủ đề | 2
+Lớp chọn ra 9 học sinh làm dự án, trong đó có đúng 3 bạn biết lập trình. Cô giáo chia 9 bạn thành ba nhóm, mỗi nhóm 3 bạn, để làm ba chủ đề khác nhau: nước sạch, năng lượng và rác thải. Mỗi nhóm phải có đúng một bạn biết lập trình.
+Hỏi cô giáo có bao nhiêu cách phân công?
+~ans 540 | cách
+~sol
+? Ba nhóm làm ba chủ đề khác nhau nên các nhóm được phân biệt với nhau. Ta xếp người cho từng chủ đề.
+Phân ba bạn biết lập trình vào ba chủ đề, mỗi chủ đề một bạn: $3!=6$ cách.
+Sáu bạn còn lại chia vào ba chủ đề, mỗi chủ đề hai bạn: $\mathrm C_6^2\cdot \mathrm C_4^2\cdot \mathrm C_2^2=15\cdot6\cdot1=90$ cách.
+Số cách phân công là $6\cdot90=540$.
+~chk
+r=sum(1 for c in product(range(3),repeat=9) if c.count(0)==c.count(1)==3 and len(set(c[:3]))==3)
+
+@ Dây đèn trong khung tròn | 2
+Trên một khung hình tròn có 12 chốt. Người ta nối mỗi cặp chốt bằng một sợi dây thẳng và nhận thấy không có ba sợi dây nào cùng đi qua một điểm nằm bên trong đường tròn. Tại mỗi giao điểm của hai sợi dây ở bên trong đường tròn, người ta gắn một bóng đèn nhỏ.
+Hỏi cần bao nhiêu bóng đèn?
+~fig scale=1.7
+\draw[thick] (0,0) circle (1);
+\foreach \i/\a in {1/10,2/36,3/71,4/98,5/127,6/163,7/188,8/221,9/249,10/281,11/308,12/339}{\coordinate (P\i) at (\a:1);}
+\foreach \i in {1,...,12}{\foreach \j in {\i,...,12}{\draw[gray!55,very thin] (P\i)--(P\j);}}
+\draw[xanh,thick] (P2)--(P8) (P5)--(P10);
+\path[name path=u] (P2)--(P8);\path[name path=v] (P5)--(P10);
+\path[name intersections={of=u and v,by=X}];
+\foreach \i in {1,...,12}{\node[circle,fill,inner sep=1.1pt] at (P\i) {};}
+\node[circle,fill=cam,inner sep=1.6pt] at (X) {};
+~ans 495 | bóng đèn
+~sol
+? Đếm giao điểm bằng cách đếm từng cặp dây thì phải loại các cặp không cắt nhau bên trong. Ta tìm một đối tượng khác tương ứng một – một với giao điểm.
+Mỗi giao điểm bên trong là giao của đúng hai dây, hai dây này có bốn đầu mút là bốn chốt khác nhau.
+Ngược lại, với bốn chốt bất kì, trong ba cách ghép chúng thành hai cặp chỉ có đúng một cách cho hai dây cắt nhau bên trong đường tròn, đó là hai đường chéo của tứ giác lồi có bốn đỉnh là bốn chốt ấy.
+Vì không có ba dây đồng quy nên hai bộ bốn chốt khác nhau cho hai giao điểm khác nhau. Số bóng đèn là $\mathrm C_{12}^4=495$.
+~chk
+d=list(comb(range(12),2))
+r=sum(1 for a,b in comb(d,2) if len({*a,*b})==4 and (a[0]<b[0]<a[1])!=(a[0]<b[1]<a[1]))
+
+@ Trả đúng 50 nghìn đồng | 2
+Bạn Mai cần trả đúng 50 nghìn đồng ở căng tin. Trong ví bạn có rất nhiều tờ tiền mệnh giá 2 nghìn, 5 nghìn, 10 nghìn và 20 nghìn đồng. Hai cách trả tiền được coi là khác nhau nếu có một mệnh giá với số tờ khác nhau.
+Hỏi bạn Mai có bao nhiêu cách trả tiền?
+~ans 34 | cách
+~sol
+Gọi $a,b,c,d$ là số tờ 2, 5, 10, 20 nghìn đồng. Ta có $2a+5b+10c+20d=50$ với $a,b,c,d$ là số tự nhiên.
+? Hệ số khác nhau nên chưa dùng được vách ngăn. Ta dùng tính chia hết để đưa các hệ số về bằng nhau.
+Các số hạng $2a$, $10c$, $20d$ và 50 đều chẵn nên $5b$ chẵn, suy ra $b=2b'$. Các số hạng $5b$, $10c$, $20d$ và 50 đều chia hết cho 5 nên $a=5a'$. Chia hai vế cho 10 được
+$$ a'+b'+c+2d=5
+Với $d=0$: $a'+b'+c=5$ có $\mathrm C_7^2=21$ nghiệm. Với $d=1$: $a'+b'+c=3$ có $\mathrm C_5^2=10$ nghiệm. Với $d=2$: $a'+b'+c=1$ có $\mathrm C_3^2=3$ nghiệm.
+Tổng cộng có $21+10+3=34$ cách trả tiền.
+~chk
+r=sum(1 for a in range(26) for b in range(11) for c in range(6) for d in range(3) if 2*a+5*b+10*c+20*d==50)
+
+@ Hình chữ nhật chứa ô báu vật | 2
+Trong một trò chơi, bản đồ là lưới ô vuông gồm 4 hàng và 6 cột, kho báu nằm ở ô tô màu như hình vẽ. Mỗi lượt, người chơi khoanh một vùng hình chữ nhật (kể cả hình vuông) tạo bởi các ô liền nhau của lưới, có cạnh nằm trên các đường lưới. Lượt chơi thành công nếu vùng được khoanh chứa ô có kho báu.
+Hỏi có bao nhiêu vùng hình chữ nhật chứa ô có kho báu?
+~fig scale=0.8
+\too{3}{2}{vang}
+\luoi{6}{4}
+\node[cam] at (2.5,1.5) {$\bigstar$};
+\draw[xanh,line width=2pt] (1,1) rectangle (5,3);
+\node[xanh,above right] at (5,2.4) {một vùng hợp lệ};
+~ans 72 | vùng
+~sol
+Một hình chữ nhật được xác định bởi hai đường lưới dọc (cạnh trái, cạnh phải) và hai đường lưới ngang (cạnh dưới, cạnh trên).
+? Muốn chứa ô tô màu thì cạnh trái phải nằm bên trái ô đó, cạnh phải nằm bên phải ô đó; tương tự với hai cạnh ngang. Bốn lựa chọn này độc lập với nhau.
+Ô tô màu ở cột thứ 3 từ trái sang và hàng thứ 2 từ dưới lên. Bên trái ô (kể cả cạnh trái của nó) có 3 đường lưới dọc; bên phải có 4 đường lưới dọc.
+Phía dưới có 2 đường lưới ngang, phía trên có 3 đường lưới ngang.
+Số hình chữ nhật chứa ô tô màu là $3\cdot4\cdot2\cdot3=72$.
+~chk
+r=sum(1 for a,b in comb(range(7),2) for c,d in comb(range(5),2) if a<=2 and b>=3 and c<=1 and d>=2)
+
+@ Kiểm phiếu không bị dẫn trước | 3
+Trong cuộc bầu lớp trưởng có 10 phiếu hợp lệ, bạn An được 6 phiếu và bạn Bình được 4 phiếu. Tổ kiểm phiếu mở từng phiếu một và ghi kết quả sau mỗi phiếu. Mỗi thứ tự xuất hiện tên An và tên Bình trong 10 lần mở phiếu được gọi là một diễn biến.
+Hỏi có bao nhiêu diễn biến mà tại mọi thời điểm, số phiếu của An không ít hơn số phiếu của Bình?
+~sfig scale=0.62
+\draw[gray!50,thin] (0,0) grid (6,4);
+\draw[->] (0,0)--(6.8,0) node[below]{An};
+\draw[->] (0,-1.4)--(0,4.9) node[left]{Bình};
+\draw[dashed,do,thick] (-0.8,-0.8)--(4.6,4.6) node[right]{$y=x$};
+\draw[dashed,cam,thick] (-1.2,-0.2)--(3.6,4.6) node[above]{$y=x+1$};
+\draw[line width=1.8pt,xanh] (0,0)--(1,0)--(1,1)--(3,1)--(3,3)--(4,3)--(4,4)--(6,4);
+\diem{(0,0)}{below right}{$O$}\diem{(6,4)}{above right}{$M(6;4)$}\diem{(-1,1)}{left}{$O'$}
+~ans 90 | diễn biến
+~sol
+Biểu diễn mỗi diễn biến bằng một đường đi trên lưới từ $O(0;0)$ đến $M(6;4)$: phiếu cho An là một bước sang phải, phiếu cho Bình là một bước lên trên. Có tất cả $\mathrm C_{10}^4=210$ đường đi.
+Đường đi hợp lệ không vượt lên trên đường thẳng $y=x$, tức là không chạm đường thẳng $y=x+1$.
+? Đếm trực tiếp đường không chạm rất khó. Ý tưởng là lấy đối xứng đoạn đầu của đường đi để biến "đường có chạm" thành một loại đường đi không còn điều kiện.
+Với một đường đi có chạm $y=x+1$, lấy đối xứng phần từ $O$ đến điểm chạm đầu tiên qua đường thẳng này. Điểm $O$ biến thành $O'(-1;1)$, ta được một đường đi từ $O'$ đến $M$. Ngược lại, mọi đường đi từ $O'$ đến $M$ đều phải cắt $y=x+1$ nên ứng với đúng một đường đi có chạm.
+Từ $O'(-1;1)$ đến $M(6;4)$ cần 7 bước sang phải và 3 bước lên trên, có $\mathrm C_{10}^3=120$ đường đi.
+Số diễn biến cần tìm là $210-120=90$.
+~chk
+n=0
+for c in comb(range(10),4):
+    a=b=0; ok=True
+    for i in range(10):
+        if i in c: b+=1
+        else: a+=1
+        ok&=a>=b
+    n+=ok
+r=n
+
+@ Bàn tròn không có đôi vợ chồng nào ngồi cạnh nhau | 3
+Bốn cặp vợ chồng được mời ngồi quanh một bàn tròn có 8 ghế. Hai cách ngồi được coi là như nhau nếu cách này nhận được từ cách kia qua một phép quay bàn. Chủ nhà muốn mọi người làm quen nên xếp sao cho không có cặp vợ chồng nào ngồi cạnh nhau.
+Hỏi có bao nhiêu cách xếp chỗ?
+~fig scale=1.15
+\draw[thick,fill=nen] (0,0) circle (0.85);
+\foreach \i/\n/\c in {0/$A_1$/do!35,1/$B_1$/xanh!25,2/$C_1$/vang,3/$A_2$/do!35,4/$D_1$/la!25,5/$C_2$/vang,6/$B_2$/xanh!25,7/$D_2$/la!25}{\node[circle,draw,thick,fill=\c,inner sep=1.5pt] at ({90-45*\i}:1.3) {\footnotesize\n};}
+~ans 1488 | cách
+~sol
+Cố định một người để khử phép quay, số cách xếp 8 người quanh bàn tròn là $7!=5040$.
+? Điều kiện "không cặp nào ngồi cạnh nhau" gồm bốn điều kiện phủ định cùng lúc. Nguyên lí bao hàm – loại trừ cho phép chuyển sang đếm các cách có một số cặp ngồi cạnh nhau, việc này dễ vì có thể buộc mỗi cặp thành một khối.
+Nếu chỉ định $k$ cặp ngồi cạnh nhau, ta buộc mỗi cặp thành một khối, còn $8-k$ đối tượng xếp quanh bàn tròn: $(7-k)!$ cách; trong mỗi khối có 2 thứ tự. Vậy có $2^k(7-k)!$ cách.
+Số cách xếp không có cặp nào ngồi cạnh nhau là
+$$ 7!-\mathrm C_4^1\cdot2\cdot6!+\mathrm C_4^2\cdot2^2\cdot5!-\mathrm C_4^3\cdot2^3\cdot4!+\mathrm C_4^4\cdot2^4\cdot3!
+Giá trị biểu thức là $5040-5760+2880-768+96=1488$.
+~chk
+n=0
+for p in perm(range(1,8)):
+    s=(0,)+p
+    n+=all(s[i]//2!=s[(i+1)%8]//2 for i in range(8))
+r=n
+
+@ Sáu món quà, không ai về tay không | 3
+Trong đêm Giáng sinh, ông già Noel có 6 món quà đôi một khác nhau để phát hết cho 4 em nhỏ. Mỗi món quà được đưa cho đúng một em và mỗi em phải nhận được ít nhất một món.
+Hỏi có bao nhiêu cách phát quà?
+~ans 1560 | cách
+~sol
+Nếu không yêu cầu mỗi em đều có quà, mỗi món quà có 4 cách chọn người nhận nên có $4^6=4096$ cách phát.
+? Cách làm "phát trước cho mỗi em một món rồi chia tiếp phần còn lại" chỉ đúng khi quà giống nhau; ở đây quà khác nhau nên làm như vậy sẽ đếm trùng. Ta dùng bao hàm – loại trừ theo số em không có quà.
+Chỉ định $k$ em không nhận được quà thì mỗi món quà còn $4-k$ cách chọn người nhận, có $(4-k)^6$ cách. Số cách phát để em nào cũng có quà là
+$$ 4^6-\mathrm C_4^1\cdot3^6+\mathrm C_4^2\cdot2^6-\mathrm C_4^3\cdot1^6=4096-2916+384-4=1560
+Có thể kiểm tra bằng cách khác: số quà của bốn em là $3;1;1;1$ hoặc $2;2;1;1$. Trường hợp đầu có $4\cdot \mathrm C_6^3\cdot3!=480$ cách, trường hợp sau có $\mathrm C_4^2\cdot \mathrm C_6^2\cdot \mathrm C_4^2\cdot2!=1080$ cách, tổng cũng bằng 1560.
+~chk
+r=sum(1 for c in product(range(4),repeat=6) if len(set(c))==4)

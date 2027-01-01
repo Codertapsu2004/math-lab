@@ -1,0 +1,19 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=1]
+\node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (I) at (0,1.8) {Kho I: 30 t};
+\node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (J) at (0,0) {Kho II: 25 t};
+\node[draw,thick,fill=vang,minimum width=2.3cm,minimum height=0.8cm] (A) at (5.2,1.8) {Siêu thị A: 22 t};
+\node[draw,thick,fill=vang,minimum width=2.3cm,minimum height=0.8cm] (B) at (5.2,0) {Siêu thị B: 28 t};
+\draw[->,thick] (I)--(A) node[midway,above]{5};
+\draw[->,thick] (I.south east)--(B.north west) node[pos=0.25,above right=-1pt]{8};
+\draw[->,thick] (J.north east)--(A.south west) node[pos=0.25,below right=-1pt]{6};
+\draw[->,thick] (J)--(B) node[midway,below]{7};
+\end{tikzpicture}

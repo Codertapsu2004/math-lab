@@ -1,0 +1,263 @@
+intro: Mỗi câu đều có một hình ẩn: một đường tròn đi qua bốn điểm, một cặp tam giác đồng dạng hay một phép quay. Vẽ hình lớn, đánh dấu các góc bằng nhau rồi mới bắt đầu tính.
+
+@ Tầm nhìn xa từ đỉnh núi | 1
+Coi Trái Đất là hình cầu bán kính 6400 km. Từ đỉnh một ngọn núi cao 3 km so với mực nước biển, trong điều kiện thời tiết lí tưởng, người ta nhìn thấy điểm xa nhất trên mặt biển là điểm $T$ sao cho tia nhìn $MT$ tiếp xúc với mặt cầu.
+Tính khoảng cách $MT$ theo đơn vị kilômét (làm tròn kết quả đến hàng đơn vị).
+~fig scale=0.8
+\draw[thick,fill=cyan!12] (0,0) circle (2.5);\coordinate (M) at (0,3.6);\coordinate (T) at (43.98:2.5);
+\draw[thick,cam] (M)--(T);\draw[dashed] (0,-2.5)--(M);\draw[dashed] (0,0)--(T);\diem{(0,0)}{left}{$O$}\diem{(M)}{above}{$M$}\diem{(T)}{right}{$T$}\diem{(0,2.5)}{above left}{$A$}\diem{(0,-2.5)}{below}{$B$}\coordinate (O) at (0,0);\gv{O}{T}{M}
+~ans 196 | km
+~sol
+Gọi $AB$ là đường kính của Trái Đất nằm trên đường thẳng $MO$, với $MA=3$ km và $MB=3+2\cdot6400=12803$ km.
+Vì $MT$ là tiếp tuyến và $MAB$ là cát tuyến kẻ từ $M$ nên theo phương tích của điểm $M$:
+$$ MT^2=MA\cdot MB=3\cdot12803=38409
+Suy ra $MT=\sqrt{38409}\approx196$ km.
+~chk
+r=sqrt(6403**2-6400**2)
+
+@ Bán kính của nhịp cầu cong | 1
+Nhịp của một cây cầu có dạng một cung tròn $AB$ với $AB=24$ m. Điểm chính giữa $M$ của cung cách dây $AB$ một khoảng 4 m.
+Tính bán kính của đường tròn chứa cung đó theo đơn vị mét.
+~fig scale=0.24
+\draw[very thick,xanh] (-12,16) arc (126.87:53.13:20);\draw[thick] (-12,16)--(12,16);\diem{(-12,16)}{left}{$A$}\diem{(12,16)}{right}{$B$}\diem{(0,20)}{above}{$M$}\kt{(0,16)}{(0,20)}{4 m}{right}\kt{(-12,14.6)}{(12,14.6)}{24 m}{below}
+~sfig scale=0.2
+\draw[gray,dashed] (0,0) circle (20);\draw[very thick,xanh] (-12,16) arc (126.87:53.13:20);\draw[thick] (-12,16)--(12,16);\draw[dashed] (0,20)--(0,-20);
+\diem{(-12,16)}{left}{$A$}\diem{(12,16)}{right}{$B$}\diem{(0,20)}{above}{$M$}\diem{(0,16)}{below right}{$H$}\diem{(0,-20)}{below}{$N$}\diem{(0,0)}{right}{$O$}
+~ans 20 | m
+~sol
+Gọi $H$ là trung điểm của $AB$, $MN$ là đường kính đi qua $M$. Vì $M$ là điểm chính giữa cung $AB$ nên $MN\perp AB$ tại $H$, $HA=HB=12$, $HM=4$.
+Hai dây $AB$ và $MN$ cắt nhau tại $H$ nên
+$$ HM\cdot HN=HA\cdot HB\Leftrightarrow4\cdot HN=144\Leftrightarrow HN=36
+Đường kính là $MN=4+36=40$ m, bán kính là 20 m.
+~chk
+r=root(lambda R:(R-4)**2+144-R*R,5,100)
+
+@ Ngôi sao năm cánh | 1
+Nối các đỉnh của một ngũ giác đều $ABCDE$ theo thứ tự $A$, $C$, $E$, $B$, $D$ rồi trở về $A$, ta được một ngôi sao năm cánh đều.
+Hỏi mỗi góc ở đỉnh của ngôi sao (chẳng hạn góc $\widehat{CAD}$) có số đo bao nhiêu độ?
+~fig scale=1.05
+\foreach \i/\n/\p in {0/A/above,1/B/left,2/C/below left,3/D/below right,4/E/right}{\coordinate (\n) at ({90+72*\i}:2);\node[\p] at ({90+72*\i}:2) {$\n$};}
+\draw[gray,dashed] (0,0) circle (2);\fill[vang] (A)--(C)--(E)--(B)--(D)--cycle;\draw[thick,cam] (A)--(C)--(E)--(B)--(D)--cycle;
+~ans 36 | độ
+~sol
+Năm đỉnh của ngũ giác đều nằm trên một đường tròn và chia đường tròn thành 5 cung bằng nhau, mỗi cung có số đo $360^\circ:5=72^\circ$.
+Góc $\widehat{CAD}$ là góc nội tiếp chắn cung nhỏ $CD$ nên
+$$ \widehat{CAD}=\dfrac12\cdot72^\circ=36^\circ
+Vậy mỗi góc ở đỉnh của ngôi sao bằng $36^\circ$.
+~chk
+r=180/5
+
+@ Bồn hoa tiếp xúc bốn lối đi | 1
+Một bồn hoa hình tròn tiếp xúc với cả bốn cạnh của một khu đất hình tứ giác lồi $ABCD$. Biết $AB=12$ m, $BC=15$ m và $CD=20$ m.
+Tính độ dài cạnh $DA$ theo đơn vị mét.
+~fig scale=0.62
+\draw[thick,fill=vang] (0,0) circle (2.2);
+\coordinate (A) at (-2.183,2.017);\coordinate (B) at (1.230,2.316);\coordinate (C) at (3.309,-1.428);\coordinate (D) at (-2.225,-2.836);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\diem{(A)}{above left}{$A$}\diem{(B)}{above right}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{below left}{$D$}
+~ans 17 | m
+~sol
+Gọi các tiếp điểm trên $AB$, $BC$, $CD$, $DA$ lần lượt là $M$, $N$, $P$, $Q$. Theo tính chất hai tiếp tuyến cắt nhau, $AM=AQ$, $BM=BN$, $CP=CN$, $DP=DQ$.
+Cộng vế với vế:
+$$ (AM+BM)+(CP+DP)=(AQ+DQ)+(BN+CN)\Leftrightarrow AB+CD=DA+BC
+Do đó $DA=AB+CD-BC=12+20-15=17$ m.
+~chk
+r=12+20-15
+
+@ Điểm trên đường tròn ngoại tiếp tam giác đều | 2
+Cho tam giác đều $ABC$ nội tiếp một đường tròn. Trên cung nhỏ $BC$ lấy điểm $P$ sao cho $PB=3$ và $PC=5$.
+Tính độ dài đoạn thẳng $PA$.
+~fig scale=0.5
+\coordinate (B) at (210:4.0415);\coordinate (C) at (330:4.0415);\coordinate (A) at (90:4.0415);\coordinate (P) at (253.57:4.0415);
+\draw (0,0) circle (4.0415);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(P) (B)--(P)--(C);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(P)}{below}{$P$}
+~ans 8
+~sol
+? Ta đoán $PA=PB+PC$. Muốn chứng minh một đoạn bằng tổng hai đoạn, hãy đặt lên đoạn dài một đoạn bằng đoạn ngắn.
+Trên đoạn $PA$ lấy điểm $D$ sao cho $PD=PB$. Ta có $\widehat{BPA}=\widehat{BCA}=60^\circ$ (cùng chắn cung $AB$) nên tam giác $PBD$ đều, suy ra $BD=BP$ và $\widehat{PBD}=60^\circ$.
+Vì $\widehat{ABC}=60^\circ=\widehat{DBP}$ nên $\widehat{ABD}=\widehat{CBP}$ (cùng bằng $60^\circ$ trừ $\widehat{DBC}$).
+Hai tam giác $ABD$ và $CBP$ có $AB=CB$, $\widehat{ABD}=\widehat{CBP}$, $BD=BP$ nên bằng nhau (c.g.c). Do đó $AD=CP$.
+Vậy $PA=PD+DA=PB+PC=3+5=8$.
+~chk
+a=sqrt(9+25+15); R=a/sqrt(3); P=lambda t:R*np.array([cos(t),sin(t)])
+B,C_,A_=P(7*pi/6),P(-pi/6),P(pi/2)
+t=root(lambda t:nrm(P(t)-B)-3,7*pi/6+0.01,3*pi/2); assert abs(nrm(P(t)-C_)-5)<1e-6; r=nrm(P(t)-A_)
+
+@ Khoảng cách từ đỉnh đến trực tâm | 2
+Cho tam giác nhọn $ABC$ nội tiếp đường tròn có bán kính bằng 13 và có $BC=24$. Gọi $H$ là trực tâm của tam giác.
+Tính độ dài đoạn thẳng $AH$.
+~fig scale=0.17
+\coordinate (B) at (-12,-5);\coordinate (C) at (12,-5);\coordinate (A) at (-5,12);\coordinate (H) at (-5,2);
+\draw (0,0) circle (13);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(-5,-5);\draw[dashed] (B)--($(A)!(B)!(C)$) (C)--($(A)!(C)!(B)$);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(H)}{right}{$H$}\diem{(0,0)}{right}{$O$}
+~ans 10
+~sol
+Gọi $O$ là tâm đường tròn, $M$ là trung điểm của $BC$, $AD$ là đường kính.
+Ta có $\widehat{ACD}=90^\circ$ nên $DC\perp AC$, mà $BH\perp AC$ nên $BH\parallel DC$. Tương tự $CH\parallel DB$. Vậy $BHCD$ là hình bình hành và $M$ là trung điểm của $HD$.
+Trong tam giác $AHD$, $O$ và $M$ lần lượt là trung điểm của $AD$ và $HD$ nên $AH=2OM$.
+Tam giác $OMB$ vuông tại $M$ có $OB=13$, $MB=12$ nên $OM=\sqrt{169-144}=5$.
+Vậy $AH=2\cdot5=10$. Kết quả không phụ thuộc vị trí của $A$.
+~chk
+A_=np.array([-5,12.]);B=np.array([-12,-5.]);C_=np.array([12,-5.]); H=A_+B+C_; assert abs(dot(H-B,A_-C_))<1e-9; r=nrm(H-A_)
+
+@ Đường thẳng cắt ba cạnh của tam giác | 2
+Cho tam giác $ABC$. Trên tia đối của tia $CB$ lấy điểm $D$ sao cho $CD=\dfrac12BC$. Gọi $E$ là trung điểm của $AC$. Đường thẳng $DE$ cắt cạnh $AB$ tại $F$.
+Tính tỉ số $\dfrac{AF}{AB}$.
+~fig scale=0.72
+\coordinate (B) at (0,0);\coordinate (C) at (4,0);\coordinate (D) at (6,0);\coordinate (A) at (1.2,4.4);\coordinate (E) at (2.6,2.2);\coordinate (F) at (0.9,3.3);
+\draw[thick] (A)--(B)--(C)--cycle;\draw (C)--(D);\draw[cam,thick] (D)--(F);
+\diem{(A)}{above}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{below}{$D$}\diem{(E)}{above right}{$E$}\diem{(F)}{left}{$F$}
+~ans 0,25
+~sol
+Ba điểm $D$, $E$, $F$ thẳng hàng và lần lượt nằm trên các đường thẳng $BC$, $CA$, $AB$. Áp dụng định lí Menelaus cho tam giác $ABC$:
+$$ \dfrac{DB}{DC}\cdot\dfrac{EC}{EA}\cdot\dfrac{FA}{FB}=1
+Ta có $DB=BC+CD=3CD$ nên $\dfrac{DB}{DC}=3$; $E$ là trung điểm $AC$ nên $\dfrac{EC}{EA}=1$. Suy ra $\dfrac{FA}{FB}=\dfrac13$.
+Vậy $\dfrac{AF}{AB}=\dfrac{1}{1+3}=0,25$.
+~chk
+A_=np.array([1.2,4.4]);B=np.zeros(2);C_=np.array([4.,0]);D_=np.array([6.,0]);E_=(A_+C_)/2
+M=np.array([B-A_,-(E_-D_)]).T; s=np.linalg.solve(M,D_-A_); r=round(float(s[0]),9)
+
+@ Ống thép nhỏ nằm lọt giữa hai ống lớn | 2
+Hai ống thép hình trụ có bán kính 9 dm và 4 dm được đặt nằm trên sàn, song song và tiếp xúc với nhau. Người ta đặt thêm một ống nhỏ nằm lọt ở khoảng trống phía dưới, tiếp xúc với sàn và với cả hai ống kia. Hình vẽ mô tả mặt cắt vuông góc với các ống.
+Tính bán kính của ống nhỏ theo đơn vị đềximét.
+~fig scale=0.25
+\draw[thick] (-11,0)--(18,0);\draw[thick,fill=nen] (0,9) circle (9);\draw[thick,fill=nen!60] (12,4) circle (4);\draw[thick,fill=cam!50] (7.2,1.44) circle (1.44);
+\diem{(0,9)}{above}{$O_1$}\diem{(12,4)}{above}{$O_2$}
+~ans 1,44 | dm
+~sol
+Trước hết tính khoảng cách giữa hai tiếp điểm trên sàn của hai đường tròn bán kính $R$, $r$ tiếp xúc ngoài với nhau. Kẻ đường thẳng qua tâm đường tròn nhỏ song song với sàn, ta được tam giác vuông có cạnh huyền $R+r$, một cạnh góc vuông $|R-r|$, nên khoảng cách đó là
+$$ \sqrt{(R+r)^2-(R-r)^2}=2\sqrt{Rr}
+Gọi $x$ (dm) là bán kính ống nhỏ. Tiếp điểm của ống nhỏ nằm giữa hai tiếp điểm kia nên
+$$ 2\sqrt{9x}+2\sqrt{4x}=2\sqrt{9\cdot4}\Leftrightarrow3\sqrt x+2\sqrt x=6
+Suy ra $\sqrt x=\dfrac65$, $x=1,44$. Vậy ống nhỏ có bán kính 1,44 dm.
+~chk
+r=root(lambda x:2*sqrt(9*x)+2*sqrt(4*x)-12,0.01,4)
+
+@ Khi nhiều điểm cùng nằm trên một đường tròn | 2
+Cho tam giác nhọn $ABC$ không cân, $O$ là tâm đường tròn ngoại tiếp và $H$ là trực tâm của tam giác. Biết bốn điểm $B$, $H$, $O$, $C$ cùng nằm trên một đường tròn.
+Hỏi góc $\widehat{BAC}$ bằng bao nhiêu độ?
+~fig scale=0.62
+\coordinate (B) at (210:3);\coordinate (C) at (330:3);\coordinate (A) at (65:3);\coordinate (O) at (0,0);\coordinate (H) at ($(A)+(B)+(C)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[gray,dashed] (0,-3) circle (3);\draw[cam,thick] (B)--(H)--(C);\draw[xanh,thick] (B)--(O)--(C);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(O)}{above left}{$O$}\diem{(H)}{above right}{$H$}
+~ans 60 | độ
+~sol
+Đặt $\widehat{BAC}=\alpha$. Vì tam giác nhọn nên $O$ và $H$ đều nằm trong tam giác, do đó cùng phía với nhau đối với đường thẳng $BC$.
+Góc ở tâm: $\widehat{BOC}=2\alpha$.
+Gọi $BE$, $CF$ là hai đường cao. Tứ giác $AEHF$ có hai góc vuông tại $E$ và $F$ nên $\widehat{EHF}=180^\circ-\alpha$, suy ra $\widehat{BHC}=\widehat{EHF}=180^\circ-\alpha$.
+? Bốn điểm $B$, $H$, $O$, $C$ cùng thuộc một đường tròn, $O$ và $H$ cùng phía với $BC$, nên hai góc cùng nhìn đoạn $BC$ phải bằng nhau.
+Do đó $2\alpha=180^\circ-\alpha$, tức là $\alpha=60^\circ$.
+~chk
+r=root(lambda a:2*a-180+a,10,89)
+
+@ Nếp gấp của tờ giấy | 2
+Một tờ giấy hình chữ nhật $ABCD$ có $AB=8$ cm, $BC=6$ cm. Người ta gấp tờ giấy sao cho đỉnh $C$ trùng với đỉnh $A$, nếp gấp là đoạn thẳng $MN$ với $M$ trên cạnh $AB$, $N$ trên cạnh $CD$.
+Tính độ dài nếp gấp $MN$ theo đơn vị xentimét.
+~fig scale=0.6
+\coordinate (A) at (0,0);\coordinate (B) at (8,0);\coordinate (C) at (8,6);\coordinate (D) at (0,6);\coordinate (M) at (6.25,0);\coordinate (N) at (1.75,6);\coordinate (O) at (4,3);
+\draw[thick,fill=nen!50] (A)--(B)--(C)--(D)--cycle;\draw[dashed] (A)--(C);\draw[very thick,cam] (M)--(N);\gv{A}{O}{N}
+\diem{(A)}{below left}{$A$}\diem{(B)}{below right}{$B$}\diem{(C)}{above right}{$C$}\diem{(D)}{above left}{$D$}\diem{(M)}{below}{$M$}\diem{(N)}{above}{$N$}\diem{(O)}{right}{$O$}
+~ans 7,5 | cm
+~sol
+Khi gấp để $C$ trùng $A$, nếp gấp $MN$ nằm trên đường trung trực của $AC$. Gọi $O$ là trung điểm của $AC$ thì $MN\perp AC$ tại $O$.
+Ta có $AC=\sqrt{8^2+6^2}=10$ nên $AO=5$.
+Tam giác $AOM$ vuông tại $O$ và tam giác $ABC$ vuông tại $B$ có chung góc $\widehat{BAC}$ nên đồng dạng:
+$$ \dfrac{OM}{BC}=\dfrac{AO}{AB}\Rightarrow OM=\dfrac{5\cdot6}{8}=3,75
+Hình chữ nhật nhận $O$ làm tâm đối xứng, đường thẳng $MN$ đi qua $O$ nên $OM=ON$. Vậy $MN=2\cdot3,75=7,5$ cm.
+~chk
+m=root(lambda x:x-hypot(8-x,6),0,8); r=2*sqrt(m*m-25)
+
+@ Vùng phủ sóng chung của hai trạm | 2
+Hai trạm phát sóng đặt tại $O_1$ và $O_2$ cách nhau 14 km, có vùng phủ sóng là hai hình tròn bán kính lần lượt 13 km và 15 km. Hai đường tròn biên của hai vùng cắt nhau tại $A$ và $B$.
+Tính khoảng cách giữa hai điểm $A$ và $B$ theo đơn vị kilômét.
+~fig scale=0.14
+\begin{scope}\clip (0,0) circle (13);\fill[vang] (14,0) circle (15);\end{scope}
+\draw[thick,xanh] (0,0) circle (13);\draw[thick,cam] (14,0) circle (15);\draw[dashed] (0,0)--(14,0);\draw[very thick] (5,12)--(5,-12);\draw (0,0)--(5,12)--(14,0);
+\diem{(0,0)}{left}{$O_1$}\diem{(14,0)}{right}{$O_2$}\diem{(5,12)}{above}{$A$}\diem{(5,-12)}{below}{$B$}
+~ans 24 | km
+~sol
+Đường nối tâm $O_1O_2$ là đường trung trực của dây chung $AB$, nên $AB=2AH$ với $H$ là giao điểm của $AB$ và $O_1O_2$, $AH\perp O_1O_2$.
+Tam giác $AO_1O_2$ có ba cạnh 13, 14, 15. Nửa chu vi bằng 21 nên theo công thức Heron, diện tích là $\sqrt{21\cdot8\cdot7\cdot6}=84$.
+Mặt khác diện tích bằng $\dfrac12\cdot O_1O_2\cdot AH=7AH$, suy ra $AH=12$.
+Vậy $AB=24$ km.
+~chk
+x=(169-225+196)/28; r=2*sqrt(169-x*x)
+
+@ Lối đi qua giao điểm hai đường chéo | 2
+Một mảnh vườn hình thang $ABCD$ có hai đáy $AB=10$ m và $CD=15$ m. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Qua $O$, người ta làm một lối đi thẳng song song với hai đáy, nối điểm $M$ trên cạnh $AD$ với điểm $N$ trên cạnh $BC$.
+Tính độ dài lối đi $MN$ theo đơn vị mét.
+~fig scale=0.42
+\coordinate (D) at (0,0);\coordinate (C) at (15,0);\coordinate (A) at (2,7);\coordinate (B) at (12,7);\coordinate (O) at (7.2,4.2);\coordinate (M) at (1.2,4.2);\coordinate (N) at (13.2,4.2);
+\draw[thick,fill=nen!50] (A)--(B)--(C)--(D)--cycle;\draw (A)--(C) (B)--(D);\draw[very thick,cam] (M)--(N);
+\diem{(A)}{above}{$A$}\diem{(B)}{above}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{below}{$D$}\diem{(O)}{below}{$O$}\diem{(M)}{left}{$M$}\diem{(N)}{right}{$N$}
+~ans 12 | m
+~sol
+Vì $AB\parallel CD$ nên $\dfrac{OA}{OC}=\dfrac{OB}{OD}=\dfrac{AB}{CD}=\dfrac23$. Suy ra $\dfrac{AO}{AC}=\dfrac25$ và $\dfrac{BO}{BD}=\dfrac25$.
+Trong tam giác $ACD$, $MO\parallel DC$ nên $\dfrac{MO}{DC}=\dfrac{AO}{AC}=\dfrac25$, do đó $MO=6$.
+Trong tam giác $BCD$, $ON\parallel DC$ nên $\dfrac{ON}{DC}=\dfrac{BO}{BD}=\dfrac25$, do đó $ON=6$.
+Vậy $MN=MO+ON=12$ m.
+~chk
+r=2*10*15/25
+
+@ Khoảng cách giữa hai tâm | 3
+Cho tam giác $ABC$ có $AB=13$, $BC=14$, $CA=15$. Gọi $O$ và $I$ lần lượt là tâm đường tròn ngoại tiếp và tâm đường tròn nội tiếp của tam giác.
+Tính khoảng cách $OI$ (làm tròn kết quả đến hàng phần trăm).
+~sfig scale=0.34
+\coordinate (B) at (0,0);\coordinate (C) at (14,0);\coordinate (A) at (5,12);\coordinate (O) at (7,4.125);\coordinate (I) at (6,4);\coordinate (D) at (7,-4);
+\draw[gray] (O) circle (8.125);\draw[xanh] (I) circle (4);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(D);\draw[dashed] (B)--(I) (B)--(D);
+\diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(O)}{right}{$O$}\diem{(I)}{left}{$I$}\diem{(D)}{below}{$D$}
+~ans 1,01
+~sol
+Diện tích tam giác theo công thức Heron là $S=84$, nửa chu vi $p=21$. Do đó $r=\dfrac Sp=4$ và $R=\dfrac{13\cdot14\cdot15}{4\cdot84}=8,125$.
+? Khoảng cách từ $I$ đến $O$ xuất hiện trong phương tích của $I$ đối với đường tròn $(O)$. Vậy ta tính tích $IA\cdot ID$ với $D$ là giao điểm thứ hai của $AI$ và $(O)$.
+Ta có $\widehat{DBI}=\widehat{DBC}+\widehat{CBI}=\dfrac{\widehat A}2+\dfrac{\widehat B}2$ và góc ngoài $\widehat{DIB}=\widehat{IAB}+\widehat{IBA}=\dfrac{\widehat A}2+\dfrac{\widehat B}2$. Vậy tam giác $DIB$ cân tại $D$: $DI=DB=2R\sin\dfrac A2$.
+Kẻ từ $I$ đường vuông góc với $AB$, có độ dài $r$, ta được $IA=\dfrac{r}{\sin\frac A2}$.
+Suy ra $R^2-OI^2=IA\cdot ID=2Rr$, tức là
+$$ OI^2=R^2-2Rr=8,125^2-65=1,015625
+Vậy $OI\approx1,01$.
+~chk
+O_=np.array([7,4.125]);I_=np.array([6,4.]); r=nrm(O_-I_)
+
+@ Điểm tập kết gần ba ngôi làng nhất | 3
+Ba ngôi làng nằm ở ba đỉnh của tam giác $ABC$ với $AB=3$ km, $AC=5$ km và $\widehat{BAC}=60^\circ$. Người ta muốn đặt một điểm tập kết hàng $M$ trong tam giác và làm ba con đường thẳng từ $M$ đến ba làng.
+Hỏi tổng chiều dài ba con đường nhỏ nhất là bao nhiêu kilômét?
+~fig scale=0.95
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (60:5);\coordinate (M) at (1.6,0.95);
+\draw[thick,fill=nen!40] (A)--(B)--(C)--cycle;\draw[cam,thick] (M)--(A) (M)--(B) (M)--(C);\draw (0.5,0) arc (0:60:0.5);\node at (30:0.85) {\footnotesize$60^\circ$};
+\diem{(A)}{left}{$A$}\diem{(B)}{right}{$B$}\diem{(C)}{above}{$C$}\diem{(M)}{above right}{$M$}\node[below] at (1.5,0) {3 km};\node[left] at (60:2.6) {5 km};
+~sfig scale=0.75
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (60:5);\coordinate (C1) at (120:5);\coordinate (M) at (1.9898,0.7953);\coordinate (M1) at (0.3061,2.1209);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[dashed] (A)--(C1) (C)--(C1);\draw[very thick,la] (B)--(C1);\draw[cam,thick] (M)--(A) (M)--(C) (A)--(M1);
+\diem{(A)}{below}{$A$}\diem{(B)}{right}{$B$}\diem{(C)}{above}{$C$}\diem{(C1)}{left}{$C'$}\diem{(M)}{above right}{$M$}\diem{(M1)}{above right}{$M'$}
+~ans 7 | km
+~sol
+? Tổng ba đoạn xuất phát từ một điểm rất khó chặn. Ta dùng phép quay $60^\circ$ để biến ba đoạn đó thành một đường gấp khúc nối hai điểm cố định.
+Quay tam giác $AMC$ quanh $A$ góc $60^\circ$ ra phía ngoài tam giác $ABC$, $M$ biến thành $M'$, $C$ biến thành $C'$. Khi đó tam giác $AMM'$ đều nên $MA=MM'$, và $MC=M'C'$.
+$$ MA+MB+MC=BM+MM'+M'C'\ge BC'
+Điểm $C'$ cố định vì $AC'=AC=5$ và $\widehat{BAC'}=60^\circ+60^\circ=120^\circ$. Theo định lí côsin,
+$$ BC'^2=3^2+5^2-2\cdot3\cdot5\cdot\cos120^\circ=9+25+15=49
+Dấu bằng xảy ra khi $B$, $M$, $M'$, $C'$ thẳng hàng theo thứ tự đó; điểm $M$ này tồn tại trong tam giác $ABC$ vì cả ba góc của tam giác đều nhỏ hơn $120^\circ$.
+Vậy tổng chiều dài nhỏ nhất là 7 km.
+~chk
+A_=np.zeros(2);B=np.array([3,0.]);C_=5*np.array([.5,sqrt(3)/2])
+r=round(nm(lambda v:sum(nrm(np.array(v)-p) for p in (A_,B,C_)),[[1,1],[1.5,2]]),6)
+
+@ Điểm trong hình vuông | 3
+Cho hình vuông $ABCD$ và một điểm $P$ nằm trong hình vuông sao cho $PA=1$, $PB=2$, $PC=3$.
+Hỏi góc $\widehat{APB}$ bằng bao nhiêu độ?
+~fig scale=1.25
+\coordinate (B) at (0,0);\coordinate (C) at (2.7979,0);\coordinate (D) at (2.7979,2.7979);\coordinate (A) at (0,2.7979);\coordinate (P) at (0.5054,1.9351);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[cam,thick] (A)--(P) node[pos=0.4,right]{1};\draw[cam,thick] (B)--(P) node[midway,right]{2};\draw[cam,thick] (C)--(P) node[midway,above right]{3};
+\diem{(A)}{above left}{$A$}\diem{(B)}{below left}{$B$}\diem{(C)}{below right}{$C$}\diem{(D)}{above right}{$D$}\diem{(P)}{right}{$P$}
+~sfig scale=1.1
+\coordinate (B) at (0,0);\coordinate (C) at (2.7979,0);\coordinate (D) at (2.7979,2.7979);\coordinate (A) at (0,2.7979);\coordinate (P) at (0.5054,1.9351);\coordinate (Q) at (1.9351,-0.5054);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[cam,thick] (A)--(P) (B)--(P)--(C);\draw[la,thick] (B)--(Q)--(C);\draw[xanh,thick,dashed] (P)--(Q);
+\diem{(A)}{above left}{$A$}\diem{(B)}{below left}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above right}{$D$}\diem{(P)}{above right}{$P$}\diem{(Q)}{below}{$Q$}
+~ans 135 | độ
+~sol
+? Ba độ dài 1, 2, 3 xuất phát từ cùng một điểm nên chưa tạo thành tam giác nào. Phép quay $90^\circ$ quanh $B$ biến $A$ thành $C$ sẽ đưa chúng về cùng một hình.
+Quay tam giác $BPA$ quanh $B$ góc $90^\circ$ sao cho $A$ biến thành $C$, $P$ biến thành $Q$. Khi đó $BQ=BP=2$, $QC=PA=1$ và $\widehat{PBQ}=90^\circ$.
+Tam giác $PBQ$ vuông cân tại $B$ nên $PQ=2\sqrt2$ và $\widehat{BQP}=45^\circ$.
+Trong tam giác $PQC$ có $PQ^2+QC^2=8+1=9=PC^2$ nên $\widehat{PQC}=90^\circ$.
+Do đó $\widehat{APB}=\widehat{CQB}=\widehat{BQP}+\widehat{PQC}=45^\circ+90^\circ=135^\circ$.
+~chk
+s=opt.fsolve(lambda v:[hypot(v[0],v[2]-v[1])-1,hypot(v[0],v[1])-2,hypot(v[2]-v[0],v[1])-3],[0.5,1.9,2.8]); P=np.array(s[:2]);A_=np.array([0,s[2]]);B=np.zeros(2); r=degrees(acos(dot(A_-P,B-P)/nrm(A_-P)/nrm(B-P)))

@@ -1,0 +1,12 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) rectangle (10.7,1.5);\draw (0,0.75)--(10.7,0.75) (1.4,0)--(1.4,1.5);\node at (0.7,1.12) {$x$};\node at (0.7,0.37) {$g'(x)$};\node[right] at (1.35,1.12) {$-\infty$};\node[left] at (10.75,1.12) {$+\infty$};\node at (2.69,1.12) {$-1$};\node at (2.69,0.37) {$0$};\node at (3.81,1.12) {$0$};\node at (3.81,0.37) {$0$};\node at (4.93,1.12) {$1$};\node at (4.93,0.37) {$0$};\node at (6.05,1.12) {$2$};\node at (6.05,0.37) {$0$};\node at (7.17,1.12) {$3$};\node at (7.17,0.37) {$0$};\node at (8.29,1.12) {$4$};\node at (8.29,0.37) {$0$};\node at (9.41,1.12) {$5$};\node at (9.41,0.37) {$0$};\node at (2.13,0.37) {$-$};\node at (3.25,0.37) {$+$};\node at (4.37,0.37) {$-$};\node at (5.49,0.37) {$+$};\node at (6.61,0.37) {$-$};\node at (7.73,0.37) {$+$};\node at (8.85,0.37) {$-$};\node at (9.97,0.37) {$+$};
+\end{tikzpicture}

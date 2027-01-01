@@ -226,3 +226,40 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .chuyen p{margin:0}
 .chuyen.loi{border-left-color:var(--bad)}
 .chuyen .btn{flex:none}
+/* Bộ luyện 15 câu của mỗi dạng nâng cao. */
+.lt-the{margin:0 0 20px}
+.lt-nw{white-space:nowrap}
+.lt-moi{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:16px 20px;line-height:1.6}
+.lt-moi>span{flex:1 1 320px;max-width:70ch}
+.adv .lt-moi .btn-p{color:var(--on-brand)}
+.adv-g.lt-xong{background:color-mix(in oklab,var(--ok) 18%,var(--surface))}
+.lt-luat{max-width:82ch;line-height:1.6;margin:0 0 12px}
+.lt-thanh{position:sticky;top:var(--head-h);z-index:5;display:flex;align-items:center;gap:8px 16px;padding:10px 12px;margin:0 0 4px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r)}
+.lt-so{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.lt-so::-webkit-scrollbar{display:none}
+.lt-diem{margin-left:auto;white-space:nowrap}
+.lt-n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid var(--edge);background:var(--surface-2);color:var(--ink);font:700 14px/1 var(--font)}
+button.lt-n{cursor:pointer}
+button.lt-n:hover{border-color:var(--brand)}
+.lt-n.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.lt-n.no{border-color:var(--bad);color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--surface))}
+.lt-n.xem{background:color-mix(in oklab,var(--sun) 45%,var(--surface));border-style:dashed}
+.lt-cau{scroll-margin-top:calc(var(--head-h) + 68px)}
+.lt-cau .adv-ex-h{flex-wrap:nowrap;align-items:flex-start;margin-bottom:8px}
+.lt-cau .adv-ex-h h3{margin:3px 0 0;flex:1;min-width:0}
+.lt-cau .adv-ex-h .adv-g{margin-top:4px}
+.adv-g.lv-1{background:color-mix(in oklab,var(--mint) 18%,var(--surface))}
+.adv-g.lv-2{background:color-mix(in oklab,var(--sky) 22%,var(--surface))}
+.adv-g.lv-3{background:color-mix(in oklab,var(--sun) 34%,var(--surface))}
+.lt-cau .adv-q p{margin:0 0 8px}
+.lt-cau .ask{margin-top:4px}
+.lt-cau .ask-row{margin-top:0}
+.lt-buoc{gap:12px}
+.lt-buoc p:last-child{margin-bottom:0}
+.lt-ket{margin-top:20px;padding:18px 20px;scroll-margin-top:calc(var(--head-h) + 68px)}
+.lt-ket h2{font-size:20px;margin:0 0 6px}
+.lt-to{margin:0;font-size:17px}
+.lt-to b{font:700 30px/1.2 var(--font-head)}
+.lt-ket .muted{margin:4px 0 0}
+@media(max-width:560px){.lt-the{gap:6px;flex-wrap:nowrap}.lt-the a{flex:1 1 auto;padding:8px 6px;font-size:15px;text-align:center;text-wrap:balance}.lt-ket,.lt-moi{padding:14px}.lt-cau .adv-ex-h{flex-wrap:wrap}.lt-cau .adv-ex-h h3{flex-basis:calc(100% - 44px)}.lt-thanh{margin-inline:-4px;padding:8px}}
+.lt-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

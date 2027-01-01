@@ -1,0 +1,13 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.42]
+\filldraw[fill=nen,thick] (0,0)--(33:3.2) arc (33:327:3.2)--cycle;\draw[dashed,gray] (33:3.2) arc (33:-33:3.2);\node[left] at (118:1.5) {6 dm};\draw (0,0)--(110:3.2);\draw[->,very thick] (4,0)--(5.4,0);
+\begin{scope}[shift={(8.6,-1.3)}]\filldraw[fill=nen!60,thick] (-2.61,1.85)--(0,-0.9)--(2.61,1.85);\filldraw[fill=vang!60,thick] (0,1.85) ellipse (2.61 and 0.6);\draw[dashed] (0,1.85)--(0,-0.9);\draw (0,1.85)--(2.61,1.85);\node[above] at (1.3,1.8) {$r$};\node[left] at (0,0.8) {$h$};\node[right] at (1.5,0.3) {6};\end{scope}
+\end{tikzpicture}

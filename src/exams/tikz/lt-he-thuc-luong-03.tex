@@ -1,0 +1,16 @@
+\usetikzlibrary{decorations.pathreplacing}
+\colorlet{xanh}{blue!70!black}\colorlet{cam}{orange!90!black}\colorlet{la}{green!45!black}\colorlet{do}{red!75!black}\colorlet{nen}{blue!9}\colorlet{vang}{yellow!35}\colorlet{xam}{gray!22}
+\newcommand{\luoi}[2]{\draw[thick] (0,0) grid (#1,#2);}
+\newcommand{\oso}[3]{\node at ({#1-0.5},{#2-0.5}) {#3};}
+\newcommand{\too}[3]{\fill[#3] ({#1-1},{#2-1}) rectangle (#1,#2);}
+\newcommand{\truc}[4]{\draw[->] (#1,0)--(#2,0) node[below]{$x$};\draw[->] (0,#3)--(0,#4) node[left]{$y$};\node[below left] at (0,0) {$O$};}
+\newcommand{\diem}[3]{\node[circle,fill,inner sep=1.05pt,label={[inner sep=2pt]#2:{#3}}] at #1 {};}
+\newcommand{\kt}[4]{\draw[<->,thin] #1--#2 node[midway,#4]{#3};}
+\newcommand{\gv}[3]{\draw[thin] ($(#2)!2.2mm!(#1)$)--($($(#2)!2.2mm!(#1)$)+($(#2)!2.2mm!(#3)$)-(#2)$)--($(#2)!2.2mm!(#3)$);}
+\begin{tikzpicture}[scale=0.062]
+\coordinate (H) at (94.6,0);\coordinate (A) at (0,0);\coordinate (B) at (40,0);\coordinate (C) at (94.6,54.6);
+\draw[thick] (-4,0)--(102,0);\draw[line width=2pt,xanh] (H)--(C);\draw (A)--(C)--(B);
+\draw (12,0) arc (0:30:12);\node at (15:18) {$30^\circ$};\draw (50,0) arc (0:45:10);\node at (57,5.5) {$45^\circ$};
+\draw (90.6,0)--(90.6,4)--(94.6,4);
+\diem{(A)}{below}{$A$}\diem{(B)}{below}{$B$}\diem{(H)}{below}{$H$}\diem{(C)}{above}{$C$}\kt{(0,-11)}{(40,-11)}{40 m}{below}
+\end{tikzpicture}

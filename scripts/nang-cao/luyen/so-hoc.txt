@@ -1,0 +1,211 @@
+intro: Số học không cần nhiều công thức nhưng cần quan sát tinh. Hãy chuyển câu chuyện thành phương trình nghiệm nguyên hoặc điều kiện chia hết, rồi khai thác ước số, số dư và tính chẵn lẻ.
+
+@ Ba dãy đèn cùng bật sáng | 1
+Ba dãy đèn trang trí cùng bật sáng lúc 19 giờ. Sau đó, dãy thứ nhất cứ 12 giây lại sáng một lần, dãy thứ hai cứ 18 giây lại sáng một lần, dãy thứ ba cứ 20 giây lại sáng một lần.
+Hỏi trong khoảng thời gian từ 19 giờ đến hết 20 giờ (tính cả hai thời điểm đầu và cuối), cả ba dãy đèn cùng sáng bao nhiêu lần?
+~fig x=0.085cm,y=0.9cm
+\draw[->] (0,0)--(66,0);\node[left] at (-1,0) {dãy 1};\filldraw[fill=vang] (0,0) circle (2.6pt);\node[below] at (0,-0.05) {\scriptsize 0};\filldraw[fill=vang] (12,0) circle (2.6pt);\node[below] at (12,-0.05) {\scriptsize 12};\filldraw[fill=vang] (24,0) circle (2.6pt);\node[below] at (24,-0.05) {\scriptsize 24};\filldraw[fill=vang] (36,0) circle (2.6pt);\node[below] at (36,-0.05) {\scriptsize 36};\filldraw[fill=vang] (48,0) circle (2.6pt);\node[below] at (48,-0.05) {\scriptsize 48};\filldraw[fill=vang] (60,0) circle (2.6pt);\node[below] at (60,-0.05) {\scriptsize 60};\draw[->] (0,-1)--(66,-1);\node[left] at (-1,-1) {dãy 2};\filldraw[fill=cam] (0,-1) circle (2.6pt);\node[below] at (0,-1.05) {\scriptsize 0};\filldraw[fill=cam] (18,-1) circle (2.6pt);\node[below] at (18,-1.05) {\scriptsize 18};\filldraw[fill=cam] (36,-1) circle (2.6pt);\node[below] at (36,-1.05) {\scriptsize 36};\filldraw[fill=cam] (54,-1) circle (2.6pt);\node[below] at (54,-1.05) {\scriptsize 54};\draw[->] (0,-2)--(66,-2);\node[left] at (-1,-2) {dãy 3};\filldraw[fill=la] (0,-2) circle (2.6pt);\node[below] at (0,-2.05) {\scriptsize 0};\filldraw[fill=la] (20,-2) circle (2.6pt);\node[below] at (20,-2.05) {\scriptsize 20};\filldraw[fill=la] (40,-2) circle (2.6pt);\node[below] at (40,-2.05) {\scriptsize 40};\filldraw[fill=la] (60,-2) circle (2.6pt);\node[below] at (60,-2.05) {\scriptsize 60};\node[right] at (66,-2) {\footnotesize giây};
+~ans 21 | lần
+~sol
+Khoảng thời gian giữa hai lần cả ba dãy cùng sáng là bội chung nhỏ nhất của $12$, $18$, $20$.
+Ta có $12=2^2\cdot3$, $18=2\cdot3^2$, $20=2^2\cdot5$ nên $\mathrm{BCNN}(12;18;20)=2^2\cdot3^2\cdot5=180$ (giây).
+Một giờ có 3600 giây, gồm $3600:180=20$ khoảng. Tính cả lần đầu tiên lúc 19 giờ, số lần cùng sáng là $20+1=21$.
+~chk
+r=sum(1 for s in range(3601) if s%12==0 and s%18==0 and s%20==0)
+
+@ Xếp gạch thành hình chữ nhật | 1
+Có 360 viên gạch hình vuông giống nhau. Người thợ muốn dùng hết số gạch này để lát kín một hình chữ nhật, các viên gạch đặt sát nhau và không chồng lên nhau.
+Hỏi có bao nhiêu hình chữ nhật khác nhau có thể lát được? (Hai hình chữ nhật có cùng kích thước nhưng đổi chiều dài với chiều rộng được coi là như nhau.)
+~fig scale=0.28
+\draw[thick,fill=nen] (0,0) rectangle (24,15);\draw[step=1,gray!70,very thin] (0,0) grid (24,15);\draw[thick] (0,0) rectangle (24,15);\node[below] at (12,-0.2) {24 viên};\node[left] at (-0.2,7.5) {15 viên};
+~ans 12 | hình
+~sol
+Gọi $a$, $b$ là số viên gạch dọc theo hai cạnh của hình chữ nhật: $ab=360$ với $a$, $b$ nguyên dương, $a\le b$.
+Ta có $360=2^3\cdot3^2\cdot5$ nên số ước dương của 360 là $(3+1)(2+1)(1+1)=24$.
+Mỗi ước $a$ cho đúng một cặp $(a;b)$. Vì 360 không phải số chính phương nên không có cặp nào $a=b$, do đó các ước chia thành $24:2=12$ cặp không kể thứ tự.
+Vậy lát được 12 hình chữ nhật khác nhau.
+~chk
+r=sum(1 for a in range(1,361) if 360%a==0 and a*a<=360)
+
+@ Chữ số tận cùng | 1
+Một loại virus máy tính lây lan theo quy luật: mỗi máy nhiễm virus gửi bản sao đến đúng 7 máy mới trong bước tiếp theo. Ở bước thứ $n$, số máy nhiễm mới là $7^n$.
+Hỏi số máy nhiễm mới ở bước thứ 2027 có chữ số tận cùng là chữ số nào?
+~ans 3
+~sol
+Xét chữ số tận cùng của các lũy thừa đầu tiên của 7: $7^1=7$, $7^2=49$, $7^3=343$, $7^4=2401$.
+Vì $7^4$ tận cùng bằng 1 nên các chữ số tận cùng lặp lại theo chu kì 4: $7;9;3;1;7;9;3;1;\dots$
+Ta có $2027=4\cdot506+3$ nên $7^{2027}=\left(7^4\right)^{506}\cdot7^3$ có cùng chữ số tận cùng với $7^3=343$, tức là chữ số 3.
+~chk
+r=pow(7,2027,10)
+
+@ Phân thức nhận giá trị nguyên | 1
+Cho biểu thức $A=\dfrac{2n^2+n+10}{n+2}$ với $n$ là số nguyên khác $-2$.
+Hỏi có bao nhiêu giá trị của $n$ để $A$ nhận giá trị nguyên?
+~ans 10 | giá trị
+~sol
+? Tử có bậc cao hơn mẫu nên ta chia đa thức trước. Phần dư là một hằng số, điều kiện chia hết lúc đó trở nên đơn giản.
+Ta có $2n^2+n+10=(n+2)(2n-3)+16$ nên $A=2n-3+\dfrac{16}{n+2}$.
+Vì $2n-3$ nguyên nên $A$ nguyên khi và chỉ khi $n+2$ là ước của 16.
+Số 16 có các ước $\pm1;\pm2;\pm4;\pm8;\pm16$, gồm 10 ước. Mỗi ước cho đúng một giá trị của $n$.
+Vậy có 10 giá trị của $n$.
+~chk
+r=sum(1 for n in range(-5000,5000) if n!=-2 and (2*n*n+n+10)%(n+2)==0)
+
+@ Mua bút và vở vừa hết tiền | 1
+Lan mang 200 nghìn đồng đi mua bút và vở. Mỗi chiếc bút giá 7 nghìn đồng, mỗi quyển vở giá 12 nghìn đồng. Lan mua cả hai loại và tiêu vừa hết số tiền mang theo.
+Hỏi Lan mua được nhiều nhất bao nhiêu món (tính tổng số bút và vở)?
+~ans 25 | món
+~sol
+Gọi $x$, $y$ là số bút và số vở ($x,y$ nguyên dương). Ta có phương trình $7x+12y=200$.
+Xét theo số dư khi chia cho 7: $12y$ và $200$ có cùng số dư, mà $12y=7y+5y$, $200=7\cdot28+4$ nên $5y$ chia 7 dư 4. Thử $y=0;1;\dots;6$ thấy chỉ $y=5$ thỏa mãn ($25=21+4$). Vậy $y=7k+5$ với $k$ là số nguyên không âm.
+Vì $12y<200$ nên $y\le16$, suy ra $y=5$ hoặc $y=12$.
+Với $y=5$: $x=20$, tổng là 25 món. Với $y=12$: $x=8$, tổng là 20 món.
+Vậy Lan mua được nhiều nhất 25 món.
+~chk
+r=max(x+y for x in range(1,40) for y in range(1,40) if 7*x+12*y==200)
+
+@ Số sách trong thư viện nhỏ | 2
+Một tủ sách có ít hơn 315 quyển. Nếu xếp mỗi chồng 5 quyển thì thừa 2 quyển, xếp mỗi chồng 7 quyển thì thừa 3 quyển, xếp mỗi chồng 9 quyển thì thừa 4 quyển.
+Hỏi tủ sách có bao nhiêu quyển?
+~ans 157 | quyển
+~sol
+Gọi $x$ là số sách, $0<x<315$. Theo đề bài, $x=5a+2=7b+3=9c+4$ với $a$, $b$, $c$ là các số tự nhiên.
+? Ba số dư 2, 3, 4 đều gần bằng một nửa số chia 5, 7, 9. Nhân đôi lên: $2x$ sẽ chỉ thiếu 1 đơn vị là chia hết.
+Ta có $2x+1=10a+5=14b+7=18c+9$, nên $2x+1$ chia hết cho cả 5, 7 và 9.
+Ba số 5, 7, 9 đôi một nguyên tố cùng nhau nên $2x+1$ chia hết cho $5\cdot7\cdot9=315$.
+Mà $2x+1$ là số lẻ và $1<2x+1<631$ nên $2x+1=315$ (loại 630 vì là số chẵn). Vậy $x=157$.
+~chk
+L=[x for x in range(1,315) if x%5==2 and x%7==3 and x%9==4]; assert len(L)==1; r=L[0]
+
+@ Những số bánh không thể mua được | 2
+Một cửa hàng chỉ bán bánh theo hộp nguyên: hộp nhỏ có 5 chiếc và hộp lớn có 8 chiếc. Chẳng hạn, khách có thể mua đúng 13 chiếc (một hộp mỗi loại) nhưng không thể mua đúng 12 chiếc.
+Hỏi số bánh lớn nhất mà khách không thể mua đúng là bao nhiêu?
+~sfig x=0.95cm,y=0.68cm
+\filldraw[fill=vang] (0,0) rectangle (1,-1);\node at (0.5,-0.5) {0};\filldraw[fill=white] (1,0) rectangle (2,-1);\node at (1.5,-0.5) {1};\filldraw[fill=white] (2,0) rectangle (3,-1);\node at (2.5,-0.5) {2};\filldraw[fill=white] (3,0) rectangle (4,-1);\node at (3.5,-0.5) {3};\filldraw[fill=white] (4,0) rectangle (5,-1);\node at (4.5,-0.5) {4};\filldraw[fill=vang] (0,-1) rectangle (1,-2);\node at (0.5,-1.5) {5};\filldraw[fill=white] (1,-1) rectangle (2,-2);\node at (1.5,-1.5) {6};\filldraw[fill=white] (2,-1) rectangle (3,-2);\node at (2.5,-1.5) {7};\filldraw[fill=vang] (3,-1) rectangle (4,-2);\node at (3.5,-1.5) {8};\filldraw[fill=white] (4,-1) rectangle (5,-2);\node at (4.5,-1.5) {9};\filldraw[fill=vang] (0,-2) rectangle (1,-3);\node at (0.5,-2.5) {10};\filldraw[fill=white] (1,-2) rectangle (2,-3);\node at (1.5,-2.5) {11};\filldraw[fill=white] (2,-2) rectangle (3,-3);\node at (2.5,-2.5) {12};\filldraw[fill=vang] (3,-2) rectangle (4,-3);\node at (3.5,-2.5) {13};\filldraw[fill=white] (4,-2) rectangle (5,-3);\node at (4.5,-2.5) {14};\filldraw[fill=vang] (0,-3) rectangle (1,-4);\node at (0.5,-3.5) {15};\filldraw[fill=vang] (1,-3) rectangle (2,-4);\node at (1.5,-3.5) {16};\filldraw[fill=white] (2,-3) rectangle (3,-4);\node at (2.5,-3.5) {17};\filldraw[fill=vang] (3,-3) rectangle (4,-4);\node at (3.5,-3.5) {18};\filldraw[fill=white] (4,-3) rectangle (5,-4);\node at (4.5,-3.5) {19};\filldraw[fill=vang] (0,-4) rectangle (1,-5);\node at (0.5,-4.5) {20};\filldraw[fill=vang] (1,-4) rectangle (2,-5);\node at (1.5,-4.5) {21};\filldraw[fill=white] (2,-4) rectangle (3,-5);\node at (2.5,-4.5) {22};\filldraw[fill=vang] (3,-4) rectangle (4,-5);\node at (3.5,-4.5) {23};\filldraw[fill=vang] (4,-4) rectangle (5,-5);\node at (4.5,-4.5) {24};\filldraw[fill=vang] (0,-5) rectangle (1,-6);\node at (0.5,-5.5) {25};\filldraw[fill=vang] (1,-5) rectangle (2,-6);\node at (1.5,-5.5) {26};\filldraw[fill=white] (2,-5) rectangle (3,-6);\node at (2.5,-5.5) {27};\filldraw[fill=vang] (3,-5) rectangle (4,-6);\node at (3.5,-5.5) {28};\filldraw[fill=vang] (4,-5) rectangle (5,-6);\node at (4.5,-5.5) {29};\filldraw[fill=vang] (0,-6) rectangle (1,-7);\node at (0.5,-6.5) {30};\filldraw[fill=vang] (1,-6) rectangle (2,-7);\node at (1.5,-6.5) {31};\filldraw[fill=vang] (2,-6) rectangle (3,-7);\node at (2.5,-6.5) {32};\filldraw[fill=vang] (3,-6) rectangle (4,-7);\node at (3.5,-6.5) {33};\filldraw[fill=vang] (4,-6) rectangle (5,-7);\node at (4.5,-6.5) {34};\draw[very thick,do] (2,-5) rectangle (3,-6);\node[below] at (2.5,-7) {\footnotesize ô tô màu: số bánh mua được};
+~ans 27 | chiếc
+~sol
+Khách mua được đúng $n$ chiếc khi và chỉ khi $n=5x+8y$ với $x$, $y$ là các số tự nhiên.
+? Cố định số dư của $n$ khi chia cho 5. Với mỗi số dư, số hộp lớn ít nhất cần dùng là xác định, từ đó biết số nhỏ nhất mua được.
+Các số $0;8;16;24;32$ (ứng với $y=0;1;2;3;4$) chia cho 5 có số dư lần lượt là $0;3;1;4;2$, đủ cả năm số dư.
+Với mỗi số dư, mọi số không nhỏ hơn số tương ứng ở trên đều mua được (thêm hộp nhỏ), còn các số nhỏ hơn đều không mua được vì cần ít nhất chừng ấy hộp lớn.
+Số dư 2 cần ít nhất 32 chiếc, nên số lớn nhất không mua được là $32-5=27$.
+Các số dư còn lại cho số lớn nhất không mua được là $3;11;19$, đều nhỏ hơn 27. Vậy đáp số là 27.
+~chk
+S={5*x+8*y for x in range(60) for y in range(60)}; r=max(n for n in range(200) if n not in S)
+
+@ Hai máy bơm | 2
+Hai máy bơm cùng hoạt động thì bơm đầy một bể cạn trong đúng 6 giờ. Nếu hoạt động riêng thì máy thứ nhất bơm đầy bể trong $x$ giờ, máy thứ hai bơm đầy bể trong $y$ giờ, với $x$, $y$ là các số nguyên dương.
+Hỏi có bao nhiêu cặp số $(x;y)$ thỏa mãn?
+~ans 9 | cặp
+~sol
+Mỗi giờ hai máy bơm được $\dfrac1x$ và $\dfrac1y$ bể nên $\dfrac1x+\dfrac1y=\dfrac16$, tức là $6x+6y=xy$.
+? Chuyển về dạng tích bằng cách thêm 36 vào hai vế: đây là kĩ thuật cơ bản nhất khi gặp phương trình có $xy$, $x$ và $y$.
+$$ xy-6x-6y+36=36\Leftrightarrow(x-6)(y-6)=36
+Từ $\dfrac1x<\dfrac16$ suy ra $x>6$, tương tự $y>6$. Vì vậy $x-6$ là ước dương của 36.
+Số 36 có 9 ước dương, mỗi ước cho đúng một cặp $(x;y)$. Vậy có 9 cặp.
+~chk
+r=sum(1 for x in range(1,200) for y in range(1,200) if 6*(x+y)==x*y)
+
+@ Khối đồng diễn hình vuông | 2
+Một đoàn đồng diễn xếp vừa đủ thành một khối hình vuông (số hàng bằng số cột). Sau khi có thêm 100 người, cả đoàn lại xếp vừa đủ thành một khối hình vuông lớn hơn.
+Hỏi lúc đầu đoàn đồng diễn có bao nhiêu người?
+~sfig scale=0.14
+\filldraw[fill=vang,thick] (0,0) rectangle (26,26);\filldraw[fill=nen,thick] (0,0) rectangle (20,20);\node at (10,10) {$x^2$ người};\node at (23,23) {};\draw[<->] (0,-2)--(20,-2) node[midway,below]{$x$};\draw[<->] (28,0)--(28,26) node[midway,right]{$y$};\node at (13,23) {thêm 100 người};
+~ans 576 | người
+~sol
+Gọi số hàng lúc đầu và lúc sau lần lượt là $a$, $b$ ($a,b$ nguyên dương, $a<b$). Ta có
+$$ b^2-a^2=100\Leftrightarrow(b-a)(b+a)=100
+Hai số $b-a$ và $b+a$ có hiệu bằng $2a$ là số chẵn nên cùng tính chẵn lẻ. Tích của chúng bằng 100 là số chẵn nên cả hai cùng chẵn.
+Các cách viết 100 thành tích hai số chẵn dương là $2\cdot50$ và $10\cdot10$. Vì $b-a<b+a$ nên $b-a=2$, $b+a=50$.
+Suy ra $a=24$, $b=26$. Lúc đầu đoàn có $24^2=576$ người.
+~chk
+L=[a*a for a in range(1,200) if isqrt(a*a+100)**2==a*a+100]; assert len(L)==1; r=L[0]
+
+@ Số chữ số 0 ở tận cùng | 2
+Một phần mềm tính và in ra số $2027!=1\cdot2\cdot3\cdots2027$ dưới dạng đầy đủ trong hệ thập phân.
+Hỏi số này có tận cùng bằng bao nhiêu chữ số 0 liên tiếp?
+~ans 505 | chữ số
+~sol
+Mỗi chữ số 0 ở tận cùng ứng với một thừa số $10=2\cdot5$. Trong $2027!$, số thừa số 2 nhiều hơn số thừa số 5, nên số chữ số 0 tận cùng bằng số mũ của 5 khi phân tích $2027!$ ra thừa số nguyên tố.
+? Mỗi bội của 5 góp ít nhất một thừa số 5, mỗi bội của 25 góp thêm một thừa số nữa, và cứ thế với 125, 625.
+Từ 1 đến 2027 có $405$ bội của $5$, $81$ bội của $25$, $16$ bội của $125$ và $3$ bội của $625$; không có bội nào của $3125$.
+Số mũ của 5 là $405+81+16+3=505$. Vậy số đó có 505 chữ số 0 ở tận cùng.
+~chk
+r=sum(2027//5**k for k in range(1,6))
+
+@ Mật mã của chiếc két | 2
+Mật mã của một chiếc két là một số có bốn chữ số dạng $\overline{aabb}$ (hai chữ số đầu giống nhau, hai chữ số cuối giống nhau, $a\ne0$). Chủ két chỉ nhớ rằng số này là bình phương của một số tự nhiên.
+Tìm mật mã của chiếc két.
+~fig scale=1.1
+\foreach \i/\t in {0/a,1/a,2/b,3/b} {\filldraw[fill=nen,thick,rounded corners=2pt] (\i*1.1,0) rectangle (\i*1.1+1,1.2);\node at (\i*1.1+0.5,0.6) {\Large$\t$};}
+~ans 7744
+~sol
+Ta có $\overline{aabb}=1100a+11b=11(100a+b)$. Đặt $\overline{aabb}=k^2$.
+Vì $k^2$ chia hết cho số nguyên tố 11 nên $k^2$ chia hết cho 121, suy ra $100a+b$ chia hết cho 11. Mà $100a+b=99a+(a+b)$ nên $a+b$ chia hết cho 11.
+Do $1\le a+b\le18$ nên $a+b=11$. Khi đó
+$$ k^2=11(99a+11)=121(9a+1)
+Vậy $9a+1$ là số chính phương với $2\le a\le9$. Thử lần lượt: $19;28;37;46;55;64;73;82$, chỉ có $64=8^2$ ứng với $a=7$, $b=4$.
+Vậy mật mã là $7744=88^2$.
+~chk
+L=[1100*a+11*b for a in range(1,10) for b in range(10) if isqrt(1100*a+11*b)**2==1100*a+11*b]; assert len(L)==1; r=L[0]
+
+@ Những phân số chưa tối giản | 2
+Xét các phân số $\dfrac{3n+4}{5n+1}$ với $n$ là các số nguyên từ 1 đến 100.
+Hỏi trong các phân số này có bao nhiêu phân số chưa tối giản?
+~ans 6 | phân số
+~sol
+Gọi $d$ là ước chung lớn nhất của $3n+4$ và $5n+1$. Khi đó $d$ là ước của
+$$ 5(3n+4)-3(5n+1)=17
+Vì 17 là số nguyên tố nên $d=1$ hoặc $d=17$. Phân số chưa tối giản khi và chỉ khi $d=17$.
+Nếu $17\mid3n+4$ thì từ đẳng thức trên $17\mid3(5n+1)$, kéo theo $17\mid5n+1$. Vậy chỉ cần tìm $n$ để $3n+4$ chia hết cho 17.
+Ta có $3n+4=3(n-10)+34$, nên $17\mid3n+4\Leftrightarrow17\mid n-10$.
+Các giá trị $n$ từ 1 đến 100 là $10;27;44;61;78;95$. Vậy có 6 phân số chưa tối giản.
+~chk
+r=sum(1 for n in range(1,101) if gcd(3*n+4,5*n+1)>1)
+
+@ Khi nào tổng các giai thừa là số chính phương | 3
+Với mỗi số nguyên dương $n$, đặt $S_n=1!+2!+3!+\dots+n!$.
+Tính tổng tất cả các giá trị của $n$ để $S_n$ là số chính phương.
+~ans 4
+~sol
+Tính các giá trị đầu: $S_1=1$, $S_2=3$, $S_3=9$, $S_4=33$. Trong đó $S_1=1^2$ và $S_3=3^2$ là số chính phương.
+? Với $n$ lớn thì không thể tính trực tiếp. Từ $5!=120$ trở đi, mọi giai thừa đều tận cùng bằng 0, vậy chữ số tận cùng của tổng không thay đổi nữa.
+Với $n\ge5$, các số $5!,6!,\dots,n!$ đều chia hết cho 10 nên $S_n$ có cùng chữ số tận cùng với $S_4=33$, tức là chữ số 3.
+Số chính phương chỉ có thể tận cùng bằng $0;1;4;5;6;9$. Do đó $S_n$ không phải số chính phương với mọi $n\ge4$.
+Vậy $n\in\{1;3\}$, tổng các giá trị là 4.
+~chk
+L=[];s=0
+for n in range(1,60):
+    s+=fac(n)
+    if isqrt(s)**2==s: L.append(n)
+r=sum(L)
+
+@ Lũy thừa của 2 cộng 36 | 3
+Một mẫu vi khuẩn ban đầu có 1 tế bào, sau mỗi lần phân chia số tế bào tăng gấp đôi, nên sau $n$ lần phân chia có $2^n$ tế bào. Khi thêm vào 36 tế bào cùng loại, người ta có thể xếp tất cả các tế bào thành một lưới hình vuông vừa đủ.
+Tìm số tự nhiên $n$.
+~ans 6
+~sol
+Ta cần tìm số tự nhiên $n$ sao cho $2^n+36=k^2$ với $k$ là số tự nhiên.
+? Chuyển 36 sang vế kia để có hiệu hai bình phương. Tích hai số bằng một lũy thừa của 2 thì mỗi số cũng phải là lũy thừa của 2.
+$$ 2^n=k^2-36=(k-6)(k+6)
+Vì $k-6>0$ nên $k-6=2^a$, $k+6=2^b$ với $a$, $b$ là các số tự nhiên, $a<b$, $a+b=n$. Trừ hai đẳng thức:
+$$ 2^b-2^a=12\Leftrightarrow2^a\left(2^{b-a}-1\right)=2^2\cdot3
+Thừa số $2^{b-a}-1$ là số lẻ nên $2^a=4$ và $2^{b-a}-1=3$. Suy ra $a=2$, $b=4$.
+Vậy $n=a+b=6$. Thử lại: $2^6+36=100=10^2$.
+~chk
+L=[n for n in range(0,300) if isqrt(2**n+36)**2==2**n+36]; assert len(L)==1; r=L[0]
+
+@ Những bóng đèn được bấm đúng ba lần | 3
+Một hành lang có 1000 bóng đèn đánh số từ 1 đến 1000. Có 1000 người lần lượt đi qua; người thứ $k$ bấm công tắc của tất cả các bóng đèn có số thứ tự là bội của $k$ (mỗi bóng một lần).
+Hỏi sau khi cả 1000 người đi qua, có bao nhiêu bóng đèn được bấm đúng 3 lần?
+~fig x=0.62cm,y=0.55cm
+\fill[vang] (1,-1) rectangle (2,0);\fill[vang] (2,-1) rectangle (3,0);\fill[vang] (3,-1) rectangle (4,0);\fill[vang] (4,-1) rectangle (5,0);\fill[vang] (5,-1) rectangle (6,0);\fill[vang] (6,-1) rectangle (7,0);\fill[vang] (7,-1) rectangle (8,0);\fill[vang] (8,-1) rectangle (9,0);\fill[vang] (9,-1) rectangle (10,0);\fill[vang] (10,-1) rectangle (11,0);\fill[vang] (11,-1) rectangle (12,0);\fill[vang] (12,-1) rectangle (13,0);\fill[vang] (2,-2) rectangle (3,-1);\fill[vang] (4,-2) rectangle (5,-1);\fill[vang] (6,-2) rectangle (7,-1);\fill[vang] (8,-2) rectangle (9,-1);\fill[vang] (10,-2) rectangle (11,-1);\fill[vang] (12,-2) rectangle (13,-1);\fill[vang] (3,-3) rectangle (4,-2);\fill[vang] (6,-3) rectangle (7,-2);\fill[vang] (9,-3) rectangle (10,-2);\fill[vang] (12,-3) rectangle (13,-2);\fill[vang] (4,-4) rectangle (5,-3);\fill[vang] (8,-4) rectangle (9,-3);\fill[vang] (12,-4) rectangle (13,-3);\fill[vang] (5,-5) rectangle (6,-4);\fill[vang] (10,-5) rectangle (11,-4);\fill[vang] (6,-6) rectangle (7,-5);\fill[vang] (12,-6) rectangle (13,-5);\draw[xstep=0.62cm,ystep=0.55cm] (1,0) grid (13,-6);\node at (1.5,0.5) {\footnotesize 1};\node at (2.5,0.5) {\footnotesize 2};\node at (3.5,0.5) {\footnotesize 3};\node at (4.5,0.5) {\footnotesize 4};\node at (5.5,0.5) {\footnotesize 5};\node at (6.5,0.5) {\footnotesize 6};\node at (7.5,0.5) {\footnotesize 7};\node at (8.5,0.5) {\footnotesize 8};\node at (9.5,0.5) {\footnotesize 9};\node at (10.5,0.5) {\footnotesize 10};\node at (11.5,0.5) {\footnotesize 11};\node at (12.5,0.5) {\footnotesize 12};\node[left] at (1,-0.5) {\footnotesize người 1};\node[left] at (1,-1.5) {\footnotesize người 2};\node[left] at (1,-2.5) {\footnotesize người 3};\node[left] at (1,-3.5) {\footnotesize người 4};\node[left] at (1,-4.5) {\footnotesize người 5};\node[left] at (1,-5.5) {\footnotesize người 6};\node[above] at (7,1) {\footnotesize số thứ tự của bóng đèn};\node[below] at (7,-6) {\footnotesize ô tô màu: người đó bấm công tắc của bóng đèn đó};
+~ans 11 | bóng
+~sol
+Bóng đèn số $n$ được người thứ $k$ bấm khi và chỉ khi $k$ là ước của $n$. Vậy số lần bóng đèn số $n$ được bấm bằng số ước dương của $n$.
+? Bài toán trở thành: số nào có đúng ba ước dương?
+Nếu $n=p_1^{a_1}p_2^{a_2}\cdots p_m^{a_m}$ thì số ước dương là $(a_1+1)(a_2+1)\cdots(a_m+1)$. Vì 3 là số nguyên tố nên tích này bằng 3 khi và chỉ khi $m=1$ và $a_1=2$, tức là $n=p^2$ với $p$ nguyên tố.
+Điều kiện $p^2\le1000$ cho $p\le31$. Các số nguyên tố không vượt quá 31 là $2;3;5;7;11;13;17;19;23;29;31$, có 11 số.
+Vậy có 11 bóng đèn được bấm đúng 3 lần.
+~chk
+r=sum(1 for n in range(1,1001) if sum(1 for d in range(1,n+1) if n%d==0)==3)

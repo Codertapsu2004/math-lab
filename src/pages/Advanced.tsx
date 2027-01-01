@@ -1,15 +1,19 @@
 /** Lộ trình học · Dạng nâng cao.
  *  #/lo-trinh/nang-cao/lop-10 (11, 12): danh sách dạng của lớp, lọc theo mục tiêu thi đại học hoặc HSG.
- *  #/lo-trinh/nang-cao/<slug>: một dạng, gồm kiến thức nền, cách nghĩ và các bài mẫu có gợi ý, lời giải mở dần. */
+ *  #/lo-trinh/nang-cao/<slug>: một dạng, gồm kiến thức nền, cách nghĩ và các bài mẫu có gợi ý, lời giải mở dần.
+ *  #/lo-trinh/nang-cao/luyen-<slug>: bộ luyện 15 câu trả lời ngắn của dạng đó (AdvPractice.tsx). */
 import { useEffect, useRef, useState } from 'react';
-import { ADV, advBySlug, advOf, loadAdv, type AdvBody, type AdvEx, type AdvLine, type AdvMeta, type Goal } from '../data/advanced';
+import { ADV, advBySlug, advOf, loadAdv, type AdvBody, type AdvEx, type AdvMeta, type Goal } from '../data/advanced';
 import { READY, titleOf } from '../data/curriculum';
+import { coBo, docLuu, soDung, SO_CAU } from '../data/luyen';
 import { MV } from '../ui/M';
+import { Lines, R } from '../ui/AdvText';
 import { Ask } from '../ui/Ask';
 import { Fig } from '../ui/Quiz';
 import { useAuth } from '../store/auth';
 import { useLearn, STATE_NAME } from '../store/learn';
 import { PathTabs } from './GradeTabs';
+import { HaiThe, Luyen } from './AdvPractice';
 
 const TEN: Record<Goal, string> = { dh: 'Thi đại học', hsg: 'Ôn HSG' };
 type Loc = Goal | 'tin';
@@ -18,13 +22,10 @@ const khop = (a: AdvMeta, k: Loc) => k === 'tin' ? !!a.tin : a.goal.includes(k);
 const URL = '#/lo-trinh/nang-cao/';
 const tenBai = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
 
-/** Chuỗi có $…$ thành chữ xen công thức. Dấu câu ngay sau công thức đi liền với công thức, không rơi xuống đầu dòng. */
-function R({ s }: { s: string }) {
-  const p = s.split('$');
-  for (let i = 1; i < p.length - 1; i += 2) { const m = /^[,.;:?!)]+/.exec(p[i + 1]); if (m) { p[i] += `\\text{${m[0]}}`; p[i + 1] = p[i + 1].slice(m[0].length); } }
-  return <>{p.map((x, i) => i % 2 ? <MV key={i} t={x} /> : <span key={i}>{x}</span>)}</>;
-}
-const Nhan = ({ goal }: { goal: Goal[] }) => <>{goal.map(g => <span key={g} className={'adv-g g-' + g}>{TEN[g]}</span>)}</>;
+export const Nhan = ({ goal }: { goal: Goal[] }) => <>{goal.map(g => <span key={g} className={'adv-g g-' + g}>{TEN[g]}</span>)}</>;
+
+/** Số câu em đã tự làm đúng trong bộ luyện, chỉ hiện khi đã bắt đầu. */
+const DaLuyen = ({ slug }: { slug: string }) => { const l = docLuu(slug); return l.s.some(Boolean) || l.x.some(Boolean) ? <span className="adv-g lt-xong">Đúng {soDung(l)}/{SO_CAU}</span> : null; };
 
 function GradeCards({ g }: { g: number }) {
   return (
@@ -45,7 +46,7 @@ function Overview({ g }: { g: number }) {
     <div className="wrap pg adv">
       <span className="kicker">Lộ trình học</span>
       <h1>Dạng nâng cao</h1>
-      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước, kể cả đề môn Tin. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước, kèm lí do vì sao nghĩ tới bước đó.</p>
+      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước, kể cả đề môn Tin. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước; {ADV.filter(a => coBo(a.slug)).length} dạng có thêm bộ luyện riêng {SO_CAU} câu trả lời ngắn.</p>
       <PathTabs on="adv" />
       <GradeCards g={g} />
       <div className="adv-loc" role="group" aria-label="Lọc theo mục tiêu">
@@ -57,7 +58,7 @@ function Overview({ g }: { g: number }) {
             <span className="adv-n">{a.n}</span>
             <b>{a.t}</b>
             <span className="adv-brief"><R s={a.brief} /></span>
-            <span className="adv-meta"><Nhan goal={a.goal} />{a.tin && <span className="adv-g g-tin">HSG Tin</span>}{a.out && <span className="adv-g g-out">Có phần ngoài SGK</span>}<span className="muted small">{a.ex} bài mẫu</span></span>
+            <span className="adv-meta"><Nhan goal={a.goal} />{a.tin && <span className="adv-g g-tin">HSG Tin</span>}{a.out && <span className="adv-g g-out">Có phần ngoài SGK</span>}<span className="muted small">{a.ex} bài mẫu{coBo(a.slug) && `, ${SO_CAU} câu luyện`}</span><DaLuyen slug={a.slug} /></span>
           </a></li>
         ))}
       </ol>
@@ -94,10 +95,6 @@ function DungSai({ it }: { it: [string, boolean][] }) {
       {sh && right < it.length && <p className="fb no">Đúng {right}/4 ý, xem lại các ý viền đỏ. Mở gợi ý bên dưới nếu cần.</p>}
     </div>
   );
-}
-
-function Lines({ b }: { b: AdvLine[] }) {
-  return <>{b.map(([k, s], i) => k === 'm' ? <MV key={i} t={s} d /> : k === 'w' ? <p key={i} className="adv-why"><b>Cách nghĩ.</b> <R s={s} /></p> : <p key={i}><R s={s} /></p>)}</>;
 }
 
 /** Bài mẫu: tự làm trước, mở dần gợi ý, rồi mở dần từng bước của lời giải. */
@@ -147,13 +144,13 @@ function Bai({ e, i }: { e: AdvEx; i: number }) {
   );
 }
 
-function Pick({ A }: { A: AdvMeta }) {
+export function Pick({ A, luyen }: { A: AdvMeta; luyen?: boolean }) {
   const box = useRef<HTMLElement>(null);
   // Trên điện thoại hàng này cuộn ngang: đưa dạng đang mở vào tầm nhìn.
   useEffect(() => { const b = box.current, on = b?.querySelector<HTMLElement>('.on'); if (b && on) b.scrollLeft = on.offsetLeft - b.offsetLeft - 12; }, [A.slug]);
   return (
     <nav className="adv-pick" aria-label={`Các dạng nâng cao lớp ${A.g}`} ref={box}>
-      {advOf(A.g).map(a => <a key={a.slug} href={URL + a.slug} className={'adv-chip' + (a.slug === A.slug ? ' on' : '')} aria-current={a.slug === A.slug ? 'page' : undefined}><span className="adv-n">{a.n}</span>{a.short}</a>)}
+      {advOf(A.g).map(a => <a key={a.slug} href={URL + (luyen && coBo(a.slug) ? 'luyen-' : '') + a.slug} className={'adv-chip' + (a.slug === A.slug ? ' on' : '')} aria-current={a.slug === A.slug ? 'page' : undefined}><span className="adv-n">{a.n}</span>{a.short}</a>)}
     </nav>
   );
 }
@@ -180,6 +177,7 @@ function Dang({ A }: { A: AdvMeta }) {
         <h1>{A.t}</h1>
         {B && <p className="lead"><R s={B.lead} /></p>}
       </header>
+      {coBo(A.slug) && <HaiThe A={A} on="dang" />}
       {err && <p className="msg no">Chưa tải được nội dung. Em kiểm tra mạng rồi <a href={URL + A.slug} onClick={e => { e.preventDefault(); location.reload(); }}>tải lại trang</a>.</p>}
       {!B && !err && <p className="muted">Đang mở…</p>}
       {B && <>
@@ -219,6 +217,7 @@ function Dang({ A }: { A: AdvMeta }) {
         <h2 className="adv-exs">Bài mẫu có lời giải</h2>
         <p className="muted">Em tự làm trước. Bí thì mở từng gợi ý, rồi mới mở lời giải; mỗi lần bấm hiện thêm một bước.</p>
         {B.ex.map((e, i) => <Bai key={A.slug + i} e={e} i={i} />)}
+        {coBo(A.slug) && <p className="card lt-moi"><span><b>Đến lượt em.</b> Bộ luyện của dạng này có {SO_CAU} câu trả lời ngắn với nhiều tình huống khác nhau, xếp từ vận dụng đến mức HSG.</span><a className="btn btn-p" href={`${URL}luyen-${A.slug}`}>Vào bộ luyện {SO_CAU} câu</a></p>}
       </>}
       <nav className="adv-nav" aria-label="Dạng trước và dạng sau">
         {truoc && <a className="btn btn-s" href={URL + truoc.slug}>← {truoc.short}</a>}
@@ -230,7 +229,8 @@ function Dang({ A }: { A: AdvMeta }) {
 
 export default function Advanced({ id }: { id: string }) {
   const pg = useAuth(s => s.profile?.grade);
-  const A = advBySlug(id), m = id.match(/^lop-(10|11|12)$/);
+  const A = advBySlug(id), P = id.startsWith('luyen-') ? advBySlug(id.slice(6)) : undefined, m = id.match(/^lop-(10|11|12)$/);
   if (A) return <Dang A={A} />;
+  if (P) return coBo(P.slug) ? <Luyen key={P.slug} A={P} /> : <Dang A={P} />;
   return <Overview g={m ? +m[1] : pg || 10} />;
 }
