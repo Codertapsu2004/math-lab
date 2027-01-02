@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 export type Route =
   | { k: 'home' } | { k: 'lab'; g: number } | { k: 'review'; g: number } | { k: 'exam'; g: number }
   | { k: 'life' } | { k: 'lifeapp'; id: string; part?: string } | { k: 'lesson'; id: string; part?: string; lab?: boolean } | { k: 'de'; id: string }
-  | { k: 'explore' } | { k: 'path'; g: number } | { k: 'practice'; g: number } | { k: 'notebook'; tab: string } | { k: 'account'; sub: string } | { k: 'stats' } | { k: 'adv'; id: string } | { k: 'today'; g: number } | { k: 'progress'; g: number } | { k: 'bank'; g: number; id: string } | { k: '404' };
+  | { k: 'explore'; id?: string } | { k: 'path'; g: number } | { k: 'practice'; g: number } | { k: 'notebook'; tab: string } | { k: 'account'; sub: string } | { k: 'stats' } | { k: 'adv'; id: string } | { k: 'today'; g: number } | { k: 'progress'; g: number } | { k: 'bank'; g: number; id: string } | { k: '404' };
 export function parse(h: string): Route {
   const p = h.replace(/^#\/?/, '');
   if (p === '' || p === 'trang-chu') return { k: 'home' };
   if (p === 'doi-song' || /^kham-pha(\?.*)?$/.test(p)) return { k: 'explore' };
+  const kp = p.match(/^kham-pha\/([a-z0-9-]+)(?:\?.*)?$/);
+  if (kp) return { k: 'explore', id: kp[1] };
   if (p === 'thong-ke') return { k: 'stats' };
   const q = new URLSearchParams(p.split('?')[1] || ''), lop = +(q.get('lop') || 0);
   if (/^hom-nay(\?|$)/.test(p)) return { k: 'today', g: lop };

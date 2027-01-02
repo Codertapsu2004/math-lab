@@ -86,7 +86,8 @@ export default function App() {
   switch (r.k) {
     case 'home': page = <Home />; break;
     case 'lab': page = <Labs g={r.g} />; break;
-    case 'explore': case 'life': page = <Explore />; break;
+    case 'explore': page = <Explore id={r.id} />; break;
+    case 'life': page = <Explore />; break;
     case 'path': case 'review': page = <Path g={(r as { g: number }).g} />; break;
     case 'adv': page = <Advanced id={r.id} />; break;
     case 'practice': case 'exam': page = <Practice g={(r as { g: number }).g} />; break;

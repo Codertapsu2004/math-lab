@@ -19,7 +19,7 @@ Kiểu hình (ngăn tùy chọn bằng " | "):
     dau x^2-5x+6 <= 0 | tung x-2; x-3 | mau x+1
     truc A=[-1,3) ; B=(1,inf) ; A giao B=(1,3) | diem 2
     lg 30; 150 | tan        lg - | ke sin 1/2
-    mp A(1,2); B(4,6); doan AB nhan 5; vt AB nhan u; duong 2x-y=1 d; tron A 3; elip 5 3; hyp 4 3; par 2; cong x^2; da ABC; vuong ABC; goc ABC 60°; dam AB; dut AB | an
+    mp A(1,2); B(4,6); doan AB nhan 5; vt AB nhan u; duong 2x-y=1 d; tron A 3; elip 5 3; hyp 4 3 (thêm ` tran` để bỏ tiệm cận); par 2; cong x^2; da ABC; vuong ABC; goc ABC 60°; dam AB; dut AB | an | giau A B   (giau: không hiện tên các điểm này)
     kg A(0,0,0); S(0,0,4); doan SAB; dut AC; dam SA nhan a; vt AB; da ABC; vuong SAB; goc SCA 45°
     sl cot 5:2 6:4 | tb 6 | tv 6 | mot 6      sl hist 0~10:5 10~20:8      sl hop 2 4 6 8 11
     cay A 0.6 (B 0.3, B' 0.7); A' 0.4 (B 0.2, B' 0.8) | to A.B A'.B
