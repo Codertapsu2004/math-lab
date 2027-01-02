@@ -1,0 +1,83 @@
+=1
+B Giá trị đại diện là trung điểm của nhóm: $\dfrac{4 + 8}2 = 6$.
+T $x_i = \dfrac{\text{đầu mút trái} + \text{đầu mút phải}}2$.
+1 $4$ là đầu mút trái.
+2 $8$ là đầu mút phải.
+3 $5$ không phải trung điểm của $4$ và $8$.
+V truc [4,8) | diem 6 | ghi 6 nằm chính giữa nhóm
+=2
+B Đại diện: $2$, $6$, $10$; $n = 10$.
+B $\bar x = \dfrac{2\cdot 2 + 4\cdot 6 + 4\cdot 10}{10} = \dfrac{68}{10} = 6{,}8$.
+T $\bar x = \dfrac{\sum n_ix_i}n$.
+1 $6$ là trung bình cộng của ba giá trị đại diện, chưa tính tần số.
+2 $8$ lệch về nhóm cuối quá nhiều.
+3 Em cộng nhầm: $4 + 24 + 40 = 68$, không phải $72$.
+V sl hist 0~4:2 4~8:4 8~12:4 | tb 6.8
+=3
+B $\sum n_ix_i^2 = 2\cdot 2^2 + 4\cdot 6^2 + 4\cdot 10^2$.
+B $= 8 + 144 + 400 = 552$.
+T Bình phương giá trị đại diện trước, rồi nhân tần số.
+1 Tính lại từng số hạng: $8$, $144$, $400$.
+2 $600$ lớn hơn tổng thật. Xem lại $4\cdot 36 = 144$.
+3 Em thiếu $32$. Xem lại từng phép nhân.
+V bang Đại diện x & 2 & 6 & 10 & Tổng ; Tần số n & 2 & 4 & 4 & 10 ; n·x² & 8 & 144 & 400 & 552!
+=4
+B $s^2 = \dfrac{\sum n_ix_i^2}n - \bar x^2 = 55{,}2 - 6{,}8^2$.
+B $= 55{,}2 - 46{,}24 = 8{,}96$.
+T Phương sai = trung bình của bình phương trừ bình phương của trung bình.
+1 $5{,}52$: em chia sai và quên trừ $\bar x^2$.
+2 $3{,}36$ không khớp khi thay số. Tính lại $6{,}8^2 = 46{,}24$.
+3 $9{,}6$ là kết quả khi tính nhầm $\bar x^2 = 45{,}6$.
+V bang Đại diện x & 2 & 6 & 10 ; Lệch so với 6,8 & −4,8 & −0,8 & 3,2 ; Lệch² & 23,04 & 0,64 & 10,24 ; Tần số & 2 & 4 & 4
+=5
+B $s = \sqrt{s^2} = \sqrt{8{,}96} \approx 2{,}99$.
+T Độ lệch chuẩn là căn bậc hai của phương sai, cùng đơn vị với số liệu.
+1 $8{,}96$ là phương sai, em quên khai căn.
+2 $1{,}83^2 \approx 3{,}35$, không bằng $8{,}96$.
+3 $3{,}5^2 = 12{,}25$, lớn hơn $8{,}96$.
+V sl hist 0~4:2 4~8:4 8~12:4 | tb 6.8 | ghi độ lệch chuẩn 2,99: các giá trị cách trung bình khoảng 3 đơn vị
+=6
+B Đại diện $2$, $6$, $10$; $\bar x = \dfrac{4 + 36 + 20}{10} = 6$.
+B $s^2 = \dfrac{2(2 - 6)^2 + 6\cdot 0 + 2(10 - 6)^2}{10} = \dfrac{32 + 32}{10} = 6{,}4$.
+T $s^2 = \dfrac{\sum n_i(x_i - \bar x)^2}n$.
+1 $2{,}53 \approx \sqrt{6{,}4}$ là độ lệch chuẩn.
+2 $6$ là số trung bình.
+3 $4$ là độ lệch của hai nhóm ngoài, chưa bình phương và chưa lấy trung bình.
+V sl hist 0~4:2 4~8:6 8~12:2 | tb 6
+=7
+B Cộng $5$: mọi giá trị dời như nhau, phương sai không đổi.
+B Nhân $2$: độ lệch gấp $2$, phương sai gấp $2^2 = 4$.
+B Phương sai mới: $4\cdot 4 = 16$.
+T $y = ax + b$ thì $s_y^2 = a^2s_x^2$.
+1 Em nhân phương sai với $2$. Phải nhân với $2^2$.
+2 $13 = 2\cdot 4 + 5$: em thay phương sai vào phép biến đổi.
+3 $21 = 16 + 5$: cộng hằng số không làm đổi phương sai.
+V sl cot 1:1 3:1 5:1 | tb 3 | ghi trước khi biến đổi
+V sl cot 7:1 11:1 15:1 | tb 11 | ghi nhân 2 cộng 5: khoảng cách giữa các cột gấp đôi
+=8
+B Nhân mọi giá trị với $3$ thì mọi độ lệch $x_i - \bar x$ gấp $3$.
+B Phương sai gấp $9$, độ lệch chuẩn gấp $\sqrt9 = 3$.
+T $y = ax$ thì $s_y = |a|s_x$.
+1 Gấp $9$ là phương sai.
+2 Chỉ không đổi khi cộng hằng số.
+3 $\sqrt3$ là nếu phương sai gấp $3$, nhưng phương sai gấp $9$.
+V bang Phép biến đổi & Phương sai & Độ lệch chuẩn ; nhân 3 & gấp 9 & gấp 3! ; cộng 3 & không đổi & không đổi
+=9
+B $s_1 = 2 < s_2 = 5$: mẫu 1 dao động quanh trung bình ít hơn.
+B Mẫu 1 đồng đều hơn.
+T Cùng trung bình: độ lệch chuẩn nhỏ hơn thì đồng đều hơn.
+1 $s_2$ lớn hơn nghĩa là mẫu 2 phân tán hơn.
+2 Hai độ lệch chuẩn khác nhau rõ rệt.
+3 Cùng trung bình thì so sánh $s$ là đủ.
+V sl cot 4:1 5:3 6:4 7:3 8:1 | tb 6 | ghi mẫu dồn quanh trung bình, số liệu minh họa
+V sl cot 1:2 3:2 6:3 9:2 11:2 | tb 6 | ghi mẫu trải rộng, số liệu minh họa
+=10
+B Đại diện $5$, $15$, $25$; cả hai mẫu có $\bar x = 15$.
+B $s_A^2 = \dfrac{2\cdot 100 + 2\cdot 100}{10} = 40$, $s_B^2 = \dfrac{4\cdot 100 + 4\cdot 100}{10} = 80$.
+B $\dfrac{s_B}{s_A} = \sqrt{\dfrac{80}{40}} = \sqrt2$.
+T Nhiều giá trị ở xa trung bình thì độ lệch chuẩn lớn.
+1 $2$ là tỉ số phương sai, em quên khai căn.
+2 Cùng trung bình nhưng phân tán khác nhau.
+3 Em bình phương tỉ số phương sai.
+V sl hist 0~10:2 10~20:6 20~30:2 | tb 15 | ghi mẫu A
+V sl hist 0~10:4 10~20:2 20~30:4 | tb 15 | ghi mẫu B: dồn ra hai đầu

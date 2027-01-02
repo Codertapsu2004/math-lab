@@ -1,0 +1,83 @@
+=1
+B Phương trình chính tắc $\dfrac{x - x_0}a = \dfrac{y - y_0}b = \dfrac{z - z_0}c$ có chỉ phương $(a;\,b;\,c)$.
+B Các mẫu là $2$, $-1$, $3$: $\vec u = (2;\ -1;\ 3)$.
+T Mẫu số cho chỉ phương, tử số cho điểm đi qua.
+1 $(1;\,-1;\,0)$ là điểm mà đường thẳng đi qua.
+2 Mẫu của $y$ là $-1$, em quên dấu trừ.
+3 Em lấy số ở tử và sai dấu.
+V bang Từ phương trình & x & y & z ; Điểm đi qua & 1 & −1 & 0 ; Chỉ phương & 2! & −1! & 3!
+=2
+B Song song với $d$ nên có chỉ phương $(1;\,2;\,-3)$.
+B Qua $A(1;\,-1;\,2)$: $\dfrac{x - 1}1 = \dfrac{y + 1}2 = \dfrac{z - 2}{-3}$.
+T Trên tử viết $x - x_0$: tọa độ âm thì thành dấu cộng.
+1 Đường này qua $(-1;\,1;\,-2)$. Em sai dấu cả ba tọa độ của $A$.
+2 $(2;\,0;\,-1)$ là điểm trên $d$, không phải chỉ phương.
+3 Em lấy tọa độ $A$ làm chỉ phương.
+V kg A(0,1,1.6); B(3,5,1.6); C(0,1,0); D(3,5,0); M(1,2.333,1.6); N(2,3.667,1.6); P(1,2.333,0); Q(2,3.667,0); doan AB; doan CD nhan d; vt MN nhan u; vt PQ nhan u | ghi hai đường song song dùng chung vectơ chỉ phương
+=3
+B $\overrightarrow{AB} = (2;\,0;\,-2) = 2\cdot(1;\,0;\,-1)$.
+B Một chỉ phương là $(1;\ 0;\ -1)$.
+T Nhân chỉ phương với số khác $0$ thì vẫn là chỉ phương.
+1 $(1;\,1;\,1)$ không cùng phương với $(2;\,0;\,-2)$.
+2 $(4;\,4;\,4)$ là tổng $A + B$. Phải lấy hiệu.
+3 Thành phần $y$ của $\overrightarrow{AB}$ là $2 - 2 = 0$, không phải $2$.
+V kg O(0,0,0); X(4,0,0); Y(0,4,0); Z(0,0,4); A(1,2,3); B(3,2,1); vt OX; vt OY; vt OZ; vt AB
+=4
+B Thay $t = 1$: $x = 2$, $y = 1$, $z = 3$.
+B Điểm $(2;\ 1;\ 3)$ thuộc đường thẳng.
+T Điểm thuộc đường thẳng khi ba phương trình cho cùng một giá trị $t$.
+1 $x = 2 \Rightarrow t = 1$ nhưng $y = 3 \Rightarrow t = -1$.
+2 $x = 1 \Rightarrow t = 0$ nhưng $z = 3 \Rightarrow t = 1$.
+3 $x = 0 \Rightarrow t = -1$ nhưng $z = 3 \Rightarrow t = 1$.
+V bang t & −1 & 0 & 1 & 2 ; Điểm & (0; 3; −3) & (1; 2; 0) & (2; 1; 3)! & (3; 0; 6)
+=5
+B $H(t;\,t;\,0)$, $\overrightarrow{AH} = (t - 1;\ t - 2;\ -3)$.
+B $\overrightarrow{AH}\cdot(1;\,1;\,0) = (t - 1) + (t - 2) = 0 \Leftrightarrow t = \dfrac32$.
+B $H\left(\dfrac32;\ \dfrac32;\ 0\right)$.
+T Viết $H$ theo $t$ rồi cho $\overrightarrow{AH}$ vuông góc với chỉ phương.
+1 $t = 1$: tích bằng $-1 \ne 0$.
+2 $t = 2$: tích bằng $1 \ne 0$.
+3 Đó là hình chiếu lên $(Oxy)$, không nằm trên $d$ vì $x \ne y$.
+V kg O(0,0,0); X(3,0,0); Y(0,3.4,0); Z(0,0,4); A(1,2,3); H(1.5,1.5,0); K(2.6,2.6,0); vt OX; vt OY; vt OZ; doan OK nhan d; dam AH; vuong AHK
+=6
+B Đường thẳng vuông góc với mặt phẳng nên chỉ phương là pháp tuyến của mặt phẳng.
+B $\vec u = \vec n = (1;\ 2;\ -1)$.
+T $d \perp (P) \Leftrightarrow \vec u_d$ cùng phương $\vec n_P$.
+1 Hệ số của $z$ là $-1$, em quên dấu trừ.
+2 $(2;\,-1;\,0)\cdot(1;\,2;\,-1) = 0$: vectơ này song song với mặt phẳng.
+3 $(0;\,1;\,2)\cdot(1;\,2;\,-1) = 0$: vectơ này cũng song song với mặt phẳng.
+V kg A(0,0,0); B(3.4,0,0); C(3.4,5,0); D(0,5,0); O(1.7,2.5,0); N(1.7,2.5,2.6); M(1.7,2.5,-1.6); da ABCD; doan ABCDA; vt ON nhan u = n; dut OM
+=7
+B Thay vào mặt phẳng: $t + t + t - 3 = 0 \Leftrightarrow t = 1$.
+B Giao điểm $(1;\ 1;\ 1)$.
+T Giao của đường và mặt: thay phương trình tham số vào phương trình mặt phẳng.
+1 $3 + 3 + 3 - 3 = 6 \ne 0$.
+2 $0 - 3 \ne 0$.
+3 $x = y = 1$ nhưng $z = 0$: không thuộc đường thẳng.
+V kg O(0,0,0); A(3,0,0); B(0,3,0); C(0,0,3); I(1,1,1); K(1.9,1.9,1.9); da ABC; dut AO; dut BO; dut CO; doan ABCA; dut OI; doan IK
+=8
+B $(2;\,4;\,6) = 2\cdot(1;\,2;\,3)$: hai chỉ phương cùng phương.
+B Không có điểm chung nên hai đường song song.
+T Cùng phương: có điểm chung thì trùng, không có thì song song.
+1 Cắt nhau thì phải có điểm chung.
+2 Chéo nhau thì chỉ phương không cùng phương.
+3 Trùng nhau thì có vô số điểm chung.
+V kg A(0,1,1.6); B(3,5,1.6); C(0,1,0); D(3,5,0); M(1,2.333,1.6); N(1.6,3.133,1.6); P(1,2.333,0); Q(2.2,3.933,0); doan AB; doan CD; vt MN nhan u; vt PQ nhan 2u
+=9
+B $\vec u_1 = (1;0;0)$, $\vec u_2 = (0;1;0)$ không cùng phương.
+B $O \in d_1$, $M(0;0;2) \in d_2$: $[\vec u_1, \vec u_2]\cdot\overrightarrow{OM} = (0;0;1)\cdot(0;0;2) = 2 \ne 0$.
+B Hai đường không đồng phẳng: chéo nhau.
+T Tích hỗn tạp khác $0$ thì chéo nhau. Bằng $0$ và không cùng phương thì cắt nhau.
+1 $d_1$ có $z = 0$, $d_2$ có $z = 2$: không có điểm chung.
+2 Hai chỉ phương không cùng phương nên không song song.
+3 Không có điểm chung thì không thể trùng.
+V kg O(0,0,0); X(4,0,0); A(0,-1,2); B(0,4,2); M(0,0,2); Y(0,4,0); dut OY; dam OX nhan d₁; dam AB nhan d₂; dut OM nhan 2
+=10
+B Cùng chỉ phương $(1;\,2;\,-1)$.
+B Lấy $(1;\,0;\,3) \in d_1$ thay vào $d_2$: $s = -1$ thỏa mãn cả ba phương trình.
+B Cùng phương và có điểm chung nên trùng nhau.
+T Một đường thẳng có nhiều phương trình tham số khác nhau.
+1 Song song thì không có điểm chung, nhưng ở đây có.
+2 Cắt nhau thì chỉ phương không cùng phương.
+3 Chéo nhau thì chỉ phương không cùng phương.
+V bang Thử (1; 0; 3) vào d₂ & x & y & z ; Phương trình & 2 + s = 1 & 2 + 2s = 0 & 2 − s = 3 ; s & −1! & −1! & −1!

@@ -1,0 +1,80 @@
+=1
+B So với $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$: $a = 1$, $y + 2 = y - (-2)$ nên $b = -2$, $c = 0$.
+B Tâm $(1;\ -2;\ 0)$.
+T Tọa độ tâm ngược dấu với số trong ngoặc.
+1 Em đổi dấu nhầm chiều.
+2 $(y + 2)^2$ cho $b = -2$, không phải $2$.
+3 $9$ là $R^2$, không phải cao độ của tâm.
+V kg O(0,0,0); X(3.4,0,0); Y(0,2.5,0); Z(0,0,2.5); I(1,-2,0); vt OX; vt OY; vt OZ; dam OI
+=2
+B $R^2 = 9 \Rightarrow R = 3$.
+T Vế phải là $R^2$, phải khai căn.
+1 $9$ là $R^2$.
+2 Em bình phương thêm lần nữa.
+3 Em khai căn hai lần.
+V mp I(0,0); A(3,0); tron I 3; dam IA nhan 3 | an | ghi mặt cắt qua tâm của mặt cầu
+=3
+B Tiếp xúc nên $R = d(I, (P))$.
+B $R = \dfrac{|2\cdot 1 - 2\cdot 2 + (-1) - 6|}{\sqrt{4 + 4 + 1}} = \dfrac{|-9|}3 = 3$.
+T Tiếp xúc: khoảng cách từ tâm đến mặt phẳng bằng bán kính.
+1 $9$ là tử số, em quên chia cho $3$.
+2 Em chia cho $9$. Mẫu là $\sqrt9 = 3$.
+3 Em khai căn thêm một lần.
+V mp I(0,3); H(0,0); A(-4.5,0); B(4.5,0); tron I 3; doan AB; dam IH nhan R; vuong IHB | an | ghi mặt cắt: mặt phẳng tiếp xúc tại H
+=4
+B So với $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$.
+B $-2a = -2$, $-2b = 4$, $-2c = -6$: $a = 1$, $b = -2$, $c = 3$.
+T Lấy hệ số của $x$, $y$, $z$ chia cho $-2$.
+1 Em chia cho $2$, quên dấu trừ.
+2 Em đổi dấu nhưng quên chia $2$.
+3 Hệ số của $y$ là $+4$ nên $b = -2$.
+V bang Hệ số của & x & y & z ; Trong phương trình & −2 & 4 & −6 ; Chia cho −2 & 1! & −2! & 3!
+=5
+B $R = \sqrt{a^2 + b^2 + c^2 - d} = \sqrt{1 + 4 + 9 - 5}$.
+B $= \sqrt9 = 3$.
+T $R^2 = a^2 + b^2 + c^2 - d$, chỉ là mặt cầu khi số này dương.
+1 $9$ là $R^2$, em quên khai căn.
+2 $\sqrt5$: em lấy căn của $d$.
+3 $\sqrt{14}$: em quên trừ $d = 5$.
+V mp I(0,0); A(3,0); tron I 3; dam IA nhan 3 | an | ghi mặt cắt qua tâm của mặt cầu
+=6
+B $a = m$, $b = -2$, $c = -1$, $d = 6m$.
+B $R^2 = m^2 + 4 + 1 - 6m > 0 \Leftrightarrow m^2 - 6m + 5 > 0$.
+B Hai nghiệm $1$ và $5$, lấy phần ngoài: $m < 1$ hoặc $m > 5$.
+T Điều kiện là mặt cầu: $a^2 + b^2 + c^2 - d > 0$.
+1 Trong khoảng hai nghiệm thì tam thức âm.
+2 Em bỏ sót phần $m < 1$. Ví dụ $m = 0$: $R^2 = 5 > 0$.
+3 Ví dụ $m = 3$: $R^2 = -4 < 0$.
+V dau m^2-6m+5 > 0
+V dt x^2-6x+5 | khung -1 7 -5 8 | leo | diem (1,0) ; (5,0) | ox m | oy R²
+=7
+B Tâm là trung điểm $AB$: $\left(\dfrac{1 + 3}2;\ 0;\ 0\right) = (2;\ 0;\ 0)$.
+T Đường kính $AB$: tâm là trung điểm, $R = \dfrac{AB}2$.
+1 $(1;\,0;\,0)$ là điểm $A$.
+2 Em quên chia $2$.
+3 $(3;\,0;\,0)$ là điểm $B$.
+V mp A(1,0); B(3,0); I(2,0); tron I 1; dam AB
+=8
+B $d(I, (P)) = |3| = 3$ và $R = 3$.
+B $d = R$: tiếp xúc.
+T $d > R$: không cắt. $d = R$: tiếp xúc. $d < R$: cắt theo đường tròn.
+1 Cắt nhau khi $d < R$.
+2 Không cắt khi $d > R$.
+3 Mặt cầu và mặt phẳng không thể trùng nhau.
+V mp I(0,3); O(0,0); A(-4.5,0); B(4.5,0); tron I 3; doan AB; dam IO nhan 3; vuong IOB | an | ghi mặt cắt: đường AB là mặt phẳng z = 0
+=9
+B Gọi $r$ là bán kính đường tròn giao: $r^2 = R^2 - d^2 = 25 - 9 = 16$.
+B $r = 4$.
+T Tam giác vuông: $R^2 = d^2 + r^2$.
+1 Em lấy $5 - 3$. Phải trừ bình phương.
+2 $8$ là đường kính.
+3 $\sqrt{34} = \sqrt{25 + 9}$: em cộng, phải trừ.
+V mp I(0,3); H(0,0); A(4,0); B(-4,0); tron I 5; doan AB; dam IH nhan 3; dam IA nhan 5; dam HA nhan 4; vuong IHA | an
+=10
+B $d(I, (P)) = \dfrac{|1 + 1 + 1 - 6|}{\sqrt3} = \dfrac3{\sqrt3} = \sqrt3$.
+B $R^2 = d^2 + r^2 = 3 + 4 = 7$.
+T $R^2 = d^2 + r^2$.
+1 $4$ mới là $r^2$.
+2 Em trừ, phải cộng.
+3 $13 = 9 + 4$: em quên chia cho $\sqrt3$ khi tính $d$.
+V mp I(0,1.732); H(0,0); A(2,0); B(-2,0); tron I 2.646; doan AB; dam IH nhan √3; dam IA nhan R; dam HA nhan 2; vuong IHA | an

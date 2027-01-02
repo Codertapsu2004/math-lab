@@ -32,7 +32,7 @@
 .ve-hop line,.ve-hop rect{stroke:var(--ink);stroke-width:1.8;fill:var(--surface-2)}.ve-hop .tv{stroke:var(--accent);stroke-width:3.5}
 .ve-cot rect{fill:var(--brand);opacity:.82}.ve-svg .ve-so{font-weight:500}.ve-svg .ve-so.on{font-weight:700;fill:var(--accent)}
 .ve-nh{stroke:var(--edge);stroke-width:1.7}.ve-nh.on{stroke:var(--accent);stroke-width:3.2}
-.ve-vo{fill:transparent}.ve-vo.g{fill:var(--surface)}.ve-vo.to,.ve-khung.to{fill:color-mix(in oklab,var(--brand) 24%,var(--surface))}.ve-vien{fill:none;stroke:var(--ink);stroke-width:1.8}.ve-svg .ve-to-so{font:700 19px var(--font)}
+.ve-vo{fill:var(--surface)}.ve-vo.to,.ve-khung.to{fill:color-mix(in oklab,var(--brand) 24%,var(--surface))}.ve-vien{fill:none;stroke:var(--ink);stroke-width:1.8}.ve-svg .ve-to-so{font:700 19px var(--font)}
 .ve figcaption{display:grid;gap:3px;margin-top:7px;font-size:15px;line-height:1.5;color:var(--muted)}
 .ve figcaption b{color:var(--ink)}
 .ve-cg{display:flex;flex-wrap:wrap;gap:2px 18px}.ve-cg>span{color:var(--ink);white-space:nowrap}.ve-cg i{display:inline-block;width:20px;border-top:3px solid var(--c);margin-right:7px;vertical-align:middle}.ve-cg i.dut{border-top-style:dashed}

@@ -1,0 +1,81 @@
+=1
+B $\vec u\cdot\vec v = 1\cdot(m + 1) + 2m + 2\cdot 1 = 3m + 3$.
+B $3m + 3 = 0 \Leftrightarrow m = -1$.
+T $\vec u \perp \vec v \Leftrightarrow \vec u\cdot\vec v = 0$.
+1 $m = 1$: tích bằng $6$. Em sai dấu khi chuyển vế.
+2 $m = -3$: tích bằng $-6$.
+3 $m = 3$: tích bằng $12$.
+V dt 3m+3 | leo | diem (-1,0) ; (1,6) | khung -4 4 -8 14 | ox m | ghi tích vô hướng theo m: bằng 0 khi m = −1
+=2
+B $\overrightarrow{AB} = (-1;\,2;\,0)$, $\overrightarrow{AC} = (-1;\,0;\,2)$.
+B $\overrightarrow{AB}\cdot\overrightarrow{AC} = 1$, $AB = AC = \sqrt5$.
+B $\cos\widehat{BAC} = \dfrac1{\sqrt5\cdot\sqrt5} = \dfrac15$.
+T $\cos(\vec u, \vec v) = \dfrac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}$.
+1 Tích vô hướng bằng $1$, không phải $2$.
+2 $(-1)\cdot(-1) = 1$ dương nên góc nhọn.
+3 Em chia cho một độ dài. Phải chia cho cả hai.
+V kg O(0,0,0); X(2.2,0,0); Y(0,3,0); Z(0,0,3); A(1,0,0); B(0,2,0); C(0,0,2); da ABC; vt OX; vt OY; vt OZ; doan BC; vt AB; vt AC; goc BAC
+=3
+B $|\vec u| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt9 = 3$.
+T $|\vec u| = \sqrt{x^2 + y^2 + z^2}$.
+1 $9$ là $|\vec u|^2$, em quên khai căn.
+2 Em bỏ sót một thành phần: $\sqrt{4 + 1}$.
+3 Em cộng trị tuyệt đối: $2 + 1 + 2$.
+V kg O(0,0,0); X(3,0,0); Y(0,1.5,0); Z(0,0,3); M(2,-1,2); H(2,-1,0); vt OX; vt OY; vt OZ; dut OH nhan √5; dut HM nhan 2; vt OM nhan 3
+=4
+B $\vec u\cdot\vec v = 1\cdot 2 + m\cdot 1 + 1\cdot(-4) = m - 2$.
+B $m - 2 = 0 \Leftrightarrow m = 2$.
+T Nhân từng cặp thành phần rồi cộng.
+1 $m = -2$: tích bằng $-4$. Em sai dấu khi chuyển vế.
+2 $m = 4$: tích bằng $2$.
+3 $m = 6$: tích bằng $4$. Em quên dấu trừ của $-4$.
+V bang Thành phần & x & y & z & Tổng ; u & 1 & m & 1 & ; v & 2 & 1 & −4 & ; tích & 2 & m & −4 & m − 2!
+=5
+B $\overrightarrow{AB} = (-1;\,2;\,0)$, $\overrightarrow{AC} = (-1;\,0;\,2)$.
+B $[\overrightarrow{AB}, \overrightarrow{AC}] = (2\cdot 2 - 0;\ 0\cdot(-1) - (-1)\cdot 2;\ 0 + 2) = (4;\,2;\,2)$.
+B $S = \dfrac12\sqrt{16 + 4 + 4} = \dfrac12\cdot 2\sqrt6 = \sqrt6$.
+T $S_{ABC} = \dfrac12\left|[\overrightarrow{AB}, \overrightarrow{AC}]\right|$.
+1 Em quên nhân $\dfrac12$. Đó là diện tích hình bình hành.
+2 Tính lại độ dài: $\sqrt{24} = 2\sqrt6$.
+3 $S^2 = 6$, không phải $9$.
+V kg O(0,0,0); X(2.2,0,0); Y(0,3,0); Z(0,0,3); A(1,0,0); B(0,2,0); C(0,0,2); da ABC; vt OX; vt OY; vt OZ; dam AB nhan √5; dam AC nhan √5; dam BC nhan 2√2
+=6
+B $\vec a\cdot\vec b = 1$, $|\vec a| = 1$, $|\vec b| = \sqrt2$.
+B $\cos(\vec a, \vec b) = \dfrac1{\sqrt2}$, góc $45^\circ$.
+T $\cos 45^\circ = \dfrac{\sqrt2}2$.
+1 $\cos 30^\circ = \dfrac{\sqrt3}2 \ne \dfrac1{\sqrt2}$.
+2 $\cos 60^\circ = \dfrac12$: em chia cho $|\vec b|^2 = 2$, quên khai căn.
+3 $90^\circ$ khi tích vô hướng bằng $0$.
+V mp O(0,0); A(1,0); B(1,1); vt OA nhan a; vt OB nhan b; goc AOB 45°
+=7
+B $\vec i = (1;\,0;\,0)$, $\vec j = (0;\,1;\,0)$.
+B $[\vec i, \vec j] = (0;\ 0;\ 1) = \vec k$.
+T $[\vec i, \vec j] = \vec k$, $[\vec j, \vec k] = \vec i$, $[\vec k, \vec i] = \vec j$: đi vòng theo thứ tự.
+1 $-\vec k = [\vec j, \vec i]$. Đổi thứ tự thì đổi dấu.
+2 Bằng $\vec0$ khi hai vectơ cùng phương. $\vec i$ và $\vec j$ vuông góc.
+3 Tích có hướng phải vuông góc với cả $\vec i$ lẫn $\vec j$.
+V kg O(0,0,0); A(2,0,0); B(0,2,0); C(0,0,2); vt OA nhan i; vt OB nhan j; vt OC nhan k; vuong AOB; vuong BOC
+=8
+B Hoành độ: $2\cdot 1 - 0\cdot 1 = 2$.
+B Tung độ: $0\cdot 0 - 1\cdot 1 = -1$.
+B Cao độ: $1\cdot 1 - 2\cdot 0 = 1$.
+T $[\vec a, \vec b] = (a_2b_3 - a_3b_2;\ a_3b_1 - a_1b_3;\ a_1b_2 - a_2b_1)$. Thử lại: nhân vô hướng với $\vec a$, $\vec b$ đều phải bằng $0$.
+1 Đó là $[\vec b, \vec a]$: ngược thứ tự thì đổi dấu.
+2 Em sai dấu thành phần giữa. Thử: $(2;1;1)\cdot\vec a = 4 \ne 0$.
+3 Em nhân từng cặp $a_ib_i$. Đó không phải tích có hướng.
+V kg O(0,0,0); A(1,2,0); B(0,1,1); C(2,-1,1); vt OA nhan a; vt OB nhan b; vt OC nhan [a, b]; vuong AOC; vuong BOC
+=9
+B $G = \left(\dfrac{1 + 0 + 2}3;\ \dfrac{0 + 3 + 0}3;\ \dfrac{0 + 0 + 6}3\right) = (1;\ 1;\ 2)$.
+T Trọng tâm tam giác: trung bình cộng tọa độ ba đỉnh.
+1 Em quên chia cho $3$.
+2 $6 : 3 = 2$, em chia cho $2$ ở cao độ.
+3 Em chia cho $2$. Chia $2$ là trung điểm đoạn thẳng.
+V kg O(0,0,0); X(3,0,0); Y(0,4,0); Z(0,0,6.5); A(1,0,0); B(0,3,0); C(2,0,6); G(1,1,2); M(1,1.5,3); da ABC; vt OX; vt OY; vt OZ; doan ABCA; dut AM
+=10
+B $[\overrightarrow{OA}, \overrightarrow{OB}] = (0;\ 0;\ 4)$.
+B $S = \dfrac12\cdot 4 = 2$.
+T Tam giác vuông tại $O$: cũng bằng $\dfrac12\cdot 2\cdot 2 = 2$.
+1 Em quên nhân $\dfrac12$.
+2 Em nhân $\dfrac12$ hai lần.
+3 $2\sqrt2$ là độ dài cạnh huyền $AB$.
+V mp O(0,0); A(2,0); B(0,2); da OAB; doan OA nhan 2; doan OB nhan 2; doan AB; vuong AOB

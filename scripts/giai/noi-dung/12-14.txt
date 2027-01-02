@@ -1,0 +1,81 @@
+=1
+B Song song với $(P)$ nên có cùng pháp tuyến $\vec n = (2;\,-1;\,1)$.
+B $2(x - 1) - (y - 2) + (z - 3) = 0 \Leftrightarrow 2x - y + z - 3 = 0$.
+T Hai mặt phẳng song song có pháp tuyến cùng phương.
+1 Thay $A$: $2 - 2 + 3 + 3 = 6 \ne 0$. Em sai dấu hệ số tự do.
+2 Em lấy tọa độ $A$ làm pháp tuyến.
+3 Đó chính là $(P)$. Thay $A$: $2 - 2 + 3 - 1 = 2 \ne 0$.
+V kg A(0,0,0); B(3.4,0,0); C(3.4,5,0); D(0,5,0); E(0,0,2.4); F(3.4,0,2.4); G(3.4,5,2.4); H(0,5,2.4); I(1.7,2.5,0); K(1.7,2.5,2.4); da ABCD; da EFGH; doan ABCDA; doan EFGHE; vt IK nhan n | ghi hai mặt phẳng song song có chung vectơ pháp tuyến
+=2
+B $1(x - 1) + 1(y - 2) + 1(z - 0) = 0$.
+B $x + y + z - 3 = 0$.
+T Mặt phẳng qua $M_0$ có pháp tuyến $(a;\,b;\,c)$: $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$.
+1 Thay $M$: $1 + 2 + 0 + 3 = 6 \ne 0$. Em sai dấu.
+2 Em lấy tọa độ $M$ làm pháp tuyến.
+3 Thay $M$: $1 + 2 = 3 \ne 0$. Mặt phẳng này qua $O$.
+V kg O(0,0,0); X(4,0,0); Y(0,4,0); Z(0,0,4); A(3,0,0); B(0,3,0); C(0,0,3); M(1,2,0); N(1.9,2.9,0.9); da ABC; vt OX; vt OY; vt OZ; doan ABCA; vt MN nhan n
+=3
+B Ba điểm nằm trên ba trục tọa độ nên dùng phương trình đoạn chắn.
+B $\dfrac x2 + \dfrac y3 + \dfrac z4 = 1$.
+T $A(a;0;0)$, $B(0;b;0)$, $C(0;0;c)$: $\dfrac xa + \dfrac yb + \dfrac zc = 1$.
+1 Thay $A$: $2\cdot 2 = 4 \ne 1$. Các số phải nằm ở mẫu.
+2 Vế phải bằng $0$ thì mặt phẳng qua $O$. Thay $A$: $1 \ne 0$.
+3 Thay $A$: $2 \ne 9$.
+V kg O(0,0,0); X(3,0,0); Y(0,4,0); Z(0,0,5); A(2,0,0); B(0,3,0); C(0,0,4); da ABC; vt OX; vt OY; vt OZ; doan ABCA
+=4
+B $d(O, (P)) = \dfrac{|0 + 0 + 0 - 6|}{\sqrt{1 + 4 + 4}} = \dfrac63 = 2$.
+T $d(M_0, (P)) = \dfrac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+1 Em quên chia cho độ dài pháp tuyến.
+2 $3$ là độ dài pháp tuyến.
+3 Tính lại $\dfrac63 = 2$.
+V kg O(0,0,0); A(6,0,0); B(0,3,0); C(0,0,3); H(0.667,1.333,1.333); da ABC; dut AO; dut BO; dut CO; doan ABCA; dam OH nhan 2
+=5
+B $\overrightarrow{AB} = (-1;\,1;\,0)$, $(Oxy)$ có pháp tuyến $\vec k = (0;\,0;\,1)$.
+B $\vec n = [\overrightarrow{AB}, \vec k] = (1;\ 1;\ 0)$.
+B $1(x - 1) + 1(y - 0) = 0 \Leftrightarrow x + y - 1 = 0$.
+T Vuông góc với $(Oxy)$ thì phương trình không chứa $z$.
+1 Thay $B(0;1;0)$: $0 - 1 - 1 \ne 0$.
+2 Mặt phẳng này chứa $A$, $B$ nhưng không vuông góc với $(Oxy)$.
+3 $z = 0$ chính là $(Oxy)$.
+V kg O(0,0,0); X(2,0,0); Y(0,2,0); Z(0,0,2.4); A(1,0,0); B(0,1,0); C(0,1,1.8); D(1,0,1.8); da ABCD; vt OX; vt OY; vt OZ; doan ABCDA
+=6
+B $A(a;0;0)$, $B(0;b;0)$, $C(0;0;c)$. Trọng tâm $\left(\dfrac a3;\,\dfrac b3;\,\dfrac c3\right) = (1;\,2;\,3)$.
+B $a = 3$, $b = 6$, $c = 9$.
+B $\dfrac x3 + \dfrac y6 + \dfrac z9 = 1 \Leftrightarrow 6x + 3y + 2z - 18 = 0$.
+T Trọng tâm: trung bình cộng tọa độ ba đỉnh.
+1 Đó là mặt phẳng qua $M$ vuông góc với $OM$ ($M$ là trực tâm).
+2 Em đảo thứ tự các hệ số.
+3 Thay $M$: $6 + 6 + 6 - 6 = 12 \ne 0$.
+V kg O(0,0,0); A(3,0,0); B(0,6,0); C(0,0,9); M(1,2,3); da ABC; dut AO; dut BO; dut CO; doan ABCA; dut OM
+=7
+B Pháp tuyến $(1;\,1;\,-1)$ và $(2;\,2;\,-2)$ tỉ lệ: $\dfrac12 = \dfrac12 = \dfrac{-1}{-2}$.
+B Hệ số tự do: $\dfrac01 \ne \dfrac12$. Hai mặt phẳng song song.
+T Pháp tuyến cùng phương: nếu $d$ cũng tỉ lệ thì trùng, không thì song song.
+1 Trùng nhau thì hệ số tự do cũng phải gấp $2$: $0$, không phải $1$.
+2 Vuông góc khi tích vô hướng hai pháp tuyến bằng $0$. Ở đây là $6$.
+3 Cắt nhau khi hai pháp tuyến không cùng phương.
+V kg A(0,0,0); B(3.4,0,0); C(3.4,5,0); D(0,5,0); E(0,0,1.6); F(3.4,0,1.6); G(3.4,5,1.6); H(0,5,1.6); da ABCD; da EFGH; doan ABCDA; doan EFGHE
+=8
+B $\vec n = [\vec u, \vec v]$ với $\vec u = (1;0;0)$, $\vec v = (0;1;1)$.
+B $\vec n = (0\cdot 1 - 0\cdot 1;\ 0\cdot 0 - 1\cdot 1;\ 1\cdot 1 - 0) = (0;\ -1;\ 1)$.
+T Pháp tuyến phải vuông góc với cả hai vectơ. Thử: $\vec n\cdot\vec u = 0$, $\vec n\cdot\vec v = -1 + 1 = 0$.
+1 Nhân với $\vec u$ được $1 \ne 0$.
+2 Nhân với $\vec u$ được $1 \ne 0$.
+3 Đó là $\vec v$, nằm trên mặt phẳng chứ không vuông góc với nó.
+V bang Phương án & Nhân với u & Nhân với v ; (0; −1; 1) & 0! & 0! ; (1; 1; 1) & 1 & 2 ; (1; 0; 1) & 1 & 1 ; (0; 1; 1) & 0 & 2
+=9
+B $\vec n_1 = (1;\,m;\,1)$, $\vec n_2 = (1;\,-1;\,2)$.
+B $\vec n_1\cdot\vec n_2 = 1 - m + 2 = 0 \Leftrightarrow m = 3$.
+T Hai mặt phẳng vuông góc khi hai pháp tuyến vuông góc.
+1 $m = -3$: tích bằng $6$. Em sai dấu.
+2 $m = 1$: tích bằng $2$.
+3 $m = 2$: tích bằng $1$.
+V kg A(0,0,0); B(3,0,0); C(3,4,0); D(0,4,0); E(0,2,0); F(3,2,0); G(3,2,3); H(0,2,3); M(1.5,3,0); N(1.5,3,1.8); P(1.5,2,1.5); Q(1.5,0.4,1.5); da ABCD; da EFGH; doan ABCDA; doan EFGHE; vt MN nhan n₁; vt PQ nhan n₂
+=10
+B Trung điểm $I(1;\,0;\,0)$, pháp tuyến $\overrightarrow{AB} = (2;\,0;\,0)$.
+B $2(x - 1) = 0 \Leftrightarrow x = 1$.
+T Mặt trung trực: qua trung điểm và vuông góc với đoạn thẳng.
+1 $x = 2$ đi qua $B$, không qua trung điểm.
+2 $y = 1$ song song với $AB$.
+3 Pháp tuyến phải là $\overrightarrow{AB}$, không có thành phần $y$.
+V kg A(0,0,0); B(0,4,0); I(0,2,0); C(-1.6,2,-1.5); D(1.6,2,-1.5); E(1.6,2,1.5); F(-1.6,2,1.5); da CDEF; doan CDEFC; dam AB | ghi mặt phẳng vuông góc với AB tại trung điểm I

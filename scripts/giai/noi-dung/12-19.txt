@@ -1,0 +1,80 @@
+=1
+B $P(AB) = 0{,}4\cdot 0{,}5 = 0{,}2$, $P(\overline AB) = 0{,}6\cdot 0{,}2 = 0{,}12$.
+B $P(B) = 0{,}2 + 0{,}12 = 0{,}32$.
+T Xác suất toàn phần: $P(B) = P(A)P(B\mid A) + P(\overline A)P(B\mid\overline A)$.
+1 Em cộng thẳng $0{,}5 + 0{,}2$, quên nhân với $P(A)$, $P(\overline A)$.
+2 $0{,}2$ mới là nhánh $A$.
+3 $0{,}12$ mới là nhánh $\overline A$.
+V cay A 0.4 (B 0.5, B' 0.5); A' 0.6 (B 0.2, B' 0.8) | to A.B A'.B
+=2
+B $P(A\mid B) = \dfrac{P(AB)}{P(B)} = \dfrac{0{,}2}{0{,}32} = 0{,}625$.
+T Công thức Bayes: lấy nhánh đang hỏi chia cho tổng các nhánh có $B$.
+1 $0{,}5$ là $P(B\mid A)$, ngược điều kiện.
+2 $0{,}4$ là $P(A)$ khi chưa biết $B$.
+3 $0{,}32$ là $P(B)$.
+V cay A 0.4 (B 0.5, B' 0.5); A' 0.6 (B 0.2, B' 0.8) | to A.B A'.B
+=3
+B $0{,}5\cdot 0{,}01 = 0{,}005$; $0{,}3\cdot 0{,}02 = 0{,}006$; $0{,}2\cdot 0{,}03 = 0{,}006$.
+B Cộng lại: $0{,}017$.
+T Tỉ lệ chung là trung bình có trọng số của từng phân xưởng.
+1 $0{,}02$ là trung bình cộng đơn giản của $1\%$, $2\%$, $3\%$.
+2 Em cộng thẳng ba tỉ lệ lỗi.
+3 $0{,}006$ mới là một phân xưởng.
+V cay I 0.5 (Lỗi 0.01, Tốt 0.99); II 0.3 (Lỗi 0.02, Tốt 0.98); III 0.2 (Lỗi 0.03, Tốt 0.97) | to I.Lỗi II.Lỗi III.Lỗi
+=4
+B $P = \dfrac12\cdot\dfrac35 + \dfrac12\cdot\dfrac15 = \dfrac12\cdot\dfrac45 = \dfrac25$.
+T Chọn hộp trước, rồi lấy bi: cộng hai nhánh ra bi đỏ.
+1 $\dfrac35$ là riêng hộp I.
+2 $\dfrac15$ là riêng hộp II.
+3 Em cộng hai xác suất mà quên nhân $\dfrac12$.
+V cay I 1/2 (Đỏ 3/5, Xanh 2/5); II 1/2 (Đỏ 1/5, Xanh 4/5) | to I.Đỏ II.Đỏ
+=5
+B Nhánh hộp I ra đỏ: $\dfrac12\cdot\dfrac35 = 0{,}3$. Tổng: $0{,}4$.
+B $P(\text{I}\mid\text{đỏ}) = \dfrac{0{,}3}{0{,}4} = \dfrac34$.
+T Bayes: nhánh đang hỏi chia cho tổng các nhánh ra đỏ.
+1 $\dfrac35$ là xác suất đỏ khi đã chọn hộp I, ngược điều kiện.
+2 $\dfrac12$ là khi chưa biết màu bi.
+3 $\dfrac14$ là xác suất bi từ hộp II.
+V cay I 1/2 (Đỏ 3/5, Xanh 2/5); II 1/2 (Đỏ 1/5, Xanh 4/5) | to I.Đỏ II.Đỏ
+=6
+B Máy II làm $40\%$ hàng.
+B $60\%\cdot 2\% + 40\%\cdot 5\% = 1{,}2\% + 2\% = 3{,}2\%$.
+T Nhân tỉ lệ lỗi với phần hàng mà máy đó làm.
+1 $3{,}5\%$ là trung bình cộng của $2\%$ và $5\%$.
+2 Em cộng thẳng hai tỉ lệ lỗi.
+3 Tính lại: $0{,}4\cdot 5\% = 2\%$, không phải $1{,}4\%$.
+V cay I 0.6 (Lỗi 0.02, Tốt 0.98); II 0.4 (Lỗi 0.05, Tốt 0.95) | to I.Lỗi II.Lỗi
+=7
+B Phần lỗi của máy I: $1{,}2\%$. Tổng lỗi: $3{,}2\%$.
+B $P = \dfrac{1{,}2}{3{,}2} = 0{,}375$.
+T Bayes. Máy I làm nhiều hơn nhưng ít lỗi hơn nên phần của nó trong hàng lỗi chưa tới một nửa.
+1 $0{,}6$ là phần hàng máy I làm, chưa xét điều kiện lỗi.
+2 $0{,}625$ là xác suất do máy II.
+3 $0{,}02$ là tỉ lệ lỗi của máy I.
+V bang Trong 1000 sản phẩm & Máy I & Máy II & Tổng ; Lỗi & 12! & 20 & 32! ; Tốt & 588 & 380 & 968
+=8
+B Có bệnh và dương tính: $0{,}01\cdot 0{,}9 = 0{,}009$.
+B Không bệnh và dương tính: $0{,}99\cdot 0{,}05 = 0{,}0495$.
+B $P(+) = 0{,}009 + 0{,}0495 = 0{,}0585$.
+T Người không bệnh rất đông nên số dương tính giả lớn hơn số dương tính thật.
+1 $0{,}95 = 0{,}9 + 0{,}05$: em cộng thẳng.
+2 $0{,}009$ mới là nhóm có bệnh.
+3 $0{,}05$ là tỉ lệ dương tính giả.
+V bang Trong 10 000 người & Có bệnh & Không bệnh & Tổng ; Dương tính & 90 & 495 & 585! ; Âm tính & 10 & 9405 & 9415
+=9
+B Có bệnh và cả hai lần dương tính: $0{,}01\cdot 0{,}9^2 = 0{,}0081$.
+B Không bệnh và cả hai lần dương tính: $0{,}99\cdot 0{,}05^2 = 0{,}002475$.
+B $P = \dfrac{0{,}0081}{0{,}0081 + 0{,}002475} \approx 0{,}77$.
+T Làm lần hai giúp loại phần lớn dương tính giả.
+1 $0{,}15 \approx \dfrac{0{,}009}{0{,}0585}$ là khi mới có một lần dương tính.
+2 $0{,}9$ là độ nhạy, ngược điều kiện.
+3 Không có cơ sở để lấy một nửa. Thay vào Bayes.
+V bang Trong 1 000 000 người & Có bệnh & Không bệnh ; Dương tính lần 1 & 9000 & 49 500 ; Dương tính cả 2 lần & 8100! & 2475
+=10
+B Phần lỗi của phân xưởng III: $0{,}2\cdot 0{,}03 = 0{,}006$.
+B $P = \dfrac{0{,}006}{0{,}017} \approx 0{,}35$.
+T Bayes: nhánh đang hỏi chia cho tổng các nhánh lỗi.
+1 $0{,}2$ là phần hàng phân xưởng III làm.
+2 $0{,}03$ là tỉ lệ lỗi của phân xưởng III.
+3 $0{,}29 \approx \dfrac{0{,}005}{0{,}017}$ là của phân xưởng thứ nhất.
+V bang Trong 1000 sản phẩm & I & II & III & Tổng ; Lỗi & 5 & 6 & 6! & 17! ; Tốt & 495 & 294 & 194 & 983

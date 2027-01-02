@@ -1,0 +1,81 @@
+=1
+B $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$ (quy tắc hình bình hành).
+B $\overrightarrow{AC} + \overrightarrow{AA'} = \overrightarrow{AC'}$ (trong hình bình hành $ACC'A'$).
+T Quy tắc hình hộp: tổng ba vectơ cạnh chung gốc $A$ bằng vectơ đường chéo xuất phát từ $A$.
+1 $\overrightarrow{AC}$ mới là tổng hai vectơ đầu, chưa cộng $\overrightarrow{AA'}$.
+2 $\overrightarrow{BD'} = -\overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AA'}$, sai dấu ở $\overrightarrow{AB}$.
+3 $\overrightarrow{CA'} = -\overrightarrow{AB} - \overrightarrow{AD} + \overrightarrow{AA'}$.
+V kg A(0,0,0); B(3.4,0,0); C(3.4,4,0); D(0,4,0); A'(0,0,3); B'(3.4,0,3); C'(3.4,4,3); D'(0,4,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC'; doan DD'; vt AB; vt AD; vt AA'; vt AC'
+=2
+B Tam giác $ABC$, $ABD$ đều nên $\overrightarrow{AB}\cdot\overrightarrow{AC} = a\cdot a\cdot\cos 60^\circ = \dfrac{a^2}2$.
+B Tương tự $\overrightarrow{AB}\cdot\overrightarrow{AD} = \dfrac{a^2}2$.
+B Cộng lại: $a^2$.
+T $\vec u\cdot(\vec v + \vec w) = \vec u\cdot\vec v + \vec u\cdot\vec w$.
+1 Đó mới là một tích $\overrightarrow{AB}\cdot\overrightarrow{AC}$.
+2 Bằng $0$ là tích hai cạnh đối, ví dụ $\overrightarrow{AB}\cdot\overrightarrow{CD}$.
+3 Em quên $\cos 60^\circ = \dfrac12$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.8,4); doan BCD; dut BD; doan AC; doan AD; vt AB nhan a; vt AC; vt AD; goc BAC 60°
+=3
+B $AC'$ là đường chéo hình lập phương: $AC' = \sqrt{2^2 + 2^2 + 2^2} = \sqrt{12} = 2\sqrt3$.
+T Hình lập phương cạnh $a$: đường chéo mặt $a\sqrt2$, đường chéo khối $a\sqrt3$.
+1 $2\sqrt2$ là đường chéo một mặt ($AC$).
+2 Em cộng ba cạnh: $2 + 2 + 2$. Phải cộng bình phương rồi khai căn.
+3 $4$ là tổng hai cạnh, không phải độ dài đường chéo.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); A'(0,0,3); B'(3,0,3); C'(3,3,3); D'(0,3,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC' nhan 2; doan DD'; dut BAD; dut AA'; dut AC nhan 2√2; dam AC'
+=4
+B $\overrightarrow{A'C'} = \overrightarrow{AC}$ nên góc cần tìm là $\widehat{BAC}$.
+B $ABCD$ là hình vuông, $AC$ là đường chéo nên $\widehat{BAC} = 45^\circ$.
+T Dời vectơ về chung gốc rồi mới đo góc.
+1 $90^\circ$ là góc giữa $\overrightarrow{AB}$ và $\overrightarrow{AD}$ hoặc $\overrightarrow{AA'}$.
+2 $60^\circ$ là góc giữa hai đường chéo của hai mặt kề nhau.
+3 Hình vuông không tạo góc $30^\circ$ ở đường chéo.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); A'(0,0,3); B'(3,0,3); C'(3,3,3); D'(0,3,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC'; doan DD'; dut AD; dut AA'; vt AB; vt A'C'; vt AC; goc BAC 45°
+=5
+B $\overrightarrow{AC'} = \overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AA'}$.
+B $\overrightarrow{AB}\cdot\overrightarrow{AC'} = \overrightarrow{AB}^2 + \overrightarrow{AB}\cdot\overrightarrow{AD} + \overrightarrow{AB}\cdot\overrightarrow{AA'} = 1 + 0 + 0 = 1$.
+T Tách một vectơ theo ba cạnh vuông góc thì các tích chéo bằng $0$.
+1 $\sqrt3 = |\overrightarrow{AC'}|$. Em quên nhân với côsin của góc.
+2 $AB$ không vuông góc với $AC'$.
+3 $3 = \overrightarrow{AC'}^2$, không phải tích với $\overrightarrow{AB}$.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); A'(0,0,3); B'(3,0,3); C'(3,3,3); D'(0,3,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC'; doan DD'; vt AB nhan 1; vt AC' nhan √3; dut AD; dut AA'; vuong ABC'
+=6
+B $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$ và $\overrightarrow{A'C'} = \overrightarrow{AC}$.
+B Tích bằng $\overrightarrow{AC}\cdot\overrightarrow{AC} = AC^2 = (a\sqrt2)^2 = 2a^2$.
+T $\vec u\cdot\vec u = |\vec u|^2$.
+1 $a^2$ là bình phương cạnh. Ở đây là bình phương đường chéo.
+2 $a\sqrt2$ là độ dài $AC$, em quên bình phương đúng cách.
+3 Bằng $0$ khi nhân với $\overrightarrow{B'D'}$.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); A'(0,0,3); B'(3,0,3); C'(3,3,3); D'(0,3,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC'; doan DD'; dut AA'; vt AB; vt AD; vt AC; vt A'C'
+=7
+B $\overrightarrow{MN} = \overrightarrow{MA} + \overrightarrow{AC} + \overrightarrow{CN}$ và $\overrightarrow{MN} = \overrightarrow{MB} + \overrightarrow{BD} + \overrightarrow{DN}$.
+B Cộng hai vế: $\overrightarrow{MA} + \overrightarrow{MB} = \vec0$, $\overrightarrow{CN} + \overrightarrow{DN} = \vec0$.
+B Còn $2\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}$.
+T $M$ là trung điểm $AB$: $\overrightarrow{MA} + \overrightarrow{MB} = \vec0$.
+1 Trừ thì hai đường đi không khử được $\overrightarrow{MA}$, $\overrightarrow{MB}$.
+2 Em quên chia $2$.
+3 $\overrightarrow{AB}$, $\overrightarrow{CD}$ nằm trên hai cạnh chứa $M$, $N$, không dẫn từ $M$ tới $N$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,4.25,0); doan ABCD; dut BD; doan AD; vt AC; vt MN; vt BD
+=8
+B $\vec u\cdot\vec v = |\vec u|\,|\vec v|\cos(\vec u, \vec v) = 2\cdot 3\cdot\dfrac12 = 3$.
+T Tích vô hướng là một số.
+1 $6 = 2\cdot 3$: em quên nhân $\cos 60^\circ$.
+2 $3\sqrt3 = 2\cdot 3\cdot\dfrac{\sqrt3}2$: em dùng $\sin$ thay cho $\cos$.
+3 Em chia thay vì nhân.
+V mp O(0,0); A(2,0); B(1.5,2.598); vt OA nhan 2; vt OB nhan 3; goc AOB 60° | an
+=9
+B Gọi $M$, $N$ là trung điểm $AB$, $CD$; $G$ là trung điểm $MN$.
+B $\overrightarrow{GA} + \overrightarrow{GB} = 2\overrightarrow{GM}$, $\overrightarrow{GC} + \overrightarrow{GD} = 2\overrightarrow{GN}$.
+B $2\overrightarrow{GM} + 2\overrightarrow{GN} = \vec0$.
+T Trọng tâm tứ diện: $\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} + \overrightarrow{GD} = \vec0$.
+1 $4\overrightarrow{GA}$ chỉ đúng nếu bốn vectơ bằng nhau.
+2 Bốn vectơ bù trừ hết, không còn $\overrightarrow{AD}$.
+3 Không còn vectơ nào sau khi cộng.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,4.25,0); G(1.175,2.675,1); doan ABCD; dut BD; doan AD; doan AC; dut MN; vt GA; vt GB; vt GC; vt GD
+=10
+B $\overrightarrow{B'D'} = \overrightarrow{BD}$.
+B $ABCD$ là hình vuông nên $AC \perp BD$, tích vô hướng bằng $0$.
+T Hai vectơ vuông góc khi và chỉ khi tích vô hướng bằng $0$.
+1 Bằng $1$ hay số khác $0$ thì hai đường không vuông góc.
+2 Tích âm là góc tù. Ở đây góc vuông.
+3 $a^2$ là $\overrightarrow{AC}\cdot\overrightarrow{AB}$.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); A'(0,0,3); B'(3,0,3); C'(3,3,3); D'(0,3,3); doan BCD; doan A'B'C'D'A'; doan BB'; doan CC'; doan DD'; dut BAD; dut AA'; vt AC; vt B'D'; dut BD
