@@ -1,7 +1,7 @@
 intro: Có câu hỏi "ít nhất bao nhiêu để chắc chắn", em phải làm hai việc: chỉ ra một trường hợp xấu nhất và chứng minh thêm một phần tử nữa là đủ. Có câu hỏi về quá trình biến đổi, hãy tìm đại lượng không thay đổi.
 
-@ Lấy tất trong bóng tối | 1
-Trong ngăn kéo có 10 chiếc tất đen, 7 chiếc tất trắng và 6 chiếc tất xám, các chiếc cùng màu giống hệt nhau. Trời tối nên Nam không nhìn thấy màu tất khi lấy.
+@ Tìm đôi tất trong bóng tối | 1
+Nhà mất điện đúng lúc Nam chuẩn bị đi đá bóng. Trong ngăn kéo có 10 chiếc tất đen, 7 chiếc tất trắng và 6 chiếc tất xám để lẫn lộn, các chiếc cùng màu giống hệt nhau. Nam cần một đôi tất màu đen để đúng đồng phục của đội, nhưng trời tối nên không nhìn thấy màu tất khi lấy.
 Hỏi Nam phải lấy ra ít nhất bao nhiêu chiếc để chắc chắn có được một đôi tất màu đen?
 ~ans 15 | chiếc
 ~sol
@@ -11,8 +11,8 @@ Vậy Nam phải lấy ít nhất 15 chiếc.
 ~chk
 r=next(n for n in range(1,24) if all(n-t-x>=2 for t in range(8) for x in range(7) if 0<=n-t-x<=10))
 
-@ Cùng tháng sinh | 1
-Trong một buổi giao lưu, người tổ chức muốn chắc chắn rằng có ít nhất ba người sinh cùng tháng (không tính năm sinh).
+@ Những người sinh cùng tháng | 1
+Chuẩn bị cho buổi giao lưu giữa các trường, ban tổ chức nghĩ ra một tiết mục: mời ba người sinh cùng tháng (không tính năm sinh) lên sân khấu hát tặng mọi người. Để tiết mục chắc chắn diễn ra được mà không phải hỏi trước ngày sinh của ai, số người tham dự phải đủ đông.
 Hỏi cần có ít nhất bao nhiêu người tham dự?
 ~ans 25 | người
 ~sol
@@ -23,7 +23,7 @@ Vậy cần ít nhất 25 người.
 r=12*2+1
 
 @ Trò chơi xóa số trên bảng | 1
-Trên bảng viết các số tự nhiên từ 1 đến 20. Mỗi lượt, ta xóa hai số bất kì $a$, $b$ trên bảng rồi viết thêm số $a+b-1$. Sau 19 lượt, trên bảng chỉ còn đúng một số.
+Giờ ra chơi, cả lớp vây quanh bảng chơi một trò lạ. Trên bảng viết các số tự nhiên từ 1 đến 20. Mỗi lượt, một bạn lên xóa hai số bất kì $a$, $b$ rồi viết thêm số $a+b-1$. Sau 19 lượt, trên bảng chỉ còn đúng một số. Chơi lại mấy lần với những cách xóa khác nhau, các bạn kinh ngạc vì số cuối cùng lúc nào cũng như nhau.
 Hỏi số còn lại là số nào?
 ~ans 191
 ~sol
@@ -40,8 +40,8 @@ def f():
     return L[0]
 v={f() for _ in range(200)}; assert len(v)==1; r=v.pop()
 
-@ Cắt giấy thành nhiều mảnh | 1
-Bạn Hà có một tờ giấy. Mỗi lần cắt, Hà chọn một mảnh giấy đang có rồi cắt nó thành đúng 5 mảnh nhỏ hơn.
+@ Cắt giấy làm hoa | 1
+Hà cắt giấy làm hoa trang trí lớp. Ban đầu Hà có một tờ giấy; mỗi lần cắt, Hà chọn một mảnh giấy đang có rồi cắt nó thành đúng 5 mảnh nhỏ hơn. Hà muốn có hơn 2026 mảnh giấy để đón năm mới, nhưng nhận ra không phải con số nào cũng đạt được.
 Hỏi số nhỏ nhất lớn hơn 2026 mà số mảnh giấy của Hà có thể đạt được là bao nhiêu?
 ~ans 2029 | mảnh
 ~sol
@@ -54,9 +54,9 @@ s=1
 while s<=2026: s+=4
 r=s
 
-@ Hai vé có số hơn kém nhau 5 | 2
-Một hộp có 40 tấm vé đánh số từ 1 đến 40. Người ta rút ngẫu nhiên một số vé cùng lúc.
-Hỏi phải rút ít nhất bao nhiêu vé để chắc chắn có hai vé mà số ghi trên đó hơn kém nhau đúng 5 đơn vị?
+@ Hai tấm vé may mắn | 2
+Quầy bốc thăm của hội chợ có một hộp đựng 40 tấm vé đánh số từ 1 đến 40. Luật chơi: mỗi người rút cùng lúc một số vé và được thưởng nếu trong tay có hai vé mà số ghi trên đó hơn kém nhau đúng 5 đơn vị. Mỗi vé mất một khoản tiền nhỏ nên ai cũng muốn rút ít vé mà vẫn chắc chắn có thưởng.
+Hỏi phải rút ít nhất bao nhiêu vé để chắc chắn được thưởng?
 ~sfig scale=0.55
 \foreach \i in {1,...,10}{\filldraw[fill=nen,thick] (\i,0) rectangle ++(0.9,0.8);\node at ({\i+0.45},0.4) {\i};}
 \foreach \i in {1,2,3,4,5}{\draw[->,cam,thick] ({\i+0.45},0.85) to[bend left=35] ({\i+5.45},0.85);}
@@ -78,9 +78,9 @@ for a in range(5):
     k=8; m+=(k+1)//2
 r=m+1
 
-@ Tổng hoặc hiệu chia hết cho 12 | 2
-Người ta chọn ra một số số nguyên đôi một khác nhau một cách tùy ý.
-Hỏi phải chọn ít nhất bao nhiêu số để chắc chắn có hai số mà tổng hoặc hiệu của chúng chia hết cho 12?
+@ Lời thách đố của thầy giáo | 2
+Thầy giáo cầm một xấp thẻ trắng và tuyên bố: "Các em cứ viết những số nguyên tùy thích lên thẻ, miễn là đôi một khác nhau. Chỉ cần đủ số thẻ, thầy luôn tìm được hai số mà tổng hoặc hiệu của chúng chia hết cho 12." Cả lớp cố tình chọn những số thật oái oăm nhưng thầy lúc nào cũng thắng.
+Hỏi phải có ít nhất bao nhiêu số để lời tuyên bố của thầy chắc chắn đúng?
 ~ans 8 | số
 ~sol
 ? Hiệu chia hết cho 12 khi hai số có cùng số dư, tổng chia hết cho 12 khi hai số dư cộng lại bằng 0 hoặc 12. Vậy ta gộp các số dư "bù nhau" vào cùng một ngăn.
@@ -96,8 +96,8 @@ for k in range(1,9):
     if any(all((a+b)%12 and (a-b)%12 for a,b in comb(s,2)) for s in comb(range(12),k)): best=k
 r=best+1
 
-@ Lát bàn cờ khuyết hai góc | 2
-Từ một bàn cờ $8\times8$, người ta cắt bỏ hai ô ở hai góc đối diện như hình vẽ. Phần còn lại được đặt các quân domino, mỗi quân che vừa đúng hai ô chung cạnh, các quân không chồng lên nhau và không vượt ra ngoài phần còn lại.
+@ Bàn cờ bị khuyết hai góc | 2
+Trong tủ đồ chơi cũ có một bàn cờ $8\times8$ bị gãy mất hai ô ở hai góc đối diện như hình vẽ. Hai chị em lấy bộ domino ra xếp lên phần còn lại: mỗi quân che vừa đúng hai ô chung cạnh, các quân không chồng lên nhau và không vượt ra ngoài. Cô chị nghĩ rằng còn 62 ô thì phải xếp được 31 quân, nhưng cô em thử mãi vẫn không được.
 Hỏi đặt được nhiều nhất bao nhiêu quân domino?
 ~fig scale=0.5
 \foreach \c in {0,...,7}{\foreach \r in {0,...,7}{\pgfmathtruncatemacro{\s}{mod(\c+\r,2)}\ifnum\s=0\fill[gray!55] (\c,\r) rectangle ++(1,1);\fi}}
@@ -119,8 +119,8 @@ A0=[x for x in cells if sum(x)%2==0];B0=[x for x in cells if sum(x)%2==1]
 M=ss.csr_matrix([[1 if abs(a[0]-b[0])+abs(a[1]-b[1])==1 else 0 for b in B0] for a in A0])
 r=int((cg.maximum_bipartite_matching(M,perm_type='column')>=0).sum())
 
-@ Đặt camera trong nhà kho | 2
-Sàn một nhà kho được chia thành lưới ô vuông gồm 7 hàng và 9 cột. Mỗi camera được đặt tại tâm một ô. Yêu cầu an ninh là mọi vùng hình vuông $2\times2$ (gồm 4 ô của lưới) đều phải chứa ít nhất một camera.
+@ Lắp camera cho nhà kho | 2
+Một nhà kho cần lắp camera an ninh. Sàn kho được chia thành lưới ô vuông gồm 7 hàng và 9 cột, mỗi camera được đặt tại tâm một ô. Công ty bảo hiểm yêu cầu mọi vùng hình vuông $2\times2$ (gồm 4 ô của lưới) đều phải chứa ít nhất một camera. Chủ kho muốn đáp ứng yêu cầu này với chi phí thấp nhất.
 Hỏi cần ít nhất bao nhiêu camera?
 ~fig scale=0.55
 \draw[thick] (0,0) grid (9,7);\draw[line width=2pt,cam] (3,2) rectangle (5,4);\node[cam] at (4,4.35) {};
@@ -138,9 +138,9 @@ Số camera ít nhất là 12.
 ~chk
 r=(7//2)*(9//2); S={(i,j) for i in range(2,8,2) for j in range(2,10,2)}; assert len(S)==r and all(any((i+a,j+b) in S for a in (0,1) for b in (0,1)) for i in range(1,7) for j in range(1,9))
 
-@ Những quân vua không tấn công nhau | 2
-Trên bàn cờ vua $8\times8$, quân vua tấn công được tất cả các ô có chung cạnh hoặc chung đỉnh với ô nó đang đứng.
-Hỏi có thể đặt nhiều nhất bao nhiêu quân vua lên bàn cờ sao cho không có hai quân nào tấn công nhau?
+@ Những quân vua sống hòa bình | 2
+Học chơi cờ vua, Bin biết rằng quân vua tấn công được tất cả các ô có chung cạnh hoặc chung đỉnh với ô nó đang đứng. Bin nghĩ ra một câu đố: trên bàn cờ $8\times8$, hãy đặt thật nhiều quân vua sao cho không có hai quân nào tấn công nhau.
+Hỏi có thể đặt được nhiều nhất bao nhiêu quân vua?
 ~fig scale=0.5
 \foreach \c in {2,3,4}{\foreach \r in {3,4,5}{\fill[do!18] (\c,\r) rectangle ++(1,1);}}
 \draw[thin] (0,0) grid (8,8);\draw[thick] (0,0) rectangle (8,8);\filldraw[fill=cam,thick] (3.5,4.5) circle (0.3);\node at (3.5,4.5) {\footnotesize V};
@@ -158,8 +158,8 @@ Vậy có thể đặt nhiều nhất 16 quân vua.
 ~chk
 S=[(i,j) for i in range(0,8,2) for j in range(0,8,2)]; assert all(max(abs(a[0]-b[0]),abs(a[1]-b[1]))>1 for a,b in comb(S,2)); r=len(S)
 
-@ Tìm đồng xu giả | 2
-Trong 80 đồng xu giống hệt nhau về hình thức có đúng một đồng xu giả nặng hơn các đồng xu thật. Người ta dùng một chiếc cân hai đĩa (không có quả cân); mỗi lần cân chỉ cho biết đĩa nào nặng hơn hoặc hai đĩa thăng bằng.
+@ Truy tìm đồng xu giả | 2
+Nhà sưu tập mua được một túi 80 đồng xu cổ trông giống hệt nhau. Người bán thú nhận trong túi có đúng một đồng xu giả và nó nặng hơn các đồng xu thật. Nhà sưu tập chỉ có một chiếc cân hai đĩa (không có quả cân); mỗi lần cân chỉ cho biết đĩa nào nặng hơn hoặc hai đĩa thăng bằng.
 Hỏi cần ít nhất bao nhiêu lần cân để chắc chắn tìm được đồng xu giả?
 ~ans 4 | lần
 ~sol
@@ -174,13 +174,13 @@ def f(n):
     return 0 if n<=1 else 1+min(max(f(a),f(n-2*a)) for a in range(1,n//2+1))
 r=f(80)
 
-@ Trung điểm là điểm nguyên | 2
-Trong mặt phẳng tọa độ $Oxy$, điểm có cả hoành độ và tung độ đều là số nguyên được gọi là điểm nguyên.
-Hỏi phải lấy ít nhất bao nhiêu điểm nguyên phân biệt để chắc chắn có hai điểm mà trung điểm của đoạn nối chúng cũng là điểm nguyên?
+@ Cắm cờ trên sân kẻ ô | 2
+Sân trường được kẻ thành lưới ô vuông, có gắn hệ trục tọa độ $Oxy$; mỗi nút lưới là một điểm có cả hoành độ và tung độ đều là số nguyên, gọi là điểm nguyên. Các bạn cắm cờ tại một số nút lưới khác nhau. Nếu trung điểm của đoạn nối hai lá cờ cũng rơi đúng vào một nút lưới thì ở đó sẽ đặt thêm một chậu hoa.
+Hỏi phải cắm ít nhất bao nhiêu lá cờ để chắc chắn có hai lá cờ mà trung điểm của đoạn nối chúng cũng là điểm nguyên?
 ~fig scale=0.7
 \draw[step=1,gray!40,thin] (0,0) grid (7,4);\foreach \x in {0,...,7}{\foreach \y in {0,...,4}{\fill[gray!60] (\x,\y) circle (0.05);}}
 \diem{(1,1)}{below}{$A$}\diem{(5,3)}{above}{$B$}\draw[cam,thick] (1,1)--(5,3);\diem{(3,2)}{above left}{$M$}
-~ans 5 | điểm
+~ans 5 | lá cờ
 ~sol
 Trung điểm của $A(x_1;y_1)$ và $B(x_2;y_2)$ là điểm nguyên khi và chỉ khi $x_1+x_2$ và $y_1+y_2$ đều chẵn, tức là $x_1$, $x_2$ cùng tính chẵn lẻ và $y_1$, $y_2$ cùng tính chẵn lẻ.
 Xét tính chẵn lẻ của cặp $(x;y)$, có 4 loại: (chẵn; chẵn), (chẵn; lẻ), (lẻ; chẵn), (lẻ; lẻ).
@@ -190,10 +190,10 @@ Vậy phải lấy ít nhất 5 điểm.
 ~chk
 P=list(product((0,1),repeat=2)); r=len(P)+1
 
-@ Hai số có tổng chia hết cho 5 | 2
-Trong các số nguyên từ 1 đến 50, người ta chọn ra một số số đôi một khác nhau.
-Hỏi phải chọn ít nhất bao nhiêu số để chắc chắn có hai số có tổng chia hết cho 5?
-~ans 22 | số
+@ Bốc thẻ ghép cặp | 2
+Trong trò chơi ghép cặp, trên bàn úp 50 tấm thẻ ghi các số nguyên từ 1 đến 50, mỗi số một thẻ. Mỗi bạn bốc một số thẻ tùy ý và thắng nếu trong các thẻ của mình có hai số có tổng chia hết cho 5. Có bạn bốc 3 thẻ đã thắng, có bạn xui xẻo bốc rất nhiều thẻ vẫn chưa thắng.
+Hỏi phải bốc ít nhất bao nhiêu thẻ để chắc chắn thắng?
+~ans 22 | thẻ
 ~sol
 Chia các số từ 1 đến 50 theo số dư khi chia cho 5. Mỗi số dư $0;1;2;3;4$ có đúng 10 số.
 Hai số có tổng chia hết cho 5 khi hai số dư là $(0;0)$, $(1;4)$ hoặc $(2;3)$.
@@ -204,9 +204,9 @@ Vậy phải chọn ít nhất 22 số.
 ~chk
 r=1+10+10+1; S=[5]+[x for x in range(1,51) if x%5 in (1,2)]; assert len(S)==21 and all((a+b)%5 for a,b in comb(S,2))
 
-@ Lật những chiếc cốc | 3
-Trên bàn có 26 chiếc cốc đang úp. Mỗi lượt, người chơi phải chọn đúng 5 chiếc cốc và lật cả 5 chiếc đó (cốc úp thành ngửa, cốc ngửa thành úp).
-Hỏi cần ít nhất bao nhiêu lượt để tất cả 26 chiếc cốc đều ngửa?
+@ Lật hết những chiếc cốc | 3
+Sau bữa tiệc, trên bàn có 26 chiếc cốc đang úp. Mấy bạn nhỏ bày trò: mỗi lượt phải chọn đúng 5 chiếc cốc và lật cả 5 chiếc đó (cốc úp thành ngửa, cốc ngửa thành úp). Ai làm cho cả 26 chiếc cốc đều ngửa với ít lượt nhất sẽ được ăn miếng bánh cuối cùng.
+Hỏi cần ít nhất bao nhiêu lượt?
 ~fig scale=0.42
 \foreach \i in {0,...,8}{\filldraw[fill=nen,thick] ({1.5*\i},0)--({1.5*\i+1},0)--({1.5*\i+0.8},1.3)--({1.5*\i+0.2},1.3)--cycle;}
 \node at (14.4,0.6) {$\cdots$};\foreach \i in {0,1}{\filldraw[fill=nen,thick] ({15.4+1.5*\i},0)--({16.4+1.5*\i},0)--({16.2+1.5*\i},1.3)--({15.6+1.5*\i},1.3)--cycle;}
@@ -233,9 +233,9 @@ while q:
             if v not in D: D[v]=D[u]+1;q.append(v)
 r=D[0]
 
-@ Mạng máy tính không có tam giác | 3
-Một phòng máy có 12 máy tính. Người ta nối một số cặp máy trực tiếp với nhau bằng dây cáp (mỗi cặp nhiều nhất một dây). Để tránh xung đột tín hiệu, không được có ba máy nào đôi một nối trực tiếp với nhau.
-Hỏi có thể dùng nhiều nhất bao nhiêu dây cáp?
+@ Nối dây trong phòng máy | 3
+Phòng máy của trường có 12 máy tính. Thầy quản trị nối một số cặp máy trực tiếp với nhau bằng dây cáp (mỗi cặp nhiều nhất một dây) để truyền dữ liệu cho nhanh. Tuy nhiên, nếu có ba máy đôi một nối trực tiếp với nhau thì tín hiệu sẽ chạy vòng tròn và gây xung đột, nên thầy phải tránh điều đó.
+Hỏi thầy có thể dùng nhiều nhất bao nhiêu dây cáp?
 ~sfig scale=0.8
 \foreach \i in {1,...,6}{\foreach \j in {1,...,6}{\draw[gray!60] (\i,0)--(\j,2.4);}}
 \foreach \i in {1,...,6}{\filldraw[fill=vang,thick] (\i,0) circle (0.16);\filldraw[fill=nen,thick] (\i,2.4) circle (0.16);}
@@ -252,10 +252,10 @@ Vậy dùng được nhiều nhất 36 dây cáp.
 ~chk
 r=max(k*(12-k) for k in range(13))
 
-@ Tổng không chia hết cho hiệu | 3
-Từ các số $1;2;3;\dots;2026$, người ta chọn ra một số số đôi một khác nhau sao cho với hai số bất kì được chọn, tổng của chúng không chia hết cho hiệu của chúng.
-Hỏi có thể chọn được nhiều nhất bao nhiêu số?
-~ans 676 | số
+@ Danh sách khách mời đặc biệt | 3
+Trong một trò chơi trực tuyến có 2026 người tham gia, mỗi người mang một số báo danh trong các số $1;2;3;\dots;2026$. Hệ thống cần chọn ra một danh sách khách mời sao cho với hai số báo danh bất kì được chọn, tổng của chúng không chia hết cho hiệu của chúng. Chẳng hạn, 4 và 6 không thể cùng được chọn vì $10$ chia hết cho $2$.
+Hỏi danh sách có thể có nhiều nhất bao nhiêu người?
+~ans 676 | người
 ~sol
 ? Thử các hiệu nhỏ trước. Nếu hiệu bằng 1 thì tổng luôn chia hết cho hiệu; nếu hiệu bằng 2 thì hai số cùng tính chẵn lẻ nên tổng chẵn, cũng chia hết. Vậy hai số được chọn phải hơn kém nhau ít nhất 3.
 Trong ba số nguyên liên tiếp bất kì, hai số hơn kém nhau 1 hoặc 2, nên nhiều nhất một số được chọn.

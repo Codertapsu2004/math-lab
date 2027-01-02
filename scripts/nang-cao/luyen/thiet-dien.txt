@@ -1,7 +1,7 @@
 intro: Muốn dựng thiết diện, hãy tìm lần lượt giao tuyến của mặt phẳng cắt với từng mặt của khối. Khi có yếu tố song song, giao tuyến được xác định ngay mà không cần kéo dài các cạnh.
 
-@ Lát cắt qua trung điểm | 1
-Một khối gỗ hình tứ diện đều $ABCD$ có cạnh 6 cm. Người thợ cưa khối gỗ theo mặt phẳng đi qua trung điểm $M$ của $AB$ và song song với hai cạnh $AC$, $BD$.
+@ Cưa khối gỗ làm giá nến | 1
+Từ một khối gỗ hình tứ diện đều $ABCD$ cạnh 6 cm, người thợ muốn cưa một nhát để được hai nửa làm đế giá nến. Lưỡi cưa đi theo mặt phẳng qua trung điểm $M$ của $AB$ và song song với hai cạnh $AC$, $BD$. Nhìn mặt cắt, anh ngạc nhiên vì từ một khối toàn mặt tam giác lại hiện ra một hình tứ giác rất cân đối.
 Tính diện tích mặt cắt theo đơn vị xentimét vuông.
 ~fig scale=1
 \coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
@@ -19,7 +19,7 @@ A_,B,C_,D_=[V(*p)*6/sqrt(8) for p in ((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1))]
 M,N,P_=(A_+B)/2,(B+C_)/2,(C_+D_)/2; r=nrm(cross(N-M,P_-N))
 
 @ Cắt chiếc bánh hình chóp | 1
-Một chiếc bánh có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Người ta lấy điểm $M$ trên cạnh $SA$ sao cho $SM=\dfrac25SA$ rồi cắt bánh theo mặt phẳng $(MBC)$. Mặt phẳng này cắt cạnh $SD$ tại $N$.
+Một chiếc bánh kem có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Để chia bánh, chị Hoa chọn điểm $M$ trên cạnh $SA$ sao cho $SM=\dfrac25SA$, đặt lưỡi dao tựa vào cạnh đáy $BC$ rồi cắt bánh theo mặt phẳng $(MBC)$. Nhát cắt lộ ra ở mặt bên phía sau, cắt cạnh $SD$ tại $N$, và chị định rắc một dải sô cô la dọc theo $MN$.
 Tính tỉ số $\dfrac{MN}{BC}$.
 ~fig scale=0.9
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.2,3.8);
@@ -35,8 +35,8 @@ Vì $AD=BC$ nên $\dfrac{MN}{BC}=0,4$.
 ~chk
 r=2/5
 
-@ Hai cột chống qua ba sàn nhà | 1
-Ba sàn nhà của một công trình nằm trong ba mặt phẳng song song với nhau. Cột chống thẳng thứ nhất cắt ba sàn lần lượt tại $A$, $B$, $C$ với $AB=3,2$ m và $BC=2,4$ m. Cột chống thẳng thứ hai (đặt nghiêng) cắt ba sàn lần lượt tại $A'$, $B'$, $C'$ với $A'B'=4$ m.
+@ Hai cột chống qua ba tầng nhà | 1
+Ở một công trình đang xây, ba sàn nhà nằm trong ba mặt phẳng song song với nhau. Cột chống thẳng thứ nhất xuyên qua ba sàn lần lượt tại $A$, $B$, $C$ với $AB=3,2$ m và $BC=2,4$ m. Cột chống thẳng thứ hai đặt nghiêng, xuyên qua ba sàn lần lượt tại $A'$, $B'$, $C'$. Người giám sát đo được $A'B'=4$ m, còn đoạn phía trên vướng giàn giáo nên không đo được.
 Tính độ dài $B'C'$ theo đơn vị mét.
 ~fig scale=0.85
 \foreach \y in {0,1.7,4}{\filldraw[fill=nen!70,draw=gray] (-1,\y)--(4.6,\y)--(5.6,{\y+0.8})--(0,{\y+0.8})--cycle;}
@@ -50,9 +50,9 @@ Suy ra $B'C'=\dfrac{4\cdot2,4}{3,2}=3$ m.
 ~chk
 r=4*2.4/3.2
 
-@ Lát phô mai song song với đáy | 1
-Một miếng phô mai có dạng hình tứ diện $ABCD$. Người ta cắt nó bằng một mặt phẳng song song với mặt $(BCD)$, cắt cạnh $AB$ tại $M$. Mặt cắt thu được có diện tích bằng 36% diện tích tam giác $BCD$.
-Tính tỉ số $\dfrac{AM}{AB}$.
+@ Lát phô mai mỏng | 1
+Một miếng phô mai có dạng hình tứ diện $ABCD$. Đầu bếp đặt mặt $(BCD)$ xuống thớt rồi cắt miếng phô mai bằng một mặt phẳng song song với mặt thớt, cắt cạnh $AB$ tại $M$. Để vừa với lát bánh mì, mặt cắt thu được phải có diện tích bằng 36% diện tích tam giác $BCD$.
+Hỏi phải cắt ở vị trí nào trên cạnh $AB$? Hãy tính tỉ số $\dfrac{AM}{AB}$.
 ~fig scale=0.85
 \coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
 \coordinate (M) at ($(A)!0.6!(B)$);\coordinate (N) at ($(A)!0.6!(C)$);\coordinate (P) at ($(A)!0.6!(D)$);
@@ -66,9 +66,9 @@ Tỉ số diện tích bằng bình phương tỉ số đồng dạng: $k^2=0,36
 ~chk
 r=sqrt(0.36)
 
-@ Mặt cắt của khối lập phương | 2
-Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 4. Gọi $M$ là trung điểm của cạnh $B'C'$.
-Tính diện tích thiết diện của hình lập phương khi cắt bởi mặt phẳng $(ACM)$.
+@ Mặt cắt của khối đá lập phương | 2
+Một khối đá trang trí hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 4 dm. Nghệ nhân cưa khối đá theo mặt phẳng đi qua hai đỉnh $A$, $C$ của mặt dưới và trung điểm $M$ của cạnh $B'C'$ ở mặt trên, rồi đánh bóng mặt cắt để khắc chữ. Ông tính tiền công đánh bóng theo diện tích.
+Tính diện tích thiết diện của hình lập phương khi cắt bởi mặt phẳng $(ACM)$ theo đơn vị đềximét vuông.
 ~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
 \coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);\coordinate (M) at (2,4,4);
 \draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(D)--(C) (D)--(D1);\draw[dashed,cam,thick] (A)--(C);\draw[cam,thick] (C)--(M);
@@ -77,7 +77,7 @@ Tính diện tích thiết diện của hình lập phương khi cắt bởi m�
 \coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);\coordinate (M) at (2,4,4);\coordinate (N) at (4,2,4);
 \fill[vang] (A)--(C)--(M)--(N)--cycle;\draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(D)--(C) (D)--(D1);\draw[dashed,cam,thick] (A)--(C);\draw[cam,thick] (C)--(M)--(N)--(A);
 \diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(D)}{above left}{$D$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{below right}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(D1)}{above}{$D'$}\diem{(M)}{above right}{$M$}\diem{(N)}{above}{$N$}
-~ans 18
+~ans 18 | dm²
 ~sol
 Hai mặt phẳng $(ABCD)$ và $(A'B'C'D')$ song song nên mặt phẳng $(ACM)$ cắt chúng theo hai giao tuyến song song. Giao tuyến với $(ABCD)$ là $AC$, vì vậy giao tuyến với $(A'B'C'D')$ đi qua $M$, song song với $AC$ và cắt $A'B'$ tại trung điểm $N$.
 Thiết diện là tứ giác $ACMN$ có $MN\parallel AC$, $AC=4\sqrt2$, $MN=\dfrac12A'C'=2\sqrt2$.
@@ -87,15 +87,15 @@ Diện tích thiết diện là $\dfrac{(4\sqrt2+2\sqrt2)\cdot3\sqrt2}{2}=18$.
 ~chk
 A_,C_,M,N=V(4,0,0),V(0,4,0),V(2,4,4),V(4,2,4); r=(nrm(cross(C_-A_,M-A_))+nrm(cross(M-A_,N-A_)))/2
 
-@ Mặt phẳng song song với một mặt bên | 2
-Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh 6, các cạnh bên đều bằng 6. Gọi $M$ là trung điểm của $AB$, $(\alpha)$ là mặt phẳng đi qua $M$ và song song với mặt phẳng $(SBC)$.
-Tính diện tích thiết diện của hình chóp cắt bởi $(\alpha)$ (làm tròn kết quả đến hàng phần mười).
+@ Vách ngăn trong chiếc lều | 2
+Một chiếc lều có dạng hình chóp $S.ABCD$ với đáy là hình vuông cạnh 6 m, các cạnh bên đều bằng 6 m. Để chia lều thành hai khoang, người ta căng một tấm vải phẳng $(\alpha)$ đi qua trung điểm $M$ của $AB$ và song song với mặt bên $(SBC)$. Phần vải nằm trong lều chính là thiết diện của hình chóp cắt bởi $(\alpha)$.
+Tính diện tích tấm vải ngăn theo đơn vị mét vuông (làm tròn kết quả đến hàng phần mười).
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.5,3.6);
 \coordinate (M) at ($(A)!0.5!(B)$);\coordinate (N) at ($(C)!0.5!(D)$);\coordinate (P) at ($(S)!0.5!(D)$);\coordinate (Q) at ($(S)!0.5!(A)$);
 \fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D);\draw[cam,thick] (N)--(P);\draw[cam,thick,dashed] (P)--(Q)--(M)--(N);
 \diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(M)}{left}{$M$}\diem{(N)}{below right}{$N$}\diem{(P)}{right}{$P$}\diem{(Q)}{left}{$Q$}
-~ans 11,7
+~ans 11,7 | m²
 ~sol
 Vì $(\alpha)\parallel(SBC)$ nên $(\alpha)$ cắt các mặt của hình chóp theo các giao tuyến song song với giao tuyến tương ứng của $(SBC)$:
 Trong $(ABCD)$: $MN\parallel BC$, $N$ là trung điểm $CD$. Trong $(SAB)$: $MQ\parallel SB$, $Q$ là trung điểm $SA$. Trong $(SCD)$: $NP\parallel SC$, $P$ là trung điểm $SD$.
@@ -107,8 +107,8 @@ Diện tích thiết diện là $\dfrac{6+3}2\cdot\dfrac{3\sqrt3}{2}=\dfrac{27\s
 h=sqrt(36-18); A_,B,C_,D_,S=V(0,0,0),V(6,0,0),V(6,6,0),V(0,6,0),V(3,3,h); M,N,P_,Q=(A_+B)/2,(C_+D_)/2,(S+D_)/2,(S+A_)/2
 r=(nrm(cross(N-M,P_-M))+nrm(cross(P_-M,Q-M)))/2
 
-@ Mặt phẳng đi qua một đỉnh và một trung điểm | 2
-Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SC$. Mặt phẳng $(\alpha)$ chứa $AM$ và song song với $BD$, cắt cạnh $SB$ tại $E$.
+@ Tấm kính nghiêng trong mô hình mái nhà | 2
+Mô hình một mái nhà có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành tâm $O$. Nhóm em đặt vào mô hình một tấm kính phẳng $(\alpha)$ đi qua đỉnh $A$ và trung điểm $M$ của cạnh $SC$, sao cho tấm kính song song với đường chéo $BD$ của đáy. Tấm kính cắt cạnh $SB$ tại $E$, và phải khoan một lỗ ở đúng điểm đó để cố định.
 Tính tỉ số $\dfrac{SE}{SB}$ (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.3,3.8);\coordinate (O) at (1.5,-0.7);
@@ -124,15 +124,15 @@ $$ \dfrac{SE}{SB}=\dfrac{SI}{SO}=\dfrac23\approx0,67
 ~chk
 S=V(1,2,5);A_=V(0,0,0);B=V(4,1,0);D_=V(1,5,0);C_=B+D_; M=(S+C_)/2; n=cross(M-A_,D_-B); r=dot(n,A_-S)/dot(n,B-S)
 
-@ Mặt phẳng qua cạnh đáy lăng trụ | 2
-Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác đều cạnh 4 và cạnh bên bằng 6.
-Tính diện tích thiết diện của lăng trụ khi cắt bởi mặt phẳng $(A'BC)$ (làm tròn kết quả đến hàng phần mười).
+@ Chiếc hộp quà hình lăng trụ | 2
+Một hộp quà có dạng hình lăng trụ đứng $ABC.A'B'C'$ với đáy là tam giác đều cạnh 4 dm và cạnh bên bằng 6 dm. Để ngăn hộp thành hai phần đựng kẹo và đựng bánh, người ta đặt vào trong một tấm bìa phẳng đi qua cạnh đáy $BC$ và đỉnh $A'$.
+Tính diện tích tấm bìa, tức là diện tích thiết diện của lăng trụ khi cắt bởi mặt phẳng $(A'BC)$, theo đơn vị đềximét vuông (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.85
 \coordinate (A) at (0,0);\coordinate (B) at (1.6,-1.3);\coordinate (C) at (4.4,0);\coordinate (A1) at (0,4.6);\coordinate (B1) at (1.6,3.3);\coordinate (C1) at (4.4,4.6);
 \fill[vang] (A1)--(B)--(C)--cycle;\draw[thick] (A)--(B)--(C)--(C1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);\draw[dashed] (A)--(C);\draw[cam,thick] (A1)--(B)--(C);\draw[cam,thick,dashed] (A1)--(C);
 \coordinate (I) at ($(B)!0.5!(C)$);\draw[dashed] (A)--(I)--(A1);
 \diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(A1)}{left}{$A'$}\diem{(B1)}{above}{$B'$}\diem{(C1)}{right}{$C'$}\diem{(I)}{below right}{$I$}
-~ans 13,9
+~ans 13,9 | dm²
 ~sol
 Thiết diện là tam giác $A'BC$. Gọi $I$ là trung điểm của $BC$. Tam giác $ABC$ đều cạnh 4 nên $AI\perp BC$ và $AI=2\sqrt3$.
 Ta có $A'B=A'C$ (hai tam giác vuông $A'AB$, $A'AC$ bằng nhau) nên $A'I\perp BC$.
@@ -141,8 +141,8 @@ Diện tích thiết diện là $\dfrac12\cdot BC\cdot A'I=\dfrac12\cdot4\cdot4\
 ~chk
 B,C_,A1=V(0,0,0),V(4,0,0),V(2,2*sqrt(3),6); r=nrm(cross(C_-B,A1-B))/2
 
-@ Mặt nước trong bể nghiêng | 2
-Một bể kính hình hộp chữ nhật không nắp có đáy là hình chữ nhật kích thước 8 dm × 5 dm và chiều cao 6 dm, chứa đầy nước. Người ta nghiêng bể từ từ quanh một cạnh đáy dài 5 dm cho nước chảy bớt ra, đến khi mặt nước vừa đi qua một cạnh đáy như hình vẽ thì dừng.
+@ Thay nước cho bể cá | 2
+Bể cá nhà Minh là một bể kính hình hộp chữ nhật không nắp có đáy là hình chữ nhật kích thước 8 dm × 5 dm và chiều cao 6 dm, đang chứa đầy nước. Để đổ bớt nước, hai bố con nghiêng bể từ từ quanh một cạnh đáy dài 5 dm cho nước chảy ra, đến khi mặt nước vừa đi qua một cạnh đáy như hình vẽ thì dừng. Lúc này mặt nước trông rộng hơn hẳn so với khi bể đứng thẳng.
 Hỏi lúc đó mặt nước trong bể có diện tích bao nhiêu đềximét vuông?
 ~fig scale=0.45
 \coordinate (O) at (0,0);\coordinate (A) at (6.4,4.8);\coordinate (B) at (-3.6,4.8);\coordinate (C) at (2.8,9.6);
@@ -159,15 +159,15 @@ Diện tích mặt nước là $5\cdot10=50$ dm².
 ~chk
 r=5*hypot(8,6)
 
-@ Chu vi không đổi | 2
-Cho tứ diện $ABCD$ có $AC=BD=8$. Mặt phẳng $(\alpha)$ thay đổi nhưng luôn song song với hai đường thẳng $AC$ và $BD$, cắt các cạnh $AB$, $BC$, $CD$, $DA$ lần lượt tại $M$, $N$, $P$, $Q$.
-Tính chu vi của tứ giác $MNPQ$.
+@ Sợi dây quấn quanh khung đèn | 2
+Khung một chiếc đèn lồng có dạng tứ diện $ABCD$ với $AC=BD=8$ dm. Người ta căng một sợi dây kim tuyến quanh khung, tạo thành tứ giác $MNPQ$ nằm trong mặt phẳng $(\alpha)$ song song với hai đường thẳng $AC$ và $BD$, cắt các cạnh $AB$, $BC$, $CD$, $DA$ lần lượt tại $M$, $N$, $P$, $Q$. Dịch sợi dây lên cao hay xuống thấp, tứ giác thay đổi hình dạng nhưng chủ cửa hàng nhận thấy lúc nào cũng dùng hết đúng chừng ấy dây.
+Tính chu vi của tứ giác $MNPQ$ theo đơn vị đềximét.
 ~fig scale=0.9
 \coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.2);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.6);
 \coordinate (M) at ($(A)!0.35!(B)$);\coordinate (N) at ($(C)!0.35!(B)$);\coordinate (P) at ($(C)!0.35!(D)$);\coordinate (Q) at ($(A)!0.35!(D)$);
 \fill[vang] (M)--(N)--(P)--(Q)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[dashed] (B)--(D);\draw[cam,thick] (M)--(N) (P)--(Q);\draw[cam,thick,dashed] (N)--(P) (M)--(Q);
 \diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(M)}{left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{below right}{$P$}\diem{(Q)}{right}{$Q$}
-~ans 16
+~ans 16 | dm
 ~sol
 Vì $(\alpha)\parallel AC$ nên $MN\parallel AC$ và $PQ\parallel AC$. Vì $(\alpha)\parallel BD$ nên $NP\parallel BD$ và $MQ\parallel BD$. Do đó $MNPQ$ là hình bình hành.
 Đặt $\dfrac{BM}{BA}=k$ với $0<k<1$. Theo định lí Thalès, $\dfrac{MN}{AC}=\dfrac{BM}{BA}=k$ và $\dfrac{MQ}{BD}=\dfrac{AM}{AB}=1-k$.
@@ -176,8 +176,8 @@ Chu vi của $MNPQ$ bằng $2(MN+MQ)=16$, không phụ thuộc vị trí của m
 ~chk
 r=2*(8*0.3+8*0.7)
 
-@ Đếm số cạnh của thiết diện | 2
-Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $AB$, $AD$, $CC'$.
+@ Nhát cắt trên miếng đậu phụ | 2
+Mẹ nhờ Na cắt miếng đậu phụ hình lập phương $ABCD.A'B'C'D'$ bằng một nhát dao phẳng. Na tinh nghịch chọn một nhát cắt chéo đi qua ba điểm: trung điểm $M$ của cạnh $AB$, trung điểm $N$ của cạnh $AD$ và trung điểm $P$ của cạnh $CC'$. Trước khi nhìn mặt cắt, hai mẹ con đoán xem đó là hình mấy cạnh.
 Hỏi thiết diện của hình lập phương khi cắt bởi mặt phẳng $(MNP)$ là đa giác có bao nhiêu cạnh?
 ~fig x={(-0.65cm,-0.2cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=1
 \coordinate (A) at (0,0,0);\coordinate (B) at (4,0,0);\coordinate (C) at (4,4,0);\coordinate (D) at (0,4,0);\coordinate (A1) at (0,0,4);\coordinate (B1) at (4,0,4);\coordinate (C1) at (4,4,4);\coordinate (D1) at (0,4,4);
@@ -199,8 +199,8 @@ E=[(a,b) for a in product((0,2),repeat=3) for b in product((0,2),repeat=3) if a<
 g=lambda p:2*(p[0]/2)+2*(p[1]/2)-6*(p[2]/2)-1
 r=sum(1 for a,b in E if g(a)*g(b)<0)
 
-@ Tích bốn tỉ số trên tứ diện | 3
-Cho tứ diện $ABCD$. Trên các cạnh $AB$, $BC$, $CD$ lần lượt lấy các điểm $M$, $N$, $P$ sao cho $AM=2MB$, $N$ là trung điểm của $BC$ và $CP=3PD$. Mặt phẳng $(MNP)$ cắt cạnh $AD$ tại $Q$.
+@ Bốn điểm buộc dây trên khung tứ diện | 3
+Một khung trang trí hình tứ diện $ABCD$ được buộc dây phát sáng tại ba điểm $M$, $N$, $P$ lần lượt trên các cạnh $AB$, $BC$, $CD$ sao cho $AM=2MB$, $N$ là trung điểm của $BC$ và $CP=3PD$. Để dây nằm phẳng trong cùng một mặt phẳng, điểm buộc thứ tư $Q$ trên cạnh $AD$ không thể chọn tùy ý mà phải nằm đúng giao điểm của $AD$ với mặt phẳng $(MNP)$.
 Tính tỉ số $\dfrac{AQ}{AD}$ (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.95
 \coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.3);\coordinate (D) at (5,0);\coordinate (A) at (2.4,3.7);
@@ -219,10 +219,10 @@ Suy ra $\dfrac{QD}{QA}=\dfrac16$, do đó $\dfrac{AQ}{AD}=\dfrac67\approx0,86$.
 ~chk
 A_,B,C_,D_=V(1,2,6),V(0,0,0),V(4,-3,0),V(7,2,0); M=A_+(B-A_)*2/3;N=(B+C_)/2;P_=C_+(D_-C_)*3/4; n=cross(N-M,P_-M); r=dot(n,M-A_)/dot(n,D_-A_)
 
-@ Thiết diện có diện tích lớn nhất | 3
-Cho tứ diện $ABCD$ có $AC=6$, $BD=8$, góc giữa hai đường thẳng $AC$ và $BD$ bằng $30^\circ$. Mặt phẳng $(\alpha)$ thay đổi, luôn song song với $AC$ và $BD$, cắt tứ diện theo một thiết diện.
-Tìm diện tích lớn nhất của thiết diện.
-~ans 6
+@ Lát cắt rộng nhất của khối pha lê | 3
+Một khối pha lê có dạng tứ diện $ABCD$ với $AC=6$ cm, $BD=8$ cm, góc giữa hai đường thẳng $AC$ và $BD$ bằng $30^\circ$. Thợ kim hoàn cắt khối pha lê theo một mặt phẳng $(\alpha)$ luôn song song với $AC$ và $BD$, có thể dịch lên dịch xuống. Anh muốn mặt cắt rộng nhất để ánh sáng phản chiếu đẹp nhất.
+Tìm diện tích lớn nhất của mặt cắt theo đơn vị xentimét vuông.
+~ans 6 | cm²
 ~sol
 Gọi $M$, $N$, $P$, $Q$ là giao điểm của $(\alpha)$ với $AB$, $BC$, $CD$, $DA$. Ta có $MN\parallel PQ\parallel AC$ và $NP\parallel MQ\parallel BD$ nên thiết diện là hình bình hành.
 Góc giữa hai cạnh $MN$ và $NP$ (tính theo góc giữa hai đường thẳng) bằng góc giữa $AC$ và $BD$, tức là $30^\circ$.
@@ -232,8 +232,8 @@ Dấu bằng xảy ra khi $k=\dfrac12$, tức là $(\alpha)$ đi qua trung đi�
 ~chk
 r=round(gmax(lambda k:6*k*8*(1-k)*0.5,0,1),9)
 
-@ Mặt phẳng cắt bốn cạnh bên | 3
-Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Một mặt phẳng cắt các cạnh $SA$, $SB$, $SC$, $SD$ lần lượt tại $A'$, $B'$, $C'$, $D'$. Biết $\dfrac{SA'}{SA}=\dfrac12$, $\dfrac{SB'}{SB}=\dfrac23$, $\dfrac{SC'}{SC}=\dfrac34$.
+@ Nhát cắt nghiêng trên chiếc bánh | 3
+Một chiếc bánh có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Nhát dao nghiêng cắt các cạnh $SA$, $SB$, $SC$, $SD$ lần lượt tại $A'$, $B'$, $C'$, $D'$. Người làm bánh đo được $\dfrac{SA'}{SA}=\dfrac12$, $\dfrac{SB'}{SB}=\dfrac23$, $\dfrac{SC'}{SC}=\dfrac34$. Góc $D'$ bị kem che mất, nhưng vì bốn điểm cùng nằm trên một mặt phẳng nên vị trí của nó đã được xác định.
 Tính tỉ số $\dfrac{SD'}{SD}$ (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.3,3.9);\coordinate (O) at (1.5,-0.7);
@@ -253,7 +253,7 @@ Vậy $\dfrac{SD'}{SD}=\dfrac{6}{11}\approx0,55$.
 S=V(1,2,5);A_=V(0,0,0);B=V(4,1,0);D_=V(1,5,0);C_=B+D_; a,b,c=S+(A_-S)/2,S+(B-S)*2/3,S+(C_-S)*3/4; n=cross(b-a,c-a); r=dot(n,a-S)/dot(n,D_-S)
 
 @ Dây đèn quấn quanh tháp trang trí | 3
-Một tháp trang trí có dạng hình chóp tứ giác đều $S.ABCD$ với cạnh bên bằng 6 m và $\widehat{ASB}=30^\circ$. Người ta căng một dây đèn xuất phát từ đỉnh $A$, đi qua cả bốn mặt bên (lần lượt cắt các cạnh $SB$, $SC$, $SD$) rồi trở về $A$.
+Trước cổng trường có một tháp trang trí Giáng sinh hình chóp tứ giác đều $S.ABCD$ với cạnh bên bằng 6 m và $\widehat{ASB}=30^\circ$. Các bạn căng một dây đèn xuất phát từ đỉnh $A$, đi qua cả bốn mặt bên (lần lượt cắt các cạnh $SB$, $SC$, $SD$) rồi trở về $A$. Dây đèn bán theo mét nên các bạn muốn dùng ít dây nhất.
 Hỏi dây đèn ngắn nhất dài bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.95
 \coordinate (A) at (-1.1,-0.5);\coordinate (B) at (1,-1);\coordinate (C) at (1.9,-0.2);\coordinate (D) at (-0.2,0.3);\coordinate (S) at (0.4,4.6);

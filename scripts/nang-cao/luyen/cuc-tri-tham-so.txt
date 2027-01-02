@@ -1,7 +1,7 @@
 intro: Tham số làm đồ thị di chuyển, còn các điểm cực trị đi theo nó. Trước tiên hãy viết điều kiện để có cực trị, sau đó mới dịch yêu cầu của đề thành phương trình theo m, và cuối cùng đối chiếu lại với điều kiện.
 
-@ Cực đại tại một điểm cho trước | 1
-Cho hàm số $y=x^3-3mx^2+3(m^2-1)x+5$ với $m$ là tham số thực.
+@ Đỉnh dốc của đường tàu lượn | 1
+Trên bản thiết kế tàu lượn siêu tốc, một đoạn đường ray được mô tả bởi hàm số $y=x^3-3mx^2+3(m^2-1)x+5$, trong đó $x$ là khoảng cách theo phương ngang, $y$ là độ cao (cùng đơn vị 10 m) và số thực $m$ là thông số để chỉnh hình dạng. Máy ảnh tự động đã được lắp cố định ở vị trí $x=1$, nên nhà thiết kế muốn đường ray có một đỉnh dốc đúng tại đó để chụp được vẻ mặt của hành khách trước khi lao xuống.
 Tìm giá trị của $m$ để hàm số đạt cực đại tại $x=1$.
 ~ans 2
 ~sol
@@ -12,8 +12,8 @@ Yêu cầu bài toán tương đương với $m-1=1\Leftrightarrow m=2$.
 ~chk
 L=[m for m in range(-9,10) if 3-6*m+3*(m*m-1)==0 and 6-6*m<0];assert len(L)==1;r=L[0]
 
-@ Nhiệt độ luôn tăng | 1
-Trong một quy trình nung, nhiệt độ của lò (tính theo đơn vị trăm độ C) được mô hình hóa bởi hàm số $y=\dfrac{x^3}3-mx^2+(3m+4)x+1$ với $x$ là thời gian. Người kĩ sư muốn chọn tham số nguyên $m$ sao cho hàm số này đồng biến trên $\mathbb R$.
+@ Lò nung gốm phải luôn nóng lên | 1
+Khi nung gốm, chỉ cần nhiệt độ tụt xuống một lúc là men bị rạn. Trong một quy trình nung, nhiệt độ của lò (tính theo đơn vị trăm độ C, so với mức chuẩn) được mô hình hóa bởi hàm số $y=\dfrac{x^3}3-mx^2+(3m+4)x+1$ với $x$ là thời gian. Người kĩ sư muốn chọn tham số nguyên $m$ sao cho hàm số này đồng biến trên $\mathbb R$, khi đó chắc chắn nhiệt độ không bao giờ giảm.
 Hỏi có bao nhiêu giá trị của $m$ thỏa mãn?
 ~ans 6 | giá trị
 ~sol
@@ -24,8 +24,8 @@ Các giá trị nguyên là $-1;0;1;2;3;4$, có 6 giá trị.
 ~chk
 r=sum(1 for m in range(-50,51) if m*m-3*m-4<=0)
 
-@ Ba điểm cực trị tạo tam giác vuông cân | 1
-Đồ thị của hàm số $y=x^4-2(m+2)x^2+5$ có ba điểm cực trị $A$, $B$, $C$ như hình vẽ, trong đó $A$ thuộc trục tung.
+@ Biểu tượng hình chữ W | 1
+Câu lạc bộ toán thiết kế biểu tượng hình chữ W từ đồ thị của hàm số $y=x^4-2(m+2)x^2+5$. Đồ thị có ba điểm cực trị $A$, $B$, $C$ như hình vẽ, trong đó $A$ thuộc trục tung, và ba điểm này được nối lại thành một tam giác. Để ghép khít nhiều biểu tượng thành một dải trang trí, tam giác đó phải là tam giác vuông cân.
 Tìm $m$ để tam giác $ABC$ vuông cân tại $A$.
 ~fig x=1.7cm,y=1.5cm
 \draw[->] (-2,0)--(2.1,0) node[below]{$x$};\draw[->] (0,-0.3)--(0,3) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.62:1.62,samples=90] (\x,{\x*\x*\x*\x-2*\x*\x+1.8});\draw[cam,thick] (0,1.8)--(-1,0.8)--(1,0.8)--cycle;\diem{(0,1.8)}{above right}{$A$}\diem{(-1,0.8)}{below}{$B$}\diem{(1,0.8)}{below}{$C$}\node[below left] at (0,0) {$O$};
@@ -39,8 +39,8 @@ Vậy $m=a-2=-1$.
 ~chk
 r=root(lambda a:-a+a**4,.3,5)-2;r=round(r,9)
 
-@ Cực đại và cực tiểu ở hai phía trục tung | 1
-Cho hàm số $y=x^3-3x^2+3(m-5)x+2$ với $m$ là tham số nguyên dương.
+@ Đỉnh đồi và thung lũng ở hai bên con đường | 1
+Một họa sĩ dùng đồ thị của hàm số $y=x^3-3x^2+3(m-5)x+2$ để vẽ đường nét của một ngọn đồi và một thung lũng, với $m$ là số nguyên dương chọn được trên thanh trượt của phần mềm. Con đường thẳng đứng ở giữa tranh trùng với trục tung. Họa sĩ muốn đỉnh đồi ở một bên đường, đáy thung lũng ở bên kia đường.
 Hỏi có bao nhiêu giá trị của $m$ để đồ thị hàm số có hai điểm cực trị nằm về hai phía của trục tung?
 ~ans 4 | giá trị
 ~sol
@@ -51,8 +51,8 @@ $$ m-5<0\Leftrightarrow m<5
 ~chk
 r=sum(1 for m in range(1,60) if 1-(m-5)>0 and (1-sqrt(6-m))*(1+sqrt(6-m))<0)
 
-@ Tổng bình phương hoành độ hai điểm cực trị | 2
-Cho hàm số $y=\dfrac{x^3}3-mx^2+(2m+3)x-1$ với $m$ là tham số thực.
+@ Hai mốc đổi chiều của giá cà phê | 2
+Một chuyên gia dùng hàm số $y=\dfrac{x^3}3-mx^2+(2m+3)x-1$ để mô tả độ chênh lệch giá cà phê so với mức bình quân, trong đó $x$ là thời gian tính từ ngày công bố (số âm là trước ngày đó) và $m$ là tham số thực cần xác định. Số liệu thực tế cho thấy giá đổi chiều ở đúng hai thời điểm $x_1$, $x_2$. Các thời điểm này không được ghi lại riêng rẽ, chỉ còn tổng bình phương của chúng là 18.
 Tìm $m$ để hàm số có hai điểm cực trị $x_1$, $x_2$ thỏa mãn $x_1^2+x_2^2=18$.
 ~ans -2
 ~sol
@@ -64,8 +64,8 @@ $$ x_1^2+x_2^2=4m^2-2(2m+3)=18\Leftrightarrow m^2-m-6=0\Leftrightarrow m=3\text{
 ~chk
 L=[m for m in range(-50,51) if m*m-2*m-3>0 and 4*m*m-2*(2*m+3)==18];assert len(L)==1;r=L[0]
 
-@ Đồng biến từ một mốc trở đi | 2
-Cho hàm số $y=x^3-3(m+1)x^2+3m(m+2)x+4$ với $m$ là tham số nguyên thuộc đoạn $[-10;10]$.
+@ Bao giờ cửa hàng bắt đầu lãi đều? | 2
+Cửa hàng mới mở thường phải qua một giai đoạn lên xuống thất thường. Lợi nhuận tích lũy của một cửa hàng sau $x$ tháng được dự báo bởi hàm số $y=x^3-3(m+1)x^2+3m(m+2)x+4$, trong đó $m$ là số nguyên thuộc đoạn $[-10;10]$, phụ thuộc vào cách kinh doanh. Chủ cửa hàng mong rằng từ sau tháng thứ 2, lợi nhuận tích lũy chỉ tăng chứ không giảm nữa.
 Hỏi có bao nhiêu giá trị của $m$ để hàm số đồng biến trên khoảng $(2;+\infty)$?
 ~fig x=0.9cm,y=0.5cm
 \fill[vang] (3.2,-0.9) rectangle (6.2,3);\draw[->] (-1.5,0)--(6.6,0) node[below]{$x$};\draw[thick,xanh] plot[domain=-0.75:2.75,samples=60] (\x,{(\x)*(\x-2)});\draw[dashed] (3.2,-1)--(3.2,3);\node[below] at (3.2,-0.9) {2};\node[below left] at (0.1,0) {$m$};\node[below right] at (1.9,0) {$m+2$};\node[left] at (-0.85,2) {$y'$};
@@ -78,8 +78,8 @@ $y'\ge0$ khi $x\le m$ hoặc $x\ge m+2$, nên hàm số đồng biến trên $(-
 ~chk
 r=sum(1 for m in range(-10,11) if all((x-m)*(x-m-2)>=-1e-9 for x in np.linspace(2.0001,60,20001)))
 
-@ Hàm phân thức nghịch biến trên một khoảng | 2
-Cho hàm số $y=\dfrac{mx+9}{x+m}$ với $m$ là tham số nguyên.
+@ Cốc nước hạ nhiệt sau khi thả đá | 2
+Nhúng nhiệt kế vào cốc nước vừa thả đá, nhóm thực hành thấy nhiệt độ trong 2 phút đầu được mô tả bởi hàm số $y=\dfrac{mx+9}{x+m}$, trong đó $x$ là thời gian (phút) và $m$ là tham số nguyên phụ thuộc vào lượng đá (nhiệt độ tính theo đơn vị quy ước, có thể âm). Muốn mô hình phù hợp với thực tế, nhiệt độ phải giảm liên tục trong suốt khoảng thời gian này.
 Hỏi có bao nhiêu giá trị của $m$ để hàm số nghịch biến trên khoảng $(0;2)$?
 ~ans 4 | giá trị
 ~sol
@@ -91,8 +91,8 @@ Các giá trị nguyên thỏa mãn là $-2;0;1;2$, có 4 giá trị.
 ~chk
 r=sum(1 for m in range(-20,21) if m*m<9 and not 0<-m<2)
 
-@ Khoảng cách giữa hai điểm cực trị | 2
-Cho hàm số $y=\dfrac{x^2+mx+1}{x-1}$ với $m$ là tham số thực.
+@ Hai cột đèn ở hai điểm uốn lượn | 2
+Một con đường ven hồ gồm hai nhánh cong, trên bản đồ có hệ trục tọa độ chúng tạo thành đồ thị của hàm số $y=\dfrac{x^2+mx+1}{x-1}$ với $m$ là tham số thực. Người ta đặt hai cột đèn tại hai điểm cực trị của đồ thị, là chỗ xe phải rẽ gấp nhất. Dây cáp nối thẳng hai cột đèn dài đúng 10 đơn vị trên bản đồ.
 Tìm $m$ để đồ thị hàm số có hai điểm cực trị cách nhau một khoảng bằng 10.
 ~ans 3
 ~sol
@@ -107,9 +107,9 @@ def d(m):
     f=lambda x:(x*x+m*x+1)/(x-1);a,b=1-sqrt(m+2),1+sqrt(m+2);return hypot(a-b,f(a)-f(b))
 r=round(root(lambda m:d(m)-10,-1.9,50),8)
 
-@ Tam giác có diện tích cho trước | 2
-Đồ thị của hàm số $y=x^4-2mx^2+3$ ($m$ là tham số) có ba điểm cực trị là ba đỉnh của một tam giác có diện tích bằng 32.
-Tìm giá trị của $m$.
+@ Tấm vải tam giác trên khung chữ W | 2
+Một khung thép uốn cong có dạng đồ thị của hàm số $y=x^4-2mx^2+3$ ($m$ là tham số, đơn vị trên mỗi trục là đềximét). Khung có một đỉnh ở giữa và hai đáy ở hai bên, đó là ba điểm cực trị của đồ thị. Người ta căng một tấm vải hình tam giác qua ba điểm này và dùng hết đúng 32 dm² vải.
+Tìm giá trị của $m$ để ba điểm cực trị của đồ thị là ba đỉnh của một tam giác có diện tích bằng 32.
 ~sfig x=1.5cm,y=1.1cm
 \draw[->] (-2.1,0)--(2.2,0) node[below]{$x$};\draw[->] (0,-2)--(0,2.4) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.79:1.79,samples=90] (\x,{\x*\x*\x*\x-2.5*\x*\x+0.6});\draw[cam,thick] (0,0.6)--(-1.118,-0.9625)--(1.118,-0.9625)--cycle;\diem{(0,0.6)}{above right}{$A$}\diem{(-1.118,-0.9625)}{below}{$B$}\diem{(1.118,-0.9625)}{below}{$C$}\diem{(0,-0.9625)}{below left}{$H$}
 ~ans 4
@@ -121,8 +121,8 @@ $$ S=\dfrac12\cdot2\sqrt m\cdot m^2=m^2\sqrt m=32
 ~chk
 r=round(root(lambda m:m**2.5-32,.1,50),8)
 
-@ Đồ thị lật lên có năm điểm cực trị | 2
-Cho hàm số $y=\left|3x^4-4x^3-12x^2+m\right|$ với $m$ là tham số nguyên dương.
+@ Tín hiệu qua bộ chỉnh lưu | 2
+Bộ chỉnh lưu là mạch điện biến phần âm của tín hiệu thành phần dương. Tín hiệu vào $3x^4-4x^3-12x^2+m$ có phần dưới trục hoành bị lật lên trên, nên tín hiệu ra là $y=\left|3x^4-4x^3-12x^2+m\right|$, trong đó $m$ là số nguyên dương chỉnh được. Kĩ sư đếm số lần tín hiệu ra đổi chiều tăng giảm, mỗi lần ứng với một điểm cực trị, và muốn có đúng 5 lần.
 Hỏi có bao nhiêu giá trị của $m$ để hàm số có đúng 5 điểm cực trị?
 ~ans 27 | giá trị
 ~sol
@@ -137,8 +137,8 @@ def cnt(m):
     xs=np.linspace(-3.0031,4.0017,200001);h=3*xs**4-4*xs**3-12*xs**2+m;return 3+int((h[1:]*h[:-1]<0).sum())
 r=sum(1 for m in range(1,80) if cnt(m)==5)
 
-@ Mức thuế thu được nhiều nhất | 2
-Một doanh nghiệp bán $x$ nghìn sản phẩm thì có lợi nhuận trước thuế là $-2x^2+80x-100$ (triệu đồng). Nhà nước thu thuế $t$ nghìn đồng trên mỗi sản phẩm bán ra, $0<t<80$. Với mỗi mức thuế $t$, doanh nghiệp luôn chọn $x$ để lợi nhuận sau thuế lớn nhất.
+@ Thuế cao nhất chưa chắc thu được nhiều nhất | 2
+Nếu đánh thuế quá thấp, Nhà nước thu được ít; nếu đánh thuế quá cao, doanh nghiệp bán ít hàng đi và tiền thuế cũng giảm. Một doanh nghiệp bán $x$ nghìn sản phẩm thì có lợi nhuận trước thuế là $-2x^2+80x-100$ (triệu đồng). Nhà nước thu thuế $t$ nghìn đồng trên mỗi sản phẩm bán ra, $0<t<80$. Với mỗi mức thuế $t$, doanh nghiệp luôn chọn $x$ để lợi nhuận sau thuế lớn nhất.
 Hỏi mức thuế $t$ bằng bao nhiêu nghìn đồng trên một sản phẩm thì tổng số tiền thuế thu được lớn nhất?
 ~ans 40 | nghìn đồng
 ~sol
@@ -151,8 +151,8 @@ Hàm số $T$ đạt giá trị lớn nhất tại $t=40$. Vậy mức thuế c�
 ~chk
 r=max(range(1,80),key=lambda t:t*max(np.linspace(0,40,4001),key=lambda x:-2*x*x+(80-t)*x-100))
 
-@ Hai điểm cực trị đối xứng qua một đường thẳng | 2
-Cho hàm số $y=x^3-3mx^2+4m^3$ với $m$ là tham số dương.
+@ Hai bông hoa soi gương | 2
+Trong một mẫu thêu, sợi chỉ chạy theo đồ thị của hàm số $y=x^3-3mx^2+4m^3$ với $m$ là tham số dương. Tại hai điểm cực trị của đồ thị, người thợ thêu hai bông hoa. Tấm vải sẽ được gấp đôi theo đường thẳng $y=x$, và khi gấp lại hai bông hoa phải chồng khít lên nhau.
 Tìm $m$ để hai điểm cực trị của đồ thị hàm số đối xứng với nhau qua đường thẳng $y=x$ (làm tròn kết quả đến hàng phần trăm).
 ~fig x=1.15cm,y=1.15cm
 \draw[->] (-1.3,0)--(3.3,0) node[below]{$x$};\draw[->] (0,-0.8)--(0,3) node[left]{$y$};\draw[dashed] (-0.7,-0.7)--(2.7,2.7) node[right]{$y=x$};\draw[thick,xanh] plot[domain=-0.62:2.12,samples=80] (\x,{\x*\x*\x-3*0.7071*\x*\x+1.4142});\diem{(0,1.4142)}{above right}{$A$}\diem{(1.4142,0)}{below}{$B$}\node[below right] at (0,0) {$O$};
@@ -165,8 +165,8 @@ Vậy $m\approx0,71$.
 ~chk
 r=root(lambda m:4*m**3-2*m,.2,5)
 
-@ Chọn hằng số để sai lệch nhỏ nhất | 3
-Một kĩ sư hiệu chỉnh cảm biến bằng cách cộng thêm một hằng số $m$ vào số đo. Sau khi hiệu chỉnh, sai lệch của cảm biến tại nhiệt độ $x$ là $\left|x^3-3x^2+m\right|$ với $x\in[-1;4]$. Kĩ sư muốn sai lệch lớn nhất trên đoạn này nhỏ nhất có thể.
+@ Hiệu chỉnh cảm biến nhiệt độ | 3
+Không cảm biến nào đo đúng tuyệt đối, người ta chỉ có thể làm cho lúc sai nhiều nhất cũng sai ít nhất có thể. Một kĩ sư hiệu chỉnh cảm biến bằng cách cộng thêm một hằng số $m$ vào số đo. Sau khi hiệu chỉnh, sai lệch của cảm biến tại nhiệt độ $x$ (đơn vị quy ước) là $\left|x^3-3x^2+m\right|$ với $x\in[-1;4]$. Kĩ sư muốn sai lệch lớn nhất trên đoạn này nhỏ nhất có thể.
 Hỏi phải chọn $m$ bằng bao nhiêu?
 ~sfig x=1.1cm,y=0.24cm
 \fill[nen] (-1,-10) rectangle (4,10);\draw[->] (-1.9,0)--(4.9,0) node[below]{$x$};\draw[->] (0,-12.5)--(0,13) node[left]{$y$};\draw[dashed,cam] (-1.3,10)--(4.4,10) node[right]{10} (-1.3,-10)--(4.4,-10) node[right]{$-10$};\draw[thick,xanh] plot[domain=-1:4,samples=90] (\x,{\x*\x*\x-3*\x*\x-6});\node[below left] at (0,0) {$O$};
@@ -181,8 +181,8 @@ Vậy phải chọn $m=-6$, khi đó sai lệch lớn nhất bằng 10.
 ~chk
 xs=np.linspace(-1,4,20001);f=xs**3-3*xs**2;s=opt.minimize_scalar(lambda m:np.abs(f+m).max(),bounds=(-40,40),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
 
-@ Ba giao điểm cách đều nhau | 3
-Đồ thị của hàm số $y=x^3-3x^2-9x+m$ cắt trục hoành tại ba điểm phân biệt $A$, $B$, $C$ (theo thứ tự hoành độ tăng dần) sao cho $AB=BC$.
+@ Ba chiếc cọc cách đều trên bờ kênh | 3
+Một con rạch uốn lượn cắt ngang bờ kênh thẳng tại ba chỗ. Trên bản đồ, bờ kênh là trục hoành, con rạch là đồ thị của hàm số $y=x^3-3x^2-9x+m$. Người ta đóng ba chiếc cọc tại ba giao điểm phân biệt $A$, $B$, $C$ (theo thứ tự hoành độ tăng dần) và thấy khoảng cách giữa hai cọc liên tiếp bằng nhau, tức là $AB=BC$.
 Tìm giá trị của tham số $m$.
 ~fig x=0.75cm,y=0.13cm
 \draw[->] (-4,0)--(6.2,0) node[below]{$x$};\draw[thick,xanh] plot[domain=-3.25:5.25,samples=100] (\x,{\x*\x*\x-3*\x*\x-9*\x+11});\diem{(-2.464,0)}{above left}{$A$}\diem{(1,0)}{above right}{$B$}\diem{(4.464,0)}{above left}{$C$}
@@ -196,8 +196,8 @@ Thử lại: $x^3-3x^2-9x+11=(x-1)(x^2-2x-11)$ có ba nghiệm phân biệt $1$ 
 ~chk
 R=sorted(np.roots([1,-3,-9,11]).real);assert abs(R[0]+R[2]-2*R[1])<1e-9 and R[0]<R[1]<R[2];r=11
 
-@ Dây cung và tam giác có diện tích lớn nhất | 3
-Cho hàm số $y=x^3-3mx+2$ với $m$ là tham số dương. Đường thẳng $\Delta$ đi qua hai điểm cực trị của đồ thị hàm số cắt đường tròn tâm $I(2;1)$ bán kính 2 tại hai điểm phân biệt $M$, $N$.
+@ Lối đi thẳng qua vườn hoa tròn | 3
+Trên bản thiết kế công viên có hệ trục tọa độ, một con đường cong là đồ thị của hàm số $y=x^3-3mx+2$ với $m$ là tham số dương. Nối hai điểm cực trị của đồ thị bằng một đường thẳng $\Delta$, người ta được một lối đi bộ. Lối đi này cắt bờ của vườn hoa hình tròn tâm $I(2;1)$ bán kính 2 tại hai điểm phân biệt $M$, $N$. Phần đất hình tam giác $IMN$ sẽ trồng hoa hồng, và người thiết kế muốn phần đất đó rộng nhất.
 Tìm $m$ để diện tích tam giác $IMN$ lớn nhất (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=1.15
 \coordinate (I) at (2,1);\draw[thick,fill=nen!60] (I) circle (2);\coordinate (M) at (0.1303,1.710);\coordinate (N) at (1.290,-0.870);\draw[dashed] (M)--(I)--(N);\draw[->] (-0.7,0)--(4.6,0) node[below]{$x$};\draw[->] (0,-1.3)--(0,3.4) node[left]{$y$};\draw[thick,cam] (-0.35,2.78)--(1.75,-1.9);\diem{(I)}{right}{$I$}\gv{M}{I}{N}\diem{(M)}{above right}{$M$}\diem{(N)}{below left}{$N$}\diem{(0,0)}{below left}{$O$}\node[cam,right] at (1.7,-1.7) {$\Delta$};

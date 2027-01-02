@@ -1,7 +1,7 @@
 intro: Bài toán tối ưu có bốn bước: đặt ẩn và điều kiện, lập hàm số, khảo sát, trả lời đúng đại lượng được hỏi. Phần lớn sai sót nằm ở bước thứ nhất và bước thứ tư.
 
-@ Cắt bìa làm hộp | 1
-Từ một tấm bìa hình vuông cạnh 30 cm, người ta cắt bỏ bốn hình vuông bằng nhau cạnh $x$ cm ở bốn góc rồi gập lên thành một chiếc hộp không nắp.
+@ Làm hộp đựng quà trung thu | 1
+Lớp em gấp hộp đựng quà trung thu cho các em nhỏ. Từ một tấm bìa hình vuông cạnh 30 cm, các bạn cắt bỏ bốn hình vuông bằng nhau cạnh $x$ cm ở bốn góc rồi gập lên thành một chiếc hộp không nắp. Cắt góc nhỏ thì hộp quá nông, cắt góc lớn thì đáy hộp quá bé, nên các bạn tranh luận xem cắt bao nhiêu để đựng được nhiều quà nhất.
 Hỏi $x$ bằng bao nhiêu thì hộp có thể tích lớn nhất?
 ~fig scale=0.16
 \filldraw[fill=nen,thick] (5,0)--(25,0)--(25,5)--(30,5)--(30,25)--(25,25)--(25,30)--(5,30)--(5,25)--(0,25)--(0,5)--(5,5)--cycle;\draw[dashed] (5,5) rectangle (25,25);\draw[gray,dashed] (0,0) rectangle (5,5) (25,0) rectangle (30,5) (0,25) rectangle (5,30) (25,25) rectangle (30,30);
@@ -16,8 +16,8 @@ Vậy thể tích lớn nhất khi $x=5$ (khi đó $V=2000$ cm³).
 ~chk
 s=opt.minimize_scalar(lambda x:-x*(30-2*x)**2,bounds=(0,15),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
 
-@ Lon nước tiết kiệm vật liệu | 1
-Một công ty sản xuất lon nước hình trụ có thể tích 330 cm³. Để tiết kiệm vật liệu, diện tích toàn phần của lon (gồm mặt xung quanh và hai đáy) phải nhỏ nhất.
+@ Chiếc lon nước ít tốn nhôm nhất | 1
+Mỗi năm có hàng tỉ lon nước được sản xuất, nên bớt được một chút nhôm ở mỗi lon cũng có ý nghĩa lớn đối với môi trường. Một công ty sản xuất lon nước hình trụ có thể tích 330 cm³. Để tiết kiệm vật liệu, diện tích toàn phần của lon (gồm mặt xung quanh và hai đáy) phải nhỏ nhất.
 Hỏi bán kính đáy của lon là bao nhiêu xentimét (làm tròn kết quả đến hàng phần trăm)?
 ~ans 3,74 | cm
 ~sol
@@ -28,8 +28,8 @@ $S'$ đổi dấu từ âm sang dương tại đó nên $S$ nhỏ nhất. Khi đ
 ~chk
 s=opt.minimize_scalar(lambda r:2*pi*r*r+660/r,bounds=(.5,20),method='bounded',options=dict(xatol=1e-10));r=float(s.x)
 
-@ Giá vé xem phim | 1
-Một rạp chiếu phim bán vé với giá 50 nghìn đồng thì mỗi ngày có 1000 khách. Khảo sát cho thấy cứ giảm giá vé 1 nghìn đồng thì mỗi ngày có thêm 50 khách.
+@ Giảm giá vé để đông khách hơn | 1
+Một rạp chiếu phim bán vé với giá 50 nghìn đồng thì mỗi ngày có 1000 khách. Khảo sát cho thấy cứ giảm giá vé 1 nghìn đồng thì mỗi ngày có thêm 50 khách. Người quản lí phân vân: giảm giá thì đông khách, nhưng giảm quá nhiều thì tiền thu về lại ít đi.
 Hỏi rạp nên bán vé với giá bao nhiêu nghìn đồng để doanh thu mỗi ngày lớn nhất?
 ~ans 35 | nghìn đồng
 ~sol
@@ -40,8 +40,8 @@ Vậy rạp nên bán vé với giá $50-15=35$ nghìn đồng.
 ~chk
 r=50-max(range(0,51),key=lambda x:(50-x)*(1000+50*x))
 
-@ Hai chuồng nuôi liền nhau | 1
-Người ta dùng 120 m hàng rào để quây một khu đất hình chữ nhật và ngăn khu đất đó thành hai chuồng nuôi bằng một hàng rào song song với hai cạnh như hình vẽ.
+@ Một cuộn lưới, hai chuồng nuôi | 1
+Gia đình chị Hạnh nuôi riêng gà và vịt. Chị dùng 120 m lưới rào để quây một khu đất hình chữ nhật và ngăn khu đất đó thành hai chuồng nuôi bằng một hàng rào song song với hai cạnh như hình vẽ. Chị muốn đàn gà, đàn vịt có chỗ chạy nhảy rộng rãi nhất mà không phải mua thêm lưới.
 Hỏi tổng diện tích lớn nhất của hai chuồng là bao nhiêu mét vuông?
 ~fig scale=0.15
 \filldraw[fill=nen!60,draw=cam,line width=1.6pt] (0,0) rectangle (30,20);\draw[cam,line width=1.6pt] (14,0)--(14,20);\node[below] at (15,0) {$x$};\node[left] at (0,10) {$y$};\node[right] at (14,10) {$y$};\node[right] at (30,10) {$y$};
@@ -56,7 +56,7 @@ Vậy tổng diện tích lớn nhất là $30\cdot20=600$ m².
 r=round(gmax(lambda x:x*(40-2*x/3),0,60),6)
 
 @ Chiếc phễu từ tấm tôn tròn | 2
-Từ một tấm tôn hình tròn bán kính 6 dm, người ta cắt bỏ một hình quạt rồi cuộn phần còn lại, hàn hai mép cắt để được một chiếc phễu hình nón.
+Cần một chiếc phễu lớn để rót thóc vào bao, bác thợ gò lấy một tấm tôn hình tròn bán kính 6 dm, cắt bỏ một hình quạt rồi cuộn phần còn lại, hàn hai mép cắt để được một chiếc phễu hình nón. Cắt bỏ ít thì phễu bẹt, cắt bỏ nhiều thì phễu nhọn hoắt, cả hai đều đựng được ít thóc.
 Hỏi phễu có dung tích lớn nhất là bao nhiêu lít (1 lít = 1 dm³, làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.42
 \filldraw[fill=nen,thick] (0,0)--(33:3.2) arc (33:327:3.2)--cycle;\draw[dashed,gray] (33:3.2) arc (33:-33:3.2);\node[left] at (118:1.5) {6 dm};\draw (0,0)--(110:3.2);\draw[->,very thick] (4,0)--(5.4,0);
@@ -72,8 +72,8 @@ Vậy dung tích lớn nhất khoảng 87,1 lít.
 ~chk
 r=gmax(lambda h:pi/3*(36*h-h**3),0,6)
 
-@ Khối trụ trong quả cầu | 2
-Từ một khối gỗ hình cầu bán kính 6 cm, người thợ tiện một khối trụ có hai đường tròn đáy nằm trên mặt cầu.
+@ Tiện khối trụ từ quả cầu gỗ | 2
+Từ một khối gỗ quý hình cầu bán kính 6 cm, người thợ muốn tiện ra một hộp đựng trà hình trụ, trước hết là một khối trụ có hai đường tròn đáy nằm trên mặt cầu. Gỗ rất đắt nên anh tính toán sao cho phần gỗ phải bỏ đi ít nhất, tức là khối trụ lớn nhất.
 Hỏi thể tích lớn nhất của khối trụ là bao nhiêu xentimét khối (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.5
 \draw[thick] (0,0) circle (3);\draw[dashed,gray] (3,0) arc (0:180:3 and 0.7);\draw[gray] (-3,0) arc (180:360:3 and 0.7);
@@ -89,8 +89,8 @@ Vậy thể tích lớn nhất khoảng 522 cm³.
 ~chk
 r=gmax(lambda x:2*pi*(36*x-x**3),0,6)
 
-@ Xẻ dầm từ khúc gỗ tròn | 2
-Từ một khúc gỗ tròn có đường kính 30 cm, người ta xẻ một thanh dầm có mặt cắt là hình chữ nhật chiều rộng $b$ và chiều cao $h$ (cm). Độ chịu lực của dầm tỉ lệ thuận với $b$ và với bình phương của $h$.
+@ Xẻ dầm nhà từ khúc gỗ tròn | 2
+Khi dựng nhà gỗ, thợ cả luôn đặt thanh dầm theo chiều đứng chứ không đặt nằm, vì dầm càng cao thì càng khó võng. Từ một khúc gỗ tròn có đường kính 30 cm, người ta xẻ một thanh dầm có mặt cắt là hình chữ nhật chiều rộng $b$ và chiều cao $h$ (cm). Độ chịu lực của dầm tỉ lệ thuận với $b$ và với bình phương của $h$.
 Hỏi để dầm chịu lực tốt nhất thì chiều rộng $b$ bằng bao nhiêu xentimét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.11
 \draw[thick,fill=cam!20] (0,0) circle (15);\filldraw[fill=vang,thick] (-8.66,-12.25) rectangle (8.66,12.25);\draw[dashed] (-8.66,-12.25)--(8.66,12.25);\node[above left] at (1.5,0) {30};\node[above] at (0,-12.25) {$b$};\node[right] at (8.66,0) {$h$};
@@ -103,8 +103,8 @@ $W'$ đổi dấu từ dương sang âm khi qua $b=10\sqrt3$ nên độ chịu l
 ~chk
 s=opt.minimize_scalar(lambda b:-(900*b-b**3),bounds=(0,30),method='bounded',options=dict(xatol=1e-10));r=float(s.x)
 
-@ Treo đèn trên bàn tròn | 2
-Một bóng đèn được treo phía trên tâm $O$ của một mặt bàn tròn bán kính 1 m. Cường độ ánh sáng tại một điểm $M$ ở mép bàn tỉ lệ thuận với $\sin\alpha$ và tỉ lệ nghịch với bình phương khoảng cách từ đèn đến $M$, trong đó $\alpha$ là góc giữa tia sáng và mặt bàn.
+@ Treo đèn cho bàn học nhóm | 2
+Nhóm học tập ngồi quanh một mặt bàn tròn bán kính 1 m và phàn nàn rằng mép bàn, nơi đặt sách vở, lại tối hơn giữa bàn. Một bóng đèn được treo phía trên tâm $O$ của mặt bàn. Cường độ ánh sáng tại một điểm $M$ ở mép bàn tỉ lệ thuận với $\sin\alpha$ và tỉ lệ nghịch với bình phương khoảng cách từ đèn đến $M$, trong đó $\alpha$ là góc giữa tia sáng và mặt bàn. Treo đèn quá thấp hay quá cao thì mép bàn đều tối.
 Hỏi đèn phải treo cách mặt bàn bao nhiêu mét để mép bàn sáng nhất (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=1.1
 \filldraw[fill=nen!60,thick] (0,0) ellipse (2.4 and 0.55);\draw[dashed] (0,0)--(0,1.9);\draw (0,0)--(2.4,0);\draw[cam,thick] (0,1.9)--(2.4,0);\filldraw[fill=vang,thick] (0,1.95) circle (0.16);\draw[thick] (0,2.1)--(0,2.7);
@@ -118,8 +118,8 @@ $I'(h)=0\Leftrightarrow h=\dfrac{1}{\sqrt2}$ và $I'$ đổi dấu từ dương 
 ~chk
 s=opt.minimize_scalar(lambda h:-h/(h*h+1)**1.5,bounds=(0,9),method='bounded',options=dict(xatol=1e-10));r=float(s.x)
 
-@ Tốc độ kinh tế của con tàu | 2
-Chi phí vận hành mỗi giờ của một con tàu gồm hai phần: phần cố định 800 nghìn đồng và phần nhiên liệu $0,05v^3$ nghìn đồng, trong đó $v$ (km/h) là tốc độ không đổi của tàu.
+@ Chạy nhanh hay chạy chậm thì tiết kiệm? | 2
+Chủ một con tàu chở hàng nhận thấy chạy nhanh thì tốn dầu, mà chạy chậm thì phải trả lương và phí thuê tàu lâu hơn. Chi phí vận hành mỗi giờ của tàu gồm hai phần: phần cố định 800 nghìn đồng và phần nhiên liệu $0,05v^3$ nghìn đồng, trong đó $v$ (km/h) là tốc độ không đổi của tàu.
 Hỏi tàu phải chạy với tốc độ bao nhiêu kilômét trên giờ để chi phí cho mỗi kilômét nhỏ nhất?
 ~ans 20 | km/h
 ~sol
@@ -130,8 +130,8 @@ $C'$ đổi dấu từ âm sang dương khi qua $v=20$ nên chi phí nhỏ nhấ
 ~chk
 s=opt.minimize_scalar(lambda v:800/v+.05*v*v,bounds=(1,99),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
 
-@ Cá hồi bơi ngược dòng | 2
-Một con cá hồi bơi ngược dòng để vượt quãng đường 300 km. Tốc độ dòng nước là 6 km/h. Nếu cá bơi với tốc độ $v$ (km/h) so với nước, $v>6$, thì năng lượng tiêu hao trong $t$ giờ là $E=cv^3t$ với $c$ là hằng số dương.
+@ Hành trình của cá hồi | 2
+Đến mùa sinh sản, cá hồi từ biển bơi ngược dòng sông để trở về nơi chúng sinh ra. Một con cá hồi phải vượt quãng đường 300 km, tốc độ dòng nước là 6 km/h. Nếu cá bơi với tốc độ $v$ (km/h) so với nước, $v>6$, thì năng lượng tiêu hao trong $t$ giờ là $E=cv^3t$ với $c$ là hằng số dương. Trên đường đi cá hầu như không ăn nên phải dành dụm từng chút sức lực.
 Hỏi cá phải bơi với tốc độ bao nhiêu kilômét trên giờ so với nước để năng lượng tiêu hao ít nhất?
 ~ans 9 | km/h
 ~sol
@@ -142,8 +142,8 @@ $E'$ đổi dấu từ âm sang dương khi qua $v=9$. Vậy cá phải bơi v�
 ~chk
 s=opt.minimize_scalar(lambda v:v**3/(v-6),bounds=(6.01,60),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
 
-@ Nơi yên tĩnh giữa hai nhà máy | 2
-Hai nhà máy $A$ và $B$ cách nhau 30 km. Lượng khói bụi do mỗi nhà máy gây ra tại một điểm tỉ lệ nghịch với bình phương khoảng cách đến nhà máy đó; nhà máy $A$ thải nhiều gấp 8 lần nhà máy $B$. Người ta muốn xây một ngôi nhà $M$ trên đoạn thẳng $AB$ tại nơi có tổng lượng khói bụi ít nhất.
+@ Chọn chỗ xây nhà giữa hai nhà máy | 2
+Gia đình chú Đạt làm việc ở cả hai nhà máy $A$ và $B$ cách nhau 30 km và muốn xây một ngôi nhà $M$ trên đoạn thẳng $AB$. Lượng khói bụi do mỗi nhà máy gây ra tại một điểm tỉ lệ nghịch với bình phương khoảng cách đến nhà máy đó; nhà máy $A$ thải nhiều gấp 8 lần nhà máy $B$. Ở xa $A$ quá thì lại gần $B$, nên phải chọn nơi có tổng lượng khói bụi ít nhất.
 Hỏi ngôi nhà phải cách nhà máy $A$ bao nhiêu kilômét?
 ~fig scale=0.26
 \draw[thick] (0,0)--(30,0);\diem{(0,0)}{below}{$A$}\diem{(30,0)}{below}{$B$}\diem{(13,0)}{below}{$M$}\filldraw[fill=xam,thick] (-1.2,0.5) rectangle (1.2,2.6);\filldraw[fill=xam,thick] (0.2,2.6) rectangle (0.9,4.4);\filldraw[fill=xam,thick] (29.2,0.5) rectangle (30.8,1.9);\filldraw[fill=vang,thick] (12.2,0.5)--(13.8,0.5)--(13.8,1.6)--(13,2.5)--(12.2,1.6)--cycle;
@@ -158,8 +158,8 @@ $f'$ đổi dấu từ âm sang dương khi qua $x=20$ nên $f$ nhỏ nhất t�
 ~chk
 s=opt.minimize_scalar(lambda x:8/x**2+1/(30-x)**2,bounds=(1,29),method='bounded',options=dict(xatol=1e-10));r=round(float(s.x),5)
 
-@ Cửa sổ nhận nhiều ánh sáng nhất | 2
-Một cửa sổ gồm phần dưới là hình chữ nhật và phần trên là nửa hình tròn có đường kính bằng một cạnh của hình chữ nhật. Chu vi của cửa sổ (đường viền ngoài) bằng 12 m.
+@ Ô cửa sổ đón nhiều nắng nhất | 2
+Ngôi nhà cổ được sửa lại thành thư viện và cần một ô cửa sổ thật sáng. Cửa sổ gồm phần dưới là hình chữ nhật và phần trên là nửa hình tròn có đường kính bằng một cạnh của hình chữ nhật. Thợ mộc chỉ có đủ gỗ để làm khung viền dài 12 m, tức là chu vi của cửa sổ (đường viền ngoài) bằng 12 m. Diện tích cửa sổ càng lớn thì phòng đọc càng sáng.
 Hỏi bán kính của nửa hình tròn là bao nhiêu mét để diện tích cửa sổ lớn nhất (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=1
 \filldraw[fill=cyan!15,thick] (-1.68,0)--(1.68,0)--(1.68,1.68) arc (0:180:1.68)--cycle;\draw[dashed] (-1.68,1.68)--(1.68,1.68);\node[below] at (0,0) {$2r$};\node[right] at (1.68,0.84) {$h$};\draw[->,cam] (0,1.68)--($(0,1.68)+(50:1.68)$) node[midway,left]{$r$};
@@ -174,7 +174,7 @@ $S$ là hàm bậc hai có hệ số cao nhất âm nên đạt giá trị lớn
 r=12/(4+pi)
 
 @ Khiêng thang qua góc hành lang | 3
-Hai hành lang vuông góc với nhau có chiều rộng 1 m và 8 m. Người ta khiêng một chiếc thang thẳng theo phương nằm ngang từ hành lang này sang hành lang kia (bỏ qua bề dày của thang).
+Đội sửa chữa phải khiêng một chiếc thang thẳng từ hành lang hẹp của khu lớp học sang sảnh lớn. Hành lang và sảnh vuông góc với nhau, có chiều rộng lần lượt là 1 m và 8 m. Thang được giữ theo phương nằm ngang trong suốt quá trình di chuyển (bỏ qua bề dày của thang). Nếu thang quá dài, nó sẽ mắc kẹt ngay ở góc rẽ.
 Hỏi chiều dài lớn nhất của chiếc thang là bao nhiêu mét để có thể đi qua góc (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.5
 \fill[nen!60] (0,0) rectangle (13,1.6);\fill[nen!60] (0,0) rectangle (4.6,7.4);\draw[very thick] (0,7.4)--(0,0)--(13,0);\draw[very thick] (4.6,7.4)--(4.6,1.6)--(13,1.6);
@@ -192,8 +192,8 @@ Vậy thang dài nhất khoảng 11,2 m.
 ~chk
 r=gmin(lambda a:1/sin(a)+8/cos(a),.01,1.56)
 
-@ Máng dẫn nước | 3
-Từ một tấm tôn dài có chiều rộng 30 cm, người ta gập hai mép, mỗi mép rộng 10 cm, lên cùng một góc $\theta$ so với mặt đáy để làm máng dẫn nước có mặt cắt là hình thang cân như hình vẽ, $0^\circ<\theta\le90^\circ$.
+@ Máng dẫn nước về ruộng | 3
+Để dẫn nước từ suối về ruộng bậc thang, bà con gò máng từ những tấm tôn dài có chiều rộng 30 cm. Người ta gập hai mép, mỗi mép rộng 10 cm, lên cùng một góc $\theta$ so với mặt đáy để máng có mặt cắt là hình thang cân như hình vẽ, $0^\circ<\theta\le90^\circ$. Mặt cắt càng lớn thì máng dẫn được càng nhiều nước. Nhiều người nghĩ cứ gập vuông góc là tốt nhất, nhưng không phải vậy.
 Hỏi diện tích mặt cắt lớn nhất của máng là bao nhiêu xentimét vuông (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.2
 \fill[cyan!20] (0,0)--(10,0)--(15,8.66)--(-5,8.66)--cycle;\draw[line width=1.8pt] (-5,8.66)--(0,0)--(10,0)--(15,8.66);\draw[dashed] (10,0)--(15.5,0) (15,8.66)--(15,0) (-5,8.66)--(15,8.66);\draw (12,0) arc (0:60:2);\node at (30:1) {};\node at (13.3,1.5) {$\theta$};\node[below] at (5,0) {10 cm};\node[left] at (-2.8,4) {10 cm};\node[right] at (15,4.3) {$10\sin\theta$};
@@ -208,8 +208,8 @@ Vậy diện tích mặt cắt lớn nhất khoảng 130 cm².
 ~chk
 r=gmax(lambda t:100*(1+cos(t))*sin(t),0,pi/2)
 
-@ Mạng lưới ống nối ba điểm | 3
-Hai thôn $A$, $B$ cách nhau 12 km. Nhà máy nước $C$ nằm trên đường trung trực của đoạn $AB$ và cách $AB$ một khoảng 20 km. Người ta đặt một trạm trung chuyển $M$ trên đường trung trực đó (giữa $C$ và $AB$), rồi lắp ba đường ống thẳng $CM$, $MA$, $MB$.
+@ Đường ống nước cho hai thôn | 3
+Hai thôn $A$, $B$ cách nhau 12 km cùng lấy nước sạch từ nhà máy nước $C$. Nhà máy nằm trên đường trung trực của đoạn $AB$ và cách $AB$ một khoảng 20 km. Nếu lắp hai đường ống riêng từ $C$ đến mỗi thôn thì rất tốn kém, nên người ta đặt một trạm trung chuyển $M$ trên đường trung trực đó (giữa $C$ và $AB$), rồi lắp ba đường ống thẳng $CM$, $MA$, $MB$.
 Hỏi tổng chiều dài đường ống ngắn nhất là bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.22
 \draw[dashed] (-6,0)--(6,0) (0,0)--(0,6);\draw[very thick,cam] (0,20)--(0,6) (-6,0)--(0,6)--(6,0);\diem{(-6,0)}{below}{$A$}\diem{(6,0)}{below}{$B$}\diem{(0,20)}{above}{$C$}\diem{(0,6)}{right}{$M$}\diem{(0,0)}{below}{$H$}

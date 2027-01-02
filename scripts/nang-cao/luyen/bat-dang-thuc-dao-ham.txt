@@ -1,7 +1,7 @@
 intro: Khi các bất đẳng thức quen thuộc không dùng được hoặc dấu bằng rơi vào chỗ khác thường, đạo hàm là công cụ chắc chắn nhất. Công việc chính là đưa biểu thức về một biến và xác định đúng tập giá trị của biến đó.
 
-@ Chi phí lưu kho và vận chuyển | 1
-Chi phí mỗi tuần (triệu đồng) của một cửa hàng khi nhập $x$ tấn hàng mỗi lần là $C(x)=x^2+\dfrac{16}x$ với $x>0$.
+@ Nhập hàng bao nhiêu thì vừa? | 1
+Cửa hàng vật liệu nhập nhiều hàng một lúc thì tốn tiền thuê kho, nhập ít một thì tốn nhiều chuyến xe. Chi phí mỗi tuần (triệu đồng) khi nhập $x$ tấn hàng mỗi lần là $C(x)=x^2+\dfrac{16}x$ với $x>0$, trong đó $x^2$ là tiền lưu kho, $\dfrac{16}x$ là tiền vận chuyển.
 Hỏi chi phí nhỏ nhất mỗi tuần là bao nhiêu triệu đồng?
 ~ans 12 | triệu đồng
 ~sol
@@ -11,8 +11,8 @@ Vậy chi phí nhỏ nhất là $C(2)=4+8=12$ triệu đồng.
 ~chk
 r=round(gmin(lambda x:x*x+16/x,.1,30),7)
 
-@ Chia thời gian cho hai việc | 1
-Một học sinh có 4 giờ tự học, dành $a$ giờ cho môn Toán và $b$ giờ cho môn Ngữ văn ($a,b\ge0$, $a+b=4$). Hiệu quả của buổi học được đánh giá bằng biểu thức $H=a^2b$.
+@ Chia thời gian cho hai môn học | 1
+Buổi tối, Thảo có 4 giờ tự học, dành $a$ giờ cho môn Toán và $b$ giờ cho môn Ngữ văn ($a,b\ge0$, $a+b=4$). Chỉ học một môn thì môn kia bị bỏ bê, nên một ứng dụng quản lí thời gian đánh giá hiệu quả của buổi học bằng biểu thức $H=a^2b$, ưu tiên môn Toán vì Thảo sắp thi học kì môn này.
 Tìm giá trị lớn nhất của $H$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 9,48
 ~sol
@@ -24,9 +24,9 @@ Vậy giá trị lớn nhất của $H$ khoảng 9,48.
 ~chk
 r=gmax(lambda a:a*a*(4-a),0,4)
 
-@ Số lớn nhất trong một dãy căn | 1
-Xét dãy các số $\sqrt2;\ \sqrt[3]3;\ \sqrt[4]4;\ \sqrt[5]5;\ \ldots;\ \sqrt[n]n;\ \ldots$ với $n$ là số nguyên, $n\ge2$.
-Hỏi số lớn nhất trong dãy ứng với $n$ bằng bao nhiêu?
+@ Ai cầm tấm thẻ lớn nhất? | 1
+Trong trò chơi khởi động của câu lạc bộ Toán, bạn mang số $n$ (với $n$ là số nguyên, $n\ge2$) được phát tấm thẻ ghi số $\sqrt[n]n$. Như vậy, các bạn lần lượt cầm các số $\sqrt2;\ \sqrt[3]3;\ \sqrt[4]4;\ \sqrt[5]5;\ \ldots;\ \sqrt[n]n;\ \ldots$ Nhiều bạn mang số lớn tưởng mình sẽ thắng, vì $n$ càng lớn thì số dưới dấu căn càng lớn.
+Hỏi bạn cầm tấm thẻ ghi số lớn nhất mang số $n$ bằng bao nhiêu?
 ~sfig x=0.85cm,y=8.5cm
 \draw[->] (0,0)--(8.6,0) node[below]{$x$};\draw[->] (0.6,-0.03)--(0.6,0.46) node[left]{$y$};\draw[thick,xanh] plot[domain=1:8.2,samples=90] (\x,{ln(\x)/\x}) node[above]{$y=\dfrac{\ln x}x$};\draw[dashed] (2.718,0)--(2.718,0.3679);\node[below] at (2.718,0) {\small$\mathrm e$};\foreach \n in {2,3,4,5,6,7} \fill[cam] (\n,{ln(\n)/\n}) circle (2pt);\node[below] at (2,0) {2};\node[below] at (3.15,0) {3};\node[below] at (4,0) {4};\node[below] at (5,0) {5};
 ~ans 3
@@ -38,8 +38,8 @@ So sánh bằng lũy thừa bậc 6: $\left(\sqrt2\right)^6=8<9=\left(\sqrt[3]3\
 ~chk
 r=max(range(2,500),key=lambda n:n**(1/n))
 
-@ Đường thẳng dốc nhất nằm dưới đồ thị mũ | 1
-Xét các số thực $k$ sao cho bất đẳng thức $\mathrm e^x\ge kx$ đúng với mọi số thực $x$.
+@ Tia đèn pha dọc sườn đồi | 1
+Trên mặt cắt của một sườn đồi có hệ trục tọa độ, sườn đồi là đồ thị của hàm số $y=\mathrm e^x$. Một đèn pha đặt tại gốc tọa độ chiếu dọc theo đường thẳng $y=kx$. Người ta muốn chùm sáng dốc nhất có thể mà không bị sườn đồi chắn, nghĩa là đường thẳng không được vượt lên trên đồ thị: $\mathrm e^x\ge kx$ với mọi số thực $x$.
 Tìm giá trị lớn nhất của $k$ (làm tròn kết quả đến hàng phần trăm).
 ~sfig x=1.5cm,y=0.72cm
 \draw[->] (-1.6,0)--(2.4,0) node[below]{$x$};\draw[->] (0,-1.2)--(0,5.2) node[left]{$y$};\draw[thick,xanh] plot[domain=-1.5:1.65,samples=60] (\x,{exp(\x)}) node[left]{$y=\mathrm e^x$};\draw[thick,cam] (-0.4,-1.087)--(1.75,4.757) node[below right]{$y=\mathrm ex$};\draw[dashed] (1,0)--(1,2.718)--(0,2.718);\diem{(1,2.718)}{below right}{}\node[below] at (1,0) {1};\node[left] at (0,2.718) {$\mathrm e$};\node[below right] at (0,0) {$O$};
@@ -53,9 +53,9 @@ Vậy giá trị lớn nhất của $k$ là $\mathrm e\approx2,72$.
 ~chk
 r=gmin(lambda x:exp(x)/x,.05,9)
 
-@ Dấu bằng không ở chỗ hai số bằng nhau | 2
-Xét các số thực không âm $a$, $b$ thỏa mãn $a+b=4$.
-Tìm giá trị lớn nhất của biểu thức $P=ab\left(a^2-ab+b^2\right)$ (làm tròn kết quả đến hàng phần mười).
+@ Chia 4 lít nước cho hai chậu cây | 2
+Trong một thí nghiệm sinh học, 4 lít nước được chia cho hai chậu cây cùng loại, chậu thứ nhất $a$ lít, chậu thứ hai $b$ lít ($a,b\ge0$, $a+b=4$). Kết quả thí nghiệm cho thấy mức sinh trưởng chung của hai chậu được mô tả bởi biểu thức $P=ab\left(a^2-ab+b^2\right)$. Ai cũng đoán chia đều là tốt nhất, nhưng tính thử thì thấy chia đều chưa phải là cách hay nhất.
+Tìm giá trị lớn nhất của biểu thức $P$ (làm tròn kết quả đến hàng phần mười).
 ~sfig x=1.15cm,y=0.15cm
 \draw[->] (-0.3,0)--(5,0) node[below]{$t$};\draw[->] (0,-2)--(0,25) node[left]{$P$};\draw[thick,xanh] plot[domain=0:4,samples=60] (\x,{16*\x-3*\x*\x});\draw[dashed] (2.6667,0)--(2.6667,21.333)--(0,21.333) (4,0)--(4,16)--(0,16);\node[below] at (2.6667,0) {$\frac83$};\node[below] at (4,0) {4};\node[left] at (0,21.6) {$\frac{64}3$};\node[left] at (0,15.6) {16};\node[below left] at (0,0) {$O$};
 ~ans 21,3
@@ -69,12 +69,12 @@ Vậy giá trị lớn nhất của $P$ là $\dfrac{64}3\approx21,3$.
 ~chk
 r=gmax(lambda a:a*(4-a)*(a*a-a*(4-a)+(4-a)**2),0,4)
 
-@ Phương pháp tiếp tuyến | 2
-Cho ba số thực dương $a$, $b$, $c$ thỏa mãn $a+b+c=3$.
-Tìm giá trị nhỏ nhất của biểu thức $P=a^2+b^2+c^2+\dfrac1a+\dfrac1b+\dfrac1c$.
+@ Ba máy bơm cùng làm việc | 2
+Ba máy bơm giống nhau phải bơm tổng cộng 3 nghìn mét khối nước mỗi ngày. Máy thứ nhất bơm $a$, máy thứ hai bơm $b$, máy thứ ba bơm $c$ (nghìn mét khối), với $a,b,c>0$ và $a+b+c=3$. Máy chạy nhiều thì tốn điện, chạy quá ít lại mau gỉ sét và tốn công bảo dưỡng, nên chi phí cho một máy bơm $t$ nghìn mét khối là $t^2+\dfrac1t$ (triệu đồng). Tổng chi phí là $P=a^2+b^2+c^2+\dfrac1a+\dfrac1b+\dfrac1c$.
+Tìm giá trị nhỏ nhất của tổng chi phí $P$.
 ~sfig x=1.9cm,y=0.75cm
 \draw[->] (-0.4,0)--(2.9,0) node[below]{$t$};\draw[->] (0,-0.5)--(0,5) node[left]{$y$};\draw[thick,xanh] plot[domain=0.22:2.1,samples=90] (\x,{\x*\x+1/\x}) node[right]{$y=t^2+\dfrac1t$};\draw[thick,cam] (-0.3,0.7)--(2.6,3.6) node[right]{$y=t+1$};\draw[dashed] (1,0)--(1,2);\diem{(1,2)}{above left}{}\node[below] at (1,0) {1};\node[below left] at (0,0) {$O$};
-~ans 6
+~ans 6 | triệu đồng
 ~sol
 ? Biểu thức là tổng của ba biểu thức giống nhau $f(t)=t^2+\dfrac1t$, còn giả thiết là tổng của ba biến. Hãy so sánh $f(t)$ với tiếp tuyến của nó tại $t=1$.
 Ta có $f(1)=2$, $f'(t)=2t-\dfrac1{t^2}$, $f'(1)=1$ nên tiếp tuyến tại $t=1$ là $y=t+1$. Với $t>0$:
@@ -87,7 +87,7 @@ f=lambda t:t*t+1/t
 s=opt.minimize(lambda p:f(p[0])+f(p[1])+f(3-p[0]-p[1]) if min(p)>.01 and p[0]+p[1]<2.99 else 99,[.7,1.4],method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-13));r=round(float(s.fun),6)
 
 @ Phân chia công suất cho hai tổ máy | 2
-Một nhà máy điện cần phát tổng công suất 4 MW từ hai tổ máy. Khi phát $x$ MW, chi phí mỗi giờ của tổ máy thứ nhất là $x^3$ triệu đồng; khi phát $y$ MW, chi phí mỗi giờ của tổ máy thứ hai là $3y^2$ triệu đồng ($x,y\ge0$).
+Vào giờ cao điểm, một nhà máy điện cần phát tổng công suất 4 MW từ hai tổ máy. Khi phát $x$ MW, chi phí mỗi giờ của tổ máy thứ nhất là $x^3$ triệu đồng; khi phát $y$ MW, chi phí mỗi giờ của tổ máy thứ hai là $3y^2$ triệu đồng ($x,y\ge0$). Dồn hết việc cho một tổ máy thì rất tốn kém, nên trưởng ca phải chia công suất cho hợp lí.
 Hỏi tổng chi phí nhỏ nhất mỗi giờ là bao nhiêu triệu đồng?
 ~fig scale=0.95
 \filldraw[fill=nen,thick] (0,1.1) rectangle (2.4,2.1);\filldraw[fill=vang,thick] (0,-0.9) rectangle (2.4,0.1);\node at (1.2,1.6) {Tổ máy 1};\node at (1.2,-0.4) {Tổ máy 2};\filldraw[fill=xam,thick] (5.6,0) rectangle (7.6,1.2);\node at (6.6,0.6) {4 MW};\draw[->,thick] (2.4,1.6)--(4.4,1.6)--(4.4,0.9)--(5.6,0.9);\draw[->,thick] (2.4,-0.4)--(4.4,-0.4)--(4.4,0.3)--(5.6,0.3);\node[above] at (3.4,1.6) {$x$ (MW)};\node[below] at (3.4,-0.4) {$y$ (MW)};\node[left] at (0,1.6) {$x^3$};\node[left] at (0,-0.4) {$3y^2$};
@@ -101,10 +101,10 @@ Giá trị nhỏ nhất là $C(2)=8+12=20$ triệu đồng, khi mỗi tổ máy 
 ~chk
 r=round(gmin(lambda x:x**3+3*(4-x)**2,0,4),7)
 
-@ Tổng ba côsin trong tam giác | 2
-Cho tam giác $ABC$ thay đổi. Xét biểu thức $P=\cos A+\cos B+\cos C$.
-Tìm giá trị lớn nhất của $P$.
-~ans 1,5
+@ Tam giác nào được điểm cao nhất? | 2
+Một bạn lập trình trò chơi vẽ tam giác: người chơi chạm ba điểm trên màn hình để tạo thành tam giác $ABC$, máy tính số điểm $P=\cos A+\cos B+\cos C$. Tam giác vuông cân được khoảng 1,41 điểm, tam giác rất dẹt chỉ được hơn 1 điểm một chút. Người chơi thi nhau tìm hình cho điểm cao nhất.
+Tìm số điểm $P$ cao nhất có thể đạt được.
+~ans 1,5 | điểm
 ~sol
 Ta có $\cos A+\cos B=2\cos\dfrac{A+B}2\cos\dfrac{A-B}2\le2\cos\dfrac{A+B}2=2\sin\dfrac C2$, dấu bằng khi $A=B$.
 Lại có $\cos C=1-2\sin^2\dfrac C2$. Đặt $t=\sin\dfrac C2$ với $0<t<1$:
@@ -114,9 +114,9 @@ Dấu bằng xảy ra khi $A=B$ và $\sin\dfrac C2=\dfrac12$, tức là tam giá
 ~chk
 s=opt.minimize(lambda p:-(cos(p[0])+cos(p[1])+cos(pi-p[0]-p[1])),[.8,1.3],tol=1e-13);r=round(-float(s.fun),7)
 
-@ Biểu thức thuần nhất hai biến | 2
-Xét các số thực dương $x$, $y$ thay đổi.
-Tìm giá trị lớn nhất của biểu thức $P=\dfrac{x^2y}{x^3+4y^3}$ (làm tròn kết quả đến hàng phần trăm).
+@ Pha trà sữa theo tỉ lệ nào? | 2
+Quán của chị Vân pha $x$ phần trà với $y$ phần sữa ($x,y>0$). Sau nhiều lần cho khách nếm thử, chị nhận thấy điểm hương vị được mô tả khá đúng bởi biểu thức $P=\dfrac{x^2y}{x^3+4y^3}$. Điều đáng chú ý là nếu tăng gấp đôi cả trà lẫn sữa thì điểm không đổi, tức là hương vị chỉ phụ thuộc vào tỉ lệ pha.
+Tìm giá trị lớn nhất của biểu thức $P$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,33
 ~sol
 ? Tử và mẫu đều có bậc 3 nên $P$ chỉ phụ thuộc vào tỉ số $\dfrac xy$. Nhận ra điều này là đưa được về một biến.
@@ -128,7 +128,7 @@ Dấu bằng xảy ra khi $x=2y$.
 r=gmax(lambda t:t*t/(t**3+4),0,50)
 
 @ Chia băng thông cho hai nhóm người dùng | 2
-Một máy chủ chia băng thông cho hai nhóm người dùng: nhóm thứ nhất nhận phần $x$, nhóm thứ hai nhận phần $1-x$ của tổng băng thông ($0<x<1$). Thời gian chờ tổng cộng (giây) là $T(x)=\dfrac4x+\dfrac9{1-x}$.
+Giờ học trực tuyến, đường truyền của trường phải chia cho hai nhóm: nhóm thứ nhất nhận phần $x$, nhóm thứ hai nhận phần $1-x$ của tổng băng thông ($0<x<1$). Nhóm nào được chia ít thì phải chờ rất lâu. Thời gian chờ tổng cộng (giây) để cả hai nhóm tải xong bài giảng là $T(x)=\dfrac4x+\dfrac9{1-x}$.
 Hỏi thời gian chờ tổng cộng nhỏ nhất là bao nhiêu giây?
 ~ans 25 | giây
 ~sol
@@ -140,10 +140,10 @@ Vậy thời gian chờ nhỏ nhất là 25 giây.
 ~chk
 r=round(gmin(lambda x:4/x+9/(1-x),.01,.99),6)
 
-@ Ràng buộc có cả tổng và tích | 2
-Cho hai số thực dương $x$, $y$ thỏa mãn $x+y+xy=8$.
+@ Tấm biển gỗ và tám lạng sơn | 2
+Một tấm biển gỗ hình chữ nhật có hai kích thước $x$, $y$ (mét). Sơn mặt biển hết $xy$ lạng sơn, sơn viền hết $x+y$ lạng sơn, và người thợ đã dùng vừa hết 8 lạng, tức là $x+y+xy=8$ với $x,y>0$. Anh còn phải mua thanh nẹp nhôm theo nửa chu vi $x+y$ của tấm biển và muốn biết ít nhất cần bao nhiêu mét.
 Tìm giá trị nhỏ nhất của biểu thức $P=x+y$.
-~ans 4
+~ans 4 | m
 ~sol
 Từ giả thiết, $y(1+x)=8-x$ nên $y=\dfrac{8-x}{1+x}$; điều kiện $y>0$ cho $0<x<8$. Khi đó
 $$ P=x+\dfrac{8-x}{1+x}=x-1+\dfrac9{1+x}
@@ -153,9 +153,9 @@ Vậy giá trị nhỏ nhất của $P$ là 4.
 ~chk
 r=round(gmin(lambda x:x+(8-x)/(1+x),1e-9,8),8)
 
-@ Tổng có trọng số trên một đường cong mũ | 2
-Xét các số thực $x$, $y$ thỏa mãn $2^x+2^y=4$.
-Tìm giá trị lớn nhất của biểu thức $P=x+3y$ (làm tròn kết quả đến hàng phần trăm).
+@ Chia bộ nhớ cho hai tệp ảnh | 2
+Một máy ảnh cũ nén mỗi tấm ảnh bằng cách chọn độ sâu màu. Ảnh thứ nhất có độ sâu màu $x$, chiếm $2^x$ đơn vị bộ nhớ; ảnh thứ hai có độ sâu màu $y$, chiếm $2^y$ đơn vị bộ nhớ ($x$, $y$ là các số thực). Bộ nhớ còn đúng 4 đơn vị và phải dùng hết, nên $2^x+2^y=4$. Ảnh thứ hai quan trọng hơn nên chất lượng chung được tính bằng $P=x+3y$.
+Tìm giá trị lớn nhất của biểu thức $P$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 4,75
 ~sol
 Đặt $u=2^x$, $v=2^y$ thì $u,v>0$, $u+v=4$ và
@@ -166,9 +166,9 @@ Vậy giá trị lớn nhất của $P$ là $\log_227=3\log_23\approx4,75$, đ�
 ~chk
 r=gmax(lambda v:log2((4-v)*v**3),.01,3.99)
 
-@ Giá trị lớn nhất nằm trên biên | 3
-Cho ba số thực không âm $x$, $y$, $z$ thỏa mãn $x+y+z=1$.
-Tìm giá trị lớn nhất của biểu thức $P=xy+yz+zx-3xyz$.
+@ Pha ba loại nước ép | 3
+Một quầy giải khát pha ba loại nước ép theo tỉ lệ $x$, $y$, $z$ với $x,y,z\ge0$ và $x+y+z=1$. Từ ý kiến của khách, chủ quầy lập công thức chấm điểm cho hỗn hợp: $P=xy+yz+zx-3xyz$. Ba loại có vai trò như nhau nên nhiều người đoán pha đều cả ba là ngon nhất, nhưng thực ra không phải vậy.
+Tìm giá trị lớn nhất của biểu thức $P$.
 ~sfig x=9cm,y=22cm
 \draw[->] (-0.03,0.2)--(0.42,0.2) node[below]{$z$};\draw[->] (0,0.195)--(0,0.27) node[right]{$y$};\draw[thick,xanh] plot[domain=0:0.3333,samples=60] (\x,{(1-\x+3*\x*\x-3*\x*\x*\x)/4});\draw[dashed] (0.3333,0.2)--(0.3333,0.2222)--(0,0.2222);\node[left] at (0,0.25) {$\frac14$};\node[left] at (0,0.2222) {$\frac29$};\node[below] at (0.3333,0.2) {$\frac13$};\node[right] at (0.13,0.236) {$y=g(z)$};
 ~ans 0,25
@@ -186,8 +186,8 @@ for i in range(0,401):
         x,y=i/400,j/400;z=1-x-y;b=max(b,x*y+y*z+z*x-3*x*y*z)
 r=round(b,9)
 
-@ Hằng số tốt nhất | 3
-Xét các số thực $k$ sao cho bất đẳng thức $\mathrm e^x\ge1+x+kx^2$ đúng với mọi $x\ge0$.
+@ Ước lượng nhanh mà không bị lố | 3
+Khi không có máy tính, kĩ sư hay thay $\mathrm e^x$ bằng một đa thức bậc hai dạng $1+x+kx^2$. Để an toàn, giá trị ước lượng không bao giờ được vượt quá giá trị thật: $\mathrm e^x\ge1+x+kx^2$ với mọi $x\ge0$. Chọn $k$ càng lớn thì ước lượng càng sát, nhưng lớn quá thì có chỗ bị lố.
 Tìm giá trị lớn nhất của $k$.
 ~ans 0,5
 ~sol
@@ -199,9 +199,9 @@ Vậy giá trị lớn nhất của $k$ là 0,5.
 ~chk
 r=round(float(min((np.exp(x)-1-x)/x**2 for x in np.linspace(.001,9,90001))),3)
 
-@ Tối ưu qua hai bước đánh giá | 3
-Xét các số thực dương $a$, $b$, $c$ thay đổi.
-Tìm giá trị nhỏ nhất của biểu thức $P=\dfrac a{b+c}+\dfrac b{c+a}+\dfrac{2c}{a+b}$ (làm tròn kết quả đến hàng phần trăm).
+@ Chỉ số cân bằng của ba nhóm | 3
+Ba nhóm học sinh góp lần lượt $a$, $b$, $c$ giờ công ($a,b,c>0$) cho dự án trồng cây. Để xem công việc được chia có hợp lí không, giáo viên lấy số giờ của mỗi nhóm chia cho tổng số giờ của hai nhóm còn lại; riêng nhóm thứ ba làm việc nặng nên tỉ số của nhóm này được nhân đôi. Chỉ số cân bằng là $P=\dfrac a{b+c}+\dfrac b{c+a}+\dfrac{2c}{a+b}$, càng nhỏ càng tốt.
+Tìm giá trị nhỏ nhất của biểu thức $P$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 1,83
 ~sol
 ? Hai phân thức đầu đối xứng theo $a$, $b$ nên hãy gộp chúng trước để chỉ còn $a+b$ và $c$.

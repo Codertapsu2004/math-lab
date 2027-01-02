@@ -1,7 +1,7 @@
 intro: Mỗi câu kể một tình huống có ít nhất một ràng buộc. Em hãy viết ràng buộc đó ra giấy bằng kí hiệu, rồi chọn công cụ: vách ngăn, đếm phần bù, buộc các phần tử thành khối hay bao hàm – loại trừ.
 
-@ Bốn người bạn không ngồi cạnh nhau | 1
-Một hàng ghế trong rạp chiếu phim có 10 ghế trống xếp thẳng hàng. Bốn người bạn vào xem phim và muốn ngồi trong hàng ghế này sao cho không có hai người nào ngồi ở hai ghế cạnh nhau.
+@ Chọn chỗ trong rạp chiếu phim | 1
+Bốn người bạn rủ nhau đi xem phim nhưng muốn mỗi người có chỗ để túi xách và bắp rang ở ghế bên cạnh. Trên sơ đồ đặt vé, họ tìm được một hàng có 10 ghế còn trống liền nhau. Cả bốn người sẽ ngồi trong hàng này sao cho không có hai người nào ngồi ở hai ghế cạnh nhau.
 Hỏi bốn người bạn có bao nhiêu cách chọn chỗ ngồi?
 ~fig scale=0.8
 \foreach \i in {1,...,10}{\filldraw[fill=white,thick,rounded corners=1.5pt] ({\i-1+0.08},0) rectangle ({\i-0.08},0.85); \node[below,gray] at ({\i-0.5},0) {\footnotesize\i};}
@@ -15,9 +15,9 @@ Vậy có $35\cdot24=840$ cách chọn chỗ ngồi.
 ~chk
 r=sum(1 for p in perm(range(10),4) if all(abs(a-b)>1 for a,b in comb(p,2)))
 
-@ Xếp sách theo môn | 1
-Trên một ngăn kệ sách dài, thủ thư cần xếp thẳng hàng 4 quyển sách Toán khác nhau, 3 quyển sách Vật lí khác nhau và 2 quyển sách Hóa học khác nhau. Các quyển sách cùng môn phải đứng liền nhau.
-Hỏi thủ thư có bao nhiêu cách xếp?
+@ Một ngày làm thủ thư | 1
+Trong tuần lễ đọc sách, em nhận việc sắp lại một ngăn kệ ở thư viện trường. Trên ngăn kệ này phải xếp thẳng hàng 4 quyển sách Toán khác nhau, 3 quyển sách Vật lí khác nhau và 2 quyển sách Hóa học khác nhau. Để các bạn dễ tìm, thư viện quy định các quyển sách cùng môn phải đứng liền nhau.
+Hỏi em có bao nhiêu cách xếp ngăn sách đó?
 ~fig scale=0.9
 \foreach \i/\c/\h in {0/xanh!35/1.6,1/xanh!35/1.45,2/xanh!35/1.7,3/xanh!35/1.5,4/vang/1.55,5/vang/1.75,6/vang/1.5,7/cam!40/1.65,8/cam!40/1.45}{\filldraw[fill=\c,thick] ({0.55*\i},0) rectangle ({0.55*\i+0.5},\h);}
 \draw[very thick] (-0.2,0)--(5.2,0);
@@ -34,9 +34,9 @@ Số cách xếp là $6\cdot24\cdot6\cdot2=1728$.
 g=[0,0,0,0,1,1,1,2,2]
 r=sum(1 for p in perm(range(9)) if sum(g[p[i]]!=g[p[i+1]] for i in range(8))==2)
 
-@ Chia vở có điều kiện riêng | 1
-Cô giáo có 12 quyển vở giống hệt nhau để thưởng cho bốn bạn An, Bình, Chi, Dũng. Mỗi bạn đều được nhận ít nhất 1 quyển, riêng An đạt thành tích cao nhất nên được nhận ít nhất 3 quyển. Cô giáo phát hết số vở.
-Hỏi cô giáo có bao nhiêu cách chia vở?
+@ Phần thưởng cuối học kì | 1
+Cuối học kì, cô giáo chủ nhiệm mua 12 quyển vở giống hệt nhau để thưởng cho bốn bạn An, Bình, Chi, Dũng có nhiều tiến bộ. Cô muốn bạn nào cũng có ít nhất 1 quyển; riêng An vừa đạt giải cấp trường nên được nhận ít nhất 3 quyển. Cô sẽ phát hết số vở đã mua.
+Hỏi cô giáo có bao nhiêu cách chia vở cho bốn bạn?
 ~ans 84 | cách
 ~sol
 Gọi $x_1,x_2,x_3,x_4$ lần lượt là số vở của An, Bình, Chi, Dũng. Ta cần đếm số nghiệm nguyên của $x_1+x_2+x_3+x_4=12$ với $x_1\ge3$ và $x_2,x_3,x_4\ge1$.
@@ -47,9 +47,9 @@ Vậy có 84 cách chia.
 ~chk
 r=sum(1 for a in range(3,13) for b in range(1,13) for c in range(1,13) if 12-a-b-c>=1)
 
-@ Tam giác từ các điểm trên ba cạnh | 1
-Trên ba cạnh của tam giác $ABC$, người ta đánh dấu các điểm không trùng với đỉnh: cạnh $AB$ có 3 điểm, cạnh $BC$ có 5 điểm, cạnh $CA$ có 4 điểm như hình vẽ.
-Hỏi có bao nhiêu tam giác có ba đỉnh là ba trong số 12 điểm được đánh dấu?
+@ Căng dây trên khung diều | 1
+Nhóm của Hà làm một chiếc diều có khung tre hình tam giác $ABC$. Trên khung, các bạn khoan những lỗ nhỏ để luồn dây, không lỗ nào trùng với đỉnh: thanh $AB$ có 3 lỗ, thanh $BC$ có 5 lỗ, thanh $CA$ có 4 lỗ như hình vẽ. Hà muốn chọn 3 lỗ rồi căng một vòng dây màu qua đó để tạo thành một tam giác trang trí.
+Hỏi có bao nhiêu tam giác có ba đỉnh là ba trong số 12 điểm đã khoan lỗ?
 ~fig scale=1
 \coordinate (A) at (1.7,3.4);\coordinate (B) at (0,0);\coordinate (C) at (4.6,0);
 \draw[thick] (A)--(B)--(C)--cycle;
@@ -71,9 +71,9 @@ g=lambda p,q,k,n:(F(p[0]*(n-k)+q[0]*k,n),F(p[1]*(n-k)+q[1]*k,n))
 P=[g(A,B,i,4) for i in (1,2,3)]+[g(B,Cc,i,6) for i in range(1,6)]+[g(Cc,A,i,5) for i in range(1,5)]
 r=sum(1 for a,b,c in comb(P,3) if (b[0]-a[0])*(c[1]-a[1])!=(c[0]-a[0])*(b[1]-a[1]))
 
-@ Hai người không cùng nhóm | 2
-Câu lạc bộ thiện nguyện có 6 bạn nam và 5 bạn nữ. Cần chọn 5 bạn đi khảo sát, trong đó có ít nhất 2 nam và ít nhất 2 nữ. Bạn Huy (nam) và bạn Lan (nữ) trùng lịch thi nên không thể cùng có mặt trong nhóm khảo sát.
-Hỏi có bao nhiêu cách chọn nhóm khảo sát?
+@ Chọn người đi khảo sát | 2
+Câu lạc bộ thiện nguyện của trường có 6 bạn nam và 5 bạn nữ, cần cử 5 bạn lên bản khảo sát trước chuyến trao quà mùa đông. Để vừa có người mang vác vừa có người trò chuyện với các em nhỏ, nhóm đi phải có ít nhất 2 nam và ít nhất 2 nữ. Bạn Huy (nam) và bạn Lan (nữ) là hai người giữ sổ quỹ nên phải có ít nhất một người ở lại trường, tức là hai bạn không cùng có mặt trong nhóm khảo sát.
+Hỏi câu lạc bộ có bao nhiêu cách chọn nhóm khảo sát?
 ~ans 280 | cách
 ~sol
 Nhóm 5 người có ít nhất 2 nam và 2 nữ chỉ có hai kiểu: 2 nam 3 nữ hoặc 3 nam 2 nữ. Nếu bỏ qua điều kiện về Huy và Lan thì số cách chọn là
@@ -84,9 +84,9 @@ Số cách chọn thỏa mãn là $350-(30+40)=280$.
 ~chk
 r=sum(1 for c in comb(range(11),5) if 2<=sum(x<6 for x in c)<=3 and not(0 in c and 6 in c))
 
-@ Biển số có các chữ số không giảm | 2
-Phần số của một biển số xe gồm 4 chữ số từ 0000 đến 9999. Anh Nam thích những biển số mà các chữ số đọc từ trái sang phải không giảm, tức là mỗi chữ số lớn hơn hoặc bằng chữ số đứng trước nó, chẳng hạn 0379 hoặc 2558.
-Hỏi có bao nhiêu biển số như vậy?
+@ Biển số đẹp của anh Nam | 2
+Anh Nam sắp đi đăng kí xe và khá thích những biển số "tiến". Phần số của biển gồm 4 chữ số từ 0000 đến 9999. Với anh, một biển số là "tiến" nếu các chữ số đọc từ trái sang phải không giảm, tức là mỗi chữ số lớn hơn hoặc bằng chữ số đứng trước nó, chẳng hạn 0379 hoặc 2558.
+Hỏi có tất cả bao nhiêu biển số như vậy?
 ~fig scale=1
 \filldraw[fill=white,very thick,rounded corners=4pt] (0,0) rectangle (4.4,1.3);
 \foreach \i/\d in {0/2,1/5,2/5,3/8}{\node at ({0.7+\i},0.65) {\Huge \d};}
@@ -100,9 +100,9 @@ Vậy có 715 biển số thỏa mãn.
 ~chk
 r=sum(1 for n in range(10000) if list(f'{n:04d}')==sorted(f'{n:04d}'))
 
-@ Xếp hàng chụp ảnh | 2
-Có 4 bạn nam và 3 bạn nữ xếp thành một hàng ngang để chụp ảnh. Người chụp yêu cầu hai bạn nữ bất kì không đứng cạnh nhau và người đứng đầu hàng bên trái phải là một bạn nam.
-Hỏi có bao nhiêu cách xếp hàng?
+@ Tấm ảnh kỉ yếu | 2
+Ngày chụp ảnh kỉ yếu, tổ của em có 4 bạn nam và 3 bạn nữ xếp thành một hàng ngang. Bác thợ ảnh muốn màu áo dài trắng xen đều với màu áo sơ mi nên yêu cầu hai bạn nữ bất kì không đứng cạnh nhau. Ngoài ra, người đứng đầu hàng bên trái cầm bảng tên lớp và phải là một bạn nam.
+Hỏi tổ của em có bao nhiêu cách xếp hàng?
 ~sfig scale=0.9
 \foreach \i in {0,...,3}{\filldraw[fill=xanh!30,thick] ({1.5*\i},0) circle (0.32); \node at ({1.5*\i},0) {nam};}
 \foreach \i in {0,...,3}{\draw[cam,very thick] ({1.5*\i+0.5},-0.25)--({1.5*\i+1},-0.25); \node[cam,below] at ({1.5*\i+0.75},-0.25) {?};}
@@ -116,9 +116,9 @@ Số cách xếp hàng là $24\cdot24=576$.
 ~chk
 r=sum(1 for p in perm(range(7)) if p[0]<4 and not any(p[i]>3 and p[i+1]>3 for i in range(6)))
 
-@ Tín hiệu cờ trên tàu | 2
-Trên cột cờ của một con tàu có 7 vị trí treo cờ theo chiều dọc. Thủy thủ có 2 lá cờ đỏ, 2 lá cờ vàng và 3 lá cờ xanh; các lá cờ cùng màu giống hệt nhau. Mỗi cách treo hết 7 lá cờ vào 7 vị trí là một tín hiệu. Quy ước hàng hải của tàu không cho phép hai lá cờ đỏ ở hai vị trí liền nhau.
-Hỏi có bao nhiêu tín hiệu khác nhau?
+@ Trò chuyện bằng cờ trên biển | 2
+Trước khi có điện đài, các con tàu thường trò chuyện với nhau bằng cờ hiệu. Trên cột cờ của một con tàu có 7 vị trí treo cờ theo chiều dọc. Thủy thủ có 2 lá cờ đỏ, 2 lá cờ vàng và 3 lá cờ xanh; các lá cờ cùng màu giống hệt nhau. Mỗi cách treo hết 7 lá cờ vào 7 vị trí là một tín hiệu. Hai lá cờ đỏ treo liền nhau dễ bị nhìn nhầm thành một lá từ xa, nên đội tàu quy ước không dùng những tín hiệu như thế.
+Hỏi đội tàu có thể dùng bao nhiêu tín hiệu khác nhau?
 ~fig scale=0.62
 \draw[very thick] (0,-0.5)--(0,7.3);
 \foreach \i/\c in {6/do!60,5/xanh!50,4/vang,3/do!60,2/xanh!50,1/xanh!50,0/vang}{\filldraw[fill=\c,thick] (0,\i)--(1.5,{\i+0.4})--(0,{\i+0.8})--cycle;}
@@ -131,9 +131,9 @@ Vậy có $10\cdot15=150$ tín hiệu.
 ~chk
 r=sum(1 for s in set(perm('ddvvxxx')) if 'dd' not in ''.join(s))
 
-@ Ba nhóm, ba chủ đề | 2
-Lớp chọn ra 9 học sinh làm dự án, trong đó có đúng 3 bạn biết lập trình. Cô giáo chia 9 bạn thành ba nhóm, mỗi nhóm 3 bạn, để làm ba chủ đề khác nhau: nước sạch, năng lượng và rác thải. Mỗi nhóm phải có đúng một bạn biết lập trình.
-Hỏi cô giáo có bao nhiêu cách phân công?
+@ Dự án học tập của lớp | 2
+Lớp 10B chọn ra 9 học sinh làm dự án về môi trường, trong đó có đúng 3 bạn biết lập trình. Cô giáo chia 9 bạn thành ba nhóm, mỗi nhóm 3 bạn, để tìm hiểu ba chủ đề khác nhau: nước sạch, năng lượng và rác thải. Nhóm nào cũng phải làm một trang web giới thiệu kết quả nên cần có đúng một bạn biết lập trình.
+Hỏi cô giáo có bao nhiêu cách phân công 9 bạn vào ba chủ đề?
 ~ans 540 | cách
 ~sol
 ? Ba nhóm làm ba chủ đề khác nhau nên các nhóm được phân biệt với nhau. Ta xếp người cho từng chủ đề.
@@ -143,9 +143,9 @@ Số cách phân công là $6\cdot90=540$.
 ~chk
 r=sum(1 for c in product(range(3),repeat=9) if c.count(0)==c.count(1)==3 and len(set(c[:3]))==3)
 
-@ Dây đèn trong khung tròn | 2
-Trên một khung hình tròn có 12 chốt. Người ta nối mỗi cặp chốt bằng một sợi dây thẳng và nhận thấy không có ba sợi dây nào cùng đi qua một điểm nằm bên trong đường tròn. Tại mỗi giao điểm của hai sợi dây ở bên trong đường tròn, người ta gắn một bóng đèn nhỏ.
-Hỏi cần bao nhiêu bóng đèn?
+@ Tấm lưới đèn trang trí | 2
+Để trang trí sân khấu đêm Trung thu, các bạn đóng 12 chiếc chốt quanh một khung hình tròn rồi nối mỗi cặp chốt bằng một sợi dây thẳng. Căng xong, các bạn nhận thấy không có ba sợi dây nào cùng đi qua một điểm nằm bên trong đường tròn. Tại mỗi chỗ hai sợi dây cắt nhau ở bên trong đường tròn, các bạn gắn một bóng đèn nhỏ cho lấp lánh.
+Trước khi ra chợ, các bạn cần biết phải mua bao nhiêu bóng đèn. Em hãy tính giúp.
 ~fig scale=1.7
 \draw[thick] (0,0) circle (1);
 \foreach \i/\a in {1/10,2/36,3/71,4/98,5/127,6/163,7/188,8/221,9/249,10/281,11/308,12/339}{\coordinate (P\i) at (\a:1);}
@@ -165,8 +165,8 @@ Vì không có ba dây đồng quy nên hai bộ bốn chốt khác nhau cho hai
 d=list(comb(range(12),2))
 r=sum(1 for a,b in comb(d,2) if len({*a,*b})==4 and (a[0]<b[0]<a[1])!=(a[0]<b[1]<a[1]))
 
-@ Trả đúng 50 nghìn đồng | 2
-Bạn Mai cần trả đúng 50 nghìn đồng ở căng tin. Trong ví bạn có rất nhiều tờ tiền mệnh giá 2 nghìn, 5 nghìn, 10 nghìn và 20 nghìn đồng. Hai cách trả tiền được coi là khác nhau nếu có một mệnh giá với số tờ khác nhau.
+@ Trả tiền ở căng tin | 2
+Bạn Mai mua một suất cơm trưa hết đúng 50 nghìn đồng ở căng tin. Cô bán hàng đang thiếu tiền lẻ nên nhờ Mai trả vừa đủ. Trong ví, Mai có rất nhiều tờ tiền mệnh giá 2 nghìn, 5 nghìn, 10 nghìn và 20 nghìn đồng. Hai cách trả tiền được coi là khác nhau nếu có một mệnh giá với số tờ khác nhau.
 Hỏi bạn Mai có bao nhiêu cách trả tiền?
 ~ans 34 | cách
 ~sol
@@ -179,9 +179,9 @@ Tổng cộng có $21+10+3=34$ cách trả tiền.
 ~chk
 r=sum(1 for a in range(26) for b in range(11) for c in range(6) for d in range(3) if 2*a+5*b+10*c+20*d==50)
 
-@ Hình chữ nhật chứa ô báu vật | 2
-Trong một trò chơi, bản đồ là lưới ô vuông gồm 4 hàng và 6 cột, kho báu nằm ở ô tô màu như hình vẽ. Mỗi lượt, người chơi khoanh một vùng hình chữ nhật (kể cả hình vuông) tạo bởi các ô liền nhau của lưới, có cạnh nằm trên các đường lưới. Lượt chơi thành công nếu vùng được khoanh chứa ô có kho báu.
-Hỏi có bao nhiêu vùng hình chữ nhật chứa ô có kho báu?
+@ Trò chơi khoanh vùng kho báu | 2
+Câu lạc bộ cờ của trường nghĩ ra một trò chơi mới. Bản đồ kho báu là lưới ô vuông gồm 4 hàng và 6 cột, kho báu nằm ở ô tô màu như hình vẽ. Mỗi lượt, người chơi khoanh một vùng hình chữ nhật (kể cả hình vuông) tạo bởi các ô liền nhau của lưới, có cạnh nằm trên các đường lưới. Lượt chơi thành công nếu vùng được khoanh chứa ô có kho báu.
+Người thiết kế trò chơi muốn biết luật này dễ hay khó thắng. Hỏi có bao nhiêu vùng hình chữ nhật chứa ô có kho báu?
 ~fig scale=0.8
 \too{3}{2}{vang}
 \luoi{6}{4}
@@ -198,8 +198,8 @@ Số hình chữ nhật chứa ô tô màu là $3\cdot4\cdot2\cdot3=72$.
 ~chk
 r=sum(1 for a,b in comb(range(7),2) for c,d in comb(range(5),2) if a<=2 and b>=3 and c<=1 and d>=2)
 
-@ Kiểm phiếu không bị dẫn trước | 3
-Trong cuộc bầu lớp trưởng có 10 phiếu hợp lệ, bạn An được 6 phiếu và bạn Bình được 4 phiếu. Tổ kiểm phiếu mở từng phiếu một và ghi kết quả sau mỗi phiếu. Mỗi thứ tự xuất hiện tên An và tên Bình trong 10 lần mở phiếu được gọi là một diễn biến.
+@ Hồi hộp lúc kiểm phiếu | 3
+Giờ sinh hoạt đầu năm, lớp em bầu lớp trưởng giữa hai bạn An và Bình. Có 10 phiếu hợp lệ, kết quả An được 6 phiếu và Bình được 4 phiếu. Tổ kiểm phiếu mở từng phiếu một và ghi kết quả lên bảng sau mỗi phiếu, cả lớp vừa nhìn vừa hồi hộp. Mỗi thứ tự xuất hiện tên An và tên Bình trong 10 lần mở phiếu được gọi là một diễn biến.
 Hỏi có bao nhiêu diễn biến mà tại mọi thời điểm, số phiếu của An không ít hơn số phiếu của Bình?
 ~sfig scale=0.62
 \draw[gray!50,thin] (0,0) grid (6,4);
@@ -228,9 +228,9 @@ for c in comb(range(10),4):
     n+=ok
 r=n
 
-@ Bàn tròn không có đôi vợ chồng nào ngồi cạnh nhau | 3
-Bốn cặp vợ chồng được mời ngồi quanh một bàn tròn có 8 ghế. Hai cách ngồi được coi là như nhau nếu cách này nhận được từ cách kia qua một phép quay bàn. Chủ nhà muốn mọi người làm quen nên xếp sao cho không có cặp vợ chồng nào ngồi cạnh nhau.
-Hỏi có bao nhiêu cách xếp chỗ?
+@ Bữa tiệc làm quen | 3
+Bốn cặp vợ chồng mới chuyển đến cùng một khu phố được mời dự bữa cơm thân mật quanh một bàn tròn có 8 ghế. Chủ nhà mong mọi người trò chuyện với hàng xóm mới nên xếp chỗ sao cho không có cặp vợ chồng nào ngồi cạnh nhau. Hai cách ngồi được coi là như nhau nếu cách này nhận được từ cách kia qua một phép quay bàn.
+Hỏi chủ nhà có bao nhiêu cách xếp chỗ?
 ~fig scale=1.15
 \draw[thick,fill=nen] (0,0) circle (0.85);
 \foreach \i/\n/\c in {0/$A_1$/do!35,1/$B_1$/xanh!25,2/$C_1$/vang,3/$A_2$/do!35,4/$D_1$/la!25,5/$C_2$/vang,6/$B_2$/xanh!25,7/$D_2$/la!25}{\node[circle,draw,thick,fill=\c,inner sep=1.5pt] at ({90-45*\i}:1.3) {\footnotesize\n};}
@@ -249,9 +249,9 @@ for p in perm(range(1,8)):
     n+=all(s[i]//2!=s[(i+1)%8]//2 for i in range(8))
 r=n
 
-@ Sáu món quà, không ai về tay không | 3
-Trong đêm Giáng sinh, ông già Noel có 6 món quà đôi một khác nhau để phát hết cho 4 em nhỏ. Mỗi món quà được đưa cho đúng một em và mỗi em phải nhận được ít nhất một món.
-Hỏi có bao nhiêu cách phát quà?
+@ Túi quà của ông già Noel | 3
+Đêm Giáng sinh, một bạn đóng vai ông già Noel đến thăm lớp học tình thương với 6 món quà đôi một khác nhau: gấu bông, hộp bút màu, truyện tranh, khăn len, quả bóng và bộ xếp hình. Trong lớp có 4 em nhỏ. Mỗi món quà được trao cho đúng một em, và để không em nào phải buồn, mỗi em phải nhận được ít nhất một món.
+Hỏi có bao nhiêu cách phát hết số quà?
 ~ans 1560 | cách
 ~sol
 Nếu không yêu cầu mỗi em đều có quà, mỗi món quà có 4 cách chọn người nhận nên có $4^6=4096$ cách phát.

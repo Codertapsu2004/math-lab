@@ -21,7 +21,7 @@ trap: Nhìn đồ thị $f'$ mà trả lời như thể đó là đồ thị $f$
 trap: Quên thừa số $u'(x)$.
 trap: Đếm cả nghiệm bội chẵn làm điểm cực trị.
 --- ex | ĐH | Đếm điểm cực trị của hàm hợp
-q: Hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x-3)$ với mọi $x\in\mathbb R$. Hàm số $g(x)=f(x^2-2x)$ có bao nhiêu điểm cực trị?
+q: Độ sáng của một chiếc đèn phụ thuộc vào điện áp theo hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x-3)$ với mọi $x\in\mathbb R$. Điện áp lại được điều khiển bằng cần gạt: ở vị trí $x$ của cần gạt, điện áp là $x^2-2x$ (đơn vị quy ước, có thể âm). Khi kéo cần gạt từ đầu này sang đầu kia, người ta thấy đèn sáng lên rồi tối đi nhiều lần. Hỏi độ sáng $g(x)=f(x^2-2x)$ có bao nhiêu điểm cực trị?
 ans: 5 | 0.001 | điểm
 hint: $g'(x)=(2x-2)\cdot f'(x^2-2x)$. Thừa số thứ hai bằng 0 khi $x^2-2x$ nhận những giá trị nào?
 hint: $f'$ có nghiệm $x=1$ bội hai. Nghiệm ấy ảnh hưởng thế nào đến dấu của $g'$?
@@ -39,7 +39,7 @@ end: $g$ có 5 điểm cực trị.
 look: Tại $x=1$ phải kiểm tra thêm: $u(1)=-1$ và $f'(-1)=16\ne0$, nên $x=1$ đúng là nghiệm đơn. Nếu $f'(-1)=0$, bội của nghiệm sẽ thay đổi và số cực trị cũng thay đổi. Đề có tham số thường khai thác chỗ này.
 --- ex | ĐH | Đọc đồ thị của đạo hàm, câu đúng sai
 fig: nc-do-thi-fphay
-q: Cho hàm số $y=f(x)$ có đạo hàm trên $\mathbb R$. Hình vẽ là đồ thị của hàm số bậc ba $y=f'(x)$ và đường thẳng $y=x$; hai đường cắt nhau tại đúng ba điểm có hoành độ $-2;\ 0;\ 2$. Xét $g(x)=f(x)-\dfrac{x^2}{2}$.
+q: Nhiều khi ta không biết công thức của một đại lượng mà chỉ có đồ thị tốc độ thay đổi của nó, chẳng hạn đồ thị vận tốc thay cho quãng đường. Cho hàm số $y=f(x)$ có đạo hàm trên $\mathbb R$. Hình vẽ là đồ thị của hàm số bậc ba $y=f'(x)$ và đường thẳng $y=x$; hai đường cắt nhau tại đúng ba điểm có hoành độ $-2;\ 0;\ 2$. Xét $g(x)=f(x)-\dfrac{x^2}{2}$.
 tf: Đ | $f'(2)=2$.
 tf: Đ | Hàm số $g$ nghịch biến trên khoảng $(0;\ 2)$.
 tf: S | Hàm số $g$ đạt cực đại tại $x=2$.
@@ -78,7 +78,7 @@ step: Đối chiếu điều kiện.
 trap: Quên điều kiện $\Delta_{y'}>0$ nên nhận $m$ không cho cực trị nào.
 trap: Tính tung độ cực trị bằng cách thay nghiệm chứa căn vào hàm bậc ba. Hãy dùng phần dư.
 --- ex | HSG | Đường thẳng đi qua hai điểm cực trị
-q: Tìm $m$ để đồ thị hàm số $y=x^3-3x^2+mx+1$ có hai điểm cực trị $A$, $B$ và đường thẳng $AB$ đi qua điểm $K(2;\ -8)$.
+q: Trên bản thiết kế đường trượt, mặt cắt của đường trượt là đồ thị hàm số $y=x^3-3x^2+mx+1$, với $m$ là tham số chỉnh độ dốc. Ở điểm cao nhất và điểm thấp nhất cục bộ $A$, $B$ của đường trượt, người ta gắn hai đầu một thanh giằng thẳng; đường thẳng $AB$ kéo dài phải đi qua chân trụ đỡ $K(2;\ -8)$. Tìm $m$ để đồ thị hàm số có hai điểm cực trị $A$, $B$ và đường thẳng $AB$ đi qua điểm $K$.
 ans: -3 | 0.001 |
 hint: $y'=3x^2-6x+m$ có nghiệm chứa căn. Có cách nào tìm phương trình $AB$ mà không cần nghiệm?
 hint: Chia $y$ cho $y'$. Tại điểm cực trị, $y'=0$ nên tung độ bằng phần dư.
@@ -95,7 +95,7 @@ $m=-3<3$, nhận.
 end: $m=-3$.
 look: Đổi $K$ thành $(2;\ 2)$ thì được $m=3$, đúng giá trị làm $y'$ có nghiệm kép, phải loại và đề vô nghiệm. Điều kiện $m<3$ ở bước đầu không phải thủ tục.
 --- ex | HSG | Diện tích tam giác tạo bởi hai cực trị
-q: Tìm $m>0$ để đồ thị hàm số $y=x^3-3mx^2+2m^3$ có hai điểm cực trị $A$, $B$ sao cho tam giác $OAB$ có diện tích bằng 162 ($O$ là gốc tọa độ).
+q: Một nhà thiết kế vẽ logo bằng đồ thị hàm số $y=x^3-3mx^2+2m^3$ với $m>0$. Hai điểm cực trị $A$, $B$ của đồ thị cùng với gốc tọa độ $O$ tạo thành một tam giác được tô màu. Khách hàng yêu cầu phần tô màu có diện tích đúng 162 đơn vị diện tích. Tìm $m$ để đồ thị hàm số có hai điểm cực trị $A$, $B$ sao cho tam giác $OAB$ có diện tích bằng 162.
 ans: 3 | 0.001 |
 hint: $y'=3x(x-2m)$ có nghiệm rất đẹp. Tính luôn tọa độ $A$, $B$.
 hint: Một điểm cực trị nằm trên trục $Oy$. Lấy đoạn nối nó với $O$ làm đáy.
@@ -132,8 +132,8 @@ step: Suy ra $A=B$, giải tiếp bài toán đơn giản hơn.
 trap: Quên kiểm tra $A$, $B$ thuộc khoảng mà $h$ đơn điệu.
 trap: Quên đổi hệ số khi đưa số nhân vào trong lôgarit.
 --- ex | HSG | Giá trị nhỏ nhất của biểu thức hai biến
-q: Cho hai số dương $x$, $y$ thỏa mãn $\log_2\dfrac{2x+y}{xy}=xy-2x-y$. Tìm giá trị nhỏ nhất của $P=x+y$ (làm tròn đến hàng phần trăm).
-ans: 5.83 | 0.006 |
+q: Một mảnh vườn hình chữ nhật có hai kích thước $x$, $y$ (mét, $x,y>0$) phải thỏa mãn điều kiện kĩ thuật $\log_2\dfrac{2x+y}{xy}=xy-2x-y$. Điều kiện này trông rất rối, nhưng nếu nhận ra hai vế có chung một khuôn thì nó trở nên vô cùng đơn giản. Chủ vườn muốn dùng ít lưới rào nhất nên cần nửa chu vi nhỏ nhất. Tìm giá trị nhỏ nhất của $P=x+y$ (làm tròn kết quả đến hàng phần trăm).
+ans: 5.83 | 0.006 | m
 hint: Tử của phân số là $2x+y$, mẫu là $xy$. Hai biểu thức này có mặt ở vế phải không?
 hint: Chuyển vế để được $\log_2(2x+y)+(2x+y)=\log_2(xy)+xy$.
 # Nhìn ra hàm đặc trưng
@@ -151,7 +151,7 @@ Dấu bằng khi $\dfrac{2x}y=\dfrac yx$, tức $y=x\sqrt2$, kết hợp hệ th
 end: $P$ nhỏ nhất bằng $3+2\sqrt2\approx5,83$.
 look: Người ra đề đi ngược: chọn trước hệ thức $2x+y=xy$ rồi "bọc" nó vào hàm $h$. Khi gặp đề lạ, em hãy tìm xem lớp vỏ là gì để bóc ra.
 --- ex | HSG | Đếm cặp số nguyên
-q: Có bao nhiêu cặp số nguyên $(x;\ y)$ với $0\le x\le2026$ thỏa mãn $\log_2(2x+4)+x=y+2^y-1$?
+q: Trong trò chơi giải mã, mỗi ổ khóa ứng với một cặp số nguyên $(x;\ y)$ với $0\le x\le2026$ thỏa mãn $\log_2(2x+4)+x=y+2^y-1$. Đội chơi được phát hơn hai nghìn tấm thẻ ghi các giá trị của $x$ và phải nhanh chóng chọn ra những tấm dùng được. Hỏi có bao nhiêu cặp số nguyên $(x;\ y)$ như vậy?
 ans: 10 | 0.001 | cặp
 hint: Tách $\log_2(2x+4)=1+\log_2(x+2)$ rồi thêm bớt để vế trái có dạng $\log_2t+t$.
 hint: Vế phải: $y+2^y=\log_2(2^y)+2^y$.
@@ -167,7 +167,7 @@ Mỗi $y$ nguyên cho đúng một $x$ nguyên. Có 10 cặp.
 end: Có 10 cặp số nguyên.
 look: Nên đếm theo $y$ vì $y$ chỉ có ít giá trị. Nếu đếm theo $x$ em phải xét hơn hai nghìn số.
 --- ex | HSG | Phương trình một ẩn
-q: Tính tổng các nghiệm của phương trình $2^{x^2-3x}-2^{x-3}+x^2-4x+3=0$.
+q: Hai thiết bị cho số đo lần lượt là $2^{x^2-3x}+x^2-3x$ và $2^{x-3}+x-3$ khi núm điều chỉnh ở vị trí $x$. Người kĩ thuật tìm những vị trí mà hai số đo trùng nhau. Chuyển vế, điều đó tương đương với phương trình $2^{x^2-3x}-2^{x-3}+x^2-4x+3=0$. Tính tổng các nghiệm của phương trình.
 ans: 4 | 0.001 |
 hint: Hiệu hai số mũ là $(x^2-3x)-(x-3)$. So với phần đa thức xem.
 # So hiệu số mũ với phần đa thức
@@ -200,8 +200,8 @@ step: Chỉ ra vị trí $M$ để dấu bằng xảy ra.
 trap: Khác phía mà vẫn lấy đối xứng, hoặc cùng phía mà không lấy.
 trap: Quên cộng phần hằng số $\alpha IA^2+\beta IB^2$.
 --- ex | ĐH | Đường đi ngắn nhất chạm mặt phẳng
-q: Trong không gian $Oxyz$, cho $A(2;\ 2;\ 2)$, $B(4;\ 0;\ 1)$ và mặt phẳng $(P): x+2y+2z-1=0$. Điểm $M$ thay đổi trên $(P)$. Tìm giá trị nhỏ nhất của $MA+MB$ (làm tròn đến hàng phần trăm).
-ans: 5.39 | 0.006 |
+q: Một chú chim bay từ cành cây $A$ xuống mặt hồ uống nước rồi bay lên đậu ở cành cây $B$. Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), $A(2;\ 2;\ 2)$, $B(4;\ 0;\ 1)$ và mặt hồ nằm trong mặt phẳng $(P): x+2y+2z-1=0$. Chim có thể chạm mặt hồ ở bất kì điểm $M$ nào trên $(P)$. Hỏi quãng đường bay ngắn nhất, tức là giá trị nhỏ nhất của $MA+MB$, dài bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
+ans: 5.39 | 0.006 | m
 hint: Thay tọa độ $A$, $B$ vào vế trái phương trình $(P)$. Hai số cùng dấu cho biết điều gì?
 hint: Lấy $A'$ đối xứng với $A$ qua $(P)$. Khi đó $MA=MA'$.
 # Xét vị trí
@@ -216,7 +216,7 @@ Dấu bằng khi $M$ là giao điểm của $A'B$ với $(P)$. Giao điểm này
 end: Giá trị nhỏ nhất là $\sqrt{29}\approx5,39$.
 look: Với $|MA-MB|$ lớn nhất thì ngược lại: cùng phía dùng thẳng $|MA-MB|\le AB$, khác phía mới cần lấy đối xứng.
 --- ex | HSG | Tổng bình phương có hệ số
-q: Trong không gian $Oxyz$, cho $A(1;\ 0;\ 2)$, $B(-2;\ 3;\ -1)$ và mặt phẳng $(P): 2x-y+2z+10=0$. Điểm $M$ thay đổi trên $(P)$. Tìm giá trị nhỏ nhất của $T=MA^2+2MB^2$.
+q: Hai bản làng vùng cao cùng dùng chung một trạm phát điện đặt trên sườn núi phẳng. Trong không gian $Oxyz$ (đơn vị trên mỗi trục là kilômét), hai bản ở $A(1;\ 0;\ 2)$, $B(-2;\ 3;\ -1)$, sườn núi là mặt phẳng $(P): 2x-y+2z+10=0$. Bản $B$ đông dân gấp đôi bản $A$, nên vị trí $M$ của trạm trên $(P)$ được chọn để hao phí điện, tỉ lệ với $T=MA^2+2MB^2$, là nhỏ nhất. Tìm giá trị nhỏ nhất của $T$.
 ans: 30 | 0.001 |
 hint: Tìm $I$ sao cho $\overrightarrow{IA}+2\overrightarrow{IB}=\vec0$.
 hint: $T=3MI^2+IA^2+2IB^2$. $M$ ở đâu trên $(P)$ thì $MI$ nhỏ nhất?
@@ -256,8 +256,8 @@ trap: Dùng công thức cho hai đường chéo nhau khi hai đường song son
 --- ex | ĐH | Khoảng cách trong hình hộp chữ nhật
 fig: nc-hop-toa-do
 solFig: nc-hop-toa-do-giai
-q: Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2$, $AD=4$, $AA'=4$. Gọi $M$ là trung điểm $CC'$. Tính khoảng cách từ $A'$ đến mặt phẳng $(BDM)$.
-ans: 4 | 0.001 |
+q: Một căn phòng nhỏ có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=2$ m, $AD=4$ m, $AA'=4$ m. Gọi $M$ là trung điểm $CC'$. Người ta căng một tấm màn phẳng tam giác qua ba điểm $B$, $D$, $M$ để làm màn chiếu, còn máy chiếu gắn ở góc trần $A'$. Máy cần đặt cách màn đủ xa thì hình mới nét. Tính khoảng cách từ $A'$ đến mặt phẳng $(BDM)$ theo đơn vị mét.
+ans: 4 | 0.001 | m
 hint: Đặt $A$ làm gốc, ba tia $AB$, $AD$, $AA'$ là ba trục.
 hint: Viết phương trình mặt phẳng qua $B(2;0;0)$, $D(0;4;0)$, $M(2;4;2)$.
 # Chọn hệ trục
@@ -273,8 +273,8 @@ look: Hãy thử lại điểm thứ ba vào phương trình mặt phẳng. Mấ
 --- ex | HSG | Gốc tọa độ ở chân đường cao
 fig: nc-chop-toa-do
 solFig: nc-chop-toa-do-giai
-q: Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh 2, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$ (làm tròn đến hàng phần trăm).
-ans: 1.55 | 0.006 |
+q: Một mái hiên có dạng hình chóp $S.ABC$: sàn là tam giác đều cạnh 2 m, bức tường $SAB$ là tam giác đều dựng vuông góc với sàn. Một ống nước chạy dọc theo cạnh $SA$ của bức tường, một dây điện chạy dọc theo mép sàn $BC$. Để an toàn, thợ điện phải kiểm tra khoảng cách giữa hai đường này. Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$ theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+ans: 1.55 | 0.006 | m
 hint: Gọi $H$ là trung điểm $AB$. Chứng minh $SH\perp(ABC)$. Ba đường nào qua $H$ đôi một vuông góc?
 hint: $H$ là gốc: $A(-1;0;0)$, $B(1;0;0)$, $C(0;\sqrt3;0)$, $S(0;0;\sqrt3)$.
 # Tìm ba đường vuông góc
@@ -292,7 +292,6 @@ look: Cách hình học: dựng hình bình hành $ACBD$ trong đáy thì $BC\pa
 === dem-cau-hinh | 12 | dh,hsg | Đếm cấu hình: tô màu, điền bảng, chia hết | Đếm cấu hình
 brief: Tô màu bản đồ, điền số vào bảng, điều kiện chia hết.
 seen: Đề tốt nghiệp THPT 2026 (mã 0104: điền số vào bảng theo số dư; đợt 2: tô bảng bằng bốn màu, xếp quân cờ), HSG tỉnh Hà Tĩnh lớp 12 (2026–2027, tô đỉnh bát diện đều), HSG THPT cấp tỉnh Thanh Hóa (2026–2027, bảng 3 × 3), HSG tỉnh Quảng Trị lớp 12 (2026–2027), HSG tỉnh Phú Thọ lớp 12 (2025–2026, chia kẹo).
-tin: Đếm tập con theo số dư của tổng là bài quy hoạch động quen thuộc: giữ số cách ứng với từng số dư rồi cập nhật khi thêm từng phần tử. Bài Binaria trong kì thi olympic tin học Canada (CCO 2023) cũng đếm dãy 0, 1 theo tổng của từng đoạn.
 lead: Đề tốt nghiệp 2026 có câu loại này ở cả hai đợt, và nó cũng là câu tổ hợp quen thuộc của đề HSG. Mỗi đề một hình thức, nhưng chìa khóa giống nhau: chọn thứ tự đếm sao cho mỗi bước có số lựa chọn không phụ thuộc bước trước.
 lessons: 10-23, 10-24, 11-30
 f: Quy tắc nhân :: \text{số lựa chọn mỗi bước không phụ thuộc bước trước}
@@ -313,7 +312,7 @@ trap: Tô xung quanh một vòng và nhân luôn, quên ràng buộc giữa ô c
 trap: Coi các số cùng số dư là giống nhau, quên hoán vị trong nhóm.
 --- ex | ĐH | Tô màu một vùng và bốn vùng bao quanh
 fig: nc-to-mau
-q: Một tấm bảng gồm một ô tròn ở giữa và bốn ô xếp thành vòng xung quanh (hình vẽ). Dùng 4 màu để tô, mỗi ô một màu, hai ô có chung đường biên phải khác màu. Có bao nhiêu cách tô?
+q: Lớp em thiết kế một tấm bảng trò chơi gồm một ô tròn ở giữa và bốn ô xếp thành vòng xung quanh (hình vẽ). Có 4 màu sơn, mỗi ô sơn một màu, không bắt buộc dùng hết các màu. Hai ô có chung đường biên phải khác màu để người chơi phân biệt được. Hỏi có bao nhiêu cách tô?
 ans: 72 | 0.001 | cách
 hint: Ô giữa chung biên với cả bốn ô còn lại. Tô nó trước thì bốn ô xung quanh còn mấy màu?
 hint: Tô ô 1, 2, 3 rồi đến ô 4. Số màu cho ô 4 phụ thuộc ô 1 và ô 3 có cùng màu không.
@@ -328,7 +327,7 @@ Vòng ngoài có $12+6=18$ cách. Tất cả: $4\cdot18=72$.
 end: Có 72 cách tô.
 look: Kiểm tra bằng công thức vòng tròn với $k=3$, $n=4$: $2^4+2=18$, khớp. Công thức này chứng minh bằng truy hồi, vào phòng thi tự luận vẫn nên trình bày cách chia trường hợp.
 --- ex | HSG | Xếp số dư trước, xếp số sau
-q: Xếp các số từ 1 đến 9 vào một bảng $3\times3$, mỗi ô một số. Có bao nhiêu cách xếp để tổng ba số ở mỗi hàng đều chia hết cho 3?
+q: Trong một trò chơi xếp số, người chơi đặt chín quân gỗ ghi các số từ 1 đến 9 vào một bảng $3\times3$, mỗi ô một quân. Người chơi được công nhận hoàn thành nếu tổng ba số ở mỗi hàng đều chia hết cho 3. Nhà sản xuất muốn in số lời giải lên vỏ hộp. Hỏi có bao nhiêu cách xếp như vậy?
 ans: 47952 | 0.5 | cách
 hint: Tổng chia hết cho 3 chỉ phụ thuộc số dư. Từ 1 đến 9 có mấy số chia 3 dư 0, dư 1, dư 2?
 hint: Một hàng có tổng chia hết cho 3 khi ba số dư giống nhau, hoặc là $0;\ 1;\ 2$ theo thứ tự nào đó.
@@ -347,7 +346,7 @@ end: Có 47 952 cách xếp.
 look: Xác suất tương ứng là $\dfrac{47952}{9!}\approx0,13$. Câu điền bảng trong đề tốt nghiệp 2026 cũng giải bằng đúng hai tầng này: xếp số dư, rồi hoán vị trong từng nhóm.
 --- ex | HSG | Tập con có tổng chia hết cho 3
 src: Phỏng theo AIME (Mỹ) 2018 đề I bài 12, đề gốc dùng tập 18 số
-q: Cho tập hợp $U=\{1;\ 2;\ 3;\ \dots;\ 12\}$. Có bao nhiêu tập con của $U$ có tổng các phần tử chia hết cho 3? Tập rỗng được tính, với tổng bằng 0.
+q: Có 12 gói kẹo, gói thứ $k$ có $k$ chiếc, $k$ chạy từ 1 đến 12. Ba anh em muốn chọn một số gói (có thể không chọn gói nào) sao cho tổng số kẹo chia đều được cho ba người. Mỗi cách chọn ứng với một tập con của tập hợp $U=\{1;\ 2;\ 3;\ \dots;\ 12\}$ có tổng các phần tử chia hết cho 3; tập rỗng được tính, với tổng bằng 0. Hỏi có bao nhiêu tập con như vậy?
 ans: 1376 | 0.4 | tập con
 hint: Tổng chia hết cho 3 hay không chỉ phụ thuộc vào số dư của từng phần tử. Mỗi loại số dư có mấy số?
 hint: Chọn $i$ số dư 1 và $j$ số dư 2. Khi nào $i+2j$ chia hết cho 3?
@@ -388,7 +387,7 @@ step: Chỉ ra dấu bằng.
 trap: Tin rằng dấu bằng luôn ở chỗ các biến bằng nhau.
 trap: Dùng bất đẳng thức tiếp tuyến mà không chứng minh nó đúng trên cả miền.
 --- ex | HSG | Khi dấu bằng không ở chỗ x = y
-q: Cho hai số dương $x$, $y$ thỏa mãn $x+y=1$. Tìm giá trị nhỏ nhất của $P=\dfrac{1}{x^3+y^3}+\dfrac{1}{xy}$ (làm tròn đến hàng phần trăm).
+q: Một mét dây kim loại được cắt thành hai đoạn dài $x$ và $y$ (mét, $x,y>0$), nên $x+y=1$. Chi phí gia công hai đoạn dây được tính theo công thức $P=\dfrac{1}{x^3+y^3}+\dfrac{1}{xy}$ (đơn vị quy ước). Vai trò của $x$ và $y$ như nhau nên phản xạ đầu tiên là cắt đôi chính giữa, nhưng cách đó lại không rẻ nhất. Tìm giá trị nhỏ nhất của $P$ (làm tròn kết quả đến hàng phần trăm).
 ans: 7.46 | 0.006 |
 hint: Thử $x=y=\dfrac12$ được $P=8$. Thử $x=0,3$: $P$ bằng bao nhiêu?
 hint: Đặt $t=xy$. Khi đó $x^3+y^3=1-3t$, và $0<t\le\dfrac14$.
@@ -406,7 +405,7 @@ $P_{\min}=4+2\sqrt3\approx7,46$.
 end: Giá trị nhỏ nhất bằng $4+2\sqrt3\approx7,46$.
 look: Khi đã biết đáp số, có thể viết lại không cần đạo hàm: $\dfrac{1}{1-3t}+\dfrac{3}{3t}\ge\dfrac{(1+\sqrt3)^2}{(1-3t)+3t}=4+2\sqrt3$ theo Cauchy–Schwarz. Đạo hàm giúp tìm ra, bất đẳng thức giúp trình bày gọn.
 --- ex | HSG | Phương pháp tiếp tuyến
-q: Cho ba số không âm $a$, $b$, $c$ thỏa mãn $a+b+c=3$. Chứng minh $\dfrac{a}{a^2+3}+\dfrac{b}{b^2+3}+\dfrac{c}{c^2+3}\le\dfrac34$.
+q: Ba bạn chia nhau 3 giờ làm một dự án, mỗi bạn làm $a$, $b$, $c$ giờ ($a,b,c\ge0$, $a+b+c=3$). Hiệu suất của một bạn làm $t$ giờ được mô tả bởi $\dfrac{t}{t^2+3}$: làm quá ít hay quá nhiều đều kém hiệu quả. Nhóm trưởng cho rằng tổng hiệu suất không bao giờ vượt quá mức đạt được khi chia đều. Cho ba số không âm $a$, $b$, $c$ thỏa mãn $a+b+c=3$. Chứng minh $\dfrac{a}{a^2+3}+\dfrac{b}{b^2+3}+\dfrac{c}{c^2+3}\le\dfrac34$.
 hint: Ba số hạng có cùng dạng $f(t)=\dfrac{t}{t^2+3}$. Dấu bằng dự đoán ở $a=b=c=1$.
 hint: Tìm $f(1)$, $f'(1)$ để viết tiếp tuyến của đồ thị tại $t=1$. Đồ thị nằm trên hay dưới tiếp tuyến?
 # Ý tưởng

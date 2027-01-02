@@ -1,7 +1,7 @@
 intro: Vectơ vừa mô tả lực và vận tốc, vừa là công cụ tính toán trong hình học. Với mỗi câu, em hãy chọn hai vectơ không cùng phương làm cơ sở hoặc tìm một điểm cố định để rút gọn biểu thức.
 
-@ Hai người cùng kéo một chiếc xe | 1
-Hai người cùng kéo một chiếc xe bằng hai sợi dây buộc vào cùng một điểm. Người thứ nhất kéo với lực $\overrightarrow{F_1}$ có độ lớn 60 N, người thứ hai kéo với lực $\overrightarrow{F_2}$ có độ lớn 100 N, hai lực tạo với nhau góc $60^\circ$.
+@ Chung sức kéo xe qua bùn | 1
+Sau trận mưa, một chiếc xe chở lúa bị lún bùn. Hai người dân buộc hai sợi dây vào cùng một điểm ở đầu xe rồi cùng kéo. Người thứ nhất kéo với lực $\overrightarrow{F_1}$ có độ lớn 60 N, người thứ hai kéo với lực $\overrightarrow{F_2}$ có độ lớn 100 N. Vì đường hẹp, hai người đứng chếch nhau nên hai lực tạo với nhau góc $60^\circ$.
 Hỏi hợp lực của hai lực này có độ lớn bao nhiêu niutơn?
 ~fig scale=0.045
 \draw[->,very thick,xanh] (0,0)--(100,0) node[below]{$\overrightarrow{F_2}$};\draw[->,very thick,cam] (0,0)--(60:60) node[above]{$\overrightarrow{F_1}$};
@@ -14,8 +14,8 @@ Vậy $|\overrightarrow F|=140$ N.
 ~chk
 r=sqrt(3600+10000+2*6000*cos(radians(60)))
 
-@ Chèo thuyền thẳng sang bờ đối diện | 1
-Một con thuyền qua một khúc sông rộng 400 m. Vận tốc của thuyền so với dòng nước có độ lớn 10 km/h, vận tốc của dòng nước so với bờ có độ lớn 6 km/h. Người lái hướng mũi thuyền sao cho thuyền đi theo đúng phương vuông góc với bờ sông.
+@ Chuyến đò ngang | 1
+Bác lái đò đưa học sinh sang sông mỗi ngày qua một khúc sông rộng 400 m. Nếu cứ hướng mũi thuyền thẳng sang bờ bên kia thì nước sẽ cuốn thuyền trôi xuống hạ lưu, nên bác luôn hướng mũi thuyền chếch về phía thượng lưu để thuyền đi theo đúng phương vuông góc với bờ. Vận tốc của thuyền so với dòng nước có độ lớn 10 km/h, vận tốc của dòng nước so với bờ có độ lớn 6 km/h.
 Hỏi thuyền sang đến bờ đối diện sau bao nhiêu phút?
 ~fig scale=0.42
 \fill[cyan!15] (-5,0) rectangle (7,8);\draw[very thick] (-5,0)--(7,0) (-5,8)--(7,8);
@@ -30,8 +30,8 @@ Thời gian sang sông là $\dfrac{0,4}{8}=0,05$ giờ, tức là 3 phút.
 ~chk
 r=0.4/sqrt(100-36)*60
 
-@ Chiếc đèn treo trước hiên nhà | 1
-Một chiếc đèn có trọng lượng 40 N được treo tại điểm $C$ nhờ hai sợi dây $CA$ và $CB$. Dây $CA$ nằm ngang, dây $CB$ tạo với phương ngang góc $30^\circ$ như hình vẽ. Hệ ở trạng thái cân bằng.
+@ Chiếc đèn lồng trước hiên nhà | 1
+Trước hiên nhà cổ treo một chiếc đèn lồng có trọng lượng 40 N. Đèn được treo tại điểm $C$ nhờ hai sợi dây $CA$ và $CB$: dây $CA$ nằm ngang buộc vào cột hiên, dây $CB$ buộc lên xà nhà và tạo với phương ngang góc $30^\circ$ như hình vẽ. Khi lặng gió, chiếc đèn đứng yên. Chủ nhà cần biết lực căng để chọn loại dây đủ bền.
 Tính độ lớn lực căng của dây $CA$ theo đơn vị niutơn (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.9
 \draw[line width=2pt] (-3.2,-0.8)--(-3.2,0.8);\draw[line width=2pt] (3.46,2.6)--(3.46,1);
@@ -48,8 +48,8 @@ Vậy lực căng của dây $CA$ có độ lớn khoảng 69,3 N.
 ~chk
 r=40/tan(radians(30))
 
-@ Phân tích vectơ trên giấy kẻ ô | 1
-Trên giấy kẻ ô vuông cho ba vectơ $\vec a$, $\vec b$, $\vec c$ như hình vẽ (mỗi ô vuông có cạnh bằng 1). Biết $\vec c=x\vec a+y\vec b$ với $x$, $y$ là các số thực.
+@ Hai nút lệnh của robot | 1
+Robot đồ chơi của Khôi chạy trên một tấm thảm kẻ ô vuông (mỗi ô vuông có cạnh bằng 1) và chỉ có hai nút lệnh. Mỗi lần bấm nút thứ nhất, robot dời đi theo vectơ $\vec a$; mỗi lần bấm nút thứ hai, robot dời đi theo vectơ $\vec b$. Khôi muốn robot đi từ vị trí xuất phát đến đúng chỗ để pin, tức là dời đi tổng cộng theo vectơ $\vec c$ như hình vẽ. Khôi cần bấm nút thứ nhất $x$ lần và nút thứ hai $y$ lần, nghĩa là $\vec c=x\vec a+y\vec b$.
 Tính $x+y$.
 ~fig scale=0.62
 \draw[step=1,gray!50,very thin] (0,0) grid (11,6);
@@ -63,8 +63,8 @@ Vậy $x+y=5$.
 ~chk
 s=np.linalg.solve(np.array([[1,3],[2,-1.]]),np.array([9,4.])); r=round(float(s.sum()),9)
 
-@ Trọng tâm của ba vật nặng | 2
-Ba vật nhỏ có khối lượng 1 kg, 2 kg, 3 kg được gắn lần lượt tại ba đỉnh $A$, $B$, $C$ của một tấm bìa rất nhẹ hình tam giác vuông cân tại $A$ với $AB=AC=6$ dm. Trọng tâm $G$ của hệ ba vật là điểm thỏa mãn $1\cdot\overrightarrow{GA}+2\overrightarrow{GB}+3\overrightarrow{GC}=\overrightarrow0$.
+@ Giữ thăng bằng tấm bìa | 2
+Trong giờ thực hành, ba vật nhỏ có khối lượng 1 kg, 2 kg, 3 kg được gắn lần lượt tại ba đỉnh $A$, $B$, $C$ của một tấm bìa rất nhẹ hình tam giác vuông cân tại $A$ với $AB=AC=6$ dm. Nhóm thực hành muốn đỡ tấm bìa nằm cân bằng trên một đầu bút chì; điểm đỡ phải là trọng tâm $G$ của hệ ba vật, tức là điểm thỏa mãn $1\cdot\overrightarrow{GA}+2\overrightarrow{GB}+3\overrightarrow{GC}=\overrightarrow0$.
 Tính khoảng cách từ $G$ đến đỉnh $A$ theo đơn vị đềximét (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.6
 \filldraw[fill=nen!60,thick] (0,0)--(6,0)--(0,6)--cycle;\fill[xanh] (0,0) circle (0.16) (6,0) circle (0.24) (0,6) circle (0.32);
@@ -79,9 +79,9 @@ Vậy $AG=\sqrt{13}\approx3,61$ dm.
 ~chk
 G=(2*np.array([6,0])+3*np.array([0,6]))/6; r=nrm(G)
 
-@ Ba con đường trong khu đất tam giác | 2
-Trong khu đất hình tam giác $ABC$, trên cạnh $AB$ lấy điểm $M$ sao cho $AM=\dfrac13AB$, trên cạnh $AC$ lấy điểm $N$ sao cho $AN=\dfrac23AC$. Hai con đường thẳng $BN$ và $CM$ gặp nhau tại $I$. Người ta làm thêm con đường thẳng từ $A$ qua $I$, gặp cạnh $BC$ tại $K$.
-Tính tỉ số $\dfrac{BK}{BC}$.
+@ Ba lối mòn trong khu sinh thái | 2
+Một khu sinh thái có dạng tam giác $ABC$. Trên cạnh $AB$ có trạm dừng chân $M$ với $AM=\dfrac13AB$, trên cạnh $AC$ có chòi ngắm cảnh $N$ với $AN=\dfrac23AC$. Hai lối mòn thẳng $BN$ và $CM$ gặp nhau tại giếng nước $I$. Ban quản lí mở thêm một lối mòn thẳng từ cổng $A$ qua giếng $I$, gặp cạnh $BC$ tại $K$ và định đặt ở đó một cổng phụ.
+Để biết cổng phụ nằm ở đâu trên cạnh $BC$, em hãy tính tỉ số $\dfrac{BK}{BC}$.
 ~fig scale=0.75
 \coordinate (B) at (0,0);\coordinate (C) at (7,0);\coordinate (A) at (2,5);\coordinate (M) at (1.3333,3.3333);\coordinate (N) at (5.3333,1.6667);
 \coordinate (K) at (5.6,0);\coordinate (I) at (4.5714,1.4286);
@@ -99,9 +99,9 @@ Vậy $\dfrac{BK}{BC}=0,8$.
 ~chk
 s=np.linalg.solve(np.array([[1,1.5],[3,1]]),np.array([1.,1.])); r=round(float(s[1]/s.sum()),9)
 
-@ Hai thanh giằng vuông góc | 2
-Một khung thép hình chữ nhật $ABCD$ có chiều dài $AB=10$ m. Người thợ hàn hai thanh giằng: thanh thứ nhất nối $A$ với $C$, thanh thứ hai nối $B$ với trung điểm $M$ của cạnh $CD$. Để khung chắc nhất, hai thanh giằng này phải vuông góc với nhau.
-Tính chiều rộng $AD$ của khung theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+@ Khung cổng có hai thanh giằng | 2
+Bác thợ hàn làm một khung cổng hình chữ nhật $ABCD$ có chiều dài $AB=10$ m. Để khung không bị xô lệch, bác hàn hai thanh giằng: thanh thứ nhất nối $A$ với $C$, thanh thứ hai nối $B$ với trung điểm $M$ của cạnh $CD$. Bản thiết kế yêu cầu hai thanh giằng phải vuông góc với nhau, nhưng lại quên ghi chiều rộng của khung.
+Tính giúp bác chiều rộng $AD$ của khung theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.5
 \draw[line width=1.6pt] (0,0) rectangle (10,7.071);\draw[thick,cam] (0,0)--(10,7.071) (10,0)--(5,7.071);
 \coordinate (A) at (0,0);\coordinate (B) at (10,0);\coordinate (H) at (6.667,4.714);\gv{A}{H}{B}
@@ -116,8 +116,8 @@ Suy ra $AD^2=\dfrac12AB^2=50$, $AD=5\sqrt2\approx7,07$ m.
 ~chk
 r=root(lambda b:-50+b*b,0,20)
 
-@ Đường đi của robot hút bụi | 2
-Ba trạm phát tín hiệu đặt tại ba đỉnh của một tam giác $ABC$ trên sàn nhà phẳng. Một robot $M$ được lập trình di chuyển trên sàn sao cho luôn có $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=6$ (mét) và đi hết mọi vị trí thỏa mãn điều kiện đó đúng một lần.
+@ Đường đi của robot lau nhà | 2
+Một robot lau nhà định vị nhờ ba trạm phát tín hiệu đặt tại ba đỉnh của tam giác $ABC$ trên sàn nhà phẳng. Ở chế độ "lau viền", robot $M$ di chuyển sao cho luôn có $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=6$ (mét) và đi hết mọi vị trí thỏa mãn điều kiện đó đúng một lần. Nhìn vệt ướt trên sàn, cả nhà ngạc nhiên vì nó tạo thành một hình rất quen thuộc.
 Tính độ dài quãng đường robot đi được theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~sfig scale=0.8
 \coordinate (A) at (1,3.6);\coordinate (B) at (-2.6,-1.5);\coordinate (C) at (3.1,-1.2);\coordinate (G) at (0.5,0.3);
@@ -132,10 +132,10 @@ Gọi $G$ là trọng tâm tam giác $ABC$. Với mọi điểm $M$ ta có $\ove
 ~chk
 r=4*pi
 
-@ Vị trí đặt trạm trên trục đường | 2
-Trong mặt phẳng tọa độ $Oxy$ cho hai điểm $A(1;2)$ và $B(4;5)$. Điểm $M$ thay đổi trên trục hoành.
-Tìm giá trị nhỏ nhất của $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$.
-~ans 12
+@ Xe trượt giữa hai sợi dây đàn hồi | 2
+Trong một mô hình vật lí, chiếc xe nhỏ $M$ trượt dọc theo một thanh ray, là trục hoành của mặt phẳng tọa độ $Oxy$. Hai sợi dây đàn hồi gắn từ xe đến hai chốt cố định $A(1;2)$ và $B(4;5)$, lần lượt kéo xe bằng các lực $\overrightarrow{MA}$ và $2\overrightarrow{MB}$ (mỗi đơn vị độ dài ứng với 1 N). Khi đẩy xe qua lại, hợp lực tác dụng lên xe lúc mạnh lúc yếu.
+Tìm giá trị nhỏ nhất của độ lớn hợp lực $\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ theo đơn vị niutơn.
+~ans 12 | N
 ~sol
 Gọi $I$ là điểm thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}=\overrightarrow0$. Tọa độ của $I$ là
 $$ I\left(\dfrac{1+2\cdot4}{3};\dfrac{2+2\cdot5}{3}\right)=(3;4)
@@ -146,7 +146,7 @@ Vậy giá trị nhỏ nhất là $3\cdot4=12$.
 r=gmin(lambda m:hypot(1-m+2*(4-m),2+10),-20,20)
 
 @ Máy bay bay trong gió | 2
-Một máy bay bay với vận tốc so với không khí hướng về phía Bắc và có độ lớn 300 km/h. Gió thổi theo hướng từ Tây Nam sang Đông Bắc với tốc độ 50 km/h so với mặt đất (hướng Đông Bắc tạo với hướng Bắc góc $45^\circ$).
+Trên chuyến bay ra Bắc, cơ trưởng thông báo máy bay đang bay với vận tốc so với không khí hướng về phía Bắc và có độ lớn 300 km/h. Bên ngoài, gió thổi theo hướng từ Tây Nam sang Đông Bắc với tốc độ 50 km/h so với mặt đất (hướng Đông Bắc tạo với hướng Bắc góc $45^\circ$). Nhờ vậy, tốc độ của máy bay so với mặt đất khác với con số cơ trưởng vừa đọc.
 Hỏi vận tốc của máy bay so với mặt đất có độ lớn bao nhiêu kilômét trên giờ (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.016
 \draw[->] (0,0)--(0,340) node[left]{Bắc};\draw[->] (0,0)--(110,0) node[below]{Đông};
@@ -159,8 +159,8 @@ Suy ra $|\overrightarrow v|\approx337$ km/h.
 ~chk
 r=sqrt(92500+15000*sqrt(2))
 
-@ Năm lực đặt tại một đỉnh lục giác | 2
-Cho lục giác đều $ABCDEF$ có cạnh bằng 2. Tại đỉnh $A$ đặt năm lực $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$, $\overrightarrow{AE}$, $\overrightarrow{AF}$ (độ dài 1 trên hình biểu diễn 1 N).
+@ Năm bạn cùng kéo một chiếc cọc | 2
+Trên sân trường có vẽ một hình lục giác đều $ABCDEF$ cạnh bằng 2. Ở đỉnh $A$ có một chiếc cọc, năm bạn đứng ở năm đỉnh còn lại, mỗi bạn cầm một sợi dây buộc vào cọc và kéo về phía mình. Bạn nào đứng càng xa thì kéo càng mạnh, nên năm lực kéo được biểu diễn bởi $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$, $\overrightarrow{AE}$, $\overrightarrow{AF}$ (độ dài 1 trên hình biểu diễn 1 N).
 Hỏi hợp lực của năm lực đó có độ lớn bao nhiêu niutơn?
 ~fig scale=1.05
 \foreach \i/\n/\p in {0/D/right,1/C/above,2/B/above,3/A/left,4/F/below,5/E/below}{\coordinate (\n) at ({60*\i}:2);\node[\p] at ({60*\i}:2) {$\n$};}
@@ -175,8 +175,8 @@ Hợp lực bằng $2\overrightarrow{AO}+2\overrightarrow{AO}+2\overrightarrow{A
 ~chk
 P=[2*np.array([cos(k*pi/3),sin(k*pi/3)]) for k in range(6)]; r=nrm(sum(P[k]-P[3] for k in range(6)))
 
-@ Góc giữa hai đường trung tuyến | 2
-Cho tam giác $ABC$ vuông cân tại $A$. Gọi $BM$ và $CN$ là hai đường trung tuyến của tam giác.
+@ Góc giữa hai thanh chống | 2
+Một giá treo tranh ở góc tường có dạng tam giác $ABC$ vuông cân tại $A$. Người thợ gắn thêm hai thanh chống: thanh $BM$ nối $B$ với trung điểm $M$ của $AC$ và thanh $CN$ nối $C$ với trung điểm $N$ của $AB$. Tại chỗ hai thanh bắt chéo nhau phải dùng một khớp nối đúng góc, và trên hộp đựng khớp nối có ghi số đo góc nhọn giữa hai thanh.
 Hỏi góc giữa hai đường thẳng $BM$ và $CN$ bằng bao nhiêu độ (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.65
 \draw[thick] (0,0)--(6,0)--(0,6)--cycle;\draw[cam,thick] (6,0)--(0,3) (0,6)--(3,0);\draw (0.4,0)--(0.4,0.4)--(0,0.4);
@@ -192,9 +192,9 @@ Vậy góc cần tìm xấp xỉ $36,9^\circ$.
 ~chk
 u=np.array([-1,.5]);v=np.array([.5,-1]); r=degrees(acos(abs(dot(u,v))/nrm(u)/nrm(v)))
 
-@ Điểm chạy trên đường tròn ngoại tiếp | 3
-Cho tam giác đều $ABC$ có cạnh bằng 3 và điểm $M$ thay đổi trên đường tròn ngoại tiếp tam giác.
-Tìm giá trị lớn nhất của biểu thức $T=MA^2+MB^2-2MC^2$.
+@ Điểm số trên đường chạy tròn | 3
+Ba cột cờ đặt tại ba đỉnh của tam giác đều $ABC$ có cạnh bằng 3. Một đường chạy hình tròn đi qua chân cả ba cột. Trong trò chơi vận động, người chơi dừng lại ở điểm $M$ tùy ý trên đường chạy và được số điểm $T=MA^2+MB^2-2MC^2$, nghĩa là càng xa hai cột $A$, $B$ và càng gần cột $C$ thì càng nhiều điểm.
+Tìm số điểm lớn nhất mà người chơi có thể đạt được.
 ~sfig scale=0.95
 \coordinate (O) at (0,0);\coordinate (A) at (210:1.732);\coordinate (B) at (330:1.732);\coordinate (C) at (90:1.732);
 \draw[thick] (A)--(B)--(C)--cycle;\draw[xanh] (O) circle (1.732);\diem{(O)}{left}{$O$}\draw[->,cam,very thick] (O)--(C);
@@ -211,8 +211,8 @@ Dấu bằng xảy ra khi $\overrightarrow{OM}=\overrightarrow{OC}$, tức là $
 R=sqrt(3); P=[R*np.array([cos(t),sin(t)]) for t in (pi*7/6,pi*11/6,pi/2)]
 r=gmax(lambda t:sum(w*nrm(R*np.array([cos(t),sin(t)])-p)**2 for w,p in zip((1,1,-2),P)),0,7,4001)
 
-@ Tổng ba tích vô hướng | 3
-Cho tam giác đều $ABC$ có cạnh bằng 6. Với mỗi điểm $M$ trong mặt phẳng, xét biểu thức $T=\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MB}\cdot\overrightarrow{MC}+\overrightarrow{MC}\cdot\overrightarrow{MA}$.
+@ Đặt chiếc đèn chùm giữa ba móc treo | 3
+Trên trần hội trường có ba móc treo đặt tại ba đỉnh của tam giác đều $ABC$ có cạnh bằng 6. Người thiết kế ánh sáng muốn chọn vị trí $M$ trên trần để gắn đèn chùm. Anh dùng một phần mềm tính chỉ số lệch tâm $T=\overrightarrow{MA}\cdot\overrightarrow{MB}+\overrightarrow{MB}\cdot\overrightarrow{MC}+\overrightarrow{MC}\cdot\overrightarrow{MA}$; chỉ số này càng nhỏ thì vị trí $M$ càng cân đối so với ba móc.
 Tìm giá trị nhỏ nhất của $T$.
 ~ans -18
 ~sol
@@ -226,7 +226,7 @@ P=[2*sqrt(3)*np.array([cos(t),sin(t)]) for t in (0.3,0.3+2*pi/3,0.3+4*pi/3)]
 r=round(nm(lambda v:sum(dot(P[i]-np.array(v),P[(i+1)%3]-np.array(v)) for i in range(3)),[[1,1],[-3,2]]),6)
 
 @ Con đường đi qua giếng nước | 3
-Một mảnh đất hình tam giác $ABC$ có diện tích 90 m². Giếng nước đặt đúng tại trọng tâm $G$ của tam giác. Chủ đất làm một con đường thẳng đi qua $G$, cắt cạnh $AB$ tại $M$ và cắt cạnh $AC$ tại $N$ ($M$, $N$ khác $A$), để tách riêng phần đất $AMN$ làm vườn.
+Gia đình bác Sáu có mảnh đất hình tam giác $ABC$ rộng 90 m², giếng nước đặt đúng tại trọng tâm $G$ của tam giác. Bác định làm một con đường thẳng đi qua giếng, cắt cạnh $AB$ tại $M$ và cắt cạnh $AC$ tại $N$ ($M$, $N$ khác $A$), để tách riêng phần đất $AMN$ làm chuồng nuôi gà. Bác muốn phần đất dành cho chuồng gà nhỏ nhất để phần còn lại trồng cây ăn quả.
 Hỏi phần đất $AMN$ có diện tích nhỏ nhất là bao nhiêu mét vuông?
 ~fig scale=0.65
 \coordinate (B) at (0,0);\coordinate (C) at (8,0);\coordinate (A) at (2.5,5);\coordinate (G) at (3.5,1.667);

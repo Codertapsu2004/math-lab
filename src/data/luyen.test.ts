@@ -8,7 +8,7 @@ import SIZE from '../exams/tikz-size.json';
 
 const dec = (t: string) => t.replace(/(\d),(?=\d)/g, '$1{,}');
 const bo = new Map<string, Bo>();
-/** Mười một dạng lấy từ đề HSG các nước và môn Tin, mới có bài mẫu, chưa soạn bộ luyện. Soạn xong dạng nào thì bỏ khỏi đây. */
+/** Mười một dạng lấy từ đề HSG các nước, mới có bài mẫu, chưa soạn bộ luyện. Soạn xong dạng nào thì bỏ khỏi đây. */
 const CHUA: string[] = [];
 const CO = ADV.filter(a => coBo(a.slug));
 for (const a of CO) bo.set(a.slug, await loadBo(a.slug));

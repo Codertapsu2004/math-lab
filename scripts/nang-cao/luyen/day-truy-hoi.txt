@@ -1,8 +1,8 @@
 intro: Nhiều bài toán đếm và bài toán tăng trưởng được mô tả bằng cách nói số hạng sau theo số hạng trước. Lập được hệ thức truy hồi là đã đi được nửa đường; phần còn lại là biến nó thành cấp số quen thuộc.
 
 @ Đàn cá trong hồ | 1
-Một trại nuôi cá thống kê số cá (đơn vị: nghìn con) ở đầu mỗi năm. Đầu năm thứ nhất trại có 3 nghìn con. Sau mỗi năm số cá tăng gấp đôi, nhưng trại xuất bán 1 nghìn con vào cuối năm, nên số cá đầu năm thứ $n+1$ là $u_{n+1}=2u_n-1$.
-Hỏi đầu năm thứ 10 trại có bao nhiêu nghìn con cá?
+Gia đình chú Sáu nuôi cá và ghi vào sổ số cá (đơn vị: nghìn con) ở đầu mỗi năm. Đầu năm thứ nhất trong hồ có 3 nghìn con. Sau mỗi năm số cá tăng gấp đôi, nhưng chú xuất bán 1 nghìn con vào cuối năm, nên số cá đầu năm thứ $n+1$ là $u_{n+1}=2u_n-1$. Chú muốn dự tính trước để nâng cấp hồ.
+Hỏi đầu năm thứ 10 trong hồ có bao nhiêu nghìn con cá?
 ~ans 1025 | nghìn con
 ~sol
 ? Muốn đưa $u_{n+1}=2u_n-1$ về cấp số nhân, ta tìm số $c$ sao cho $u_{n+1}-c=2(u_n-c)$. So sánh hệ số được $c=1$.
@@ -14,7 +14,7 @@ for _ in range(9): u=2*u-1
 r=u
 
 @ Tháp Hà Nội | 1
-Trò chơi Tháp Hà Nội có ba cọc. Ban đầu 10 chiếc đĩa có kích thước khác nhau được xếp ở cọc thứ nhất theo thứ tự nhỏ dần từ dưới lên. Mỗi bước chỉ được chuyển một đĩa trên cùng của một cọc sang cọc khác và không bao giờ được đặt đĩa lớn lên trên đĩa nhỏ.
+Tháp Hà Nội là một trò chơi trí tuệ nổi tiếng thế giới mang tên thủ đô của chúng ta. Trò chơi có ba cọc. Ban đầu 10 chiếc đĩa có kích thước khác nhau được xếp ở cọc thứ nhất theo thứ tự nhỏ dần từ dưới lên. Mỗi bước chỉ được chuyển một đĩa trên cùng của một cọc sang cọc khác và không bao giờ được đặt đĩa lớn lên trên đĩa nhỏ.
 Hỏi cần ít nhất bao nhiêu bước để chuyển toàn bộ 10 đĩa sang cọc thứ ba?
 ~fig scale=0.62
 \draw[thick] (-0.4,0)--(13.4,0);\foreach \x in {2,6.5,11}{\draw[line width=2pt,la] (\x,0)--(\x,3.3);}
@@ -31,8 +31,8 @@ u=0
 for _ in range(10): u=2*u+1
 r=u
 
-@ Bước lên cầu thang | 1
-Một cầu thang có 10 bậc. Mỗi bước, bé An có thể bước lên 1 bậc hoặc 2 bậc.
+@ Bé An lên cầu thang | 1
+Cầu thang nhà bà có 10 bậc. Bé An rất thích đổi kiểu đi: có lúc bước lên 1 bậc, có lúc nhảy một mạch 2 bậc. Mỗi ngày bé muốn đi một cách khác với những ngày trước và hỏi bà xem bao lâu thì hết cách mới.
 Hỏi bé An có bao nhiêu cách đi từ chân cầu thang lên đến bậc thứ 10?
 ~fig scale=0.5
 \foreach \i in {0,...,9}{\draw[thick] (\i,{0.55*\i})--(\i,{0.55*\i+0.55})--(\i+1,{0.55*\i+0.55});}\draw[thick] (-1.5,0)--(0,0) (10,5.5)--(10,0)--(0,0);
@@ -49,10 +49,10 @@ Tính lần lượt: $1;2;3;5;8;13;21;34;55;89$. Vậy $u_{10}=89$ cách.
 def f(n): return 1 if n==0 else 0 if n<0 else f(n-1)+f(n-2)
 r=f(10)
 
-@ Dãy có hiệu là các số chính phương | 1
-Cho dãy số $(u_n)$ xác định bởi $u_1=1$ và $u_{n+1}=u_n+n^2$ với mọi $n\ge1$.
-Tính số hạng $u_{11}$ của dãy số.
-~ans 386
+@ Mỗi ngày một bức tranh ghép | 1
+Hai anh em trang trí phòng bằng những bức tranh ghép từ các viên gạch nhựa nhỏ. Trước ngày thứ nhất, hai anh em đã dùng 1 viên để dán thử lên tường. Trong ngày thứ $n$, hai anh em ghép một bức tranh hình vuông gồm $n$ hàng, mỗi hàng $n$ viên, tức là dùng thêm $n^2$ viên. Gọi $u_n$ là tổng số viên đã dùng tính đến đầu ngày thứ $n$, ta có $u_1=1$ và $u_{n+1}=u_n+n^2$ với mọi $n\ge1$.
+Hỏi đến đầu ngày thứ 11, hai anh em đã dùng bao nhiêu viên, tức là $u_{11}$ bằng bao nhiêu?
+~ans 386 | viên
 ~sol
 Viết hệ thức cho $n=1;2;\dots;10$ rồi cộng vế với vế, các số hạng ở giữa triệt tiêu:
 $$ u_{11}=u_1+1^2+2^2+\dots+10^2
@@ -63,9 +63,9 @@ u=1
 for n in range(1,11): u+=n*n
 r=u
 
-@ Mười nhát cắt trên mặt bánh | 2
-Trên mặt một chiếc bánh hình tròn rất lớn, người ta cắt 10 nhát thẳng, mỗi nhát cắt hết từ mép này đến mép kia. Hai nhát bất kì đều cắt nhau tại một điểm bên trong mặt bánh và không có ba nhát nào đi qua cùng một điểm.
-Hỏi mặt bánh bị chia thành bao nhiêu phần?
+@ Mười nhát cắt trên chiếc pizza khổng lồ | 2
+Trong một lễ hội ẩm thực, đầu bếp đố khán giả: chỉ với 10 nhát cắt thẳng thì chia được chiếc pizza hình tròn khổng lồ thành nhiều nhất bao nhiêu phần? Anh trình diễn một cách cắt: mỗi nhát cắt hết từ mép này đến mép kia, hai nhát bất kì đều cắt nhau tại một điểm bên trong mặt bánh và không có ba nhát nào đi qua cùng một điểm.
+Hỏi với cách cắt đó, mặt bánh bị chia thành bao nhiêu phần?
 ~fig scale=0.7
 \draw[thick,fill=vang!70] (0,0) circle (3);\draw[thick] (10:3)--(165:3) (60:3)--(215:3) (115:3)--(290:3) (335:3)--(190:3);
 \node at (0,-3.5) {4 nhát cắt chia mặt bánh thành 11 phần};
@@ -81,9 +81,9 @@ u=1
 for n in range(1,11): u+=n
 r=u
 
-@ Lát đường bằng ba loại gạch | 2
-Một lối đi hẹp kích thước $1\times7$ được lát kín bằng các viên gạch: gạch vuông $1\times1$ có hai màu xanh và vàng, gạch chữ nhật $1\times2$ chỉ có màu đỏ. Các viên gạch cùng loại, cùng màu giống hệt nhau.
-Hỏi có bao nhiêu cách lát lối đi (tính theo thứ tự từ trái sang phải)?
+@ Lát lối đi trong vườn trường | 2
+Lớp em nhận lát một lối đi hẹp kích thước $1\times7$ (mét) trong vườn trường. Có ba loại gạch: gạch vuông $1\times1$ màu xanh, gạch vuông $1\times1$ màu vàng và gạch chữ nhật $1\times2$ màu đỏ. Các viên gạch cùng loại, cùng màu giống hệt nhau, số lượng mỗi loại đều dư dùng. Cả lớp bàn bạc vì ai cũng có một mẫu lát riêng.
+Hỏi có bao nhiêu cách lát kín lối đi (tính theo thứ tự từ trái sang phải)?
 ~fig scale=0.8
 \filldraw[fill=vang,thick] (0,0) rectangle (1,1);\filldraw[fill=do!40,thick] (1,0) rectangle (3,1);\filldraw[fill=xanh!35,thick] (3,0) rectangle (4,1);\filldraw[fill=xanh!35,thick] (4,0) rectangle (5,1);\filldraw[fill=do!40,thick] (5,0) rectangle (7,1);
 \node[below] at (3.5,-0.1) {một cách lát lối đi $1\times7$};
@@ -99,10 +99,10 @@ Vậy có 408 cách lát.
 def f(n): return 1 if n==0 else 0 if n<0 else 2*f(n-1)+f(n-2)
 r=f(7)
 
-@ Hệ thức truy hồi bậc hai | 2
-Cho dãy số $(u_n)$ xác định bởi $u_1=1$, $u_2=5$ và $u_{n+2}=5u_{n+1}-6u_n$ với mọi $n\ge1$.
-Tính số hạng $u_7$ của dãy số.
-~ans 2059
+@ Dự báo lượng tảo trong ao | 2
+Nhóm nghiên cứu khoa học của trường theo dõi lượng tảo trong ao cá. Gọi $u_n$ là lượng tảo (đơn vị: kg) ở tuần thứ $n$; hai tuần đầu đo được $u_1=1$, $u_2=5$. Tảo sinh sôi nhanh nhưng lại bị cá ăn bớt, và nhóm nhận thấy số liệu tuân theo quy luật $u_{n+2}=5u_{n+1}-6u_n$ với mọi $n\ge1$. Các bạn muốn báo cho chủ ao biết trước khi tảo phủ kín mặt nước.
+Theo quy luật đó, lượng tảo ở tuần thứ 7 là bao nhiêu kilôgam, tức là $u_7$ bằng bao nhiêu?
+~ans 2059 | kg
 ~sol
 ? Tách hệ số 5 thành $2+3$ vì $2\cdot3=6$. Khi đó hệ thức bậc hai tách thành hai cấp số nhân.
 Ta có $u_{n+2}-2u_{n+1}=3(u_{n+1}-2u_n)$, nên dãy $a_n=u_{n+1}-2u_n$ là cấp số nhân công bội 3, $a_1=5-2=3$. Suy ra $u_{n+1}-2u_n=3^n$.
@@ -114,10 +114,10 @@ a,b=1,5
 for _ in range(5): a,b=b,5*b-6*a
 r=b
 
-@ Hệ số thay đổi theo n | 2
-Cho dãy số $(u_n)$ xác định bởi $u_1=3$ và $n\,u_{n+1}=2(n+1)u_n$ với mọi $n\ge1$.
-Tính số hạng $u_8$ của dãy số.
-~ans 3072
+@ Điểm thưởng tăng theo vòng chơi | 2
+Trong một trò chơi, điểm thưởng ở vòng thứ $n$ là $u_n$. Vòng đầu tiên được $u_1=3$ điểm. Nhà thiết kế quy định: nếu chia điểm thưởng của mỗi vòng cho số thứ tự của vòng đó thì kết quả ở vòng sau luôn gấp đôi vòng trước, tức là $n\,u_{n+1}=2(n+1)u_n$ với mọi $n\ge1$.
+Hỏi điểm thưởng ở vòng thứ 8 là bao nhiêu, tức là $u_8$ bằng bao nhiêu?
+~ans 3072 | điểm
 ~sol
 ? Hệ số phụ thuộc $n$ nên chưa phải cấp số nhân. Nhận thấy $n+1$ đi với $u_n$ và $n$ đi với $u_{n+1}$, hãy chia hai vế cho $n(n+1)$.
 $$ \dfrac{u_{n+1}}{n+1}=2\cdot\dfrac{u_n}{n}
@@ -128,9 +128,9 @@ u=F(3)
 for n in range(1,8): u=u*2*(n+1)/n
 r=u
 
-@ Số hạng nhỏ dần về 0 | 2
-Cho dãy số $(u_n)$ xác định bởi $u_1=1$ và $u_{n+1}=\dfrac{2u_n}{u_n+2}$ với mọi $n\ge1$.
-Tìm số nguyên dương $n$ nhỏ nhất để $u_n<0,01$.
+@ Lọc nước qua nhiều lần | 2
+Một hệ thống lọc nước chạy tuần hoàn, mỗi lần nước đi qua thì lượng cặn lại giảm đi, nhưng nước càng sạch thì lọc càng chậm. Gọi $u_n$ (gam/lít) là lượng cặn đo được ở lần đo thứ $n$. Số liệu tuân theo quy luật $u_1=1$ và $u_{n+1}=\dfrac{2u_n}{u_n+2}$ với mọi $n\ge1$. Nước đạt chuẩn khi lượng cặn dưới 0,01 gam/lít.
+Tìm số nguyên dương $n$ nhỏ nhất để $u_n<0,01$, tức là lần đo đầu tiên cho thấy nước đạt chuẩn.
 ~ans 200
 ~sol
 Dễ thấy $u_n>0$ với mọi $n$. Lấy nghịch đảo hai vế của hệ thức:
@@ -143,9 +143,9 @@ u=F(1);n=1
 while not u<F(1,100): u=2*u/(u+2);n+=1
 r=n
 
-@ Mã không có hai chữ A liền nhau | 2
-Một loại mã gồm 6 kí tự, mỗi kí tự là một trong ba chữ cái $A$, $B$, $C$, với yêu cầu không có hai chữ $A$ nào đứng liền nhau.
-Hỏi có bao nhiêu mã như vậy?
+@ Đặt mã cho tủ gửi đồ | 2
+Siêu thị cấp cho mỗi tủ gửi đồ một mã gồm 6 kí tự, mỗi kí tự là một trong ba chữ cái $A$, $B$, $C$. Bàn phím của tủ đã cũ, bấm hai lần liền phím $A$ thì hay bị nhận thành một lần, nên siêu thị yêu cầu không có hai chữ $A$ nào đứng liền nhau trong mã.
+Hỏi có thể đặt được bao nhiêu mã khác nhau?
 ~ans 448 | mã
 ~sol
 Gọi $u_n$ là số mã độ dài $n$ thỏa mãn yêu cầu. Ta có $u_1=3$ và $u_2=3^2-1=8$ (loại $AA$).
@@ -157,9 +157,9 @@ Tính lần lượt: $u_3=22$, $u_4=60$, $u_5=164$, $u_6=448$. Vậy có 448 mã
 ~chk
 r=sum(1 for t in product('ABC',repeat=6) if 'AA' not in ''.join(t))
 
-@ Dãy số lặp lại | 2
-Cho dãy số $(u_n)$ xác định bởi $u_1=2$ và $u_{n+1}=1-\dfrac{1}{u_n}$ với mọi $n\ge1$.
-Tính số hạng $u_{2028}$ của dãy số.
+@ Chiếc nút bấm kì lạ | 2
+Trên một chiếc máy trưng bày ở bảo tàng khoa học có màn hình và một nút bấm. Ban đầu màn hình hiện số $u_1=2$. Mỗi lần bấm nút, máy lấy nghịch đảo của số đang hiện rồi lấy 1 trừ đi, tức là $u_{n+1}=1-\dfrac{1}{u_n}$ với mọi $n\ge1$. Khách tham quan thay nhau bấm liên tục, và một bạn nhỏ tinh ý phát hiện các số trên màn hình cứ quay vòng.
+Hỏi số thứ 2028 hiện trên màn hình, tức là $u_{2028}$, bằng bao nhiêu?
 ~ans -1
 ~sol
 Tính vài số hạng đầu: $u_1=2$, $u_2=1-\dfrac12=\dfrac12$, $u_3=1-2=-1$, $u_4=1+1=2$.
@@ -171,8 +171,8 @@ u=F(2)
 for _ in range(2027): u=1-1/u
 r=u
 
-@ Khu rừng được trồng bổ sung | 2
-Một khu rừng có 2000 cây. Mỗi năm, người ta khai thác 20% số cây hiện có rồi trồng thêm 500 cây mới.
+@ Giữ cho rừng không cạn | 2
+Một khu rừng trồng có 2000 cây. Mỗi năm, hợp tác xã khai thác 20% số cây hiện có rồi trồng thêm 500 cây mới. Có người lo rằng cứ khai thác mãi thì rừng sẽ cạn kiệt, nhưng cán bộ lâm nghiệp dùng một dãy số để chứng minh điều ngược lại.
 Hỏi sau 10 năm khu rừng có khoảng bao nhiêu cây (làm tròn kết quả đến hàng đơn vị)?
 ~ans 2446 | cây
 ~sol
@@ -187,9 +187,9 @@ u=2000
 for _ in range(10): u=.8*u+500
 r=u
 
-@ Bình phương liên tiếp | 3
-Cho dãy số $(u_n)$ xác định bởi $u_1=2,5$ và $u_{n+1}=u_n^2-2$ với mọi $n\ge1$.
-Tính $u_4$ (làm tròn kết quả đến hàng đơn vị).
+@ Bộ khuếch đại nhiều tầng | 3
+Một bộ khuếch đại gồm nhiều tầng nối tiếp nhau. Tín hiệu vào tầng thứ nhất là $u_1=2,5$ (đơn vị quy ước). Mỗi tầng lấy bình phương tín hiệu vào rồi trừ đi 2 và chuyển sang tầng sau, tức là $u_{n+1}=u_n^2-2$ với mọi $n\ge1$. Chỉ qua vài tầng, tín hiệu đã tăng lên rất nhanh.
+Hỏi tín hiệu vào tầng thứ tư, tức là $u_4$, bằng bao nhiêu (làm tròn kết quả đến hàng đơn vị)?
 ~ans 256
 ~sol
 ? Công thức $\left(a+\dfrac1a\right)^2-2=a^2+\dfrac1{a^2}$ cho thấy dạng $a+\dfrac1a$ được giữ nguyên sau mỗi bước. Vậy hãy viết $2,5$ dưới dạng đó.
@@ -201,9 +201,9 @@ u=F(5,2)
 for _ in range(3): u=u*u-2
 r=float(u)
 
-@ Chữ số tận cùng của một phần nguyên | 3
-Gọi $N$ là số nguyên lớn nhất không vượt quá $\left(2+\sqrt3\right)^{2026}$.
-Tìm chữ số tận cùng của $N$.
+@ Chữ số cuối cùng mở két | 3
+Trong phòng thoát hiểm chủ đề toán học, chữ số cuối cùng của mã két được gợi ý như sau: "Hãy tính $\left(2+\sqrt3\right)^{2026}$, bỏ hết phần thập phân để được số nguyên $N$ rồi lấy chữ số tận cùng của $N$". Máy tính cầm tay chỉ hiện vài chữ số đầu của con số dài hơn một nghìn chữ số này nên không giúp gì được. Người chơi phải tìm ra một dãy số nguyên ẩn phía sau.
+Biết $N$ là số nguyên lớn nhất không vượt quá $\left(2+\sqrt3\right)^{2026}$, tìm chữ số tận cùng của $N$.
 ~ans 3
 ~sol
 ? Số $2+\sqrt3$ là số vô tỉ nên không tính trực tiếp được. Cộng thêm lũy thừa của số liên hợp $2-\sqrt3$ thì phần chứa căn triệt tiêu và ta được số nguyên.
@@ -217,9 +217,9 @@ a,b=2,4
 for _ in range(2025): a,b=b,4*b-a
 r=(b-1)%10
 
-@ Tô màu vòng tròn sáu ô | 3
-Một bánh xe được chia thành 6 ô cố định xếp thành vòng tròn như hình vẽ. Mỗi ô được tô bằng một trong ba màu sao cho hai ô kề nhau có màu khác nhau.
-Hỏi có bao nhiêu cách tô màu? (Hai cách tô được coi là khác nhau nếu có ít nhất một ô được tô màu khác nhau.)
+@ Sơn bánh xe sáu ô | 3
+Chuẩn bị cho trò chơi bánh xe may mắn ở hội chợ xuân, các bạn chia bánh xe thành 6 ô cố định xếp thành vòng tròn như hình vẽ. Mỗi ô được sơn bằng một trong ba màu sao cho hai ô kề nhau có màu khác nhau để nhìn từ xa vẫn rõ từng ô.
+Hỏi có bao nhiêu cách sơn bánh xe? (Hai cách sơn được coi là khác nhau nếu có ít nhất một ô được sơn màu khác nhau.)
 ~fig scale=0.9
 \foreach \i/\c in {0/vang,1/nen,2/vang,3/do!35,4/nen,5/do!35}{\filldraw[fill=\c,thick] (0,0)--({60*\i}:2) arc ({60*\i}:{60*\i+60}:2)--cycle;\node at ({60*\i+30}:1.3) {\the\numexpr\i+1\relax};}
 \filldraw[fill=white,thick] (0,0) circle (0.5);

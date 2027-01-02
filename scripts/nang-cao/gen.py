@@ -15,7 +15,7 @@ for g,ds in THU_TU.items():
     rows=[]
     for n,s in enumerate(ds,1):
         a=A[s]; assert a['g']==g,s
-        idx.append(clean(dict(slug=s,g=g,n=n,t=a['t'],short=a['short'],goal=a['goal'],brief=a['brief'],ex=len(a['ex']),out=bool(a['out']) or None,tin=bool(a['tin']) or None)))
+        idx.append(clean(dict(slug=s,g=g,n=n,t=a['t'],short=a['short'],goal=a['goal'],brief=a['brief'],ex=len(a['ex']),out=bool(a['out']) or None)))
         ex=[]
         for e in a['ex']:
             d=dict(t=e['t'],goal=e['goal'],src=e['src'],href=e['href'],q=e['q'],fig=e['fig'],solFig=e['solFig'],hints=e['hints'],
@@ -23,7 +23,7 @@ for g,ds in THU_TU.items():
             if e['ans']:
                 d.update(ans=e['ans'][0] if e['ans'][0]%1 else int(e['ans'][0]),tol=e['ans'][1],unit=e['ans'][2])
             ex.append(clean(d))
-        rows.append(clean(dict(slug=s,out=a['out'],seen=a['seen'],tin=a['tin'],lead=a['lead'],lessons=a['lessons'],formulas=[dict(k=k,tex=t) for k,t in a['f']],
+        rows.append(clean(dict(slug=s,out=a['out'],seen=a['seen'],lead=a['lead'],lessons=a['lessons'],formulas=[dict(k=k,tex=t) for k,t in a['f']],
             know=a['know'],sign=a['sign'],think=a['think'],steps=a['step'],traps=a['trap'],ex=ex)))
     head=f"/** Dạng nâng cao lớp {g}: {len(ds)} dạng. Tệp này do scripts/nang-cao/gen.py dựng từ các tệp .txt cùng thư mục, sửa nội dung ở đó. */\nimport type {{ AdvBody }} from './advanced';\nexport const ADV{g}: AdvBody[] = [\n"
     open(os.path.join(out,f'advanced{g}.ts'),'w').write(head+''.join(J(r)+',\n' for r in rows)+'];\n')

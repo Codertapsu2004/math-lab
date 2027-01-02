@@ -1,7 +1,7 @@
 intro: Căn thức xuất hiện tự nhiên khi ta tính độ dài, thời gian rơi hay quãng đường. Ở mỗi câu, em hãy ghi điều kiện trước, chọn cách khử căn phù hợp và luôn thử lại nghiệm.
 
-@ Cây tre bị gãy | 1
-Một cây tre mọc thẳng đứng, cao 18 m, bị gió bão làm gãy tại một điểm. Phần bị gãy vẫn dính vào thân, ngọn cây chạm đất tại điểm cách gốc 12 m.
+@ Cây tre sau cơn bão | 1
+Sáng hôm sau cơn bão, ông nội dẫn Bảo ra thăm bụi tre đầu ngõ. Một cây tre vốn mọc thẳng đứng, cao 18 m, đã bị gió bẻ gãy tại một điểm. Phần bị gãy vẫn dính vào thân, ngọn cây chạm đất tại điểm cách gốc 12 m. Ông đố Bảo không trèo lên mà vẫn biết được cây tre gãy ở độ cao nào.
 Hỏi chỗ gãy cách mặt đất bao nhiêu mét?
 ~fig scale=0.42
 \draw[thick] (-2,0)--(14,0);
@@ -20,7 +20,7 @@ Suy ra $36x=180$, tức là $x=5$ (thỏa mãn điều kiện). Vậy chỗ gãy
 r=root(lambda x:sqrt(x*x+144)-18+x,0,18)
 
 @ Hai con chim cùng đến bắt cá | 1
-Hai cây mọc thẳng đứng ở hai bên bờ sông, cao 20 m và 30 m, gốc hai cây cách nhau 50 m. Trên ngọn mỗi cây có một con chim. Một con cá nổi lên tại điểm $C$ nằm trên đoạn thẳng nối hai gốc cây; hai con chim cùng lúc lao thẳng xuống với tốc độ như nhau và đến $C$ cùng một lúc.
+Câu chuyện này phỏng theo một bài toán cổ của người Ả Rập. Hai cây mọc thẳng đứng ở hai bên bờ sông, cao 20 m và 30 m, gốc hai cây cách nhau 50 m. Trên ngọn mỗi cây có một con chim đang rình mồi. Bỗng một con cá nổi lên tại điểm $C$ nằm trên đoạn thẳng nối hai gốc cây; hai con chim cùng lúc lao thẳng xuống với tốc độ như nhau và đến $C$ cùng một lúc.
 Hỏi điểm $C$ cách gốc cây cao 20 m bao nhiêu mét?
 ~fig x=0.14cm,y=0.12cm
 \fill[cyan!15] (3,-1.5) rectangle (47,0);
@@ -38,8 +38,8 @@ Suy ra $100x=3000$, $x=30$. Vậy $C$ cách gốc cây cao 20 m là 30 m.
 ~chk
 r=root(lambda x:hypot(x,20)-hypot(50-x,30),0,50)
 
-@ Cạnh và diện tích mảnh vườn | 1
-Một mảnh vườn hình vuông có độ dài cạnh là $x-4$ (mét) và diện tích là $2x+7$ (mét vuông), trong đó $x$ là một số thực.
+@ Tấm bản đồ vườn bị thiếu số liệu | 1
+Trong tập giấy tờ cũ của gia đình, Ngân tìm thấy bản vẽ một mảnh vườn hình vuông. Người vẽ không ghi số đo cụ thể mà chỉ ghi theo một số thực $x$: độ dài cạnh là $x-4$ (mét) và diện tích là $2x+7$ (mét vuông). Ngân nghĩ rằng chỉ cần hai dòng ghi chú này là đủ để biết mảnh vườn rộng bao nhiêu.
 Hỏi diện tích mảnh vườn là bao nhiêu mét vuông?
 ~ans 25 | m²
 ~sol
@@ -50,8 +50,8 @@ Vì $x\ge4$ nên loại $x=1$ (khi đó cạnh bằng $-3$, vô lí). Vậy $x=9
 ~chk
 x=root(lambda x:sqrt(2*x+7)-x+4,4,50); r=2*x+7
 
-@ Nhận ra biểu thức lặp lại | 1
-Phương trình $x^2+3x+\sqrt{x^2+3x+5}=7$ có hai nghiệm thực $x_1$ và $x_2$.
+@ Trò chơi đoán số của cô giáo | 1
+Cô giáo mở đầu tiết học bằng một trò đoán số: "Cô nghĩ đến một số thực $x$. Lấy bình phương của số đó cộng với ba lần số đó, rồi cộng thêm căn bậc hai của chính kết quả ấy tăng thêm 5 đơn vị thì được 7." Cả lớp viết lại thành phương trình $x^2+3x+\sqrt{x^2+3x+5}=7$ và nhận ra có hai số thực $x_1$, $x_2$ cùng phù hợp với lời cô.
 Tính giá trị của biểu thức $T=x_1^2+x_2^2+x_1x_2$.
 ~ans 13
 ~sol
@@ -64,10 +64,10 @@ Vậy $T=1+16-4=13$.
 f=lambda x:x*x+3*x+sqrt(x*x+3*x+5)-7
 a,b=root(f,0,5),root(f,-10,-2); r=a*a+b*b+a*b
 
-@ Đếm nghiệm nguyên của bất phương trình | 1
-Xét bất phương trình $\sqrt{x^2-3x-10}<x-2$ với ẩn số thực $x$.
-Hỏi bất phương trình có bao nhiêu nghiệm nguyên?
-~ans 9 | nghiệm
+@ Những tấm thẻ mở được hòm kho báu | 1
+Ở trạm thử thách thứ ba của hội trại, mỗi đội nhận một túi thẻ ghi các số nguyên. Trên nắp hòm kho báu có dòng chữ: "Chỉ những số $x$ thỏa mãn $\sqrt{x^2-3x-10}<x-2$ mới mở được hòm." Các đội phải nhanh chóng lọc ra mọi tấm thẻ hợp lệ, không thừa và không thiếu.
+Biết trong túi có đủ mọi số nguyên cần thiết, mỗi số một thẻ. Hỏi có bao nhiêu tấm thẻ mở được hòm?
+~ans 9 | thẻ
 ~sol
 Bất phương trình dạng $\sqrt A<B$ tương đương với hệ ba điều kiện $A\ge0$, $B>0$ và $A<B^2$.
 Điều kiện $x^2-3x-10\ge0$ cho $x\le-2$ hoặc $x\ge5$. Điều kiện $x-2>0$ cho $x>2$. Kết hợp lại được $x\ge5$.
@@ -76,9 +76,9 @@ Tập nghiệm là $5\le x<14$, chứa các số nguyên từ 5 đến 13, có 9
 ~chk
 r=sum(1 for x in range(-200,201) if x*x-3*x-10>=0 and sqrt(x*x-3*x-10)<x-2)
 
-@ Độ sâu của giếng | 2
-Để ước lượng độ sâu của một cái giếng cạn, người ta thả một hòn đá rơi tự do từ miệng giếng và nghe thấy tiếng đá chạm đáy sau 4 giây kể từ lúc thả. Biết quãng đường rơi sau $t$ giây là $s=4,9t^2$ (mét) và âm thanh truyền trong không khí với tốc độ 340 m/s.
-Tính độ sâu của giếng theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+@ Nghe tiếng đá rơi để đoán độ sâu của giếng | 2
+Sau vườn nhà ông ngoại có một cái giếng cạn, không ai nhớ nó sâu bao nhiêu. Dũng thả nhẹ một hòn đá từ miệng giếng và bấm đồng hồ: đúng 4 giây sau thì nghe thấy tiếng đá chạm đáy. Ở lớp, Dũng đã học rằng quãng đường vật rơi tự do sau $t$ giây là $s=4,9t^2$ (mét) và âm thanh truyền trong không khí với tốc độ 340 m/s, nên 4 giây ấy gồm cả lúc đá rơi lẫn lúc tiếng động vọng lên.
+Em hãy giúp Dũng tính độ sâu của giếng theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~ans 70,5 | m
 ~sol
 Gọi $h$ (mét) là độ sâu của giếng, $h>0$. Thời gian đá rơi là $\sqrt{\dfrac{h}{4,9}}$ giây, thời gian âm thanh truyền từ đáy lên miệng giếng là $\dfrac{h}{340}$ giây. Ta có phương trình
@@ -90,8 +90,8 @@ Vậy $h=340(4-t)\approx70,5$ m.
 ~chk
 r=root(lambda h:sqrt(h/4.9)+h/340-4,0.1,200)
 
-@ Nhân lượng liên hợp | 2
-Cho phương trình $\sqrt{x+4}+\sqrt{2x+6}=x^2-18$. Phương trình này có đúng một nghiệm thực.
+@ Nối hai đoạn dây cho vừa khít | 2
+Khi làm đèn ông sao, Quân cần nối hai đoạn dây lại thành một đoạn dài. Theo bản hướng dẫn, hai đoạn dây dài $\sqrt{x+4}$ và $\sqrt{2x+6}$ (đềximét), đặt nối tiếp nhau thì vừa khít một thanh tre dài $x^2-18$ (đềximét). Như vậy số $x$ thỏa mãn phương trình $\sqrt{x+4}+\sqrt{2x+6}=x^2-18$. Bản hướng dẫn còn ghi thêm rằng phương trình này chỉ có đúng một nghiệm thực.
 Tìm nghiệm đó.
 ~ans 5
 ~sol
@@ -108,10 +108,10 @@ xs=np.linspace(-3,60,200001); v=np.sqrt(xs+4)+np.sqrt(2*xs+6)-xs*xs+18
 assert (np.sign(v[1:])!=np.sign(v[:-1])).sum()==1
 r=root(f,3,8)
 
-@ Hai vế chặn lẫn nhau | 2
-Cho phương trình $\sqrt{2x^2-8x+17}+\sqrt{3x^2-12x+16}=-x^2+4x+1$.
-Tìm nghiệm thực của phương trình.
-~ans 2
+@ Thời điểm ba bể nước gặp nhau | 2
+Trong một thí nghiệm, nhóm em theo dõi mực nước của ba bể. Sau $x$ giờ, mực nước bể thứ nhất là $\sqrt{2x^2-8x+17}$, bể thứ hai là $\sqrt{3x^2-12x+16}$ và bể thứ ba là $-x^2+4x+1$ (đơn vị: đềximét). Quan sát bảng số liệu, các bạn dự đoán chỉ có một thời điểm duy nhất mà tổng mực nước của hai bể đầu bằng mực nước của bể thứ ba, tức là $\sqrt{2x^2-8x+17}+\sqrt{3x^2-12x+16}=-x^2+4x+1$.
+Hỏi thời điểm đó là sau bao nhiêu giờ?
+~ans 2 | giờ
 ~sol
 ? Các tam thức đều có chung dạng $x^2-4x$. Hãy viết mỗi tam thức theo $(x-2)^2$ để so sánh độ lớn của hai vế.
 Ta có $2x^2-8x+17=2(x-2)^2+9$ và $3x^2-12x+16=3(x-2)^2+4$, nên
@@ -123,8 +123,8 @@ Vậy phương trình có nghiệm duy nhất $x=2$.
 f=lambda x:sqrt(2*x*x-8*x+17)+sqrt(3*x*x-12*x+16)+x*x-4*x-1
 xs=np.linspace(-10,10,40001); v=[f(x) for x in xs]; assert min(v)>-1e-9; r=round(float(xs[int(np.argmin(v))]),4)
 
-@ Căn lồng trong căn | 2
-Cho phương trình $\sqrt{x+3-4\sqrt{x-1}}+\sqrt{x+8-6\sqrt{x-1}}=1$.
+@ Điều lạ trên máy tính cầm tay | 2
+Phúc nhập biểu thức $\sqrt{x+3-4\sqrt{x-1}}+\sqrt{x+8-6\sqrt{x-1}}$ vào máy tính cầm tay rồi thử lần lượt các số nguyên. Với $x=5$, máy hiện đúng số 1. Thử thêm vài số nữa, màn hình vẫn hiện số 1! Phúc gọi các bạn lại xem và cả nhóm quyết định tìm cho bằng hết những số nguyên $x$ có tính chất này, tức là giải phương trình $\sqrt{x+3-4\sqrt{x-1}}+\sqrt{x+8-6\sqrt{x-1}}=1$.
 Hỏi phương trình có bao nhiêu nghiệm nguyên?
 ~sfig scale=1
 \draw[->] (-0.5,0)--(5,0) node[below]{$t$};
@@ -143,9 +143,9 @@ Các nghiệm nguyên là $5;6;7;8;9;10$, có 6 nghiệm.
 g=lambda x:sqrt(max(0,x+3-4*sqrt(x-1)))+sqrt(max(0,x+8-6*sqrt(x-1)))
 r=sum(1 for x in range(1,2000) if abs(g(x)-1)<1e-9)
 
-@ Hai căn bậc ba có tổng không đổi | 2
-Phương trình $\sqrt[3]{x+5}+\sqrt[3]{4-x}=3$ có hai nghiệm thực.
-Tính tích của hai nghiệm đó.
+@ Hai khối đất nặn hình lập phương | 2
+Trong giờ mĩ thuật, Hoa nặn hai khối lập phương từ cùng một tảng đất. Thể tích hai khối là $x+5$ và $4-x$ (đềximét khối), nên khi bớt đất ở khối này để đắp sang khối kia thì $x$ thay đổi nhưng tổng lượng đất vẫn giữ nguyên. Đặt hai khối sát nhau thành hàng, Hoa muốn tổng chiều dài của chúng đúng bằng 3 dm, tức là $\sqrt[3]{x+5}+\sqrt[3]{4-x}=3$. Có hai giá trị của $x$ làm được điều này.
+Tính tích của hai giá trị đó.
 ~ans -12
 ~sol
 Đặt $a=\sqrt[3]{x+5}$, $b=\sqrt[3]{4-x}$. Ta có $a+b=3$ và $a^3+b^3=(x+5)+(4-x)=9$.
@@ -157,9 +157,9 @@ Với $a=1$ thì $x+5=1$, $x=-4$. Với $a=2$ thì $x+5=8$, $x=3$. Tích hai ngh
 f=lambda x:float(np.cbrt(x+5)+np.cbrt(4-x)-3)
 r=root(f,-4.9,-1)*root(f,1,3.9)
 
-@ Tham số trong phương trình chứa căn | 2
-Cho phương trình $\sqrt{2x^2-2mx+1}=x+2$ với $m$ là số nguyên thuộc đoạn $[-10;10]$.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có hai nghiệm thực phân biệt?
+@ Thanh trượt và hai giao điểm | 2
+Nhóm em dùng phần mềm vẽ đồ thị để khảo sát hai đường $y=\sqrt{2x^2-2mx+1}$ và $y=x+2$. Thanh trượt $m$ chỉ nhận các giá trị nguyên thuộc đoạn $[-10;10]$. Khi kéo thanh trượt, có lúc hai đường không gặp nhau, có lúc gặp nhau tại một điểm và có lúc tại hai điểm. Nhóm muốn đếm số lần xảy ra trường hợp cuối cùng.
+Hỏi có bao nhiêu giá trị của $m$ để phương trình $\sqrt{2x^2-2mx+1}=x+2$ có hai nghiệm thực phân biệt?
 ~ans 13 | giá trị
 ~sol
 Phương trình tương đương với $x\ge-2$ và $2x^2-2mx+1=(x+2)^2$, tức là
@@ -175,9 +175,9 @@ for m in range(-10,11):
     s=[x for x in np.roots([1,-2*(m+2),-3]).real if x>=-2-1e-12]; n+=len(s)==2
 r=n
 
-@ Đổ bộ từ đảo vào bờ | 2
-Một chiến sĩ ở vị trí $A$ trên biển, cách bờ biển thẳng 3 km; $H$ là điểm trên bờ gần $A$ nhất. Anh cần đến vị trí $B$ trên bờ, cách $H$ 8 km. Anh chèo thuyền thẳng từ $A$ đến điểm $C$ nằm giữa $H$ và $B$ với vận tốc 5 km/h, sau đó đi bộ từ $C$ đến $B$ với vận tốc 4 km/h. Tổng thời gian đi hết đúng 2 giờ.
-Hỏi $C$ cách $H$ bao nhiêu kilômét?
+@ Nhiệm vụ đưa thư từ đảo vào bờ | 2
+Trong một buổi diễn tập, một chiến sĩ ở vị trí $A$ trên biển, cách bờ biển thẳng 3 km, phải đưa thư đến trạm $B$ trên bờ. Gọi $H$ là điểm trên bờ gần $A$ nhất; trạm $B$ cách $H$ 8 km. Anh chèo thuyền thẳng từ $A$ đến điểm $C$ nằm giữa $H$ và $B$ với vận tốc 5 km/h, rồi bỏ thuyền, đi bộ dọc bờ từ $C$ đến $B$ với vận tốc 4 km/h. Đồng hồ cho thấy tổng thời gian đi hết đúng 2 giờ.
+Hỏi anh đã cập bờ ở điểm $C$ cách $H$ bao nhiêu kilômét?
 ~fig scale=0.8
 \fill[cyan!15] (-0.7,0) rectangle (8.7,3.6);\draw[very thick] (-0.7,0)--(8.7,0);
 \draw[dashed] (0,3)--(0,0) node[midway,left]{3 km};\draw[thick,xanh,->] (0,3)--(4,0);\draw[line width=1.6pt,cam,->] (4,0)--(8,0);
@@ -193,9 +193,9 @@ Do đó $x=4$ (thỏa mãn điều kiện). Vậy $C$ cách $H$ 4 km.
 ~chk
 r=root(lambda x:sqrt(x*x+9)/5+(8-x)/4-2,0.1,8)
 
-@ Tách tích dưới dấu căn | 3
-Cho phương trình $3\sqrt{x^3+8}=2x^2-3x+10$ với ẩn số thực $x$.
-Tính tổng các nghiệm thực của phương trình.
+@ Lời nhắn từ khóa trước | 3
+Dọn lại tủ sách của câu lạc bộ Toán, các bạn lớp 10 tìm thấy một mảnh giấy của anh chị khóa trước: "Chìa khóa ngăn tủ nằm ở hàng sách có số thứ tự bằng tổng các nghiệm thực của phương trình $3\sqrt{x^3+8}=2x^2-3x+10$." Bình phương hai vế thì ra một phương trình bậc bốn khá rắc rối, nhưng một bạn nhận thấy biểu thức dưới dấu căn có thể tách thành tích.
+Hỏi chìa khóa nằm ở hàng sách thứ mấy, tức là tổng các nghiệm thực của phương trình bằng bao nhiêu?
 ~ans 3
 ~sol
 Điều kiện $x\ge-2$. Ta có $x^3+8=(x+2)(x^2-2x+4)$. Đặt $a=\sqrt{x+2}\ge0$, $b=\sqrt{x^2-2x+4}>0$.
@@ -212,8 +212,8 @@ s=[root(f,xs[i],xs[i+1]) for i in range(len(xs)-1) if v[i]*v[i+1]<0]
 s+= [float(xs[i]) for i in range(len(xs)) if v[i]==0]
 r=sum({round(x,6) for x in s})
 
-@ Sợi cáp căng qua một chốt trên mặt đất | 3
-Hai cọc thẳng đứng cao 2 m và 3 m có chân cách nhau 12 m. Một sợi cáp dài đúng 13 m được buộc từ đỉnh cọc thấp, luồn qua một chốt $C$ đặt trên đoạn thẳng nối hai chân cọc rồi buộc vào đỉnh cọc cao. Người thợ nhận thấy chỉ có đúng một vị trí đặt chốt để cả hai đoạn cáp đều căng thẳng.
+@ Căng cáp giữ hai cọc giàn hoa | 3
+Để dựng giàn hoa giấy trước cổng trường, bác bảo vệ chôn hai cọc thẳng đứng cao 2 m và 3 m, chân hai cọc cách nhau 12 m. Bác có một sợi cáp dài đúng 13 m, buộc một đầu vào đỉnh cọc thấp, luồn qua một chốt $C$ đặt trên đoạn thẳng nối hai chân cọc rồi buộc đầu kia vào đỉnh cọc cao. Thử đi thử lại, bác nhận thấy chỉ có đúng một vị trí đặt chốt để cả hai đoạn cáp đều căng thẳng.
 Hỏi chốt $C$ cách chân cọc thấp bao nhiêu mét?
 ~fig scale=0.75
 \draw[thick] (-0.8,0)--(12.8,0);\draw[line width=2.2pt] (0,0)--(0,2) (12,0)--(12,3);
@@ -232,8 +232,8 @@ Vậy chốt cách chân cọc thấp 4,8 m.
 f=lambda x:hypot(x,2)+hypot(12-x,3)
 s=opt.minimize_scalar(f,bounds=(0,12),method='bounded',options=dict(xatol=1e-10)); assert abs(s.fun-13)<1e-9; r=round(float(s.x),5)
 
-@ Đưa về hệ gần đối xứng | 3
-Phương trình $x^2+\sqrt{x+7}=7$ có hai nghiệm thực.
+@ Dây đèn và dải lụa trên phông sân khấu | 3
+Trên phông sân khấu có kẻ sẵn hệ trục tọa độ, tổ trang trí gắn một dây đèn theo đường cong $y=7-x^2$ và một dải lụa theo đường cong $y=\sqrt{x+7}$. Hai đường này cắt nhau tại hai điểm, ở mỗi điểm sẽ gắn một bông hoa. Hoành độ của hai bông hoa chính là hai nghiệm thực của phương trình $x^2+\sqrt{x+7}=7$.
 Tính tích của hai nghiệm đó (làm tròn kết quả đến hàng phần mười).
 ~ans -4,4
 ~sol

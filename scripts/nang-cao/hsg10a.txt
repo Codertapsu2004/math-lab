@@ -2,7 +2,6 @@
 out: Công thức tổ hợp có trong SGK lớp 10. Phép lấy đối xứng và số Catalan thì không, nhưng chỉ cần hình vẽ và $C_n^k$ là hiểu được.
 brief: Đếm đường đi tránh nút cấm, xếp hàng không thiếu tiền lẻ, cắt đa giác thành tam giác.
 seen: Đề kiểm tra HSG Toán 12 lần 2 liên trường THPT Bắc Ninh (2026–2027, hai người đi trên lưới 13 × 7), AIME (Mỹ) 2024 đề I bài 6 (đường đi trên lưới 8 × 8 đổi hướng đúng bốn lần), RMM 2019 tại Romania bài 4 (cắt đa giác thành tam giác).
-tin: Bài Lepeze của olympic tin học Croatia (COCI 2023–2024, vòng 4) hỏi về các cách chia đa giác thành tam giác. Máy điền số đường đi vào từng nút lưới, mỗi nút bằng nút bên trái cộng nút bên dưới. Kĩ thuật đó gọi là quy hoạch động. Dãy ngoặc đúng, số cây nhị phân và số cách cắt đa giác đều cho cùng một dãy số.
 lead: Ba bài dưới đây kể ba câu chuyện khác nhau, nhưng đều vẽ được thành một đường gấp khúc trên lưới. Vẽ được rồi thì điều kiện "không lúc nào được..." trở thành "đường không được chạm vào một đường thẳng", và đếm phần chạm dễ hơn đếm phần không chạm.
 lessons: 10-23, 10-24, 10-26
 f: Đường đi sang phải m, đi lên n :: \binom{m+n}{m}\ \text{đường}
@@ -27,7 +26,7 @@ trap: Lấy vạch cấm là mức 0 trong khi chạm mức 0 vẫn được ph�
 fig: nc-luoi-duong
 src: Phỏng theo câu lưới đường 13 × 7, đề kiểm tra HSG Toán 12 lần 2 liên trường THPT Bắc Ninh (2026–2027)
 href: https://tailieuonthi.edu.vn/de-kiem-tra-hoc-sinh-gioi-toan-12-lan-2-lien-truong-thpt-bac-ninh-2026-2027/
-q: Một khu phố có các con đường tạo thành lưới ô vuông. Nam đi từ nhà ở $A(0;\ 0)$ đến trường ở $B(6;\ 4)$, mỗi bước dài một đơn vị, chỉ sang phải hoặc đi lên. Hai nút giao $P(2;\ 1)$ và $Q(4;\ 3)$ đang sửa nên không đi qua được. Nam có bao nhiêu đường đi?
+q: Ngày nào Nam cũng đạp xe từ nhà đến trường và thích đổi đường đi cho đỡ chán. Khu phố có các con đường tạo thành lưới ô vuông, nhà Nam ở $A(0;\ 0)$, trường ở $B(6;\ 4)$. Để không phải đi vòng, mỗi bước dài một đơn vị, Nam chỉ đi sang phải hoặc đi lên. Hôm nay hai nút giao $P(2;\ 1)$ và $Q(4;\ 3)$ đang sửa nên không đi qua được. Hỏi Nam có bao nhiêu đường đi?
 ans: 54 | 0.4 | đường
 hint: Bỏ qua chuyện sửa đường, có bao nhiêu đường từ $A$ đến $B$? Mỗi đường gồm mấy bước, trong đó mấy bước sang phải?
 hint: Đếm đường qua $P$, đường qua $Q$, rồi đường qua cả hai. Một đường qua $P$ là một đường từ $A$ đến $P$ nối với một đường từ $P$ đến $B$.
@@ -46,7 +45,7 @@ end: Nam có 54 đường đi.
 look: Kiểm tra bằng cách điền số: ghi số 1 vào các nút ở cạnh dưới và cạnh trái, mỗi nút khác bằng nút bên trái cộng nút bên dưới, riêng $P$ và $Q$ ghi số 0. Điền đến $B$ được 54. Cách này chậm hơn nhưng dùng được với bao nhiêu nút cấm cũng được, và máy tính làm đúng như thế.
 --- ex | HSG | Xếp hàng mua vé, quầy không có tiền lẻ
 solFig: nc-phan-xa
-q: Mười người xếp hàng mua vé giá 50 nghìn đồng. Sáu người cầm tờ 50 nghìn, bốn người cầm tờ 100 nghìn, và lúc mở cửa quầy không có đồng nào. Chỉ xét xem người đứng ở mỗi vị trí cầm loại tiền nào, có bao nhiêu cách xếp hàng để ai đến lượt cũng được trả lại tiền ngay?
+q: Trước giờ chiếu phim, mười người xếp hàng mua vé giá 50 nghìn đồng, mỗi người một vé. Sáu người cầm tờ 50 nghìn, bốn người cầm tờ 100 nghìn, và lúc mở cửa quầy không có đồng nào để trả lại. Nếu những người cầm tờ 100 nghìn đứng dồn lên đầu thì cả hàng sẽ bị tắc. Chỉ xét xem người đứng ở mỗi vị trí cầm loại tiền nào, hỏi có bao nhiêu cách xếp hàng để ai đến lượt cũng được trả lại tiền ngay?
 ans: 90 | 0.4 | cách
 hint: Theo dõi số tờ 50 nghìn trong quầy sau mỗi người. Người cầm tờ 50 nghìn làm số đó tăng hay giảm bao nhiêu?
 hint: Vẽ đường gấp khúc bắt đầu ở độ cao 0. Hàng bị tắc đúng lúc đường xuống tới độ cao $-1$. Hãy lấy đối xứng phần đường trước lúc đó qua đường thẳng $y=-1$.
@@ -65,8 +64,7 @@ look: Nếu xếp ngẫu nhiên thì xác suất không ai phải chờ là $\df
 look: Với 5 người mỗi loại, cách trên cho $\binom{10}5-\binom{10}4=42$, đúng là số Catalan thứ năm. Coi tờ 50 nghìn là dấu mở ngoặc, tờ 100 nghìn là dấu đóng ngoặc, em vừa đếm số dãy ngoặc đúng có năm cặp.
 --- ex | HSG | Cắt bát giác thành các tam giác
 solFig: nc-bat-giac
-src: Lấy ý từ bài Lepeze, olympic tin học Croatia COCI 2023–2024 vòng 4
-q: Một tấm bìa hình bát giác lồi có các đỉnh đánh số từ 1 đến 8. Người ta vẽ các đường chéo không cắt nhau ở bên trong để chia tấm bìa thành 6 tam giác. Có bao nhiêu cách chọn bộ đường chéo như vậy?
+q: Trong giờ thủ công, mỗi nhóm nhận một tấm bìa hình bát giác lồi có các đỉnh đánh số từ 1 đến 8. Nhiệm vụ là vẽ các đường chéo không cắt nhau ở bên trong để chia tấm bìa thành 6 tam giác, rồi cắt theo các đường đó. Cô giáo muốn mỗi nhóm có một cách vẽ khác nhau. Hỏi có bao nhiêu cách chọn bộ đường chéo như vậy?
 ans: 132 | 0.4 | cách
 hint: Cạnh nối đỉnh 1 với đỉnh 8 thuộc đúng một tam giác. Đỉnh thứ ba của tam giác đó có thể là những đỉnh nào?
 hint: Tam giác ấy chia tấm bìa thành hai đa giác nhỏ hơn. Gọi $T_n$ là số cách cắt đa giác $n$ đỉnh rồi viết $T_n$ theo các số trước nó.
@@ -89,7 +87,6 @@ look: Dãy $1,\ 2,\ 5,\ 14,\ 42,\ 132$ chính là dãy số Catalan ở bài mua
 out: SGK lớp 10 chỉ có công thức số phần tử của hợp hai tập hợp. Ở đây dùng cho ba tập trở lên, vẫn chỉ là cộng, trừ và tổ hợp.
 brief: "Ai cũng có việc", "không ai nhận lại đồ của mình": đếm phần vi phạm rồi cộng trừ xen kẽ.
 seen: AIME (Mỹ) 2020 đề II bài 9 (sáu người đổi chỗ sau giờ nghỉ), AIME 2017 đề II bài 1 (tập con không nằm trọn trong hai tập cho trước), HSG tỉnh Hà Tĩnh lớp 12 (2026–2027, sách Hóa luôn đứng cạnh sách Toán).
-tin: Bài Učiteljica của olympic tin học Croatia (COCI 2024–2025, vòng 1) và bài Mooball Teams III của USACO tháng 1 năm 2024 đều đếm bằng cách này. Máy duyệt mọi tập điều kiện bị vi phạm bằng một dãy bit, mỗi bit ứng với một điều kiện: tập có số phần tử lẻ thì trừ, chẵn thì cộng.
 lead: Điều kiện "tất cả đều phải" rất khó đếm thẳng, còn điều kiện "người này vi phạm" thì dễ. Vậy hãy đếm phần vi phạm. Chỗ khó duy nhất là một trường hợp có thể vi phạm nhiều điều cùng lúc, nên phải cộng trừ sao cho mỗi trường hợp chỉ bị tính đúng một lần.
 lessons: 10-2, 10-23, 10-24
 f: Ba tập hợp :: |A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|
@@ -110,7 +107,7 @@ trap: Phát trước cho mỗi người một vật rồi chia tùy ý phần c�
 trap: Dừng ở $S_2$ khi vẫn còn trường hợp vi phạm ba điều.
 trap: Cho rằng hai cặp bị cấm luôn rời nhau, trong khi chúng có thể chung một người.
 --- ex | HSG | Bạn nào cũng có việc
-q: Lớp trưởng phân 6 việc khác nhau cho 4 bạn, mỗi việc giao cho đúng một bạn. Có bao nhiêu cách phân để bạn nào cũng có ít nhất một việc?
+q: Chuẩn bị liên hoan cuối năm, lớp trưởng phân 6 việc khác nhau (mua hoa, trang trí, chuẩn bị nhạc, ...) cho 4 bạn trong ban tổ chức, mỗi việc giao cho đúng một bạn. Để không ai ngồi chơi, bạn nào cũng phải có ít nhất một việc. Hỏi có bao nhiêu cách phân công?
 ans: 1560 | 0.4 | cách
 hint: Bỏ điều kiện đi thì có bao nhiêu cách? Phần thừa là những cách có bạn không được việc nào.
 hint: Nếu chỉ định trước một bạn không có việc thì còn $3^6$ cách. Nhưng cách phân để hai bạn cùng không có việc đã bị trừ mấy lần?
@@ -128,7 +125,7 @@ $$ 4096-2916+384-4=1560
 end: Có 1560 cách phân việc.
 look: Đếm lại theo số việc của từng bạn. Kiểu $3,\ 1,\ 1,\ 1$: $4\cdot\binom63\cdot3!=480$. Kiểu $2,\ 2,\ 1,\ 1$: $\binom42\cdot\binom62\cdot\binom42\cdot2!=1080$. Tổng đúng bằng 1560.
 --- ex | HSG | Chấm chéo, không ai chấm bài của mình
-q: Năm bạn nộp bài kiểm tra. Thầy trộn bài rồi phát lại mỗi bạn một bài để chấm chéo. Có bao nhiêu cách phát để không bạn nào chấm bài của chính mình?
+q: Năm bạn trong nhóm học tập nộp bài kiểm tra thử. Thầy trộn bài rồi phát lại mỗi bạn một bài để chấm chéo. Tất nhiên, việc chấm chỉ có ý nghĩa khi không bạn nào nhận lại bài của chính mình. Hỏi có bao nhiêu cách phát bài như vậy?
 ans: 44 | 0.4 | cách
 hint: Vi phạm ở đây là "bạn này nhận đúng bài của mình". Có 5 điều như vậy.
 hint: Chỉ định $k$ bạn nhận đúng bài của mình thì $5-k$ bài còn lại phát tùy ý. Có bao nhiêu cách chọn $k$ bạn?
@@ -145,7 +142,7 @@ look: Phát ngẫu nhiên thì xác suất không ai chấm bài mình là $\dfr
 look: Còn một cách tính bằng truy hồi: $D_n=(n-1)(D_{n-1}+D_{n-2})$ với $D_1=0$, $D_2=1$. Từ đó $D_3=2$, $D_4=9$, $D_5=4\cdot(9+2)=44$.
 --- ex | HSG | Đổi chỗ sau giờ nghỉ
 src: Phỏng theo AIME (Mỹ) 2020 đề II bài 9, đề gốc có sáu người
-q: An, Bình, Chi, Dũng, Hà ngồi thành một hàng theo đúng thứ tự đó để xem phim. Sau giờ nghỉ, năm bạn ngồi lại vào năm ghế cũ sao cho hai bạn lúc trước ngồi cạnh nhau thì bây giờ không ngồi cạnh nhau. Có bao nhiêu cách ngồi lại?
+q: An, Bình, Chi, Dũng, Hà đi xem phim và ngồi thành một hàng theo đúng thứ tự đó. Giữa giờ có mười phút giải lao, năm bạn hẹn nhau khi quay lại sẽ đổi chỗ để ai cũng được nói chuyện với người mới: hai bạn lúc trước ngồi cạnh nhau thì bây giờ không ngồi cạnh nhau. Năm bạn vẫn ngồi vào đúng năm ghế cũ. Hỏi có bao nhiêu cách ngồi lại?
 ans: 14 | 0.4 | cách
 hint: Có bốn cặp không được ngồi cạnh nhau nữa: An – Bình, Bình – Chi, Chi – Dũng, Dũng – Hà. Điều vi phạm là "cặp này vẫn cạnh nhau".
 hint: Buộc một cặp lại thành một khối. Khi buộc hai cặp, phải phân biệt hai cặp có chung người hay không.
@@ -171,7 +168,6 @@ look: $S_1$ lớn hơn cả $N$, điều đó không có gì sai: những cách 
 out: Không có bài riêng trong SGK. Kiến thức dùng đến chỉ là tổ hợp và bất đẳng thức cơ bản; từ "đồ thị" ở đây nghĩa là các điểm nối với nhau bằng đoạn thẳng, không phải đồ thị hàm số.
 brief: Các đội thi đấu, người quen nhau: đếm cùng một thứ theo hai cách để ra đẳng thức.
 seen: Canada 2006 bài 4 (bộ ba thắng vòng quanh), olympic Toàn Liên Xô 1987 bài 1 (tổng bình phương số trận thắng và số trận thua), APMO 2010 bài 3 (người không quen nhưng có bạn chung), HSG quốc gia Việt Nam 2026–2027 bài 7 (điểm và mũi tên nối các điểm).
-tin: Bài Table Tennis trong trại xuân của olympic tin học Nhật Bản (JOI 2024) yêu cầu dựng một giải đấu có đúng số bộ ba thắng vòng quanh cho trước. Đồ thị là nhóm bài lớn thứ hai của đề HSG quốc gia môn Tin, khoảng 33 trên 119 bài từ 2005 đến 2026 theo thống kê của trang Chuyên Tin Online Judge.
 lead: Chọn một thứ đếm được theo hai cách, chẳng hạn đếm số trận theo từng đội và đếm theo từng cặp đội. Hai kết quả phải bằng nhau, và đẳng thức đó thường nói ra điều mà nhìn từng đội một không thấy.
 lessons: 10-23, 10-24
 f: Tổng số bắt tay :: d_1+d_2+\dots+d_n=2\cdot(\text{số cái bắt tay})
@@ -192,8 +188,8 @@ step: Chỉ ra một trường hợp đạt được dấu bằng.
 trap: Quên chia 2 khi cộng số bắt tay của từng người.
 trap: Chứng minh được chặn trên rồi dừng, không dựng ví dụ đạt được.
 --- ex | HSG | Nhiều bộ ba thắng vòng quanh nhất
-src: Phỏng theo Canada 2006 bài 4; cùng ý với bài Table Tennis, trại xuân JOI (Nhật Bản) 2024
-q: Chín đội bóng chuyền đấu vòng tròn một lượt, bóng chuyền không có hòa. Ba đội $X$, $Y$, $Z$ tạo thành một bộ ba thắng vòng quanh nếu $X$ thắng $Y$, $Y$ thắng $Z$ và $Z$ thắng $X$. Giải đấu có thể có nhiều nhất bao nhiêu bộ ba như vậy?
+src: Phỏng theo Canada 2006 bài 4
+q: Trong thể thao hay có chuyện đội $X$ thắng đội $Y$, đội $Y$ thắng đội $Z$ nhưng đội $Z$ lại thắng đội $X$; ta gọi ba đội như thế là một bộ ba thắng vòng quanh. Chín đội bóng chuyền đấu vòng tròn một lượt, bóng chuyền không có hòa. Càng nhiều bộ ba như vậy thì giải đấu càng cân sức và khó đoán. Hỏi giải đấu có thể có nhiều nhất bao nhiêu bộ ba thắng vòng quanh?
 ans: 30 | 0.4 | bộ ba
 hint: Ba đội đấu với nhau ba trận. Nếu không thắng vòng quanh thì số trận thắng của ba đội ấy là bao nhiêu?
 hint: Mỗi bộ ba không vòng quanh có đúng một đội thắng cả hai đội kia. Đội thắng $w$ trận đóng vai đội đó trong bao nhiêu bộ ba?
@@ -212,7 +208,7 @@ end: Nhiều nhất 30 bộ ba.
 look: Tổng bình phương nhỏ nhất khi các đội ngang nhau. Giải càng cân tài cân sức thì càng nhiều bộ ba thắng vòng quanh; còn nếu có thứ tự mạnh yếu rõ ràng thì không có bộ nào.
 --- ex | HSG | Hai mươi ba câu trả lời khác nhau
 src: Phỏng theo bài giải bóng đá 16 thành phố trong đề thi học sinh giỏi Trung Quốc
-q: Giải giao hữu có 12 tỉnh, mỗi tỉnh cử hai đội. Hai đội bất kì gặp nhau nhiều nhất một trận, hai đội cùng tỉnh không gặp nhau. Sau vài ngày, đội 1 của Hà Nội hỏi 23 đội còn lại đã đấu bao nhiêu trận và nhận được 23 số đôi một khác nhau. Đội 2 của Hà Nội đã đấu bao nhiêu trận?
+q: Giải giao hữu có 12 tỉnh, mỗi tỉnh cử hai đội. Hai đội bất kì gặp nhau nhiều nhất một trận, hai đội cùng tỉnh không gặp nhau. Sau vài ngày, đội trưởng đội 1 của Hà Nội tò mò hỏi 23 đội còn lại đã đấu bao nhiêu trận và ngạc nhiên vì nhận được 23 số đôi một khác nhau. Chỉ với thông tin đó, hãy cho biết đội 2 của Hà Nội đã đấu bao nhiêu trận.
 ans: 11 | 0.4 | trận
 hint: Mỗi đội đấu nhiều nhất bao nhiêu trận? Vậy 23 số khác nhau kia là những số nào?
 hint: Đội đã đấu 22 trận gặp những ai? Đội chưa đấu trận nào là đội nào?
@@ -229,7 +225,7 @@ end: Đội 2 của Hà Nội đã đấu 11 trận.
 look: Đội 1 của Hà Nội cũng đã đấu 11 trận. Câu hỏi dường như thiếu dữ kiện, nhưng "23 số đôi một khác nhau" là dữ kiện rất mạnh vì chỉ có đúng 23 giá trị để chọn.
 --- ex | HSG | Sáu người, ít nhất hai bộ ba
 solFig: nc-sau-nguoi
-q: Trong một buổi gặp mặt có sáu người, hai người bất kì hoặc quen nhau hoặc không quen nhau. Chứng minh rằng có ít nhất hai bộ ba người mà ba người trong bộ đôi một quen nhau, hoặc đôi một không quen nhau.
+q: Trong một bữa tiệc có sáu khách mời, hai người bất kì hoặc quen nhau hoặc không quen nhau. Chủ tiệc nhận xét rằng dù mời ai đi nữa, thế nào cũng có những nhóm ba người "đồng đều": hoặc cả ba đôi một quen nhau, hoặc cả ba đôi một không quen nhau. Chứng minh rằng luôn có ít nhất hai bộ ba người như vậy.
 hint: Nối hai người quen nhau bằng nét liền, không quen bằng nét đứt. Có bao nhiêu tam giác? Một tam giác có cả hai loại nét thì có mấy đỉnh mà hai cạnh ở đó khác loại?
 hint: Tại một người có $r$ nét liền và $5-r$ nét đứt, số góc có hai cạnh khác loại là $r(5-r)$. Số này lớn nhất bằng bao nhiêu?
 # Chuyển sang hình vẽ

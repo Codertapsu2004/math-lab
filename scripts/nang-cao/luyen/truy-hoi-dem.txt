@@ -1,7 +1,7 @@
 intro: Đừng vội tìm công thức. Hãy hỏi: bỏ đi phần tử cuối cùng thì còn lại một bài toán giống hệt nhưng nhỏ hơn, hay còn lại mấy trường hợp?
 
-@ Tín hiệu chấm và gạch | 1
-Một máy phát tín hiệu chỉ phát dấu chấm dài 1 giây và dấu gạch dài 2 giây, các dấu phát liền nhau không nghỉ. Hai tín hiệu khác nhau nếu thứ tự các dấu khác nhau.
+@ Nháy đèn pin báo tin | 1
+Đi cắm trại, hai đội liên lạc với nhau trong đêm bằng đèn pin. Chỉ có hai kiểu nháy: dấu chấm là ánh sáng trắng dài 1 giây, dấu gạch là ánh sáng đỏ dài 2 giây; các dấu phát liền nhau không nghỉ. Hai tín hiệu khác nhau nếu thứ tự các dấu khác nhau. Các bạn thống nhất mỗi tín hiệu dài đúng 8 giây và muốn biết có đủ tín hiệu để quy ước cho mọi tình huống hay không.
 Hỏi có bao nhiêu tín hiệu khác nhau dài đúng 8 giây?
 ~ans 34 | tín hiệu
 ~sol
@@ -13,9 +13,9 @@ Vậy $a_8=34$.
 ~chk
 r=sum(1 for k in range(0,9) for s in product((1,2),repeat=k) if sum(s)==8)
 
-@ Chia mặt phẳng bằng các đường tròn | 1
-Trên mặt phẳng vẽ 8 đường tròn sao cho hai đường tròn bất kì cắt nhau tại đúng hai điểm và không có ba đường tròn nào cùng đi qua một điểm.
-Hỏi 8 đường tròn đó chia mặt phẳng thành bao nhiêu phần?
+@ Tám vòng tròn trên sân trường | 1
+Chuẩn bị cho trò chơi dân gian, cô tổng phụ trách vẽ lên sân trường rất rộng 8 đường tròn bằng phấn sao cho hai đường tròn bất kì cắt nhau tại đúng hai điểm và không có ba đường tròn nào cùng đi qua một điểm. Mỗi phần sân, kể cả phần nằm ngoài tất cả các vòng tròn, sẽ được đặt một chiếc nón nhựa, nên cô phải biết trước số phần để mượn đủ nón.
+Hỏi 8 đường tròn đó chia mặt sân (coi là mặt phẳng) thành bao nhiêu phần?
 ~fig scale=0.75
 \foreach \a/\c in {90/xanh,210/cam,330/la}{\fill[\c!22,fill opacity=0.6] (\a:0.8) circle (1.3);}\foreach \a/\c in {90/xanh,210/cam,330/la}{\draw[\c,very thick] (\a:0.8) circle (1.3);}
 ~ans 58 | phần
@@ -28,8 +28,8 @@ Vậy mặt phẳng được chia thành 58 phần.
 ~chk
 n=8; V=n*(n-1); E=n*2*(n-1); r=E-V+2
 
-@ Số chữ A là số chẵn | 1
-Một mã gồm 6 chữ cái, mỗi chữ là A, B hoặc C. Mã được gọi là hợp lệ khi số chữ A trong mã là số chẵn (số 0 cũng là số chẵn).
+@ Mã kiểm tra chẵn | 1
+Khi gửi dữ liệu, máy tính thường thêm một quy tắc chẵn lẻ để phát hiện lỗi đường truyền. Trong một hệ thống, mỗi mã gồm 6 chữ cái, mỗi chữ là A, B hoặc C. Mã được gọi là hợp lệ khi số chữ A trong mã là số chẵn (số 0 cũng là số chẵn); nếu nhận được mã có số chữ A lẻ thì máy biết ngay đã có lỗi.
 Hỏi có bao nhiêu mã hợp lệ?
 ~ans 365 | mã
 ~sol
@@ -41,8 +41,8 @@ Vậy có 365 mã hợp lệ.
 ~chk
 r=sum(s.count('A')%2==0 for s in product('ABC',repeat=6))
 
-@ Làm một mình hay ghép đôi | 1
-Lớp có 6 bạn trong một nhóm thực hành. Mỗi bạn hoặc làm một mình, hoặc ghép đôi với đúng một bạn khác. Có thể không có đôi nào, cũng có thể cả 6 bạn đều ghép đôi.
+@ Làm một mình hay ghép đôi? | 1
+Trong tiết thực hành, cô giáo cho nhóm 6 bạn tự chọn cách làm: mỗi bạn hoặc làm một mình, hoặc ghép đôi với đúng một bạn khác. Có thể không có đôi nào, cũng có thể cả 6 bạn đều ghép đôi. Cô cười bảo: "Các em thử đếm xem có bao nhiêu kiểu chia trước khi bắt đầu nhé!".
 Hỏi có bao nhiêu cách chia?
 ~ans 76 | cách
 ~sol
@@ -54,9 +54,9 @@ Vậy có 76 cách chia.
 ~chk
 r=sum(all(p[p[i]]==i for i in range(6)) for p in perm(range(6)))
 
-@ Không mất sóng ba giây liền | 2
-Một thiết bị ghi tín hiệu mỗi giây một lần: ghi 1 nếu có sóng, ghi 0 nếu mất sóng. Trong 9 giây, thiết bị không lần nào ghi ba số 0 liên tiếp.
-Hỏi có bao nhiêu dãy 9 chữ số mà thiết bị có thể ghi được?
+@ Cuộc gọi không bị ngắt | 2
+Khi đi tàu qua vùng núi, điện thoại lúc có sóng lúc mất sóng. Mỗi giây, máy ghi 1 nếu có sóng và ghi 0 nếu mất sóng. Cuộc gọi sẽ tự ngắt nếu mất sóng ba giây liền. Cuộc gọi của chị Ngân kéo dài 9 giây mà không bị ngắt, nghĩa là trong dãy máy ghi được không có ba số 0 nào đứng liên tiếp.
+Hỏi có bao nhiêu dãy 9 chữ số mà máy có thể đã ghi?
 ~ans 274 | dãy
 ~sol
 Gọi $a_n$ là số dãy dài $n$ không có ba số 0 liên tiếp.
@@ -68,9 +68,9 @@ Vậy $a_9=274$.
 ~chk
 r=sum('000' not in ''.join(s) for s in product('01',repeat=9))
 
-@ Viết 12 thành tổng các số lẻ | 2
-Số 4 có ba cách viết thành tổng các số nguyên dương lẻ nếu phân biệt thứ tự các số hạng: $3+1$, $1+3$, $1+1+1+1$.
-Hỏi số 12 có bao nhiêu cách viết thành tổng các số nguyên dương lẻ, phân biệt thứ tự các số hạng?
+@ Xếp hàng bằng những thanh gỗ lẻ | 2
+Bộ đồ chơi của bé Bông chỉ có các thanh gỗ dài $1;3;5;7;\dots$ đềximét, mỗi loại rất nhiều thanh. Bé xếp nối đuôi các thanh thành một đường tàu dài đúng 12 dm. Đổi thứ tự các thanh khác độ dài thì được đường tàu khác. Chẳng hạn, đường tàu dài 4 dm có ba cách xếp, ứng với ba cách viết số 4 thành tổng các số nguyên dương lẻ: $3+1$, $1+3$, $1+1+1+1$.
+Hỏi có bao nhiêu cách xếp đường tàu dài 12 dm, tức là số 12 có bao nhiêu cách viết thành tổng các số nguyên dương lẻ, phân biệt thứ tự các số hạng?
 ~ans 144 | cách
 ~sol
 Gọi $a_n$ là số cách viết số $n$. Ta có $a_1=1$, $a_2=1$, $a_3=2$, $a_4=3$.
@@ -82,10 +82,10 @@ Tính tiếp: $5;8;13;21;34;55;89;144$. Vậy $a_{12}=144$.
 def f(n): return 1 if n==0 else sum(f(n-s) for s in range(1,n+1,2))
 r=f(12)
 
-@ Lên cầu thang bằng bước 1, 3 hoặc 4 bậc | 2
-Một vận động viên tập chạy trên cầu thang có 10 bậc. Mỗi bước anh lên 1 bậc, 3 bậc hoặc 4 bậc, và phải dừng đúng ở bậc thứ 10. Hai cách lên khác nhau nếu thứ tự các bước khác nhau.
-Hỏi có bao nhiêu cách lên hết cầu thang?
-~ans 64 | cách
+@ Bài tập trên khán đài | 2
+Để rèn sức bật, một vận động viên tập chạy trên cầu thang khán đài có 10 bậc. Mỗi bước anh lên 1 bậc, 3 bậc hoặc 4 bậc, và phải dừng đúng ở bậc thứ 10. Huấn luyện viên yêu cầu mỗi lượt chạy phải theo một kiểu chưa từng chạy; hai cách lên khác nhau nếu thứ tự các bước khác nhau.
+Hỏi vận động viên có thể chạy tất cả bao nhiêu lượt với các kiểu khác nhau?
+~ans 64 | lượt
 ~sol
 Gọi $a_n$ là số cách lên đúng $n$ bậc, quy ước $a_0=1$.
 ? Xét bước cuối cùng: dài 1, 3 hoặc 4 bậc. Trước bước đó anh đứng ở bậc $n-1$, $n-3$ hoặc $n-4$.
@@ -99,7 +99,7 @@ def f(n): return 1 if n==0 else 0 if n<0 else f(n-1)+f(n-3)+f(n-4)
 r=f(10)
 
 @ Lát lối đi bằng hai loại gạch | 2
-Một lối đi $2\times7$ ô vuông được lát kín bằng gạch $1\times2$ và gạch hình chữ L gồm 3 ô (hình vuông $2\times2$ bỏ một ô). Cả hai loại đều được xoay, không bắt buộc phải dùng đủ hai loại.
+Lối đi vào vườn hoa là một dải $2\times7$ ô vuông. Kho còn hai loại gạch: gạch $1\times2$ và gạch hình chữ L gồm 3 ô (hình vuông $2\times2$ bỏ một ô). Cả hai loại đều được xoay, số lượng dư dùng và không bắt buộc phải dùng đủ hai loại. Ban thiết kế muốn liệt kê mọi kiểu lát kín để cho học sinh bình chọn.
 Hỏi có bao nhiêu cách lát?
 ~fig scale=0.8
 \filldraw[fill=vang,very thick] (0,0) rectangle (1,2);\filldraw[fill=cam!40,very thick] (1,0)--(3,0)--(3,1)--(2,1)--(2,2)--(1,2)--cycle;\filldraw[fill=vang,very thick] (2,1) rectangle (4,2);\filldraw[fill=cam!40,very thick] (3,0)--(5,0)--(5,2)--(4,2)--(4,1)--(3,1)--cycle;\filldraw[fill=vang,very thick] (5,1) rectangle (7,2);\filldraw[fill=vang,very thick] (5,0) rectangle (7,1);
@@ -127,9 +127,9 @@ def go(u):
     return t
 r=go(0)
 
-@ Nhiệt độ không đổi quá một mức | 2
-Một máy lạnh có ba mức 1, 2, 3. Nó ghi lại mức đang chạy vào 6 thời điểm liên tiếp. Giữa hai thời điểm liền nhau, mức chạy giữ nguyên hoặc thay đổi đúng một mức.
-Hỏi có bao nhiêu dãy 6 mức có thể ghi được?
+@ Nhật kí của chiếc máy lạnh | 2
+Một máy lạnh có ba mức 1, 2, 3. Để bảo vệ máy nén, máy không được đổi thẳng từ mức 1 sang mức 3 hay ngược lại: giữa hai thời điểm ghi liền nhau, mức chạy giữ nguyên hoặc thay đổi đúng một mức. Nhật kí của máy ghi lại mức đang chạy vào 6 thời điểm liên tiếp.
+Hỏi có bao nhiêu dãy 6 mức có thể xuất hiện trong nhật kí?
 ~ans 239 | dãy
 ~sol
 Gọi $x_n$ là số dãy dài $n$ kết thúc ở mức 2, $y_n$ là số dãy dài $n$ kết thúc ở mức 1. Do đối xứng, số dãy kết thúc ở mức 3 cũng là $y_n$.
@@ -140,8 +140,8 @@ Vậy số dãy dài 6 là $99+2\cdot70=239$.
 ~chk
 r=sum(all(abs(a-b)<=1 for a,b in zip(s,s[1:])) for s in product((1,2,3),repeat=6))
 
-@ Mật khẩu không có chữ A đứng ngay trước chữ B | 2
-Một mật khẩu gồm 6 chữ cái, mỗi chữ là A, B hoặc C. Hệ thống không nhận những mật khẩu có chữ A đứng ngay trước chữ B.
+@ Mật khẩu không được nhận | 2
+Một ứng dụng yêu cầu mật khẩu gồm 6 chữ cái, mỗi chữ là A, B hoặc C. Vì người dùng hay đặt theo thứ tự bảng chữ cái nên rất dễ đoán, hệ thống không nhận những mật khẩu có chữ A đứng ngay trước chữ B. Người quản trị lo rằng quy định này làm số mật khẩu còn lại quá ít.
 Hỏi có bao nhiêu mật khẩu được nhận?
 ~ans 377 | mật khẩu
 ~sol
@@ -154,7 +154,7 @@ Vậy có 377 mật khẩu được nhận.
 r=sum('AB' not in ''.join(s) for s in product('ABC',repeat=6))
 
 @ Mười ghế quanh bàn tròn | 2
-Quanh một bàn tròn có 10 chiếc ghế đánh số từ 1 đến 10. Chủ quán đặt thẻ "giữ chỗ" lên một số ghế (có thể không ghế nào) sao cho không có hai ghế cạnh nhau cùng có thẻ.
+Quanh chiếc bàn tròn ở quán trà có 10 chiếc ghế đánh số từ 1 đến 10. Chủ quán đặt thẻ "giữ chỗ" lên một số ghế cho khách quen (có thể không ghế nào). Để khách ngồi thoải mái, chủ quán không đặt thẻ lên hai ghế cạnh nhau. Vì bàn tròn nên ghế số 10 cũng cạnh ghế số 1, và đây là chỗ nhiều người đếm sai.
 Hỏi có bao nhiêu cách đặt thẻ?
 ~fig scale=0.8
 \draw[thick,fill=nen] (0,0) circle (1.25);\foreach \i in {1,...,10}{\filldraw[fill=white,thick] ({90-36*(\i-1)}:1.75) circle (0.33);\node at ({90-36*(\i-1)}:1.75) {\footnotesize\i};}\foreach \i in {2,5,8}{\filldraw[fill=cam!50,thick] ({90-36*(\i-1)}:1.75) circle (0.33);\node at ({90-36*(\i-1)}:1.75) {\footnotesize\i};}
@@ -169,8 +169,8 @@ Tổng cộng $89+34=123$ cách.
 ~chk
 r=sum(all(not(s[i] and s[i-1]) for i in range(10)) for s in product((0,1),repeat=10))
 
-@ Chia lớp thành các nhóm tùy ý | 2
-Sáu bạn An, Bình, Chi, Dũng, Hà, Lan được chia thành các nhóm. Số nhóm và số người mỗi nhóm đều tùy ý, có thể có nhóm chỉ một người, có thể cả sáu bạn chung một nhóm. Các nhóm không có tên, chỉ quan tâm ai cùng nhóm với ai.
+@ Chia nhóm theo ý thích | 2
+Đi tham quan bảo tàng, sáu bạn An, Bình, Chi, Dũng, Hà, Lan được tự chia thành các nhóm. Số nhóm và số người mỗi nhóm đều tùy ý, có thể có nhóm chỉ một người, có thể cả sáu bạn chung một nhóm. Các nhóm không có tên, chỉ quan tâm ai cùng nhóm với ai. Mới có sáu người mà số cách chia đã lớn đến bất ngờ.
 Hỏi có bao nhiêu cách chia?
 ~ans 203 | cách
 ~sol
@@ -183,21 +183,21 @@ Vậy có 203 cách chia.
 ~chk
 r=sum(all(s[i]<=max(s[:i],default=-1)+1 for i in range(6)) for s in product(range(6),repeat=6))
 
-@ Đúng một cặp số liên tiếp | 3
-Từ tập hợp $\{1;2;3;\dots;9\}$, người ta chọn ra một tập con sao cho trong tập con có đúng một cặp hai số nguyên liên tiếp. Chẳng hạn $\{2;3;7\}$ được, còn $\{2;3;4\}$ không được vì có hai cặp.
-Hỏi có bao nhiêu tập con như vậy?
-~ans 130 | tập con
+@ Chọn ngày trực trong chín ngày | 3
+Thư viện mở cửa 9 ngày liền trong kì nghỉ, đánh số từ 1 đến 9. Minh đăng kí trực một số ngày theo ý thích, nhưng bạn muốn trong lịch trực có đúng một cặp hai ngày liên tiếp để hôm trước chuẩn bị sách, hôm sau trưng bày. Lịch của Minh là một tập con của $\{1;2;3;\dots;9\}$ có đúng một cặp hai số nguyên liên tiếp. Chẳng hạn $\{2;3;7\}$ được, còn $\{2;3;4\}$ không được vì có hai cặp.
+Hỏi có bao nhiêu lịch trực như vậy?
+~ans 130 | lịch
 ~sol
 Gọi $a_n$ là số tập con của $\{1;\dots;n\}$ không có hai số liên tiếp. Xét số $n$ có được chọn hay không, ta có $a_n=a_{n-1}+a_{n-2}$, với $a_0=1$, $a_1=2$, $a_2=3$, $a_3=5$, $a_4=8$, $a_5=13$, $a_6=21$.
 ? Giả sử cặp liên tiếp duy nhất là $k$ và $k+1$. Khi đó $k-1$ và $k+2$ không được chọn, bên trái còn các số từ 1 đến $k-2$, bên phải còn các số từ $k+3$ đến 9. Hai bên độc lập với nhau.
 Với $k=1$ hoặc $k=8$: chỉ còn một bên gồm 6 số, mỗi trường hợp có $a_6=21$ cách.
 Với $k$ từ 2 đến 7: số cách là $a_{k-2}\cdot a_{7-k}$. Lần lượt được $1\cdot13$, $2\cdot8$, $3\cdot5$, $5\cdot3$, $8\cdot2$, $13\cdot1$, tổng là $88$.
-Vậy có $2\cdot21+88=130$ tập con.
+Vậy có $2\cdot21+88=130$ lịch trực.
 ~chk
 r=sum(sum(a and b for a,b in zip(s,s[1:]))==1 for s in product((0,1),repeat=9))
 
-@ Hai bước dài không liền nhau | 3
-Một bạn lên cầu thang 12 bậc, mỗi bước lên 1 bậc hoặc 2 bậc và dừng đúng ở bậc thứ 12. Vì mỏi chân, bạn không bao giờ bước hai bước 2 bậc liền nhau.
+@ Lên cầu thang khi đang mỏi chân | 3
+Sau buổi tập thể dục, Khoa lên cầu thang 12 bậc về lớp, mỗi bước lên 1 bậc hoặc 2 bậc và dừng đúng ở bậc thứ 12. Vì mỏi chân, sau một bước 2 bậc Khoa phải nghỉ bằng một bước 1 bậc (trừ khi đã đến nơi), nghĩa là bạn không bao giờ bước hai bước 2 bậc liền nhau.
 Hỏi có bao nhiêu cách lên hết cầu thang?
 ~ans 88 | cách
 ~sol
@@ -210,9 +210,9 @@ Vậy $a_{12}=88$.
 ~chk
 r=sum(1 for k in range(6,13) for s in product((1,2),repeat=k) if sum(s)==12 and all(not(a==b==2) for a,b in zip(s,s[1:])))
 
-@ Bảng không có khối vuông một màu | 3
-Mỗi ô của bảng gồm 2 hàng và 5 cột được tô đen hoặc trắng. Người ta không muốn có khối $2\times2$ nào gồm bốn ô cùng một màu.
-Hỏi có bao nhiêu cách tô?
+@ Bảng đèn không bị chói | 3
+Một bảng quảng cáo gồm 2 hàng và 5 cột bóng đèn, mỗi bóng bật (ô trắng) hoặc tắt (ô đen). Nếu có bốn bóng tạo thành khối $2\times2$ cùng bật thì bảng quá chói, cùng tắt thì bảng có một vùng tối rất xấu. Vì thế, người thiết kế không muốn có khối $2\times2$ nào gồm bốn ô cùng một màu.
+Hỏi có bao nhiêu cách bật tắt đèn?
 ~fig scale=0.8
 \foreach \x/\y in {0/0,1/1,1/0,2/1,4/1,4/0}{\fill[gray!65] (\x,\y) rectangle (\x+1,\y+1);}\draw[thin] (0,0) grid (5,2);\draw[very thick] (0,0) rectangle (5,2);
 ~ans 634 | cách

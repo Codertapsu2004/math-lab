@@ -1,8 +1,8 @@
 intro: Các câu đều quy về một hệ bất phương trình bậc nhất hai ẩn. Em hãy gọi ẩn kèm điều kiện, viết đủ ràng buộc, vẽ miền nghiệm rồi mới so sánh giá trị tại các đỉnh. Ba câu cuối có thêm một yêu cầu khiến đỉnh không còn là nơi duy nhất cần xét.
 
-@ Xưởng mộc đóng bàn và tủ | 1
-Một xưởng mộc sản xuất bàn và tủ. Mỗi chiếc bàn cần 5 giờ cưa, 2 giờ sơn và cho lãi 600 nghìn đồng. Mỗi chiếc tủ cần 4 giờ cưa, 3 giờ sơn và cho lãi 700 nghìn đồng. Trong một tháng, bộ phận cưa làm việc không quá 200 giờ và bộ phận sơn làm việc không quá 115 giờ. Giả sử mọi sản phẩm làm ra đều bán hết.
-Hỏi lợi nhuận lớn nhất mà xưởng thu được trong một tháng là bao nhiêu triệu đồng?
+@ Kế hoạch tháng của xưởng mộc | 1
+Gần Tết, đơn đặt hàng đồ gỗ tăng mạnh nên chủ một xưởng mộc phải tính xem tháng này nên đóng bao nhiêu bàn, bao nhiêu tủ. Mỗi chiếc bàn mất 5 giờ cưa, 2 giờ sơn và lãi 600 nghìn đồng. Mỗi chiếc tủ mất 4 giờ cưa, 3 giờ sơn và lãi 700 nghìn đồng. Với số thợ hiện có, trong một tháng bộ phận cưa chỉ làm được không quá 200 giờ, bộ phận sơn không quá 115 giờ. Theo kinh nghiệm mọi năm, hàng làm ra đến đâu bán hết đến đó.
+Nếu sắp xếp công việc hợp lí nhất thì tháng này xưởng thu được lợi nhuận nhiều nhất là bao nhiêu triệu đồng?
 ~sfig x=0.11cm,y=0.11cm
 \fill[nen] (0,0)--(40,0)--(20,25)--(0,38.333)--cycle;
 \truc{-4}{64}{-4}{58}
@@ -20,9 +20,9 @@ Giá trị lớn nhất đạt tại $M(20;25)$, tọa độ của $M$ là số 
 ~chk
 r=max(0.6*x+0.7*y for x in range(60) for y in range(60) if 5*x+4*y<=200 and 2*x+3*y<=115)
 
-@ Vườn dưa và vườn bắp | 1
-Bác Năm có 8 ha đất để trồng dưa hấu và bắp. Mỗi hecta dưa hấu cần 30 ngày công và cho lãi 40 triệu đồng mỗi vụ; mỗi hecta bắp cần 10 ngày công và cho lãi 25 triệu đồng mỗi vụ. Gia đình bác chỉ sắp xếp được nhiều nhất 180 ngày công và phải trồng ít nhất 2 ha bắp để làm thức ăn chăn nuôi.
-Hỏi số tiền lãi lớn nhất bác Năm có thể thu được trong một vụ là bao nhiêu triệu đồng?
+@ Vụ mùa của bác Năm | 1
+Trước vụ mới, bác Năm ngồi tính cách chia 8 ha đất của gia đình để trồng dưa hấu và bắp. Dưa hấu cho lãi cao, 40 triệu đồng mỗi hecta một vụ, nhưng tốn công chăm sóc: mỗi hecta cần 30 ngày công. Bắp nhàn hơn, mỗi hecta chỉ cần 10 ngày công nhưng lãi 25 triệu đồng một vụ. Cả nhà bác chỉ thu xếp được nhiều nhất 180 ngày công, và phải dành ít nhất 2 ha trồng bắp để có thức ăn cho đàn bò.
+Em hãy tính giúp bác Năm: chia đất khéo nhất thì một vụ gia đình bác lãi được bao nhiêu triệu đồng?
 ~ans 275 | triệu đồng
 ~sol
 Gọi $x$, $y$ lần lượt là số hecta trồng dưa hấu và trồng bắp. Ta có hệ
@@ -35,8 +35,8 @@ Vậy tiền lãi lớn nhất là 275 triệu đồng khi trồng 5 ha dưa h�
 from scipy.optimize import linprog
 r=-linprog([-40,-25],A_ub=[[1,1],[30,10]],b_ub=[8,180],bounds=[(0,None),(2,None)]).fun
 
-@ Trộn thức ăn cho đàn bò | 1
-Một trang trại trộn hai loại thức ăn A và B cho đàn bò. Mỗi bao loại A giá 30 nghìn đồng, chứa 4 đơn vị đạm, 1 đơn vị xơ và 1 đơn vị khoáng. Mỗi bao loại B giá 20 nghìn đồng, chứa 1 đơn vị đạm, 1 đơn vị xơ và 3 đơn vị khoáng. Mỗi ngày đàn bò cần ít nhất 20 đơn vị đạm, 11 đơn vị xơ và 15 đơn vị khoáng.
+@ Bữa ăn đủ chất cho đàn bò | 1
+Kĩ sư chăn nuôi khuyên một trang trại phải bảo đảm cho đàn bò mỗi ngày ít nhất 20 đơn vị đạm, 11 đơn vị xơ và 15 đơn vị khoáng. Trang trại đang mua hai loại thức ăn trộn sẵn. Một bao loại A giá 30 nghìn đồng, chứa 4 đơn vị đạm, 1 đơn vị xơ và 1 đơn vị khoáng. Một bao loại B giá 20 nghìn đồng, chứa 1 đơn vị đạm, 1 đơn vị xơ và 3 đơn vị khoáng. Người quản lí muốn phối hợp hai loại để đàn bò vẫn đủ chất mà tốn ít tiền nhất.
 Hỏi chi phí thức ăn ít nhất cho một ngày là bao nhiêu nghìn đồng?
 ~sfig x=0.32cm,y=0.24cm
 \fill[nen] (0,20)--(3,8)--(9,2)--(15,0)--(18,0)--(18,23)--(0,23)--cycle;
@@ -57,9 +57,9 @@ Chi phí ít nhất là 250 nghìn đồng, khi dùng 3 bao loại A và 8 bao l
 ~chk
 r=min(30*x+20*y for x in range(40) for y in range(40) if 4*x+y>=20 and x+y>=11 and x+3*y>=15)
 
-@ Quầy trà trong hội chợ | 1
-Nhóm học sinh mở quầy bán trà đào và trà sữa. Mỗi li trà đào cần 200 ml nước trà và 30 g đường, lãi 12 nghìn đồng. Mỗi li trà sữa cần 150 ml nước trà và 45 g đường, lãi 15 nghìn đồng. Nhóm chuẩn bị được 6 lít nước trà và 1,35 kg đường.
-Hỏi nhóm có thể lãi nhiều nhất bao nhiêu nghìn đồng?
+@ Gian hàng gây quỹ ngày hội trường | 1
+Trong ngày hội xuân của trường, lớp 10A mở một quầy nước gây quỹ ủng hộ các bạn vùng cao, bán hai món là trà đào và trà sữa. Mỗi li trà đào cần 200 ml nước trà, 30 g đường và lãi 12 nghìn đồng. Mỗi li trà sữa cần 150 ml nước trà, 45 g đường và lãi 15 nghìn đồng. Buổi sáng, cả lớp đã ủ sẵn 6 lít nước trà và mang theo 1,35 kg đường. Các bạn tin rằng pha bao nhiêu cũng sẽ bán hết.
+Hỏi quầy nước của lớp có thể lãi nhiều nhất bao nhiêu nghìn đồng?
 ~ans 480 | nghìn đồng
 ~sol
 Gọi $x$, $y$ lần lượt là số li trà đào và trà sữa. Đổi 6 lít $=6000$ ml và 1,35 kg $=1350$ g, ta có
@@ -71,9 +71,9 @@ Vậy nhóm lãi nhiều nhất 480 nghìn đồng khi pha 15 li trà đào và 
 ~chk
 r=max(12*x+15*y for x in range(60) for y in range(60) if 200*x+150*y<=6000 and 30*x+45*y<=1350)
 
-@ Đọc miền nghiệm từ hình vẽ | 2
-Một công ty du lịch mỗi ngày tổ chức $x$ tour loại A và $y$ tour loại B. Các ràng buộc về xe, hướng dẫn viên và giờ hoạt động xác định miền nghiệm là ngũ giác được tô màu trong hình vẽ (mỗi ô vuông nhỏ có cạnh ứng với 1 đơn vị trên trục). Mỗi tour loại A lãi 2 triệu đồng, mỗi tour loại B lãi 5 triệu đồng.
-Hỏi lợi nhuận lớn nhất trong một ngày của công ty là bao nhiêu triệu đồng?
+@ Đọc phương án kinh doanh từ hình vẽ | 2
+Trong buổi họp đầu tuần của một công ty du lịch, trưởng phòng điều hành chiếu lên bảng hình vẽ bên dưới. Mỗi ngày công ty tổ chức $x$ tour loại A và $y$ tour loại B; số xe, số hướng dẫn viên và giờ hoạt động chỉ cho phép chọn các phương án ứng với những điểm trong ngũ giác được tô màu (mỗi ô vuông nhỏ có cạnh ứng với 1 đơn vị trên trục). Mỗi tour loại A lãi 2 triệu đồng, mỗi tour loại B lãi 5 triệu đồng.
+Nếu em là người ra quyết định, em sẽ chọn phương án có lợi nhuận một ngày lớn nhất là bao nhiêu triệu đồng?
 ~fig scale=0.62
 \fill[nen] (0,0)--(0,5)--(3,6)--(7,4)--(8,0)--cycle;
 \draw[gray!50,thin] (0,0) grid (9,7);
@@ -93,8 +93,8 @@ P=[(0,0),(0,5),(3,6),(7,4),(8,0)]
 ins=lambda x,y:all((P[(i+1)%5][0]-P[i][0])*(y-P[i][1])-(P[(i+1)%5][1]-P[i][1])*(x-P[i][0])<=0 for i in range(5))
 r=max(2*x+5*y for x in range(10) for y in range(8) if ins(x,y))
 
-@ Thuê xe đi cứu trợ | 2
-Một đoàn cứu trợ gồm 180 tình nguyện viên mang theo 11,2 tấn hàng, cần thuê xe để đi trong một chuyến. Xe loại A chở được nhiều nhất 30 người và 0,8 tấn hàng, giá thuê 5 triệu đồng một xe. Xe loại B chở được nhiều nhất 15 người và 2 tấn hàng, giá thuê 4 triệu đồng một xe. Nơi cho thuê chỉ còn 8 xe loại A và 9 xe loại B.
+@ Chuyến xe đến vùng lũ | 2
+Nghe tin một huyện miền núi bị lũ chia cắt, 180 tình nguyện viên lập tức gom được 11,2 tấn hàng và cần thuê xe để đi ngay trong một chuyến. Nhà xe còn 8 xe loại A và 9 xe loại B. Xe loại A chở được nhiều nhất 30 người và 0,8 tấn hàng, giá thuê 5 triệu đồng một xe. Xe loại B chở được nhiều nhất 15 người và 2 tấn hàng, giá thuê 4 triệu đồng một xe. Ban tổ chức muốn tiết kiệm tiền thuê xe để dành thêm cho bà con.
 Hỏi chi phí thuê xe thấp nhất là bao nhiêu triệu đồng?
 ~sfig scale=0.62
 \fill[nen] (1.5,9)--(4,4)--(8,2.4)--(8,9)--cycle;
@@ -114,9 +114,9 @@ Vậy chi phí thấp nhất là 36 triệu đồng, khi thuê 4 xe mỗi loại
 ~chk
 r=min(5*x+4*y for x in range(9) for y in range(10) if 30*x+15*y>=180 and 0.8*x+2*y>=11.2-1e-9)
 
-@ Chiến dịch quảng cáo trên mạng | 2
-Một cửa hàng dành 24 triệu đồng để quảng cáo trên mạng xã hội trong một tháng. Mỗi video có chi phí 3 triệu đồng và mang về trung bình 12 nghìn lượt xem. Mỗi bài viết có chi phí 1 triệu đồng và mang về trung bình 5 nghìn lượt xem. Nhóm nội dung chỉ làm được nhiều nhất 6 video và tổng số video, bài viết không quá 14.
-Hỏi số lượt xem trung bình lớn nhất mà cửa hàng có thể đạt được là bao nhiêu nghìn lượt?
+@ Đưa sản phẩm quê nhà lên mạng | 2
+Một cửa hàng bán đặc sản quê dành 24 triệu đồng để giới thiệu sản phẩm trên mạng xã hội trong một tháng. Làm một video tốn 3 triệu đồng và mang về trung bình 12 nghìn lượt xem. Viết một bài giới thiệu tốn 1 triệu đồng và mang về trung bình 5 nghìn lượt xem. Nhóm nội dung ít người nên mỗi tháng chỉ quay được nhiều nhất 6 video, và tổng số video, bài viết không quá 14.
+Hỏi cửa hàng có thể đạt được nhiều nhất trung bình bao nhiêu nghìn lượt xem trong tháng đó?
 ~ans 105 | nghìn lượt
 ~sol
 Gọi $x$, $y$ lần lượt là số video và số bài viết ($x,y\in\mathbb N$). Các ràng buộc là
@@ -128,9 +128,9 @@ Vậy số lượt xem lớn nhất là 105 nghìn lượt, khi làm 5 video và
 ~chk
 r=max(12*x+5*y for x in range(7) for y in range(15) if 3*x+y<=24 and x+y<=14)
 
-@ Chia tiền đầu tư vào ba kênh | 2
-Cô Hương có 500 triệu đồng và muốn chia hết số tiền này vào ba kênh trong một năm: gửi tiết kiệm lãi 5%, mua trái phiếu lãi 7% và mua chứng chỉ quỹ với lợi nhuận dự kiến 10%. Để giảm rủi ro, cô đặt ra các nguyên tắc: gửi tiết kiệm ít nhất 100 triệu đồng, mua chứng chỉ quỹ không quá 120 triệu đồng và số tiền mua chứng chỉ quỹ không vượt quá một nửa số tiền mua trái phiếu.
-Hỏi số tiền lãi dự kiến lớn nhất sau một năm là bao nhiêu triệu đồng?
+@ Không bỏ hết trứng vào một giỏ | 2
+Cô Hương có 500 triệu đồng tiền tiết kiệm. Nghe lời khuyên "không nên bỏ hết trứng vào một giỏ", cô chia toàn bộ số tiền vào ba kênh trong một năm: gửi tiết kiệm lãi 5%, mua trái phiếu lãi 7% và mua chứng chỉ quỹ với lợi nhuận dự kiến 10%. Kênh lãi càng cao thì rủi ro càng lớn, nên cô tự đặt ra các nguyên tắc: gửi tiết kiệm ít nhất 100 triệu đồng, mua chứng chỉ quỹ không quá 120 triệu đồng, và số tiền mua chứng chỉ quỹ không vượt quá một nửa số tiền mua trái phiếu.
+Nếu vẫn giữ đúng các nguyên tắc đó thì sau một năm, số tiền lãi dự kiến lớn nhất của cô là bao nhiêu triệu đồng?
 ~sfig x=0.0145cm,y=0.03cm
 \fill[nen] (0,0)--(240,120)--(280,120)--(400,0)--cycle;
 \truc{-25}{450}{-15}{165}
@@ -150,9 +150,9 @@ Vậy tiền lãi dự kiến lớn nhất là 36,6 triệu đồng, khi mua 280
 from scipy.optimize import linprog
 r=-linprog([-.05,-.07,-.1],A_eq=[[1,1,1]],b_eq=[500],A_ub=[[0,-.5,1]],b_ub=[0],bounds=[(100,None),(0,None),(0,120)]).fun
 
-@ Hai kho hàng, hai siêu thị | 2
-Một công ty có hai kho gạo: kho I chứa 30 tấn, kho II chứa 25 tấn. Công ty cần chuyển đủ 22 tấn cho siêu thị A và 28 tấn cho siêu thị B. Cước vận chuyển mỗi tấn gạo từ các kho đến các siêu thị (đơn vị: trăm nghìn đồng) được ghi trên sơ đồ.
-Hỏi tổng cước vận chuyển thấp nhất là bao nhiêu triệu đồng?
+@ Chở gạo ra siêu thị | 2
+Một công ty lương thực có hai kho gạo: kho I đang chứa 30 tấn, kho II đang chứa 25 tấn. Sáng mai, công ty phải giao đủ 22 tấn cho siêu thị A và 28 tấn cho siêu thị B. Các tuyến đường dài ngắn khác nhau nên cước chở mỗi tấn gạo cũng khác nhau; giá cước từng tuyến (đơn vị: trăm nghìn đồng mỗi tấn) được người điều phối ghi trên sơ đồ.
+Hỏi nếu phân chia lượng gạo trên các tuyến hợp lí nhất thì tổng cước vận chuyển là bao nhiêu triệu đồng?
 ~fig scale=1
 \node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (I) at (0,1.8) {Kho I: 30 t};
 \node[draw,thick,fill=nen,minimum width=1.9cm,minimum height=0.8cm] (J) at (0,0) {Kho II: 25 t};
@@ -173,8 +173,8 @@ Vậy tổng cước thấp nhất là 309 trăm nghìn đồng, tức là 30,9 
 ~chk
 r=min(5*x+8*y+6*(22-x)+7*(28-y) for x in range(23) for y in range(29) if x+y<=30 and 50-x-y<=25)/10
 
-@ Nhà máy điện dùng hai loại than | 2
-Một nhà máy nhiệt điện nhỏ trộn hai loại than để đốt. Mỗi tấn than loại I giá 2 triệu đồng, tạo ra 20 đơn vị điện và thải 3 đơn vị khí độc. Mỗi tấn than loại II giá 2,1 triệu đồng, tạo ra 15 đơn vị điện và thải 1 đơn vị khí độc. Mỗi ngày nhà máy phải sản xuất ít nhất 300 đơn vị điện và không được thải quá 30 đơn vị khí độc.
+@ Đủ điện mà không khí vẫn sạch | 2
+Một nhà máy nhiệt điện nhỏ phải cân bằng hai yêu cầu: cấp đủ điện cho khu dân cư và giữ lượng khí thải dưới mức cho phép. Mỗi tấn than loại I giá 2 triệu đồng, tạo ra 20 đơn vị điện và thải 3 đơn vị khí độc. Mỗi tấn than loại II giá 2,1 triệu đồng, tạo ra 15 đơn vị điện nhưng chỉ thải 1 đơn vị khí độc. Mỗi ngày nhà máy phải sản xuất ít nhất 300 đơn vị điện và không được thải quá 30 đơn vị khí độc. Hai loại than có thể trộn theo tỉ lệ tùy ý.
 Hỏi chi phí mua than thấp nhất mỗi ngày là bao nhiêu triệu đồng?
 ~sfig x=0.3cm,y=0.19cm
 \fill[nen] (0,20)--(6,12)--(0,30)--cycle;
@@ -194,9 +194,9 @@ Vậy chi phí thấp nhất là 37,2 triệu đồng mỗi ngày, khi dùng 6 t
 from scipy.optimize import linprog
 r=linprog([2,2.1],A_ub=[[-20,-15],[3,1]],b_ub=[-300,30],bounds=[(0,None),(0,None)]).fun
 
-@ Đếm phương án mua vé | 2
-Một nhóm bạn có 300 nghìn đồng để mua vé trò chơi trong công viên. Vé loại I giá 20 nghìn đồng, vé loại II giá 30 nghìn đồng. Nhóm muốn mua mỗi loại ít nhất 1 vé, tổng số vé không quá 12 và không nhất thiết phải dùng hết tiền.
-Hỏi nhóm có bao nhiêu phương án mua vé khác nhau?
+@ Mua vé trò chơi trong công viên | 2
+Cuối tuần, một nhóm bạn góp được 300 nghìn đồng để mua vé trò chơi trong công viên. Vé loại I (đu quay, nhà bóng) giá 20 nghìn đồng, vé loại II (tàu lượn, nhà ma) giá 30 nghìn đồng. Cả nhóm thống nhất mua mỗi loại ít nhất 1 vé và tổng số vé không quá 12 để còn kịp giờ về. Tiền thừa sẽ dùng để mua nước uống nên không nhất thiết phải tiêu hết.
+Hỏi nhóm bạn có bao nhiêu phương án mua vé khác nhau?
 ~sfig scale=0.5
 \fill[nen] (1,1)--(11,1)--(6,6)--(1,9.333)--cycle;
 \draw[gray!45,thin] (0,0) grid (13,11);
@@ -216,9 +216,9 @@ Vậy có $51+4+3+1=59$ phương án.
 ~chk
 r=sum(1 for x in range(1,20) for y in range(1,20) if 2*x+3*y<=30 and x+y<=12)
 
-@ Đỉnh của miền nghiệm không nguyên | 3
-Một cửa hàng nhập hai loại máy lọc nước. Mỗi máy loại lớn cần 5 m² mặt bằng trưng bày và 3 triệu đồng tiền đặt cọc, lãi 7 trăm nghìn đồng. Mỗi máy loại nhỏ cần 3 m² mặt bằng và 5 triệu đồng tiền đặt cọc (do là hàng nhập khẩu), lãi 9 trăm nghìn đồng. Cửa hàng có 38 m² mặt bằng và 40 triệu đồng để đặt cọc.
-Hỏi cửa hàng có thể lãi nhiều nhất bao nhiêu trăm nghìn đồng?
+@ Nhập máy lọc nước về cửa hàng | 3
+Mùa khô, nhu cầu mua máy lọc nước tăng cao nên một cửa hàng ở thị trấn định nhập thêm hai loại máy. Mỗi máy loại lớn cần 5 m² mặt bằng trưng bày, 3 triệu đồng tiền đặt cọc và lãi 7 trăm nghìn đồng. Mỗi máy loại nhỏ chỉ cần 3 m² mặt bằng nhưng là hàng nhập khẩu nên phải đặt cọc 5 triệu đồng, lãi 9 trăm nghìn đồng. Cửa hàng còn trống 38 m² mặt bằng và có 40 triệu đồng để đặt cọc.
+Hỏi cửa hàng có thể lãi nhiều nhất bao nhiêu trăm nghìn đồng? Em nhớ rằng số máy phải là số nguyên.
 ~sfig scale=0.62
 \fill[nen] (0,0)--(7.6,0)--(4.375,5.375)--(0,8)--cycle;
 \draw[gray!45,thin] (0,0) grid (10,9);
@@ -237,9 +237,9 @@ Vậy lãi nhiều nhất là 75 trăm nghìn đồng, khi nhập 3 máy loại 
 ~chk
 r=max(7*x+9*y for x in range(20) for y in range(20) if 5*x+3*y<=38 and 3*x+5*y<=40)
 
-@ Giá trung bình của một mẻ cà phê | 3
-Một xưởng rang trộn $x$ kg cà phê Arabica giá 300 nghìn đồng/kg với $y$ kg cà phê Robusta giá 180 nghìn đồng/kg trong mỗi mẻ. Do máy rang và yêu cầu về hương vị, các khối lượng phải thỏa mãn $2x+y\le64$, $x\ge10$, $y\ge8$ và $x+y\ge20$.
-Hỏi giá trung bình lớn nhất của một kilôgam cà phê sau khi trộn là bao nhiêu nghìn đồng (làm tròn kết quả đến hàng đơn vị)?
+@ Công thức cho một mẻ cà phê ngon | 3
+Một xưởng rang ở Tây Nguyên trộn $x$ kg cà phê Arabica giá 300 nghìn đồng/kg với $y$ kg cà phê Robusta giá 180 nghìn đồng/kg trong mỗi mẻ. Arabica thơm và đắt hơn nên tỉ lệ Arabica càng nhiều thì giá mỗi kilôgam thành phẩm càng cao. Tuy nhiên, công suất của máy rang và yêu cầu về hương vị buộc các khối lượng phải thỏa mãn $2x+y\le64$, $x\ge10$, $y\ge8$ và $x+y\ge20$.
+Hỏi giá trung bình của một kilôgam cà phê sau khi trộn có thể cao nhất là bao nhiêu nghìn đồng (làm tròn kết quả đến hàng đơn vị)?
 ~sfig x=0.13cm,y=0.1cm
 \fill[nen] (10,10)--(12,8)--(28,8)--(10,44)--cycle;
 \truc{-3}{38}{-4}{56}
@@ -261,8 +261,8 @@ Khi đó $T=180+\dfrac{120}{1+\frac27}=180+\dfrac{840}{9}\approx273,3$. Làm tr�
 ~chk
 r=max((300*x+180*y)/(x+y) for x in np.arange(10,33,0.25) for y in np.arange(8,60,0.25) if 2*x+y<=64 and x+y>=20)
 
-@ Trạm cứu hộ gần trung tâm nhất | 3
-Trên bản đồ hệ trục $Oxy$ (đơn vị trên mỗi trục là 1 km), trung tâm điều hành đặt tại gốc tọa độ $O$. Khu đất được phép xây trạm cứu hộ gồm các điểm $(x;y)$ thỏa mãn $2x+y\ge8$, $x+3y\ge9$, $x\ge0$ và $y\ge0$.
+@ Chọn nơi đặt trạm cứu hộ | 3
+Một tỉnh ven biển muốn xây thêm trạm cứu hộ, càng gần trung tâm điều hành càng tốt để xe xuất phát kịp thời. Trên bản đồ có hệ trục $Oxy$ (đơn vị trên mỗi trục là 1 km), trung tâm điều hành đặt tại gốc tọa độ $O$. Vì phải tránh khu dân cư và vùng đất trũng, trạm chỉ được xây ở những điểm $(x;y)$ thỏa mãn $2x+y\ge8$, $x+3y\ge9$, $x\ge0$ và $y\ge0$.
 Hỏi trạm cứu hộ có thể đặt cách trung tâm điều hành một khoảng nhỏ nhất bằng bao nhiêu kilômét (làm tròn kết quả đến hàng phần trăm)?
 ~sfig scale=0.6
 \fill[nen] (0,8)--(3,2)--(9,0)--(10,0)--(10,9)--(0,9)--cycle;
@@ -285,8 +285,8 @@ Vậy khoảng cách nhỏ nhất là $\sqrt{13}\approx3,61$ km.
 from scipy.optimize import minimize
 r=min(sqrt(minimize(lambda p:p[0]**2+p[1]**2,s,constraints=[dict(type='ineq',fun=lambda p:2*p[0]+p[1]-8),dict(type='ineq',fun=lambda p:p[0]+3*p[1]-9)],bounds=[(0,None),(0,None)]).fun) for s in ([5,5],[1,8],[8,1]))
 
-@ Khi giá bán thay đổi | 3
-Một cơ sở sản xuất mỗi ngày làm $x$ sản phẩm loại A và $y$ sản phẩm loại B với các ràng buộc $x+2y\le16$, $x+y\le10$, $2x+y\le18$, $x\ge0$, $y\ge0$. Mỗi sản phẩm loại B lãi 50 nghìn đồng, mỗi sản phẩm loại A lãi $m$ nghìn đồng, trong đó $m$ là số nguyên dương thay đổi theo thị trường. Hiện nay cơ sở làm 4 sản phẩm loại A và 6 sản phẩm loại B mỗi ngày.
+@ Khi giá thị trường lên xuống | 3
+Một cơ sở làm đồ thủ công mỗi ngày hoàn thành $x$ chiếc giỏ mây (loại A) và $y$ chiếc đèn lồng (loại B). Nguyên liệu, nhân công và giờ làm việc dẫn đến các ràng buộc $x+2y\le16$, $x+y\le10$, $2x+y\le18$, $x\ge0$, $y\ge0$. Mỗi sản phẩm loại B lãi ổn định 50 nghìn đồng, còn mỗi sản phẩm loại A lãi $m$ nghìn đồng, trong đó $m$ là số nguyên dương thay đổi theo thị trường. Lâu nay cơ sở vẫn làm 4 sản phẩm loại A và 6 sản phẩm loại B mỗi ngày, và chủ cơ sở muốn biết khi giá lên xuống thì có cần đổi kế hoạch hay không.
 Hỏi có bao nhiêu giá trị của $m$ để phương án hiện nay vẫn cho lợi nhuận lớn nhất?
 ~sfig scale=0.52
 \fill[nen] (0,0)--(0,8)--(4,6)--(8,2)--(9,0)--cycle;

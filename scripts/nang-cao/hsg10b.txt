@@ -2,7 +2,6 @@
 out: SGK lớp 10 chỉ hỏi có bao nhiêu hoán vị. Dạng này hỏi về tính chất của hoán vị, kiến thức thêm là bất đẳng thức AM–GM và lập luận.
 brief: Các số lệch khỏi chỗ của mình bao xa, cần đổi chỗ mấy lần để xếp lại cho đúng.
 seen: HSG quốc gia Việt Nam 2026–2027 bài 1 (tổng căn bậc ba của độ lệch), Baltic Way 2014 bài 7 (tổng độ lệch bằng 450 với 30 số), vòng loại olympic toán trẻ Nhật Bản 2026 bài 9 (số nào cũng thuộc đúng hai nghịch thế), AIME (Mỹ) 2018 đề II bài 11, đề cử Balkan 2019 bài C1 (100 cặp đôi đổi chỗ).
-tin: Số nghịch thế là số lần đổi chỗ của thuật toán sắp xếp nổi bọt, và máy đếm nó rất nhanh bằng sắp xếp trộn. Bài Dirigent của COCI 2022–2023 vòng 3 và bài Maximize Minimum Difference của USACO tháng 12 năm 2024 cũng xoay quanh hoán vị.
 lead: Muốn biết một dãy lộn xộn đến đâu, phải có một con số đo độ lộn xộn. Hai con số hay dùng là tổng các độ lệch $|x_i-i|$ và số nghịch thế, tức số cặp mà số lớn đứng trước số nhỏ. Chọn đúng con số đo thì bài toán gần như xong.
 lessons: 10-24
 f: Tổng độ lệch, k chẵn :: |x_1-1|+|x_2-2|+\dots+|x_k-k|\le\dfrac{k^2}2
@@ -23,7 +22,7 @@ trap: Lẫn đổi chỗ hai vật đứng cạnh nhau với đổi chỗ hai v�
 --- ex | HSG | Đi lệch càng xa càng tốt
 src: Phỏng theo bài 1, đề chọn HSG quốc gia môn Toán 2026–2027, thi ngày 30/12/2026
 href: https://irukaedu.vn/tai-lieu/de-thi-hoc-sinh-gioi-quoc-gia-mon-toan
-q: Xét các hoán vị $(x_1;\ x_2;\ \dots;\ x_{32})$ của 32 số nguyên dương đầu tiên. Tìm giá trị lớn nhất của $T=\sqrt{|x_1-1|}+\sqrt{|x_2-2|}+\dots+\sqrt{|x_{32}-32|}$.
+q: Trong một trò chơi vận động, 32 bạn mang số từ 1 đến 32 đứng vào 32 vị trí cũng đánh số từ 1 đến 32, mỗi vị trí một bạn. Bạn đứng ở vị trí $k$ mang số $x_k$ và đem về cho cả lớp $\sqrt{|x_k-k|}$ điểm, nghĩa là đứng càng lệch thì càng được nhiều điểm. Như vậy $(x_1;\ x_2;\ \dots;\ x_{32})$ là một hoán vị của 32 số nguyên dương đầu tiên và tổng điểm của lớp là $T=\sqrt{|x_1-1|}+\sqrt{|x_2-2|}+\dots+\sqrt{|x_{32}-32|}$. Tìm giá trị lớn nhất của $T$.
 ans: 128 | 0.01 |
 hint: Bỏ dấu căn đi trước đã: tổng $|x_1-1|+\dots+|x_{32}-32|$ lớn nhất bằng bao nhiêu?
 hint: Căn bậc hai tăng chậm dần, nên với cùng một tổng, $T$ lớn nhất khi 32 độ lệch bằng nhau. Mỗi độ lệch khi đó bằng bao nhiêu? Dùng con số ấy để chọn hằng số trong AM–GM.
@@ -43,7 +42,7 @@ look: Đề thật dùng căn bậc ba với 54 số, đáp số 162. Cách làm
 look: Dãy đảo ngược $32,\ 31,\ \dots,\ 1$ cũng có tổng độ lệch 512 nhưng $T$ chỉ khoảng $120,8$, vì các độ lệch không đều nhau.
 --- ex | HSG | Xếp lại giá sách bằng cách đổi hai quyển cạnh nhau
 solFig: nc-nghich-the
-q: Bảy quyển truyện đánh số từ 1 đến 7 đang đứng trên giá theo thứ tự từ trái sang phải là 4, 1, 6, 3, 7, 2, 5. Mỗi lần được đổi chỗ hai quyển đứng cạnh nhau. Cần ít nhất bao nhiêu lần đổi để các quyển đứng đúng thứ tự từ 1 đến 7?
+q: Bộ truyện bảy quyển đánh số từ 1 đến 7 bị ai đó xếp lộn xộn, đang đứng trên giá theo thứ tự từ trái sang phải là 4, 1, 6, 3, 7, 2, 5. Giá sách chật nên mỗi lần chỉ đổi chỗ được hai quyển đứng cạnh nhau. Hỏi cần ít nhất bao nhiêu lần đổi để các quyển đứng đúng thứ tự từ 1 đến 7?
 ans: 9 | 0.4 | lần
 hint: Tìm một con số bằng 0 khi sách đã đúng thứ tự, và mỗi lần đổi chỗ chỉ thay đổi 1 đơn vị.
 hint: Đếm các cặp quyển mà quyển số lớn đứng bên trái quyển số nhỏ.
@@ -61,8 +60,8 @@ look: Hình ở lời giải vẽ đường đi của từng quyển, từ hàng
 look: Nếu được đổi hai quyển bất kì thì chỉ cần 5 lần. Quyển 4 đứng ở chỗ 1, quyển 3 ở chỗ 4, quyển 6 ở chỗ 3, quyển 2 ở chỗ 6, quyển 1 ở chỗ 2: năm quyển này đổi chỗ vòng quanh cho nhau, cần 4 lần. Hai quyển 7 và 5 đổi chỗ cho nhau, cần 1 lần.
 --- ex | HSG | Không cắt được ở đâu cả
 src: Phỏng theo AIME (Mỹ) 2018 đề II bài 11, đề gốc dùng 6 số
-q: Có bao nhiêu hoán vị $(a_1;\ a_2;\ a_3;\ a_4;\ a_5)$ của các số từ 1 đến 5 sao cho với mỗi $k=1;\ 2;\ 3;\ 4$, trong $k$ số đầu tiên luôn có ít nhất một số lớn hơn $k$?
-ans: 71 | 0.4 | hoán vị
+q: Năm toa tàu đánh số từ 1 đến 5 được nối thành một hàng theo thứ tự $(a_1;\ a_2;\ a_3;\ a_4;\ a_5)$. Người điều độ gọi đoàn tàu là "cắt được" sau toa thứ $k$ nếu $k$ toa đầu tiên chính là các toa mang số từ 1 đến $k$, vì khi đó có thể tách đôi đoàn tàu để sắp xếp riêng từng phần. Hỏi có bao nhiêu cách nối mà không cắt được ở đâu cả, nghĩa là với mỗi $k=1;\ 2;\ 3;\ 4$, trong $k$ số đầu tiên luôn có ít nhất một số lớn hơn $k$?
+ans: 71 | 0.4 | cách
 hint: Hoán vị vi phạm tại $k$ khi $k$ số đầu đều không vượt quá $k$. Khi đó $k$ số đầu là những số nào?
 hint: Một hoán vị có thể vi phạm ở nhiều chỗ. Hãy phân loại theo chỗ vi phạm đầu tiên.
 # Hiểu điều kiện
@@ -82,7 +81,6 @@ look: Ba hoán vị của 3 số không cắt được là $231$, $312$, $321$. 
 out: Không có trong SGK. Chỉ cần lập luận, phép chia có dư và cách viết số trong hệ nhị phân.
 brief: Bốc sỏi, chia đống: ai có cách chơi chắc thắng và phải đi nước nào.
 seen: AIME (Mỹ) 2024 đề I bài 3 (bốc 1 hoặc 4 quân), Baltic Way 2015 bài 6 (hai đống 10 000 và 20 000 quân), Baltic Way 2010 bài 9 (1000 que diêm), Benelux 2011 bài 4 (cộng 1 hoặc gấp đôi), HSG Duyên hải và Đồng bằng Bắc Bộ lớp 10 (2023–2024, trò chơi tô bảng).
-tin: Bài Trò chơi chẵn lẻ trong đề HSG quốc gia môn Tin 2011, bài Palindrome Game của USACO tháng 2 năm 2024, bài Trokut của COCI 2023–2024 vòng 5. Máy lập bảng thắng, thua từ thế nhỏ đến thế lớn, đúng như em làm trên giấy ở bài mẫu 1. Cách xét chẵn lẻ từng cột ở bài mẫu 2 chính là phép XOR có sẵn trong mọi ngôn ngữ lập trình.
 lead: Trong các trò chơi này không có may rủi, hai người đều biết hết thế cờ, nên ngay từ đầu đã xác định được ai thắng nếu cả hai chơi đúng. Việc của em là tìm ra những thế thua: thế mà người đến lượt đi kiểu gì cũng trao phần thắng cho đối thủ.
 lessons: 10-1, 10-23
 f: Thế thua :: \text{mọi nước đi đều dẫn tới thế thắng}
@@ -104,7 +102,7 @@ trap: Chỉ chứng minh một trong hai điều ở bước 3.
 trap: Nhầm "người bốc viên cuối thắng" với "người bốc viên cuối thua".
 --- ex | HSG | Bốc 1, 3 hoặc 4 viên
 src: Phỏng theo AIME (Mỹ) 2024 đề I bài 3, đề gốc cho bốc 1 hoặc 4 quân
-q: Có một đống $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt bốc 1, 3 hoặc 4 viên. Ai bốc được viên cuối cùng thì thắng. Với $n$ từ 1 đến 2027, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
+q: Ngồi ở bờ suối, hai bạn gom $n$ viên sỏi thành một đống rồi chơi một trò chơi: lần lượt bốc, mỗi lượt bốc 1, 3 hoặc 4 viên, ai bốc được viên cuối cùng thì thắng. Chơi vài ván, bạn đi sau nhận ra với một số giá trị của $n$, mình luôn thắng dù bạn kia bốc thế nào. Với $n$ từ 1 đến 2027, hỏi có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
 ans: 579 | 0.4 | giá trị
 hint: Ghi bảng thắng, thua cho $n=0,\ 1,\ 2,\ \dots,\ 9$. Số 0 là thế thua vì người đến lượt không còn gì để bốc và đối thủ vừa bốc viên cuối.
 hint: Các thế thua đầu tiên là $0,\ 2,\ 7,\ 9$. Khoảng cách giữa chúng gợi ý chu kì nào?
@@ -122,7 +120,7 @@ end: Có 579 giá trị của $n$.
 look: Người đi sau không cần nhớ gì nhiều: sau mỗi lượt của mình, để lại số sỏi chia 7 dư 0 hoặc 2.
 look: Nếu chỉ được bốc 1, 2 hoặc 3 viên thì thế thua là các số chia hết cho 4, vì luôn bù được cho đủ 4. Với $1;\ 3;\ 4$ thì không bù được như vậy nên phải lập bảng.
 --- ex | HSG | Ba đống sỏi
-q: Có ba đống sỏi gồm 5, 6 và 9 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc từ đống đó ít nhất một viên, có thể bốc cả đống. Ai bốc được viên cuối cùng thì thắng. Người đi trước có đúng một nước đi đầu tiên chắc thắng, đó là bốc ở đống 9 viên. Phải bốc bao nhiêu viên?
+q: Trong trò chơi dân gian bốc sỏi, trước mặt hai người có ba đống sỏi gồm 5, 6 và 9 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc từ đống đó ít nhất một viên, có thể bốc cả đống. Ai bốc được viên cuối cùng thì thắng. Người đi trước có đúng một nước đi đầu tiên chắc thắng, đó là bốc ở đống 9 viên. Hỏi người đó phải bốc bao nhiêu viên?
 ans: 6 | 0.4 | viên
 hint: Nếu chỉ có hai đống bằng nhau, người đi sau thắng bằng cách nào?
 hint: Viết 5, 6, 9 trong hệ nhị phân, đặt thẳng cột. "Bằng nhau" của hai đống được mở rộng thành "mỗi cột có chẵn số 1".
@@ -143,8 +141,7 @@ end: Người đi trước phải bốc 6 viên ở đống 9 viên, để lại
 look: Kiểm tra lại: $0101$, $0110$, $0011$ có cột nào cũng hai số 1.
 look: Trò chơi này tên là Nim. Rất nhiều trò chơi khác nhìn rất khác nhưng quy được về Nim, nên nó là bài đầu tiên khi học lí thuyết trò chơi ở cả Toán lẫn Tin.
 --- ex | HSG | Chỉ được bốc số đối xứng
-src: Phỏng theo bài Palindrome Game, olympic tin học Mỹ USACO tháng 2 năm 2024
-q: Có một đống $S$ viên sỏi. Hai người lần lượt bốc, mỗi lượt phải bốc một số viên là số đối xứng, tức là đọc xuôi hay đọc ngược đều như nhau, chẳng hạn 7, 44, 121. Ai đến lượt mà không còn sỏi thì thua. Với $S$ từ 1 đến 2027, có bao nhiêu giá trị của $S$ để người đi sau có cách chơi chắc thắng?
+q: Hai bạn nghĩ ra luật mới cho trò bốc sỏi: từ một đống $S$ viên, hai người lần lượt bốc, mỗi lượt phải bốc một số viên là số đối xứng, tức là đọc xuôi hay đọc ngược đều như nhau, chẳng hạn 7, 44, 121. Ai đến lượt mà không còn sỏi thì thua. Luật nghe rất lạ nhưng quy luật thắng thua lại đơn giản bất ngờ. Với $S$ từ 1 đến 2027, hỏi có bao nhiêu giá trị của $S$ để người đi sau có cách chơi chắc thắng?
 ans: 202 | 0.4 | giá trị
 hint: $S$ từ 1 đến 9 thì người đi trước làm gì? $S=10$ thì sao?
 hint: Chữ số tận cùng của một số đối xứng có thể là 0 không?
@@ -165,7 +162,6 @@ look: Đề gốc cho $S$ dài tới 100 000 chữ số. Không máy nào chơi 
 out: Không có trong SGK. Kiến thức cần là phép đếm, số dư và quy nạp toán học.
 brief: Lát kín bảng bằng các viên gạch cho trước: khi nào được, khi nào không.
 seen: Ấn Độ INMO 2020 bài 6 (thanh 3 × 1 phủ bảng 5 × 5), EGMO 2015 bài 2 và EGMO 2022 bài 5 (xếp domino), olympic Toàn Liên Xô 1963 bài 7 (domino trên bảng 6 × 6 và 8 × 8), Baltic Way 2008 bài 15.
-tin: Bài viên gạch chữ L là ví dụ mở đầu của kĩ thuật chia để trị: chia bảng làm bốn, giải bốn bảng nhỏ rồi ghép lại. Vòng 1 olympic tin học Iran nhiều lần có câu lát domino, như khóa 25 (bảng 10 × 21) và khóa 27 (bảng 8 × 8).
 lead: Thử lát mãi không được thì vẫn chưa phải là chứng minh. Cách chứng minh gọn nhất là tô màu bảng sao cho viên gạch nào cũng phủ số ô mỗi màu như nhau, rồi chỉ ra bảng không có đủ số ô như thế.
 lessons: 10-1, 10-23
 f: Mỗi viên phủ mỗi màu như nhau :: \text{lát được}\Rightarrow\text{số ô các màu bằng nhau}
@@ -184,7 +180,7 @@ trap: Tô kiểu bàn cờ cho mọi bài. Với thanh 1 × 4, kiểu bàn cờ 
 trap: Thấy số ô các màu bằng nhau rồi kết luận lát được.
 --- ex | HSG | Nền nhà 10 × 10 và gạch 1 × 4
 solFig: nc-khoi-2x2
-q: Chứng minh rằng không thể lát kín một nền nhà 10 × 10 ô bằng 25 viên gạch kích thước 1 × 4, dù các viên được đặt ngang hay dọc.
+q: Chú thợ nhận lát một nền nhà hình vuông 10 × 10 ô và mang đến đúng 25 viên gạch kích thước 1 × 4. Tính diện tích thì vừa đủ, nhưng xoay xở cả buổi vẫn thừa ra chỗ hở. Chứng minh rằng không phải do chú vụng: không thể lát kín nền nhà đó bằng 25 viên gạch 1 × 4, dù các viên được đặt ngang hay dọc và không được cắt.
 hint: Diện tích vừa khớp nên phải tìm lí do khác. Thử tô kiểu bàn cờ: mỗi viên phủ mấy ô đen, mấy ô trắng, và bảng có mấy ô đen?
 hint: Tô theo từng khối 2 × 2 xen kẽ đen trắng. Có 25 khối, là một số lẻ.
 # Tô kiểu bàn cờ không giúp được
@@ -201,7 +197,7 @@ look: Bảng 8 × 8 có 16 khối, 8 đen 8 trắng, không có mâu thuẫn, v�
 look: Bài kinh điển hơn là bàn cờ 8 × 8 bỏ hai ô ở hai góc đối diện, lát bằng domino. Hai góc đối diện cùng màu, còn mỗi domino phủ một đen một trắng, nên không lát được.
 --- ex | HSG | Ô bị bỏ nằm ở đâu?
 solFig: nc-thanh-3
-q: Một bảng 8 × 8 bị bỏ đi một ô. Phần còn lại được lát kín bằng 21 thanh 1 × 3, đặt ngang hoặc dọc. Ô bị bỏ có thể nằm ở bao nhiêu vị trí?
+q: Trên sân chơi kẻ bảng 8 × 8 ô, người ta để lại đúng một ô để đặt chậu cây, phần còn lại được lát kín bằng 21 thanh gỗ 1 × 3, đặt ngang hoặc dọc. Người thiết kế tưởng đặt chậu cây ở ô nào cũng được, nhưng thợ lát báo lại rằng chỉ có một vài ô là làm được. Hỏi ô để trống có thể nằm ở bao nhiêu vị trí?
 ans: 4 | 0.4 | vị trí
 hint: Tô ba màu theo đường chéo: màu của ô là số dư của (hàng + cột) khi chia cho 3. Mỗi thanh phủ mấy ô mỗi màu?
 hint: Lật ngược bảng lại, tức là tô theo đường chéo kia, điều kiện vẫn phải đúng. Gộp hai điều kiện thì hàng và cột của ô bị bỏ ra sao?
@@ -221,7 +217,7 @@ end: Ô bị bỏ có thể nằm ở 4 vị trí.
 look: Bước cuối không bỏ được. Tô màu chỉ nói những ô nào không thể, còn muốn nói "có thể" thì phải đưa ra cách lát.
 --- ex | HSG | Gạch chữ L và bảng bị bỏ một ô
 solFig: nc-chu-l
-q: Một bảng vuông cạnh $2^n$ ô ($n\ge1$) bị bỏ đi một ô bất kì. Chứng minh rằng phần còn lại luôn lát kín được bằng các viên gạch hình chữ L gồm ba ô.
+q: Một sân vuông cạnh $2^n$ ô ($n\ge1$) sẽ được lát bằng gạch hình chữ L gồm ba ô, chừa lại đúng một ô để đặt bồn hoa. Chủ nhà muốn được tự do chọn chỗ đặt bồn hoa, ở bất kì ô nào. Chứng minh rằng điều đó luôn làm được: bỏ đi một ô bất kì, phần còn lại của bảng vuông cạnh $2^n$ ô luôn lát kín được bằng các viên gạch hình chữ L gồm ba ô.
 hint: Bảng 2 × 2 bỏ một ô thì còn lại hình gì?
 hint: Chia bảng thành bốn bảng bằng nhau. Chỉ một bảng nhỏ bị bỏ ô. Đặt một viên gạch ở chính giữa sao cho ba bảng kia cũng "bị bỏ" mỗi bảng một ô.
 # Bảng nhỏ nhất
@@ -241,7 +237,6 @@ look: Suy ra $4^n-1$ chia hết cho 3 với mọi $n$, một bài số học đ�
 out: Không có trong SGK. Chỉ cần đọc kĩ quy tắc, thử số nhỏ và lập luận.
 brief: Đề cho sẵn một quy tắc làm việc, hỏi kết quả hoặc số bước ít nhất.
 seen: HSG quốc gia Việt Nam 2025–2026 bài 7 (chiến thuật nhảy của Mario) và bài 4 (hai thao tác trên bộ ba số), olympic Bắc Âu 2009 bài 4 (32 người, 39 trận), vòng loại olympic toán trẻ Nhật Bản 2026 bài 10 (999 lần thay hai số trên bảng).
-tin: Chiến thuật "lấy cái lớn nhất trước" chính là thuật toán tham lam. Theo thống kê của trang Chuyên Tin Online Judge, nhóm tham lam, chặt nhị phân và hai con trỏ có khoảng 25 trên 119 bài thi HSG quốc gia môn Tin từ 2005 đến 2026. Bài COVID tests của olympic tin học Trung Âu (CEOI 2024) hỏi cách gộp mẫu để xét nghiệm ít lần nhất.
 lead: Dạng này trông giống bài Tin hơn bài Toán: có người máy, có vòng loại, có lượt đi. Đừng cố viết công thức ngay. Chạy thử quy trình với số nhỏ, ghi kết quả thành bảng, rồi hỏi vì sao bảng lại như thế.
 lessons: 10-1, 10-23
 f: Vòng tròn loại cách một người :: n=2^k+r,\ 0\le r<2^k:\ \text{còn lại người số }2r+1
@@ -261,7 +256,7 @@ trap: Đếm nhầm người bắt đầu lượt tiếp theo khi đi hết mộ
 --- ex | HSG | Người máy tham lam
 src: Phỏng theo bài 7 (trò chơi Mario), đề chọn HSG quốc gia môn Toán 2025–2026
 href: https://www.tuhoctoan.vn/2026/10/de-thi-hsg-quoc-gia-vmo-toan-2025-2026-ngay-2.html
-q: Một người máy đi trên đường thẳng bằng các bước dài 1 m, 7 m hoặc 10 m. Nó luôn đi theo kiểu tham lam: đi bước 10 m nhiều nhất có thể mà không vượt đích, rồi đi bước 7 m nhiều nhất có thể, phần còn lại đi bước 1 m. Tìm quãng đường ngắn nhất, là một số nguyên mét, mà cách đi này không phải là cách ít bước nhất.
+q: Một người máy giao hàng đi trên đường thẳng bằng các bước dài 1 m, 7 m hoặc 10 m. Nó được lập trình theo kiểu tham lam: đi bước 10 m nhiều nhất có thể mà không vượt đích, rồi đi bước 7 m nhiều nhất có thể, phần còn lại đi bước 1 m. Kĩ sư nhận ra không phải lúc nào cách đi này cũng tốn ít bước nhất, và muốn tìm trường hợp sai đầu tiên. Tìm quãng đường ngắn nhất, là một số nguyên mét, mà cách đi này không phải là cách ít bước nhất.
 ans: 14 | 0.4 | m
 hint: Cách đi tham lam kém hiệu quả khi sau bước 10 m còn lại một đoạn phải đi toàn bước 1 m.
 hint: Thử các quãng đường là bội của 7.
@@ -278,7 +273,7 @@ end: Quãng đường ngắn nhất là 14 m.
 look: Đề thi quốc gia hỏi sâu hơn: với bước 1, $a$, $b$ ($1<a<b$), kiểu tham lam luôn đúng khi và chỉ khi không có số nguyên $n\ge2$ nào để $(n-1)a<b\le n(a-1)$. Với $a=7$, $b=10$ thì $n=2$ cho $7<10\le12$ nên bị hỏng. Đổi $b$ thành 13 thì kiểu tham lam luôn đúng.
 look: Trả tiền thừa bằng các tờ 10, 20, 50 nghìn theo kiểu lấy tờ lớn trước thì luôn ít tờ nhất, nên người bán hàng cứ làm vậy mà không phải tính. Không phải bộ mệnh giá nào cũng có tính chất này.
 --- ex | HSG | Vòng tròn một trăm người
-q: Một trăm học sinh đứng thành vòng tròn, đánh số từ 1 đến 100 theo chiều kim đồng hồ. Bắt đầu từ bạn số 1 và đi theo chiều kim đồng hồ, lần lượt hô "ở lại", "ra ngoài", "ở lại", "ra ngoài"... Ai bị hô "ra ngoài" thì rời vòng tròn ngay, và cứ hô tiếp như vậy. Bạn cuối cùng còn lại mang số mấy?
+q: Trong trò chơi tập thể ở sân trường, một trăm học sinh đứng thành vòng tròn, đánh số từ 1 đến 100 theo chiều kim đồng hồ. Bắt đầu từ bạn số 1 và đi theo chiều kim đồng hồ, quản trò lần lượt hô "ở lại", "ra ngoài", "ở lại", "ra ngoài"... Ai bị hô "ra ngoài" thì rời vòng tròn ngay, và cứ hô tiếp như vậy. Bạn cuối cùng còn lại sẽ được nhận quà. Hỏi muốn nhận quà thì phải đứng ở vị trí số mấy?
 ans: 73 | 0.4 |
 hint: Làm với 1, 2, 3, …, 8 bạn rồi ghi lại số của bạn cuối cùng. Khi nào bạn số 1 còn lại?
 hint: $100=64+36$. Chờ cho 36 bạn ra ngoài rồi nhìn vòng tròn còn 64 bạn.
@@ -294,8 +289,8 @@ end: Bạn cuối cùng mang số 73.
 look: Trong hệ nhị phân, $100=1100100$ và $73=1001001$. Chuyển chữ số 1 ở đầu xuống cuối là ra đáp số, và điều này đúng với mọi $n$.
 look: Nếu cứ 3 người loại một người thì không còn công thức gọn như vậy. Khi đó người ta dùng truy hồi và cho máy tính chạy.
 --- ex | HSG | Huy chương bạc thật sự
-src: Phỏng theo olympic Bắc Âu 2009 bài 4; cùng ý với câu so sánh 1386 quả cân, vòng 1 olympic tin học Iran khóa 18
-q: Giải quần vợt có 64 tay vợt, không có hai người mạnh bằng nhau và người mạnh hơn luôn thắng. Ban tổ chức đấu loại trực tiếp 63 trận để tìm nhà vô địch. Người thua ở trận chung kết chưa chắc đã mạnh thứ nhì. Cần đấu thêm ít nhất bao nhiêu trận nữa để chắc chắn tìm được người mạnh thứ nhì?
+src: Phỏng theo olympic Bắc Âu 2009 bài 4
+q: Trong thể thức đấu loại trực tiếp, người về nhì có khi chỉ là người may mắn: tay vợt mạnh thứ nhì có thể đã gặp nhà vô địch ngay từ vòng đầu và bị loại sớm. Giải quần vợt có 64 tay vợt, không có hai người mạnh bằng nhau và người mạnh hơn luôn thắng. Ban tổ chức đã đấu loại trực tiếp 63 trận để tìm nhà vô địch và muốn trao huy chương bạc cho đúng người. Hỏi cần đấu thêm ít nhất bao nhiêu trận nữa để chắc chắn tìm được người mạnh thứ nhì?
 ans: 5 | 0.4 | trận
 hint: Người mạnh thứ nhì chỉ có thể thua ai?
 hint: Nhà vô địch đã thắng bao nhiêu người? Trong số đó tìm người mạnh nhất thì cần mấy trận?

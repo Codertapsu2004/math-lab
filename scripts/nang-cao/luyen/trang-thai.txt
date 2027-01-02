@@ -1,8 +1,8 @@
 intro: Chọn đúng trạng thái thì bài toán chỉ còn là một hệ phương trình nhỏ. Trạng thái là điều duy nhất em cần biết ở hiện tại để tính tiếp, không cần nhớ quá khứ.
 
-@ Con kiến trên tam giác | 1
-Một con kiến đang ở đỉnh $A$ của tam giác đều $ABC$. Mỗi bước, nó chọn ngẫu nhiên một trong hai cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
-Tính xác suất để sau đúng 5 bước con kiến ở đỉnh $A$, làm tròn đến hàng phần trăm.
+@ Con kiến trên giàn mướp | 1
+Giàn mướp có ba thanh tre buộc thành tam giác đều $ABC$, một con kiến đang ở đỉnh $A$. Mỗi bước, nó chọn ngẫu nhiên một trong hai thanh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết thanh đó. Bé Tí ngồi ngắm và tự hỏi liệu kiến có quay lại chỗ cũ không.
+Tính xác suất để sau đúng 5 bước con kiến ở đỉnh $A$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,31
 ~sol
 Gọi $p_n$ là xác suất con kiến ở $A$ sau $n$ bước, $p_0=1$.
@@ -15,9 +15,9 @@ p=F(1)
 for _ in range(5): p=(1-p)/2
 r=p
 
-@ Con kiến trên hình vuông | 1
-Một con kiến đang ở đỉnh $A$ của hình vuông $ABCD$. Mỗi bước, nó chọn ngẫu nhiên một trong hai cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
-Tính xác suất để sau đúng 4 bước con kiến ở đỉnh $A$.
+@ Con kiến trên khung cửa sổ | 1
+Một con kiến đang ở góc $A$ của khung cửa sổ hình vuông $ABCD$. Mỗi bước, nó chọn ngẫu nhiên một trong hai cạnh xuất phát từ góc đang đứng với khả năng như nhau rồi bò hết cạnh đó. Quan sát một lúc, Mai nhận ra một điều thú vị: sau số bước lẻ, kiến không bao giờ ở $A$.
+Tính xác suất để sau đúng 4 bước con kiến ở góc $A$.
 ~ans 0,5
 ~sol
 ? Mỗi bước con kiến đổi giữa hai nhóm đỉnh: nhóm $A,\ C$ và nhóm $B,\ D$. Sau số bước chẵn thì nó ở $A$ hoặc $C$.
@@ -31,9 +31,9 @@ for _ in range(4):
     v=w
 r=v[0]
 
-@ Cầu thủ sút phạt ba lần | 1
-Một cầu thủ sút phạt ba lần liên tiếp. Lần đầu anh sút vào với xác suất 0,6. Từ lần thứ hai, nếu lần ngay trước sút vào thì xác suất sút vào là 0,7, nếu lần ngay trước sút hỏng thì xác suất sút vào là 0,4.
-Tính xác suất để cầu thủ sút vào ở lần thứ ba, làm tròn đến hàng phần trăm.
+@ Tâm lí của cầu thủ sút phạt | 1
+Huấn luyện viên nhận thấy phong độ của một cầu thủ phụ thuộc nhiều vào lần sút ngay trước đó: sút vào thì tự tin hơn, sút hỏng thì lo lắng. Trong buổi tập, cầu thủ sút phạt ba lần liên tiếp. Lần đầu anh sút vào với xác suất 0,6. Từ lần thứ hai, nếu lần ngay trước sút vào thì xác suất sút vào là 0,7, nếu lần ngay trước sút hỏng thì xác suất sút vào là 0,4.
+Tính xác suất để cầu thủ sút vào ở lần thứ ba (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.85
 \node[draw,thick,circle,fill=la!20,minimum size=1.35cm] (V) at (0,0) {vào};\node[draw,thick,circle,fill=do!15,minimum size=1.35cm] (H) at (4.4,0) {hỏng};\draw[->,thick] (V) to[bend left=22] node[above] {$0,3$} (H);\draw[->,thick] (H) to[bend left=22] node[below] {$0,4$} (V);\draw[->,thick] (V) to[out=215,in=145,looseness=6] node[left] {$0,7$} (V);\draw[->,thick] (H) to[out=35,in=-35,looseness=6] node[right] {$0,6$} (H);
 ~ans 0,57
@@ -49,8 +49,8 @@ for _ in range(2): p=p*F(7,10)+(1-p)*F(4,10)
 r=p
 
 @ Ai ném trúng rổ trước? | 1
-An và Bình lần lượt ném bóng rổ, An ném trước, ai ném trúng trước thì thắng và trò chơi dừng ngay. Mỗi lần ném, An trúng với xác suất 0,3, Bình trúng với xác suất 0,5, các lần ném độc lập.
-Tính xác suất để An thắng, làm tròn đến hàng phần trăm.
+An và Bình thách đấu ở sân bóng rổ: hai bạn lần lượt ném, ai ném trúng trước thì thắng và trò chơi dừng ngay. Mỗi lần ném, An trúng với xác suất 0,3, Bình trúng với xác suất 0,5, các lần ném độc lập. Vì ném kém hơn nên An được nhường ném trước. Hai bạn tranh luận xem được ném trước như vậy đã đủ công bằng chưa.
+Tính xác suất để An thắng (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,46
 ~sol
 Gọi $p$ là xác suất An thắng khi đến lượt An ném.
@@ -60,8 +60,8 @@ Suy ra $0,65p=0,3$, $p=\dfrac{6}{13}\approx0,46$.
 ~chk
 r=F(3,10)/(1-F(7,10)*F(1,2)); assert abs(float(sum(F(3,10)*F(35,100)**k for k in range(60))-r))<1e-9
 
-@ Chơi đến khi một người hết bi | 2
-An có 3 viên bi, Bình có 7 viên bi. Mỗi ván, hai bạn tung một đồng xu cân đối, ai thua đưa cho người kia 1 viên bi. Trò chơi dừng khi một bạn không còn viên bi nào.
+@ Chơi bi đến khi một người hết bi | 2
+Giờ ra chơi, An có 3 viên bi, Bình có 7 viên bi. Mỗi ván, hai bạn tung một đồng xu cân đối, ai thua đưa cho người kia 1 viên bi. Trò chơi dừng khi một bạn không còn viên bi nào. Mỗi ván đều công bằng, nhưng An ít bi hơn nên lo mình dễ bị hết trước.
 Tính xác suất để An là người lấy được hết bi của Bình.
 ~ans 0,3
 ~sol
@@ -75,9 +75,9 @@ A=sp.zeros(11,11); b=sp.zeros(11,1); A[0,0]=1; A[10,10]=1; b[10]=1
 for k in range(1,10): A[k,k]=2; A[k,k-1]=-1; A[k,k+1]=-1
 v=A.LUsolve(b)[3]; r=F(int(v.p),int(v.q))
 
-@ Bước chân bên mép vực | 2
-Một người đứng cách mép vực đúng một bước chân. Mỗi lần, người đó bước về phía vực với xác suất $\dfrac13$, bước ra xa vực với xác suất $\dfrac23$, các bước dài bằng nhau và độc lập. Người đó cứ bước mãi, chỉ dừng khi rơi xuống vực.
-Tính xác suất để người đó rơi xuống vực vào một lúc nào đó.
+@ Nhân vật bịt mắt bên mép vực | 2
+Trong một trò chơi điện tử, nhân vật bị bịt mắt và đứng cách mép vực đúng một bước chân. Mỗi lần, nhân vật bước về phía vực với xác suất $\dfrac13$, bước ra xa vực với xác suất $\dfrac23$, các bước dài bằng nhau và độc lập. Nhân vật cứ bước mãi, chỉ dừng khi rơi xuống vực; phía xa vực là đồng cỏ rộng vô tận. Người chơi hi vọng nhân vật đi xa dần và không bao giờ gặp nguy hiểm.
+Tính xác suất để nhân vật rơi xuống vực vào một lúc nào đó.
 ~fig scale=0.85
 \fill[xam] (0,-1.6) rectangle (7.4,0);\draw[very thick] (0,-1.6)--(0,0)--(7.4,0);\foreach \x in {1.2,2.4,3.6,4.8,6}{\draw[thick] (\x,0.1)--(\x,-0.1);}\filldraw[fill=cam!60,thick] (1.2,0.35) circle (0.2);\draw[->,thick,do] (1.1,0.72) to[bend right=35] node[above] {$\frac13$} (-0.1,0.72);\draw[->,thick,xanh] (1.3,0.72) to[bend left=35] node[above] {$\frac23$} (2.4,0.72);\node[left] at (-0.25,-0.8) {vực};
 ~ans 0,5
@@ -94,8 +94,8 @@ for _ in range(4000): p=1/3+2/3*p*p
 r=F(1,2); assert abs(p-.5)<1e-9
 
 @ Thắng hai ván liền là thắng cuộc | 2
-An và Bình chơi cờ nhiều ván, không ván nào hòa. Mỗi ván An thắng với xác suất $\dfrac23$, các ván độc lập. Ai thắng hai ván liên tiếp trước thì thắng cuộc và hai bạn dừng chơi.
-Tính xác suất để An thắng cuộc, làm tròn đến hàng phần trăm.
+An và Bình chơi cờ nhiều ván, ván nào hòa thì bỏ qua và chơi lại. Mỗi ván An thắng với xác suất $\dfrac23$, các ván độc lập. Hai bạn quy ước: ai thắng hai ván liên tiếp trước thì thắng cuộc và được chọn phim cho buổi tối. Với luật này, cuộc chơi có thể kết thúc ngay sau hai ván nhưng cũng có thể giằng co rất lâu.
+Tính xác suất để An thắng cuộc (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,76
 ~sol
 Gọi $a$ là xác suất An thắng cuộc khi An vừa thắng ván trước, $b$ là xác suất An thắng cuộc khi Bình vừa thắng ván trước.
@@ -109,8 +109,8 @@ def g(l,n): return F(0) if n==0 else F(2,3)*(1 if l=='A' else g('A',n-1))+F(1,3)
 r=F(16,21); assert abs(float(g('',80)-r))<1e-12
 
 @ Mẫu nào xuất hiện trước? | 2
-Một đồng xu cân đối được tung liên tiếp, ghi N khi ngửa và S khi sấp. An chọn mẫu NNS, Bình chọn mẫu SNN. Mẫu nào xuất hiện trước (ba chữ liền nhau đúng thứ tự) thì người chọn mẫu đó thắng.
-Tính xác suất để Bình thắng.
+Một đồng xu cân đối được tung liên tiếp, ghi N khi ngửa và S khi sấp. An chọn mẫu NNS, Bình chọn mẫu SNN. Mẫu nào xuất hiện trước (ba chữ liền nhau đúng thứ tự) thì người chọn mẫu đó thắng. An nghĩ mẫu nào cũng gồm ba lần tung nên hai bạn có cơ hội như nhau, nhưng chơi hai mươi ván thì Bình thắng tới mười lăm ván.
+Tính xác suất để Bình thắng trong một ván.
 ~ans 0,75
 ~sol
 ? Xét hai lần tung đầu tiên. Nếu cả hai lần đều ngửa thì sao, còn nếu có ít nhất một lần sấp thì sao?
@@ -126,9 +126,9 @@ def g(s,n):
     return (g((s+'N')[-3:],n-1)+g((s+'S')[-3:],n-1))/2
 r=F(3,4); assert abs(float(g('',400)-r))<1e-6
 
-@ Kiến trên hình lập phương | 2
-Một con kiến đang ở đỉnh $A$ của hình lập phương. Mỗi bước, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó. Gọi $A'$ là đỉnh đối diện với $A$ qua tâm hình lập phương.
-Tính xác suất để con kiến đến được $A'$ trước khi quay lại $A$ lần đầu tiên.
+@ Con kiến trên khung lập phương | 2
+Các bạn ghép các que nhựa thành khung hình lập phương, một con kiến đang ở đỉnh $A$ của khung. Mỗi bước, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó. Gọi $A'$ là đỉnh đối diện với $A$ qua tâm hình lập phương, nơi các bạn đặt một hạt đường.
+Tính xác suất để con kiến đến được hạt đường ở $A'$ trước khi quay lại $A$ lần đầu tiên.
 ~fig scale=1.25
 \coordinate (A) at (0,0);\coordinate (B) at (2,0);\coordinate (D) at (0.9,0.65);\coordinate (E) at (0,2);\coordinate (C) at (2.9,0.65);\coordinate (F) at (2,2);\coordinate (H) at (0.9,2.65);\coordinate (G) at (2.9,2.65);\draw[thick] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);\draw[dashed] (A)--(D)--(C) (D)--(H);\foreach \p in {B,D,E}{\filldraw[fill=vang,thick] (\p) circle (0.1);}\foreach \p in {C,F,H}{\filldraw[fill=xanh!40,thick] (\p) circle (0.1);}\filldraw[fill=cam] (A) circle (0.11) node[below left] {$A$};\filldraw[fill=la] (G) circle (0.11) node[above right] {$A'$};
 ~ans 0,4
@@ -146,8 +146,8 @@ E=[ix[v]-(0 if v==(0,0,0) else 1 if v==(1,1,1) else sum(ix[w] for w in nb(v))/sp
 z=sp.solve(E,S); t=sum(z[ix[w]] for w in nb((0,0,0)))/3; r=F(int(t.p),int(t.q))
 
 @ Chú ếch có nhảy vào ô số 5? | 2
-Một chú ếch ở ô số 0 trên dãy ô đánh số $0;1;2;3;\dots$. Mỗi lần, chú nhảy tiến 1 ô với xác suất $\dfrac13$ hoặc nhảy tiến 2 ô với xác suất $\dfrac23$, các lần nhảy độc lập.
-Tính xác suất để có lúc chú ếch đứng ở ô số 5, làm tròn đến hàng phần trăm.
+Trong một trò chơi điện tử, chú ếch đứng ở ô số 0 trên dãy lá sen đánh số $0;1;2;3;\dots$. Mỗi lần, chú nhảy tiến 1 ô với xác suất $\dfrac13$ hoặc nhảy tiến 2 ô với xác suất $\dfrac23$, các lần nhảy độc lập. Ở lá sen số 5 có một bông hoa thưởng, chú ếch chỉ nhận được nếu đứng đúng vào ô đó chứ không nhảy vượt qua.
+Tính xác suất để có lúc chú ếch đứng ở ô số 5 (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.95
 \foreach \i in {0,...,6}{\filldraw[fill=nen,thick] (\i,0) rectangle (\i+1,0.8);\node at (\i+0.5,0.4) {\i};}\fill[la!45] (5,0) rectangle (6,0.8);\draw[thick] (5,0) rectangle (6,0.8);\node at (5.5,0.4) {5};\draw[->,thick,xanh] (0.5,0.85) to[bend left=50] (1.45,0.85);\draw[->,thick,cam] (1.55,0.85) to[bend left=50] (3.45,0.85);\draw[->,thick,cam] (3.55,0.85) to[bend left=50] (5.45,0.85);
 ~ans 0,55
@@ -163,8 +163,8 @@ for i in range(2,6): p.append(p[-1]/3+2*p[-2]/3)
 r=p[5]
 
 @ Năm bạn chuyền bóng | 2
-Năm bạn đứng thành vòng tròn chuyền một quả bóng. Ai có bóng thì chuyền cho một trong bốn bạn còn lại, chọn ngẫu nhiên với khả năng như nhau. Lúc đầu bóng ở tay An.
-Tính xác suất để sau đúng 3 lần chuyền, bóng lại ở tay An, làm tròn đến hàng phần trăm.
+Khởi động đầu giờ thể dục, năm bạn đứng thành vòng tròn chuyền một quả bóng. Ai có bóng thì chuyền cho một trong bốn bạn còn lại, chọn ngẫu nhiên với khả năng như nhau. Lúc đầu bóng ở tay An. Sau đúng 3 lần chuyền, thầy thổi còi, ai đang giữ bóng thì hát một bài.
+Tính xác suất để An phải hát (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,19
 ~sol
 Gọi $p_n$ là xác suất bóng ở tay An sau $n$ lần chuyền, $p_0=1$.
@@ -174,8 +174,8 @@ Tính lần lượt: $p_1=0$, $p_2=\dfrac14$, $p_3=\dfrac14\cdot\dfrac34=\dfrac3
 ~chk
 k=sum(1 for s in product(range(5),repeat=3) if s[2]==0 and s[0]!=0 and s[1]!=s[0] and s[2]!=s[1]); r=F(k,4**3)
 
-@ Dừng lại ở lần gieo chẵn | 2
-Gieo liên tiếp một con xúc xắc cân đối cho đến khi được mặt 5 chấm hoặc mặt 6 chấm thì dừng.
+@ Gieo xúc xắc để ra quân | 2
+Trong một trò chơi dân gian, người chơi gieo liên tiếp một con xúc xắc cân đối cho đến khi được mặt 5 chấm hoặc mặt 6 chấm thì dừng và được ra quân. Nếu tổng số lần đã gieo là số chẵn thì người chơi còn được đi thêm một lượt. Đối thủ thắc mắc: số lần gieo là chẵn hay lẻ thì khả năng có như nhau không?
 Tính xác suất để tổng số lần đã gieo là một số chẵn.
 ~ans 0,4
 ~sol
@@ -187,19 +187,19 @@ Suy ra $\dfrac53p=\dfrac23$, $p=\dfrac25=0,4$.
 ~chk
 r=F(2,5); assert abs(sum((2/3)**(2*k-1)/3 for k in range(1,200))-0.4)<1e-9
 
-@ Đỉnh được ghé thăm cuối cùng | 3
-Một con bọ ở đỉnh số 1 của một lục giác đều có các đỉnh đánh số từ 1 đến 6 theo vòng. Mỗi bước, nó bò sang một trong hai đỉnh kề với khả năng như nhau. Con bọ dừng lại khi đã ghé đủ cả 6 đỉnh.
-Tính xác suất để đỉnh số 4, đỉnh đối diện với điểm xuất phát, là đỉnh được ghé cuối cùng.
+@ Trạm dừng được ghé cuối cùng | 3
+Một robot giao hàng chạy thử trên đường vòng hình lục giác đều có 6 trạm đánh số từ 1 đến 6 theo vòng, xuất phát từ trạm số 1. Mỗi bước, robot sang một trong hai trạm kề với khả năng như nhau và dừng lại khi đã ghé đủ cả 6 trạm. Người ở trạm số 4, trạm đối diện với nơi xuất phát, lo mình ở xa nhất nên sẽ luôn được phục vụ sau cùng.
+Tính xác suất để trạm số 4 là trạm được ghé cuối cùng.
 ~fig scale=0.9
 \foreach \i in {1,...,6}{\coordinate (P\i) at ({90-60*(\i-1)}:1.6);}\draw[thick] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;\foreach \i in {1,...,6}{\filldraw[fill=white,thick] (P\i) circle (0.3);\node at (P\i) {\i};}\filldraw[fill=cam!50,thick] (P1) circle (0.3);\node at (P1) {1};\filldraw[fill=la!40,thick] (P4) circle (0.3);\node at (P4) {4};
 ~ans 0,2
 ~sol
-Nhiều người đoán đỉnh xa nhất dễ là đỉnh cuối cùng nhất. Hãy tính thử.
-? Đỉnh số 4 là đỉnh cuối cùng khi cả hai đỉnh kề nó, là 3 và 5, đều được ghé trước nó. Xét lúc con bọ lần đầu tiên đến một trong hai đỉnh này.
-Giả sử lúc đó nó ở đỉnh 3. Để đỉnh 4 là cuối cùng, con bọ phải đi vòng qua $2;1;6$ đến đỉnh 5 trước khi bước sang đỉnh 4.
-Coi đường đi này như đoạn thẳng: đứng cách đỉnh 4 một bước, và cách đỉnh 5 (theo chiều kia) bốn bước. Với bước đi cân bằng, xác suất đến đầu xa trước là $\dfrac1{1+4}=\dfrac15$.
-Nếu lần đầu đến đỉnh 5 thì cũng vậy, do đối xứng. Vậy xác suất cần tìm là $0,2$.
-Lập luận này đúng với mọi đỉnh khác đỉnh xuất phát, nên cả 5 đỉnh đều có xác suất như nhau.
+Nhiều người đoán trạm xa nhất dễ là trạm cuối cùng nhất. Hãy tính thử.
+? Trạm số 4 là trạm cuối cùng khi cả hai trạm kề nó, là 3 và 5, đều được ghé trước nó. Xét lúc robot lần đầu tiên đến một trong hai trạm này.
+Giả sử lúc đó nó ở trạm 3. Để trạm 4 là cuối cùng, robot phải đi vòng qua $2;1;6$ đến trạm 5 trước khi sang trạm 4.
+Coi đường đi này như đoạn thẳng: đứng cách trạm 4 một bước, và cách trạm 5 (theo chiều kia) bốn bước. Với bước đi cân bằng, xác suất đến đầu xa trước là $\dfrac1{1+4}=\dfrac15$.
+Nếu lần đầu đến trạm 5 thì cũng vậy, do đối xứng. Vậy xác suất cần tìm là $0,2$.
+Lập luận này đúng với mọi trạm khác trạm xuất phát, nên cả 5 trạm đều có xác suất như nhau.
 ~chk
 v={(0,1):F(1)}; kq=[F(0)]*6; 
 for _ in range(700):
@@ -212,9 +212,9 @@ for _ in range(700):
     v={k:F(float(a)) for k,a in w.items()}
 r=F(1,5); assert abs(float(kq[3])-0.2)<1e-9
 
-@ Trò chơi với bốn đôi tất | 3
-Trong một túi có 4 đôi tất khác nhau, tức là 8 chiếc. Một người lấy ngẫu nhiên từng chiếc ra cầm trên tay, cứ có hai chiếc cùng đôi trên tay thì cất đôi đó đi ngay. Trò chơi dừng khi trên tay có ba chiếc đôi một khác đôi, hoặc khi túi hết tất.
-Tính xác suất để túi hết tất, làm tròn đến hàng phần trăm.
+@ Xếp tất sau khi giặt | 3
+Mẹ nhờ Nga xếp 4 đôi tất khác nhau, tức là 8 chiếc, đang để lẫn lộn trong túi. Nga lấy ngẫu nhiên từng chiếc ra cầm trên tay, cứ có hai chiếc cùng đôi trên tay thì cất đôi đó đi ngay. Nga biến việc này thành một trò chơi: nếu có lúc trên tay cầm ba chiếc đôi một khác đôi thì thua và dừng lại, còn nếu túi hết tất mà chưa thua thì thắng.
+Tính xác suất để Nga thắng, tức là lấy được đến khi túi hết tất (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,26
 ~sol
 Gọi $p_k$ là xác suất lấy hết túi khi trên tay không có chiếc nào và trong túi còn $k$ đôi. Với $k=2$, không bao giờ có ba chiếc khác đôi nên $p_2=1$.
@@ -234,8 +234,8 @@ def f(d,t):
 r=f(4,0)
 
 @ Chiếc hộp càng lấy càng nhiều bóng | 3
-Một hộp có 1 quả bóng đỏ và 1 quả bóng xanh. Mỗi lượt, lấy ngẫu nhiên một quả, xem màu rồi trả lại hộp cùng với một quả mới cùng màu đó. Sau 8 lượt, trong hộp có 10 quả.
-Tính xác suất để lúc đó hộp có đúng 5 quả đỏ, làm tròn đến hàng phần trăm.
+Để minh họa việc một sản phẩm càng có nhiều người mua thì càng dễ được mua tiếp, thầy giáo làm thí nghiệm với một chiếc hộp có 1 quả bóng đỏ và 1 quả bóng xanh. Mỗi lượt, một bạn lấy ngẫu nhiên một quả, xem màu rồi trả lại hộp cùng với một quả mới cùng màu đó. Sau 8 lượt, trong hộp có 10 quả. Cả lớp đoán rằng kết quả 5 đỏ, 5 xanh phải dễ xảy ra nhất.
+Tính xác suất để lúc đó hộp có đúng 5 quả đỏ (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,11
 ~sol
 Tính vài lượt đầu. Sau 1 lượt, số quả đỏ là 1 hoặc 2 với xác suất $\dfrac12$ và $\dfrac12$.

@@ -1,7 +1,7 @@
 intro: Hai công cụ dùng được cho hầu hết các bài: tách đại lượng thành tổng của những phần rất đơn giản rồi cộng kì vọng, hoặc lập phương trình theo bước đầu tiên.
 
-@ Một lượt quay trúng thưởng | 1
-Một vòng quay chia thành 10 ô bằng nhau: 5 ô không có thưởng, 3 ô thưởng 10 nghìn đồng, 1 ô thưởng 20 nghìn đồng và 1 ô thưởng 35 nghìn đồng. Mỗi lượt quay dừng ngẫu nhiên ở một ô.
+@ Vòng quay ở hội chợ có đáng chơi? | 1
+Một gian hàng ở hội chợ bán vé quay thưởng. Vòng quay chia thành 10 ô bằng nhau: 5 ô không có thưởng, 3 ô thưởng 10 nghìn đồng, 1 ô thưởng 20 nghìn đồng và 1 ô thưởng 35 nghìn đồng. Mỗi lượt quay dừng ngẫu nhiên ở một ô. Trước khi bỏ tiền mua vé, Tùng muốn tính xem về lâu dài mỗi lượt quay đem lại bao nhiêu tiền.
 Hỏi trung bình một lượt quay nhận được bao nhiêu nghìn đồng?
 ~ans 8,5 | nghìn đồng
 ~sol
@@ -13,7 +13,7 @@ Trung bình một lượt quay được 8,5 nghìn đồng. Nếu giá một lư
 r=F(0*5+10*3+20+35,10)
 
 @ Khoanh bừa cả bài trắc nghiệm | 1
-Một bài trắc nghiệm có 20 câu, mỗi câu có 4 phương án và chỉ một phương án đúng. Một bạn không học bài, khoanh ngẫu nhiên cả 20 câu.
+Quên ôn bài, một bạn quyết định khoanh ngẫu nhiên cả bài trắc nghiệm gồm 20 câu, mỗi câu có 4 phương án và chỉ một phương án đúng. Bạn tự trấn an: "Biết đâu may mắn lại được điểm cao!". Hãy giúp bạn ấy có một dự đoán thực tế hơn.
 Hỏi trung bình bạn đó đúng bao nhiêu câu?
 ~ans 5 | câu
 ~sol
@@ -24,20 +24,20 @@ Vậy $E(X)=20\cdot\dfrac14=5$.
 ~chk
 r=sum(k*comb_n*F(1,4)**k*F(3,4)**(20-k) for k in range(21) for comb_n in [math.comb(20,k)])
 
-@ Bắn đến khi trúng | 1
-Một xạ thủ bắn vào bia, mỗi phát trúng với xác suất 0,4, các phát độc lập. Anh bắn liên tiếp cho đến khi trúng lần đầu thì dừng.
-Hỏi trung bình anh phải bắn bao nhiêu phát?
-~ans 2,5 | phát
+@ Ném phi tiêu đến khi trúng | 1
+Ở trò chơi ném phi tiêu, mỗi lần ném Kiên trúng hồng tâm với xác suất 0,4, các lần ném độc lập. Kiên tự đặt luật: ném liên tiếp cho đến khi trúng lần đầu thì dừng và đi về. Có hôm Kiên trúng ngay lần đầu, có hôm phải ném đến bảy, tám lần.
+Hỏi trung bình Kiên phải ném bao nhiêu lần?
+~ans 2,5 | lần
 ~sol
-Gọi $E$ là số phát bắn trung bình.
-? Phát đầu tiên luôn phải bắn. Nếu trượt (xác suất 0,6) thì mọi thứ lặp lại như lúc đầu, cần thêm trung bình $E$ phát nữa.
+Gọi $E$ là số lần ném trung bình.
+? Lần đầu tiên luôn phải ném. Nếu trượt (xác suất 0,6) thì mọi thứ lặp lại như lúc đầu, cần thêm trung bình $E$ lần nữa.
 $$ E=1+0,6E
 Suy ra $0,4E=1$, $E=2,5$. Nói chung, nếu mỗi lần thành công với xác suất $p$ thì trung bình cần $\dfrac1p$ lần.
 ~chk
 r=F(5,2); assert abs(sum(k*.4*.6**(k-1) for k in range(1,400))-2.5)<1e-9
 
 @ Bốc trúng quà của chính mình | 1
-Mười bạn trong lớp, mỗi bạn góp một món quà rồi bỏ chung vào một thùng. Các món quà được trộn đều và chia ngẫu nhiên cho 10 bạn, mỗi bạn một món.
+Trong buổi liên hoan cuối năm, mười bạn mỗi bạn góp một món quà rồi bỏ chung vào một thùng. Các món quà được trộn đều và chia ngẫu nhiên cho 10 bạn, mỗi bạn một món. Ai cũng sợ bốc lại đúng món quà của mình vì như thế thì chẳng còn gì bất ngờ.
 Hỏi trung bình có bao nhiêu bạn nhận lại đúng món quà của mình?
 ~ans 1 | bạn
 ~sol
@@ -49,8 +49,8 @@ Tổng cộng $10\cdot\dfrac1{10}=1$ bạn. Kết quả này đúng với mọi 
 n=7; r=F(sum(sum(p[i]==i for i in range(n)) for p in perm(range(n))),fac(n)); assert r==10*F(1,10)
 
 @ Thang máy dừng mấy lần? | 2
-Năm người bước vào thang máy ở tầng trệt của một tòa nhà có 4 tầng lầu. Mỗi người chọn ngẫu nhiên một trong 4 tầng lầu để ra, độc lập với nhau. Thang máy chỉ dừng ở tầng có người ra và không ai vào thêm.
-Hỏi trung bình thang máy dừng bao nhiêu lần, làm tròn đến hàng phần trăm?
+Năm người bước vào thang máy ở tầng trệt của một tòa nhà có 4 tầng lầu. Mỗi người chọn ngẫu nhiên một trong 4 tầng lầu để ra, độc lập với nhau. Thang máy chỉ dừng ở tầng có người ra và không ai vào thêm. Mỗi lần dừng tốn thêm điện và thời gian, nên ban quản lí muốn biết trung bình số lần dừng để tính toán.
+Hỏi trung bình thang máy dừng bao nhiêu lần (làm tròn kết quả đến hàng phần trăm)?
 ~ans 3,05 | lần
 ~sol
 Số lần dừng bằng số tầng có ít nhất một người ra. Xét riêng từng tầng.
@@ -62,8 +62,8 @@ Trung bình thang máy dừng khoảng 3,05 lần.
 r=F(sum(len(set(s)) for s in product(range(4),repeat=5)),4**5)
 
 @ Những cặp bạn cùng tháng sinh | 2
-Một nhóm có 8 bạn. Giả sử mỗi bạn sinh vào một trong 12 tháng với khả năng như nhau, độc lập với nhau. Đếm số cặp hai bạn sinh cùng tháng, chẳng hạn ba bạn cùng sinh tháng Năm thì được tính là 3 cặp.
-Hỏi trung bình có bao nhiêu cặp như vậy, làm tròn đến hàng phần trăm?
+Nhóm của Giang có 8 bạn, các bạn rủ nhau tổ chức sinh nhật chung cho những ai sinh cùng tháng. Giả sử mỗi bạn sinh vào một trong 12 tháng với khả năng như nhau, độc lập với nhau. Giang đếm số cặp hai bạn sinh cùng tháng, chẳng hạn ba bạn cùng sinh tháng Năm thì được tính là 3 cặp.
+Hỏi trung bình có bao nhiêu cặp như vậy (làm tròn kết quả đến hàng phần trăm)?
 ~ans 2,33 | cặp
 ~sol
 Nhóm có $\mathrm C_8^2=28$ cặp bạn.
@@ -73,9 +73,9 @@ Vậy số cặp trung bình là $\dfrac{28}{12}\approx2,33$. Chỉ với 8 bạ
 ~chk
 r=F(28,12); q=sum(F(math.comb(8,k))*F(1,12)**k*F(11,12)**(8-k)*F(k*(k-1),2) for k in range(9))*12; assert q==r
 
-@ Lấy số lớn hơn trong hai xúc xắc | 2
-Gieo đồng thời hai con xúc xắc cân đối và ghi lại số chấm lớn hơn (nếu hai mặt bằng nhau thì ghi số chấm đó).
-Hỏi trung bình số được ghi bằng bao nhiêu, làm tròn đến hàng phần trăm?
+@ Được lấy con xúc xắc lớn hơn | 2
+Chơi cờ tỉ phú với em, chị nhường: mỗi lượt em được gieo đồng thời hai con xúc xắc cân đối và chỉ tính số chấm lớn hơn (nếu hai mặt bằng nhau thì tính số chấm đó), còn chị chỉ gieo một con. Em muốn biết trung bình mỗi lượt mình đi được bao nhiêu ô.
+Hỏi trung bình số chấm được tính cho em bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
 ~ans 4,47
 ~sol
 Gọi $M$ là số được ghi, nhận giá trị từ 1 đến 6.
@@ -87,8 +87,8 @@ Trung bình số được ghi khoảng 4,47, lớn hơn khá nhiều so với 3,
 ~chk
 r=F(sum(max(a,b) for a in range(1,7) for b in range(1,7)),36)
 
-@ Đứng từ đầu hàng nhìn được mấy người? | 2
-Sáu bạn có chiều cao đôi một khác nhau đứng ngẫu nhiên thành một hàng dọc. Cô giáo đứng ở đầu hàng và chỉ nhìn thấy những bạn cao hơn tất cả các bạn đứng trước mình.
+@ Đứng từ đầu hàng nhìn được mấy bạn? | 2
+Giờ chào cờ, sáu bạn có chiều cao đôi một khác nhau đứng ngẫu nhiên thành một hàng dọc. Cô giáo đứng ở đầu hàng và chỉ nhìn thấy những bạn cao hơn tất cả các bạn đứng trước mình, các bạn khác đều bị che khuất. Nếu xếp từ thấp đến cao thì cô thấy cả sáu bạn, còn xếp ngược lại thì cô chỉ thấy một bạn.
 Hỏi trung bình cô giáo nhìn thấy bao nhiêu bạn?
 ~fig scale=0.75
 \foreach \i/\h/\c in {1/2.1/cam!50,2/1.5/xam,3/2.7/cam!50,4/1.8/xam,5/2.4/xam,6/3.2/cam!50}{\filldraw[fill=\c,thick,rounded corners=3pt] (1.3*\i-0.3,0) rectangle (1.3*\i+0.3,\h-0.5);\filldraw[fill=\c,thick] (1.3*\i,\h-0.24) circle (0.24);}\draw[thick] (-0.9,0)--(8.6,0);\draw[->,thick] (-0.7,1.6)--(0.6,1.6);\node[above] at (-0.2,1.6) {\footnotesize nhìn};
@@ -107,7 +107,7 @@ for p in perm(range(6)):
 r=F(t,720)
 
 @ Lá đặc biệt đầu tiên nằm ở đâu? | 2
-Một bộ gồm 27 lá bài, trong đó có 3 lá đặc biệt, được xáo kĩ rồi lật lần lượt từng lá từ trên xuống.
+Một bộ thẻ học từ vựng gồm 27 lá, trong đó có 3 lá đặc biệt thưởng thêm giờ chơi. Bộ thẻ được xáo kĩ rồi lật lần lượt từng lá từ trên xuống. Bé Gạo sốt ruột hỏi mẹ: "Con phải lật bao nhiêu lá thì mới gặp lá đặc biệt?".
 Hỏi trung bình phải lật bao nhiêu lá để gặp lá đặc biệt đầu tiên (tính cả lá đặc biệt đó)?
 ~ans 7 | lá
 ~sol
@@ -118,9 +118,9 @@ Vậy trước lá đặc biệt đầu tiên có trung bình 6 lá thường, v
 ~chk
 r=F(sum(min(c) for c in comb(range(1,28),3)),math.comb(27,3))
 
-@ Trung bình bao nhiêu cặp ngược? | 2
-Viết các số từ 1 đến 8 theo một thứ tự ngẫu nhiên. Một cặp hai số gọi là cặp ngược nếu số lớn hơn đứng trước số nhỏ hơn. Số cặp ngược chính là số lần đổi chỗ hai số đứng cạnh nhau mà thuật toán sắp xếp nổi bọt phải làm.
-Hỏi trung bình dãy số có bao nhiêu cặp ngược?
+@ Sắp xếp sách lộn xộn trên giá | 2
+Tám quyển truyện đánh số từ 1 đến 8 bị xếp lên giá theo một thứ tự ngẫu nhiên. Cô thủ thư xếp lại bằng cách mỗi lần chỉ đổi chỗ hai quyển đứng cạnh nhau khi quyển số lớn đứng trước quyển số nhỏ. Một cặp hai quyển gọi là cặp ngược nếu số lớn hơn đứng trước số nhỏ hơn; người ta chứng minh được số lần đổi chỗ phải làm đúng bằng số cặp ngược lúc đầu.
+Hỏi trung bình lúc đầu có bao nhiêu cặp ngược?
 ~ans 14 | cặp
 ~sol
 Có $\mathrm C_8^2=28$ cặp số.
@@ -131,7 +131,7 @@ Vậy trung bình có $28\cdot\dfrac12=14$ cặp ngược, bằng đúng một n
 n=8; r=F(sum(sum(p[i]>p[j] for i in range(n) for j in range(i+1,n)) for p in perm(range(n))),fac(n))
 
 @ Chờ hai mặt ngửa liền nhau | 2
-Tung liên tiếp một đồng xu cân đối cho đến khi được hai mặt ngửa liền nhau thì dừng.
+Hai chị em tranh nhau rửa bát và quyết định nhờ đồng xu: tung liên tiếp một đồng xu cân đối cho đến khi được hai mặt ngửa liền nhau thì dừng, ai tung cuối cùng thì được nghỉ. Mẹ cười: "Tung kiểu này có khi đến tối cũng chưa xong!".
 Hỏi trung bình phải tung bao nhiêu lần?
 ~ans 6 | lần
 ~sol
@@ -146,9 +146,9 @@ p=[1.0,0.0]; e=0
 for _ in range(3000): e+=sum(p); p=[(p[0]+p[1])/2,p[0]/2]
 assert abs(e-6)<1e-9
 
-@ Được gieo lại một lần | 2
-Trong một trò chơi, bạn gieo một con xúc xắc cân đối và được số điểm bằng số chấm. Nếu không vừa ý, bạn được gieo lại đúng một lần và phải nhận kết quả của lần gieo sau. Bạn luôn chọn theo cách có lợi nhất về trung bình.
-Hỏi trung bình bạn được bao nhiêu điểm?
+@ Có nên gieo lại hay không? | 2
+Trong một trò chơi, bạn gieo một con xúc xắc cân đối và được số điểm bằng số chấm. Nếu không vừa ý, bạn được gieo lại đúng một lần, nhưng khi đó phải nhận kết quả của lần gieo sau, kể cả khi nó thấp hơn. Người chơi khôn ngoan luôn chọn giữ hay gieo lại theo cách có lợi nhất về trung bình.
+Hỏi trung bình người chơi như vậy được bao nhiêu điểm?
 ~ans 4,25 | điểm
 ~sol
 Một lần gieo cho trung bình $\dfrac{1+2+3+4+5+6}6=3,5$ điểm.
@@ -159,9 +159,9 @@ Kì vọng bằng $\dfrac12\cdot5+\dfrac12\cdot3,5=4,25$ điểm.
 ~chk
 r=sum(max(F(k),F(7,2)) for k in range(1,7))/6
 
-@ Đi dạo cho đến khi ra khỏi phố | 3
-Một người đứng ở ngã tư số 3 trên một con phố thẳng có các ngã tư đánh số từ 0 đến 7. Mỗi phút, người đó đi sang ngã tư liền trước hoặc liền sau với khả năng như nhau, và dừng khi đến ngã tư số 0 hoặc số 7.
-Hỏi trung bình sau bao nhiêu phút thì người đó dừng?
+@ Dạo phố theo đồng xu | 3
+Một du khách đứng ở ngã tư số 3 trên một con phố thẳng có các ngã tư đánh số từ 0 đến 7 và nghĩ ra cách đi dạo thú vị: ở mỗi ngã tư, anh tung một đồng xu cân đối để quyết định đi sang ngã tư liền trước hay liền sau. Mỗi lần như vậy mất 1 phút. Anh dừng khi đến ngã tư số 0 (bến xe) hoặc số 7 (bờ hồ).
+Hỏi trung bình sau bao nhiêu phút thì anh dừng?
 ~fig scale=1
 \draw[very thick] (0,0)--(7,0);\foreach \i in {0,...,7}{\filldraw[fill=white,thick] (\i,0) circle (0.2);\node[below] at (\i,-0.25) {\i};}\foreach \i in {0,7}{\filldraw[fill=do!50,thick] (\i,0) circle (0.2);}\filldraw[fill=cam!70,thick] (3,0) circle (0.2);\draw[->,thick,xanh] (2.9,0.3) to[bend right=40] node[above] {$\frac12$} (2.05,0.3);\draw[->,thick,xanh] (3.1,0.3) to[bend left=40] node[above] {$\frac12$} (3.95,0.3);
 ~ans 12 | phút
@@ -177,8 +177,8 @@ A=sp.zeros(8,8); b=sp.zeros(8,1); A[0,0]=A[7,7]=1
 for k in range(1,7): A[k,k]=2; A[k,k-1]=A[k,k+1]=-1; b[k]=2
 r=int(A.LUsolve(b)[3])
 
-@ Kiến đi tìm đỉnh đối diện | 3
-Một con kiến ở một đỉnh của hình lập phương, hạt đường ở đỉnh đối diện qua tâm hình lập phương. Mỗi bước, kiến chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó.
+@ Con kiến đi tìm hạt đường | 3
+Một con kiến ở một đỉnh của chiếc khung hình lập phương, hạt đường ở đỉnh đối diện qua tâm hình lập phương. Kiến không ngửi thấy mùi đường nên đi hoàn toàn ngẫu nhiên: mỗi bước, nó chọn một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết cạnh đó. Nếu biết đường, kiến chỉ cần bò 3 cạnh.
 Hỏi trung bình kiến phải bò bao nhiêu cạnh để đến được hạt đường?
 ~ans 10 | cạnh
 ~sol
@@ -199,9 +199,9 @@ for _ in range(2000):
     p=w
 assert abs(e-10)<1e-9
 
-@ Nối các đầu dây thành vòng | 3
-Trong một hộp có 5 sợi dây. Mỗi lần, lấy ngẫu nhiên hai đầu dây trong số các đầu còn tự do rồi buộc lại với nhau, làm như vậy cho đến khi không còn đầu dây nào tự do. Kết quả là một số vòng dây kín.
-Hỏi trung bình có bao nhiêu vòng dây, làm tròn đến hàng phần trăm?
+@ Buộc dây trong hộp kín | 3
+Trong một trò chơi ở hội làng, một chiếc hộp kín có 5 sợi dây, chỉ thò các đầu dây ra ngoài nên không ai biết đầu nào thuộc sợi nào. Mỗi lần, người chơi lấy ngẫu nhiên hai đầu dây trong số các đầu còn tự do rồi buộc lại với nhau, làm như vậy cho đến khi không còn đầu dây nào tự do. Mở hộp ra, người ta thấy một số vòng dây kín.
+Hỏi trung bình có bao nhiêu vòng dây (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.7
 \foreach \i/\c in {0/xanh,1/cam,2/la,3/do,4/gray}{\draw[\c,line width=1.6pt] (1.7*\i,0) .. controls (1.7*\i+0.9,0.8) and (1.7*\i-0.5,1.6) .. (1.7*\i+0.4,2.4);\fill[\c] (1.7*\i,0) circle (0.11);\fill[\c] (1.7*\i+0.4,2.4) circle (0.11);}
 ~ans 1,79 | vòng

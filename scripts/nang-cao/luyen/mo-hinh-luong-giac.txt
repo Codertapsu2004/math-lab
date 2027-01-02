@@ -1,7 +1,7 @@
 intro: Thủy triều, nhịp tim, vòng đu quay hay dòng điện đều lặp lại theo chu kì. Hãy xác định biên độ, chu kì và pha từ đề bài, rồi dùng đường tròn lượng giác để tìm thời điểm.
 
-@ Thời điểm nóng nhất trong ngày | 1
-Nhiệt độ ngoài trời (độ C) ở một thành phố vào một ngày mùa hè được mô hình hóa bởi công thức $T(t)=29+5\sin\left[\dfrac{\pi}{12}(t-9)\right]$, với $t$ là số giờ tính từ 0 giờ, $0\le t\le24$.
+@ Tránh giờ nắng nóng nhất | 1
+Trước buổi dã ngoại mùa hè, lớp em xem dự báo để tránh ra ngoài vào lúc nóng nhất. Nhiệt độ ngoài trời (độ C) ở thành phố trong ngày hôm đó được mô hình hóa bởi công thức $T(t)=29+5\sin\left[\dfrac{\pi}{12}(t-9)\right]$, với $t$ là số giờ tính từ 0 giờ, $0\le t\le24$.
 Hỏi nhiệt độ cao nhất trong ngày xảy ra lúc mấy giờ?
 ~ans 15 | giờ
 ~sol
@@ -12,9 +12,9 @@ Vậy nhiệt độ cao nhất ($34^\circ$C) xảy ra lúc 15 giờ.
 ~chk
 ts=np.linspace(0,24,24001); r=round(float(ts[int(np.argmax(29+5*np.sin(pi/12*(ts-9))))]),3)
 
-@ Nhịp tim từ hàm huyết áp | 1
-Huyết áp (mmHg) của một người tại thời điểm $t$ phút được mô hình hóa bởi $P(t)=105+22\sin(150\pi t)$. Mỗi chu kì của hàm số ứng với một nhịp đập của tim.
-Hỏi tim của người đó đập bao nhiêu lần trong một phút?
+@ Đếm nhịp tim từ máy đo huyết áp | 1
+Đi khám sức khỏe, bác Hòa được đeo máy theo dõi huyết áp. Máy vẽ một đường cong lên xuống đều đặn, được mô hình hóa bởi $P(t)=105+22\sin(150\pi t)$, trong đó $P(t)$ là huyết áp (mmHg) tại thời điểm $t$ phút. Bác sĩ giải thích rằng mỗi chu kì của hàm số ứng với một nhịp đập của tim, nên nhìn vào công thức là biết tim đập nhanh hay chậm.
+Hỏi tim của bác Hòa đập bao nhiêu lần trong một phút?
 ~ans 75 | lần
 ~sol
 Hàm số $y=\sin(\omega t)$ với $\omega>0$ có chu kì $T=\dfrac{2\pi}{\omega}$. Ở đây $\omega=150\pi$ nên
@@ -23,8 +23,8 @@ Mỗi nhịp tim kéo dài $\dfrac1{75}$ phút, vậy trong một phút tim đ�
 ~chk
 r=150/2
 
-@ Hai dao động cộng lại | 1
-Dưới tác dụng đồng thời của hai nguồn rung, một chiếc cầu dao động quanh vị trí cân bằng với li độ (mm) tại thời điểm $t$ giây là $x(t)=5\cos(2\pi t)+5\sqrt3\sin(2\pi t)$.
+@ Cây cầu rung khi xe chạy qua | 1
+Mỗi khi có đoàn xe tải chạy qua, người đi bộ cảm thấy cây cầu rung nhẹ. Dưới tác dụng đồng thời của hai nguồn rung, mặt cầu dao động quanh vị trí cân bằng với li độ (mm) tại thời điểm $t$ giây là $x(t)=5\cos(2\pi t)+5\sqrt3\sin(2\pi t)$. Kĩ sư cần bảo đảm li độ này không vượt quá mức cho phép.
 Hỏi li độ lớn nhất của cầu là bao nhiêu milimét?
 ~ans 10 | mm
 ~sol
@@ -35,9 +35,9 @@ Vậy li độ lớn nhất là 10 mm.
 ~chk
 r=round(gmax(lambda t:5*cos(2*pi*t)+5*sqrt(3)*sin(2*pi*t),0,1),7)
 
-@ Dòng điện xoay chiều | 1
-Cường độ dòng điện trong một mạch là $i(t)=4\sin(100\pi t)$ (ampe), với $t$ là thời gian tính bằng giây.
-Hỏi trong khoảng thời gian từ $t=0$ đến $t=0,1$ giây, có bao nhiêu thời điểm mà độ lớn $|i(t)|$ của cường độ dòng điện bằng 2 ampe?
+@ Dòng điện đổi chiều không ngừng | 1
+Dòng điện trong nhà chúng ta là dòng điện xoay chiều, nghĩa là nó đổi chiều liên tục, cả trăm lần mỗi giây. Cường độ dòng điện qua một chiếc quạt là $i(t)=4\sin(100\pi t)$ (ampe), với $t$ là thời gian tính bằng giây. Một cảm biến đếm những thời điểm mà độ lớn của cường độ dòng điện, tức là $|i(t)|$, bằng đúng 2 ampe.
+Hỏi trong khoảng thời gian từ $t=0$ đến $t=0,1$ giây, cảm biến đếm được bao nhiêu thời điểm như vậy?
 ~fig x=0.3cm,y=0.32cm
 \draw[->] (-0.6,0)--(23.5,0) node[below]{$t$ (s)};\draw[->] (0,-5)--(0,5.4) node[left]{$i$ (A)};
 \draw[thick,xanh] plot[domain=0:20,samples=220] (\x,{4*sin(90*\x)});\draw[dashed,cam] (0,2)--(20.5,2) (0,-2)--(20.5,-2);
@@ -51,8 +51,8 @@ Vậy có $5\cdot4=20$ thời điểm.
 ~chk
 ts=np.linspace(0,0.1,1000003); v=np.abs(4*np.sin(100*pi*ts))-2; r=int((np.sign(v[1:])!=np.sign(v[:-1])).sum())
 
-@ Thời gian tàu được vào cảng | 2
-Độ sâu của nước (mét) tại một cảng sau $t$ giờ kể từ nửa đêm được mô hình hóa bởi $h(t)=8+2,4\cos\left(\dfrac{\pi t}{6}\right)$ với $0\le t\le24$. Một tàu hàng chỉ ra vào cảng an toàn khi độ sâu của nước không nhỏ hơn 9,2 m.
+@ Chờ con nước để tàu vào cảng | 2
+Thuyền trưởng nào cũng phải thuộc giờ thủy triều. Độ sâu của nước (mét) tại một cảng sau $t$ giờ kể từ nửa đêm được mô hình hóa bởi $h(t)=8+2,4\cos\left(\dfrac{\pi t}{6}\right)$ với $0\le t\le24$. Một tàu hàng chở nặng chỉ ra vào cảng an toàn khi độ sâu của nước không nhỏ hơn 9,2 m; vào lúc nước cạn, tàu phải neo đậu ngoài khơi.
 Hỏi trong một ngày, tàu có tổng cộng bao nhiêu giờ để ra vào cảng an toàn?
 ~sfig x=0.5cm,y=0.9cm
 \draw[->] (-0.5,0)--(25.4,0) node[below]{$t$};\draw[->] (0,-0.3)--(0,4) node[left]{$h$};
@@ -69,8 +69,8 @@ Tổng thời gian là $2+4+2=8$ giờ.
 ~chk
 ts=np.linspace(0,24,2400001); r=round(float((8+2.4*np.cos(pi*ts/6)>=9.2).mean()*24),3)
 
-@ Chiếc van xe đạp | 2
-Bánh xe đạp có bán kính 35 cm (tính cả lốp). Lúc xe đứng yên, van của bánh xe nằm ở vị trí thấp nhất, cách mặt đất 5 cm. Xe chạy thẳng trên đường nằm ngang, bánh xe lăn không trượt.
+@ Chiếc van trên bánh xe đạp | 2
+Đạp xe trong sân, Hùng dán một mẩu giấy phản quang lên chiếc van để nhìn nó lên xuống theo vòng quay. Bánh xe có bán kính 35 cm (tính cả lốp). Lúc xe đứng yên, van nằm ở vị trí thấp nhất, cách mặt đất 5 cm. Sau đó xe chạy thẳng trên đường nằm ngang, bánh xe lăn không trượt.
 Hỏi khi xe đi được quãng đường 1 m, van cách mặt đất bao nhiêu xentimét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.055
 \draw[thick] (-45,0)--(150,0);\draw[very thick] (0,35) circle (35);\draw[gray] (0,35) circle (30);\fill[cam] (0,5) circle (2.2);\node[above] at (0,7) {\footnotesize van};\draw[dashed] (0,35)--(0,5);\fill (0,35) circle (1.2);
@@ -87,8 +87,8 @@ Vậy van cách mặt đất khoảng 63,8 cm.
 ~chk
 r=35-30*cos(100/35)
 
-@ Hai cabin ở cùng độ cao | 2
-Một vòng đu quay quay đều, mỗi vòng hết 12 phút. Lan ngồi trong cabin $A$, Minh ngồi trong cabin $B$. Lúc $t=0$, cabin $A$ ở vị trí thấp nhất, còn cabin $B$ ở phía trước, sớm hơn $A$ đúng một phần tư vòng theo chiều quay.
+@ Hai cabin vẫy tay chào nhau | 2
+Lan và Minh cùng chơi vòng đu quay nhưng ngồi ở hai cabin khác nhau: Lan ngồi trong cabin $A$, Minh ngồi trong cabin $B$. Vòng quay đều, mỗi vòng hết 12 phút. Lúc $t=0$, cabin $A$ ở vị trí thấp nhất, còn cabin $B$ ở phía trước, sớm hơn $A$ đúng một phần tư vòng theo chiều quay. Hai bạn hẹn khi nào hai cabin ngang nhau thì vẫy tay chào.
 Hỏi sau ít nhất bao nhiêu phút thì hai cabin ở cùng một độ cao?
 ~fig scale=0.9
 \draw[thick] (0,0) circle (2);\fill (0,0) circle (0.07);\foreach \a in {0,45,...,315}{\draw[gray!60] (0,0)--(\a:2);}
@@ -104,9 +104,9 @@ Giá trị dương nhỏ nhất là $t=4,5$ (ứng với $k=1$). Vậy sau ít n
 ~chk
 f=lambda t:cos(pi*t/6)-cos(pi*t/6+pi/2); r=root(f,0.1,6)
 
-@ Những ngày có nhiều ánh sáng | 2
-Số giờ có ánh sáng Mặt Trời của một thành phố vào ngày thứ $t$ trong năm 2027 (năm có 365 ngày) được mô hình hóa bởi $d(t)=12+3\sin\left[\dfrac{2\pi}{365}(t-80)\right]$, với $t$ nguyên và $1\le t\le365$.
-Hỏi trong năm đó có bao nhiêu ngày mà số giờ có ánh sáng lớn hơn 13,5 giờ?
+@ Những ngày dài ánh sáng | 2
+Một trang trại trồng hoa cúc cần biết độ dài ban ngày để điều chỉnh đèn chiếu sáng. Số giờ có ánh sáng Mặt Trời ở địa phương vào ngày thứ $t$ trong năm 2027 (năm có 365 ngày) được mô hình hóa bởi $d(t)=12+3\sin\left[\dfrac{2\pi}{365}(t-80)\right]$, với $t$ nguyên và $1\le t\le365$. Vào những ngày có số giờ ánh sáng lớn hơn 13,5 giờ, trang trại không cần bật đèn.
+Hỏi trong năm đó trang trại có bao nhiêu ngày không cần bật đèn?
 ~ans 122 | ngày
 ~sol
 Ta có $d(t)>13,5\Leftrightarrow\sin\left[\dfrac{2\pi}{365}(t-80)\right]>\dfrac12$, tức là
@@ -117,9 +117,9 @@ Số ngày cần tìm là $232-111+1=122$.
 ~chk
 r=sum(1 for t in range(1,366) if 12+3*sin(2*pi/365*(t-80))>13.5)
 
-@ Con lắc lò xo | 2
-Một vật gắn vào lò xo dao động quanh vị trí cân bằng $O$ trên một trục nằm ngang, li độ (cm) tại thời điểm $t$ giây là $x(t)=6\cos\left(4\pi t+\dfrac\pi3\right)$ với $t\ge0$.
-Hỏi vật đi qua vị trí cân bằng theo chiều dương của trục lần đầu tiên tại thời điểm bao nhiêu giây (làm tròn kết quả đến hàng phần trăm)?
+@ Con lắc lò xo và chiếc camera | 2
+Trong phòng thí nghiệm vật lí, một vật gắn vào lò xo dao động quanh vị trí cân bằng $O$ trên một trục nằm ngang, li độ (cm) tại thời điểm $t$ giây là $x(t)=6\cos\left(4\pi t+\dfrac\pi3\right)$ với $t\ge0$. Nhóm thực hành muốn hẹn giờ cho camera chụp đúng lúc vật đi qua vị trí cân bằng theo chiều dương của trục lần đầu tiên.
+Hỏi phải hẹn giờ chụp ở thời điểm bao nhiêu giây (làm tròn kết quả đến hàng phần trăm)?
 ~sfig x=6.2cm,y=0.3cm
 \draw[->] (-0.03,0)--(1.05,0) node[below]{$t$};\draw[->] (0,-7)--(0,7.4) node[left]{$x$};
 \draw[thick,xanh] plot[domain=0:0.98,samples=160] (\x,{6*cos(720*\x+60)});
@@ -134,8 +134,8 @@ Với $t\ge0$, giá trị nhỏ nhất là $t=\dfrac7{24}\approx0,29$ giây.
 ~chk
 f=lambda t:6*cos(4*pi*t+pi/3); ts=np.linspace(0,1,100001); r=next(root(f,ts[i],ts[i+1]) for i in range(100000) if f(ts[i])<0<=f(ts[i+1]))
 
-@ Trục khuỷu và thanh truyền | 2
-Trong một động cơ, trục khuỷu $OA$ dài 3 cm quay quanh $O$, thanh truyền $AB$ dài 5 cm nối $A$ với pit-tông $B$ chuyển động trên đường thẳng cố định đi qua $O$. Lúc đầu, $O$, $A$, $B$ thẳng hàng với $A$ nằm giữa $O$ và $B$.
+@ Bên trong động cơ xe máy | 2
+Mỗi khi xe máy nổ máy, pit-tông chuyển động qua lại và làm trục khuỷu quay. Trong một động cơ, trục khuỷu $OA$ dài 3 cm quay quanh $O$, thanh truyền $AB$ dài 5 cm nối $A$ với pit-tông $B$ chuyển động trên đường thẳng cố định đi qua $O$. Lúc đầu, $O$, $A$, $B$ thẳng hàng với $A$ nằm giữa $O$ và $B$.
 Khi trục khuỷu quay được $\dfrac16$ vòng kể từ lúc đầu, khoảng cách $OB$ bằng bao nhiêu xentimét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.75
 \draw[dashed] (-3.4,0)--(8.6,0);\draw[gray,dashed] (0,0) circle (3);\coordinate (A) at (60:3);\coordinate (B) at (5.772,0);
@@ -151,8 +151,8 @@ Vậy $OB\approx5,77$ cm.
 ~chk
 r=3*cos(pi/3)+sqrt(25-(3*sin(pi/3))**2)
 
-@ Vệ tinh ở gần mặt đất | 2
-Khoảng cách từ một vệ tinh đến mặt đất (km) sau $t$ phút kể từ khi vệ tinh bay vào quỹ đạo được mô hình hóa bởi $h(t)=550+450\cos\left(\dfrac{\pi t}{50}\right)$. Thiết bị trên vệ tinh chỉ chụp được ảnh rõ khi khoảng cách này không vượt quá 325 km.
+@ Vệ tinh chụp ảnh Trái Đất | 2
+Một vệ tinh chụp ảnh giúp theo dõi cháy rừng và lũ lụt. Khoảng cách từ vệ tinh đến mặt đất (km) sau $t$ phút kể từ khi bay vào quỹ đạo được mô hình hóa bởi $h(t)=550+450\cos\left(\dfrac{\pi t}{50}\right)$. Máy ảnh trên vệ tinh chỉ chụp được ảnh rõ khi khoảng cách này không vượt quá 325 km, ngoài khoảng đó ảnh sẽ bị nhòe.
 Hỏi trong mỗi vòng bay (một chu kì), vệ tinh chụp được ảnh rõ trong bao nhiêu phút (làm tròn kết quả đến hàng phần mười)?
 ~ans 33,3 | phút
 ~sol
@@ -163,8 +163,8 @@ Thời gian chụp rõ trong mỗi chu kì là $\dfrac13\cdot100\approx33,3$ ph�
 ~chk
 ts=np.linspace(0,100,1000001); r=round(float((550+450*np.cos(pi*ts/50)<=325).mean()*100),3)
 
-@ Đọc mô hình từ đồ thị | 2
-Độ cao $y$ (mét) của một chiếc phao trên mặt biển so với đáy tại thời điểm $x$ giây được mô hình hóa bởi hàm số $y=a\cos(bx)+c$ với $a,b,c$ là các hằng số dương, có đồ thị như hình vẽ.
+@ Chiếc phao nhấp nhô trên biển | 2
+Ngồi trên bờ, em thấy một chiếc phao nhấp nhô đều đặn theo sóng biển. Trạm quan trắc ghi lại độ cao $y$ (mét) của phao so với đáy biển tại thời điểm $x$ giây và nhận thấy số liệu rất khớp với hàm số $y=a\cos(bx)+c$, trong đó $a,b,c$ là các hằng số dương, có đồ thị như hình vẽ. Máy ghi bị mất điện trước giây thứ 11, nhưng nhân viên vẫn muốn biết độ cao của phao vào lúc đó.
 Tính độ cao của phao tại thời điểm $x=11$ giây (làm tròn kết quả đến hàng phần trăm).
 ~fig x=0.85cm,y=0.55cm
 \draw[->] (-0.4,0)--(9.4,0) node[below]{$x$};\draw[->] (0,-0.6)--(0,8) node[left]{$y$};
@@ -180,8 +180,8 @@ Vậy độ cao của phao khoảng 1,88 m.
 ~chk
 r=3*cos(11*pi/4)+4
 
-@ Hai vòng đu quay khác chu kì | 3
-Hai vòng đu quay có cùng kích thước, tâm ở cùng độ cao. Vòng thứ nhất quay hết một vòng trong 12 phút, vòng thứ hai quay hết một vòng trong 20 phút. Lúc $t=0$, An bắt đầu đi lên từ vị trí thấp nhất của vòng thứ nhất, Bình bắt đầu đi lên từ vị trí thấp nhất của vòng thứ hai.
+@ Hai vòng đu quay cạnh nhau | 3
+Công viên có hai vòng đu quay cùng kích thước, tâm ở cùng độ cao. Vòng thứ nhất quay hết một vòng trong 12 phút, vòng thứ hai chậm hơn, quay hết một vòng trong 20 phút. Lúc $t=0$, An bắt đầu đi lên từ vị trí thấp nhất của vòng thứ nhất, Bình bắt đầu đi lên từ vị trí thấp nhất của vòng thứ hai. Hai bạn muốn chụp cho nhau một tấm ảnh khi ở ngang tầm nhau.
 Hỏi sau ít nhất bao nhiêu phút (kể từ sau lúc $t=0$) thì An và Bình lại ở cùng độ cao?
 ~sfig x=0.55cm,y=1.05cm
 \draw[->] (-0.4,-1.3)--(12.8,-1.3) node[below]{$t$};\draw[->] (0,-1.5)--(0,1.5) node[left]{$h$};
@@ -199,9 +199,9 @@ Vậy sau ít nhất 7,5 phút hai người lại ở cùng độ cao.
 ~chk
 f=lambda t:cos(pi*t/6)-cos(pi*t/10); ts=np.linspace(0.01,40,40000); r=next(root(f,ts[i],ts[i+1]) for i in range(39999) if f(ts[i])*f(ts[i+1])<0)
 
-@ Ánh sáng qua hai tấm kính phân cực | 3
-Một thí nghiệm quang học đo cường độ tín hiệu sau khi ánh sáng đi qua hai tấm kính phân cực. Khi tấm kính giữa được xoay một góc $x$, tín hiệu thu được là $S(x)=8\cos x\cdot\cos\left(\dfrac\pi3-x\right)$ (đơn vị quy ước) với $0\le x\le\dfrac\pi3$.
-Hỏi tín hiệu lớn nhất thu được là bao nhiêu đơn vị?
+@ Ánh sáng qua cặp kính phân cực | 3
+Kính râm phân cực giúp mắt bớt chói vì nó chỉ cho một phần ánh sáng đi qua, nhiều hay ít tùy theo góc xoay. Trong một thí nghiệm, ánh sáng đi qua hai tấm kính phân cực; khi tấm kính giữa được xoay một góc $x$, tín hiệu thu được là $S(x)=8\cos x\cdot\cos\left(\dfrac\pi3-x\right)$ (đơn vị quy ước) với $0\le x\le\dfrac\pi3$.
+Hỏi khi xoay tấm kính đến vị trí tốt nhất, tín hiệu thu được lớn nhất là bao nhiêu đơn vị?
 ~ans 6
 ~sol
 ? Tích hai côsin cùng thay đổi theo $x$ nên khó so sánh. Công thức biến đổi tích thành tổng tách phần thay đổi ra khỏi phần không đổi.
@@ -213,7 +213,7 @@ Vậy tín hiệu lớn nhất là 6 đơn vị.
 r=round(gmax(lambda x:8*cos(x)*cos(pi/3-x),0,pi/3),8)
 
 @ Khu vườn trong mảnh đất hình quạt | 3
-Một mảnh đất hình quạt tròn $OAB$ có bán kính 10 m và góc ở tâm $60^\circ$. Người ta làm trong đó một khu vườn hình chữ nhật $MNPQ$ có cạnh $MN$ nằm trên bán kính $OA$, đỉnh $P$ nằm trên cung $AB$ và đỉnh $Q$ nằm trên bán kính $OB$.
+Mảnh đất ở góc ngã ba có dạng hình quạt tròn $OAB$ với bán kính 10 m và góc ở tâm $60^\circ$. Chủ đất muốn làm trong đó một vườn rau hình chữ nhật $MNPQ$ thật rộng, có cạnh $MN$ nằm trên bán kính $OA$, đỉnh $P$ nằm trên cung $AB$ và đỉnh $Q$ nằm trên bán kính $OB$. Phần còn lại sẽ trồng hoa.
 Hỏi diện tích lớn nhất của khu vườn là bao nhiêu mét vuông (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.5
 \fill[nen!60] (0,0)--(10,0) arc (0:60:10)--cycle;\draw[thick] (0,0)--(10,0) arc (0:60:10)--cycle;

@@ -147,7 +147,6 @@ span.msg{padding:4px 10px;font-size:13.5px}
 .adv-g{font-size:12.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:var(--r);border:1px solid var(--edge);white-space:nowrap}
 .adv-g.g-dh{background:color-mix(in oklab,var(--sky) 22%,var(--surface))}
 .adv-g.g-hsg{background:color-mix(in oklab,var(--sun) 34%,var(--surface))}
-.adv-g.g-tin{background:color-mix(in oklab,var(--mint) 30%,var(--surface))}
 .adv-g.g-out{background:none;color:var(--muted);border-style:dashed}
 .adv-nguon{margin-top:18px;padding:12px 16px}
 .adv-nguon summary{cursor:pointer;font-weight:700}

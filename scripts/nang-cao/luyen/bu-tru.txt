@@ -1,7 +1,7 @@
 intro: Trong cả bộ, việc đầu tiên luôn là gọi tên điều bị vi phạm. Đếm theo điều vi phạm, cộng trừ xen kẽ, rồi thử lại bằng một cách đếm khác nếu số nhỏ.
 
-@ Ba môn thể thao của lớp 10A | 1
-Lớp 10A có 45 học sinh. Có 25 bạn thích bóng đá, 20 bạn thích cầu lông, 18 bạn thích bơi; 9 bạn thích cả bóng đá và cầu lông, 8 bạn thích cả cầu lông và bơi, 10 bạn thích cả bóng đá và bơi; 4 bạn thích cả ba môn.
+@ Phiếu hỏi về môn thể thao yêu thích | 1
+Để lập kế hoạch cho giờ thể dục tự chọn, lớp phó phát phiếu hỏi cho cả 45 học sinh lớp 10A. Kết quả: 25 bạn thích bóng đá, 20 bạn thích cầu lông, 18 bạn thích bơi; 9 bạn thích cả bóng đá và cầu lông, 8 bạn thích cả cầu lông và bơi, 10 bạn thích cả bóng đá và bơi; 4 bạn thích cả ba môn. Những bạn không thích môn nào sẽ được xếp vào một lớp yoga.
 Hỏi có bao nhiêu bạn không thích môn nào trong ba môn đó?
 ~fig scale=0.9
 \draw[thick,fill=xanh!15,fill opacity=0.6] (0,0) circle (1.25);\draw[thick,fill=cam!25,fill opacity=0.6] (1.5,0) circle (1.25);\draw[thick,fill=la!20,fill opacity=0.6] (0.75,-1.3) circle (1.25);
@@ -15,8 +15,8 @@ Số bạn không thích môn nào là $45-40=5$.
 ~chk
 abc=4; ab=9-4; bc=8-4; ac=10-4; a=25-ab-ac-abc; b=20-ab-bc-abc; c=18-ac-bc-abc; r=45-(a+b+c+ab+bc+ac+abc)
 
-@ Những ngôi nhà không được sơn lại | 1
-Một khu phố có 600 ngôi nhà đánh số từ 1 đến 600. Đội thợ sơn lại tường cho các nhà có số chia hết cho 2, sơn lại cổng cho các nhà có số chia hết cho 3 và sơn lại mái hiên cho các nhà có số chia hết cho 5.
+@ Khu phố thay áo mới | 1
+Chào mừng ngày lễ lớn, một khu phố có 600 ngôi nhà đánh số từ 1 đến 600 được chỉnh trang miễn phí. Đội thợ sơn lại tường cho các nhà có số chia hết cho 2, sơn lại cổng cho các nhà có số chia hết cho 3 và sơn lại mái hiên cho các nhà có số chia hết cho 5. Những nhà không được sơn lại phần nào sẽ nhận một chậu hoa thay thế.
 Hỏi có bao nhiêu ngôi nhà không được sơn lại phần nào?
 ~ans 160 | nhà
 ~sol
@@ -27,8 +27,8 @@ Vậy có $600-440=160$ nhà không được sơn lại phần nào.
 ~chk
 r=sum(1 for n in range(1,601) if n%2 and n%3 and n%5)
 
-@ Mã khóa dùng đủ ba chữ số | 1
-Khóa số của một chiếc vali có mã gồm 4 chữ số, mỗi chữ số được chọn từ các chữ số $1;2;3$. Chủ vali muốn mã khóa dùng đủ cả ba chữ số đó.
+@ Mã khóa của chiếc vali | 1
+Trước chuyến du lịch, bố đặt lại mã khóa cho chiếc vali. Mã gồm 4 chữ số; khóa đã cũ nên mỗi vòng số chỉ còn xoay được đến các chữ số $1;2;3$. Bố muốn mã khóa dùng đủ cả ba chữ số đó cho khó đoán.
 Hỏi có bao nhiêu mã khóa như vậy?
 ~ans 36 | mã
 ~sol
@@ -40,7 +40,7 @@ Vậy có $81-48+3=36$ mã.
 r=sum(1 for w in product('123',repeat=4) if len(set(w))==3)
 
 @ Tách hai cặp sinh đôi | 1
-Năm bạn chụp ảnh thành một hàng ngang, trong đó có hai cặp sinh đôi: An và Ân, Bảo và Bào, cùng bạn Chi. Người chụp ảnh muốn không cặp sinh đôi nào đứng cạnh nhau.
+Năm bạn chụp ảnh thành một hàng ngang, trong đó có hai cặp sinh đôi giống nhau như đúc: An và Ân, Bảo và Bào, cùng bạn Chi. Để người xem ảnh khỏi nhầm lẫn, người chụp ảnh muốn không cặp sinh đôi nào đứng cạnh nhau.
 Hỏi có bao nhiêu cách xếp hàng?
 ~ans 48 | cách
 ~sol
@@ -51,8 +51,8 @@ Số cách cần tìm là $120-48-48+24=48$.
 ~chk
 r=sum(1 for p in perm('abcde') if abs(p.index('a')-p.index('b'))>1 and abs(p.index('c')-p.index('d'))>1)
 
-@ Ba cặp vợ chồng ngồi một hàng | 2
-Ba cặp vợ chồng mua 6 vé xem kịch liền nhau trong một hàng ghế. Để tiện nói chuyện với bạn bè, họ muốn ngồi sao cho không có người nào ngồi cạnh vợ hoặc chồng của mình.
+@ Ba cặp vợ chồng đi xem kịch | 2
+Ba cặp vợ chồng là bạn thân từ thời đại học rủ nhau đi xem kịch và mua được 6 vé liền nhau trong một hàng ghế. Lâu ngày mới gặp, họ muốn ngồi xen kẽ để hàn huyên với bạn bè, sao cho không có người nào ngồi cạnh vợ hoặc chồng của mình.
 Hỏi có bao nhiêu cách ngồi?
 ~ans 240 | cách
 ~sol
@@ -65,9 +65,9 @@ Vậy có 240 cách ngồi.
 ~chk
 r=sum(1 for p in perm(range(6)) if all(p[i]//2!=p[i+1]//2 for i in range(5)))
 
-@ Đúng hai lá thư tới đúng người | 2
-Một nhân viên bỏ 6 lá thư khác nhau vào 6 phong bì đã ghi sẵn địa chỉ của 6 người nhận, mỗi phong bì một lá, nhưng làm vội nên bỏ lẫn lộn.
-Hỏi có bao nhiêu cách bỏ thư để đúng hai lá thư nằm trong đúng phong bì của mình?
+@ Những lá thư bỏ nhầm phong bì | 2
+Cuối giờ làm, một nhân viên văn phòng bỏ 6 lá thư khác nhau vào 6 phong bì đã ghi sẵn địa chỉ của 6 người nhận, mỗi phong bì một lá. Vì vội về đón con nên chị bỏ lẫn lộn. Hôm sau, có đúng hai người gọi điện cảm ơn vì nhận đúng thư của mình, bốn người còn lại đều nhận nhầm.
+Hỏi có bao nhiêu cách bỏ thư dẫn đến kết quả như vậy?
 ~ans 135 | cách
 ~sol
 Chọn hai lá thư được bỏ đúng: $\mathrm C_6^2=15$ cách.
@@ -77,8 +77,8 @@ Vậy có $15\cdot9=135$ cách.
 ~chk
 r=sum(1 for p in perm(range(6)) if sum(p[i]==i for i in range(6))==2)
 
-@ Năm tấm thẻ đủ ba màu | 2
-Một hộp có 12 tấm thẻ khác nhau gồm 4 thẻ đỏ, 4 thẻ xanh, 4 thẻ vàng. Trong một trò chơi, người chơi được lấy cùng lúc 5 tấm thẻ và thắng nếu 5 thẻ đó có đủ cả ba màu.
+@ Bốc thẻ đủ ba màu | 2
+Gian hàng trò chơi của lớp 10C có một hộp gồm 12 tấm thẻ khác nhau: 4 thẻ đỏ, 4 thẻ xanh, 4 thẻ vàng. Người chơi được lấy cùng lúc 5 tấm thẻ và thắng nếu 5 thẻ đó có đủ cả ba màu. Trước khi chuẩn bị quà, các bạn muốn biết trò này dễ thắng đến mức nào.
 Hỏi có bao nhiêu cách lấy để người chơi thắng?
 ~ans 624 | cách
 ~sol
@@ -89,8 +89,8 @@ Vậy có $792-168=624$ cách thắng.
 ~chk
 r=sum(1 for c in comb(range(12),5) if len({x//4 for x in c})==3)
 
-@ Ba hộp bút có giới hạn | 2
-Cô giáo cất 15 chiếc bút chì giống hệt nhau vào ba hộp có màu khác nhau. Mỗi hộp chứa được nhiều nhất 7 chiếc, và có thể có hộp để trống.
+@ Cất bút vào hộp | 2
+Sau tiết vẽ, cô giáo cất 15 chiếc bút chì giống hệt nhau vào ba hộp có màu khác nhau. Mỗi hộp chứa được nhiều nhất 7 chiếc, và có thể có hộp để trống. Cô đố cả lớp đếm số cách cất mà không liệt kê.
 Hỏi cô giáo có bao nhiêu cách cất hết số bút?
 ~ans 28 | cách
 ~sol
@@ -102,9 +102,9 @@ Hai hộp cùng vi phạm cần ít nhất 16 chiếc, không xảy ra. Vậy c�
 ~chk
 r=sum(1 for x in range(8) for y in range(8) for z in range(8) if x+y+z==15)
 
-@ Không là bình phương, không là lập phương | 2
-Người ta viết các số nguyên từ 1 đến 1000 thành một dãy, rồi gạch bỏ tất cả các số là bình phương của một số nguyên và tất cả các số là lập phương của một số nguyên.
-Hỏi còn lại bao nhiêu số?
+@ Những số còn lại trên dải băng | 2
+Trong triển lãm toán học có một dải băng dài ghi các số nguyên từ 1 đến 1000. Khách tham quan được mời dùng bút đỏ gạch bỏ tất cả các số là bình phương của một số nguyên, rồi dùng bút xanh gạch bỏ tất cả các số là lập phương của một số nguyên. Có số bị gạch cả hai màu.
+Hỏi trên dải băng còn lại bao nhiêu số chưa bị gạch?
 ~ans 962 | số
 ~sol
 Vì $31^2=961\le1000<32^2$ nên có 31 số chính phương. Vì $10^3=1000$ nên có 10 số lập phương.
@@ -115,7 +115,7 @@ Số bị gạch là $31+10-3=38$, còn lại $1000-38=962$ số.
 S={a*a for a in range(1,32)}|{a**3 for a in range(1,11)}; r=sum(1 for n in range(1,1001) if n not in S)
 
 @ Trao đổi quà năm mới | 2
-Sáu bạn trong nhóm mỗi người chuẩn bị một món quà. Các món quà được bỏ chung vào một túi rồi mỗi bạn lấy ngẫu nhiên một món.
+Đêm giao thừa, sáu bạn trong nhóm mỗi người chuẩn bị một món quà. Các món quà được bỏ chung vào một túi rồi mỗi bạn lấy ngẫu nhiên một món. Trò chơi vui nhất khi không ai bốc lại đúng quà của mình, nếu có thì cả nhóm phải bốc lại từ đầu.
 Tính xác suất để không bạn nào lấy phải món quà của chính mình, làm tròn kết quả đến hàng phần trăm.
 ~ans 0,37
 ~sol
@@ -128,7 +128,7 @@ Xác suất cần tìm là $\dfrac{265}{720}\approx0,37$.
 r=F(sum(1 for p in perm(range(6)) if all(p[i]!=i for i in range(6))),720)
 
 @ Thang máy dừng ở mọi tầng | 2
-Năm người vào thang máy ở tầng 1 của một tòa nhà có các tầng 2, 3, 4 ở phía trên. Mỗi người chọn ngẫu nhiên một trong ba tầng đó để ra, độc lập với nhau.
+Sáng thứ Hai, năm nhân viên cùng bước vào thang máy ở tầng 1 của một tòa nhà có các tầng 2, 3, 4 ở phía trên. Mỗi người chọn ngẫu nhiên một trong ba tầng đó để ra, độc lập với nhau. Một người đang vội thở dài vì sợ thang máy phải dừng ở tất cả các tầng.
 Tính xác suất để tầng nào trong ba tầng cũng có người ra, làm tròn kết quả đến hàng phần trăm.
 ~ans 0,62
 ~sol
@@ -139,8 +139,8 @@ Xác suất là $\dfrac{150}{243}\approx0,62$.
 ~chk
 r=F(sum(1 for w in product(range(3),repeat=5) if len(set(w))==3),243)
 
-@ Xếp sáu chữ cái thành từ | 2
-Một bộ chữ có hai chữ A, hai chữ B, hai chữ C; các chữ giống nhau không phân biệt được. Bạn Hà xếp cả sáu chữ thành một hàng sao cho không có hai chữ giống nhau nào đứng cạnh nhau.
+@ Xếp chữ làm bảng tên | 2
+Bé Hà có một bộ chữ nam châm gồm hai chữ A, hai chữ B, hai chữ C; các chữ giống nhau không phân biệt được. Hà xếp cả sáu chữ thành một hàng trên cửa tủ lạnh, và để trông vui mắt, bé không đặt hai chữ giống nhau cạnh nhau.
 Hỏi Hà có bao nhiêu cách xếp?
 ~ans 30 | cách
 ~sol
@@ -152,8 +152,8 @@ Vậy có $90-90+36-6=30$ cách.
 ~chk
 r=sum(1 for w in set(perm('AABBCC')) if all(w[i]!=w[i+1] for i in range(5)))
 
-@ Bảng phân công không có dòng trống | 3
-Bảng phân công của một câu lạc bộ có 3 hàng ứng với ba bạn An, Bình, Chi và 3 cột ứng với ba công việc. Ở mỗi ô, trưởng nhóm đánh dấu hoặc để trống. Yêu cầu là bạn nào cũng có ít nhất một việc và việc nào cũng có ít nhất một người làm.
+@ Ai cũng có việc, việc nào cũng có người | 3
+Trước ngày hội trường, trưởng nhóm lập bảng phân công có 3 hàng ứng với ba bạn An, Bình, Chi và 3 cột ứng với ba công việc: trang trí (việc 1), đón khách (việc 2), dọn dẹp (việc 3). Ở mỗi ô, trưởng nhóm đánh dấu hoặc để trống. Yêu cầu là bạn nào cũng có ít nhất một việc và việc nào cũng có ít nhất một người làm; một người có thể làm nhiều việc.
 Hỏi có bao nhiêu cách đánh dấu?
 ~fig scale=0.85
 \luoi{3}{3}\foreach \x/\y in {1/3,3/3,2/2,1/1}{\oso{\x}{\y}{$\checkmark$}}\node[left] at (0,2.5) {An};\node[left] at (0,1.5) {Bình};\node[left] at (0,0.5) {Chi};\node[above] at (0.5,3) {việc 1};\node[above] at (1.6,3) {việc 2};\node[above] at (2.7,3) {việc 3};
@@ -169,8 +169,8 @@ r=0
 for w in product((0,1),repeat=9):
     r+=all(any(w[3*i:3*i+3]) for i in range(3)) and all(any(w[j::3]) for j in range(3))
 
-@ Đổi người bên phải quanh bàn tròn | 3
-Sáu người ngồi quanh một bàn tròn và ghi nhớ người ngồi ngay bên phải mình. Sau giờ nghỉ, họ ngồi lại quanh bàn sao cho không ai có lại đúng người lúc trước ngồi ngay bên phải. Hai cách ngồi được coi là như nhau nếu cách này là cách kia xoay đi.
+@ Đổi chỗ sau giờ nghỉ | 3
+Trong buổi tập huấn, sáu người ngồi quanh một bàn tròn và ghi nhớ người ngồi ngay bên phải mình. Để mọi người làm quen thêm bạn mới, sau giờ nghỉ, người hướng dẫn yêu cầu ngồi lại sao cho không ai có lại đúng người lúc trước ngồi ngay bên phải. Hai cách ngồi được coi là như nhau nếu cách này là cách kia xoay đi.
 Hỏi có bao nhiêu cách ngồi lại?
 ~ans 36 | cách
 ~sol
@@ -184,8 +184,8 @@ r=0
 for p in perm(range(1,6)):
     v=(0,)+p; r+=all((v[i]+1)%6!=v[(i+1)%6] for i in range(6))
 
-@ Ba tuần trực nhật không trùng ngày | 3
-Tuần này bốn bạn An, Bình, Chi, Dũng lần lượt trực nhật vào thứ Hai, thứ Ba, thứ Tư, thứ Năm. Tuần sau và tuần sau nữa, bốn bạn cũng trực bốn ngày đó, mỗi người một ngày. Yêu cầu là trong cả ba tuần, không bạn nào phải trực cùng một thứ hai lần.
+@ Lịch trực nhật ba tuần | 3
+Tuần này bốn bạn An, Bình, Chi, Dũng lần lượt trực nhật vào thứ Hai, thứ Ba, thứ Tư, thứ Năm. Tuần sau và tuần sau nữa, bốn bạn cũng trực bốn ngày đó, mỗi người một ngày. Thứ Hai nhiều rác nhất nên ai cũng muốn được đổi ngày; lớp thống nhất trong cả ba tuần, không bạn nào phải trực cùng một thứ hai lần.
 Hỏi có bao nhiêu cách lập lịch trực cho hai tuần tiếp theo?
 ~fig scale=0.8
 \draw[thick] (0,0) grid[xstep=1.9,ystep=0.75] (7.6,2.25);\foreach \x/\v in {0/An,1/Bình,2/Chi,3/Dũng}{\node at ({1.9*\x+0.95},1.875) {\v};\node[gray] at ({1.9*\x+0.95},1.125) {?};\node[gray] at ({1.9*\x+0.95},0.375) {?};}

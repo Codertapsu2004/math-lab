@@ -1,7 +1,7 @@
 intro: Hàm số mũ và lôgarit mô tả tăng trưởng, phân rã và các thang đo như pH, đêxiben. Khi có tham số, hãy đặt ẩn phụ, tìm miền giá trị của ẩn phụ và chuyển yêu cầu sang ẩn mới.
 
-@ So sánh độ chua của hai loại nước | 1
-Độ pH của một dung dịch được tính bởi $\mathrm{pH}=-\log[\mathrm H^+]$, trong đó $[\mathrm H^+]$ là nồng độ ion hydrogen (mol/L). Nước cam có độ pH bằng 3,6 và nước mưa ở một khu vực có độ pH bằng 4,2.
+@ Nước cam và nước mưa, loại nào chua hơn? | 1
+Độ chua của một dung dịch được đo bằng độ pH theo công thức $\mathrm{pH}=-\log[\mathrm H^+]$, trong đó $[\mathrm H^+]$ là nồng độ ion hydrogen (mol/L). Trong giờ thực hành hóa học, nhóm em đo được nước cam có độ pH bằng 3,6, còn nước mưa hứng ở gần khu công nghiệp có độ pH bằng 4,2. Hai con số chênh nhau rất ít nên có bạn cho rằng hai loại nước chua gần như nhau.
 Hỏi nồng độ ion hydrogen của nước cam gấp bao nhiêu lần của nước mưa (làm tròn kết quả đến hàng phần trăm)?
 ~ans 3,98 | lần
 ~sol
@@ -12,8 +12,8 @@ Vậy nồng độ ion hydrogen của nước cam gấp khoảng 3,98 lần củ
 ~chk
 r=10**0.6
 
-@ Tuổi của một mẫu gỗ cổ | 1
-Trong khảo cổ học, khối lượng carbon-14 còn lại trong một mẫu vật sau $t$ năm là $m(t)=m_0\left(\dfrac12\right)^{\frac{t}{5730}}$, với $m_0$ là khối lượng ban đầu. Một mẫu gỗ cổ còn lại 65% lượng carbon-14 ban đầu.
+@ Tuổi của chiếc thuyền gỗ | 1
+Đào móng nhà, người dân phát hiện một mảnh ván thuyền bằng gỗ nằm sâu dưới lòng đất. Các nhà khảo cổ xác định tuổi của nó nhờ carbon-14: khối lượng carbon-14 còn lại sau $t$ năm là $m(t)=m_0\left(\dfrac12\right)^{\frac{t}{5730}}$, với $m_0$ là khối lượng ban đầu. Kết quả phân tích cho thấy mẫu gỗ còn lại 65% lượng carbon-14 ban đầu.
 Hỏi mẫu gỗ đó có niên đại khoảng bao nhiêu năm (làm tròn kết quả đến hàng đơn vị)?
 ~ans 3561 | năm
 ~sol
@@ -24,8 +24,8 @@ Vậy mẫu gỗ có niên đại khoảng 3561 năm.
 ~chk
 r=5730*log(0.65)/log(0.5)
 
-@ Năng lượng của hai trận động đất | 1
-Năng lượng $E$ (jun) giải phóng bởi một trận động đất có độ lớn $M$ được ước tính theo công thức $\log E=4,8+1,5M$. Trận động đất thứ nhất có độ lớn 7,8; trận thứ hai có độ lớn 6,6.
+@ Hơn kém nhau một độ nghĩa là gì? | 1
+Bản tin thường nói trận động đất này mạnh hơn trận kia "chỉ một độ", nhưng sức tàn phá lại khác nhau rất xa. Năng lượng $E$ (jun) giải phóng bởi một trận động đất có độ lớn $M$ được ước tính theo công thức $\log E=4,8+1,5M$. Một trận động đất có độ lớn 7,8; trận thứ hai ở vùng lân cận có độ lớn 6,6.
 Hỏi năng lượng của trận thứ nhất gấp bao nhiêu lần năng lượng của trận thứ hai (làm tròn kết quả đến hàng phần mười)?
 ~ans 63,1 | lần
 ~sol
@@ -36,8 +36,8 @@ Vậy năng lượng của trận thứ nhất gấp khoảng 63,1 lần trận 
 ~chk
 r=10**1.8
 
-@ Khi nào tiền gửi tăng gấp đôi | 1
-Bà Hoa gửi tiết kiệm một khoản tiền với lãi suất 8% mỗi năm theo thể thức lãi kép, tiền lãi chỉ được nhập vào vốn ở cuối mỗi năm.
+@ Khi nào tiền tiết kiệm tăng gấp đôi? | 1
+Bà Hoa gửi tiết kiệm khoản tiền dành dụm cả đời với lãi suất 8% mỗi năm theo thể thức lãi kép, tiền lãi chỉ được nhập vào vốn ở cuối mỗi năm. Bà dự định khi nào số tiền tăng gấp đôi thì sẽ chia cho các cháu đi học đại học.
 Hỏi sau ít nhất bao nhiêu năm (số nguyên) thì bà Hoa có số tiền cả vốn lẫn lãi không ít hơn hai lần số tiền gửi ban đầu?
 ~ans 10 | năm
 ~sol
@@ -48,9 +48,9 @@ Vì $n$ nguyên nên $n\ge10$. Vậy cần ít nhất 10 năm.
 ~chk
 r=next(n for n in range(1,50) if 1.08**n>=2)
 
-@ Tách cà phê nguội dần | 2
-Theo định luật làm mát của Newton, nhiệt độ của một tách cà phê sau $t$ phút đặt trong phòng có nhiệt độ $25^\circ$C là $T(t)=25+a\,\mathrm e^{-kt}$ (độ C), với $a$, $k$ là các hằng số dương. Lúc mới pha, cà phê có nhiệt độ $90^\circ$C; sau 5 phút, nhiệt độ còn $70^\circ$C.
-Hỏi sau bao nhiêu phút kể từ lúc mới pha thì nhiệt độ của tách cà phê còn $40^\circ$C (làm tròn kết quả đến hàng phần mười)?
+@ Tách cà phê vừa uống | 2
+Cà phê mới pha nóng quá, để lâu lại nguội mất ngon. Theo định luật làm mát của Newton, nhiệt độ của tách cà phê sau $t$ phút đặt trong phòng có nhiệt độ $25^\circ$C là $T(t)=25+a\,\mathrm e^{-kt}$ (độ C), với $a$, $k$ là các hằng số dương. Lúc mới pha, cà phê có nhiệt độ $90^\circ$C; sau 5 phút, nhiệt độ còn $70^\circ$C. Chú Bảo nhận thấy cà phê ngon nhất khi còn đúng $40^\circ$C.
+Hỏi sau bao nhiêu phút kể từ lúc mới pha thì chú Bảo nên uống (làm tròn kết quả đến hàng phần mười)?
 ~fig x=0.28cm,y=0.052cm
 \draw[->] (-1,0)--(28,0) node[below]{$t$};\draw[->] (0,-5)--(0,104) node[left]{$T$};\draw[dashed] (0,25)--(27,25) node[above left]{\footnotesize nhiệt độ phòng};\draw[thick,cam] plot[domain=0:26,samples=80] (\x,{25+65*exp(-0.07354*\x)});\draw[dashed] (5,0)--(5,70)--(0,70);\node[below] at (5,0) {5};\node[left] at (0,70) {70};\node[left] at (0,90) {90};\node[left] at (0,25) {25};\node[below left] at (0,0) {$O$};
 ~ans 19,9 | phút
@@ -63,8 +63,8 @@ Vậy sau khoảng 19,9 phút thì cà phê còn $40^\circ$C.
 ~chk
 k=log(65/45)/5; r=root(lambda t:25+65*exp(-k*t)-40,1,100)
 
-@ Hai quần thể vi khuẩn | 2
-Trong phòng thí nghiệm, quần thể vi khuẩn $A$ lúc đầu có 100 cá thể và cứ 20 phút lại tăng gấp đôi; quần thể vi khuẩn $B$ lúc đầu có 800 cá thể và cứ 30 phút lại tăng gấp đôi. Cả hai quần thể đều tăng trưởng theo hàm số mũ.
+@ Cuộc đua của hai loài vi khuẩn | 2
+Trong phòng thí nghiệm, người ta nuôi hai quần thể vi khuẩn ở hai đĩa cạnh nhau. Quần thể $A$ lúc đầu chỉ có 100 cá thể nhưng cứ 20 phút lại tăng gấp đôi; quần thể $B$ lúc đầu đông hơn hẳn với 800 cá thể, cứ 30 phút lại tăng gấp đôi. Cả hai quần thể đều tăng trưởng theo hàm số mũ. Nhìn đồng hồ, chị kĩ thuật viên đoán trước lúc quần thể $A$ đuổi kịp quần thể $B$.
 Hỏi sau bao nhiêu phút thì hai quần thể có số cá thể bằng nhau?
 ~ans 180 | phút
 ~sol
@@ -74,9 +74,9 @@ Suy ra $t=180$. Vậy sau 180 phút (3 giờ), hai quần thể có số cá th�
 ~chk
 r=root(lambda t:100*2**(t/20)-800*2**(t/30),1,1000)
 
-@ Dàn hợp xướng đủ lớn | 2
-Mức cường độ âm (đêxiben) được tính bởi $L=10\log\dfrac{I}{I_0}$, trong đó $I$ là cường độ âm và $I_0$ là cường độ âm chuẩn. Tại một vị trí trong khán phòng, giọng hát của một ca sĩ có mức cường độ âm 65 dB. Khi $n$ ca sĩ cùng hát với cường độ như nhau, cường độ âm tổng cộng tại đó gấp $n$ lần cường độ âm của một ca sĩ.
-Hỏi cần ít nhất bao nhiêu ca sĩ cùng hát để mức cường độ âm tại vị trí đó không nhỏ hơn 80 dB?
+@ Cần bao nhiêu ca sĩ để hát vang khán phòng? | 2
+Ban nhạc của trường chuẩn bị một tiết mục hợp xướng không dùng micro. Mức cường độ âm (đêxiben) được tính bởi $L=10\log\dfrac{I}{I_0}$, trong đó $I$ là cường độ âm và $I_0$ là cường độ âm chuẩn. Ở hàng ghế cuối, giọng hát của một ca sĩ có mức cường độ âm 65 dB. Khi $n$ ca sĩ cùng hát với cường độ như nhau, cường độ âm tổng cộng tại đó gấp $n$ lần cường độ âm của một ca sĩ. Thầy phụ trách muốn khán giả ngồi cuối nghe được ít nhất 80 dB.
+Hỏi cần ít nhất bao nhiêu ca sĩ cùng hát?
 ~ans 32 | ca sĩ
 ~sol
 Gọi $I_1$ là cường độ âm của một ca sĩ: $10\log\dfrac{I_1}{I_0}=65$. Với $n$ ca sĩ,
@@ -86,8 +86,8 @@ Vì $n$ nguyên nên cần ít nhất 32 ca sĩ.
 ~chk
 r=next(n for n in range(1,1000) if 10*log10(n)+65>=80)
 
-@ Tổng hai nghiệm cho trước | 2
-Cho phương trình $4^x-m\cdot2^{x+1}+2m=0$ với $m$ là tham số thực. Biết phương trình có hai nghiệm phân biệt $x_1$, $x_2$ thỏa mãn $x_1+x_2=3$.
+@ Hai lần đạt ngưỡng của mẻ men | 2
+Theo dõi một mẻ men làm bánh, kĩ thuật viên nhận thấy có hai thời điểm $x_1$, $x_2$ (giờ) mà nồng độ men chạm ngưỡng quy định. Hai thời điểm này là hai nghiệm phân biệt của phương trình $4^x-m\cdot2^{x+1}+2m=0$, trong đó $m$ là hệ số phụ thuộc vào loại bột. Nhật kí ghi rằng tổng của hai thời điểm là 3 giờ, tức là $x_1+x_2=3$, nhưng lại quên ghi hệ số $m$.
 Tìm giá trị của $m$.
 ~ans 4
 ~sol
@@ -101,9 +101,9 @@ def s(m):
     R=np.roots([1,-2*m,2*m]); return sum(np.log2(R.real))
 r=root(lambda m:float(s(m))-3,2.01,50)
 
-@ Phương trình có nghiệm trên một đoạn | 2
-Cho phương trình $\log_2^2x-2\log_2x+3-m=0$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có ít nhất một nghiệm thuộc đoạn $[1;8]$?
+@ Đặt ngưỡng cho máy dò tín hiệu | 2
+Một máy dò di chuyển dọc hành lang, ở cách nguồn phát $x$ mét thì nhận được tín hiệu có độ mạnh $\log_2^2x-2\log_2x+3$ (đơn vị quy ước), với $x$ thuộc đoạn $[1;8]$. Người dùng cài cho máy một ngưỡng $m$ là số nguyên; máy kêu khi tín hiệu bằng đúng $m$, nghĩa là phương trình $\log_2^2x-2\log_2x+3-m=0$ có nghiệm trên đoạn đó. Nếu chọn ngưỡng quá cao hoặc quá thấp, máy sẽ im lặng suốt hành lang.
+Hỏi có bao nhiêu giá trị của $m$ làm máy kêu ít nhất một lần?
 ~sfig x=1.3cm,y=0.75cm
 \draw[->] (-0.5,0)--(4,0) node[below]{$t$};\draw[->] (0,-0.4)--(0,7) node[left]{$y$};
 \draw[very thick,xanh] plot[domain=0:3,samples=60] (\x,{\x*\x-2*\x+3});\draw[dashed] (3,0)--(3,6)--(0,6) (1,0)--(1,2)--(0,2);\draw[cam,thick] (-0.3,4)--(3.8,4) node[right]{$y=m$};
@@ -117,10 +117,10 @@ Phương trình có nghiệm khi và chỉ khi $2\le m\le6$. Có 5 giá trị ng
 ~chk
 f=lambda t:t*t-2*t+3; r=sum(1 for m in range(-20,50) if gmin(f,0,3)-1e-9<=m<=gmax(f,0,3)+1e-9)
 
-@ Xét dấu một tích | 2
-Cho bất phương trình $\big[\log_2(x^2+2)-\log_2(x+14)\big]\cdot\big(27-3^{x-2}\big)\ge0$ với ẩn số thực $x$.
-Hỏi bất phương trình có bao nhiêu nghiệm nguyên?
-~ans 13 | nghiệm
+@ Những con số mở được cửa | 2
+Trong trò chơi giải mã, cánh cửa cuối cùng chỉ mở khi người chơi nhập một số nguyên $x$ thỏa mãn bất phương trình $\big[\log_2(x^2+2)-\log_2(x+14)\big]\cdot\big(27-3^{x-2}\big)\ge0$. Mỗi số đúng cho một ngôi sao, và đội nào tìm được đủ mọi số sẽ phá kỉ lục của trò chơi. Các đội nhanh chóng nhận ra phải xét dấu từng thừa số chứ không thể thử mò.
+Hỏi có bao nhiêu số nguyên $x$ mở được cửa?
+~ans 13 | số
 ~sol
 Điều kiện: $x+14>0\Leftrightarrow x>-14$ (vì $x^2+2>0$ với mọi $x$).
 Xét dấu từng nhân tử.
@@ -132,9 +132,9 @@ Các nghiệm nguyên là $-13;-12;\dots;-3$ (11 số) và $4;5$ (2 số). Vậy
 ~chk
 r=sum(1 for x in range(-13,200) if (log2(x*x+2)-log2(x+14))*(27-3.0**(x-2))>=-1e-12)
 
-@ Trung điểm nằm trên đồ thị lôgarit | 2
-Trong mặt phẳng tọa độ $Oxy$, điểm $A$ nằm trên đồ thị hàm số $y=\log_2x$ sao cho trung điểm $M$ của đoạn thẳng $OA$ cũng nằm trên đồ thị hàm số đó.
-Tính độ dài đoạn thẳng $OA$ (làm tròn kết quả đến hàng phần trăm).
+@ Cột mốc trên bờ vịnh | 2
+Trên bản đồ có hệ trục tọa độ $Oxy$, bờ một vịnh biển trùng với đồ thị hàm số $y=\log_2x$. Một chiếc phao đặt tại gốc tọa độ $O$, người ta muốn dựng cột mốc $A$ trên bờ vịnh sao cho trung điểm $M$ của đoạn thẳng $OA$ cũng nằm đúng trên bờ để đặt thêm một cột mốc phụ.
+Tính độ dài đoạn thẳng $OA$ trên bản đồ (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.95
 \draw[->] (-0.5,0)--(5.4,0) node[below]{$x$};\draw[->] (0,-2)--(0,3) node[left]{$y$};\node[below left] at (0,0) {$O$};
 \draw[thick,xanh] plot[domain=0.28:5.1,samples=100] (\x,{ln(\x)/ln(2)}) node[above left]{$y=\log_2x$};
@@ -148,9 +148,9 @@ Vậy $A(4;2)$ và $OA=\sqrt{16+4}=2\sqrt5\approx4,47$.
 ~chk
 a=root(lambda a:log2(a/2)-log2(a)/2,1.1,50); r=hypot(a,log2(a))
 
-@ Tích hai số cho trước | 2
-Cho hai số thực $x\ge1$, $y\ge1$ thay đổi nhưng luôn thỏa mãn $xy=8$.
-Tìm giá trị lớn nhất của biểu thức $T=\log_2(2x)\cdot\log_2(4y)$.
+@ Ghép hai thấu kính | 2
+Một kính quan sát gồm hai thấu kính ghép lại, có độ phóng đại lần lượt là $x$ và $y$ với $x\ge1$, $y\ge1$; độ phóng đại chung của kính luôn là $xy=8$. Qua thử nghiệm, nhà sản xuất đánh giá độ nét của hình bằng chỉ số $T=\log_2(2x)\cdot\log_2(4y)$: chỉ số càng lớn thì hình càng nét. Họ cần quyết định nên chia độ phóng đại cho hai thấu kính như thế nào.
+Tìm giá trị lớn nhất của chỉ số $T$.
 ~ans 9
 ~sol
 Đặt $u=\log_2x\ge0$, $v=\log_2y\ge0$. Điều kiện $xy=8$ trở thành $u+v=3$.
@@ -162,9 +162,9 @@ Vậy giá trị lớn nhất của $T$ là 9.
 ~chk
 r=round(gmax(lambda x:log2(2*x)*log2(32/x),1,8),8)
 
-@ Ghép cặp các số hạng | 3
-Cho hàm số $f(x)=\dfrac{4^x}{4^x+2}$.
-Tính tổng $S=f\left(\dfrac{1}{2027}\right)+f\left(\dfrac2{2027}\right)+f\left(\dfrac3{2027}\right)+\dots+f\left(\dfrac{2026}{2027}\right)$.
+@ Hai nghìn không trăm hai mươi sáu tấm thẻ | 3
+Chào năm 2027, câu lạc bộ Toán làm 2026 tấm thẻ đánh số từ 1 đến 2026. Mặt sau tấm thẻ số $k$ ghi giá trị $f\left(\dfrac{k}{2027}\right)$, trong đó $f(x)=\dfrac{4^x}{4^x+2}$. Nhìn từng con số lẻ thì rất xấu, nhưng một bạn phát hiện nếu ghép tấm đầu với tấm cuối, tấm thứ hai với tấm áp chót thì điều kì diệu xảy ra.
+Tính tổng tất cả các số ở mặt sau, tức là $S=f\left(\dfrac{1}{2027}\right)+f\left(\dfrac2{2027}\right)+f\left(\dfrac3{2027}\right)+\dots+f\left(\dfrac{2026}{2027}\right)$.
 ~ans 1013
 ~sol
 ? Không thể cộng trực tiếp 2026 số hạng. Hai biến ở hai đầu có tổng bằng 1, nên hãy thử tính $f(x)+f(1-x)$.
@@ -175,9 +175,9 @@ Vậy $S=1013$.
 ~chk
 r=round(sum(4**(k/2027)/(4**(k/2027)+2) for k in range(1,2027)),7)
 
-@ Không quá năm số nguyên x | 3
-Xét bất phương trình $\left(3^{x+2}-\sqrt3\right)\left(3^x-y\right)<0$ với ẩn $x$, trong đó $y$ là tham số nguyên dương.
-Hỏi có bao nhiêu giá trị của $y$ để bất phương trình có ít nhất một nghiệm nguyên $x$ và có không quá 5 nghiệm nguyên $x$?
+@ Chọn mức khó cho trò chơi | 3
+Nhóm làm trò chơi toán học muốn người chơi tìm các số nguyên $x$ thỏa mãn bất phương trình $\left(3^{x+2}-\sqrt3\right)\left(3^x-y\right)<0$, trong đó $y$ là số nguyên dương do nhóm chọn làm mức khó. Nếu không có số nguyên $x$ nào thỏa mãn thì người chơi nản lòng, còn nếu có quá nhiều thì trò chơi kéo dài. Vì vậy, nhóm chỉ nhận những giá trị $y$ để bất phương trình có ít nhất một nghiệm nguyên $x$ và có không quá 5 nghiệm nguyên $x$.
+Hỏi nhóm có bao nhiêu giá trị của $y$ để chọn?
 ~sfig x=1.15cm,y=1cm
 \draw[->] (-2.6,0)--(5.4,0) node[below]{$x$};\draw[line width=2.4pt,vang!80!black] (-1.5,0)--(3.7,0);\draw[thick] (-1.5,-0.15)--(-1.5,0.15) (3.7,-0.15)--(3.7,0.15);\node[above] at (-1.5,0.12) {$-\frac32$};\node[above] at (3.7,0.12) {$\log_3y$};\fill (-2,0) circle (2pt);\node[below] at (-2,-0.05) {$-2$};\fill (-1,0) circle (2pt);\node[below] at (-1,-0.05) {$-1$};\fill (0,0) circle (2pt);\node[below] at (0,-0.05) {$0$};\fill (1,0) circle (2pt);\node[below] at (1,-0.05) {$1$};\fill (2,0) circle (2pt);\node[below] at (2,-0.05) {$2$};\fill (3,0) circle (2pt);\node[below] at (3,-0.05) {$3$};\fill (4,0) circle (2pt);\node[below] at (4,-0.05) {$4$};
 ~ans 81 | giá trị
@@ -193,9 +193,9 @@ Vậy $y\in\{1;2;\dots;81\}$, có 81 giá trị.
 def cnt(y): return sum(1 for x in range(-5,30) if (3.0**(x+2)-sqrt(3))*(3.0**x-y)<0)
 r=sum(1 for y in range(1,400) if 1<=cnt(y)<=5)
 
-@ Bốn nghiệm phân biệt | 3
-Cho phương trình $9^{|x|}-8\cdot3^{|x|}+m=0$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng bốn nghiệm phân biệt?
+@ Dây đèn cắt mái vòm tại bốn điểm | 3
+Mặt tiền của một rạp hát có đường viền trang trí đối xứng, là đồ thị của hàm số $y=8\cdot3^{|x|}-9^{|x|}$. Người ta căng một dây đèn nằm ngang ở độ cao $m$, với $m$ là số nguyên, và muốn dây cắt đường viền tại đúng bốn điểm để treo bốn chiếc đèn lồng. Điều này có nghĩa là phương trình $9^{|x|}-8\cdot3^{|x|}+m=0$ có đúng bốn nghiệm phân biệt.
+Hỏi có bao nhiêu giá trị của $m$ thỏa mãn?
 ~sfig x=0.75cm,y=0.24cm
 \draw[->] (-0.5,0)--(8.6,0) node[below]{$t$};\draw[->] (0,-1)--(0,18.5) node[left]{$y$};
 \draw[dashed,gray] plot[domain=0:1,samples=20] (\x,{8*\x-\x*\x});\draw[very thick,xanh] plot[domain=1:7.8,samples=80] (\x,{8*\x-\x*\x});

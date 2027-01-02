@@ -1,7 +1,7 @@
 intro: Mỗi câu đều có một hình ẩn: một đường tròn đi qua bốn điểm, một cặp tam giác đồng dạng hay một phép quay. Vẽ hình lớn, đánh dấu các góc bằng nhau rồi mới bắt đầu tính.
 
-@ Tầm nhìn xa từ đỉnh núi | 1
-Coi Trái Đất là hình cầu bán kính 6400 km. Từ đỉnh một ngọn núi cao 3 km so với mực nước biển, trong điều kiện thời tiết lí tưởng, người ta nhìn thấy điểm xa nhất trên mặt biển là điểm $T$ sao cho tia nhìn $MT$ tiếp xúc với mặt cầu.
+@ Đứng trên đỉnh núi nhìn được bao xa? | 1
+Đứng trên một đỉnh núi ven biển vào ngày trời trong, Linh thấy đường chân trời như xa tít tắp và tự hỏi mình đang nhìn được bao xa. Coi Trái Đất là hình cầu bán kính 6400 km và đỉnh núi $M$ cao 3 km so với mực nước biển. Trong điều kiện thời tiết lí tưởng, điểm xa nhất trên mặt biển mà Linh nhìn thấy là điểm $T$ sao cho tia nhìn $MT$ tiếp xúc với mặt cầu.
 Tính khoảng cách $MT$ theo đơn vị kilômét (làm tròn kết quả đến hàng đơn vị).
 ~fig scale=0.8
 \draw[thick,fill=cyan!12] (0,0) circle (2.5);\coordinate (M) at (0,3.6);\coordinate (T) at (43.98:2.5);
@@ -15,8 +15,8 @@ Suy ra $MT=\sqrt{38409}\approx196$ km.
 ~chk
 r=sqrt(6403**2-6400**2)
 
-@ Bán kính của nhịp cầu cong | 1
-Nhịp của một cây cầu có dạng một cung tròn $AB$ với $AB=24$ m. Điểm chính giữa $M$ của cung cách dây $AB$ một khoảng 4 m.
+@ Phục chế nhịp cầu cong | 1
+Một cây cầu đá cổ trong vườn hoa bị hư hỏng và cần phục chế. Nhịp cầu có dạng một cung tròn $AB$ với $AB=24$ m, điểm chính giữa $M$ của cung cách dây $AB$ một khoảng 4 m. Để đúc khuôn đúng như bản gốc, người thợ phải biết bán kính của đường tròn, nhưng tâm của nó lại nằm sâu dưới mặt nước nên không thể đo trực tiếp.
 Tính bán kính của đường tròn chứa cung đó theo đơn vị mét.
 ~fig scale=0.24
 \draw[very thick,xanh] (-12,16) arc (126.87:53.13:20);\draw[thick] (-12,16)--(12,16);\diem{(-12,16)}{left}{$A$}\diem{(12,16)}{right}{$B$}\diem{(0,20)}{above}{$M$}\kt{(0,16)}{(0,20)}{4 m}{right}\kt{(-12,14.6)}{(12,14.6)}{24 m}{below}
@@ -32,8 +32,8 @@ $$ HM\cdot HN=HA\cdot HB\Leftrightarrow4\cdot HN=144\Leftrightarrow HN=36
 ~chk
 r=root(lambda R:(R-4)**2+144-R*R,5,100)
 
-@ Ngôi sao năm cánh | 1
-Nối các đỉnh của một ngũ giác đều $ABCDE$ theo thứ tự $A$, $C$, $E$, $B$, $D$ rồi trở về $A$, ta được một ngôi sao năm cánh đều.
+@ Cắt ngôi sao vàng năm cánh | 1
+Chuẩn bị cho lễ chào cờ, Mai cắt một ngôi sao vàng năm cánh bằng giấy. Bạn vẽ ngũ giác đều $ABCDE$, rồi nối các đỉnh theo thứ tự $A$, $C$, $E$, $B$, $D$ rồi trở về $A$, được một ngôi sao năm cánh đều. Mai muốn làm một chiếc dưỡng bằng bìa để kiểm tra từng đầu cánh sao nên cần biết góc nhọn ở mỗi đầu cánh.
 Hỏi mỗi góc ở đỉnh của ngôi sao (chẳng hạn góc $\widehat{CAD}$) có số đo bao nhiêu độ?
 ~fig scale=1.05
 \foreach \i/\n/\p in {0/A/above,1/B/left,2/C/below left,3/D/below right,4/E/right}{\coordinate (\n) at ({90+72*\i}:2);\node[\p] at ({90+72*\i}:2) {$\n$};}
@@ -47,9 +47,9 @@ Vậy mỗi góc ở đỉnh của ngôi sao bằng $36^\circ$.
 ~chk
 r=180/5
 
-@ Bồn hoa tiếp xúc bốn lối đi | 1
-Một bồn hoa hình tròn tiếp xúc với cả bốn cạnh của một khu đất hình tứ giác lồi $ABCD$. Biết $AB=12$ m, $BC=15$ m và $CD=20$ m.
-Tính độ dài cạnh $DA$ theo đơn vị mét.
+@ Bồn hoa chạm bốn lối đi | 1
+Trong khuôn viên trường có bốn lối đi thẳng bao quanh một khu đất hình tứ giác lồi $ABCD$. Ở giữa là một bồn hoa hình tròn tiếp xúc với cả bốn lối đi, tức là tiếp xúc với bốn cạnh của tứ giác. Các bạn đo được $AB=12$ m, $BC=15$ m và $CD=20$ m; riêng lối $DA$ đang rào để sửa nên không đo được.
+Dựa vào bồn hoa, em hãy tính độ dài cạnh $DA$ theo đơn vị mét.
 ~fig scale=0.62
 \draw[thick,fill=vang] (0,0) circle (2.2);
 \coordinate (A) at (-2.183,2.017);\coordinate (B) at (1.230,2.316);\coordinate (C) at (3.309,-1.428);\coordinate (D) at (-2.225,-2.836);
@@ -63,14 +63,14 @@ Do đó $DA=AB+CD-BC=12+20-15=17$ m.
 ~chk
 r=12+20-15
 
-@ Điểm trên đường tròn ngoại tiếp tam giác đều | 2
-Cho tam giác đều $ABC$ nội tiếp một đường tròn. Trên cung nhỏ $BC$ lấy điểm $P$ sao cho $PB=3$ và $PC=5$.
-Tính độ dài đoạn thẳng $PA$.
+@ Trạm sạc trên đường vành đai | 2
+Ba khu chung cư đặt ở ba đỉnh của tam giác đều $ABC$, cùng nằm trên một đường vành đai hình tròn. Trên cung nhỏ $BC$ của đường vành đai, người ta đặt một trạm sạc xe điện $P$. Đo theo đường chim bay, trạm cách khu $B$ là $PB=3$ km và cách khu $C$ là $PC=5$ km.
+Hỏi trạm $P$ cách khu $A$ bao nhiêu kilômét theo đường chim bay?
 ~fig scale=0.5
 \coordinate (B) at (210:4.0415);\coordinate (C) at (330:4.0415);\coordinate (A) at (90:4.0415);\coordinate (P) at (253.57:4.0415);
 \draw (0,0) circle (4.0415);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(P) (B)--(P)--(C);
 \diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(P)}{below}{$P$}
-~ans 8
+~ans 8 | km
 ~sol
 ? Ta đoán $PA=PB+PC$. Muốn chứng minh một đoạn bằng tổng hai đoạn, hãy đặt lên đoạn dài một đoạn bằng đoạn ngắn.
 Trên đoạn $PA$ lấy điểm $D$ sao cho $PD=PB$. Ta có $\widehat{BPA}=\widehat{BCA}=60^\circ$ (cùng chắn cung $AB$) nên tam giác $PBD$ đều, suy ra $BD=BP$ và $\widehat{PBD}=60^\circ$.
@@ -82,14 +82,14 @@ a=sqrt(9+25+15); R=a/sqrt(3); P=lambda t:R*np.array([cos(t),sin(t)])
 B,C_,A_=P(7*pi/6),P(-pi/6),P(pi/2)
 t=root(lambda t:nrm(P(t)-B)-3,7*pi/6+0.01,3*pi/2); assert abs(nrm(P(t)-C_)-5)<1e-6; r=nrm(P(t)-A_)
 
-@ Khoảng cách từ đỉnh đến trực tâm | 2
-Cho tam giác nhọn $ABC$ nội tiếp đường tròn có bán kính bằng 13 và có $BC=24$. Gọi $H$ là trực tâm của tam giác.
-Tính độ dài đoạn thẳng $AH$.
+@ Ba đường cao trên tấm khiên cổ | 2
+Trên một tấm khiên hình tròn bán kính 13 cm, nghệ nhân chạm tam giác nhọn $ABC$ có ba đỉnh nằm trên vành khiên và cạnh $BC=24$ cm. Ba đường cao của tam giác gặp nhau tại $H$, nơi sẽ gắn một viên đá quý. Khi vẽ phác, nghệ nhân dịch đỉnh $A$ qua lại trên vành khiên và nhận thấy khoảng cách từ $A$ đến viên đá không hề thay đổi.
+Tính độ dài đoạn thẳng $AH$ theo đơn vị xentimét.
 ~fig scale=0.17
 \coordinate (B) at (-12,-5);\coordinate (C) at (12,-5);\coordinate (A) at (-5,12);\coordinate (H) at (-5,2);
 \draw (0,0) circle (13);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(-5,-5);\draw[dashed] (B)--($(A)!(B)!(C)$) (C)--($(A)!(C)!(B)$);
 \diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(H)}{right}{$H$}\diem{(0,0)}{right}{$O$}
-~ans 10
+~ans 10 | cm
 ~sol
 Gọi $O$ là tâm đường tròn, $M$ là trung điểm của $BC$, $AD$ là đường kính.
 Ta có $\widehat{ACD}=90^\circ$ nên $DC\perp AC$, mà $BH\perp AC$ nên $BH\parallel DC$. Tương tự $CH\parallel DB$. Vậy $BHCD$ là hình bình hành và $M$ là trung điểm của $HD$.
@@ -99,9 +99,9 @@ Vậy $AH=2\cdot5=10$. Kết quả không phụ thuộc vị trí của $A$.
 ~chk
 A_=np.array([-5,12.]);B=np.array([-12,-5.]);C_=np.array([12,-5.]); H=A_+B+C_; assert abs(dot(H-B,A_-C_))<1e-9; r=nrm(H-A_)
 
-@ Đường thẳng cắt ba cạnh của tam giác | 2
-Cho tam giác $ABC$. Trên tia đối của tia $CB$ lấy điểm $D$ sao cho $CD=\dfrac12BC$. Gọi $E$ là trung điểm của $AC$. Đường thẳng $DE$ cắt cạnh $AB$ tại $F$.
-Tính tỉ số $\dfrac{AF}{AB}$.
+@ Kéo dài một con đường | 2
+Khu đất hình tam giác $ABC$ nằm cạnh đường quốc lộ chứa cạnh $BC$. Trên tia đối của tia $CB$, cách $C$ một đoạn $CD=\dfrac12BC$, có trạm xe buýt $D$. Người ta mở một con đường thẳng từ trạm $D$ đi qua trung điểm $E$ của cạnh $AC$ rồi kéo dài đến khi gặp cạnh $AB$ tại $F$, và sẽ đặt cổng vào ở đó.
+Để xác định vị trí cổng, hãy tính tỉ số $\dfrac{AF}{AB}$.
 ~fig scale=0.72
 \coordinate (B) at (0,0);\coordinate (C) at (4,0);\coordinate (D) at (6,0);\coordinate (A) at (1.2,4.4);\coordinate (E) at (2.6,2.2);\coordinate (F) at (0.9,3.3);
 \draw[thick] (A)--(B)--(C)--cycle;\draw (C)--(D);\draw[cam,thick] (D)--(F);
@@ -116,9 +116,9 @@ Vậy $\dfrac{AF}{AB}=\dfrac{1}{1+3}=0,25$.
 A_=np.array([1.2,4.4]);B=np.zeros(2);C_=np.array([4.,0]);D_=np.array([6.,0]);E_=(A_+C_)/2
 M=np.array([B-A_,-(E_-D_)]).T; s=np.linalg.solve(M,D_-A_); r=round(float(s[0]),9)
 
-@ Ống thép nhỏ nằm lọt giữa hai ống lớn | 2
-Hai ống thép hình trụ có bán kính 9 dm và 4 dm được đặt nằm trên sàn, song song và tiếp xúc với nhau. Người ta đặt thêm một ống nhỏ nằm lọt ở khoảng trống phía dưới, tiếp xúc với sàn và với cả hai ống kia. Hình vẽ mô tả mặt cắt vuông góc với các ống.
-Tính bán kính của ống nhỏ theo đơn vị đềximét.
+@ Ống nhỏ nằm lọt giữa hai ống lớn | 2
+Trên công trường, hai ống cống hình trụ có bán kính 9 dm và 4 dm được đặt nằm trên nền phẳng, song song và tiếp xúc với nhau. Sợ ống bị lăn, người ta tận dụng khoảng trống phía dưới để chèn thêm một ống nhỏ, tiếp xúc với nền và với cả hai ống kia. Hình vẽ mô tả mặt cắt vuông góc với các ống.
+Hỏi phải chọn ống nhỏ có bán kính bao nhiêu đềximét để nó nằm vừa khít?
 ~fig scale=0.25
 \draw[thick] (-11,0)--(18,0);\draw[thick,fill=nen] (0,9) circle (9);\draw[thick,fill=nen!60] (12,4) circle (4);\draw[thick,fill=cam!50] (7.2,1.44) circle (1.44);
 \diem{(0,9)}{above}{$O_1$}\diem{(12,4)}{above}{$O_2$}
@@ -132,9 +132,9 @@ Suy ra $\sqrt x=\dfrac65$, $x=1,44$. Vậy ống nhỏ có bán kính 1,44 dm.
 ~chk
 r=root(lambda x:2*sqrt(9*x)+2*sqrt(4*x)-12,0.01,4)
 
-@ Khi nhiều điểm cùng nằm trên một đường tròn | 2
-Cho tam giác nhọn $ABC$ không cân, $O$ là tâm đường tròn ngoại tiếp và $H$ là trực tâm của tam giác. Biết bốn điểm $B$, $H$, $O$, $C$ cùng nằm trên một đường tròn.
-Hỏi góc $\widehat{BAC}$ bằng bao nhiêu độ?
+@ Bốn điểm trên cùng một đường tròn | 2
+Vẽ hình trên phần mềm, Sơn dựng tam giác nhọn $ABC$ không cân cùng với tâm đường tròn ngoại tiếp $O$ và trực tâm $H$ của nó. Khi kéo đỉnh $A$ qua lại, Sơn thấy bốn điểm $B$, $H$, $O$, $C$ thường không nằm trên một đường tròn. Nhưng có một lúc, bốn điểm này bỗng cùng nằm trên một đường tròn, và số đo góc $A$ hiện trên màn hình khi đó là một con số rất đẹp.
+Hỏi khi đó góc $\widehat{BAC}$ bằng bao nhiêu độ?
 ~fig scale=0.62
 \coordinate (B) at (210:3);\coordinate (C) at (330:3);\coordinate (A) at (65:3);\coordinate (O) at (0,0);\coordinate (H) at ($(A)+(B)+(C)$);
 \draw[thick] (A)--(B)--(C)--cycle;\draw[gray,dashed] (0,-3) circle (3);\draw[cam,thick] (B)--(H)--(C);\draw[xanh,thick] (B)--(O)--(C);
@@ -150,7 +150,7 @@ Do đó $2\alpha=180^\circ-\alpha$, tức là $\alpha=60^\circ$.
 r=root(lambda a:2*a-180+a,10,89)
 
 @ Nếp gấp của tờ giấy | 2
-Một tờ giấy hình chữ nhật $ABCD$ có $AB=8$ cm, $BC=6$ cm. Người ta gấp tờ giấy sao cho đỉnh $C$ trùng với đỉnh $A$, nếp gấp là đoạn thẳng $MN$ với $M$ trên cạnh $AB$, $N$ trên cạnh $CD$.
+Đang tập gấp giấy theo sách origami, Thư lấy một tờ giấy hình chữ nhật $ABCD$ có $AB=8$ cm, $BC=6$ cm và gấp sao cho đỉnh $C$ trùng với đỉnh $A$. Mở ra, trên tờ giấy hiện một nếp gấp là đoạn thẳng $MN$ với $M$ trên cạnh $AB$, $N$ trên cạnh $CD$. Thư định dán một sợi ruy băng dọc theo nếp gấp này.
 Tính độ dài nếp gấp $MN$ theo đơn vị xentimét.
 ~fig scale=0.6
 \coordinate (A) at (0,0);\coordinate (B) at (8,0);\coordinate (C) at (8,6);\coordinate (D) at (0,6);\coordinate (M) at (6.25,0);\coordinate (N) at (1.75,6);\coordinate (O) at (4,3);
@@ -167,8 +167,8 @@ Hình chữ nhật nhận $O$ làm tâm đối xứng, đường thẳng $MN$ đ
 m=root(lambda x:x-hypot(8-x,6),0,8); r=2*sqrt(m*m-25)
 
 @ Vùng phủ sóng chung của hai trạm | 2
-Hai trạm phát sóng đặt tại $O_1$ và $O_2$ cách nhau 14 km, có vùng phủ sóng là hai hình tròn bán kính lần lượt 13 km và 15 km. Hai đường tròn biên của hai vùng cắt nhau tại $A$ và $B$.
-Tính khoảng cách giữa hai điểm $A$ và $B$ theo đơn vị kilômét.
+Hai trạm phát sóng đặt tại $O_1$ và $O_2$ cách nhau 14 km, có vùng phủ sóng là hai hình tròn bán kính lần lượt 13 km và 15 km. Người đi trong phần chung của hai vùng luôn có sóng khỏe. Hai đường tròn biên của hai vùng cắt nhau tại $A$ và $B$; một tuyến đường mới được vạch thẳng từ $A$ đến $B$ để xe chạy trên đó lúc nào cũng bắt được sóng của cả hai trạm.
+Tính chiều dài tuyến đường $AB$ theo đơn vị kilômét.
 ~fig scale=0.14
 \begin{scope}\clip (0,0) circle (13);\fill[vang] (14,0) circle (15);\end{scope}
 \draw[thick,xanh] (0,0) circle (13);\draw[thick,cam] (14,0) circle (15);\draw[dashed] (0,0)--(14,0);\draw[very thick] (5,12)--(5,-12);\draw (0,0)--(5,12)--(14,0);
@@ -183,7 +183,7 @@ Vậy $AB=24$ km.
 x=(169-225+196)/28; r=2*sqrt(169-x*x)
 
 @ Lối đi qua giao điểm hai đường chéo | 2
-Một mảnh vườn hình thang $ABCD$ có hai đáy $AB=10$ m và $CD=15$ m. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$. Qua $O$, người ta làm một lối đi thẳng song song với hai đáy, nối điểm $M$ trên cạnh $AD$ với điểm $N$ trên cạnh $BC$.
+Gia đình cô Thủy có một mảnh vườn hình thang $ABCD$ với hai đáy $AB=10$ m và $CD=15$ m. Hai rãnh nước chạy theo hai đường chéo $AC$ và $BD$, cắt nhau tại $O$, và ở đó có một vòi tưới. Cô muốn làm một lối đi thẳng qua vòi tưới, song song với hai đáy, nối điểm $M$ trên cạnh $AD$ với điểm $N$ trên cạnh $BC$.
 Tính độ dài lối đi $MN$ theo đơn vị mét.
 ~fig scale=0.42
 \coordinate (D) at (0,0);\coordinate (C) at (15,0);\coordinate (A) at (2,7);\coordinate (B) at (12,7);\coordinate (O) at (7.2,4.2);\coordinate (M) at (1.2,4.2);\coordinate (N) at (13.2,4.2);
@@ -198,14 +198,14 @@ Vậy $MN=MO+ON=12$ m.
 ~chk
 r=2*10*15/25
 
-@ Khoảng cách giữa hai tâm | 3
-Cho tam giác $ABC$ có $AB=13$, $BC=14$, $CA=15$. Gọi $O$ và $I$ lần lượt là tâm đường tròn ngoại tiếp và tâm đường tròn nội tiếp của tam giác.
-Tính khoảng cách $OI$ (làm tròn kết quả đến hàng phần trăm).
+@ Hai chiếc đinh trên tấm gỗ tam giác | 3
+Từ một tấm gỗ hình tam giác $ABC$ có $AB=13$ cm, $BC=14$ cm, $CA=15$ cm, bạn Đạt muốn làm hai việc: khoét một lỗ tròn to nhất nằm trong tam giác, và vẽ một đường tròn đi qua cả ba đỉnh. Muốn quay compa, bạn phải đóng một chiếc đinh nhỏ ở tâm $I$ của đường tròn thứ nhất và một chiếc ở tâm $O$ của đường tròn thứ hai. Nhìn bằng mắt, hai chiếc đinh nằm khá gần nhau.
+Tính khoảng cách $OI$ theo đơn vị xentimét (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=0.34
 \coordinate (B) at (0,0);\coordinate (C) at (14,0);\coordinate (A) at (5,12);\coordinate (O) at (7,4.125);\coordinate (I) at (6,4);\coordinate (D) at (7,-4);
 \draw[gray] (O) circle (8.125);\draw[xanh] (I) circle (4);\draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (A)--(D);\draw[dashed] (B)--(I) (B)--(D);
 \diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(O)}{right}{$O$}\diem{(I)}{left}{$I$}\diem{(D)}{below}{$D$}
-~ans 1,01
+~ans 1,01 | cm
 ~sol
 Diện tích tam giác theo công thức Heron là $S=84$, nửa chu vi $p=21$. Do đó $r=\dfrac Sp=4$ và $R=\dfrac{13\cdot14\cdot15}{4\cdot84}=8,125$.
 ? Khoảng cách từ $I$ đến $O$ xuất hiện trong phương tích của $I$ đối với đường tròn $(O)$. Vậy ta tính tích $IA\cdot ID$ với $D$ là giao điểm thứ hai của $AI$ và $(O)$.
@@ -218,7 +218,7 @@ Vậy $OI\approx1,01$.
 O_=np.array([7,4.125]);I_=np.array([6,4.]); r=nrm(O_-I_)
 
 @ Điểm tập kết gần ba ngôi làng nhất | 3
-Ba ngôi làng nằm ở ba đỉnh của tam giác $ABC$ với $AB=3$ km, $AC=5$ km và $\widehat{BAC}=60^\circ$. Người ta muốn đặt một điểm tập kết hàng $M$ trong tam giác và làm ba con đường thẳng từ $M$ đến ba làng.
+Ba ngôi làng nằm ở ba đỉnh của tam giác $ABC$ với $AB=3$ km, $AC=5$ km và $\widehat{BAC}=60^\circ$. Bà con góp công làm một điểm tập kết nông sản $M$ trong tam giác và ba con đường bê tông thẳng từ $M$ đến ba làng. Xi măng phải chở từ xa nên tổng chiều dài ba con đường càng ngắn càng tốt.
 Hỏi tổng chiều dài ba con đường nhỏ nhất là bao nhiêu kilômét?
 ~fig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (60:5);\coordinate (M) at (1.6,0.95);
@@ -241,8 +241,8 @@ Vậy tổng chiều dài nhỏ nhất là 7 km.
 A_=np.zeros(2);B=np.array([3,0.]);C_=5*np.array([.5,sqrt(3)/2])
 r=round(nm(lambda v:sum(nrm(np.array(v)-p) for p in (A_,B,C_)),[[1,1],[1.5,2]]),6)
 
-@ Điểm trong hình vuông | 3
-Cho hình vuông $ABCD$ và một điểm $P$ nằm trong hình vuông sao cho $PA=1$, $PB=2$, $PC=3$.
+@ Cột đèn trong sân vuông | 3
+Trong một khoảng sân hình vuông $ABCD$ có một cột đèn đặt tại điểm $P$. Khoảng cách từ chân cột đèn đến ba góc sân là $PA=1$, $PB=2$, $PC=3$ (đơn vị: mét). Đèn chỉ chiếu sáng theo hình quạt, và người lắp đặt muốn quạt sáng quét vừa đủ từ góc $A$ sang góc $B$.
 Hỏi góc $\widehat{APB}$ bằng bao nhiêu độ?
 ~fig scale=1.25
 \coordinate (B) at (0,0);\coordinate (C) at (2.7979,0);\coordinate (D) at (2.7979,2.7979);\coordinate (A) at (0,2.7979);\coordinate (P) at (0.5054,1.9351);

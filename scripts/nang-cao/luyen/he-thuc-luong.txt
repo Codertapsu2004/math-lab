@@ -1,8 +1,8 @@
 intro: Định lí côsin và định lí sin biến mọi phép đo gián tiếp thành một tam giác giải được. Trước khi tính, em hãy vẽ hình, ghi rõ yếu tố đã biết và chọn tam giác chứa nhiều dữ kiện nhất.
 
-@ Hai đầu kim đồng hồ | 1
-Một chiếc đồng hồ treo tường có kim phút dài 10 cm và kim giờ dài 6 cm (tính từ trục quay đến đầu kim).
-Hỏi vào đúng 4 giờ, khoảng cách giữa hai đầu kim là bao nhiêu xentimét?
+@ Khoảng cách giữa hai đầu kim đồng hồ | 1
+Trong phòng khách nhà Hương có một chiếc đồng hồ treo tường với kim phút dài 10 cm và kim giờ dài 6 cm (tính từ trục quay đến đầu kim). Ngồi chờ đến giờ đi học thêm, Hương nhận ra hai đầu kim lúc thì gần nhau, lúc lại xa nhau. Khi đồng hồ chỉ đúng 4 giờ, Hương tự hỏi hai đầu kim đang cách nhau bao xa.
+Em hãy tính khoảng cách đó theo đơn vị xentimét.
 ~fig scale=0.24
 \draw[thick,fill=nen!40] (0,0) circle (11.5);
 \foreach \i in {1,...,12}{\node at ({90-30*\i}:10.4) {\footnotesize\i};}
@@ -18,8 +18,8 @@ Vậy $d=14$ cm.
 r=sqrt(100+36-120*cos(radians(120)))
 
 @ Đo khoảng cách qua đầm lầy | 1
-Hai vị trí $A$ và $B$ nằm ở hai phía của một đầm lầy nên không thể đo trực tiếp khoảng cách. Người đo đứng ở vị trí $C$ nhìn thấy cả $A$ và $B$, đo được $CA=80$ m, $CB=50$ m và $\widehat{ACB}=60^\circ$.
-Tính khoảng cách $AB$ theo đơn vị mét.
+Xã định bắc một cây cầu gỗ từ vị trí $A$ sang vị trí $B$ ở hai phía của một đầm lầy để học sinh đi học không phải vòng xa. Không thể căng thước qua đầm, người đo đứng ở vị trí $C$ nhìn thấy cả $A$ và $B$, rồi dùng máy đo được $CA=80$ m, $CB=50$ m và $\widehat{ACB}=60^\circ$.
+Dựa vào các số đo này, hãy tính chiều dài $AB$ của cây cầu theo đơn vị mét.
 ~fig scale=0.065
 \coordinate (C) at (0,0);\coordinate (A) at (80,0);\coordinate (B) at (60:50);
 \fill[cyan!20] (54,23) ellipse (17 and 11);\node[right] at (70,30) {đầm lầy};\draw[->,thin] (70,30)--(62,27);
@@ -34,8 +34,8 @@ Vậy $AB=70$ m.
 ~chk
 r=sqrt(6400+2500-2*80*50*cos(radians(60)))
 
-@ Đo chiều cao của tháp | 1
-Để đo chiều cao của một ngọn tháp $CH$ thẳng đứng, người ta chọn hai điểm $A$, $B$ trên mặt đất cách nhau 40 m sao cho $A$, $B$ và chân tháp $H$ thẳng hàng ($B$ nằm giữa $A$ và $H$). Góc nâng nhìn đỉnh tháp $C$ từ mặt đất tại $A$ là $30^\circ$, tại $B$ là $45^\circ$.
+@ Chiều cao ngọn tháp cổ | 1
+Trong chuyến tham quan một di tích, cả lớp được giao nhiệm vụ đo chiều cao của ngọn tháp $CH$ thẳng đứng mà không được trèo lên. Nhóm của Long chọn hai điểm $A$, $B$ trên mặt đất cách nhau 40 m sao cho $A$, $B$ và chân tháp $H$ thẳng hàng ($B$ nằm giữa $A$ và $H$). Bằng giác kế tự làm, nhóm đo được góc nâng nhìn đỉnh tháp $C$ từ mặt đất tại $A$ là $30^\circ$, tại $B$ là $45^\circ$.
 Tính chiều cao của tháp theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.062
 \coordinate (H) at (94.6,0);\coordinate (A) at (0,0);\coordinate (B) at (40,0);\coordinate (C) at (94.6,54.6);
@@ -53,9 +53,9 @@ Vậy tháp cao khoảng 54,6 m.
 ~chk
 r=40/(1/tan(radians(30))-1)
 
-@ Hai tàu rời cảng | 1
-Hai tàu cùng rời một cảng vào lúc 7 giờ và chạy thẳng đều theo hai hướng tạo với nhau góc $120^\circ$. Tàu thứ nhất chạy với tốc độ 15 km/h, tàu thứ hai chạy với tốc độ 25 km/h.
-Hỏi sau bao nhiêu giờ kể từ lúc khởi hành thì hai tàu cách nhau 105 km?
+@ Hai tàu cá rời cảng | 1
+Lúc 7 giờ sáng, hai tàu cá cùng rời một cảng và chạy thẳng đều theo hai hướng tạo với nhau góc $120^\circ$. Tàu thứ nhất chạy với tốc độ 15 km/h, tàu thứ hai chạy với tốc độ 25 km/h. Bộ đàm trên hai tàu chỉ liên lạc được với nhau trong phạm vi 105 km, xa hơn thì mất tín hiệu.
+Hỏi sau bao nhiêu giờ kể từ lúc khởi hành thì hai tàu cách nhau 105 km, tức là đến giới hạn liên lạc?
 ~ans 3 | giờ
 ~sol
 Sau $t$ giờ ($t>0$), hai tàu cách cảng lần lượt $15t$ và $25t$ (km). Theo định lí côsin, khoảng cách $d$ giữa hai tàu thỏa mãn
@@ -67,7 +67,7 @@ Hai tàu cách nhau 105 km khi $35t=105$, tức là $t=3$. Vậy sau 3 giờ hai
 r=root(lambda t:sqrt((15*t)**2+(25*t)**2-2*15*25*t*t*cos(radians(120)))-105,0.1,50)
 
 @ Khôi phục chiếc đĩa cổ | 1
-Các nhà khảo cổ tìm thấy một mảnh vỡ của một chiếc đĩa cổ hình tròn. Trên vành của mảnh vỡ, họ lấy ba điểm $A$, $B$, $C$ và đo được $AB=10$ cm, $BC=14$ cm, $CA=16$ cm.
+Khi khai quật một khu di chỉ, các nhà khảo cổ tìm thấy mảnh vỡ của một chiếc đĩa gốm hình tròn. Muốn phục dựng lại chiếc đĩa, họ phải biết bán kính ban đầu của nó. Trên vành của mảnh vỡ, họ lấy ba điểm $A$, $B$, $C$ và đo được $AB=10$ cm, $BC=14$ cm, $CA=16$ cm. Một bạn học sinh đi cùng đoàn nói rằng chỉ cần ba số đo này là đủ.
 Hỏi bán kính của chiếc đĩa ban đầu là bao nhiêu xentimét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.28
 \coordinate (O) at (0,0);\def\R{8.083}
@@ -85,8 +85,8 @@ Vậy bán kính chiếc đĩa khoảng 8,08 cm.
 ~chk
 a,b,c=14,16,10; p=20; S=sqrt(p*(p-a)*(p-b)*(p-c)); r=a*b*c/(4*S)
 
-@ Bồn hoa lớn nhất trong khu đất tam giác | 2
-Một khu đất có dạng tam giác với độ dài ba cạnh là 13 m, 14 m và 15 m. Người ta muốn làm bên trong khu đất một bồn hoa hình tròn có diện tích lớn nhất.
+@ Bồn hoa trong góc công viên | 2
+Giữa ba con đường cắt nhau của một khu phố còn thừa một khoảnh đất hình tam giác với độ dài ba cạnh là 13 m, 14 m và 15 m. Người dân góp công làm trên khoảnh đất đó một bồn hoa hình tròn và muốn bồn hoa rộng nhất có thể mà không lấn ra đường.
 Hỏi bán kính của bồn hoa là bao nhiêu mét?
 ~sfig scale=0.38
 \coordinate (B) at (0,0);\coordinate (C) at (14,0);\coordinate (A) at (5,12);
@@ -102,8 +102,8 @@ Bán kính cần tìm là $r=\dfrac{84}{21}=4$ m.
 ~chk
 p=21; r=sqrt(21*8*7*6)/p
 
-@ Cây thông nghiêng | 2
-Sau một trận bão, thân của một cây thông bị nghiêng $8^\circ$ so với phương thẳng đứng, nghiêng về phía bóng của nó. Khi tia nắng tạo với mặt đất góc $35^\circ$, bóng của cây trên mặt đất nằm ngang dài 20 m.
+@ Cây thông nghiêng sau bão | 2
+Sau một trận bão, thân của cây thông trong sân trường bị nghiêng $8^\circ$ so với phương thẳng đứng, nghiêng về phía bóng của nó. Trước khi chống đỡ, đội cây xanh cần biết thân cây dài bao nhiêu để chọn cột chống phù hợp. Đúng lúc tia nắng tạo với mặt đất góc $35^\circ$, họ đo được bóng của cây trên mặt đất nằm ngang dài 20 m.
 Tính chiều dài của thân cây theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.3
 \coordinate (O) at (0,0);\coordinate (B) at (20,0);\coordinate (T) at (82:12.875);
@@ -120,9 +120,9 @@ Vậy thân cây dài khoảng 12,9 m.
 ~chk
 r=20*sin(radians(35))/sin(radians(63))
 
-@ Đo chiều cao ngọn núi từ hai điểm | 2
-Người ta đo chiều cao $h$ của một ngọn núi có đỉnh $C$ và hình chiếu của đỉnh trên mặt phẳng nằm ngang là $H$. Trên mặt phẳng nằm ngang đó, chọn hai điểm $A$ và $B$ cách nhau 100 m, đo được $\widehat{HAB}=75^\circ$, $\widehat{HBA}=60^\circ$ và góc nâng nhìn đỉnh $C$ từ $A$ là $30^\circ$.
-Tính chiều cao $h$ theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
+@ Ngọn núi ở bên kia thung lũng | 2
+Nhóm học sinh yêu thích leo núi muốn biết ngọn núi trước mặt cao bao nhiêu, nhưng không thể đi đến chân núi vì vướng rừng rậm. Gọi $C$ là đỉnh núi và $H$ là hình chiếu của đỉnh trên mặt phẳng nằm ngang nơi nhóm đang đứng. Trên mặt phẳng đó, nhóm chọn hai điểm $A$ và $B$ cách nhau 100 m, đo được $\widehat{HAB}=75^\circ$, $\widehat{HBA}=60^\circ$ và góc nâng nhìn đỉnh $C$ từ $A$ là $30^\circ$.
+Tính chiều cao $h=CH$ của ngọn núi theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.85
 \coordinate (A) at (0,0);\coordinate (B) at (4.2,-0.9);\coordinate (H) at (3.6,1.6);\coordinate (C) at (3.6,4.6);
 \filldraw[fill=nen!60,draw=gray] (-1,-1.5)--(5.2,-1.5)--(6.6,2.2)--(0.6,2.2)--cycle;
@@ -140,9 +140,9 @@ Vậy ngọn núi cao khoảng 70,7 m.
 ~chk
 r=100*sin(radians(60))/sin(radians(45))*tan(radians(30))
 
-@ Con đường chia đôi góc vườn | 2
-Một mảnh vườn hình tam giác $ABC$ có $AB=30$ m, $AC=60$ m và $\widehat{BAC}=120^\circ$. Người ta làm một con đường thẳng từ $A$ đến điểm $D$ trên cạnh $BC$ sao cho $AD$ là đường phân giác của góc $BAC$.
-Tính độ dài con đường $AD$ theo đơn vị mét.
+@ Con đường chia đôi khu vườn | 2
+Ông nội có một mảnh vườn hình tam giác $ABC$ với $AB=30$ m, $AC=60$ m và $\widehat{BAC}=120^\circ$. Cổng vườn đặt ở góc $A$. Ông muốn lát một con đường thẳng từ cổng đến điểm $D$ trên cạnh $BC$, chia đều góc vườn để hai bên trồng hai loại cây, tức là $AD$ là đường phân giác của góc $BAC$.
+Để mua đủ gạch, hãy tính độ dài con đường $AD$ theo đơn vị mét.
 ~fig scale=0.075
 \coordinate (A) at (0,0);\coordinate (B) at (210:30);\coordinate (C) at (330:60);
 \filldraw[fill=nen!60,thick] (A)--(B)--(C)--cycle;\draw[very thick,cam] (A)--(0,-20);
@@ -158,15 +158,15 @@ Vì $\sin120^\circ=\sin60^\circ$ nên $1800=90\,AD$, suy ra $AD=20$ m.
 ~chk
 r=2*30*60*cos(radians(60))/90
 
-@ Hai đường trung tuyến vuông góc | 2
-Cho tam giác $ABC$ có $AB=19$, $AC=22$. Biết hai đường trung tuyến kẻ từ $B$ và từ $C$ vuông góc với nhau.
-Tính độ dài cạnh $BC$.
+@ Khung diều có hai nan vuông góc | 2
+Anh Tú làm một chiếc diều có khung là tam giác $ABC$ với $AB=19$ dm, $AC=22$ dm. Để khung cứng hơn, anh buộc thêm hai nan tre, một nan nối $B$ với trung điểm của $AC$, một nan nối $C$ với trung điểm của $AB$. Kinh nghiệm cho thấy diều bay vững nhất khi hai nan này vuông góc với nhau, và anh phải chọn độ dài cạnh còn lại cho phù hợp.
+Tính độ dài cạnh $BC$ theo đơn vị đềximét.
 ~fig scale=0.3
 \coordinate (B) at (0,0);\coordinate (C) at (13,0);\coordinate (A) at (1.769,18.917);\coordinate (M) at (7.385,9.459);\coordinate (N) at (0.885,9.459);
 \draw[thick] (A)--(B)--(C)--cycle;\draw[cam,thick] (B)--(M) (C)--(N);
 \coordinate (G) at (4.923,6.306);\gv{B}{G}{N}
 \diem{(A)}{above}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{right}{$C$}\diem{(M)}{right}{$M$}\diem{(N)}{left}{$N$}\diem{(G)}{above}{$G$}
-~ans 13
+~ans 13 | dm
 ~sol
 Gọi $BM$, $CN$ là hai đường trung tuyến, $G$ là trọng tâm. Đặt $BC=a$, $CA=b=22$, $AB=c=19$.
 Tam giác $GBC$ vuông tại $G$ nên $GB^2+GC^2=a^2$. Mà $GB=\dfrac23BM$, $GC=\dfrac23CN$ nên
@@ -179,8 +179,8 @@ def g(a):
     B=np.array([0,0.]);C_=np.array([a,0.]);x=(19**2-22**2+a*a)/(2*a);A_=np.array([x,sqrt(19**2-x*x)]);return dot((A_+C_)/2-B,(A_+B)/2-C_)
 r=root(g,4,40)
 
-@ Diện tích công viên hình tứ giác | 2
-Một công viên có dạng tứ giác lồi $ABCD$ nội tiếp được trong một đường tròn, với $AB=8$, $BC=3$, $CD=5$, $DA=5$ (đơn vị: trăm mét).
+@ Diện tích công viên ven hồ | 2
+Một công viên ven hồ có dạng tứ giác lồi $ABCD$. Bốn góc của công viên đều nằm trên một con đường vành đai hình tròn. Đi xe đạp dọc bốn cạnh, Hiếu đo được $AB=8$, $BC=3$, $CD=5$, $DA=5$ (đơn vị: trăm mét). Bài báo tường của lớp cần ghi diện tích công viên nhưng không ai đo được đường chéo vì vướng mặt nước.
 Tính diện tích của công viên theo đơn vị hecta, biết $(100\text{ m})^2=1$ hecta (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.5
 \coordinate (A) at (0,0);\coordinate (B) at (8,0);\coordinate (D) at (60:5);\coordinate (C) at (7.786,2.969);
@@ -199,8 +199,8 @@ Vậy diện tích công viên khoảng 23,8 hecta.
 ~chk
 a,b,c,d=8,3,5,5; s=(a+b+c+d)/2; r=sqrt((s-a)*(s-b)*(s-c)*(s-d))
 
-@ Chỗ đứng xem màn hình tốt nhất | 2
-Một màn hình lớn được treo thẳng đứng trên tường. So với đường thẳng nằm ngang đi qua mắt người xem, mép dưới $A$ của màn hình cao hơn 1,8 m và mép trên $B$ cao hơn 5 m. Người xem muốn chọn chỗ đứng $M$ để góc nhìn $\widehat{AMB}$ lớn nhất.
+@ Chỗ đứng xem màn hình rõ nhất | 2
+Xem bóng đá ở quảng trường, đứng quá gần thì phải ngửa cổ, đứng quá xa thì màn hình nhỏ lại. Màn hình được treo thẳng đứng trên tường; so với đường thẳng nằm ngang đi qua mắt người xem, mép dưới $A$ của màn hình cao hơn 1,8 m và mép trên $B$ cao hơn 5 m. Chỗ đứng $M$ được coi là tốt nhất khi góc nhìn $\widehat{AMB}$ lớn nhất.
 Hỏi khi đó người xem đứng cách tường bao nhiêu mét?
 ~fig scale=0.75
 \draw[thick] (0,-0.9)--(0,5.9);\draw[line width=3pt,xanh] (0,1.8)--(0,5);\draw[dashed] (0,0)--(5.4,0);
@@ -221,8 +221,8 @@ Vậy người xem đứng cách tường 3 m.
 ~chk
 s=opt.minimize_scalar(lambda x:-(atan(5/x)-atan(1.8/x)),bounds=(0.2,30),method='bounded',options=dict(xatol=1e-9)); r=round(float(s.x),5)
 
-@ Góc lớn nhất có thể đạt được | 3
-Cho tam giác $ABC$ thay đổi nhưng luôn thỏa mãn $BC^2+CA^2=2AB^2$.
+@ Góc quay của chiếc camera | 3
+Trên sân tập, ba cột $A$, $B$, $C$ có thể di chuyển nhưng huấn luyện viên luôn giữ quy tắc: tổng bình phương khoảng cách từ cột $C$ đến hai cột kia bằng hai lần bình phương khoảng cách giữa hai cột $A$ và $B$, tức là $BC^2+CA^2=2AB^2$. Một camera gắn trên cột $C$ phải quay qua lại giữa hai cột $A$ và $B$, nên góc $C$ của tam giác $ABC$ càng lớn thì camera phải quay càng rộng.
 Hỏi số đo lớn nhất của góc $C$ là bao nhiêu độ?
 ~ans 60 | độ
 ~sol
@@ -234,10 +234,10 @@ Dấu bằng xảy ra khi $a=b$, kéo theo $c=a$, tức là tam giác $ABC$ đ�
 ~chk
 r=max(degrees(acos((a*a+1-(a*a+1)/2)/(2*a))) for a in np.linspace(0.5,2,3001) if abs((a*a+1)/(4*a))<=1)
 
-@ Ba cạnh là ba số nguyên liên tiếp | 3
-Tam giác $ABC$ có độ dài ba cạnh là ba số nguyên dương liên tiếp và số đo góc lớn nhất gấp đôi số đo góc nhỏ nhất.
-Tính chu vi của tam giác $ABC$.
-~ans 15
+@ Ba thanh gỗ dài liên tiếp | 3
+Nhóm trại của Phương có ba thanh gỗ với độ dài (tính bằng mét) là ba số nguyên dương liên tiếp. Ghép ba thanh thành khung tam giác $ABC$ rồi đo góc, các bạn bất ngờ nhận ra số đo góc lớn nhất gấp đôi số đo góc nhỏ nhất. Phương nói rằng chỉ có một bộ ba độ dài duy nhất có tính chất đẹp như vậy.
+Hỏi chu vi của khung tam giác là bao nhiêu mét?
+~ans 15 | m
 ~sol
 Gọi ba cạnh là $n-1$, $n$, $n+1$ với $n$ nguyên, $n\ge3$ (để thỏa mãn bất đẳng thức tam giác). Góc nhỏ nhất $\alpha$ đối diện cạnh $n-1$, góc lớn nhất $2\alpha$ đối diện cạnh $n+1$.
 Theo định lí sin, $\dfrac{n-1}{\sin\alpha}=\dfrac{n+1}{\sin2\alpha}=\dfrac{n+1}{2\sin\alpha\cos\alpha}$, suy ra $\cos\alpha=\dfrac{n+1}{2(n-1)}$.
@@ -253,9 +253,9 @@ for n in range(3,300):
     if abs(C_-2*A_)<1e-9: L.append(3*n)
 assert len(L)==1; r=L[0]
 
-@ Hành trình ngắn nhất giữa hai con sông | 3
-Hai đoạn sông thẳng gặp nhau tại $O$ và tạo với nhau góc $45^\circ$. Một trạm nghiên cứu đặt tại điểm $P$ nằm trong góc giữa hai sông, cách $O$ một khoảng 10 km. Mỗi ngày, một nhân viên đi từ $P$ đến điểm $M$ trên sông thứ nhất lấy mẫu nước, đi tiếp đến điểm $N$ trên sông thứ hai lấy mẫu nước rồi trở về $P$.
-Hỏi quãng đường ngắn nhất là bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
+@ Một vòng lấy mẫu nước | 3
+Hai đoạn sông thẳng gặp nhau tại $O$ và tạo với nhau góc $45^\circ$. Một trạm quan trắc môi trường đặt tại điểm $P$ nằm trong góc giữa hai sông, cách $O$ một khoảng 10 km. Mỗi sáng, chị nhân viên đi từ $P$ đến điểm $M$ trên sông thứ nhất lấy mẫu nước, đi tiếp đến điểm $N$ trên sông thứ hai lấy mẫu nước rồi trở về $P$. Chị được tự chọn $M$ và $N$, và đương nhiên muốn đi ít nhất.
+Hỏi quãng đường ngắn nhất mỗi sáng là bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.5
 \draw[line width=3pt,cyan!45] (0,0)--(12,0) (0,0)--(45:12);
 \diem{(0,0)}{left}{$O$}\diem{(20:10)}{right}{$P$}\diem{(7.2,0)}{below}{$M$}\diem{(45:7.4)}{above left}{$N$}

@@ -23,7 +23,7 @@ trap: Quên khoảng hở an toàn, dải phân cách hoặc phần dây neo th�
 trap: Đếm sai số dây treo: $n$ khoảng thì có $n-1$ dây ở giữa.
 --- ex | ĐH | Hai xe tránh nhau dưới cổng vòm
 fig: nc-cong-xe
-q: Một cổng vòm hình parabol có hai chân cách nhau 8 m, đỉnh cổng cao 6 m so với mặt đường. Mặt đường chia hai chiều bằng dải phân cách rộng 0,4 m nằm chính giữa cổng. Hai xe tải ngược chiều cùng lúc đi qua, mỗi xe rộng 2,2 m và chạy sát dải phân cách. Theo quy định, mọi điểm của xe phải cách vòm ít nhất 0,3 m theo phương thẳng đứng. Hỏi xe được cao tối đa bao nhiêu mét?
+q: Con đường vào làng đi qua một cổng vòm cổ hình parabol, và xã phải đặt biển giới hạn chiều cao cho xe tải. Hai chân cổng cách nhau 8 m, đỉnh cổng cao 6 m so với mặt đường. Mặt đường chia hai chiều bằng dải phân cách rộng 0,4 m nằm chính giữa cổng. Hai xe tải ngược chiều cùng lúc đi qua, mỗi xe rộng 2,2 m và chạy sát dải phân cách. Theo quy định, mọi điểm của xe phải cách vòm ít nhất 0,3 m theo phương thẳng đứng. Hỏi xe được cao tối đa bao nhiêu mét?
 ans: 3.54 | 0.006 | m
 hint: Chọn trục tung đi qua đỉnh cổng, trục hoành là mặt đường. Khi đó hai chân cổng có hoành độ bao nhiêu?
 hint: Càng xa trục, vòm càng thấp. Vậy điểm nào của xe gần vòm nhất?
@@ -43,7 +43,7 @@ end: Xe được cao tối đa 3,54 m.
 look: Nếu lấy điểm giữa xe ($x=1,3$) để tính, em sẽ được gần 5,07 m và kết luận sai một cách nguy hiểm. Bài thực tế nào về "đi lọt" cũng bắt đầu bằng câu hỏi: điểm nào vướng trước?
 --- ex | HSG | Tổng độ dài dây treo của cầu
 fig: nc-cau-treo
-q: Hai bên cầu treo có hai dây cáp hình parabol giống nhau. Mỗi dây cáp mắc trên hai trụ cách nhau 60 m. Điểm cao nhất của cáp ở trụ, cách mặt cầu 17 m; điểm thấp nhất ở chính giữa, cách mặt cầu 2 m. Người ta nối cáp với mặt cầu bằng các dây thẳng đứng cách đều nhau 5 m (không tính hai vị trí tại trụ). Mỗi dây cần thêm 0,2 m để neo hai đầu. Tính tổng độ dài dây thẳng đứng cần mua cho cả hai bên cầu (đơn vị mét, làm tròn đến hàng phần mười).
+q: Đơn vị thi công chuẩn bị mua dây cho một cây cầu treo. Hai bên cầu có hai dây cáp hình parabol giống nhau, mỗi dây cáp mắc trên hai trụ cách nhau 60 m. Điểm cao nhất của cáp ở trụ, cách mặt cầu 17 m; điểm thấp nhất ở chính giữa, cách mặt cầu 2 m. Người ta nối cáp với mặt cầu bằng các dây thẳng đứng cách đều nhau 5 m (không tính hai vị trí tại trụ). Mỗi dây cần thêm 0,2 m để neo hai đầu. Hỏi phải mua tổng cộng bao nhiêu mét dây thẳng đứng cho cả hai bên cầu (làm tròn kết quả đến hàng phần mười)?
 ans: 140.1 | 0.06 | m
 hint: Đặt gốc tọa độ ở mặt cầu, ngay dưới điểm thấp nhất của cáp. Các dây đứng có hoành độ là những số nào?
 hint: Tổng các bình phương $5^2+10^2+\dots+25^2$ có thừa số chung là 25.
@@ -64,7 +64,7 @@ end: Cần mua khoảng 140,1 m dây.
 look: Mấu chốt là nhìn ra độ dài dây chính là tung độ, nhờ đó tổng dây trở thành tổng các bình phương. Nếu cầu có hàng trăm dây, em vẫn làm được nhờ công thức $1^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}{6}$.
 --- ex | HSG | Đường ngắn nhất từ nhà ra bờ hồ
 fig: nc-bo-ho
-q: Trên bản đồ (đơn vị trên mỗi trục là 100 m), bờ hồ là một phần parabol $y=x^2$, nhà của Minh ở điểm $A(0;\ 3)$. Minh muốn làm một con đường thẳng từ nhà đến bờ hồ. Con đường ngắn nhất dài bao nhiêu mét (làm tròn đến hàng đơn vị)?
+q: Nhà Minh ở gần một hồ nước và bố muốn làm một con đường lát đá thẳng từ nhà đến bờ hồ, càng ngắn càng tiết kiệm. Trên bản đồ (đơn vị trên mỗi trục là 100 m), bờ hồ là một phần parabol $y=x^2$, nhà của Minh ở điểm $A(0;\ 3)$. Nhìn bản đồ, ai cũng nghĩ đi thẳng xuống đỉnh parabol là gần nhất, nhưng không phải. Hỏi con đường ngắn nhất dài bao nhiêu mét (làm tròn kết quả đến hàng đơn vị)?
 ans: 166 | 0.6 | m
 hint: Lấy $M(x;\ x^2)$ trên bờ hồ rồi viết $AM^2$. Biểu thức đó chứa những lũy thừa nào của $x$?
 hint: Đặt $t=x^2$ thì $AM^2$ là một tam thức bậc hai của $t$. Nhớ điều kiện của $t$.
@@ -106,7 +106,7 @@ trap: Tìm được $m$ rồi quên so với $\Delta>0$.
 trap: Dùng điều kiện $\Delta\le 0$ cho bài chỉ yêu cầu đúng trên một đoạn.
 trap: Lấy giá trị nhỏ nhất tại đỉnh trong khi đỉnh nằm ngoài miền của $m$.
 --- ex | HSG | Tam giác OAB vuông tại O
-q: Cho parabol $(P): y=x^2-2x$ và đường thẳng $d: y=2x+m$. Tìm $m$ để $d$ cắt $(P)$ tại hai điểm phân biệt $A$, $B$ sao cho tam giác $OAB$ vuông tại $O$.
+q: Trên bản vẽ của một sân chơi, máng trượt ván là parabol $(P): y=x^2-2x$, thanh lan can là đường thẳng $d: y=2x+m$, gốc tọa độ $O$ là nơi đặt camera. Có thể nâng hoặc hạ lan can bằng cách thay đổi $m$. Kĩ sư muốn lan can gặp máng trượt tại hai điểm phân biệt $A$, $B$ sao cho từ camera nhìn hai điểm đó dưới một góc vuông, tức là tam giác $OAB$ vuông tại $O$. Tìm $m$.
 ans: -3 | 0.001 |
 hint: Vuông tại $O$ nghĩa là $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$. Hãy viết tích vô hướng này theo $x_1$, $x_2$.
 hint: $y_1y_2=(2x_1+m)(2x_2+m)$, khai triển ra chỉ còn tổng và tích hai nghiệm.
@@ -125,7 +125,7 @@ Với $m=-3$: (1) thành $x^2-4x+3=0$, được $A(1;\ -1)$ và $B(3;\ 3)$. Ta c
 end: $m=-3$.
 look: Đẳng thức $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$ vẫn đúng khi $A$ trùng $O$, vì vectơ-không được coi là vuông góc với mọi vectơ. Phép biến đổi không sai, nó chỉ "rộng" hơn đề bài, nên luôn phải thử lại.
 --- ex | HSG | Bất phương trình đúng trên một đoạn
-q: Có bao nhiêu số nguyên $m$ để bất phương trình $x^2-2mx+m+2\ge 0$ đúng với mọi $x$ thuộc đoạn $[0;\ 2]$?
+q: Nhiệt độ của một kho lạnh trong 2 giờ vận hành thử được mô tả bởi biểu thức $x^2-2mx+m+2$ (độ C), với $x$ là thời gian tính bằng giờ, $x$ thuộc đoạn $[0;\ 2]$, còn $m$ là số nguyên do người vận hành cài đặt. Hàng hóa bên trong sẽ hỏng nếu nhiệt độ xuống dưới 0 độ C, dù chỉ trong chốc lát. Hỏi có bao nhiêu số nguyên $m$ để bất phương trình $x^2-2mx+m+2\ge 0$ đúng với mọi $x$ thuộc đoạn $[0;\ 2]$?
 ans: 5 | 0.001 | số
 hint: "Đúng với mọi $x$ thuộc đoạn" nghĩa là giá trị nhỏ nhất trên đoạn đó không âm.
 hint: Đỉnh có hoành độ $x=m$. Nó có thể nằm trước 0, giữa 0 và 2, hoặc sau 2.
@@ -144,7 +144,7 @@ end: Có 5 số nguyên $m$.
 look: Nếu dùng $\Delta'\le 0$ (đúng với mọi $x\in\mathbb R$) em chỉ được $-1\le m\le 2$ và mất $m=-2$. Với $m=-2$, tam thức $x^2+4x$ có âm, nhưng phần âm nằm ngoài đoạn $[0;2]$.
 look: Cách khác là cô lập $m$: $x^2+2\ge m(2x-1)$. Cách này gọn khi hệ số của $m$ giữ một dấu; ở đây $2x-1$ đổi dấu tại $x=\dfrac12$ nên vẫn phải chia trường hợp.
 --- ex | HSG | Giá trị nhỏ nhất bị chặn bởi điều kiện có nghiệm
-q: Phương trình $x^2-2(m+1)x+m^2+2=0$ có hai nghiệm $x_1$, $x_2$ (có thể bằng nhau). Tìm giá trị nhỏ nhất của $P=x_1^2+x_2^2$.
+q: Một bạn giải bài toán sau và mất điểm đáng tiếc vì một lỗi rất hay gặp. Phương trình $x^2-2(m+1)x+m^2+2=0$ có hai nghiệm $x_1$, $x_2$ (có thể bằng nhau), trong đó $m$ là tham số. Bạn biến đổi $P=x_1^2+x_2^2$ thành một tam thức bậc hai của $m$ rồi lấy ngay giá trị tại đỉnh, quên mất rằng không phải $m$ nào cũng làm phương trình có nghiệm. Em hãy tìm giá trị nhỏ nhất đúng của $P=x_1^2+x_2^2$.
 ans: 4.5 | 0.001 |
 hint: Viết $P$ theo $m$. Trước đó, $m$ được phép nhận những giá trị nào?
 # Điều kiện có nghiệm
@@ -184,7 +184,7 @@ trap: Chia hai vế cho $x-x_0$ và làm mất nghiệm.
 trap: Viết "dễ thấy phương trình còn lại vô nghiệm" mà không chứng minh. Thiếu đoạn này thì lời giải chưa trọn, dù đáp số đúng.
 trap: Nhân liên hợp khi mẫu có thể bằng 0.
 --- ex | HSG | Đoán nghiệm rồi nhân liên hợp
-q: Giải phương trình $\sqrt{x+1}+\sqrt{2x+3}=x^2-4$.
+q: Hai sợi dây dài $\sqrt{x+1}$ và $\sqrt{2x+3}$ (mét) được nối tiếp nhau thì vừa khít một khung gỗ dài $x^2-4$ (mét). Muốn tìm $x$, ta phải giải phương trình $\sqrt{x+1}+\sqrt{2x+3}=x^2-4$. Bình phương hai lần sẽ ra một phương trình bậc tám rất khó chịu, vậy có cách nào gọn hơn không? Hãy giải phương trình đó.
 ans: 3 | 0.001 |
 ask: Nghiệm của phương trình là $x=$
 hint: Thử các giá trị làm cả $x+1$ và $2x+3$ là số chính phương.
@@ -206,7 +206,7 @@ Vế phải của (*) ít nhất bằng $-1+3=2>\dfrac76$. Vậy (*) vô nghiệ
 end: Phương trình có nghiệm duy nhất $x=3$.
 look: Bước chặn (*) là linh hồn của bài. Nếu chặn chưa đủ mạnh, hãy khai thác thêm điều kiện: ở đây vế trái ban đầu dương nên $x^2>4$, kết hợp $x\ge -1$ được $x>2$, khi đó vế phải của (*) còn lớn hơn 5.
 --- ex | HSG | Đặt ẩn phụ không hoàn toàn
-q: Giải phương trình $x^2+5x+4=(x+5)\sqrt{x^2+4}$. Tính tích các nghiệm.
+q: Hai mảnh đất có diện tích (tính theo đơn vị quy ước) lần lượt là $x^2+5x+4$ và $(x+5)\sqrt{x^2+4}$. Người ta muốn đổi mảnh này lấy mảnh kia nên cần biết khi nào hai diện tích bằng nhau, tức là phải giải phương trình $x^2+5x+4=(x+5)\sqrt{x^2+4}$. Tính tích các nghiệm của phương trình (kể cả nghiệm âm, nếu có).
 ans: -21 | 0.001 |
 ask: Tích các nghiệm bằng
 hint: Biểu thức trong căn là $x^2+4$, và $x^2+4$ cũng nằm sẵn ở vế trái.
@@ -224,7 +224,7 @@ Nhánh $t=5$: $x^2+4=25\iff x=\pm\sqrt{21}$. Phương trình xác định với 
 end: $x=\pm\sqrt{21}$, tích hai nghiệm bằng $-21$.
 look: Cách này chạy được vì $\Delta$ là một bình phương. Gặp bài mà $\Delta$ chưa đẹp, hãy tách $x^2$ theo tỉ lệ khác, chẳng hạn viết vế trái thành $k(x^2+4)+\dots$ rồi chọn $k$ để $\Delta$ thành bình phương.
 --- ex | HSG | So sánh hai vế
-q: Giải phương trình $\sqrt{x-1}+\sqrt{9-x}=x^2-10x+29$.
+q: Trong một trò chơi điện tử, khi nhân vật đứng ở vị trí $x$ thì thanh năng lượng có độ dài $\sqrt{x-1}+\sqrt{9-x}$, còn mức cần thiết để mở cửa là $x^2-10x+29$. Dò dọc hành lang, người chơi chỉ tìm thấy đúng một chỗ mà cửa chịu mở, khi hai đại lượng bằng nhau. Giải phương trình $\sqrt{x-1}+\sqrt{9-x}=x^2-10x+29$ để tìm vị trí đó.
 ans: 5 | 0.001 |
 ask: Nghiệm của phương trình là $x=$
 hint: Hai biểu thức trong căn có tổng bằng 8, không phụ thuộc $x$. Vậy tổng hai căn lớn nhất bằng bao nhiêu?
@@ -265,7 +265,7 @@ step: Thử lại các cặp vào cả hai phương trình.
 trap: Chia hai vế cho $x-y$ và mất nghiệm $x=y$.
 trap: Ghép nhầm cặp: nghiệm là cặp số, không phải danh sách $x$ và danh sách $y$.
 --- ex | HSG | Hệ đối xứng: trừ hai vế
-q: Giải hệ phương trình $\begin{cases}x^2=3x+2y\\ y^2=3y+2x\end{cases}$ Tính tổng tất cả các giá trị $x+y$ lấy trên mọi nghiệm $(x;\ y)$.
+q: Hai bạn chơi trò nghĩ số: bạn thứ nhất nghĩ số $x$, bạn thứ hai nghĩ số $y$. Khi so sánh, các bạn thấy bình phương số của mỗi người đúng bằng ba lần số của mình cộng hai lần số của người kia, tức là $\begin{cases}x^2=3x+2y\\ y^2=3y+2x\end{cases}$ Có nhiều cặp số như vậy. Giải hệ phương trình rồi tính tổng tất cả các giá trị $x+y$ lấy trên mọi nghiệm $(x;\ y)$.
 ans: 12 | 0.001 |
 ask: Tổng các giá trị $x+y$ bằng
 hint: Đổi chỗ $x$ và $y$, hệ có thay đổi không?
@@ -284,7 +284,7 @@ Tổng các giá trị $x+y$: $0+10+1+1=12$.
 end: Hệ có bốn nghiệm $(0;0)$, $(5;5)$, $(2;-1)$, $(-1;2)$; tổng cần tìm bằng 12.
 look: Nghiệm của hệ đối xứng luôn đi theo đôi: có $(2;\ -1)$ thì có $(-1;\ 2)$. Nếu bài làm của em thiếu một nửa đôi, chắc chắn đã sót.
 --- ex | HSG | Phân tích một phương trình thành nhân tử
-q: Hệ phương trình $\begin{cases}x^2-xy-2y^2+x+y=0\\ x^2+xy+3y^2=27\end{cases}$ có bao nhiêu nghiệm $(x;\ y)$?
+q: Trên bản đồ có hệ trục tọa độ, một con đường gồm các điểm $(x;\ y)$ thỏa mãn phương trình thứ nhất, bờ một hồ hình elip gồm các điểm thỏa mãn phương trình thứ hai của hệ $\begin{cases}x^2-xy-2y^2+x+y=0\\ x^2+xy+3y^2=27\end{cases}$ Người ta đặt một biển báo ở mỗi chỗ con đường gặp bờ hồ. Hỏi cần bao nhiêu biển báo, tức là hệ phương trình có bao nhiêu nghiệm $(x;\ y)$?
 ans: 4 | 0.001 | nghiệm
 hint: Bốn số hạng đầu của phương trình thứ nhất: ba số hạng bậc hai phân tích được thành tích hai nhị thức.
 hint: $x^2-xy-2y^2=(x+y)(x-2y)$.

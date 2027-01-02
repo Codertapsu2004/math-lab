@@ -23,8 +23,8 @@ trap: Ghép nhiều AM–GM mà các dấu bằng mâu thuẫn nhau: số tìm �
 trap: Dùng AM–GM với số chưa chắc không âm.
 trap: Cộng, nhân các bất đẳng thức ngược chiều.
 --- ex | HSG | Chọn điểm rơi
-q: Cho hai số dương $x$, $y$ thỏa mãn $x+y\ge 6$. Tìm giá trị nhỏ nhất của $P=5x+3y+\dfrac{12}{x}+\dfrac{16}{y}$.
-ans: 32 | 0.001 |
+q: Một xưởng trộn hai loại nguyên liệu với khối lượng $x$ tấn và $y$ tấn ($x,y>0$), tổng khối lượng phải đạt ít nhất 6 tấn, tức là $x+y\ge 6$. Tiền mua nguyên liệu là $5x+3y$ (triệu đồng), tiền hao hụt khi trộn là $\dfrac{12}{x}+\dfrac{16}{y}$ (triệu đồng) vì trộn quá ít thì lãng phí. Tìm giá trị nhỏ nhất của tổng chi phí $P=5x+3y+\dfrac{12}{x}+\dfrac{16}{y}$.
+ans: 32 | 0.001 | triệu đồng
 hint: Muốn khử $\dfrac{12}{x}$ thì ghép nó với một phần $ax$ lấy từ $5x$. Lấy bao nhiêu?
 hint: Phần còn lại của $x$ và của $y$ phải có cùng hệ số thì mới dùng được $x+y\ge 6$.
 # Hình dung lời giải trước khi viết
@@ -42,7 +42,7 @@ end: Giá trị nhỏ nhất của $P$ bằng 32, đạt được khi $x=2$, $y=
 look: Nếu ghép thẳng $5x+\dfrac{12}{x}\ge 2\sqrt{60}$ và $3y+\dfrac{16}{y}\ge 2\sqrt{48}$ thì $P\ge 29,3\dots$, đúng nhưng vô dụng: dấu bằng cần $x\approx 1,55$ và $y\approx 2,31$, tổng chưa tới 4, trái giả thiết.
 look: Phần "hình dung" nên làm ngoài nháp. Bài thi chỉ cần trình bày từ bước tách biểu thức.
 --- ex | HSG | AM–GM ngược dấu
-q: Cho ba số dương $a$, $b$, $c$ thỏa mãn $a+b+c=6$. Chứng minh $\dfrac{a}{4+b^2}+\dfrac{b}{4+c^2}+\dfrac{c}{4+a^2}\ge\dfrac34$.
+q: Đây là dạng bất đẳng thức mà dùng AM–GM trực tiếp cho mẫu số thì bị ngược dấu, nên phải biến đổi khéo trước khi đánh giá. Cho ba số dương $a$, $b$, $c$ thỏa mãn $a+b+c=6$, chẳng hạn ba đoạn ghép thành một sợi dây dài 6 m. Chứng minh rằng dù chia sợi dây như thế nào, ta luôn có $\dfrac{a}{4+b^2}+\dfrac{b}{4+c^2}+\dfrac{c}{4+a^2}\ge\dfrac34$.
 hint: Dùng $4+b^2\ge 4b$ thẳng vào mẫu thì được $\dfrac{a}{4+b^2}\le\dfrac{a}{4b}$, ngược chiều cần chứng minh. Làm sao để dấu đổi lại?
 hint: Viết $\dfrac{a}{4+b^2}$ thành "$\dfrac a4$ trừ đi một phân số".
 # Thử và thấy vướng
@@ -63,7 +63,7 @@ Xảy ra khi $b=c=a=2$: mỗi phân số bằng $\dfrac28=\dfrac14$, tổng $\df
 end: Bất đẳng thức được chứng minh, dấu bằng khi $a=b=c=2$.
 look: Kĩ thuật này tên là AM–GM ngược dấu. Dấu hiệu để nhớ tới nó: mẫu là tổng của hằng số và bình phương, tử là một biến khác, và chặn trực tiếp cho chiều ngược.
 --- ex | HSG | Quy về một ẩn
-q: Cho hai số thực $x$, $y$ thỏa mãn $x^2+xy+y^2=3$. Gọi $M$ và $m$ là giá trị lớn nhất và nhỏ nhất của $P=x^2-xy+y^2$. Tính $M+m$.
+q: Một robot chạy trên sân phẳng theo quỹ đạo khép kín gồm các điểm $(x;\ y)$ thỏa mãn $x^2+xy+y^2=3$. Tại mỗi vị trí, cảm biến trên robot đo được tín hiệu $P=x^2-xy+y^2$. Kĩ sư cần biết dải giá trị của tín hiệu để chọn thang đo phù hợp. Gọi $M$ và $m$ là giá trị lớn nhất và nhỏ nhất của $P$. Tính $M+m$.
 ans: 10 | 0.001 |
 hint: Giả thiết và $P$ chỉ khác nhau ở số hạng $xy$. Đặt $t=xy$.
 hint: $t$ không chạy tự do. Hãy dùng $(x+y)^2\ge 0$ và $(x-y)^2\ge 0$ để tìm miền của $t$.
@@ -103,7 +103,7 @@ trap: Từ $\sin 2A=\sin 2B$ chỉ kết luận $A=B$, quên $A+B=90^\circ$.
 trap: Rút gọn cho $a-b$ khi chưa xét $a=b$.
 trap: Bài đuổi bắt: dùng cùng một biến $t$ nhưng quên đổi phút ra giờ.
 --- ex | HSG | Từ hai đẳng thức suy ra tam giác đều
-q: Tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$ thỏa mãn $\dfrac{a^3+b^3-c^3}{a+b-c}=c^2$ và $\sin A\sin B=\dfrac34$. Chứng minh tam giác $ABC$ đều.
+q: Một người thợ không đo trực tiếp các góc của khung tam giác mà chỉ ghi lại hai hệ thức: tam giác $ABC$ có $BC=a$, $CA=b$, $AB=c$ thỏa mãn $\dfrac{a^3+b^3-c^3}{a+b-c}=c^2$ và $\sin A\sin B=\dfrac34$. Anh khẳng định chỉ cần như vậy là đủ biết khung có ba cạnh bằng nhau. Chứng minh rằng anh nói đúng, tức là tam giác $ABC$ đều.
 hint: Điều kiện thứ nhất chỉ có cạnh. Nhân chéo rồi phân tích $a^3+b^3$, xem nó nói gì về góc $C$.
 hint: Khi đã biết góc $C$, đổi $\sin A$, $\sin B$ thành $\dfrac{a}{2R}$, $\dfrac{b}{2R}$.
 # Đọc điều kiện thứ nhất
@@ -122,7 +122,7 @@ end: Tam giác $ABC$ đều.
 look: Cách khác cho bước hai: $\sin A\sin B=\dfrac{\cos(A-B)-\cos(A+B)}{2}$, mà $A+B=120^\circ$ nên $\cos(A-B)=1$, tức $A=B$. Công thức này học ở lớp 11.
 --- ex | HSG | Đón đầu trên biển
 fig: nc-don-dau
-q: Ca nô tuần tra ở vị trí $A$ phát hiện một thuyền lạ ở $B$ cách mình 10 km. Thuyền chạy thẳng đều với tốc độ 15 km/h theo hướng tạo với tia $BA$ một góc $120^\circ$. Ca nô chạy thẳng đều 35 km/h và chọn hướng để gặp thuyền sớm nhất. Hỏi sau bao nhiêu phút hai bên gặp nhau?
+q: Trong một chuyến tuần tra, ca nô ở vị trí $A$ phát hiện một thuyền lạ ở $B$ cách mình 10 km. Thuyền chạy thẳng đều với tốc độ 15 km/h theo hướng tạo với tia $BA$ một góc $120^\circ$. Nếu cứ nhắm vào vị trí hiện tại của thuyền mà đuổi thì sẽ tốn thời gian, nên thuyền trưởng cho ca nô chạy thẳng đều 35 km/h theo hướng đón đầu để gặp thuyền sớm nhất. Hỏi sau bao nhiêu phút hai bên gặp nhau?
 ans: 24 | 0.05 | phút
 hint: Gọi $t$ giờ là thời gian đến lúc gặp tại $C$. Hai cạnh $AC$, $BC$ dài bao nhiêu theo $t$?
 hint: Tam giác $ABC$ biết góc $B$, viết định lí côsin cho cạnh $AC$.
@@ -138,7 +138,7 @@ end: Hai bên gặp nhau sau 24 phút.
 look: Tam giác này có ba cạnh 10; 6; 14, tỉ lệ $5:3:7$. Muốn biết ca nô phải lái lệch bao nhiêu so với hướng $AB$, dùng định lí sin: $\sin A=\dfrac{6\sin120^\circ}{14}\approx 0,371$, $A\approx 21,8^\circ$.
 --- ex | HSG | Phân giác vuông góc với trung tuyến
 fig: nc-phan-giac-tt
-q: Tam giác $ABC$ có đường phân giác trong $AD$ vuông góc với đường trung tuyến $BM$, và $AD=BM=8$. Tính $BC^2$.
+q: Một khung mái hình tam giác $ABC$ được gia cố bằng hai thanh thép: thanh $AD$ nằm trên đường phân giác trong của góc $A$ và thanh $BM$ là đường trung tuyến. Người thợ đo thấy hai thanh vuông góc với nhau và cùng dài 8 dm, tức là $AD\perp BM$ và $AD=BM=8$. Cạnh $BC$ nằm trên cao không đo được, nhưng có thể tính. Tính $BC^2$.
 ans: 180 | 0.01 |
 hint: Trong tam giác $ABM$, đường phân giác góc $A$ cũng là đường cao. Tam giác đó có gì đặc biệt?
 hint: Gọi $H$ là giao điểm của $AD$ và $BM$. Hãy tìm tỉ số $\dfrac{AH}{AD}$ bằng cách so sánh diện tích.
@@ -179,7 +179,7 @@ trap: Sai chiều: $\overrightarrow{BM}=2\overrightarrow{MC}$ khác $\overrighta
 trap: Tính tích vô hướng của hai vectơ không chung gốc mà lấy góc trên hình.
 --- ex | HSG | Tìm giao điểm bằng điều kiện thẳng hàng
 fig: nc-vecto-giao
-q: Cho tam giác $ABC$, $M$ là trung điểm $BC$, điểm $N$ trên cạnh $AC$ sao cho $AN=2NC$. Đường thẳng $MN$ cắt đường thẳng $AB$ tại $P$. Tính tỉ số $\dfrac{AP}{AB}$.
+q: Trên sân bóng, ba lá cờ cắm tại ba đỉnh của tam giác $ABC$. Huấn luyện viên đặt cọc $M$ ở trung điểm của $BC$, đặt cọc $N$ trên cạnh $AC$ sao cho $AN=2NC$. Một cầu thủ chạy dọc theo đường thẳng $MN$ cho đến khi gặp đường thẳng $AB$ tại $P$. Huấn luyện viên muốn đặt sẵn một quả bóng ở $P$. Tính tỉ số $\dfrac{AP}{AB}$.
 ans: 2 | 0.001 |
 hint: Chọn cơ sở $\overrightarrow{AB}$, $\overrightarrow{AC}$. Điểm $P$ nằm trên $AB$ nên $\overrightarrow{AP}=t\,\overrightarrow{AB}$.
 hint: Viết $\overrightarrow{NM}$ và $\overrightarrow{NP}$ rồi cho hai vectơ cùng phương.
@@ -195,7 +195,7 @@ $$ \dfrac{t}{1/2}=\dfrac{-2/3}{-1/6}=4\iff t=2
 end: $\overrightarrow{AP}=2\overrightarrow{AB}$, tức $\dfrac{AP}{AB}=2$ và $B$ là trung điểm của $AP$.
 look: Kết quả này là định lí Menelaus: $\dfrac{PA}{PB}\cdot\dfrac{MB}{MC}\cdot\dfrac{NC}{NA}=1$ cho $\dfrac{PA}{PB}\cdot 1\cdot\dfrac12=1$, tức $PA=2PB$. Vectơ có lợi thế là không phải nhớ định lí, và biết luôn $P$ nằm phía nào.
 --- ex | HSG | Giá trị nhỏ nhất nhờ tâm tỉ cự
-q: Tam giác đều $ABC$ có cạnh bằng 6, điểm $M$ thay đổi trong mặt phẳng. Tìm giá trị nhỏ nhất của $T=MA^2+2MB^2+3MC^2$.
+q: Ba điểm dân cư nằm ở ba đỉnh của tam giác đều $ABC$ có cạnh bằng 6 km, với số dân tỉ lệ $1:2:3$. Người ta chọn vị trí $M$ để xây nhà văn hóa sao cho tổng có trọng số $T=MA^2+2MB^2+3MC^2$ nhỏ nhất, nhờ đó nơi đông dân hơn được ưu tiên ở gần hơn. Điểm $M$ có thể đặt ở bất kì đâu trong mặt phẳng. Tìm giá trị nhỏ nhất của $T$.
 ans: 66 | 0.01 |
 hint: Tìm điểm $I$ sao cho $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}=\vec0$.
 hint: Viết $MA^2=\left(\overrightarrow{MI}+\overrightarrow{IA}\right)^2$ và cộng lại, phần chứa tích vô hướng sẽ triệt tiêu.
@@ -216,7 +216,7 @@ end: $T$ nhỏ nhất bằng 66, đạt được khi $M$ trùng $I$.
 look: Khi tổng hệ số khác 0, điểm $I$ luôn tồn tại. Tổng hệ số âm thì $T$ có giá trị lớn nhất thay vì nhỏ nhất. Đây cũng là chìa khóa của dạng "cực trị trong Oxyz" ở lớp 12.
 --- ex | HSG | Chứng minh vuông góc
 fig: nc-vecto-vuong
-q: Cho tam giác $ABC$ cân tại $A$, $H$ là trung điểm $BC$, $D$ là hình chiếu của $H$ trên $AC$, $M$ là trung điểm $HD$. Chứng minh $AM\perp BD$.
+q: Khi dùng phần mềm hình học động, một học sinh vẽ tam giác $ABC$ cân tại $A$, lấy $H$ là trung điểm $BC$, $D$ là hình chiếu của $H$ trên $AC$, $M$ là trung điểm $HD$. Kéo điểm $A$ lên xuống, bạn thấy góc giữa hai đường thẳng $AM$ và $BD$ trên màn hình luôn hiện $90^\circ$. Quan sát trên màn hình mới chỉ là dự đoán. Chứng minh $AM\perp BD$.
 hint: Cần chứng minh $\overrightarrow{AM}\cdot\overrightarrow{BD}=0$. Hãy tách mỗi vectơ qua điểm $H$, nơi có nhiều góc vuông.
 hint: $2\overrightarrow{AM}=\overrightarrow{AH}+\overrightarrow{AD}$ và $\overrightarrow{BD}=\overrightarrow{BH}+\overrightarrow{HD}$.
 # Liệt kê những thứ đang vuông góc

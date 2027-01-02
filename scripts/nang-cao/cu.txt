@@ -28,7 +28,7 @@ trap: Làm tròn ở bước giữa nên lệch ở chữ số cuối.
 src: Phỏng theo câu bán hàng livestream, đề liên trường THPT Nghệ An lần 5 (2026)
 href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-lan-5-mon-toan-lien-truong-thpt-nghe-an.html
 solFig: nc-cay-livestream
-q: Trong một buổi livestream, 40% người xem bấm vào giỏ hàng. Người đã bấm giỏ hàng thì 75% chốt đơn; người không bấm thì chỉ 15% chốt đơn. Chọn ngẫu nhiên một người xem.
+q: Một cửa hàng quần áo bán hàng qua livestream và muốn hiểu thói quen của khách để chuẩn bị hàng cho đủ. Trong một buổi livestream, 40% người xem bấm vào giỏ hàng. Người đã bấm giỏ hàng thì 75% chốt đơn; người không bấm thì chỉ 15% chốt đơn. Chọn ngẫu nhiên một người xem.
 tf: Đ | Xác suất người đó không bấm vào giỏ hàng là 0,6.
 tf: S | Biết người đó không bấm vào giỏ hàng, xác suất người đó chốt đơn là 0,85.
 tf: Đ | Xác suất người đó chốt đơn là 0,39.
@@ -55,7 +55,7 @@ look: Thử nghĩ bằng số người cho dễ thấy: cứ 100 người xem c�
 --- ex | ĐH | Hai hệ thống cùng báo lỗi
 src: Phỏng theo câu hai hệ thống kiểm định, đề THPT chuyên Trần Đại Nghĩa, TP.HCM (2026)
 href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-tran-dai-nghia-tp-hcm.html
-q: Một nhà máy có 5% sản phẩm lỗi. Hai hệ thống A và B kiểm tra độc lập. Với sản phẩm lỗi, A báo lỗi với xác suất 0,9 và B với xác suất 0,8. Với sản phẩm tốt, A báo nhầm là lỗi với xác suất 0,1 và B với xác suất 0,05. Một sản phẩm bị cả hai hệ thống báo lỗi. Xác suất nó thực ra là sản phẩm tốt bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+q: Ở khâu cuối của một nhà máy linh kiện, mỗi sản phẩm được hai hệ thống A và B kiểm tra độc lập, vì hệ thống nào cũng có lúc báo nhầm. Theo thống kê, nhà máy có 5% sản phẩm lỗi. Với sản phẩm lỗi, A báo lỗi với xác suất 0,9 và B với xác suất 0,8. Với sản phẩm tốt, A báo nhầm là lỗi với xác suất 0,1 và B với xác suất 0,05. Một sản phẩm bị cả hai hệ thống báo lỗi và sắp bị tiêu hủy, nhưng quản đốc muốn biết liệu có đang bỏ đi một sản phẩm tốt hay không. Hỏi xác suất để nó thực ra là sản phẩm tốt bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
 ans: 0.12 | 0.006 | 
 hint: Hai hệ thống độc lập nên xác suất cùng báo lỗi là tích hai xác suất, tính riêng cho sản phẩm lỗi và sản phẩm tốt.
 hint: Tầng 1 là sản phẩm lỗi hay tốt (0,05 và 0,95). Tầng 2 là cả hai hệ thống báo lỗi.
@@ -104,7 +104,7 @@ trap: Ghi giá trị $x$ trong khi đề hỏi chi phí.
 src: Phỏng theo câu đường ống ra đảo, đề liên trường THPT Nghệ An (tháng 5/2026)
 href: https://toanmath.com/2026/05/de-thi-thu-tot-nghiep-thpt-nam-2026-mon-toan-lien-truong-thpt-nghe-an.html
 fig: nc-ong-nuoc
-q: Một hòn đảo cách bờ biển (coi là đường thẳng) 3 km, chân đường vuông góc từ đảo xuống bờ là H. Nhà máy nước nằm trên bờ, cách H 8 km. Ống trên bờ giá 50 triệu đồng/km, ống dưới nước giá 130 triệu đồng/km. Ống đi dọc bờ đến điểm M rồi đi thẳng ra đảo. Chi phí ít nhất là bao nhiêu triệu đồng?
+q: Người dân trên một hòn đảo nhỏ lâu nay phải chở từng can nước ngọt từ đất liền. Xã quyết định lắp đường ống dẫn nước ra đảo. Đảo cách bờ biển (coi là đường thẳng) 3 km, chân đường vuông góc từ đảo xuống bờ là H. Nhà máy nước nằm trên bờ, cách H 8 km. Ống trên bờ giá 50 triệu đồng/km, ống dưới nước giá 130 triệu đồng/km. Ống đi dọc bờ đến điểm M rồi đi thẳng ra đảo. Hỏi nếu chọn điểm M hợp lí nhất thì chi phí lắp đường ống là bao nhiêu triệu đồng?
 ans: 760 | 0.6 | triệu đồng
 hint: Điểm nào tự chọn được vị trí? Đặt khoảng cách từ $H$ đến điểm đó là $x$.
 hint: Đặt $x=HM$. Đoạn dưới nước là cạnh huyền của tam giác vuông có hai cạnh góc vuông $3$ và $x$, dài $\sqrt{x^2+9}$.
@@ -126,7 +126,7 @@ look: Từ $C'(x)=0$ ta có $\dfrac{x}{\sqrt{x^2+9}}=\dfrac5{13}$, tức côsin 
 src: Phỏng theo câu chạy rồi bơi, đề Sở GD&ĐT Sơn La lần 5 (2025)
 href: https://toanmath.com/2025/06/de-thi-thu-tot-nghiep-thpt-2025-mon-toan-lan-5-so-gddt-son-la.html
 fig: nc-chay-boi
-q: Một người đứng ở A trên bờ hồ thẳng, cần đến phao B cách bờ 0,3 km. Hình chiếu của B lên bờ cách A 2 km. Người đó chạy trên bờ 10 km/h rồi bơi thẳng ra phao 2 km/h. Thời gian ngắn nhất là bao nhiêu phút (làm tròn đến hàng phần mười)?
+q: Trong một cuộc thi hai môn phối hợp, vận động viên xuất phát ở A trên bờ hồ thẳng và phải đến phao B cách bờ 0,3 km. Hình chiếu của B lên bờ cách A 2 km. Vận động viên được tự chọn chỗ xuống nước: chạy trên bờ với tốc độ 10 km/h rồi bơi thẳng ra phao với tốc độ 2 km/h. Hỏi thời gian ngắn nhất để đến phao là bao nhiêu phút (làm tròn kết quả đến hàng phần mười)?
 ans: 20.8 | 0.06 | phút
 hint: Đặt $x$ là khoảng cách từ điểm xuống nước đến hình chiếu của B. Quãng chạy và quãng bơi viết theo $x$ thế nào?
 hint: Thời gian bằng quãng đường chia vận tốc. Tính bằng giờ trước, đổi ra phút sau cùng.
@@ -147,7 +147,6 @@ look: So với chạy đến đúng ngang phao rồi bơi vuông góc (21 phút)
 === to-hop | 10 | dh,hsg | Đếm tổ hợp có ràng buộc | Đếm tổ hợp
 brief: Chia đồ, xếp chỗ có điều kiện "ít nhất", "không quá", "không kề nhau".
 seen: Đề thi thử tốt nghiệp THPT 2025–2026 (5 trên 39 bài vận dụng đọc được). Thường là câu điền số khó nhất, như câu chặn điểm 10 của đề chính thức 2026.
-tin: Bài Tất niên trong đề HSG quốc gia môn Tin 2025–2026 hỏi có bao nhiêu dãy khác nhau khi đảo ngược nhiều nhất một đoạn. Bỏ phần xử lí dữ liệu lớn đi, đó là một bài đếm cặp của lớp 10, chính là bài mẫu 3 bên dưới.
 lead: Bài đếm khó không phải vì công thức mà vì điều kiện chặn. Việc của em là biến điều kiện ấy thành một thứ đếm được: đổi biến, đếm phần bù, hoặc chọn thứ tự đi từng vị trí.
 lessons: 10-23, 10-24
 f: Chia kẹo Euler :: x_1+\dots+x_k=n,\ x_i\ge 0:\ \binom{n+k-1}{k-1}\ \text{cách}
@@ -173,7 +172,7 @@ trap: Dùng chỉnh hợp khi thứ tự không quan trọng.
 --- ex | ĐH | Chia hàng có cả chặn dưới lẫn chặn trên
 src: Phỏng theo câu phân phối hàng, đề liên trường THPT Nghệ An lần 5 (2026)
 href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-lan-5-mon-toan-lien-truong-thpt-nghe-an.html
-q: Một hợp tác xã chia 30 thùng hàng giống nhau cho 4 cửa hàng, mỗi cửa hàng nhận từ 5 đến 10 thùng. Có bao nhiêu cách chia?
+q: Một hợp tác xã chia 30 thùng cam giống nhau cho 4 cửa hàng. Cửa hàng nào nhận dưới 5 thùng thì không đủ bán, nhận quá 10 thùng thì không có chỗ chứa, nên mỗi cửa hàng nhận từ 5 đến 10 thùng. Hỏi hợp tác xã có bao nhiêu cách chia?
 ans: 146 | 0.4 | cách
 hint: Các thùng giống nhau nên chỉ quan tâm số thùng mỗi cửa hàng nhận. Hãy cho mỗi cửa hàng 5 thùng trước.
 hint: Đặt $y_i=x_i-5$ thì $0\le y_i\le5$ và tổng $y_i$ bằng 10. Đếm tất cả khi bỏ chặn trên, rồi trừ phần vi phạm.
@@ -195,7 +194,7 @@ look: Nếu tổng là 32 thùng, phần còn lại sau khi phát là 12 và hai
 --- ex | ĐH | Phát mã đề cho hai ghế kề nhau khác nhau
 src: Phỏng theo câu xếp mã đề, đề THPT chuyên Lê Hồng Phong, TP.HCM (2026)
 href: https://toanmath.com/2026/05/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-le-hong-phong-tp-hcm.html
-q: Một dãy 8 ghế thẳng hàng. Mỗi ghế được phát một trong 3 mã đề sao cho hai ghế kề nhau luôn khác mã. Có bao nhiêu cách phát đề?
+q: Để tránh việc nhìn bài nhau trong giờ kiểm tra, thầy giáo chuẩn bị 3 mã đề và phát cho một dãy 8 ghế thẳng hàng, mỗi ghế một đề. Hai ghế kề nhau phải luôn khác mã, còn các ghế không kề nhau thì cùng mã cũng được. Hỏi thầy có bao nhiêu cách phát đề?
 ans: 384 | 0.4 | cách
 hint: Đi từ trái sang phải. Ghế đầu có 3 lựa chọn, ghế thứ hai còn mấy?
 hint: Mỗi ghế sau chỉ cần khác ghế ngay trước, không cần khác những ghế xa hơn.
@@ -207,9 +206,8 @@ $$ 3\cdot2^7=384
 end: Có 384 cách phát đề.
 look: Nếu 8 ghế xếp thành vòng tròn thì ghế 8 còn phải khác ghế 1. Gọi $V_n$ là số cách với $n$ ghế vòng tròn. Trong $3\cdot2^{n-1}$ cách xếp hàng, hoặc ghế cuối khác ghế đầu ($V_n$ cách), hoặc giống ghế đầu, khi đó gộp hai ghế lại được $V_{n-1}$ cách. Vậy $V_n=3\cdot2^{n-1}-V_{n-1}$. Từ $V_3=6$ tính lên $V_8=258$.
 --- ex | HSG | Đảo ngược một đoạn của dãy số
-src: Phỏng theo bài Tất niên, đề chọn HSG quốc gia môn Tin học 2025–2026
 href: https://oj.chuyentin.pro/problem/voi26_tet
-q: Cho dãy chữ số $2\ 0\ 2\ 7\ 2\ 0\ 2\ 8$. Em được chọn một đoạn liên tiếp của dãy rồi viết ngược đoạn đó lại, làm nhiều nhất một lần. Có thể nhận được bao nhiêu dãy khác nhau, tính cả dãy ban đầu?
+q: Trong một trò chơi, tám tấm bìa ghi chữ số được treo thành hàng theo thứ tự $2\ 0\ 2\ 7\ 2\ 0\ 2\ 8$. Em được chọn một đoạn gồm các tấm bìa liên tiếp rồi treo ngược thứ tự đoạn đó lại, và chỉ được làm nhiều nhất một lần. Có những cách chọn khác nhau nhưng lại cho cùng một dãy số. Hỏi có thể nhận được bao nhiêu dãy số khác nhau, tính cả dãy ban đầu?
 ans: 22 | 0.4 | dãy
 hint: Có $\binom82=28$ đoạn dài từ hai chữ số trở lên. Nhưng đảo đoạn $2\ 7\ 2$ thì được gì mới?
 hint: Nếu hai đầu của đoạn là hai chữ số giống nhau, hãy so kết quả với việc đảo đoạn ngắn hơn, bỏ hai đầu.
@@ -253,7 +251,7 @@ trap: Chọn nghiệm $t$ lớn trong khi đề hỏi "lần đầu tiên".
 src: Phỏng theo câu hai máy bay, đề khảo sát Sở GD&ĐT Ninh Bình lần 4 (2026)
 href: https://toanmath.com/2026/05/de-khao-sat-toan-12-lan-4-nam-2025-2026-so-gddt-ninh-binh.html
 fig: nc-may-bay
-q: Trong hệ tọa độ (km), máy bay A ở vị trí $(8t;\ 6t;\ 10)$ và máy bay B ở vị trí $(100-6t;\ 8t;\ 9)$ sau $t$ phút. Sau bao nhiêu phút thì khoảng cách giữa hai máy bay lần đầu bằng 20 km (làm tròn đến hàng phần mười)?
+q: Ở đài kiểm soát không lưu, hệ thống phải phát cảnh báo khi hai máy bay bắt đầu đến gần nhau. Trong hệ tọa độ (đơn vị trên mỗi trục là km), sau $t$ phút, máy bay A ở vị trí $(8t;\ 6t;\ 10)$ và máy bay B ở vị trí $(100-6t;\ 8t;\ 9)$. Hệ thống phát cảnh báo ngay khi khoảng cách giữa hai máy bay lần đầu bằng 20 km. Hỏi cảnh báo được phát sau bao nhiêu phút (làm tròn kết quả đến hàng phần mười)?
 ans: 6 | 0.06 | phút
 hint: Viết vectơ $\overrightarrow{AB}$ theo $t$. Khoảng cách bằng 20 tương đương với $AB^2$ bằng bao nhiêu?
 hint: $\overrightarrow{AB}=(100-14t;\ 2t;\ -1)$. Phương trình bậc hai có hai nghiệm, chữ "lần đầu" chọn nghiệm nào?
@@ -272,7 +270,7 @@ look: $AB^2$ là tam thức bậc hai của $t$, nhỏ nhất tại $t=7$: $AB^2
 src: Phỏng theo câu đèn và mặt cầu, đề liên trường THPT chuyên Đà Nẵng lần 3 (2026)
 href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-lan-3-lien-truong-thpt-chuyen-da-nang.html
 fig: nc-den-cau
-q: Quả cầu có phương trình $x^2+y^2+z^2=9$. Một bóng đèn đặt tại $M(t;\ t;\ 6)$. Các tia sáng tiếp xúc quả cầu chạm nó theo một đường tròn nằm trong một mặt phẳng. Biết mặt phẳng đó đi qua $D(2;\ 0;\ 1)$. Tính $OM$ (làm tròn đến hàng phần trăm).
+q: Một quả địa cầu trưng bày trong tủ kính có bề mặt là mặt cầu $x^2+y^2+z^2=9$. Một bóng đèn nhỏ đặt tại $M(t;\ t;\ 6)$ chiếu sáng một phần quả cầu; ranh giới giữa phần sáng và phần tối gồm các điểm mà tia sáng tiếp xúc với quả cầu, tạo thành một đường tròn nằm trong một mặt phẳng. Biết mặt phẳng đó đi qua vị trí $D(2;\ 0;\ 1)$ của một cảm biến. Tính khoảng cách $OM$ từ tâm quả cầu đến bóng đèn (làm tròn kết quả đến hàng phần trăm).
 ans: 6.36 | 0.006 | 
 hint: Tia sáng tiếp xúc quả cầu tại $T$ thì $OT$ và $MT$ có quan hệ gì?
 hint: $\overrightarrow{OT}\perp\overrightarrow{MT}$ suy ra $\overrightarrow{OT}\cdot\overrightarrow{OM}=R^2$. Đây là phương trình một mặt phẳng theo tọa độ của $T$.
@@ -315,7 +313,7 @@ trap: Đỉnh có tọa độ lẻ trong khi số sản phẩm phải nguyên.
 src: Phỏng theo câu thực phẩm bổ sung, đề THPT chuyên ĐH Vinh lần 2 (2025)
 href: https://toanmath.com/2025/06/de-thi-thu-tn-thpt-2025-mon-toan-lan-2-truong-thpt-chuyen-dh-vinh-nghe-an.html
 solFig: nc-mien-goi
-q: Gói X chứa 3 đơn vị canxi, 1 đơn vị sắt, 2 đơn vị vitamin, giá 8 nghìn đồng. Gói Y chứa 1 đơn vị canxi, 2 đơn vị sắt, 2 đơn vị vitamin, giá 6 nghìn đồng. Mỗi ngày cần ít nhất 9 đơn vị canxi, 8 đơn vị sắt và 10 đơn vị vitamin, mỗi loại dùng không quá 12 gói. Chi phí mỗi ngày ít nhất là bao nhiêu nghìn đồng?
+q: Cô nuôi dạy trẻ muốn bổ sung vi chất cho bữa ăn từ hai loại thực phẩm đóng gói. Gói X chứa 3 đơn vị canxi, 1 đơn vị sắt, 2 đơn vị vitamin, giá 8 nghìn đồng. Gói Y chứa 1 đơn vị canxi, 2 đơn vị sắt, 2 đơn vị vitamin, giá 6 nghìn đồng. Mỗi ngày, khẩu phần của một nhóm trẻ cần ít nhất 9 đơn vị canxi, 8 đơn vị sắt và 10 đơn vị vitamin, mỗi loại dùng không quá 12 gói. Hỏi chi phí mỗi ngày ít nhất là bao nhiêu nghìn đồng?
 ans: 34 | 0.4 | nghìn đồng
 hint: Gọi $x$, $y$ là số gói mỗi loại. Mỗi chất dinh dưỡng cho một bất phương trình.
 hint: Ba đường biên $3x+y=9$, $x+2y=8$, $x+y=5$ cùng đi qua một điểm. Điểm đó là đỉnh quan trọng.
@@ -336,7 +334,7 @@ look: Chứng minh không cần hình: $8x+6y=2(3x+y)+2(x+2y)\ge2\cdot9+2\cdot8=
 src: Phỏng theo câu lợi nhuận hai máy, đề khảo sát Sở GD&ĐT Thanh Hóa lần 2 (2025)
 href: https://toanmath.com/2025/04/de-khao-sat-chat-luong-toan-12-lan-2-nam-2024-2025-so-gddt-thanh-hoa.html
 solFig: nc-mien-may
-q: Sản phẩm A cần 2 giờ máy I và 1 giờ máy II, lãi 3 triệu đồng. Sản phẩm B cần 1 giờ máy I và 2 giờ máy II, lãi 4 triệu đồng. Mỗi tuần máy I chạy tối đa 40 giờ, máy II tối đa 50 giờ. Lợi nhuận lớn nhất mỗi tuần là bao nhiêu triệu đồng?
+q: Một xưởng cơ khí nhỏ làm hai loại sản phẩm trên hai chiếc máy. Mỗi sản phẩm A cần 2 giờ máy I và 1 giờ máy II, lãi 3 triệu đồng. Mỗi sản phẩm B cần 1 giờ máy I và 2 giờ máy II, lãi 4 triệu đồng. Để máy không bị hỏng, mỗi tuần máy I chạy tối đa 40 giờ, máy II tối đa 50 giờ. Chủ xưởng phân vân nên làm mỗi loại bao nhiêu sản phẩm. Hỏi lợi nhuận lớn nhất mỗi tuần là bao nhiêu triệu đồng?
 ans: 110 | 0.4 | triệu đồng
 hint: Lập bảng: mỗi sản phẩm tốn bao nhiêu giờ mỗi máy, lãi bao nhiêu.
 hint: Đỉnh quan trọng là giao của $2x+y=40$ và $x+2y=50$. Đừng quên các đỉnh trên hai trục.
@@ -379,7 +377,7 @@ trap: Quên đổi cm³ sang lít.
 src: Phỏng theo câu chậu thiết diện parabol, đề THPT chuyên Lê Hồng Phong, TP.HCM (2026)
 href: https://toanmath.com/2026/05/de-thi-thu-tn-thpt-2026-mon-toan-truong-thpt-chuyen-le-hong-phong-tp-hcm.html
 fig: nc-chau
-q: Một chậu có lòng là mặt tròn xoay tạo bởi parabol $y=\dfrac{x^2}{10}$ (cm) quay quanh trục Oy. Nước chảy vào chậu 2 lít mỗi phút. Khi mực nước cao 10 cm, mực nước dâng với tốc độ bao nhiêu cm/phút (làm tròn đến hàng phần trăm)?
+q: Mở vòi nước vào một chiếc chậu loe miệng, em thấy lúc đầu nước dâng rất nhanh rồi chậm dần dù vòi vẫn chảy đều. Một chậu có lòng là mặt tròn xoay tạo bởi parabol $y=\dfrac{x^2}{10}$ (cm) quay quanh trục Oy. Nước chảy vào chậu 2 lít mỗi phút. Hỏi khi mực nước cao 10 cm, mực nước dâng với tốc độ bao nhiêu cm/phút (làm tròn kết quả đến hàng phần trăm)?
 ans: 6.37 | 0.006 | cm/phút
 hint: Mặt nước ở độ cao $y$ là hình tròn bán kính $x$ với $x^2=10y$. Diện tích của nó là bao nhiêu?
 hint: Thể tích là hàm của mực nước $h$, còn $h$ là hàm của thời gian. Đạo hàm theo thời gian bằng quy tắc hàm hợp.
@@ -397,7 +395,7 @@ look: Công thức chung: tốc độ dâng bằng lưu lượng chia diện tí
 src: Phỏng theo câu bình hoa tròn xoay, đề THPT Gia Định, TP.HCM (2026)
 href: https://toanmath.com/2026/05/de-thi-thu-tot-nghiep-thpt-2026-mon-toan-truong-thpt-gia-dinh-tp-hcm.html
 fig: nc-binh
-q: Một bình hoa cao 20 cm có thành là mặt tròn xoay tạo bởi đường $y=6-\dfrac{(x-10)^2}{50}$ với $0\le x\le 20$ (cm) quay quanh trục Ox (trục của bình). Dung tích của bình là bao nhiêu lít (làm tròn đến hàng phần trăm)?
+q: Cửa hàng gốm muốn ghi dung tích lên nhãn của một mẫu bình hoa mới. Bình cao 20 cm, phình ra ở giữa; thành bình là mặt tròn xoay tạo bởi đường $y=6-\dfrac{(x-10)^2}{50}$ với $0\le x\le 20$ (cm) quay quanh trục Ox (trục của bình). Bỏ qua độ dày của thành bình. Hỏi dung tích của bình là bao nhiêu lít (làm tròn kết quả đến hàng phần trăm)?
 ans: 1.81 | 0.006 | lít
 hint: Quay quanh $Ox$: mỗi lát cắt vuông góc với $Ox$ là hình tròn bán kính $y$.
 hint: Biểu thức chứa $(x-10)^2$. Đặt $u=x-10$, cận đối xứng nên tích phân gọn hơn nhiều.
@@ -437,7 +435,7 @@ trap: Quên phần ban đầu khi cộng tổng diện tích.
 --- ex | ĐH | Bông tuyết Koch
 src: Phỏng theo câu bông tuyết Koch, đề liên trường THPT chuyên Đà Nẵng lần 3 (2026)
 href: https://toanmath.com/2026/06/de-thi-thu-tn-thpt-2026-mon-toan-lan-3-lien-truong-thpt-chuyen-da-nang.html
-q: Bắt đầu từ tam giác đều cạnh 9 cm. Mỗi bước, trên một phần ba giữa của mỗi cạnh hiện có, dựng ra phía ngoài một tam giác đều nhỏ. Lặp mãi. Diện tích giới hạn của hình là bao nhiêu cm² (làm tròn đến hàng phần mười)?
+q: Nhìn bông tuyết qua kính hiển vi, ta thấy mỗi nhánh lớn lại mọc ra những nhánh nhỏ hơn. Nhà toán học Koch mô phỏng hình dạng đó như sau: bắt đầu từ tam giác đều cạnh 9 cm; mỗi bước, trên một phần ba giữa của mỗi cạnh hiện có, dựng ra phía ngoài một tam giác đều nhỏ. Lặp mãi như vậy, chu vi của hình tăng lên vô hạn nhưng diện tích thì không. Hỏi diện tích giới hạn của hình là bao nhiêu cm² (làm tròn kết quả đến hàng phần mười)?
 ans: 56.1 | 0.06 | cm²
 hint: Bước 1 thêm mấy tam giác, mỗi tam giác bằng bao nhiêu phần tam giác đầu? Sau bước 1 hình có bao nhiêu cạnh?
 hint: Bước $n$ thêm $3\cdot4^{n-1}$ tam giác, mỗi tam giác có diện tích $\dfrac{S_0}{9^n}$.
@@ -457,7 +455,7 @@ look: Chu vi thì khác hẳn: mỗi bước chu vi nhân $\dfrac43>1$ nên lớ
 --- ex | ĐH | Gửi tiết kiệm mỗi năm một khoản khác nhau
 src: Phỏng theo câu gửi tiết kiệm nhiều lần, đề khảo sát Sở GD&ĐT Hải Phòng lần 2 (2025)
 href: https://toanmath.com/2025/05/de-khao-sat-tot-nghiep-thpt-2025-mon-toan-lan-2-so-gddt-hai-phong.html
-q: Đầu mỗi năm, bạn An gửi thêm vào ngân hàng lần lượt 10, 20, 30, 40, 50 triệu đồng (5 năm liền), lãi kép 6% mỗi năm. Cuối năm thứ 5, An có bao nhiêu triệu đồng (làm tròn đến hàng phần mười)?
+q: Mới đi làm, bạn An đặt mục tiêu mỗi năm tiết kiệm được nhiều hơn năm trước. Đầu mỗi năm, An gửi thêm vào ngân hàng lần lượt 10, 20, 30, 40, 50 triệu đồng (5 năm liền), lãi kép 6% mỗi năm. Hỏi cuối năm thứ 5, An có bao nhiêu triệu đồng (làm tròn kết quả đến hàng phần mười)?
 ans: 172.3 | 0.06 | triệu đồng
 hint: Vẽ trục thời gian. Khoản gửi đầu năm thứ nhất nằm trong ngân hàng mấy năm? Khoản cuối cùng thì sao?
 hint: Khoản gửi đầu năm thứ $k$ được tính lãi $6-k$ năm.

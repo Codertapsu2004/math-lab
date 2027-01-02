@@ -21,7 +21,7 @@ trap: Chỉ thử hàm bậc nhất rồi kết luận, chưa chứng minh khôn
 trap: Dùng tính liên tục khi đề không cho.
 trap: Quên thử lại.
 --- ex | HSG | Đổi biến để có thêm một phương trình
-q: Hàm số $f:\mathbb R\to\mathbb R$ thỏa mãn $2f(x)+f(1-x)=x^2+2x$ với mọi $x$. Tính $f(3)$.
+q: Một chiếc hộp bí ẩn nhận vào số thực $x$ và cho ra số $f(x)$. Người ta không biết công thức của hàm số $f:\mathbb R\to\mathbb R$, chỉ biết khi đưa cả $x$ và $1-x$ vào hộp thì các kết quả luôn thỏa mãn $2f(x)+f(1-x)=x^2+2x$ với mọi $x$. Một phương trình mà có đến hai giá trị chưa biết thì chưa đủ, phải tìm thêm một phương trình nữa. Tính $f(3)$.
 ans: 10 | 0.001 |
 hint: Đẳng thức có hai ẩn là $f(x)$ và $f(1-x)$. Cần thêm một phương trình nữa.
 hint: Thay $x$ bởi $1-x$: khi đó $1-x$ biến thành $x$.
@@ -40,7 +40,7 @@ $f(3)=\dfrac{9+24-3}{3}=10$.
 end: $f(3)=10$.
 look: Nếu chỉ cần $f(3)$, em có thể thay $x=3$ và $x=-2$, được hệ hai ẩn $f(3)$, $f(-2)$. Nhanh hơn, và dùng được cả khi vế phải xấu.
 --- ex | HSG | Dùng tính toàn ánh
-q: Tìm tất cả các hàm số $f:\mathbb R\to\mathbb R$ thỏa mãn $f\left(xf(y)+x\right)=xy+f(x)$ với mọi số thực $x$, $y$.
+q: Hàm số đóng vai trò như một chiếc máy đổi số, và đôi khi chỉ một quy luật hoạt động đã quyết định gần như toàn bộ chiếc máy. Hãy xét quy luật sau: lấy hai số thực $x$, $y$ tùy ý, đưa số $xf(y)+x$ vào máy thì luôn nhận được $xy+f(x)$. Tìm tất cả các hàm số $f:\mathbb R\to\mathbb R$ thỏa mãn $f\left(xf(y)+x\right)=xy+f(x)$ với mọi số thực $x$, $y$.
 hint: Thử $f(x)=ax+b$ để biết đáp án. Sau đó thay $x=1$ xem vế phải nói gì về tập giá trị của $f$.
 hint: Khi $f$ là toàn ánh, có số $b$ để $f(b)=-1$. Thay $y=b$ thì vế trái thành gì?
 # Đoán đích đến
@@ -83,7 +83,7 @@ trap: Nhân liên hợp nhưng quên nhân mẫu.
 trap: Khi $x\to-\infty$ thì $\sqrt{x^2}=-x$, không phải $x$.
 trap: Chỉ xét $f(a)f(b)<0$ mà quên nói hàm liên tục.
 --- ex | ĐH | Giới hạn chứa một hàm chưa biết
-q: Cho hàm số $f(x)$ thỏa mãn $\lim\limits_{x\to2}\dfrac{f(x)-7}{x-2}=12$. Tính $\lim\limits_{x\to2}\dfrac{\sqrt{f(x)+2}-x-1}{x^2-4}$.
+q: Một cảm biến cho số đo $f(x)$ tại vị trí $x$. Kĩ sư không có công thức của $f(x)$, chỉ đo được ở quanh vị trí $x=2$ rằng $\lim\limits_{x\to2}\dfrac{f(x)-7}{x-2}=12$. Thông tin này nghe có vẻ ít ỏi, nhưng đủ để tính giới hạn của nhiều biểu thức khác chứa $f(x)$, chẳng hạn biểu thức dùng để hiệu chỉnh cảm biến. Tính $\lim\limits_{x\to2}\dfrac{\sqrt{f(x)+2}-x-1}{x^2-4}$.
 ans: 0.25 | 0.001 |
 hint: Vì giới hạn đầu hữu hạn nên $f(x)$ dần tới số nào khi $x\to2$?
 hint: Thêm bớt 3 ở tử: $\left(\sqrt{f(x)+2}-3\right)-(x-2)$.
@@ -100,7 +100,7 @@ Giới hạn cần tìm: $\dfrac12-\dfrac14=\dfrac14$.
 end: $0,25$.
 look: Mẹo kiểm tra: chọn một hàm cụ thể thỏa giả thiết, như $f(x)=7+12(x-2)=12x-17$, rồi bấm máy tại $x=2,001$. Mẹo này để kiểm tra, không thay cho lời giải tự luận.
 --- ex | ĐH | Giới hạn tại vô cực và hai tham số
-q: Biết $\lim\limits_{x\to+\infty}\left(\sqrt{4x^2+ax+3}-bx+1\right)=5$. Tính $a+b$.
+q: Trên bản đồ, một con đường cong chạy theo đồ thị hàm số $y=\sqrt{4x^2+ax+3}$, một con đường thẳng chạy theo $y=bx-1$. Đi mãi về phía đông ($x\to+\infty$), hai con đường gần như song song và luôn lệch nhau khoảng 5 đơn vị theo phương thẳng đứng, tức là $\lim\limits_{x\to+\infty}\left(\sqrt{4x^2+ax+3}-bx+1\right)=5$. Từ đó xác định được cả hai hằng số $a$, $b$. Tính $a+b$.
 ans: 18 | 0.001 |
 hint: Khi $x$ rất lớn, $\sqrt{4x^2+ax+3}$ gần bằng $2x$. Vậy $b$ phải bằng bao nhiêu để giới hạn không vô cực?
 # Tìm b trước
@@ -113,7 +113,7 @@ Do đó $\dfrac a4+1=5\iff a=16$.
 end: $a+b=18$.
 look: Ghi nhớ $\sqrt{4x^2+ax+3}\approx2x+\dfrac a4$ khi $x$ lớn. Đây chính là tiệm cận xiên mà lớp 12 sẽ học.
 --- ex | HSG | Phương trình luôn có nghiệm
-q: Chứng minh phương trình $(m^2+1)x^3-2m^2x+m^2-4=0$ có nghiệm với mọi giá trị của tham số $m$.
+q: Độ cao của một thiết bị bay so với mặt nước tại thời điểm $x$ được mô tả bởi $(m^2+1)x^3-2m^2x+m^2-4$, với $m$ là tham số phụ thuộc vào tải trọng và $x$ là số thực (số âm ứng với trước lúc bắt đầu ghi hình). Người ta cho rằng dù tải trọng thế nào thì thiết bị cũng phải có lúc ở đúng ngang mặt nước. Chứng minh phương trình $(m^2+1)x^3-2m^2x+m^2-4=0$ có nghiệm với mọi giá trị của tham số $m$.
 hint: Tìm hai số cụ thể $a$, $b$ sao cho $f(a)<0<f(b)$ với mọi $m$. Thử những số nhỏ.
 hint: Thử $x=1$: các số hạng chứa $m^2$ là $m^2-2m^2+m^2$.
 # Chọn công cụ
@@ -152,7 +152,7 @@ trap: Tin vào hình vẽ: hai đường cắt nhau trên giấy có thể chéo
 --- ex | ĐH | Tỉ số trên cạnh SC
 fig: nc-ti-so-chop
 solFig: nc-ti-so-chop-giai
-q: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Lấy $M$ trên cạnh $SB$ sao cho $SM=\dfrac23SB$ và $N$ là trung điểm $SD$. Mặt phẳng $(AMN)$ cắt cạnh $SC$ tại $P$. Tính tỉ số $\dfrac{SP}{SC}$.
+q: Một chiếc bánh có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Nhát dao phẳng đi qua đỉnh $A$, qua điểm $M$ trên cạnh $SB$ sao cho $SM=\dfrac23SB$ và qua trung điểm $N$ của cạnh $SD$. Đi tiếp, lưỡi dao tức mặt phẳng $(AMN)$ cắt cạnh $SC$ tại $P$. Người làm bánh muốn đặt một quả dâu đúng ở điểm $P$. Tính tỉ số $\dfrac{SP}{SC}$.
 ans: 0.4 | 0.001 |
 hint: Gọi $O$ là tâm đáy. $SO$ và $MN$ cùng nằm trong mặt phẳng nào?
 hint: Có thể dùng vectơ: $\overrightarrow{SA}+\overrightarrow{SC}=\overrightarrow{SB}+\overrightarrow{SD}$, rồi viết theo $\overrightarrow{SM}$, $\overrightarrow{SN}$, $\overrightarrow{SP}$.
@@ -171,8 +171,8 @@ look: Từ lời giải rút ra công thức nhớ nhanh cho đáy hình bình h
 --- ex | HSG | Thiết diện lục giác của hình lập phương
 fig: nc-luc-giac
 solFig: nc-luc-giac-giai
-q: Cho hình lập phương $ABCD.A'B'C'D'$ cạnh 4. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $BC$, $CC'$. Tính diện tích thiết diện của hình lập phương cắt bởi mặt phẳng $(MNP)$ (làm tròn đến hàng phần trăm).
-ans: 20.78 | 0.006 |
+q: Cắt một khối lập phương mà được mặt cắt hình lục giác đều nghe có vẻ khó tin, nhưng hoàn toàn làm được. Một khối đất sét hình lập phương $ABCD.A'B'C'D'$ có cạnh 4 cm. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $BC$, $CC'$. Căng một sợi cước qua ba điểm này rồi kéo thẳng theo mặt phẳng $(MNP)$ để cắt khối đất sét làm đôi. Tính diện tích mặt cắt theo đơn vị xentimét vuông (làm tròn kết quả đến hàng phần trăm).
+ans: 20.78 | 0.006 | cm²
 hint: $MN$ nằm trong đáy, $NP$ nằm trong mặt bên $BCC'B'$. Mặt phẳng $(MNP)$ còn cắt mặt nào nữa? Dùng tính chất hai mặt đối diện song song.
 hint: Mặt trên song song với mặt đáy, nên giao tuyến ở mặt trên song song với $MN$.
 # Dựng từng cạnh
@@ -213,8 +213,8 @@ trap: Nhầm góc nhị diện (từ $0^\circ$ đến $180^\circ$) với góc gi
 --- ex | ĐH | Khoảng cách giữa hai đường chéo nhau
 fig: nc-kc-cheo
 solFig: nc-kc-cheo-giai
-q: Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AB=BC=2$, $SA\perp(ABC)$, $SA=2$. Gọi $M$ là trung điểm $BC$. Tính khoảng cách giữa hai đường thẳng $AC$ và $SM$ (làm tròn đến hàng phần trăm).
-ans: 0.67 | 0.006 |
+q: Một góc sân được dựng giàn hoa có dạng hình chóp $S.ABC$: trên mặt sân là tam giác $ABC$ vuông cân tại $B$ với $AB=BC=2$ m, cột $SA$ vuông góc với mặt sân $(ABC)$ và cao $SA=2$ m. Gọi $M$ là trung điểm $BC$. Dây leo được căng thẳng từ $S$ đến $M$, còn ống tưới nằm dọc theo $AC$. Để tia nước không bị dây cản, người làm vườn cần biết khoảng cách giữa hai đường thẳng $AC$ và $SM$. Tính khoảng cách đó theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+ans: 0.67 | 0.006 | m
 hint: Tìm mặt phẳng chứa $SM$ và song song với $AC$. Qua $M$ kẻ đường song song với $AC$ trong đáy.
 hint: Khoảng cách cần tìm bằng khoảng cách từ $A$ đến $(SMN)$, với $N$ là trung điểm $AB$.
 # Biến hai đường thành một điểm và một mặt phẳng
@@ -234,7 +234,7 @@ look: Chuỗi "kẻ vuông góc ở đáy, rồi kẻ vuông góc lên mặt bê
 --- ex | HSG | Góc nhị diện tù
 fig: nc-nhi-dien
 solFig: nc-nhi-dien-giai
-q: Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp(ABCD)$ và $SA=a$. Tính số đo (độ) của góc nhị diện $[B,SC,D]$.
+q: Mái che ở góc sân có dạng hình chóp $S.ABCD$ với đáy là hình vuông cạnh $a$, cột chống $SA\perp(ABCD)$ và $SA=a$. Hai tấm tôn phủ hai mặt bên $SBC$ và $SCD$ gặp nhau dọc theo mép $SC$, nơi phải gò một thanh ốp đúng bằng góc giữa hai tấm. Đo nhầm góc nhọn thay cho góc tù thì thanh ốp sẽ không khít. Tính số đo (độ) của góc nhị diện $[B,SC,D]$.
 ans: 120 | 0.05 | độ
 hint: Kẻ $BH\perp SC$. Điểm $H$ đó có đồng thời là hình chiếu của $D$ trên $SC$ không?
 hint: Tính ba cạnh của tam giác $BHD$ rồi dùng định lí côsin.
@@ -271,8 +271,8 @@ trap: Dùng công thức tỉ số cho chóp tứ giác. Phải tách thành hai
 trap: Quên $\dfrac13$ khi so khối chóp với lăng trụ.
 --- ex | ĐH | So sánh với cả lăng trụ
 fig: nc-lang-tru
-q: Lăng trụ $ABC.A'B'C'$ có thể tích bằng 36. Gọi $M$ là trung điểm $BB'$, $N$ là điểm trên cạnh $CC'$ sao cho $CN=2NC'$. Tính thể tích khối chóp $A.BMNC$.
-ans: 14 | 0.001 |
+q: Một thùng hàng có dạng lăng trụ $ABC.A'B'C'$ với thể tích bằng 36 m³. Người ta ngăn trong thùng một khoang riêng bằng các tấm phẳng qua đỉnh $A$, qua trung điểm $M$ của $BB'$ và qua điểm $N$ trên cạnh $CC'$ sao cho $CN=2NC'$. Khoang riêng là khối chóp $A.BMNC$. Không biết kích thước cụ thể của thùng, ta vẫn tính được sức chứa của khoang nhờ so sánh với cả lăng trụ. Tính thể tích khối chóp $A.BMNC$ theo đơn vị mét khối.
+ans: 14 | 0.001 | m³
 hint: Khối chóp $A.BCC'B'$ chiếm bao nhiêu phần của lăng trụ?
 hint: $A.BMNC$ và $A.BCC'B'$ có chung đỉnh, đáy cùng nằm trong một mặt phẳng.
 # Chọn khối trung gian
@@ -289,8 +289,8 @@ end: Thể tích bằng 14.
 look: Có công thức nhớ nhanh: phần lăng trụ nằm giữa đáy $ABC$ và mặt cắt bằng $V\cdot\dfrac{1}{3}\left(\dfrac{AK}{AA'}+\dfrac{BM}{BB'}+\dfrac{CN}{CC'}\right)$ với $K$, $M$, $N$ trên ba cạnh bên. Ở đây $K$ trùng $A$: $36\cdot\dfrac13\left(0+\dfrac12+\dfrac23\right)=14$.
 --- ex | HSG | Đặt tứ diện vào hình hộp
 solFig: nc-tu-dien-hop
-q: Tứ diện $ABCD$ có $AB=CD=\sqrt{13}$, $AC=BD=2\sqrt5$, $AD=BC=5$. Tính thể tích tứ diện.
-ans: 8 | 0.001 |
+q: Một viên pha lê hình tứ diện $ABCD$ có các cặp cạnh đối bằng nhau: $AB=CD=\sqrt{13}$, $AC=BD=2\sqrt5$, $AD=BC=5$ (cm). Muốn vận chuyển an toàn, người ta tìm một chiếc hộp hình hộp chữ nhật sao cho sáu cạnh của viên pha lê đúng là sáu đường chéo của sáu mặt hộp. Chiếc hộp đó cũng chính là chìa khóa để tính thể tích viên pha lê. Tính thể tích tứ diện $ABCD$ theo đơn vị xentimét khối.
+ans: 8 | 0.001 | cm³
 hint: Ba cặp cạnh đối bằng nhau. Hình nào có sáu mặt, mỗi cặp mặt đối diện có hai đường chéo bằng nhau?
 hint: Hình hộp chữ nhật kích thước $x$, $y$, $z$ có đường chéo các mặt là $\sqrt{x^2+y^2}$, $\sqrt{x^2+z^2}$, $\sqrt{y^2+z^2}$.
 # Vì sao nghĩ đến hình hộp
@@ -329,7 +329,7 @@ trap: Quên nhân số cách sắp xếp vị trí đúng, sai.
 trap: Trận đấu kết thúc sớm: ván cuối phải là ván thắng.
 trap: Tam giác vuông cân bị đếm cả khi đề hỏi "vuông mà không cân".
 --- ex | ĐH | Đoán mò có chọn lọc
-q: Đề có 10 câu trắc nghiệm, mỗi câu 4 phương án, chỉ một phương án đúng. An chắc chắn làm đúng 7 câu. Trong 3 câu còn lại, có một câu An loại được hai phương án sai, hai câu kia An không biết gì; An chọn ngẫu nhiên trong các phương án còn lại. Tính xác suất để An đúng ít nhất 9 câu.
+q: Còn năm phút nữa là hết giờ, An nhìn lại bài làm. Đề có 10 câu trắc nghiệm, mỗi câu 4 phương án, chỉ một phương án đúng. An chắc chắn làm đúng 7 câu. Trong 3 câu còn lại, có một câu An loại được hai phương án sai, hai câu kia An không biết gì; An chọn ngẫu nhiên trong các phương án còn lại. Muốn đạt từ 9 điểm trở lên, An phải đúng ít nhất 9 câu. Tính xác suất để An đúng ít nhất 9 câu.
 ans: 0.25 | 0.001 |
 hint: An cần đúng thêm ít nhất 2 trong 3 câu. Xác suất đúng của ba câu này là bao nhiêu?
 hint: Chia kịch bản: đúng cả ba; đúng hai và sai một. Trong trường hợp sau, câu sai có thể là câu nào?
@@ -345,7 +345,7 @@ Các kịch bản xung khắc: $\dfrac{1+1+6}{32}=\dfrac14$.
 end: Xác suất bằng $0,25$.
 look: So với đoán bừa cả ba câu: $\dfrac{1}{64}+3\cdot\dfrac{1}{16}\cdot\dfrac34=\dfrac{10}{64}\approx0,16$. Chỉ loại được phương án sai ở một câu mà cơ hội đã gấp khoảng 1,6 lần.
 --- ex | HSG | Trận đấu kết thúc sớm
-q: Bình và Cường đấu cờ, mỗi ván Bình thắng với xác suất 0,6, Cường thắng với xác suất 0,4, không có hòa và các ván độc lập. Ai thắng 3 ván trước thì thắng chung cuộc và trận đấu dừng lại. Tính xác suất Bình thắng chung cuộc (làm tròn đến hàng phần trăm).
+q: Trận chung kết cờ vua của trường diễn ra giữa Bình và Cường. Mỗi ván, Bình thắng với xác suất 0,6, Cường thắng với xác suất 0,4, không có hòa và các ván độc lập. Ai thắng 3 ván trước thì thắng chung cuộc và trận đấu dừng lại, nên trận đấu có thể kéo dài 3, 4 hoặc 5 ván. Tính xác suất Bình thắng chung cuộc (làm tròn kết quả đến hàng phần trăm).
 ans: 0.68 | 0.006 |
 hint: Trận đấu có thể dài 3, 4 hoặc 5 ván. Ván cuối cùng ai thắng?
 hint: Nếu trận dài 4 ván, trong 3 ván đầu Bình thắng 2 thua 1. Có mấy cách sắp xếp?
@@ -360,7 +360,7 @@ end: Xác suất khoảng $0,68$.
 look: Có một cách nghĩ khác rất đẹp: tưởng tượng hai người luôn đấu đủ 5 ván, Bình thắng chung cuộc đúng khi thắng ít nhất 3 ván. $C_5^3p^3q^2+C_5^4p^4q+p^5$ với $p=0,6$ cũng cho $0,68256$.
 look: Thắng một ván, Bình có cơ hội 0,6. Đấu đến 3 ván thắng, cơ hội lên 0,68. Trận càng dài thì người mạnh hơn càng dễ thắng.
 --- ex | HSG | Tam giác trong đa giác đều
-q: Cho đa giác đều 24 đỉnh. Chọn ngẫu nhiên 3 đỉnh. Tính xác suất để ba đỉnh đó tạo thành một tam giác vuông nhưng không cân (làm tròn đến hàng phần trăm).
+q: Vòng đèn trang trí ở quảng trường có 24 bóng đặt tại 24 đỉnh của một đa giác đều. Mỗi tối, máy tính chọn ngẫu nhiên 3 đỉnh và nối ba bóng đèn ở đó bằng các tia sáng thành một tam giác. Bé Mít rất thích những tam giác vuông nhưng hai cạnh góc vuông dài ngắn khác nhau. Tính xác suất để ba đỉnh đó tạo thành một tam giác vuông nhưng không cân (làm tròn kết quả đến hàng phần trăm).
 ans: 0.12 | 0.006 |
 hint: Tam giác nội tiếp đường tròn vuông khi có một cạnh là đường kính. Đa giác có bao nhiêu đường kính nối hai đỉnh?
 hint: Với mỗi đường kính, có bao nhiêu đỉnh thứ ba làm tam giác vuông cân?
@@ -378,7 +378,7 @@ end: Xác suất khoảng $0,12$.
 look: Với đa giác đều 26 đỉnh thì mỗi nửa có 12 đỉnh (số chẵn), không có tam giác vuông cân nào. Tính chất phụ thuộc số đỉnh chia hết cho 4 hay không, đây là chỗ đề hay cài.
 --- ex | HSG | Trò chơi vượt cửa
 src: Phỏng theo trò chơi vượt ải trong đề thi học sinh giỏi Trung Quốc, đề gốc so tổng với $2^n$
-q: Một trò chơi có nhiều cửa. Ở cửa thứ $n$, người chơi gieo một con xúc xắc cân đối $n$ lần và qua cửa nếu tổng số chấm lớn hơn $n^2$. Tính xác suất để một người qua được liên tiếp cả ba cửa đầu tiên, làm tròn đến hàng phần trăm.
+q: Một trò chơi truyền hình có nhiều cửa, càng về sau càng khó. Ở cửa thứ $n$, người chơi gieo một con xúc xắc cân đối $n$ lần và qua cửa nếu tổng số chấm lớn hơn $n^2$. Cửa đầu tiên gần như ai cũng qua, nhưng yêu cầu tăng rất nhanh. Tính xác suất để một người qua được liên tiếp cả ba cửa đầu tiên (làm tròn kết quả đến hàng phần trăm).
 ans: 0.43 | 0.006 |
 hint: Ba cửa dùng những lần gieo khác nhau nên độc lập. Tính xác suất qua từng cửa rồi nhân lại.
 hint: Ở cửa 2 và cửa 3, số cách có tổng nhỏ ít hơn số cách có tổng lớn. Đếm phần không qua được.
@@ -418,7 +418,7 @@ step: Đếm số nguyên, chú ý khoảng mở hay đóng.
 trap: Quên $t>0$ nên lấy thừa giá trị $m$.
 trap: Dùng AM–GM tìm giá trị nhỏ nhất mà dấu bằng nằm ngoài miền của $t$.
 --- ex | ĐH | Hai nghiệm phân biệt
-q: Có bao nhiêu số nguyên $m\le10$ để phương trình $9^x-2m\cdot3^x+m+6=0$ có hai nghiệm phân biệt?
+q: Trong một phần mềm mô phỏng, lượng khí trong bình tại thời điểm $x$ được so với mức chuẩn bằng biểu thức $9^x-2m\cdot3^x+m+6$, với $m$ là số nguyên không vượt quá 10 do người dùng nhập vào. Mỗi lần biểu thức bằng 0, máy ghi lại một mốc. Người dùng cần đúng hai mốc khác nhau để so sánh. Hỏi có bao nhiêu số nguyên $m\le10$ để phương trình $9^x-2m\cdot3^x+m+6=0$ có hai nghiệm phân biệt?
 ans: 7 | 0.001 | số
 hint: Đặt $t=3^x$. Hai nghiệm $x$ phân biệt ứng với hai nghiệm $t$ như thế nào?
 # Đổi câu hỏi sang t
@@ -435,7 +435,7 @@ end: Có 7 số nguyên $m$.
 look: Nếu chỉ dùng $\Delta'>0$, em lấy thêm mọi $m<-2$, vô số giá trị sai. Thử $m=-3$: $t^2+6t+3=0$ có hai nghiệm $t$ nhưng cả hai đều âm.
 look: Đề có thể hỏi thêm $x_1+x_2=3$. Khi đó $t_1t_2=3^3=27$, tức $m+6=27$, $m=21$.
 --- ex | HSG | Bất phương trình đúng trên một đoạn
-q: Tìm số thực $m$ lớn nhất để bất phương trình $4^x-2m\cdot2^x+9\ge0$ đúng với mọi $x\in[0;\ 1]$.
+q: Trong một giờ chạy thử, áp suất dư trong nồi hơi tại thời điểm $x$ (giờ), $x\in[0;\ 1]$, là $4^x-2m\cdot2^x+9$ (đơn vị quy ước), trong đó số thực $m$ là mức xả van. Mở van càng lớn thì càng tiết kiệm nhiên liệu, nhưng áp suất dư không được phép âm vào bất cứ lúc nào. Tìm số thực $m$ lớn nhất để bất phương trình $4^x-2m\cdot2^x+9\ge0$ đúng với mọi $x\in[0;\ 1]$.
 ans: 3.25 | 0.001 |
 hint: Đặt $t=2^x$. Khi $x\in[0;1]$ thì $t$ thuộc đoạn nào?
 hint: Chia hai vế cho $t>0$: $2m\le t+\dfrac9t$. Giá trị nhỏ nhất của vế phải trên đoạn đó là bao nhiêu?

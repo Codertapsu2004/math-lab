@@ -1,7 +1,7 @@
 intro: Giới hạn cho biết một đại lượng tiến đến đâu, liên tục cho biết đại lượng đó thay đổi không đứt quãng. Gặp dạng vô định, hãy tìm nhân tử gây ra số 0 hoặc số hạng lớn nhất.
 
-@ Bể nước muối | 1
-Một bể chứa 200 lít nước tinh khiết. Người ta bơm vào bể nước muối có nồng độ 30 gam muối mỗi lít với tốc độ 10 lít mỗi phút, bể đủ lớn và nước được khuấy đều. Nồng độ muối trong bể sau $t$ phút là $C(t)=\dfrac{30\cdot10t}{200+10t}$ (gam/lít).
+@ Bể nước ngày càng mặn | 1
+Trại nuôi tôm cần nước lợ nên người ta pha nước muối vào một bể đang chứa 200 lít nước ngọt tinh khiết. Nước muối có nồng độ 30 gam muối mỗi lít được bơm vào với tốc độ 10 lít mỗi phút, bể đủ lớn và nước được khuấy đều. Nồng độ muối trong bể sau $t$ phút là $C(t)=\dfrac{30\cdot10t}{200+10t}$ (gam/lít). Anh công nhân thắc mắc: nếu cứ bơm mãi thì nước trong bể có mặn lên không ngừng không?
 Hỏi khi $t$ dần đến dương vô cực, nồng độ muối trong bể dần đến bao nhiêu gam mỗi lít?
 ~sfig x=0.05cm,y=0.11cm
 \draw[->] (-4,0)--(128,0) node[below]{$t$};\draw[->] (0,-3)--(0,36) node[left]{$C$};\draw[dashed] (0,30)--(125,30);\node[left] at (0,30) {30};\draw[thick,xanh] plot[domain=0:122,samples=90] (\x,{30*(\x/(20+\x))});\node[below left] at (0,0) {$O$};
@@ -13,9 +13,9 @@ Vậy nồng độ muối dần đến 30 g/L, đúng bằng nồng độ của 
 ~chk
 t=1e9; r=round(300*t/(200+10*t),5)
 
-@ Bảng giá cước không bị nhảy bậc | 1
-Một hãng xe tính cước (nghìn đồng) cho quãng đường $x$ km theo công thức $f(x)=\begin{cases}12x&\text{khi }0<x\le10\\ 10x+a&\text{khi }x>10\end{cases}$ với $a$ là hằng số. Hãng muốn hàm giá cước liên tục trên $(0;+\infty)$ để số tiền không tăng đột ngột khi vượt qua mốc 10 km.
-Tìm giá trị của $a$.
+@ Giá cước taxi không bị nhảy bậc | 1
+Hành khách từng phàn nàn vì chỉ đi thêm vài mét qua mốc 10 km mà tiền cước tăng vọt. Hãng taxi bèn sửa lại cách tính cước (nghìn đồng) cho quãng đường $x$ km theo công thức $f(x)=\begin{cases}12x&\text{khi }0<x\le10\\ 10x+a&\text{khi }x>10\end{cases}$ với $a$ là hằng số. Hãng muốn hàm giá cước liên tục trên $(0;+\infty)$ để số tiền không tăng hay giảm đột ngột khi vượt qua mốc 10 km.
+Hãng phải chọn $a$ bằng bao nhiêu?
 ~fig x=0.32cm,y=0.022cm
 \draw[->] (-0.6,0)--(17,0) node[below]{$x$};\draw[->] (0,-8)--(0,205) node[left]{$y$};
 \draw[thick,xanh] (0,0)--(10,120);\draw[thick,cam,dashed] (10,138)--(15.5,193);\fill[xanh] (10,120) circle (2pt);\filldraw[fill=white,draw=cam,thick] (10,138) circle (2pt);\draw[dashed] (10,0)--(10,138);\node[below] at (10,0) {10};\node[left] at (0,120) {120};\draw[dashed] (0,120)--(10,120);\node[right,cam] at (15.5,190) {$y=10x+a$};
@@ -27,9 +27,9 @@ Hàm số liên tục tại $x=10$ khi và chỉ khi $100+a=120\Leftrightarrow a
 ~chk
 r=12*10-10*10
 
-@ Khử dạng vô định bằng hai phép biến đổi | 1
-Cho hàm số $f(x)=\dfrac{x^2-5x+6}{\sqrt{x+1}-2}$ xác định với mọi $x\ge-1$ và $x\ne3$.
-Tính $\displaystyle\lim_{x\to3}f(x)$.
+@ Khi máy tính báo lỗi | 1
+Bạn Nhật nhập hàm số $f(x)=\dfrac{x^2-5x+6}{\sqrt{x+1}-2}$ vào máy tính (hàm số xác định với mọi $x\ge-1$ và $x\ne3$). Cho $x=3$, máy báo lỗi vì mẫu bằng 0. Nhật không bỏ cuộc mà thử những số rất gần 3 như 2,999 rồi 3,001 và thấy kết quả cứ quanh quẩn sát một con số. Bạn đoán đó chính là giới hạn của hàm số.
+Không dùng máy tính, hãy tính $\displaystyle\lim_{x\to3}f(x)$.
 ~ans 4
 ~sol
 Khi $x\to3$, cả tử và mẫu đều dần đến 0 nên có dạng vô định $\dfrac00$.
@@ -39,8 +39,8 @@ Suy ra $L=(3-2)(2+2)=4$.
 ~chk
 x=3+1e-6; r=round((x*x-5*x+6)/(sqrt(x+1)-2),4)
 
-@ Vận tốc tại một thời điểm | 1
-Một viên bi rơi tự do từ trên cao, quãng đường rơi sau $t$ giây là $s(t)=4,9t^2$ (mét). Vận tốc trung bình trong khoảng thời gian từ 2 giây đến $t$ giây là $\dfrac{s(t)-s(2)}{t-2}$. Vận tốc tức thời tại thời điểm 2 giây là giới hạn của vận tốc trung bình này khi $t\to2$.
+@ Tốc kế của viên bi rơi | 1
+Chụp ảnh liên tiếp một viên bi rơi tự do từ trên cao, nhóm thực hành tìm được công thức quãng đường rơi sau $t$ giây là $s(t)=4,9t^2$ (mét). Vận tốc trung bình trong khoảng thời gian từ 2 giây đến $t$ giây là $\dfrac{s(t)-s(2)}{t-2}$. Khoảng thời gian càng ngắn thì con số này càng sát với vận tốc thật ngay lúc đó; vì vậy, vận tốc tức thời tại thời điểm 2 giây là giới hạn của vận tốc trung bình khi $t\to2$.
 Tính vận tốc tức thời của viên bi tại thời điểm 2 giây theo đơn vị m/s.
 ~ans 19,6 | m/s
 ~sol
@@ -51,8 +51,8 @@ Vậy vận tốc tức thời tại thời điểm 2 giây là 19,6 m/s.
 ~chk
 r=round((4.9*2.000001**2-19.6)/1e-6,3)
 
-@ Nối liền hai phần đồ thị | 2
-Cho hàm số $f(x)=\begin{cases}\dfrac{x^2+3x-10}{x-2}&\text{khi }x>2\\[2mm] ax^2+\dfrac{\sqrt{6-x}}{2}&\text{khi }x\le2\end{cases}$ với $a$ là tham số thực.
+@ Nối liền hai đoạn đường trượt | 2
+Nhóm thiết kế sân trượt patin ghép đường trượt từ hai đoạn cong. Trên bản vẽ có hệ trục tọa độ, độ cao của đường trượt được cho bởi $f(x)=\begin{cases}\dfrac{x^2+3x-10}{x-2}&\text{khi }x>2\\[2mm] ax^2+\dfrac{\sqrt{6-x}}{2}&\text{khi }x\le2\end{cases}$ với $a$ là tham số thực có thể điều chỉnh. Nếu hai đoạn không khớp nhau tại $x=2$ thì sẽ có một bậc hẫng rất nguy hiểm cho người trượt.
 Tìm $a$ để hàm số liên tục tại $x=2$.
 ~ans 1,5
 ~sol
@@ -63,9 +63,9 @@ $$ 4a+1=7\Leftrightarrow a=1,5
 ~chk
 r=(7-1)/4
 
-@ Tìm hai hệ số từ một giới hạn | 2
-Biết rằng $\displaystyle\lim_{x\to1}\dfrac{x^2+ax+b}{x-1}=5$ với $a$, $b$ là các số thực.
-Tính giá trị của biểu thức $a^2+b^2$.
+@ Trang vở bị dính mực | 2
+Trang vở của Hân bị dính mực đúng chỗ ghi đề bài. Bạn chỉ còn đọc được $\displaystyle\lim_{x\to1}\dfrac{x^2+ax+b}{x-1}=5$, còn giá trị của hai số thực $a$, $b$ thì không thấy đâu. Hân định gọi điện hỏi bạn, nhưng chị gái bảo rằng chỉ cần kết quả của giới hạn là đủ để khôi phục cả hai số.
+Em hãy tìm $a$, $b$ rồi tính giá trị của biểu thức $a^2+b^2$.
 ~ans 25
 ~sol
 ? Mẫu dần đến 0 mà giới hạn vẫn hữu hạn. Điều này chỉ xảy ra khi tử cũng dần đến 0.
@@ -76,8 +76,8 @@ Từ $2+a=5$ suy ra $a=3$, $b=-4$. Vậy $a^2+b^2=9+16=25$.
 ~chk
 a=3;b=-4; x=1+1e-7; assert abs((x*x+a*x+b)/(x-1)-5)<1e-5; r=a*a+b*b
 
-@ Cái bẫy ở âm vô cực | 2
-Cho hàm số $f(x)=\sqrt{x^2+6x+5}+x$ xác định trên nửa khoảng $(-\infty;-5]$.
+@ Hai con đường gần như song song | 2
+Trên bản đồ số có hệ trục tọa độ, một con đường cũ chạy theo đường cong $y=\sqrt{x^2+6x+5}$ và một con đường mới chạy theo đường thẳng $y=-x$, cùng kéo dài mãi về phía tây (phía $x\to-\infty$). Nhìn bản đồ, hai con đường càng đi càng giống hai đường song song. Để xem chúng lệch nhau bao nhiêu, người ta xét hiệu hai tung độ $f(x)=\sqrt{x^2+6x+5}+x$ xác định trên nửa khoảng $(-\infty;-5]$.
 Tính $\displaystyle\lim_{x\to-\infty}f(x)$.
 ~ans -3
 ~sol
@@ -90,8 +90,8 @@ Vậy giới hạn cần tìm bằng $-3$.
 ~chk
 x=-1e5; r=round((6*x+5)/(sqrt(x*x+6*x+5)-x),3)
 
-@ Điểm giới hạn trên trục tung | 2
-Trong mặt phẳng tọa độ $Oxy$, cho parabol $y=x^2$ và điểm $M(t;t^2)$ thay đổi trên parabol với $t>0$. Đường trung trực của đoạn thẳng $OM$ cắt trục tung tại điểm $N$.
+@ Điều bất ngờ trên trục tung | 2
+Với phần mềm hình học động, Trà vẽ parabol $y=x^2$ trong mặt phẳng tọa độ $Oxy$ và một điểm $M(t;t^2)$ chạy trên parabol với $t>0$. Bạn dựng đường trung trực của đoạn thẳng $OM$, cắt trục tung tại điểm $N$. Khi kéo $M$ về sát gốc tọa độ $O$, Trà nghĩ $N$ cũng sẽ chạy về $O$, nhưng trên màn hình $N$ lại dừng ở một chỗ khác.
 Khi $M$ tiến dần về gốc tọa độ $O$ (tức là $t\to0^+$), độ dài đoạn $ON$ tiến dần đến giá trị bao nhiêu?
 ~fig scale=1.35
 \draw[->] (-1.5,0)--(2.2,0) node[below]{$x$};\draw[->] (0,-0.3)--(0,2.5) node[left]{$y$};\node[below left] at (0,0) {$O$};
@@ -107,8 +107,8 @@ Vậy độ dài $ON$ tiến dần đến 0,5. Lưu ý rằng khi $M$ tiến đ�
 ~chk
 t=1e-4; r=round((t*t+t**4)/(2*t*t),6)
 
-@ Tích của hai căn khác bậc | 2
-Cho hàm số $f(x)=\dfrac{\sqrt{1+6x}\cdot\sqrt[3]{1+12x}-1}{x}$ xác định với mọi $x\ge-\dfrac16$ và $x\ne0$.
+@ Bảng tính và những số rất nhỏ | 2
+Trong phòng máy tính của trường, Nguyên lập bảng tính giá trị của $f(x)=\dfrac{\sqrt{1+6x}\cdot\sqrt[3]{1+12x}-1}{x}$ (hàm số xác định với mọi $x\ge-\dfrac16$ và $x\ne0$) tại $x=0,1$; $0,01$; $0,001$;... Các kết quả tiến gần đến một số nguyên. Nhưng khi nhập $x$ quá nhỏ, máy tính toán thiếu chính xác và cho ra những con số vô nghĩa, nên Nguyên quyết định tìm câu trả lời chính xác bằng cách biến đổi.
 Tính $L=\displaystyle\lim_{x\to0}f(x)$.
 ~ans 7
 ~sol
@@ -120,8 +120,8 @@ Vậy $L=1\cdot4+3=7$.
 ~chk
 x=1e-6; r=round((sqrt(1+6*x)*(1+12*x)**(1/3)-1)/x,3)
 
-@ Giới hạn của một hàm chưa biết | 2
-Cho hàm số $f(x)$ xác định trên $(0;+\infty)$ thỏa mãn $\displaystyle\lim_{x\to1}\dfrac{f(x)-5}{x-1}=6$.
+@ Tấm kim loại nở ra khi bị nung | 2
+Một tấm kim loại hình vuông được nung nóng, cạnh của nó sau $x$ giờ là $f(x)$ (xentimét), với $x$ thuộc $(0;+\infty)$. Người ta không có công thức của $f(x)$, chỉ đo được ở quanh thời điểm 1 giờ rằng $\displaystyle\lim_{x\to1}\dfrac{f(x)-5}{x-1}=6$. Diện tích tấm kim loại là $f^2(x)$, và kĩ sư cần so sánh mức tăng của diện tích với mức tăng của $\sqrt x$.
 Tính $\displaystyle\lim_{x\to1}\dfrac{f^2(x)-25}{\sqrt x-1}$.
 ~ans 120
 ~sol
@@ -133,8 +133,8 @@ Vậy giới hạn cần tìm bằng 120.
 ~chk
 f=lambda x:5+6*(x-1)+3*(x-1)**2; x=1+1e-6; r=round((f(x)**2-25)/(sqrt(x)-1),2)
 
-@ Xác định các khoảng chứa nghiệm | 2
-Phương trình $x^3-6x+3=0$ có ba nghiệm thực, mỗi nghiệm nằm trong một khoảng có dạng $(n;n+1)$ với $n$ là số nguyên.
+@ Ba viên bi trên thanh thước | 2
+Ba viên bi nhỏ được gắn lên một thanh thước thẳng có vạch số nguyên (cả số âm), tại các vị trí là ba nghiệm thực của phương trình $x^3-6x+3=0$. Các nghiệm này đều là số rất lẻ nên không viên bi nào nằm đúng vạch; mỗi viên nằm giữa hai vạch liên tiếp, tức là trong một khoảng có dạng $(n;n+1)$ với $n$ là số nguyên. Không cần giải phương trình, ta vẫn biết chính xác đó là những khoảng nào.
 Tính tổng của ba số $n$ tương ứng.
 ~sfig x=1cm,y=0.3cm
 \draw[->] (-3.6,0)--(3.6,0) node[below]{$x$};\draw[->] (0,-7)--(0,10.5) node[left]{$y$};\draw[thick,xanh] plot[domain=-2.95:2.75,samples=100] (\x,{\x*\x*\x-6*\x+3});\draw (-3,-0.25)--(-3,0.25);\node[below] at (-3,-0.1) {\footnotesize$-3$};\draw (-2,-0.25)--(-2,0.25);\node[below] at (-2,-0.1) {\footnotesize$-2$};\draw (-1,-0.25)--(-1,0.25);\node[below] at (-1,-0.1) {\footnotesize$-1$};\draw (1,-0.25)--(1,0.25);\node[below] at (1,-0.1) {\footnotesize$1$};\draw (2,-0.25)--(2,0.25);\node[below] at (2,-0.1) {\footnotesize$2$};\draw (3,-0.25)--(3,0.25);\node[below] at (3,-0.1) {\footnotesize$3$};\node[below left] at (0,0) {$O$};\fill[cam] (-2.66908,0) circle (2.4pt);\fill[cam] (0.523976,0) circle (2.4pt);\fill[cam] (2.1451,0) circle (2.4pt);
@@ -148,8 +148,8 @@ Ba giá trị của $n$ là $-3;0;2$. Tổng bằng $-1$.
 ~chk
 r=sum(floor(z.real) for z in np.roots([1,0,-6,3]))
 
-@ Hai cách tính phí gửi xe | 2
-Khách gửi một ô tô và một xe máy cùng lúc ở một bãi xe. Phí gửi ô tô tăng thêm một mức ngay sau mỗi giờ tròn, phí gửi xe máy tăng thêm một mức ngay sau mỗi 20 phút. Gọi $F(t)$ là tổng số tiền phải trả nếu gửi xe trong $t$ giờ, với $0<t<5$.
+@ Hóa đơn gửi xe nhảy số | 2
+Gia đình Khánh đến khu vui chơi, gửi một ô tô và một xe máy cùng lúc ở một bãi xe. Phí gửi ô tô tăng thêm một mức ngay sau mỗi giờ tròn, phí gửi xe máy tăng thêm một mức ngay sau mỗi 20 phút. Gọi $F(t)$ là tổng số tiền phải trả nếu gửi xe trong $t$ giờ, với $0<t<5$. Nhìn màn hình của bãi xe, Khánh thấy số tiền đứng yên một lúc rồi lại nhảy lên đột ngột.
 Hỏi hàm số $y=F(t)$ gián đoạn tại bao nhiêu điểm trên khoảng $(0;5)$?
 ~fig x=2.1cm,y=0.5cm
 \draw[->] (-0.15,0)--(3,0) node[below]{$t$ (giờ)};\draw[->] (0,-0.3)--(0,5.6) node[left]{phí};
@@ -164,8 +164,8 @@ Vậy $F(t)$ gián đoạn tại đúng 14 điểm.
 ~chk
 r=len({F(k,3) for k in range(1,15)}|{F(k) for k in range(1,5)})
 
-@ Đa thức xác định bởi hai giới hạn | 3
-Cho đa thức $P(x)$ thỏa mãn $\displaystyle\lim_{x\to+\infty}\dfrac{P(x)}{x^2}=2$ và $\displaystyle\lim_{x\to1}\dfrac{P(x)}{x-1}=6$.
+@ Đoán đa thức từ hai manh mối | 3
+Thầy giáo nghĩ đến một đa thức $P(x)$ và chỉ cho lớp hai manh mối. Manh mối thứ nhất: $\displaystyle\lim_{x\to+\infty}\dfrac{P(x)}{x^2}=2$. Manh mối thứ hai: $\displaystyle\lim_{x\to1}\dfrac{P(x)}{x-1}=6$. Một số bạn cho rằng như vậy là quá ít, vì một đa thức có thể có rất nhiều hệ số. Nhưng thực ra hai manh mối này chỉ dẫn đến đúng một đa thức.
 Tính $P(3)$.
 ~ans 20
 ~sol
@@ -177,8 +177,8 @@ Do đó $P(x)=(x-1)(2x+4)$ và $P(3)=2\cdot10=20$.
 ~chk
 x=sp.Symbol('x');c=sp.Symbol('c'); s=sp.solve(sp.limit((x-1)*(2*x+c)/(x-1),x,1)-6,c)[0]; r=((x-1)*(2*x+s)).subs(x,3)
 
-@ Hiệu của hai căn khác bậc ở vô cực | 3
-Cho hàm số $f(x)=\sqrt[3]{x^3+6x^2}-\sqrt{x^2-4x}$ xác định trên nửa khoảng $[4;+\infty)$.
+@ Hai mẫu xe chạy ở quãng đường dài | 3
+Hai nhóm kĩ sư đưa ra hai công thức tính mức tiêu thụ nhiên liệu cho quãng đường $x$ (đơn vị quy ước, $x\ge4$): nhóm thứ nhất dùng $\sqrt[3]{x^3+6x^2}$, nhóm thứ hai dùng $\sqrt{x^2-4x}$. Cả hai đều tăng đến vô cực khi $x$ tăng, nhưng hiệu của chúng thì không. Gọi hiệu đó là $f(x)=\sqrt[3]{x^3+6x^2}-\sqrt{x^2-4x}$, xác định trên nửa khoảng $[4;+\infty)$.
 Tính $L=\displaystyle\lim_{x\to+\infty}f(x)$.
 ~ans 4
 ~sol
@@ -192,8 +192,8 @@ Vậy $L=2+2=4$.
 ~chk
 x=sp.Integer(10)**12; r=round(float(sp.N(sp.cbrt(x**3+6*x**2)-sp.sqrt(x**2-4*x),30)),6)
 
-@ Tích của hai côsin gần gốc tọa độ | 3
-Cho biết $\displaystyle\lim_{u\to0}\dfrac{\sin u}{u}=1$. Xét giới hạn $L=\displaystyle\lim_{x\to0}\dfrac{1-\cos2x\cdot\cos4x}{x^2}$.
+@ Khi góc quay rất nhỏ | 3
+Trong kĩ thuật robot, những góc quay rất nhỏ lại quyết định độ chính xác. Khi hai khớp của cánh tay robot quay các góc $2x$ và $4x$, sai lệch của đầu kẹp tỉ lệ với $1-\cos2x\cdot\cos4x$. Với $x$ rất nhỏ, kĩ sư muốn thay biểu thức này bằng dạng đơn giản $L\,x^2$, trong đó $L=\displaystyle\lim_{x\to0}\dfrac{1-\cos2x\cdot\cos4x}{x^2}$. Cho biết $\displaystyle\lim_{u\to0}\dfrac{\sin u}{u}=1$.
 Tính giá trị của $L$.
 ~ans 10
 ~sol

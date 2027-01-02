@@ -22,7 +22,7 @@ trap: Quên điều kiện $t\ge0$.
 trap: Lấy chiều cao tâm thay cho chiều cao thấp nhất.
 --- ex | ĐH | Đạt độ cao cho trước lần thứ năm
 fig: nc-du-quay
-q: Một vòng đu quay có đường kính 40 m, tâm cách mặt đất 22 m, quay đều mỗi vòng hết 12 phút. Lan lên cabin ở vị trí thấp nhất, lúc đó $t=0$. Hỏi sau bao nhiêu phút thì Lan ở độ cao 32 m lần thứ năm?
+q: Công viên có một vòng đu quay đường kính 40 m, tâm cách mặt đất 22 m, quay đều mỗi vòng hết 12 phút. Lan lên cabin ở vị trí thấp nhất, lúc đó $t=0$. Từ độ cao 32 m trở lên, Lan nhìn thấy được mái nhà mình, nên mỗi lần đi qua độ cao 32 m (cả lúc lên và lúc xuống) bạn lại đánh dấu vào sổ. Hỏi sau bao nhiêu phút thì Lan ở độ cao 32 m lần thứ năm?
 ans: 28 | 0.05 | phút
 hint: Độ cao lúc đầu là 2 m, sau nửa vòng là 42 m. Hàm nào bắt đầu ở giá trị thấp nhất rồi tăng dần?
 hint: Mỗi vòng, Lan đi qua độ cao 32 m hai lần: một lần đi lên, một lần đi xuống.
@@ -39,7 +39,7 @@ Mỗi vòng sau cộng thêm 12 phút: $4;\ 8;\ 16;\ 20;\ 28;\ 32;\dots$ Lần t
 end: Lan ở độ cao 32 m lần thứ năm sau 28 phút.
 look: Từ hai nghiệm 4 và 8 em biết thêm: mỗi vòng Lan có 4 phút ở trên độ cao 32 m. Nhiều đề hỏi tiếp đúng câu này.
 --- ex | ĐH | Mực nước ở cảng, câu đúng sai
-q: Mực nước (mét) ở một cảng biển sau $t$ giờ kể từ 0 giờ được mô hình hóa bởi $h(t)=10+4\sin\left(\dfrac{\pi t}{6}-\dfrac{\pi}{3}\right)$ với $0\le t\le24$. Tàu chỉ vào cảng được khi mực nước từ 12 m trở lên.
+q: Thuyền trưởng một tàu hàng phải xem bảng thủy triều trước khi vào cảng. Mực nước (mét) ở cảng sau $t$ giờ kể từ 0 giờ được mô hình hóa bởi $h(t)=10+4\sin\left(\dfrac{\pi t}{6}-\dfrac{\pi}{3}\right)$ với $0\le t\le24$. Tàu chỉ vào cảng được khi mực nước từ 12 m trở lên.
 tf: Đ | Mực nước cao nhất trong ngày là 14 m.
 tf: S | Mực nước lúc 0 giờ là 10 m.
 tf: Đ | Trong ngày có hai thời điểm mực nước đạt cao nhất, cách nhau 12 giờ.
@@ -80,7 +80,7 @@ step: Cộng lại, chú ý trường hợp hai giá trị $s$ trùng nhau.
 trap: Quên hai đầu mút của đoạn: trên $[0;2\pi]$, $\sin x=0$ có ba nghiệm.
 trap: Đếm số giá trị $s$ thay vì số nghiệm $x$.
 --- ex | HSG | Tổng các nghiệm trên một khoảng
-q: Tính tổng các nghiệm của phương trình $\cos2x+3\sin x-2=0$ trên khoảng $(0;\ 4\pi)$. Kết quả bằng bao nhiêu lần $\pi$?
+q: Một chiếc loa được lập trình phát tiếng chuông mỗi khi thời điểm $x$ (giây) thỏa mãn phương trình $\cos2x+3\sin x-2=0$. Nhân viên kĩ thuật bật loa trong khoảng thời gian $(0;\ 4\pi)$, ghi lại mọi thời điểm chuông reo rồi cộng chúng lại để đối chiếu với nhật kí của máy. Tính tổng các nghiệm của phương trình trên khoảng $(0;\ 4\pi)$. Kết quả bằng bao nhiêu lần $\pi$?
 ans: 9 | 0.001 | $\pi$
 hint: $\sin x$ đứng một mình nên đổi $\cos2x$ về $\sin x$.
 hint: Khoảng $(0;4\pi)$ gồm hai chu kì. Tìm nghiệm ở chu kì đầu rồi cộng $2\pi$.
@@ -94,7 +94,7 @@ $\left(\dfrac12+\dfrac52\right)\pi+\dfrac{1+5+13+17}{6}\pi=3\pi+6\pi=9\pi$.
 end: Tổng các nghiệm bằng $9\pi$.
 look: Dùng đối xứng thì nhanh hơn: trong chu kì đầu, mọi nghiệm đối xứng qua $x=\dfrac{\pi}{2}$, ba nghiệm có tổng $3\cdot\dfrac{\pi}{2}$. Chu kì sau, ba nghiệm có tổng $3\cdot\dfrac{5\pi}{2}$. Cộng lại $9\pi$.
 --- ex | HSG | Đếm số giá trị của tham số
-q: Cho phương trình $\cos2x+(2m+1)\sin x-m-1=0$ với $m$ là tham số. Có bao nhiêu giá trị của $m$ để phương trình có đúng ba nghiệm trên đoạn $[0;\ 2\pi]$?
+q: Một chiếc đèn xoay quay đúng một vòng, góc quay $x$ thuộc đoạn $[0;\ 2\pi]$, và nháy sáng mỗi khi $\cos2x+(2m+1)\sin x-m-1=0$, trong đó $m$ là tham số thực chỉnh được trên bảng điều khiển. Đạo diễn sân khấu muốn đèn nháy đúng ba lần trong một vòng. Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng ba nghiệm trên đoạn $[0;\ 2\pi]$?
 ans: 2 | 0.001 | giá trị
 hint: Đưa về bậc hai theo $s=\sin x$ rồi thử phân tích thành nhân tử.
 hint: Được $(2s-1)(s-m)=0$. Nghiệm $s=\dfrac12$ luôn có, việc còn lại là xem $\sin x=m$ cho thêm mấy nghiệm.
@@ -136,8 +136,8 @@ step: Thử lại với $n=1$, $n=2$.
 trap: Quên kiểm tra $u_n\ne0$ trước khi lấy nghịch đảo.
 trap: Nhầm $q^{n-1}$ với $q^n$: thử $n=1$ sẽ lộ ngay.
 --- ex | HSG | Khử phần bậc nhất của n
-q: Cho dãy số $(u_n)$ có $u_1=2$ và $u_{n+1}=3u_n-2n+1$ với mọi $n\ge1$. Tính $u_6$.
-ans: 249 | 0.001 |
+q: Một trang trại nuôi thỏ có $u_n$ đôi thỏ vào đầu tháng thứ $n$, tháng đầu có $u_1=2$ đôi. Mỗi tháng đàn thỏ tăng gấp ba, trang trại bán bớt một số đôi tăng dần theo từng tháng và nhận thêm 1 đôi giống mới, nên số đôi thỏ tuân theo quy luật $u_{n+1}=3u_n-2n+1$ với mọi $n\ge1$. Chủ trang trại muốn biết trước quy mô đàn để làm thêm chuồng. Hỏi đầu tháng thứ 6 trang trại có bao nhiêu đôi thỏ, tức là $u_6$ bằng bao nhiêu?
+ans: 249 | 0.001 | đôi thỏ
 hint: Tìm $\alpha$, $\beta$ để $v_n=u_n-\alpha n-\beta$ là cấp số nhân công bội 3.
 hint: Yêu cầu $u_{n+1}-\alpha(n+1)-\beta=3(u_n-\alpha n-\beta)$ với mọi $n$.
 # Nhìn cấu trúc
@@ -153,7 +153,7 @@ $u_6=6+3^5=249$.
 end: $u_n=n+3^{n-1}$, $u_6=249$.
 look: Nếu phần thừa là $3^n$ (trùng công bội) thì trừ $\alpha\cdot3^n$ không khử được. Khi đó hãy chia hai vế cho $3^{n+1}$, dãy $\dfrac{u_n}{3^n}$ sẽ thành cấp số cộng.
 --- ex | HSG | Lấy nghịch đảo
-q: Cho dãy số $(u_n)$ có $u_1=1$ và $u_{n+1}=\dfrac{u_n}{3u_n+2}$ với mọi $n\ge1$. Tính $\dfrac{1}{u_8}$.
+q: Một máy lọc nước chạy nhiều lượt, $u_n$ là lượng tạp chất (gam) còn lại ở lượt thứ $n$. Ban đầu $u_1=1$ và sau mỗi lượt, lượng tạp chất giảm theo quy luật $u_{n+1}=\dfrac{u_n}{3u_n+2}$ với mọi $n\ge1$. Lượng tạp chất giảm rất nhanh nên người ta thường báo cáo số nghịch đảo của nó, gọi là độ sạch. Tính độ sạch ở lượt thứ 8, tức là $\dfrac{1}{u_8}$.
 ans: 509 | 0.001 |
 hint: Tử chỉ có $u_n$. Nghịch đảo hai vế thì mẫu mới đơn giản thế nào?
 hint: Đặt $v_n=\dfrac1{u_n}$, được $v_{n+1}=2v_n+3$.
@@ -194,7 +194,7 @@ step: Kết luận tồn tại giới hạn, chuyển qua giới hạn, giải p
 trap: Viết "đặt $\lim u_n=L$" khi chưa chứng minh giới hạn tồn tại.
 trap: Dãy không đơn điệu mà vẫn dùng Weierstrass. Lúc đó hãy dùng nguyên lí kẹp.
 --- ex | HSG | Chứng minh tồn tại rồi mới tính
-q: Cho dãy số $(u_n)$ có $u_1=1$, $u_{n+1}=\sqrt{2u_n+3}$ với mọi $n\ge1$. Chứng minh dãy có giới hạn hữu hạn và tìm giới hạn đó.
+q: Bấm máy tính theo quy trình "nhân đôi, cộng 3 rồi lấy căn bậc hai" bắt đầu từ số 1, một bạn thấy màn hình hiện các số ngày càng gần một số nguyên. Dãy các kết quả là $(u_n)$ với $u_1=1$, $u_{n+1}=\sqrt{2u_n+3}$ với mọi $n\ge1$. Nhìn màn hình thì mới chỉ là dự đoán; muốn chắc chắn phải chỉ ra dãy thật sự có giới hạn trước khi tính. Chứng minh dãy có giới hạn hữu hạn và tìm giới hạn đó.
 ans: 3 | 0.001 |
 ask: $\lim u_n=$
 hint: Ngoài nháp: giải $L=\sqrt{2L+3}$ để biết dãy tiến đến đâu.
@@ -213,7 +213,7 @@ Cho $n\to+\infty$ trong $u_{n+1}^2=2u_n+3$: $L^2=2L+3\iff L=3$ hoặc $L=-1$. V�
 end: $\lim u_n=3$.
 look: Cách thứ hai không cần Weierstrass: $|u_{n+1}-3|=\dfrac{2|u_n-3|}{\sqrt{2u_n+3}+3}\le\dfrac23|u_n-3|$, suy ra $|u_n-3|\le\left(\dfrac23\right)^{n-1}\cdot2\to0$. Cách này dùng được cả khi dãy không tăng, không giảm.
 --- ex | HSG | Giới hạn của một tổng
-q: Cho dãy số $(u_n)$ có $u_1=\dfrac14$, $u_{n+1}=u_n^2+u_n$ với mọi $n\ge1$. Đặt $S_n=\dfrac{1}{u_1+1}+\dfrac{1}{u_2+1}+\dots+\dfrac{1}{u_n+1}$. Tìm $\lim S_n$.
+q: Lượng tảo trong một ao thí nghiệm lúc đầu là $u_1=\dfrac14$ (kg) và tăng theo quy luật $u_{n+1}=u_n^2+u_n$ với mọi $n\ge1$: càng nhiều tảo thì càng tăng nhanh. Khi ước tính hiệu quả của thuốc xử lí, người ta gặp tổng $S_n=\dfrac{1}{u_1+1}+\dfrac{1}{u_2+1}+\dots+\dfrac{1}{u_n+1}$. Tổng có càng ngày càng nhiều số hạng nhưng lại không tăng mãi. Tìm $\lim S_n$.
 ans: 4 | 0.001 |
 hint: $u_{n+1}=u_n(u_n+1)$. Lấy nghịch đảo rồi tách phân số.
 hint: $\dfrac{1}{u_n(u_n+1)}=\dfrac1{u_n}-\dfrac1{u_n+1}$.

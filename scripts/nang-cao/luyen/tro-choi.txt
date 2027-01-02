@@ -1,7 +1,7 @@
 intro: Mọi trò chơi ở đây đều không có may rủi. Em lập bảng thắng, thua cho các thế nhỏ trước, đoán quy luật của thế thua, rồi chứng minh cả hai chiều.
 
 @ Lượt đầu bốc mấy viên? | 1
-Trên bàn có 2027 viên bi. Hai người chơi lần lượt bốc, mỗi lượt bốc từ 1 đến 5 viên. Ai bốc được viên cuối cùng thì thắng.
+Đón năm 2027, câu lạc bộ Toán bày trên bàn đúng 2027 viên bi và mời khách chơi. Hai người lần lượt bốc, mỗi lượt bốc từ 1 đến 5 viên. Ai bốc được viên cuối cùng thì thắng. Khách được nhường đi trước, nhưng nếu lượt đầu bốc sai số viên thì chủ nhà luôn có cách gỡ lại.
 Hỏi ở lượt đầu tiên, người đi trước phải bốc bao nhiêu viên để chắc chắn thắng?
 ~ans 5 | viên
 ~sol
@@ -13,8 +13,8 @@ w=[False]
 for n in range(1,2028): w.append(any(not w[n-k] for k in range(1,6) if k<=n))
 c=[k for k in range(1,6) if not w[2027-k]]; assert len(c)==1; r=c[0]
 
-@ Khi nào người đi sau thắng? | 1
-Một đống có $n$ que diêm. Hai người lần lượt lấy, mỗi lượt lấy từ 1 đến 4 que, ai lấy được que cuối cùng thì thắng.
+@ Nên đi trước hay đi sau? | 1
+Ông và cháu chơi bốc que diêm. Trên bàn có một đống gồm $n$ que. Hai ông cháu lần lượt lấy, mỗi lượt lấy từ 1 đến 4 que, ai lấy được que cuối cùng thì thắng. Ông luôn đếm số que trước rồi mới quyết định xin đi trước hay đi sau, và lần nào cũng thắng.
 Với $n$ từ 1 đến 500, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
 ~ans 100 | giá trị
 ~sol
@@ -27,7 +27,7 @@ for n in range(1,501): w.append(any(not w[n-k] for k in range(1,5) if k<=n))
 r=sum(not w[n] for n in range(1,501))
 
 @ Ai đọc được số 50? | 1
-Hai bạn chơi trò đọc số. Bạn đi trước đọc một số nguyên từ 1 đến 6. Sau đó hai bạn lần lượt đọc, mỗi lượt đọc một số lớn hơn số vừa đọc từ 1 đến 6 đơn vị. Ai đọc được số 50 thì thắng.
+Trên đường đi xe buýt đến trường, hai bạn chơi trò đọc số cho đỡ buồn. Bạn đi trước đọc một số nguyên từ 1 đến 6. Sau đó hai bạn lần lượt đọc, mỗi lượt đọc một số lớn hơn số vừa đọc từ 1 đến 6 đơn vị. Ai đọc được số 50 thì thắng.
 Hỏi bạn đi trước phải đọc số nào đầu tiên để chắc chắn thắng?
 ~ans 1
 ~sol
@@ -39,8 +39,8 @@ Số nhỏ nhất là 1, nằm trong khoảng từ 1 đến 6. Vậy bạn đi t
 def w(s): return any(s+k==50 or (s+k<50 and not w(s+k)) for k in range(1,7))
 c=[k for k in range(1,7) if not w(k)]; assert len(c)==1; r=c[0]
 
-@ Hai đống sỏi | 1
-Có hai đống sỏi, một đống 17 viên và một đống 25 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng.
+@ Hai đống sỏi bên bờ suối | 1
+Nghỉ chân bên bờ suối, hai người bạn nhặt sỏi chất thành hai đống, một đống 17 viên và một đống 25 viên. Họ lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng và được người kia mang hộ ba lô.
 Hỏi ở lượt đầu tiên, người đi trước phải bốc bao nhiêu viên ở đống 25 viên để chắc chắn thắng?
 ~ans 8 | viên
 ~sol
@@ -51,8 +51,8 @@ Vậy người đi trước cần làm cho hai đống bằng nhau: bốc $25-17
 def w(a,b): return any(not w(x,b) for x in range(a)) or any(not w(a,y) for y in range(b))
 c=[25-y for y in range(25) if not w(17,y)]; assert len(c)==1; r=c[0]
 
-@ Đừng lấy viên cuối cùng | 2
-Trên bàn có 100 viên kẹo, trong đó viên cuối cùng rất cay. Hai người lần lượt lấy, mỗi lượt lấy từ 1 đến 3 viên, và ai phải lấy viên cuối cùng thì thua.
+@ Viên kẹo cay cuối cùng | 2
+Trong bữa tiệc sinh nhật, trên bàn có 100 viên kẹo, trong đó viên cuối cùng rất cay. Hai bạn lần lượt lấy, mỗi lượt lấy từ 1 đến 3 viên, và ai phải lấy viên cuối cùng thì thua (và phải ăn nó trước mặt mọi người).
 Hỏi ở lượt đầu tiên, người đi trước phải lấy bao nhiêu viên để chắc chắn thắng?
 ~ans 3 | viên
 ~sol
@@ -66,7 +66,7 @@ for n in range(2,101): w.append(any(not w[n-k] for k in range(1,4) if k<n))
 c=[k for k in range(1,4) if not w[100-k]]; assert len(c)==1; r=c[0]
 
 @ Chỉ được bốc số chính phương | 2
-Một đống có $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một số chính phương ($1;4;9;16;25;\dots$). Ai đến lượt mà không còn viên nào để bốc thì thua.
+Học xong bài số chính phương, hai chị em nghĩ ra một trò mới. Trên sân có một đống gồm $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một số chính phương ($1;4;9;16;25;\dots$). Ai đến lượt mà không còn viên nào để bốc thì thua và phải rửa bát tối nay.
 Với $n$ từ 1 đến 30, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
 ~ans 9 | giá trị
 ~sol
@@ -82,7 +82,7 @@ for n in range(1,31): w.append(any(not w[n-k*k] for k in range(1,6) if k*k<=n))
 r=sum(not w[n] for n in range(1,31))
 
 @ Chỉ được bốc lũy thừa của 2 | 2
-Một đống có $n$ viên sỏi. Hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một lũy thừa của 2 ($1;2;4;8;16;\dots$). Ai bốc được viên cuối cùng thì thắng.
+Hai bạn rất thích các lũy thừa của 2 nên đặt ra luật chơi riêng. Có một đống gồm $n$ viên sỏi, hai người lần lượt bốc, mỗi lượt số viên bốc ra phải là một lũy thừa của 2 ($1;2;4;8;16;\dots$). Ai bốc được viên cuối cùng thì thắng.
 Với $n$ từ 1 đến 1000, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
 ~ans 333 | giá trị
 ~sol
@@ -97,7 +97,7 @@ for n in range(1,1001): w.append(any(not w[n-2**k] for k in range(10) if 2**k<=n
 r=sum(not w[n] for n in range(1,1001))
 
 @ Bẻ thanh sô cô la | 2
-Một thanh sô cô la hình chữ nhật gồm $6\times8$ ô vuông nhỏ. Hai người lần lượt bẻ, mỗi lượt chọn một miếng đang có và bẻ nó thành hai miếng theo một đường kẻ giữa các ô. Trò chơi kết thúc khi không còn bẻ được nữa.
+Hai anh em được tặng một thanh sô cô la hình chữ nhật gồm $6\times8$ ô vuông nhỏ. Hai anh em lần lượt bẻ, mỗi lượt chọn một miếng đang có và bẻ nó thành hai miếng theo một đường kẻ giữa các ô. Trò chơi kết thúc khi không còn bẻ được nữa. Người em bẻ từng miếng nhỏ, người anh bẻ từng mảng lớn, ai cũng nghĩ cách của mình sẽ làm trò chơi kéo dài hơn.
 Hỏi cả hai người bẻ tổng cộng bao nhiêu lượt?
 ~fig scale=0.5
 \foreach \x in {0,...,7}{\foreach \y in {0,...,5}{\filldraw[fill=brown!45,thick,rounded corners=1pt] (\x+0.05,\y+0.05) rectangle (\x+0.95,\y+0.95);}}\draw[very thick,do,dashed] (3,-0.4)--(3,6.4);
@@ -117,8 +117,8 @@ def f(a,b):
     assert len(K)==1; return K.pop()
 r=f(6,8)
 
-@ Đưa quân vua về góc | 2
-Trên bàn cờ $8\times8$ có một quân vua. Hai người lần lượt đi, mỗi lượt đưa quân vua sang trái một ô, xuống dưới một ô, hoặc chéo xuống bên trái một ô. Ai đưa được quân vua vào ô ở góc dưới bên trái thì thắng.
+@ Đưa quân vua về nhà | 2
+Trên bàn cờ $8\times8$ có một quân vua, "nhà" của nó là ô ở góc dưới bên trái. Hai người lần lượt đi, mỗi lượt đưa quân vua sang trái một ô, xuống dưới một ô, hoặc chéo xuống bên trái một ô. Ai đưa được quân vua về nhà thì thắng. Vị trí xuất phát được bốc thăm nên có những ô rất có lợi cho người đi sau.
 Nếu quân vua xuất phát ở một trong 63 ô còn lại, có bao nhiêu ô xuất phát để người đi sau có cách chơi chắc thắng?
 ~fig scale=0.5
 \draw[thin] (0,0) grid (8,8);\draw[thick] (0,0) rectangle (8,8);\fill[cam!50] (0,0) rectangle (1,1);\node at (0.5,0.5) {$\star$};\node at (5.5,4.5) {\textbf{V}};\draw[->,thick,cam] (5.2,4.5)--(4.4,4.5);\draw[->,thick,cam] (5.5,4.15)--(5.5,3.4);\draw[->,thick,cam] (5.25,4.2)--(4.5,3.45);
@@ -136,8 +136,8 @@ Có $4\cdot4=16$ ô có hai tọa độ chẵn. Trừ ô đích còn 15 ô.
 def w(x,y): return any(not w(x-a,y-b) for a,b in((1,0),(0,1),(1,1)) if x>=a and y>=b)
 r=sum(not w(x,y) for x in range(8) for y in range(8))-1
 
-@ Ba đống, mấy nước đi thắng? | 2
-Có ba đống sỏi gồm 7, 11 và 13 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng.
+@ Ba đống sỏi và những nước đi thắng | 2
+Trò chơi bốc sỏi ba đống đã có từ hàng trăm năm nay và được nhiều người yêu thích. Lần này ba đống sỏi gồm 7, 11 và 13 viên. Hai người lần lượt bốc, mỗi lượt chọn một đống rồi bốc ở đống đó một số viên tùy ý, ít nhất 1 viên. Ai bốc được viên cuối cùng thì thắng.
 Hỏi người đi trước có bao nhiêu nước đi đầu tiên khác nhau mà sau đó chắc chắn thắng?
 ~ans 3 | nước đi
 ~sol
@@ -151,8 +151,8 @@ Vậy có 3 nước đi.
 def w(t): return any(not w(tuple(sorted(t[:i]+(v,)+t[i+1:]))) for i in range(3) for v in range(t[i]))
 T=(7,11,13); r=sum(1 for i in range(3) for v in range(T[i]) if not w(tuple(sorted(T[:i]+(v,)+T[i+1:]))))
 
-@ Trừ đi một ước số | 2
-Trên bảng viết một số nguyên dương $n$. Hai người lần lượt chơi, mỗi lượt chọn một ước nguyên dương $d$ của số đang có trên bảng với $d$ nhỏ hơn số đó, rồi thay số trên bảng bằng hiệu của nó và $d$. Ai đến lượt mà trên bảng là số 1 thì thua.
+@ Trò chơi trừ đi một ước số | 2
+Cuối giờ Toán, cô giáo viết lên bảng một số nguyên dương $n$ và mời hai bạn lên chơi. Hai bạn lần lượt chơi, mỗi lượt chọn một ước nguyên dương $d$ của số đang có trên bảng với $d$ nhỏ hơn số đó, rồi thay số trên bảng bằng hiệu của nó và $d$. Ai đến lượt mà trên bảng là số 1 thì thua.
 Với $n$ từ 1 đến 99, có bao nhiêu giá trị của $n$ để người đi sau có cách chơi chắc thắng?
 ~ans 50 | giá trị
 ~sol
@@ -166,8 +166,8 @@ for n in range(2,100): w.append(any(not w[n-d] for d in range(1,n) if n%d==0))
 r=sum(not w[n] for n in range(1,100))
 
 @ Lấy đồng xu chia đôi hàng | 2
-Có 15 đồng xu xếp thành một hàng sát nhau, đánh số từ 1 đến 15. Hai người lần lượt lấy, mỗi lượt lấy một đồng xu, hoặc lấy hai đồng xu đang nằm sát nhau (giữa chúng chưa có đồng nào bị lấy đi). Ai lấy được đồng xu cuối cùng thì thắng.
-Người đi trước muốn lượt đầu lấy đúng một đồng, để từ đó bắt chước được mọi nước đi của đối thủ. Người đó phải lấy đồng xu thứ mấy?
+Có 15 đồng xu xếp thành một hàng sát nhau, đánh số từ 1 đến 15. Hai người lần lượt lấy, mỗi lượt lấy một đồng xu, hoặc lấy hai đồng xu đang nằm sát nhau (giữa chúng chưa có đồng nào bị lấy đi). Ai lấy được đồng xu cuối cùng thì thắng. Người đi trước có một mẹo rất hay: lượt đầu lấy đúng một đồng sao cho từ đó trở đi, đối thủ làm gì thì mình bắt chước y như vậy ở phía bên kia.
+Hỏi người đó phải lấy đồng xu thứ mấy?
 ~fig scale=0.62
 \foreach \i in {1,...,15}{\filldraw[fill=vang,thick] (\i,0) circle (0.42);\node at (\i,0) {\footnotesize\i};}
 ~ans 8
@@ -188,7 +188,7 @@ def g(n):
 c=[i for i in range(1,16) if g(i-1)^g(15-i)==0]; assert 8 in c; r=[i for i in c if i-1==15-i][0]
 
 @ Không được bốc quá hai lần lượt trước | 3
-Có một đống 20 viên sỏi. Người đi trước bốc bao nhiêu viên cũng được, nhưng không được bốc hết. Từ đó trở đi, mỗi lượt bốc ít nhất 1 viên và nhiều nhất gấp đôi số viên mà đối thủ vừa bốc. Ai bốc được viên cuối cùng thì thắng.
+Trên sân đình, hai bác nông dân chơi bốc sỏi trong lúc chờ xem hát chèo. Có một đống 20 viên sỏi. Người đi trước bốc bao nhiêu viên cũng được, nhưng không được bốc hết. Từ đó trở đi, mỗi lượt bốc ít nhất 1 viên và nhiều nhất gấp đôi số viên mà đối thủ vừa bốc. Ai bốc được viên cuối cùng thì thắng.
 Hỏi ở lượt đầu tiên, người đi trước bốc ít nhất bao nhiêu viên để có cách chơi chắc thắng?
 ~ans 2 | viên
 ~sol
@@ -205,7 +205,7 @@ c=[k for k in range(1,20) if not w(20-k,2*k)]; r=min(c)
 assert [n for n in range(2,22) if not w(n,n-1)]==[2,3,5,8,13,21]
 
 @ Bốc một đống hoặc bốc đều hai đống | 3
-Có hai đống sỏi. Hai người lần lượt chơi, mỗi lượt hoặc bốc một số viên tùy ý (ít nhất 1) ở một đống, hoặc bốc ở cả hai đống cùng một số viên (ít nhất 1). Ai bốc được viên cuối cùng thì thắng. Biết đống thứ nhất có 8 viên, đống thứ hai có nhiều hơn 8 viên và người đi sau có cách chơi chắc thắng.
+Hai bạn nhặt sỏi trên bãi biển chất thành hai đống rồi chơi một trò cổ. Mỗi lượt, người chơi hoặc bốc một số viên tùy ý (ít nhất 1) ở một đống, hoặc bốc ở cả hai đống cùng một số viên (ít nhất 1). Ai bốc được viên cuối cùng thì thắng. Biết đống thứ nhất có 8 viên, đống thứ hai có nhiều hơn 8 viên và người đi sau có cách chơi chắc thắng.
 Hỏi đống thứ hai có bao nhiêu viên?
 ~ans 13 | viên
 ~sol
@@ -220,7 +220,7 @@ def w(a,b): return any(not w(x,b) for x in range(a)) or any(not w(a,y) for y in 
 c=[b for b in range(9,31) if not w(8,b)]; assert len(c)==1; r=c[0]
 
 @ Cộng một hoặc gấp đôi | 3
-Hai bạn An và Bình chọn trước một số nguyên dương $N$. An viết số 1 lên bảng. Sau đó hai bạn lần lượt viết, bắt đầu từ Bình: nếu số vừa viết là $n$ thì bạn đến lượt viết $n+1$ hoặc $2n$, miễn là không vượt quá $N$. Ai viết được số $N$ thì thắng.
+Hai bạn An và Bình chọn trước một số nguyên dương $N$. An viết số 1 lên bảng. Sau đó hai bạn lần lượt viết, bắt đầu từ Bình: nếu số vừa viết là $n$ thì bạn đến lượt viết $n+1$ hoặc $2n$, miễn là không vượt quá $N$. Ai viết được số $N$ thì thắng. Chơi nhiều ván, Bình nhận ra phần thắng phụ thuộc gần như hoàn toàn vào việc chọn số $N$ lúc đầu.
 Với $N$ từ 2 đến 100, có bao nhiêu giá trị của $N$ để Bình có cách chơi chắc thắng?
 ~ans 7 | giá trị
 ~sol

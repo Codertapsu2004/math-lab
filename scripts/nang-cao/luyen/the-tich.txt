@@ -1,7 +1,7 @@
 intro: Thể tích có thể tính trực tiếp, tính bằng tỉ số hoặc bằng cách cắt bù. Khi hình khó, hãy thử đặt khối cần tính vào trong một khối quen thuộc.
 
-@ Kim tự tháp bằng kính | 1
-Một kim tự tháp bằng kính có dạng hình chóp tứ giác đều với cạnh đáy dài 35 m và chiều cao 21 m.
+@ Điều hòa cho kim tự tháp kính | 1
+Sảnh của một bảo tàng là một kim tự tháp bằng kính có dạng hình chóp tứ giác đều với cạnh đáy dài 35 m và chiều cao 21 m. Mùa hè, nắng chiếu qua kính rất nóng. Muốn chọn máy lạnh đủ công suất, kĩ sư phải biết bên trong có bao nhiêu mét khối không khí.
 Tính thể tích không gian bên trong kim tự tháp theo đơn vị mét khối (bỏ qua độ dày của kính).
 ~ans 8575 | m³
 ~sol
@@ -11,8 +11,8 @@ Vậy thể tích không gian bên trong là 8575 m³.
 ~chk
 r=35**2*21/3
 
-@ Gò hộp từ tấm tôn | 1
-Từ một tấm tôn hình chữ nhật kích thước 40 cm × 30 cm, người ta cắt bỏ ở bốn góc bốn hình vuông cạnh 5 cm rồi gập lên theo các nét đứt để được một chiếc hộp không nắp có dạng hình hộp chữ nhật.
+@ Gò hộp đựng bánh từ tấm tôn | 1
+Trong tiết công nghệ, mỗi nhóm được phát một tấm tôn mỏng hình chữ nhật kích thước 40 cm × 30 cm để gò một chiếc khay không nắp. Các bạn cắt bỏ ở bốn góc bốn hình vuông cạnh 5 cm rồi gập lên theo các nét đứt, được chiếc hộp có dạng hình hộp chữ nhật.
 Hỏi chiếc hộp có dung tích bao nhiêu lít (1 lít = 1000 cm³)?
 ~fig scale=0.13
 \filldraw[fill=nen,thick] (5,0)--(35,0)--(35,5)--(40,5)--(40,25)--(35,25)--(35,30)--(5,30)--(5,25)--(0,25)--(0,5)--(5,5)--cycle;
@@ -25,8 +25,8 @@ Thể tích hộp là $V=30\cdot20\cdot5=3000$ cm³, tức là 3 lít.
 ~chk
 r=30*20*5/1000
 
-@ Chiếc thùng hình chóp cụt | 1
-Một chiếc thùng có dạng hình chóp cụt tứ giác đều. Miệng thùng là hình vuông cạnh 6 dm, đáy thùng là hình vuông cạnh 4 dm, chiều cao của thùng bằng 6 dm.
+@ Chiếc thùng gỗ đong thóc | 1
+Ngày xưa, nhiều nhà dùng thùng gỗ miệng rộng đáy hẹp để đong thóc. Chiếc thùng của ông ngoại có dạng hình chóp cụt tứ giác đều: miệng thùng là hình vuông cạnh 6 dm, đáy thùng là hình vuông cạnh 4 dm, chiều cao của thùng bằng 6 dm. Một bạn lấy trung bình hai diện tích đáy rồi nhân với chiều cao, nhưng cách đó cho kết quả sai.
 Hỏi thùng có dung tích bao nhiêu lít (1 lít = 1 dm³)?
 ~fig scale=0.62
 \coordinate (A) at (0.9,0);\coordinate (B) at (4.1,0);\coordinate (C) at (5.2,0.9);\coordinate (D) at (2,0.9);\coordinate (A1) at (0,3.9);\coordinate (B1) at (4.8,3.9);\coordinate (C1) at (6.4,5.2);\coordinate (D1) at (1.6,5.2);
@@ -39,14 +39,14 @@ Vậy thùng có dung tích 152 lít.
 ~chk
 r=quad(lambda z:(4+2*z/6)**2,0,6)
 
-@ Cắt khối chóp tam giác | 1
-Cho khối chóp $S.ABC$ có thể tích bằng 48. Trên các cạnh $SA$, $SB$, $SC$ lần lượt lấy các điểm $M$, $N$, $P$ sao cho $SM=\dfrac12SA$, $SN=\dfrac23SB$, $SP=\dfrac34SC$.
-Tính thể tích của khối đa diện $ABCMNP$.
+@ Cắt ngọn khối sáp | 1
+Một khối sáp có dạng hình chóp $S.ABC$ có thể tích bằng 48 cm³. Để làm đế nến, chị Mai cắt bỏ phần ngọn bằng một nhát cắt nghiêng đi qua các điểm $M$, $N$, $P$ lần lượt trên các cạnh $SA$, $SB$, $SC$ sao cho $SM=\dfrac12SA$, $SN=\dfrac23SB$, $SP=\dfrac34SC$. Phần ngọn cắt ra được nấu chảy để dùng lại.
+Tính thể tích của phần đế còn lại, tức là khối đa diện $ABCMNP$, theo đơn vị xentimét khối.
 ~fig scale=0.9
 \coordinate (A) at (0,0);\coordinate (B) at (1.9,-1.3);\coordinate (C) at (4.8,0);\coordinate (S) at (2,3.6);\coordinate (M) at ($(S)!0.5!(A)$);\coordinate (N) at ($(S)!0.6667!(B)$);\coordinate (P) at ($(S)!0.75!(C)$);
 \fill[vang] (M)--(N)--(P)--cycle;\draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B);\draw[dashed] (A)--(C);\draw[cam,thick] (M)--(N)--(P);\draw[cam,thick,dashed] (M)--(P);
 \diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(S)}{above}{$S$}\diem{(M)}{above left}{$M$}\diem{(N)}{below left}{$N$}\diem{(P)}{above right}{$P$}
-~ans 36
+~ans 36 | cm³
 ~sol
 Áp dụng công thức tỉ số thể tích cho hai khối chóp tam giác $S.MNP$ và $S.ABC$:
 $$ \dfrac{V_{S.MNP}}{V_{S.ABC}}=\dfrac{SM}{SA}\cdot\dfrac{SN}{SB}\cdot\dfrac{SP}{SC}=\dfrac12\cdot\dfrac23\cdot\dfrac34=\dfrac14
@@ -54,8 +54,8 @@ Do đó $V_{S.MNP}=12$ và $V_{ABCMNP}=48-12=36$.
 ~chk
 r=48*(1-1/2*2/3*3/4)
 
-@ Bể nước hình chóp ngược | 2
-Một bể nước có dạng hình chóp tứ giác đều với đỉnh quay xuống dưới, chiều cao 12 dm. Nước trong bể chiếm đúng một nửa dung tích của bể.
+@ Nửa bể nước không nằm ở giữa bể | 2
+Bể trữ nước trên sân thượng có dạng hình chóp tứ giác đều với đỉnh quay xuống dưới, chiều cao 12 dm. Sau một ngày dùng, nước trong bể chiếm đúng một nửa dung tích của bể. Em trai nói: "Nửa bể thì mực nước cao 6 dm chứ gì!". Nhưng vì bể càng lên cao càng rộng nên không phải vậy.
 Hỏi chiều cao của mực nước (tính từ đỉnh) là bao nhiêu đềximét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.62
 \coordinate (S) at (3.2,0);\coordinate (A) at (0,4.4);\coordinate (B) at (4.6,4.4);\coordinate (C) at (6.4,5.6);\coordinate (D) at (1.8,5.6);
@@ -71,8 +71,8 @@ $$ k^3=\dfrac12\Rightarrow h=\dfrac{12}{\sqrt[3]2}\approx9,52
 ~chk
 r=root(lambda h:(h/12)**3-.5,1,12)
 
-@ Nghiêng bể nước đầy | 2
-Một bể kính hình lập phương không nắp cạnh 6 dm đặt trên sàn nằm ngang và chứa đầy nước. Người ta nghiêng bể quanh một cạnh đáy sao cho mặt đáy bể tạo với mặt sàn góc $30^\circ$.
+@ Nghiêng bể để rửa | 2
+Cuối tuần, cả nhà rửa bể cá hình lập phương không nắp cạnh 6 dm. Bể đặt trên sàn nằm ngang và đang chứa đầy nước, nặng quá không bê được nên hai bố con nghiêng bể quanh một cạnh đáy cho nước chảy bớt, đến khi mặt đáy bể tạo với mặt sàn góc $30^\circ$ thì dừng lại.
 Hỏi trong bể còn lại bao nhiêu lít nước (1 lít = 1 dm³, làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.5
 \begin{scope}[rotate=30]\fill[cyan!30] (0,0)--(6,0)--(6,2.536)--(0,6)--cycle;\draw[very thick] (0,6)--(0,0)--(6,0)--(6,6);\node[left] at (0,3) {6 dm};\coordinate (P) at (0,6);\coordinate (Q) at (6,2.536);\coordinate (R) at (6,6);\end{scope}
@@ -87,8 +87,8 @@ Lượng nước còn lại là $6^3-36\sqrt3=216-36\sqrt3\approx154$ lít.
 ~chk
 r=216-0.5*6*6*tan(radians(30))*6
 
-@ Chiếc lều có các cạnh bằng nhau | 2
-Một chiếc lều có dạng hình chóp tứ giác đều, tất cả các cạnh (cạnh đáy và cạnh bên) đều dài 3 m.
+@ Chiếc lều từ tám thanh tre bằng nhau | 2
+Trong kì trại hè, đội em được phát tám thanh tre, thanh nào cũng dài 3 m. Cả đội dựng được một chiếc lều có dạng hình chóp tứ giác đều: bốn thanh làm cạnh đáy, bốn thanh làm cạnh bên. Chị phụ trách muốn biết bên trong lều có đủ không khí cho cả đội ngủ hay không.
 Tính thể tích không gian bên trong lều theo đơn vị mét khối (làm tròn kết quả đến hàng phần trăm).
 ~ans 6,36 | m³
 ~sol
@@ -100,10 +100,10 @@ Vậy thể tích không gian bên trong lều khoảng 6,36 m³.
 ~chk
 r=9*sqrt(9-4.5)/3
 
-@ Khối lăng trụ xiên | 2
-Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh 2, cạnh bên $AA'=3$ và $AA'$ tạo với mặt phẳng đáy một góc $60^\circ$.
-Tính thể tích của khối lăng trụ.
-~ans 4,5
+@ Khối đá xây tường nghiêng | 2
+Để xây bức tường chắn đất nghiêng, người ta đúc những khối bê tông có dạng hình lăng trụ $ABC.A'B'C'$ với đáy $ABC$ là tam giác đều cạnh 2 dm, cạnh bên $AA'=3$ dm và $AA'$ tạo với mặt phẳng đáy một góc $60^\circ$. Khối bê tông bị nghiêng nên chiều cao của nó không bằng cạnh bên.
+Tính thể tích bê tông cần dùng cho một khối theo đơn vị đềximét khối.
+~ans 4,5 | dm³
 ~sol
 Gọi $H$ là hình chiếu vuông góc của $A'$ trên mặt phẳng $(ABC)$. Góc giữa $AA'$ và mặt đáy là $\widehat{A'AH}=60^\circ$.
 Chiều cao của lăng trụ là $A'H=AA'\sin60^\circ=\dfrac{3\sqrt3}2$. Diện tích đáy là $\dfrac{2^2\sqrt3}{4}=\sqrt3$.
@@ -111,8 +111,8 @@ $$ V=\sqrt3\cdot\dfrac{3\sqrt3}{2}=\dfrac92=4,5
 ~chk
 r=round(sqrt(3)*3*sin(pi/3),9)
 
-@ Gọt tám góc của khối lập phương | 2
-Từ một khối gỗ hình lập phương cạnh 6 cm, người thợ gọt bỏ tám góc. Mỗi nhát cắt là một mặt phẳng đi qua trung điểm của ba cạnh cùng xuất phát từ một đỉnh.
+@ Gọt tám góc khối gỗ | 2
+Khối gỗ vuông cho em bé chơi có các góc nhọn dễ làm trầy tay, nên bác thợ mộc gọt bỏ cả tám góc. Từ một khối gỗ hình lập phương cạnh 6 cm, mỗi nhát cắt là một mặt phẳng đi qua trung điểm của ba cạnh cùng xuất phát từ một đỉnh. Khối gỗ mới có 14 mặt, vừa an toàn vừa đẹp mắt.
 Tính thể tích khối gỗ còn lại theo đơn vị xentimét khối.
 ~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
 \draw[gray!70,dashed] (4,0,0)--(4,4,0)--(0,4,0)--(0,4,4)--(0,0,4)--(4,0,4)--cycle (4,0,4)--(4,4,4)--(0,4,4) (4,4,0)--(4,4,4);
@@ -127,8 +127,8 @@ Thể tích còn lại là $6^3-8\cdot4,5=216-36=180$ cm³.
 ~chk
 r=216-8*27/6
 
-@ Viên đá quý hình bát diện đều | 2
-Một viên đá quý có dạng khối bát diện đều (8 mặt là các tam giác đều bằng nhau) với cạnh dài 6 mm.
+@ Viên đá quý tám mặt | 2
+Nhiều tinh thể trong tự nhiên lớn lên thành những khối có hình dạng rất cân đối. Một viên đá quý có dạng khối bát diện đều (8 mặt là các tam giác đều bằng nhau) với cạnh dài 6 mm. Muốn ước lượng khối lượng của viên đá mà không cần cân, người thợ kim hoàn phải tính thể tích của nó trước.
 Tính thể tích của viên đá theo đơn vị milimét khối (làm tròn kết quả đến hàng đơn vị).
 ~fig scale=0.75
 \coordinate (A) at (0,0);\coordinate (B) at (1.9,-1);\coordinate (C) at (4.6,0);\coordinate (D) at (2.7,0.9);\coordinate (S) at (2.3,3.1);\coordinate (T) at (2.3,-3.1);
@@ -143,14 +143,14 @@ Vậy thể tích viên đá khoảng 102 mm³.
 ~chk
 r=2*36*sqrt(18)/3
 
-@ Mặt phẳng chia khối chóp | 2
-Cho khối chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và thể tích bằng 54. Gọi $M$ là trung điểm của $SC$. Mặt phẳng $(\alpha)$ chứa $AM$, song song với $BD$, cắt $SB$, $SD$ lần lượt tại $E$, $F$.
-Tính thể tích của khối chóp $S.AEMF$.
+@ Chia chiếc bánh kem hình chóp | 2
+Một chiếc bánh kem có dạng hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và thể tích bằng 54 dm³. Người ta cắt bánh theo mặt phẳng $(\alpha)$ chứa $AM$, với $M$ là trung điểm của $SC$, sao cho nhát cắt song song với đường chéo $BD$ của đáy. Nhát cắt gặp $SB$, $SD$ lần lượt tại $E$, $F$. Phần phía trên dành cho bàn khách mời, phần phía dưới chia cho các bàn còn lại.
+Tính thể tích phần bánh phía trên, tức là khối chóp $S.AEMF$, theo đơn vị đềximét khối.
 ~fig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (3,-1.4);\coordinate (D) at (4.5,0);\coordinate (S) at (1.3,3.8);\coordinate (M) at ($(S)!0.5!(C)$);\coordinate (E) at ($(S)!0.6667!(B)$);\coordinate (F) at ($(S)!0.6667!(D)$);
 \fill[vang] (A)--(E)--(M)--(F)--cycle;\draw[thick] (S)--(B)--(C)--(D)--cycle (S)--(C);\draw[dashed] (S)--(A)--(B) (A)--(D);\draw[cam,thick] (E)--(M)--(F);\draw[cam,thick,dashed] (A)--(E) (A)--(F);
 \diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(M)}{above right}{$M$}\diem{(E)}{left}{$E$}\diem{(F)}{right}{$F$}
-~ans 18
+~ans 18 | dm³
 ~sol
 Gọi $O$ là tâm của đáy, $I$ là giao điểm của $AM$ và $SO$. Trong tam giác $SAC$, $I$ là giao của hai trung tuyến $AM$ và $SO$ nên $\dfrac{SI}{SO}=\dfrac23$.
 Vì $(\alpha)\parallel BD$ nên $EF\parallel BD$ và $EF$ đi qua $I$. Do đó $\dfrac{SE}{SB}=\dfrac{SF}{SD}=\dfrac23$.
@@ -161,8 +161,8 @@ Vì $V_{S.ABC}=V_{S.ADC}=27$ nên $V_{S.AEMF}=\dfrac13\cdot27+\dfrac13\cdot27=18
 S=V(0,0,0);B=V(1,0,0);A_=V(0,1,0);D_=V(0,0,1);C_=B+D_-A_;vol=lambda a,b,c:abs(dot(cross(a,b),c))/6
 T=vol(A_,B,C_)+vol(A_,D_,C_); r=54*(vol(A_,B*2/3,C_/2)+vol(A_,D_*2/3,C_/2))/T
 
-@ Khối tứ diện trong hình lập phương | 2
-Cho hình lập phương $ABCD.A'B'C'D'$ cạnh 6 cm. Người ta cắt khối lập phương để lấy ra khối tứ diện $ACB'D'$ có các cạnh là sáu đường chéo của sáu mặt.
+@ Từ khối gỗ vuông đến khối bốn mặt | 2
+Một bạn muốn làm con xúc xắc bốn mặt từ khối gỗ hình lập phương $ABCD.A'B'C'D'$ cạnh 6 cm. Thầy dạy kĩ thuật chỉ một mẹo rất hay: cắt bỏ bốn góc của khối gỗ thì phần còn lại chính là khối tứ diện đều $ACB'D'$ có các cạnh là sáu đường chéo của sáu mặt. Nhưng bạn hơi tiếc vì phần gỗ bỏ đi khá nhiều.
 Tính thể tích phần bị cắt bỏ theo đơn vị xentimét khối.
 ~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
 \coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);
@@ -177,9 +177,9 @@ Bốn khối có thể tích bằng nhau nên phần bị cắt bỏ có thể t
 ~chk
 A_,C_,B1,D1=V(0,0,0),V(6,6,0),V(6,0,6),V(0,6,6);r=216-abs(dot(cross(C_-A_,B1-A_),D1-A_))/6
 
-@ Góc nhà kho có dung tích lớn nhất | 3
-Ở một góc nhà, hai bức tường và sàn nhà đôi một vuông góc với nhau tại $O$. Người ta căng một tấm bạt phẳng hình tam giác $ABC$ với $A$, $B$, $C$ nằm trên ba đường giao tuyến xuất phát từ $O$ để tạo thành một khoang chứa đồ dạng tứ diện $OABC$. Biết tổng $OA+OB+OC=12$ m.
-Hỏi khoang chứa đồ có thể tích lớn nhất là bao nhiêu mét khối (làm tròn kết quả đến hàng phần mười)?
+@ Khoang chứa đồ ở góc nhà kho | 3
+Ở một góc nhà kho, hai bức tường và sàn nhà đôi một vuông góc với nhau tại $O$. Bác Tám căng một tấm bạt phẳng hình tam giác $ABC$ với $A$, $B$, $C$ nằm trên ba đường giao tuyến xuất phát từ $O$ để tạo thành một khoang chứa lúa dạng tứ diện $OABC$. Bác chỉ có 12 m thanh nẹp để viền theo ba đoạn $OA$, $OB$, $OC$ nên tổng $OA+OB+OC=12$ m.
+Hỏi khoang chứa lúa có thể tích lớn nhất là bao nhiêu mét khối (làm tròn kết quả đến hàng phần mười)?
 ~ans 10,7 | m³
 ~sol
 Đặt $OA=a$, $OB=b$, $OC=c$ với $a,b,c>0$ và $a+b+c=12$. Ba cạnh $OA$, $OB$, $OC$ đôi một vuông góc nên
@@ -190,8 +190,8 @@ Vậy thể tích lớn nhất khoảng 10,7 m³.
 ~chk
 r=max(a*b*(12-a-b)/6 for a in np.arange(.5,12,.1) for b in np.arange(.5,12,.1) if a+b<12)
 
-@ Hố đào không phải hình chóp cụt | 3
-Một hố móng có miệng là hình chữ nhật 10 m × 8 m, đáy là hình chữ nhật 6 m × 5 m nằm trong mặt phẳng song song với miệng, sâu 3 m. Các cạnh tương ứng của miệng và đáy song song với nhau, bốn mặt bên đều là hình thang.
+@ Hố móng trông như chóp cụt mà không phải | 3
+Để xây nhà văn hóa xã, người ta đào một hố móng có miệng là hình chữ nhật 10 m × 8 m, đáy là hình chữ nhật 6 m × 5 m nằm trong mặt phẳng song song với miệng, sâu 3 m. Các cạnh tương ứng của miệng và đáy song song với nhau, bốn mặt bên đều là hình thang. Anh kĩ sư tập sự định dùng công thức thể tích hình chóp cụt, nhưng người hướng dẫn nhắc rằng các cạnh bên của hố kéo dài không gặp nhau tại một điểm, nên công thức đó không dùng được.
 Tính thể tích đất cần đào theo đơn vị mét khối.
 ~fig scale=0.5
 \coordinate (A) at (0,3);\coordinate (B) at (9,3);\coordinate (C) at (12,5.4);\coordinate (D) at (3,5.4);\coordinate (A1) at (2.7,0);\coordinate (B1) at (8.1,0);\coordinate (C1) at (10,1.5);\coordinate (D1) at (4.6,1.5);
@@ -209,8 +209,8 @@ Vậy cần đào 159 m³ đất.
 ~chk
 r=round(quad(lambda z:(6+4*z/3)*(5+3*z/3),0,3),8)
 
-@ Tứ diện có năm cạnh bằng nhau | 3
-Một khung dây hình tứ diện $ABCD$ được làm từ năm thanh cứng có độ dài 2 dm là $AC$, $AD$, $BC$, $BD$, $CD$; khoảng cách $AB$ có thể thay đổi bằng cách xoay hai tam giác $ACD$ và $BCD$ quanh $CD$.
+@ Khung đồ chơi xoay được | 3
+Một món đồ chơi khoa học là khung dây hình tứ diện $ABCD$ được làm từ năm thanh cứng có độ dài 2 dm là $AC$, $AD$, $BC$, $BD$, $CD$. Cạnh còn lại để trống nên khoảng cách $AB$ có thể thay đổi bằng cách xoay hai tam giác $ACD$ và $BCD$ quanh $CD$, giống như mở và khép một quyển sách. Khi khép hẳn lại, khung dẹt lép; khi mở dần ra, khoảng không gian bên trong phình to rồi lại xẹp xuống.
 Hỏi thể tích lớn nhất của khối tứ diện $ABCD$ là bao nhiêu đềximét khối?
 ~fig scale=0.9
 \coordinate (C) at (0,0);\coordinate (D) at (4.4,0.6);\coordinate (B) at (3.1,-1.6);\coordinate (A) at (2,3.1);\coordinate (M) at ($(C)!0.5!(D)$);

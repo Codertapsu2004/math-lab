@@ -23,7 +23,7 @@ trap: Dùng tính chất đoán từ hình mà không chứng minh.
 trap: Lấy cả hai nghiệm trong khi đề đã cho điều kiện để loại một.
 --- ex | HSG | Hai đường phân giác và một đỉnh
 solFig: nc-phan-giac-oxy
-q: Trong mặt phẳng $Oxy$, tam giác $ABC$ có $A(5;\ 1)$, đường phân giác trong của góc $B$ là $d_1: x-y=0$, đường phân giác trong của góc $C$ là $d_2: y=4$. Tìm tọa độ $B$, $C$ rồi tính tổng hai hoành độ.
+q: Nhóm khảo cổ tìm lại móng của một tòa tháp cổ hình tam giác $ABC$ nhưng chỉ còn thấy rõ một góc móng và dấu vết của hai bức tường ngăn. Trong mặt phẳng $Oxy$ của bản đồ khai quật, góc còn lại là $A(5;\ 1)$; hai bức tường ngăn nằm trên đường phân giác trong của góc $B$ là $d_1: x-y=0$ và đường phân giác trong của góc $C$ là $d_2: y=4$. Chừng đó dữ kiện đã đủ để dựng lại cả tam giác. Tìm tọa độ $B$, $C$ rồi tính tổng hai hoành độ.
 ans: 8 | 0.001 |
 ask: $x_B+x_C=$
 hint: Lấy điểm $A_1$ đối xứng với $A$ qua phân giác góc $B$. Điểm $A_1$ nằm trên đường nào của tam giác?
@@ -43,7 +43,7 @@ Với $d_1$: $x-y$ tại $A$ là $4>0$, tại $C$ là $-5<0$, hai điểm khác 
 end: $B(9;\ 9)$, $C(-1;\ 4)$, tổng hai hoành độ bằng 8.
 look: Bước kiểm tra khác phía không phải cho đẹp. Nếu hai đỉnh nằm cùng phía, đường đã cho là phân giác ngoài và đề không có tam giác thỏa mãn.
 --- ex | HSG | Diện tích lớn nhất, một cái bẫy quen thuộc
-q: Cho đường tròn $(C): (x-1)^2+(y-2)^2=16$ có tâm $I$ và điểm $M(2;\ 4)$. Đường thẳng $\Delta$ thay đổi qua $M$ cắt $(C)$ tại $A$, $B$. Tìm giá trị lớn nhất của diện tích tam giác $IAB$ (làm tròn đến hàng phần trăm).
+q: Một hồ nước hình tròn có bờ là đường tròn $(C): (x-1)^2+(y-2)^2=16$, ở tâm $I$ có đài phun nước, tại điểm $M(2;\ 4)$ trong hồ có một trụ đá. Người ta bắc một cây cầu thẳng $\Delta$ đi qua trụ $M$, hai đầu cầu chạm bờ hồ tại $A$, $B$, rồi trồng sen kín phần mặt nước hình tam giác $IAB$. Có thể xoay hướng cầu quanh trụ $M$ để chọn vị trí đẹp nhất. Tìm giá trị lớn nhất của diện tích tam giác $IAB$ (làm tròn kết quả đến hàng phần trăm).
 ans: 7.42 | 0.006 |
 hint: $S=\dfrac12R^2\sin\widehat{AIB}\le 8$. Dấu bằng cần góc $AIB$ vuông. Khi đó khoảng cách từ $I$ đến $\Delta$ phải bằng bao nhiêu?
 hint: Khoảng cách từ $I$ đến một đường thẳng đi qua $M$ không vượt quá $IM$. Tính $IM$.
@@ -63,7 +63,7 @@ look: Nếu $M$ ở xa tâm hơn ($IM\ge 2\sqrt2$) thì giá trị 8 đạt đư
 --- ex | HSG | Tính chất ẩn trong hình vuông
 fig: nc-hinh-vuong
 solFig: nc-hinh-vuong-giai
-q: Trong mặt phẳng $Oxy$, hình vuông $ABCD$ có $D(-1;\ -1)$, $M$ là trung điểm cạnh $AB$, đường thẳng $CM$ có phương trình $2x+y-5=0$, điểm $C$ có tung độ âm. Tìm tọa độ $B$ rồi tính $x_B+y_B$.
+q: Một mảnh sân hình vuông bị mờ gần hết trên bản vẽ cũ. Trong mặt phẳng $Oxy$, người ta chỉ còn đọc được: hình vuông $ABCD$ có $D(-1;\ -1)$, $M$ là trung điểm cạnh $AB$, lối đi $CM$ nằm trên đường thẳng $2x+y-5=0$, điểm $C$ có tung độ âm. Hình vuông giấu trong nó nhiều tính chất, chỉ cần tìm đúng tính chất là khôi phục được bản vẽ. Tìm tọa độ $B$ rồi tính $x_B+y_B$.
 ans: 6 | 0.001 |
 ask: $x_B+y_B=$
 hint: Gọi $N$ là trung điểm $BC$. Trên hình vẽ chính xác, $CM$ và $DN$ trông như thế nào với nhau?
@@ -107,7 +107,7 @@ trap: Quên dấu âm khi khai triển $(2-x)^k$.
 trap: Bỏ sót trường hợp khi lũy thừa của $x$ sinh ra từ hai chỗ.
 trap: Đổi chỉ số xong quên trừ số hạng đầu bị thiếu.
 --- ex | HSG | Hệ số trong lũy thừa của tam thức
-q: Tìm hệ số của $x^4$ trong khai triển $(1+2x-x^2)^6$.
+q: Khi nhân nhiều đa thức giống nhau, máy tính cũng phải đếm xem mỗi lũy thừa của $x$ xuất hiện từ những cách chọn nào. Hãy làm việc đó bằng lập luận: nhân sáu thừa số giống nhau $1+2x-x^2$, ta được đa thức $(1+2x-x^2)^6$. Không cần khai triển toàn bộ, hãy tìm hệ số của $x^4$ trong khai triển $(1+2x-x^2)^6$.
 ans: 15 | 0.001 |
 hint: Gom thành $\left[1+x(2-x)\right]^6$ rồi khai triển nhị thức một lần.
 hint: Số hạng thứ $k$ là $C_6^k\,x^k(2-x)^k$. Lũy thừa thấp nhất là $x^k$, cao nhất là $x^{2k}$. Những $k$ nào sinh ra $x^4$?
@@ -125,7 +125,7 @@ $15-240+240=15$.
 end: Hệ số của $x^4$ bằng 15.
 look: Bất đẳng thức $k\le4\le2k$ giúp em chắc chắn không sót trường hợp. Hãy luôn viết khoảng lũy thừa của mỗi số hạng trước khi tính.
 --- ex | HSG | Tổng có mẫu k + 1
-q: Tìm số nguyên dương $n$ thỏa mãn $C_n^0+\dfrac12C_n^1+\dfrac13C_n^2+\dots+\dfrac1{n+1}C_n^n=\dfrac{1023}{10}$.
+q: Trong một trò chơi, người chơi tung $n$ đồng xu và nhận $\dfrac1{k+1}$ điểm nếu có đúng $k$ đồng ngửa, nghĩa là càng nhiều mặt ngửa thì điểm càng thấp. Có $C_n^k$ kết quả cho đúng $k$ đồng ngửa, nên tổng điểm tính trên tất cả các kết quả có thể xảy ra là $C_n^0+\dfrac12C_n^1+\dfrac13C_n^2+\dots+\dfrac1{n+1}C_n^n$. Mẫu số thay đổi theo từng số hạng nên chưa dùng ngay được công thức nhị thức. Tìm số nguyên dương $n$ thỏa mãn $C_n^0+\dfrac12C_n^1+\dfrac13C_n^2+\dots+\dfrac1{n+1}C_n^n=\dfrac{1023}{10}$.
 ans: 9 | 0.001 |
 hint: Biến đổi $\dfrac{1}{k+1}C_n^k$ bằng giai thừa sao cho $\dfrac1{k+1}$ chui vào trong $(k+1)!$.
 hint: Được $\dfrac{1}{n+1}C_{n+1}^{k+1}$. Giờ tổng chỉ còn các số $C_{n+1}^{j}$.
@@ -165,7 +165,7 @@ step: Thử lại.
 trap: Quên ước âm.
 trap: Chỉ thử vài số rồi kết luận "không còn số nào khác".
 --- ex | HSG | Đưa về tích
-q: Tìm tất cả các cặp số nguyên $(x;\ y)$ thỏa mãn $x^2+xy-2y^2-x+y=5$. Có bao nhiêu cặp?
+q: Một ổ khóa số mở được khi người chơi nhập hai số nguyên $x$, $y$ (có thể âm) thỏa mãn $x^2+xy-2y^2-x+y=5$. Thử từng cặp số thì biết bao giờ mới xong, trong khi chỉ cần viết vế trái thành một tích là số khả năng còn lại rất ít. Tìm tất cả các cặp số nguyên $(x;\ y)$ mở được khóa. Có bao nhiêu cặp?
 ans: 2 | 0.001 | cặp
 hint: Phân tích $x^2+xy-2y^2$ trước. Nó bằng 0 khi $x=y$.
 hint: Vế trái bằng $(x-y)(x+2y-1)$.
@@ -182,7 +182,7 @@ $(4;-1)$: $16-4-2-4-1=5$, đúng. $(-2;-1)$: $4+2-2+2-1=5$, đúng.
 end: Hai cặp: $(4;\ -1)$ và $(-2;\ -1)$.
 look: Khi chưa thấy cách phân tích, thử cộng thêm một hằng số vào hai vế. Nhiều phương trình chỉ thành tích sau khi thêm đúng số cần thiết.
 --- ex | HSG | Số chính phương
-q: Tìm tất cả các số tự nhiên $n$ để $n^2+3n+11$ là số chính phương.
+q: Các bạn có $n^2+3n+11$ viên gạch vuông nhỏ bằng nhau, với $n$ là số tự nhiên, và muốn ghép khít tất cả thành một hình vuông lớn, không thừa viên nào. Với $n=0$ thì có 11 viên, không ghép được; với $n=1$ thì có 15 viên, cũng không được. Tìm tất cả các số tự nhiên $n$ để ghép được, tức là để $n^2+3n+11$ là số chính phương.
 ans: 7 | 0.001 |
 ask: $n=$
 hint: Đặt $n^2+3n+11=k^2$. Muốn có hiệu hai bình phương thì cần biến $n^2+3n$ thành bình phương đúng.
@@ -201,7 +201,7 @@ $n=7$: $49+21+11=81=9^2$, đúng.
 end: $n=7$.
 look: Cách thứ hai là kẹp: với $n>7$ thì $(n+1)^2<n^2+3n+11<(n+2)^2$, tức nằm giữa hai số chính phương liên tiếp nên không chính phương. Chỉ còn thử $n=0;\ 1;\ \dots;\ 7$.
 --- ex | HSG | Chia hết của lũy thừa lớn
-q: Chứng minh $2^{2026}+3^{2026}$ chia hết cho 13.
+q: Một cửa hàng có $2^{2026}+3^{2026}$ viên kẹo và muốn đóng vào các hộp, mỗi hộp đúng 13 viên. Con số này dài gần một nghìn chữ số nên không máy tính cầm tay nào tính nổi. Thế nhưng chỉ cần quan sát số dư là biết kẹo sẽ được đóng hết, không thừa viên nào. Chứng minh $2^{2026}+3^{2026}$ chia hết cho 13.
 hint: $2026=2\cdot1013$. Viết lại theo $4$ và $9$.
 hint: $4+9=13$, và 1013 là số lẻ.
 # Quan sát trước khi tính
@@ -234,7 +234,7 @@ step: So sánh trạng thái đầu và cuối.
 trap: Số ngăn bằng số vật: chưa kết luận được gì.
 trap: Đoán bất biến từ một ví dụ mà không chứng minh cho thao tác tổng quát.
 --- ex | HSG | Chọn đúng cái ngăn
-q: Từ các số $1;\ 2;\ 3;\ \dots;\ 2026$ lấy ra 1014 số bất kì. Chứng minh trong các số lấy ra luôn có hai số mà số này chia hết cho số kia.
+q: Có 2026 tấm thẻ đánh số $1;\ 2;\ 3;\ \dots;\ 2026$. Một bạn nhắm mắt rút ra 1014 tấm bất kì, tức là nhiều hơn một nửa số thẻ đúng một tấm. Người dẫn trò tuyên bố: "Dù bạn rút thế nào, tôi cũng tìm được hai tấm mà số trên tấm này chia hết cho số trên tấm kia". Chứng minh người dẫn trò luôn đúng, tức là trong 1014 số lấy ra từ các số $1;\ 2;\ 3;\ \dots;\ 2026$ luôn có hai số mà số này chia hết cho số kia.
 hint: Hai số nào thì chắc chắn chia hết cho nhau? Chẳng hạn hai số chỉ khác nhau một lũy thừa của 2.
 hint: Viết mỗi số thành $2^k\cdot m$ với $m$ lẻ. Có bao nhiêu giá trị $m$?
 # Tìm cái ngăn
@@ -246,7 +246,7 @@ Lấy 1014 số thì có ít nhất hai số cùng phần lẻ: $a=2^i m$, $b=2^
 end: Luôn có hai số mà số này chia hết cho số kia.
 look: Con số 1014 là tốt nhất: 1013 số $1014;\ 1015;\ \dots;\ 2026$ không có hai số nào chia hết cho nhau, vì gấp đôi số nhỏ nhất đã là 2028. Viết thêm nhận xét này cho thấy em hiểu bài đến tận cùng.
 --- ex | HSG | Tích không đổi
-q: Trên bảng viết 2026 số $1;\ \dfrac12;\ \dfrac13;\ \dots;\ \dfrac1{2026}$. Mỗi bước, ta xóa hai số $a$, $b$ bất kì và viết lại một số $a+b+ab$. Sau 2025 bước, trên bảng còn đúng một số. Số đó bằng bao nhiêu?
+q: Trên bảng viết 2026 số $1;\ \dfrac12;\ \dfrac13;\ \dots;\ \dfrac1{2026}$. Cả lớp chơi một trò: mỗi bước, một bạn lên xóa hai số $a$, $b$ bất kì và viết lại một số $a+b+ab$. Sau 2025 bước, trên bảng còn đúng một số. Hai tổ chơi trên hai tấm bảng, xóa theo thứ tự khác hẳn nhau mà cuối cùng lại ra cùng một kết quả. Hỏi số đó bằng bao nhiêu?
 ans: 2026 | 0.001 |
 hint: Kết quả không phụ thuộc thứ tự xóa, vậy phải có một đại lượng không đổi. Tổng có đổi không?
 hint: $a+b+ab+1=(a+1)(b+1)$.
@@ -262,7 +262,7 @@ Lúc cuối còn một số $x$: $T=x+1$. Vậy $x=2026$.
 end: Số cuối cùng bằng 2026.
 look: Thao tác $a+b+ab$, $\dfrac{ab}{a+b}$, $\sqrt{a^2+b^2}$ trông khác nhau nhưng đều có bất biến dạng tích hoặc tổng: lần lượt là tích các $(a+1)$, tổng các $\dfrac1a$, tổng các $a^2$. Hãy tìm hàm $g$ sao cho $g$ của số mới bằng tổng hoặc tích các $g$ của hai số cũ.
 --- ex | HSG | Bất biến chẵn lẻ
-q: Trên bảng viết các số $1;\ 2;\ 3;\ \dots;\ 2026$. Mỗi bước, ta xóa hai số bất kì và viết lại giá trị tuyệt đối của hiệu hai số đó. Sau 2025 bước còn một số. Chứng minh số đó khác 0.
+q: Trên bảng viết các số $1;\ 2;\ 3;\ \dots;\ 2026$. Mỗi bước, một bạn lên xóa hai số bất kì và viết lại giá trị tuyệt đối của hiệu hai số đó. Sau 2025 bước còn một số. Bạn Phúc đặt mục tiêu làm cho số cuối cùng bằng 0 và thử rất nhiều thứ tự xóa khác nhau nhưng đều thất bại. Chứng minh rằng Phúc không thể thành công: số còn lại luôn khác 0.
 hint: Số cuối phụ thuộc cách xóa, nên đừng tìm giá trị của nó. Hãy tìm một tính chất luôn giữ được.
 hint: $|a-b|$ và $a+b$ có cùng tính chẵn lẻ.
 # Đặt câu hỏi đúng
@@ -300,7 +300,7 @@ trap: Dùng góc mà không để ý vị trí điểm. Nếu có nhiều trư�
 --- ex | HSG | Vì sao OA vuông góc với EF
 fig: nc-oa-ef
 solFig: nc-oa-ef-giai
-q: Cho tam giác nhọn $ABC$ nội tiếp đường tròn tâm $O$, các đường cao $BE$, $CF$ ($E\in AC$, $F\in AB$). Chứng minh $OA\perp EF$.
+q: Trên mô hình đồng hồ, mặt tròn tâm $O$ ngoại tiếp khung tam giác nhọn $ABC$, hai thanh $BE$, $CF$ là hai đường cao của tam giác ($E\in AC$, $F\in AB$). Người thợ gắn thêm thanh $OA$ từ tâm đến đỉnh và thanh $EF$ nối chân hai đường cao, rồi nhận thấy dù đổi hình dạng tam giác thế nào thì hai thanh này vẫn vuông góc. Cho tam giác nhọn $ABC$ nội tiếp đường tròn tâm $O$ với các đường cao $BE$, $CF$ như trên. Chứng minh $OA\perp EF$.
 hint: Đường nào luôn vuông góc với $OA$ tại $A$? Nếu $EF$ song song với đường đó thì xong.
 hint: Kẻ tiếp tuyến $Ax$ của $(O)$. So sánh góc $xAB$ với góc $AFE$ qua góc $ACB$.
 # Chuyển "vuông góc" thành "song song"
@@ -318,7 +318,7 @@ look: Kết quả này là "viên gạch" dùng lại rất nhiều. Ví dụ, n
 --- ex | HSG | Ba điểm thẳng hàng
 fig: nc-phm
 solFig: nc-phm-giai
-q: Cho tam giác nhọn $ABC$ ($AB<AC$) nội tiếp đường tròn $(O)$, các đường cao $BE$, $CF$ cắt nhau tại $H$, $M$ là trung điểm $BC$. Đường tròn ngoại tiếp tam giác $AEF$ cắt $(O)$ tại điểm $P$ khác $A$. Chứng minh $P$, $H$, $M$ thẳng hàng.
+q: Dùng phần mềm hình học động, một học sinh vẽ tam giác nhọn $ABC$ ($AB<AC$) nội tiếp đường tròn $(O)$, các đường cao $BE$, $CF$ cắt nhau tại $H$, $M$ là trung điểm $BC$. Bạn vẽ thêm đường tròn ngoại tiếp tam giác $AEF$ và thấy nó cắt $(O)$ tại điểm $P$ khác $A$. Kéo các đỉnh đến đâu, ba điểm $P$, $H$, $M$ trên màn hình vẫn luôn nằm trên một đường thẳng. Chứng minh $P$, $H$, $M$ thẳng hàng.
 hint: Đường tròn $(AEF)$ có đường kính nào? Khi đó góc $APH$ bằng bao nhiêu?
 hint: Vẽ đường kính $AK$ của $(O)$. Góc $APK$ bằng bao nhiêu, và tứ giác $BHCK$ là hình gì?
 # Đọc hai đường tròn đi qua A và P

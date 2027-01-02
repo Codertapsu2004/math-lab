@@ -1,8 +1,8 @@
 intro: Ở mỗi câu, việc đầu tiên là chọn hệ trục sao cho phương trình parabol gọn nhất. Sau khi tính xong, em nhớ trả lời đúng đại lượng mà đề hỏi và đúng đơn vị.
 
-@ Đo chiều cao cổng mà không cần trèo | 1
-Một cổng chào có dạng parabol, khoảng cách giữa hai chân cổng trên mặt đất là 8 m. Một người cao 1,6 m đứng thẳng tại vị trí cách chân cổng gần nhất 0,5 m thì đỉnh đầu vừa chạm vào vòm cổng.
-Tính chiều cao của cổng theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+@ Đo cổng chào mà không cần trèo | 1
+Đầu làng của Nam vừa dựng một cổng chào hình parabol. Nam tò mò muốn biết cổng cao bao nhiêu nhưng không có thang, trong tay chỉ có một chiếc thước dây. Nam đo được khoảng cách giữa hai chân cổng trên mặt đất là 8 m. Sau đó, Nam nhờ bố cao 1,6 m đứng thẳng, nhích dần vào phía trong cho đến khi đỉnh đầu vừa chạm vòm cổng; lúc ấy bố đứng cách chân cổng gần nhất 0,5 m.
+Chỉ với hai số đo đó, em hãy tính chiều cao của cổng theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.72
 \truc{-0.8}{9}{-0.6}{7.8}
 \draw[very thick,xanh] plot[domain=0:8,samples=80] (\x,{0.42667*\x*(8-\x)});
@@ -19,8 +19,8 @@ Chọn gốc tọa độ tại chân cổng bên trái, trục hoành dọc theo
 ~chk
 a=sp.symbols('a'); s=sp.solve(a*sp.Rational(1,2)*(8-sp.Rational(1,2))-sp.Rational(16,10),a)[0]; r=s*16
 
-@ Tia nước trong công viên | 1
-Một vòi phun nước đặt ở độ cao 1,2 m so với mặt đất. Tia nước có dạng một phần của parabol, đạt độ cao lớn nhất 2 m tại điểm cách vòi 1 m theo phương ngang.
+@ Giữ cho lối đi bộ luôn khô ráo | 1
+Công viên gần nhà em mới lắp một vòi phun nước đặt ở độ cao 1,2 m so với mặt đất. Tia nước bay lên rồi rơi xuống theo một phần của parabol, đạt độ cao lớn nhất 2 m tại điểm cách vòi 1 m theo phương ngang. Ban quản lí muốn lát một lối đi bộ ngay phía ngoài chỗ nước rơi để người đi dạo không bị ướt.
 Hỏi tia nước chạm đất tại điểm cách chân vòi bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=1.7
 \truc{-0.3}{3.1}{-0.3}{2.5}
@@ -37,9 +37,9 @@ Vậy tia nước chạm đất cách chân vòi khoảng 2,58 m.
 ~chk
 r=root(lambda x:2-0.8*(x-1)**2,1,10)
 
-@ Cú ném bóng rổ | 1
-Trong một trận bóng rổ, cầu thủ ném bóng từ độ cao 2 m. Vành rổ ở độ cao 3,05 m và cách cầu thủ 4 m theo phương ngang. Quỹ đạo của quả bóng là một phần của parabol, quả bóng lên cao nhất khi cách cầu thủ 2,5 m theo phương ngang và sau đó rơi đúng vào tâm vành rổ.
-Tính độ cao lớn nhất của quả bóng so với mặt sân theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
+@ Cú ném quyết định | 1
+Trận chung kết bóng rổ của trường chỉ còn vài giây. Từ độ cao 2 m, đội trưởng ném quả bóng về phía rổ. Vành rổ ở độ cao 3,05 m và cách vị trí ném 4 m theo phương ngang. Quả bóng bay theo một phần của parabol, lên cao nhất khi cách người ném 2,5 m theo phương ngang rồi rơi đúng vào tâm vành rổ trong tiếng reo của khán giả.
+Xem lại đoạn phim quay chậm, thầy giáo đố cả lớp tính độ cao lớn nhất của quả bóng so với mặt sân. Em hãy tính theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=1.05
 \truc{-0.5}{5}{-0.5}{4.3}
 \draw[very thick,xanh,dashed] plot[domain=0:4,samples=60] (\x,{3.640625-0.2625*(\x-2.5)*(\x-2.5)});
@@ -57,9 +57,9 @@ Do đó $k=2+6,25\cdot0,2625=3,640625\approx3,64$ (m).
 ~chk
 A_=np.array([[6.25,1],[2.25,1]]); r=np.linalg.solve(A_,[2,3.05])[1]
 
-@ Bộ thu của chảo ăng-ten | 1
-Một chảo ăng-ten có mặt cắt qua trục là một phần của parabol. Miệng chảo có đường kính 3 m và độ sâu của chảo là 0,6 m. Để thu tín hiệu tốt nhất, bộ thu phải đặt tại tiêu điểm của parabol.
-Hỏi bộ thu phải đặt cách đáy chảo bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
+@ Vì sao ăng-ten có hình chảo? | 1
+Chảo ăng-ten có hình lòng chảo parabol vì mọi tia sóng đi song song với trục, sau khi phản xạ trên mặt chảo, đều dồn về một điểm là tiêu điểm. Bác thợ đang lắp một chiếc chảo có mặt cắt qua trục là một phần của parabol, đường kính miệng 3 m và độ sâu 0,6 m. Để thu tín hiệu tốt nhất, bác phải gắn bộ thu đúng tại tiêu điểm của parabol.
+Hỏi bác thợ phải gắn bộ thu cách đáy chảo bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=1.5
 \draw[very thick,xanh] plot[domain=-1.5:1.5,samples=60] (\x,{\x*\x*0.26667});
 \draw[dashed] (-1.5,0.6)--(1.5,0.6) (0,0)--(0,1.5);
@@ -80,9 +80,9 @@ def cut(x):
 assert abs(cut(0.3)-cut(1.4))<1e-9
 r=cut(1.0)
 
-@ Viền nhôm của cửa kính vòm | 2
-Một ô cửa có dạng parabol với hai chân cách nhau 6 m và đỉnh cao 9 m so với nền. Người ta lắp vào đó một tấm kính hình chữ nhật có một cạnh nằm trên nền, hai đỉnh còn lại nằm trên vòm parabol như hình vẽ. Viền nhôm được bọc quanh tấm kính.
-Hỏi độ dài viền nhôm lớn nhất có thể là bao nhiêu mét?
+@ Khung kính dưới mái vòm | 2
+Một quán cà phê sách có lối vào hình parabol, hai chân cách nhau 6 m và đỉnh cao 9 m so với nền. Chủ quán muốn lắp vào đó một tấm kính hình chữ nhật có một cạnh nằm trên nền, hai đỉnh còn lại nằm trên vòm parabol như hình vẽ. Quanh tấm kính sẽ bọc một đường viền nhôm gắn đèn, và chủ quán thích đường đèn càng dài càng tốt.
+Hỏi viền nhôm bọc quanh tấm kính có thể dài nhất là bao nhiêu mét?
 ~fig x=0.75cm,y=0.48cm
 \fill[nen] (-1,0) rectangle (1,8);
 \truc{-3.8}{4}{-0.9}{10.3}
@@ -100,8 +100,8 @@ Vậy viền nhôm dài nhất là 20 m, khi tấm kính rộng 2 m và cao 8 m.
 ~chk
 r=gmax(lambda x:2*(2*x+9-x*x),0,3)
 
-@ Hai quả pháo hoa gặp nhau | 2
-Quả pháo hoa thứ nhất được bắn thẳng đứng từ mặt đất với độ cao sau $t$ giây là $h(t)=40t-5t^2$ (mét). Hai giây sau, từ một ống phóng đặt ngay cạnh đó, quả pháo hoa thứ hai được bắn lên với cùng quy luật chuyển động tính từ lúc nó rời ống.
+@ Màn pháo hoa đêm giao thừa | 2
+Trong màn pháo hoa đêm giao thừa, quả pháo thứ nhất được bắn thẳng đứng từ mặt đất, độ cao sau $t$ giây là $h(t)=40t-5t^2$ (mét). Hai giây sau, từ một ống phóng đặt ngay cạnh đó, quả pháo thứ hai được bắn lên với cùng quy luật chuyển động tính từ lúc nó rời ống. Đạo diễn muốn hai quả cùng nổ đúng lúc chúng ngang bằng nhau trên bầu trời.
 Hỏi hai quả pháo hoa ở cùng độ cao khi cách mặt đất bao nhiêu mét?
 ~sfig x=0.75cm,y=0.05cm
 \draw[->] (-0.3,0)--(11,0) node[below]{$t$ (s)};\draw[->] (0,-6)--(0,92) node[left]{$h$ (m)};
@@ -121,8 +121,8 @@ Khai triển vế phải được $-5t^2+60t-100$, suy ra $20t=100$, tức là $
 ~chk
 t=root(lambda t:40*t-5*t*t-(40*(t-2)-5*(t-2)**2),2.5,8); r=40*t-5*t*t
 
-@ Giá vé khi khán phòng có giới hạn | 2
-Một rạp kịch đang bán vé với giá 50 nghìn đồng và mỗi buổi có 300 khán giả. Khảo sát cho thấy cứ giảm giá vé 1 nghìn đồng thì mỗi buổi có thêm 10 khán giả. Tuy nhiên khán phòng chỉ có 360 chỗ ngồi.
+@ Giảm giá vé bao nhiêu thì vừa? | 2
+Một rạp kịch thiếu nhi đang bán vé với giá 50 nghìn đồng và mỗi buổi có 300 khán giả. Muốn thêm nhiều bạn nhỏ được xem kịch, rạp định giảm giá vé. Kết quả khảo sát cho thấy cứ giảm 1 nghìn đồng thì mỗi buổi có thêm 10 khán giả. Tuy nhiên, khán phòng chỉ có 360 chỗ ngồi nên không thể giảm giá mãi để kéo thêm người xem.
 Hỏi rạp nên bán vé với giá bao nhiêu nghìn đồng để doanh thu mỗi buổi lớn nhất?
 ~sfig x=0.42cm,y=0.055cm
 \draw[->] (-1,0)--(19,0) node[below]{$x$};\draw[->] (0,-4)--(0,42) node[left]{$R$};
@@ -141,8 +141,8 @@ Vậy giá vé nên là $50-6=44$ nghìn đồng, khi đó rạp vừa kín ch�
 ~chk
 r=max(((50-x)*(300+10*x),50-x) for x in range(0,7))[1]
 
-@ Dây điện giữa hai cột không bằng nhau | 2
-Một đoạn dây điện mắc giữa hai cột thẳng đứng cách nhau 30 m, điểm mắc dây trên cột thứ nhất cao 10 m, trên cột thứ hai cao 7 m. Dây võng xuống và được coi gần đúng là một phần của parabol có trục đối xứng thẳng đứng; điểm thấp nhất của dây cách mặt đất 6 m và nằm giữa hai cột.
+@ Đường dây điện qua sườn đồi | 2
+Trên đường về quê, em thấy những đường dây điện mắc giữa hai cột luôn võng xuống một chút. Một đoạn dây mắc giữa hai cột thẳng đứng cách nhau 30 m; điểm mắc dây trên cột thứ nhất cao 10 m, trên cột thứ hai cao 7 m. Đoạn dây được coi gần đúng là một phần của parabol có trục đối xứng thẳng đứng, điểm thấp nhất của dây cách mặt đất 6 m và nằm giữa hai cột. Đội kĩ thuật cần treo biển cảnh báo ngay dưới điểm thấp nhất này.
 Hỏi điểm thấp nhất của dây cách cột thứ nhất bao nhiêu mét theo phương ngang?
 ~fig x=0.22cm,y=0.35cm
 \draw[thick] (-2,0)--(33,0);\draw[line width=2.2pt] (0,0)--(0,10.4) (30,0)--(30,7.4);
@@ -160,8 +160,8 @@ Vậy điểm thấp nhất cách cột thứ nhất 20 m.
 ~chk
 r=root(lambda h:4/h**2-1/(30-h)**2,1,29)
 
-@ Thuyền qua vòm cầu khi nước dâng | 2
-Một cây cầu đá có vòm hình parabol. Ở mực nước bình thường, khoảng cách giữa hai chân vòm trên mặt nước là 20 m và đỉnh vòm cao 4 m so với mặt nước. Sau trận mưa lớn, mực nước dâng lên 1 m. Một chiếc thuyền chở các thùng hàng xếp thành khối hộp có mặt cắt ngang là hình chữ nhật rộng 12 m, đi vào chính giữa vòm cầu.
+@ Chiếc thuyền và cây cầu đá mùa nước nổi | 2
+Một cây cầu đá bắc qua sông có vòm hình parabol. Ở mực nước bình thường, khoảng cách giữa hai chân vòm trên mặt nước là 20 m và đỉnh vòm cao 4 m so với mặt nước. Sau mấy ngày mưa lớn, mực nước đã dâng lên 1 m. Một chiếc thuyền chở hàng cứu trợ, hàng xếp thành khối hộp có mặt cắt ngang là hình chữ nhật rộng 12 m, chuẩn bị đi vào chính giữa vòm cầu. Người lái thuyền cần biết phải dỡ bớt hàng xuống đến mức nào.
 Hỏi khi đó khối hàng (tính từ mặt nước) được phép cao tối đa bao nhiêu mét để thuyền lọt qua vòm cầu?
 ~fig x=0.36cm,y=0.62cm
 \fill[cyan!18] (-11.5,-0.9) rectangle (11.5,1);
@@ -180,8 +180,8 @@ Mực nước đã dâng 1 m nên khoảng cách từ mặt nước mới đến
 ~chk
 a=-4/100; r=4+a*36-1
 
-@ Hai con tàu đến gần nhau nhất | 2
-Lúc 8 giờ, tàu $A$ ở vị trí $O$, tàu $B$ ở cách $O$ 60 km về phía đông. Tàu $A$ chạy về phía bắc với vận tốc 40 km/h, tàu $B$ chạy về phía tây (hướng về $O$) với vận tốc 30 km/h. Cả hai tàu giữ nguyên hướng và vận tốc.
+@ Khoảng cách an toàn trên biển | 2
+Trên màn hình ra-đa lúc 8 giờ, tàu $A$ ở vị trí $O$, tàu $B$ ở cách $O$ 60 km về phía đông. Tàu $A$ chạy về phía bắc với vận tốc 40 km/h, tàu $B$ chạy về phía tây (hướng về $O$) với vận tốc 30 km/h. Cả hai tàu giữ nguyên hướng và vận tốc. Người trực trạm phải báo động nếu hai tàu đến quá gần nhau, nên anh cần biết trước lúc gần nhất chúng còn cách nhau bao xa.
 Hỏi khoảng cách nhỏ nhất giữa hai tàu là bao nhiêu kilômét?
 ~fig scale=0.9
 \draw[->] (-0.6,0)--(6.6,0) node[below]{Đông};\draw[->] (0,-0.5)--(0,3.9) node[left]{Bắc};
@@ -200,8 +200,8 @@ Vậy khoảng cách nhỏ nhất giữa hai tàu là 48 km.
 ~chk
 r=gmin(lambda t:hypot(40*t,60-30*t),0,5)
 
-@ Dữ liệu độ cao của thiết bị bay | 2
-Một thiết bị bay không người lái chuyển động sao cho độ cao $h$ (mét) là hàm số bậc hai của thời gian $t$ (giây). Cảm biến ghi lại: tại $t=1$ độ cao là 13 m, tại $t=2$ độ cao là 20 m, tại $t=4$ độ cao là 22 m.
+@ Ba lần đọc số của cảm biến | 2
+Câu lạc bộ STEM thử nghiệm một thiết bị bay tự làm. Trong lần bay thử, độ cao $h$ (mét) của thiết bị là hàm số bậc hai của thời gian $t$ (giây). Do pin yếu, cảm biến chỉ kịp gửi về ba số liệu: tại $t=1$ độ cao là 13 m, tại $t=2$ độ cao là 20 m, tại $t=4$ độ cao là 22 m. Cả nhóm tiếc nuối vì không biết thiết bị đã bay cao đến đâu, nhưng một bạn nói: "Ba số liệu là đủ để tính được rồi!".
 Hỏi độ cao lớn nhất mà thiết bị đạt được là bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
 ~ans 23,1 | m
 ~sol
@@ -213,9 +213,9 @@ Hàm số đạt giá trị lớn nhất tại $t=\dfrac{13}{4}=3,25$, giá tr�
 ~chk
 p=np.polyfit([1,2,4],[13,20,22],2); r=p[2]-p[1]**2/(4*p[0])
 
-@ Con đường nối đường sắt với bờ sông | 3
-Trên bản đồ với hệ trục $Oxy$ (đơn vị trên mỗi trục là 1 km), bờ sông là một phần của parabol $y=x^2$ và tuyến đường sắt là đường thẳng $y=2x-4$. Người ta muốn làm một con đường thẳng ngắn nhất nối một điểm trên bờ sông với một điểm trên đường sắt.
-Hỏi con đường đó dài bao nhiêu kilômét (làm tròn kết quả đến hàng phần trăm)?
+@ Con đường từ bến sông ra ga tàu | 3
+Một huyện muốn mở con đường chở nông sản từ bến sông ra đường sắt, đường càng ngắn thì càng đỡ tốn kinh phí. Trên bản đồ với hệ trục $Oxy$ (đơn vị trên mỗi trục là 1 km), bờ sông là một phần của parabol $y=x^2$ và tuyến đường sắt là đường thẳng $y=2x-4$. Bến bốc hàng có thể đặt ở bất kì điểm nào trên bờ sông, ga có thể đặt ở bất kì điểm nào trên đường sắt, và con đường nối bến với ga là một đoạn thẳng.
+Hỏi con đường ngắn nhất dài bao nhiêu kilômét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.85
 \fill[cyan!18] (-1.9,3.9)--plot[domain=-1.95:2,samples=60] (\x,{\x*\x})--(2,3.9)--cycle;
 \truc{-2.4}{4.6}{-2.4}{4.5}
@@ -232,8 +232,8 @@ Vậy con đường ngắn nhất dài $\dfrac{3}{\sqrt5}\approx1,34$ km, nối 
 ~chk
 r=gmin(lambda x:gmin(lambda u:hypot(u-x,2*u-4-x*x),-3,6,300),-2,3,300)
 
-@ Chỗ nối của máng trượt | 3
-Trong công viên nước, một máng trượt gồm hai phần: phần trên là đoạn thẳng bắt đầu từ điểm $A$ ở độ cao 8 m, phần dưới là một cung của parabol có đỉnh $D$ nằm trên mặt đất. Trong hệ trục $Oxy$ (đơn vị mét) với $A(0;8)$, parabol có phương trình $y=\dfrac14(x-6)^2$. Để người trượt không bị xóc, đoạn thẳng phải tiếp xúc với parabol tại chỗ nối $T$, và $T$ nằm giữa $A$ và $D$ theo phương ngang.
+@ Máng trượt không bị xóc | 3
+Ở công viên nước, máng trượt mà em thích nhất gồm hai phần: phần trên là đoạn thẳng bắt đầu từ điểm $A$ ở độ cao 8 m, phần dưới là một cung của parabol có đỉnh $D$ nằm trên mặt đất. Trong bản thiết kế với hệ trục $Oxy$ (đơn vị mét) và $A(0;8)$, parabol có phương trình $y=\dfrac14(x-6)^2$. Để người trượt không bị xóc, đoạn thẳng phải tiếp xúc với parabol tại chỗ nối $T$, và $T$ nằm giữa $A$ và $D$ theo phương ngang.
 Hỏi chỗ nối $T$ ở độ cao bao nhiêu mét so với mặt đất?
 ~fig scale=0.8
 \truc{-0.7}{8.3}{-0.6}{9}
@@ -252,9 +252,9 @@ Nghiệm kép là $x=6+2k$. Với $k=-4$ thì $x=-2$, điểm này ở bên trá
 ~chk
 x=root(lambda x:0.25*(x-6)**2+0.5*(x-6)*(0-x)-8,0.1,6); r=0.25*(x-6)**2
 
-@ Viên bi trong chiếc cốc parabol | 3
-Lòng một chiếc cốc thủy tinh là mặt tròn xoay có mặt cắt qua trục là parabol $y=\dfrac{x^2}{7}$ (đơn vị trên hai trục là xentimét). Người ta thả nhẹ một viên bi hình cầu vào cốc và nhận thấy viên bi chạm đúng điểm thấp nhất của đáy cốc.
-Hỏi bán kính viên bi lớn nhất có thể là bao nhiêu xentimét?
+@ Viên bi trong chiếc cốc thủy tinh | 3
+Bé Na thả những viên bi to nhỏ khác nhau vào một chiếc cốc và phát hiện một điều lạ: viên bi nhỏ nằm gọn dưới đáy, còn viên bi quá to thì bị mắc lại trên thành cốc, không chạm được đáy. Lòng chiếc cốc là mặt tròn xoay có mặt cắt qua trục là parabol $y=\dfrac{x^2}{7}$ (đơn vị trên hai trục là xentimét).
+Hỏi viên bi hình cầu chạm được đúng điểm thấp nhất của đáy cốc có bán kính lớn nhất là bao nhiêu xentimét?
 ~fig scale=0.42
 \draw[->] (-8.2,0)--(8.4,0) node[below]{$x$};\draw[->] (0,-0.8)--(0,9.4) node[left]{$y$};
 \draw[very thick,xanh] plot[domain=-7.6:7.6,samples=80] (\x,{\x*\x/7});
@@ -278,8 +278,8 @@ for _ in range(60):
     else: hi=m
 r=round(lo,4)
 
-@ Màn hình dưới mái vòm | 3
-Mái của một sân khấu có dạng parabol với hai chân cách nhau 12 m, đỉnh cao 6 m so với mặt sàn. Ban tổ chức treo một màn hình hình chữ nhật có chiều rộng gấp đôi chiều cao, cạnh dưới song song với mặt sàn và cách mặt sàn 2 m. Hai góc trên của màn hình chạm vào mái vòm như hình vẽ.
+@ Màn hình lớn cho đêm nhạc | 3
+Chuẩn bị đêm nhạc ngoài trời, ban tổ chức dựng một sân khấu có mái hình parabol, hai chân cách nhau 12 m, đỉnh cao 6 m so với mặt sàn. Phía trong treo một màn hình hình chữ nhật có chiều rộng gấp đôi chiều cao, cạnh dưới song song với mặt sàn và cách mặt sàn 2 m để ca sĩ không che mất hình. Khán giả ngồi xa nên màn hình được làm to hết cỡ: hai góc trên của nó chạm vào mái vòm như hình vẽ.
 Tính chiều rộng của màn hình theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.62
 \draw[thick] (-7,0)--(7,0);

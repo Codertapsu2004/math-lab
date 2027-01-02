@@ -1,7 +1,7 @@
 intro: Khoản trả góp, quả bóng nảy hay hình vẽ lặp lại vô hạn đều có thể viết thành cấp số. Em hãy viết ra vài số hạng đầu để nhận biết quy luật, rồi mới chọn công thức.
 
-@ Số hàng ghế của nhà hát | 1
-Một nhà hát ngoài trời có hàng ghế đầu tiên gồm 20 ghế, mỗi hàng sau nhiều hơn hàng liền trước 2 ghế. Tổng số ghế của nhà hát là 780.
+@ Nhà hát ngoài trời bên sườn đồi | 1
+Một nhà hát ngoài trời được xây theo sườn đồi, càng lên cao hàng ghế càng dài. Hàng ghế đầu tiên gồm 20 ghế, mỗi hàng sau nhiều hơn hàng liền trước 2 ghế. Nhân viên bán vé cho biết khi kín chỗ, nhà hát đón được đúng 780 khán giả, mỗi người một ghế.
 Hỏi nhà hát có bao nhiêu hàng ghế?
 ~fig scale=0.5
 \foreach \r in {1,2,3,4}{\pgfmathsetmacro{\R}{2+0.9*\r}\pgfmathtruncatemacro{\n}{5+2*\r}\foreach \i in {1,...,\n}{\filldraw[fill=nen,thick] ({200+140*(\i-1)/(\n-1)}:\R) circle (0.22);}}
@@ -15,8 +15,8 @@ Vì $n$ nguyên dương nên $n=20$. Vậy nhà hát có 20 hàng ghế.
 ~chk
 r=next(n for n in range(1,100) if sum(20+2*k for k in range(n))==780)
 
-@ Quả bóng nảy | 1
-Từ độ cao 10 m, người ta thả một quả bóng cao su xuống mặt sàn cứng. Mỗi lần chạm sàn, bóng nảy lên theo phương thẳng đứng đến độ cao bằng $\dfrac34$ độ cao của lần rơi ngay trước đó. Giả sử bóng nảy mãi theo quy luật này.
+@ Quả bóng nảy mãi không thôi | 1
+Từ ban công ở độ cao 10 m, Tuấn thả một quả bóng cao su xuống sân bê tông. Mỗi lần chạm sân, bóng nảy lên theo phương thẳng đứng đến độ cao bằng $\dfrac34$ độ cao của lần rơi ngay trước đó. Giả sử bóng nảy mãi theo quy luật này. Tuấn nghĩ nếu bóng nảy vô số lần thì quãng đường phải dài vô tận, nhưng thầy giáo nói không phải vậy.
 Hỏi tổng quãng đường bóng di chuyển (cả lên và xuống) bằng bao nhiêu mét?
 ~fig x=0.75cm,y=0.32cm
 \draw[thick] (-0.6,0)--(8.2,0);\draw[->,thick,cam] (0,10)--(0,0.15);\foreach \h/\x in {7.5/1,5.625/2.6,4.219/4.1,3.164/5.5}{\draw[->,thick,xanh] (\x,0)--(\x,\h);\draw[->,thick,cam] (\x+0.45,\h)--(\x+0.45,0.15);}
@@ -29,9 +29,9 @@ Tổng quãng đường là $10+2\cdot30=70$ m.
 ~chk
 r=round(10+2*sum(10*0.75**k for k in range(1,400)),7)
 
-@ Chuỗi hình vuông lồng nhau | 1
-Cho hình vuông có cạnh 6 cm. Nối trung điểm các cạnh của hình vuông này ta được hình vuông thứ hai, nối trung điểm các cạnh của hình vuông thứ hai ta được hình vuông thứ ba, và cứ tiếp tục như vậy mãi.
-Tính tổng diện tích của tất cả các hình vuông (kể cả hình vuông ban đầu) theo đơn vị xentimét vuông.
+@ Bức tranh hình vuông lồng nhau | 1
+Trong giờ mĩ thuật, Chi vẽ một hình vuông cạnh 6 cm. Nối trung điểm các cạnh của nó, bạn được hình vuông thứ hai; nối trung điểm các cạnh của hình vuông thứ hai, bạn được hình vuông thứ ba. Chi tưởng tượng mình cứ vẽ tiếp như vậy mãi và cắt từ giấy màu tất cả các hình vuông đó.
+Tính tổng diện tích giấy màu của tất cả các hình vuông (kể cả hình vuông ban đầu) theo đơn vị xentimét vuông.
 ~fig scale=0.6
 \draw[thick,fill=nen!50] (0,0) rectangle (6,6);\draw[thick,fill=vang] (3,0)--(6,3)--(3,6)--(0,3)--cycle;\draw[thick,fill=nen] (1.5,1.5) rectangle (4.5,4.5);\draw[thick,fill=vang] (3,1.5)--(4.5,3)--(3,4.5)--(1.5,3)--cycle;\draw[thick,fill=nen!50] (2.25,2.25) rectangle (3.75,3.75);\node[below] at (3,0) {6 cm};
 ~ans 72 | cm²
@@ -43,8 +43,8 @@ Vậy tổng diện tích bằng 72 cm².
 ~chk
 r=round(sum(36*0.5**k for k in range(200)),8)
 
-@ Tam giác vuông có cạnh lập thành cấp số cộng | 1
-Một mảnh đất hình tam giác vuông có độ dài ba cạnh lập thành một cấp số cộng. Biết chu vi của mảnh đất là 60 m.
+@ Mảnh đất có ba cạnh cách đều | 1
+Gia đình chú Lâm mua một mảnh đất hình tam giác vuông. Khi đo để làm hàng rào, chú nhận ra độ dài ba cạnh lập thành một cấp số cộng, tức là cạnh sau dài hơn cạnh trước một khoảng như nhau. Cuộn lưới 60 m mà chú mua vừa đủ để rào kín chu vi.
 Tính diện tích của mảnh đất theo đơn vị mét vuông.
 ~ans 150 | m²
 ~sol
@@ -56,8 +56,8 @@ Ba cạnh là 15 m, 20 m, 25 m. Diện tích mảnh đất là $\dfrac12\cdot15\
 ~chk
 d=root(lambda d:(20-d)**2+400-(20+d)**2,0,19.9); r=(20-d)*20/2
 
-@ Tin nhắn lan truyền | 2
-Một người gửi một tin nhắn cho 3 người khác. Ở mỗi vòng tiếp theo, mỗi người vừa nhận được tin ở vòng trước lại gửi cho 3 người mới (chưa từng nhận tin).
+@ Một tin nhắn lan đi nhanh đến mức nào? | 2
+Trước khi bấm nút chia sẻ, hãy nghĩ xem một tin nhắn có thể lan xa đến đâu. Giả sử một người gửi một tin nhắn cho 3 người khác. Ở mỗi vòng tiếp theo, mỗi người vừa nhận được tin ở vòng trước lại gửi cho 3 người mới (chưa từng nhận tin).
 Hỏi sau ít nhất bao nhiêu vòng gửi thì tổng số người biết tin, kể cả người đầu tiên, vượt quá 1000?
 ~fig scale=0.62
 \fill[cam] (0,0) circle (0.16);\foreach \i in {-1,0,1}{\draw (0,0)--({3.6*\i},-1.2);\fill[xanh] ({3.6*\i},-1.2) circle (0.14);\foreach \j in {-1,0,1}{\draw ({3.6*\i},-1.2)--({3.6*\i+1.2*\j},-2.4);\fill[la] ({3.6*\i+1.2*\j},-2.4) circle (0.12);}}
@@ -72,8 +72,8 @@ Vậy cần ít nhất 6 vòng gửi (khi đó có 1093 người biết tin).
 ~chk
 r=next(n for n in range(1,30) if sum(3**k for k in range(n+1))>1000)
 
-@ Khoản trả góp hằng tháng | 2
-Anh Nam vay ngân hàng 100 triệu đồng với lãi suất 1% mỗi tháng tính trên số dư nợ. Cuối mỗi tháng, kể từ tháng đầu tiên, anh trả một khoản tiền như nhau và trả hết nợ sau đúng 12 tháng.
+@ Mua xe trả góp | 2
+Anh Nam vay ngân hàng 100 triệu đồng để mua chiếc xe chạy chở hàng, lãi suất 1% mỗi tháng tính trên số dư nợ. Ngân hàng đề nghị cách trả góp dễ nhớ: cuối mỗi tháng, kể từ tháng đầu tiên, anh trả một khoản tiền như nhau và trả hết nợ sau đúng 12 tháng. Anh Nam muốn biết khoản này để cân đối thu nhập hằng tháng.
 Hỏi mỗi tháng anh Nam phải trả bao nhiêu triệu đồng (làm tròn kết quả đến hàng phần trăm)?
 ~ans 8,88 | triệu đồng
 ~sol
@@ -90,8 +90,8 @@ def n12(a):
     return N
 r=root(n12,1,50)
 
-@ Lượng thuốc tích lũy trong cơ thể | 2
-Một bệnh nhân uống mỗi ngày một viên thuốc chứa 50 mg hoạt chất, vào cùng một giờ. Trong mỗi khoảng 24 giờ, cơ thể đào thải 40% lượng hoạt chất đang có. Việc uống thuốc kéo dài rất nhiều ngày.
+@ Vì sao phải uống thuốc đều đặn? | 2
+Bác sĩ dặn ông nội uống mỗi ngày một viên thuốc chứa 50 mg hoạt chất, vào cùng một giờ. Trong mỗi khoảng 24 giờ, cơ thể đào thải 40% lượng hoạt chất đang có, nên viên uống hôm trước chưa hết thì viên hôm sau đã được bổ sung. Uống thuốc đều đặn rất nhiều ngày, lượng hoạt chất trong cơ thể sẽ gần như ổn định ở một mức.
 Hỏi lượng hoạt chất trong cơ thể ngay sau khi uống thuốc dần tiến đến giá trị bao nhiêu miligam?
 ~ans 125 | mg
 ~sol
@@ -105,8 +105,8 @@ u=0
 for _ in range(300): u=u*0.6+50
 r=round(u,8)
 
-@ Cuộn giấy dài bao nhiêu mét | 2
-Một cuộn giấy được quấn đều 100 vòng quanh một lõi hình trụ có bán kính 2 cm, giấy dày 0,02 cm. Coi mỗi vòng giấy là một đường tròn: vòng thứ nhất có bán kính 2 cm, mỗi vòng sau có bán kính lớn hơn vòng trước 0,02 cm.
+@ Cuộn giấy dài bao nhiêu mét? | 2
+Nhìn cuộn giấy gói quà trên kệ, em gái hỏi: "Nếu kéo thẳng ra thì cuộn này dài bao nhiêu hả chị?" Hai chị em không muốn tháo cuộn giấy nên đo thử: giấy được quấn đều 100 vòng quanh một lõi hình trụ có bán kính 2 cm, giấy dày 0,02 cm. Coi mỗi vòng giấy là một đường tròn: vòng thứ nhất có bán kính 2 cm, mỗi vòng sau có bán kính lớn hơn vòng trước 0,02 cm.
 Hỏi cuộn giấy dài khoảng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.85
 \foreach \i in {0,...,14}{\draw[cam!80] (0,0) circle ({1+0.07*\i});}\filldraw[fill=xam,thick] (0,0) circle (1);\draw[->] (0,0)--(60:1) node[midway,left]{\footnotesize 2 cm};\draw[cam!80] (0,-1.98)--(4.4,-1.98);
@@ -119,10 +119,10 @@ Vậy cuộn giấy dài khoảng 18,8 m.
 ~chk
 r=sum(2*pi*(2+0.02*k) for k in range(100))/100
 
-@ Từ cấp số cộng sang cấp số nhân | 2
-Ba số dương lập thành một cấp số cộng có tổng bằng 21. Nếu lần lượt cộng thêm 2, 3 và 9 vào số thứ nhất, số thứ hai và số thứ ba thì được ba số lập thành một cấp số nhân.
-Tìm số lớn nhất trong ba số ban đầu.
-~ans 11
+@ Ba chị em và số kẹo | 2
+Ba chị em có số kẹo là ba số lập thành một cấp số cộng (em út ít nhất, chị cả nhiều nhất), tổng cộng 21 chiếc. Bà cho thêm em út 2 chiếc, chị hai 3 chiếc và chị cả 9 chiếc. Lúc này, ba số kẹo (theo thứ tự từ em út đến chị cả) lại lập thành một cấp số nhân.
+Hỏi lúc đầu chị cả có bao nhiêu chiếc kẹo?
+~ans 11 | chiếc
 ~sol
 Gọi ba số ban đầu là $a-d$, $a$, $a+d$. Tổng bằng 21 nên $3a=21$, $a=7$.
 Ba số sau khi cộng thêm là $9-d$, $10$, $16+d$. Chúng lập thành cấp số nhân khi
@@ -132,8 +132,8 @@ Với $d=4$ ta được $3;7;11$; sau khi cộng thêm là $5;10;20$, đúng là
 ~chk
 L=[max(7-d,7+d) for d in range(-6,7) if (9-d)*(16+d)==100]; assert len(L)==1; r=L[0]
 
-@ Tấm thảm Sierpinski | 2
-Từ một tấm bìa hình vuông, ở bước thứ nhất người ta chia nó thành 9 hình vuông bằng nhau rồi cắt bỏ hình vuông ở giữa. Ở mỗi bước tiếp theo, mỗi hình vuông còn lại tiếp tục được chia thành 9 hình vuông bằng nhau và cắt bỏ hình vuông ở giữa.
+@ Tấm bìa đục lỗ mãi mãi | 2
+Các bạn làm một tấm rèm trang trí theo mẫu của nhà toán học Sierpinski. Ở bước thứ nhất, chia tấm bìa hình vuông thành 9 hình vuông bằng nhau rồi cắt bỏ hình vuông ở giữa. Ở mỗi bước tiếp theo, mỗi hình vuông còn lại tiếp tục được chia thành 9 hình vuông bằng nhau và cắt bỏ hình vuông ở giữa. Càng cắt, tấm bìa càng nhiều lỗ và càng nhẹ.
 Hỏi sau ít nhất bao nhiêu bước thì diện tích phần còn lại nhỏ hơn một nửa diện tích tấm bìa ban đầu?
 ~fig scale=0.42
 \fill[xanh!45] (0,0) rectangle (4.5,4.5);\fill[white] (1.5,1.5) rectangle (3,3);\draw (0,0) rectangle (4.5,4.5);\node[below] at (2.25,-0.1) {bước 1};
@@ -148,7 +148,7 @@ Dãy $\left(\dfrac89\right)^n$ giảm nên số bước ít nhất là 6.
 r=next(n for n in range(1,100) if (8/9)**n<0.5)
 
 @ Quỹ học bổng mười năm | 2
-Một doanh nghiệp gửi vào ngân hàng một khoản tiền với lãi suất 6% mỗi năm (lãi kép). Cuối mỗi năm, kể từ năm đầu tiên, doanh nghiệp rút ra đúng 30 triệu đồng để trao học bổng. Sau lần rút cuối năm thứ 10 thì tài khoản vừa hết tiền.
+Một cựu học sinh thành đạt muốn lập quỹ học bổng cho trường cũ. Anh gửi vào ngân hàng một khoản tiền với lãi suất 6% mỗi năm (lãi kép). Cuối mỗi năm, kể từ năm đầu tiên, nhà trường rút ra đúng 30 triệu đồng để trao cho các bạn vượt khó học giỏi. Anh tính toán để sau lần rút cuối năm thứ 10 thì tài khoản vừa hết tiền.
 Hỏi khoản tiền gửi ban đầu là bao nhiêu triệu đồng (làm tròn kết quả đến hàng đơn vị)?
 ~ans 221 | triệu đồng
 ~sol
@@ -164,8 +164,8 @@ def g(a):
     return a
 r=root(g,1,1000)
 
-@ Hai chuông reo cùng lúc | 2
-Chuông thứ nhất reo lần đầu vào phút thứ 5, sau đó cứ 3 phút reo một lần. Chuông thứ hai reo lần đầu vào phút thứ 3, sau đó cứ 4 phút reo một lần. Mỗi chuông reo đúng 100 lần.
+@ Hai chiếc chuông trong khu vườn | 2
+Trong một khu vườn có hai chiếc chuông tự động đuổi chim. Tính từ lúc bật máy, chuông thứ nhất reo lần đầu vào phút thứ 5, sau đó cứ 3 phút reo một lần. Chuông thứ hai reo lần đầu vào phút thứ 3, sau đó cứ 4 phút reo một lần. Mỗi chuông reo đúng 100 lần rồi tự tắt. Những lúc hai chuông reo cùng lúc, tiếng rất to làm cả xóm giật mình.
 Hỏi có bao nhiêu thời điểm hai chuông reo cùng lúc?
 ~ans 25 | thời điểm
 ~sol
@@ -176,8 +176,8 @@ Thời điểm chung đầu tiên là phút thứ 11. Hai thời điểm chung l
 ~chk
 r=len({5+3*k for k in range(100)}&{3+4*k for k in range(100)})
 
-@ Thử thách gấp đôi | 3
-Trong một thử thách kéo dài 10 ngày, ngày thứ $k$ người chơi phải hoàn thành $k$ hiệp, mỗi hiệp gồm $2^{k-1}$ lần nhảy dây.
+@ Thử thách nhảy dây mười ngày | 3
+Một thử thách đang được truyền tay nhau trên mạng: kéo dài 10 ngày, ngày thứ $k$ người chơi phải hoàn thành $k$ hiệp, mỗi hiệp gồm $2^{k-1}$ lần nhảy dây. Ngày đầu chỉ nhảy đúng một cái nên ai cũng hào hứng đăng kí, nhưng rất ít người đi đến cùng.
 Hỏi trong cả 10 ngày, người chơi phải nhảy tất cả bao nhiêu lần?
 ~ans 9217 | lần
 ~sol
@@ -190,8 +190,8 @@ Vậy người chơi phải nhảy tất cả 9217 lần.
 ~chk
 r=sum(k*2**(k-1) for k in range(1,11))
 
-@ Khoan giếng: chọn công ty nào | 3
-Hai công ty báo giá khoan giếng như sau. Công ty A: mét đầu tiên giá 80 nghìn đồng, mỗi mét sau đắt hơn mét liền trước 5 nghìn đồng. Công ty B: mét đầu tiên giá 50 nghìn đồng, giá mỗi mét sau bằng 105% giá mét liền trước.
+@ Khoan giếng: chọn công ty nào? | 3
+Mùa hạn kéo dài, ông Tư quyết định khoan giếng và hỏi giá hai công ty. Công ty A: mét đầu tiên giá 80 nghìn đồng, mỗi mét sau đắt hơn mét liền trước 5 nghìn đồng. Công ty B: mét đầu tiên giá 50 nghìn đồng, giá mỗi mét sau bằng 105% giá mét liền trước. Thoạt nhìn công ty B rẻ hơn, nhưng người con học lớp 11 khuyên ông tính kĩ, vì nếu giếng đủ sâu thì mọi chuyện sẽ đảo ngược.
 Hỏi giếng phải sâu ít nhất bao nhiêu mét (số nguyên) thì tổng chi phí của công ty B cao hơn công ty A?
 ~ans 49 | m
 ~sol
@@ -206,8 +206,8 @@ Vậy giếng phải sâu ít nhất 49 m.
 A_=lambda n:sum(80+5*k for k in range(n)); B_=lambda n:sum(50*1.05**k for k in range(n))
 r=next(n for n in range(1,500) if B_(n)>A_(n))
 
-@ Dãy hình vuông trong tam giác vuông | 3
-Một mảnh vải hình tam giác $ABC$ vuông tại $C$ có $CA=3$ dm, $CB=6$ dm. Người thợ cắt hình vuông lớn nhất có một góc trùng với góc $C$, đỉnh đối diện nằm trên $AB$. Phần tam giác vuông còn lại ở phía $B$ tiếp tục được cắt hình vuông theo cách tương tự, và cứ tiếp tục như vậy mãi.
+@ Tận dụng mảnh vải tam giác | 3
+Cô thợ may còn thừa một mảnh vải hình tam giác $ABC$ vuông tại $C$ có $CA=3$ dm, $CB=6$ dm. Cô cắt ra một miếng hình vuông lớn nhất có một góc trùng với góc $C$, đỉnh đối diện nằm trên $AB$. Phần tam giác vuông còn lại ở phía $B$ tiếp tục được cắt hình vuông theo cách tương tự, và cô tưởng tượng mình cứ cắt như vậy mãi.
 Tính tổng diện tích của tất cả các hình vuông được cắt theo đơn vị đềximét vuông.
 ~fig scale=1.05
 \draw[thick] (0,0)--(6,0)--(0,3)--cycle;\filldraw[fill=vang,thick] (0,0) rectangle (2,2);\filldraw[fill=vang,thick] (2,0) rectangle (3.3333,1.3333);\filldraw[fill=vang,thick] (3.3333,0) rectangle (4.2222,0.8889);\filldraw[fill=vang,thick] (4.2222,0) rectangle (4.8148,0.5926);\node[above] at (5.25,0) {\footnotesize$\cdots$};

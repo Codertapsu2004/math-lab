@@ -1,11 +1,11 @@
 intro: Phương trình lượng giác có vô số nghiệm nên câu hỏi luôn đi kèm một khoảng hoặc một tham số. Vẽ đường tròn lượng giác hoặc đồ thị sẽ giúp em đếm đủ và không đếm trùng.
 
-@ Đếm nghiệm trên một khoảng | 1
-Xét phương trình $\sin2x=\dfrac12$ với ẩn số thực $x$.
-Hỏi phương trình có bao nhiêu nghiệm thuộc khoảng $(0;3\pi)$?
+@ Đèn nháy theo nhịp sóng | 1
+Đèn sân khấu được điều khiển bằng một tín hiệu dao động có giá trị $\sin2x$ tại thời điểm $x$ giây. Mỗi khi tín hiệu bằng đúng $\dfrac12$, nghĩa là $\sin2x=\dfrac12$, đèn chớp một lần. Bài hát mở đầu kéo dài trong khoảng thời gian $(0;3\pi)$, và người chỉnh đèn muốn biết trước số lần chớp để ghép với nhịp trống.
+Hỏi trong khoảng thời gian đó đèn chớp bao nhiêu lần?
 ~sfig x=0.95cm,y=1.25cm
 \draw[->] (-0.4,0)--(10.1,0) node[below]{$x$};\draw[->] (0,-1.25)--(0,1.5) node[left]{$y$};\draw[thick,xanh] plot[domain=0:9.42478,samples=160] (\x,{sin(2*\x r)});\draw[cam,thick] (-0.2,0.5)--(9.8,0.5) node[above]{$y=\frac12$};\fill[cam] (0.261799,0.5) circle (2pt);\fill[cam] (1.309,0.5) circle (2pt);\fill[cam] (3.40339,0.5) circle (2pt);\fill[cam] (4.45059,0.5) circle (2pt);\fill[cam] (6.54498,0.5) circle (2pt);\fill[cam] (7.59218,0.5) circle (2pt);\draw (3.14159,-0.06)--(3.14159,0.06);\node[below] at (3.39159,-0.03) {$\pi$};\draw (6.28319,-0.06)--(6.28319,0.06);\node[below] at (6.53319,-0.03) {$2\pi$};\draw (9.42478,-0.06)--(9.42478,0.06);\node[below] at (9.67478,-0.03) {$3\pi$};\node[below left] at (0,0) {$O$};
-~ans 6 | nghiệm
+~ans 6 | lần
 ~sol
 Đặt $u=2x$. Khi $x\in(0;3\pi)$ thì $u\in(0;6\pi)$, gồm đúng 3 vòng của đường tròn lượng giác.
 Trong mỗi vòng, phương trình $\sin u=\dfrac12$ có hai nghiệm ứng với $u=\dfrac\pi6$ và $u=\dfrac{5\pi}6$ (cộng thêm bội của $2\pi$).
@@ -13,10 +13,10 @@ Mỗi giá trị $u$ cho đúng một giá trị $x$, nên phương trình có $
 ~chk
 xs=np.linspace(1e-9,3*pi-1e-9,600001);v=np.sin(2*xs)-.5;r=int((v[1:]*v[:-1]<0).sum())
 
-@ Điều kiện để phương trình có nghiệm | 1
-Cho phương trình $3\sin x+m\cos x=5$ với $m$ là số nguyên thuộc đoạn $[-10;10]$.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có nghiệm?
-~ans 14 | giá trị
+@ Hai chiếc loa có đạt được mức 5? | 1
+Hai chiếc loa phát ra hai sóng âm cùng tần số, tín hiệu tổng hợp tại chỗ ngồi của khán giả là $3\sin x+m\cos x$, trong đó $m$ là mức âm lượng của loa thứ hai, chỉnh được theo các số nguyên thuộc đoạn $[-10;10]$ (dấu âm ứng với việc đảo cực của loa). Kĩ thuật viên cần có lúc tín hiệu đạt đúng mức 5, tức là phương trình $3\sin x+m\cos x=5$ phải có nghiệm.
+Hỏi có bao nhiêu mức $m$ đáp ứng yêu cầu?
+~ans 14 | mức
 ~sol
 Phương trình $a\sin x+b\cos x=c$ có nghiệm khi và chỉ khi $a^2+b^2\ge c^2$. Do đó
 $$ 9+m^2\ge25\Leftrightarrow m^2\ge16\Leftrightarrow m\le-4\text{ hoặc }m\ge4
@@ -25,8 +25,8 @@ Vậy có 14 giá trị của $m$.
 ~chk
 r=sum(1 for m in range(-10,11) if hypot(3,m)>=5)
 
-@ Tổng giá trị lớn nhất và nhỏ nhất | 1
-Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=\sin^4x+\cos^4x$ trên $\mathbb R$.
+@ Dao động của độ sáng | 1
+Một chiếc đèn trang trí đổi màu liên tục, độ sáng của nó tại góc pha $x$ là $y=\sin^4x+\cos^4x$ (đơn vị quy ước), với $x\in\mathbb R$. Người dùng thấy đèn lúc mờ lúc tỏ nhưng không bao giờ tắt hẳn. Gọi $M$ và $m$ lần lượt là độ sáng lớn nhất và độ sáng nhỏ nhất của đèn.
 Tính $M+m$.
 ~ans 1,5
 ~sol
@@ -37,8 +37,8 @@ Giá trị 1 đạt được tại $x=0$, giá trị $\dfrac12$ đạt được 
 ~chk
 f=lambda x:sin(x)**4+cos(x)**4;r=round(gmax(f,0,7)+gmin(f,0,7),8)
 
-@ Tổng các nghiệm trên một đoạn | 1
-Tổng tất cả các nghiệm của phương trình $2\cos^2x-3\cos x+1=0$ trên đoạn $[0;2\pi]$ bằng $a\pi$ với $a$ là một số thực.
+@ Những cột mốc trên đường chạy tròn | 1
+Trên một đường chạy hình tròn, vị trí của vận động viên được xác định bởi góc quay $x$ tính từ vạch xuất phát, $x$ thuộc đoạn $[0;2\pi]$. Ban tổ chức đặt cảm biến tại mọi vị trí mà $2\cos^2x-3\cos x+1=0$, kể cả lúc xuất phát và lúc về đích. Cộng tất cả các góc quay ấy lại, người ta được tổng bằng $a\pi$ với $a$ là một số thực.
 Tìm $a$.
 ~ans 4
 ~sol
@@ -48,9 +48,9 @@ Tổng các nghiệm là $0+2\pi+\dfrac\pi3+\dfrac{5\pi}3=4\pi$. Vậy $a=4$.
 ~chk
 c=[t for t in np.linspace(0,2*pi,13) if abs(2*cos(t)**2-3*cos(t)+1)<1e-9];r=round(sum(c)/pi,9)
 
-@ Tham số và miền giá trị của sin | 2
-Cho phương trình $\sin^2x-4\sin x+m=0$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có nghiệm thuộc đoạn $\left[-\dfrac\pi2;\dfrac\pi6\right]$?
+@ Chỉnh tín hiệu cho cánh tay robot | 2
+Một khớp của cánh tay robot chỉ quay được trong phạm vi góc $x\in\left[-\dfrac\pi2;\dfrac\pi6\right]$. Bộ điều khiển cho khớp dừng lại khi $\sin^2x-4\sin x+m=0$, trong đó $m$ là số nguyên do người vận hành nhập vào. Nếu nhập $m$ không phù hợp, phương trình không có nghiệm trong phạm vi quay và khớp sẽ không bao giờ tìm được chỗ dừng.
+Hỏi có bao nhiêu giá trị của $m$ để khớp có vị trí dừng?
 ~sfig x=2.1cm,y=0.72cm
 \draw[->] (-1.5,0)--(1.5,0) node[below]{$t$};\draw[->] (0,-5.6)--(0,2.4) node[left]{$y$};\draw[thick,xanh] plot[domain=-1:0.5,samples=60] (\x,{4*\x-\x*\x});\draw[dashed] (-1,0)--(-1,-5)--(0,-5) (0.5,0)--(0.5,1.75)--(0,1.75);\node[above] at (-1,0) {$-1$};\node[below] at (0.5,0) {$\frac12$};\node[right] at (0,-5) {$-5$};\node[left] at (0,1.75) {$\frac74$};\node[below right] at (0,0) {$O$};\node[xanh,right] at (0.15,-2.4) {$y=4t-t^2$};
 ~ans 7 | giá trị
@@ -62,10 +62,10 @@ Phương trình có nghiệm khi và chỉ khi $-5\le m\le1,75$. Các số nguy�
 ~chk
 g=lambda s:4*s-s*s;r=sum(1 for m in range(-20,20) if g(-1)<=m<=g(.5))
 
-@ Hai đồ thị cắt nhau bao nhiêu lần | 2
-Xét phương trình $\sin3x=\sin x$ với ẩn số thực $x$.
-Hỏi phương trình có bao nhiêu nghiệm thuộc khoảng $(0;10)$?
-~ans 9 | nghiệm
+@ Hai dây đàn cùng rung | 2
+Nhạc công gảy cùng lúc hai dây đàn, dây thứ nhất rung nhanh gấp ba lần dây thứ hai. Tại thời điểm $x$ (mili giây), độ lệch của hai dây lần lượt là $\sin3x$ và $\sin x$ (mm). Camera tốc độ cao ghi lại những thời điểm hai dây lệch như nhau, tức là $\sin3x=\sin x$.
+Hỏi trong khoảng thời gian $(0;10)$ có bao nhiêu thời điểm như vậy?
+~ans 9 | thời điểm
 ~sol
 Dùng công thức biến đổi tổng thành tích:
 $$ \sin3x-\sin x=0\Leftrightarrow2\cos2x\sin x=0
@@ -76,9 +76,9 @@ Hai họ nghiệm không trùng nhau nên phương trình có $3+6=9$ nghiệm.
 ~chk
 xs=np.linspace(1e-6,10-1e-6,1000001);v=np.sin(3*xs)-np.sin(xs);r=int((v[1:]*v[:-1]<0).sum())
 
-@ Biên độ của một phân thức lượng giác | 2
-Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=\dfrac{\sin x+2\cos x+1}{\sin x+\cos x+2}$ trên $\mathbb R$.
-Tính $M-m$.
+@ Kim chỉ của chiếc đồng hồ đo | 2
+Kim của một chiếc đồng hồ đo lắc qua lắc lại theo công thức $y=\dfrac{\sin x+2\cos x+1}{\sin x+\cos x+2}$, với $x\in\mathbb R$ là góc quay của động cơ. Để vẽ mặt số, người thiết kế phải biết kim lên cao nhất đến vạch nào và xuống thấp nhất đến vạch nào. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của $y$.
+Hỏi mặt số phải có độ rộng ít nhất bao nhiêu, tức là $M-m$ bằng bao nhiêu?
 ~ans 3
 ~sol
 Vì $\sin x+\cos x\ge-\sqrt2>-2$ nên mẫu luôn dương, hàm số xác định trên $\mathbb R$.
@@ -91,14 +91,14 @@ Vậy $M=1$, $m=-2$ và $M-m=3$.
 ~chk
 f=lambda x:(sin(x)+2*cos(x)+1)/(sin(x)+cos(x)+2);r=round(gmax(f,0,7)-gmin(f,0,7),7)
 
-@ Đường thẳng cắt đồ thị hàm sin | 2
-Hình vẽ cho thấy một phần đồ thị hàm số $y=\sin x$ và đường thẳng $y=\dfrac{x}{10}$ trong mặt phẳng tọa độ $Oxy$.
-Hỏi phương trình $x=10\sin x$ có bao nhiêu nghiệm thực?
+@ Sợi dây cắt ngang mặt nước gợn sóng | 2
+Trong một bức ảnh chụp bể tạo sóng, mép nước trùng với đồ thị hàm số $y=\sin x$, còn sợi dây căng hơi nghiêng qua bể trùng với đường thẳng $y=\dfrac{x}{10}$ trong mặt phẳng tọa độ $Oxy$. Hình vẽ chỉ cho thấy một phần bức ảnh, nhưng cả sóng và dây đều kéo dài về hai phía. Sợi dây gặp mép nước tại những điểm có hoành độ thỏa mãn phương trình $x=10\sin x$.
+Hỏi sợi dây gặp mép nước tại tất cả bao nhiêu điểm?
 ~fig x=0.5cm,y=1.5cm
 \draw[->] (-1.5,0)--(9,0) node[below]{$x$};\draw[->] (0,-1.3)--(0,1.5) node[left]{$y$};\node[below right] at (0,0) {$O$};
 \draw[thick,xanh] plot[domain=-1.4:8.3,samples=120] (\x,{sin(\x r)}) node[right]{$y=\sin x$};\draw[thick,cam] (-1.4,-0.14)--(4.2,0.42);\node[cam,above] at (4.4,0.42) {$y=\frac{x}{10}$};
 \node[below] at (3.1416,0) {$\pi$};\node[below] at (6.2832,0) {$2\pi$};\fill (3.1416,0) circle (1.3pt) (6.2832,0) circle (1.3pt);
-~ans 7 | nghiệm
+~ans 7 | điểm
 ~sol
 Vì $|10\sin x|\le10$ nên nghiệm phải thỏa mãn $-10\le x\le10$. Hai hàm số $y=\sin x$ và $y=\dfrac x{10}$ đều lẻ nên các nghiệm khác 0 chia thành từng cặp đối nhau.
 Xét $0<x\le10$. Trên khoảng này $\dfrac x{10}>0$ nên chỉ cần xét các khoảng mà $\sin x>0$: $(0;\pi)$ và $(2\pi;3\pi)$ (với $3\pi\approx9,42<10$).
@@ -108,9 +108,9 @@ Vậy có 3 nghiệm dương, 3 nghiệm âm và nghiệm $x=0$, tổng cộng 7
 ~chk
 xs=np.linspace(-11.0001,11.00037,2000001);v=10*np.sin(xs)-xs;r=int((v[1:]*v[:-1]<0).sum())
 
-@ Chọn góc ném | 2
-Một quả bóng được ném từ mặt đất với tốc độ ban đầu không đổi và góc ném $\alpha$ so với phương ngang ($0^\circ<\alpha<90^\circ$). Bỏ qua sức cản của không khí, tầm xa của quả bóng là $R=100\sin2\alpha$ (mét).
-Hỏi có bao nhiêu góc ném có số đo là số nguyên độ để tầm xa không nhỏ hơn 80 m?
+@ Chọn góc ném bóng | 2
+Trong giờ thể dục, thầy giáo đố cả lớp: ném quá thấp thì bóng chạm đất sớm, ném quá cao thì bóng chỉ bay lên trời, vậy nên ném chếch bao nhiêu độ? Một máy ném bóng đặt trên mặt đất bắn bóng với tốc độ ban đầu không đổi và góc ném $\alpha$ so với phương ngang ($0^\circ<\alpha<90^\circ$). Bỏ qua sức cản của không khí, tầm xa của quả bóng là $R=100\sin2\alpha$ (mét). Máy chỉ chỉnh được góc ném theo số nguyên độ.
+Hỏi có bao nhiêu góc ném để tầm xa không nhỏ hơn 80 m?
 ~fig x=0.075cm,y=0.075cm
 \draw[->] (-4,0)--(112,0) node[below]{$x$ (m)};\foreach \a/\c in {20/gray,35/xanh,45/cam,55/xanh,70/gray}{\draw[thick,\c] plot[domain=0:{100*sin(2*\a)},samples=60] (\x,{\x*tan(\a)*(1-\x/(100*sin(2*\a)))});}
 \draw[dashed,do] (80,0)--(80,32);\node[below] at (80,0) {80};\node[below] at (100,0) {100};
@@ -123,10 +123,10 @@ Các số nguyên độ là $27;28;\dots;63$, có $63-27+1=37$ góc.
 ~chk
 r=sum(1 for a in range(1,90) if 100*sin(radians(2*a))>=80)
 
-@ Phương trình đẳng cấp bậc hai | 2
-Xét phương trình $\sin^2x-4\sin x\cos x+3\cos^2x=0$ với ẩn số thực $x$.
-Hỏi phương trình có bao nhiêu nghiệm thuộc khoảng $(0;10\pi)$?
-~ans 20 | nghiệm
+@ Băng chuyền và hai cảm biến | 2
+Trên một dây chuyền đóng gói, trục quay làm sản phẩm đi qua cảm biến mỗi khi góc quay $x$ (radian) thỏa mãn $\sin^2x-4\sin x\cos x+3\cos^2x=0$. Trong một ca thử, trục quay liên tục và góc quay $x$ chạy qua khoảng $(0;10\pi)$, tức là 5 vòng. Mỗi lần có tín hiệu, máy dán một con tem.
+Hỏi trong ca thử, máy dán bao nhiêu con tem?
+~ans 20 | con tem
 ~sol
 Nếu $\cos x=0$ thì từ phương trình suy ra $\sin x=0$, vô lí vì $\sin^2x+\cos^2x=1$. Vậy $\cos x\ne0$, chia hai vế cho $\cos^2x$:
 $$ \tan^2x-4\tan x+3=0\Leftrightarrow\tan x=1\text{ hoặc }\tan x=3
@@ -135,10 +135,10 @@ Khoảng $(0;10\pi)$ gồm 10 khoảng như vậy. Vậy phương trình có 20 
 ~chk
 xs=np.linspace(1e-6,10*pi-1e-6,2000001);v=np.sin(xs)**2-4*np.sin(xs)*np.cos(xs)+3*np.cos(xs)**2;r=int((v[1:]*v[:-1]<0).sum())
 
-@ Đặt tổng sin và côsin làm ẩn | 2
-Cho phương trình $\sin x+\cos x-2\sin x\cos x=m$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có nghiệm?
-~ans 4 | giá trị
+@ Mức nước trong bể tạo sóng | 2
+Trong một bể tạo sóng, hai máy tạo sóng hoạt động cùng lúc và mực nước tại điểm đo so với mực trung bình là $\sin x+\cos x-2\sin x\cos x$ (đơn vị quy ước), $x$ là góc pha thay đổi tùy ý. Trên thành bể có các vạch ghi số nguyên $m$. Có những vạch nước chạm tới được, có những vạch nước không bao giờ chạm tới, tùy theo phương trình $\sin x+\cos x-2\sin x\cos x=m$ có nghiệm hay không.
+Hỏi mực nước có thể chạm tới bao nhiêu vạch số nguyên?
+~ans 4 | vạch
 ~sol
 Đặt $t=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac\pi4\right)$ thì $t\in[-\sqrt2;\sqrt2]$ và $2\sin x\cos x=t^2-1$.
 Phương trình trở thành $m=-t^2+t+1=g(t)$ với $t\in[-\sqrt2;\sqrt2]$.
@@ -147,13 +147,13 @@ Vậy $g(t)$ nhận mọi giá trị từ $-1-\sqrt2$ đến $\dfrac54$. Các s�
 ~chk
 f=lambda x:sin(x)+cos(x)-sin(2*x);a,b=gmin(f,0,7),gmax(f,0,7);r=sum(1 for m in range(-9,9) if a<=m<=b)
 
-@ Hàm lượng giác lồng trong hàm lượng giác | 2
-Xét phương trình $\sin(2\pi\cos x)=0$ với ẩn số thực $x$.
-Hỏi phương trình có bao nhiêu nghiệm thuộc nửa khoảng $[0;2\pi)$?
+@ Chiếc đèn tắt ở những góc nào? | 2
+Một đèn xoay quảng cáo quay hết một vòng, góc quay $x$ nhận mọi giá trị thuộc nửa khoảng $[0;2\pi)$. Do cấu tạo của thấu kính, cường độ sáng hướng về phía người xem tỉ lệ với $|\sin(2\pi\cos x)|$. Vì vậy, có những góc quay mà người xem thấy đèn tắt hẳn: đó là khi $\sin(2\pi\cos x)=0$.
+Hỏi trong một vòng quay có bao nhiêu góc $x$ mà người xem thấy đèn tắt?
 ~sfig scale=1.5
 \draw[->] (-1.4,0)--(1.5,0) node[below]{$\cos$};\draw[->] (0,-1.3)--(0,1.4) node[left]{$\sin$};\draw[thick,xanh] (0,0) circle (1);
 \foreach \c in {-0.5,0,0.5}{\draw[dashed,cam] (\c,-1.05)--(\c,1.05);}\foreach \a in {0,60,90,120,180,240,270,300}{\fill[do] (\a:1) circle (1.6pt);}\node[below right] at (1,0) {\footnotesize 1};\node[below left] at (-1,0) {\footnotesize$-1$};
-~ans 8 | nghiệm
+~ans 8 | góc
 ~sol
 Phương trình tương đương với $2\pi\cos x=k\pi\Leftrightarrow\cos x=\dfrac k2$ với $k\in\mathbb Z$.
 Vì $-1\le\cos x\le1$ nên $k\in\{-2;-1;0;1;2\}$.
@@ -162,9 +162,9 @@ Vậy phương trình có $1+1+2+2+2=8$ nghiệm.
 ~chk
 r=sum(1 for d in range(0,360) if abs(sin(2*pi*cos(radians(d))))<1e-9)
 
-@ Đúng bốn nghiệm trên một đoạn | 3
-Cho phương trình $(\sin x-1)\left[2\cos^2x-(2m+1)\cos x+m\right]=0$ với $m$ là tham số thực.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng bốn nghiệm phân biệt thuộc đoạn $[0;2\pi]$?
+@ Chỉnh máy để có đúng bốn điểm dừng | 3
+Một mâm xoay trưng bày quay đúng một vòng, góc quay $x$ thuộc đoạn $[0;2\pi]$, và dừng lại ở những góc thỏa mãn phương trình $(\sin x-1)\left[2\cos^2x-(2m+1)\cos x+m\right]=0$, trong đó số thực $m$ là thông số do người dùng chỉnh. Cửa hàng có bốn sản phẩm mới nên cần mâm dừng ở đúng bốn góc khác nhau; hai góc $0$ và $2\pi$ được tính là hai lần dừng khác nhau.
+Hỏi có bao nhiêu giá trị của $m$ đáp ứng yêu cầu?
 ~ans 2 | giá trị
 ~sol
 Phân tích biểu thức trong ngoặc vuông: $2\cos^2x-(2m+1)\cos x+m=(2\cos x-1)(\cos x-m)$. Phương trình tương đương với
@@ -182,10 +182,10 @@ def cnt(m):
     return len(S)
 r=sum(1 for k in range(-2400,2401) if cnt(k/1200)==4)
 
-@ Ba góc của một tam giác | 3
-Cho tam giác $ABC$ thay đổi. Xét biểu thức $T=\sin^2A+\sin^2B+\sin^2C$.
-Tìm giá trị lớn nhất của $T$.
-~ans 2,25
+@ Tam giác nào cho điểm cao nhất? | 3
+Trong một trò chơi vẽ hình trên máy tính bảng, người chơi vẽ một tam giác $ABC$ bất kì, máy đo ba góc rồi cho điểm theo công thức $T=\sin^2A+\sin^2B+\sin^2C$. Vẽ tam giác vuông nào cũng chỉ được đúng 2 điểm, nhưng bảng xếp hạng cho thấy có bạn đạt cao hơn thế.
+Tìm số điểm $T$ cao nhất có thể đạt được.
+~ans 2,25 | điểm
 ~sol
 Hạ bậc hai số hạng đầu: $\sin^2A+\sin^2B=1-\dfrac{\cos2A+\cos2B}2=1-\cos(A+B)\cos(A-B)$.
 Vì $A+B=\pi-C$ nên $\cos(A+B)=-\cos C$. Do đó
@@ -197,10 +197,10 @@ Vậy giá trị lớn nhất của $T$ là 2,25.
 ~chk
 r=round(max(sin(a)**2+sin(b)**2+sin(a+b)**2 for a in np.linspace(0,pi,601) for b in np.linspace(0,pi,601) if a+b<pi),9)
 
-@ Tích ba côsin | 3
-Xét phương trình $\cos x\cdot\cos2x\cdot\cos4x=\dfrac18$ với ẩn số thực $x$.
-Hỏi phương trình có bao nhiêu nghiệm thuộc khoảng $(0;\pi)$?
-~ans 7 | nghiệm
+@ Ba bánh răng ăn khớp | 3
+Ba bánh răng ăn khớp với nhau: khi bánh thứ nhất quay góc $x$ thì bánh thứ hai quay góc $2x$ và bánh thứ ba quay góc $4x$. Một cảm biến nhận tín hiệu bằng tích $\cos x\cdot\cos2x\cdot\cos4x$ và phát ra một tiếng "tách" mỗi khi tích này bằng đúng $\dfrac18$. Bánh thứ nhất quay nửa vòng, góc $x$ chạy qua khoảng $(0;\pi)$.
+Hỏi có bao nhiêu tiếng "tách" được phát ra?
+~ans 7 | tiếng
 ~sol
 ? Các góc $x$, $2x$, $4x$ gấp đôi nhau liên tiếp. Nhân thêm $\sin x$ thì công thức $\sin2a=2\sin a\cos a$ được áp dụng liên tiếp ba lần.
 Trên khoảng $(0;\pi)$ ta có $\sin x>0$ nên nhân hai vế với $8\sin x$ được phương trình tương đương:

@@ -1,7 +1,7 @@
 intro: Mỗi hệ trong bộ này che giấu một quan hệ đơn giản giữa các ẩn. Em hãy thử cộng, trừ, chia hai phương trình hoặc phân tích một phương trình thành tích trước khi nghĩ đến phép thế.
 
-@ Màn hình có đường chéo cho trước | 1
-Một tấm bảng quảng cáo hình chữ nhật có diện tích 48 dm² và đường chéo dài 10 dm.
+@ Tấm bảng của câu lạc bộ | 1
+Câu lạc bộ Mĩ thuật nhận làm một tấm bảng hình chữ nhật cho gian hàng hội chợ. Bản đặt hàng chỉ ghi hai số liệu: diện tích mặt bảng là 48 dm² và thanh nẹp chéo nối hai góc đối diện dài 10 dm. Các bạn cần mua nẹp gỗ viền quanh bốn cạnh nên phải biết chu vi.
 Hỏi chu vi của tấm bảng là bao nhiêu đềximét?
 ~fig scale=0.42
 \filldraw[fill=nen,thick] (0,0) rectangle (8,6);\draw[thick,cam] (0,0)--(8,6) node[midway,above left]{10 dm};
@@ -16,10 +16,10 @@ Chu vi của tấm bảng là $2\cdot14=28$ dm (kích thước là 6 dm và 8 dm
 ~chk
 s=[(x,y) for x,y in sp.solve([sp.Symbol('x')*sp.Symbol('y')-48,sp.Symbol('x')**2+sp.Symbol('y')**2-100],[sp.Symbol('x'),sp.Symbol('y')]) if x>0 and y>0]; r=2*sum(s[0])
 
-@ Hệ đối xứng theo tổng và tích | 1
-Cho hai số thực dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+xy=23\\ x^2+y^2=34\end{cases}$
-Tính giá trị của biểu thức $x^3+y^3$.
-~ans 152
+@ Hai chiếc bể cá hình lập phương | 1
+Trong phòng sinh học có hai bể cá hình lập phương cạnh lần lượt là $x$, $y$ (đềximét). Nhãn trên bể đã mờ, Thảo chỉ còn biết: tổng diện tích hai đáy bể là 34 dm², và nếu lấy tích hai cạnh cộng với tổng hai cạnh thì được 23. Như vậy hai số dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+xy=23\\ x^2+y^2=34\end{cases}$. Thảo cần tính lượng nước để đổ đầy cả hai bể.
+Tính tổng thể tích $x^3+y^3$ của hai bể theo đơn vị đềximét khối.
+~ans 152 | dm³
 ~sol
 Đặt $S=x+y$, $P=xy$ với $S>0$, $P>0$. Hệ trở thành $S+P=23$ và $S^2-2P=34$.
 Thế $P=23-S$ vào phương trình thứ hai: $S^2+2S-80=0\Leftrightarrow S=8$ hoặc $S=-10$. Vì $S>0$ nên $S=8$, $P=15$.
@@ -28,9 +28,9 @@ Vậy $x^3+y^3=S^3-3SP=512-360=152$.
 ~chk
 c={round(x**3+y**3,6) for x in np.arange(0.5,10,0.5) for y in np.arange(0.5,10,0.5) if abs(x+y+x*y-23)<1e-9 and abs(x*x+y*y-34)<1e-9}; assert len(c)==1; r=c.pop()
 
-@ Cắt hình vuông thành hai hình chữ nhật | 1
-Một tấm tôn hình vuông được cắt bởi một đường thẳng song song với cạnh thành hai hình chữ nhật có chiều rộng lần lượt là $x$ và $y$ (mét) như hình vẽ. Diện tích hai hình chữ nhật lần lượt là 10 m² và 15 m².
-Tính giá trị của tích $xy$.
+@ Chia tấm tôn lợp mái | 1
+Chú Hải cắt một tấm tôn hình vuông bằng một đường thẳng song song với cạnh để lợp hai mái hiên. Hai mảnh tôn thu được là hai hình chữ nhật có chiều rộng lần lượt là $x$ và $y$ (mét) như hình vẽ, diện tích lần lượt là 10 m² và 15 m². Lúc ghi lại sổ, chú quên đo chiều rộng của từng mảnh.
+Không cần ra đo lại, em hãy tính giúp chú giá trị của tích $xy$.
 ~fig scale=0.72
 \fill[nen] (0,0) rectangle (2,5);\fill[vang] (2,0) rectangle (5,5);\draw[thick] (0,0) rectangle (5,5) (2,0)--(2,5);
 \node at (1,2.5) {10 m²};\node at (3.5,2.5) {15 m²};\node[below] at (1,0) {$x$};\node[below] at (3.5,0) {$y$};\node[left] at (0,2.5) {$x+y$};
@@ -43,8 +43,8 @@ Thay lại vào từng phương trình được $x=2$, $y=3$. Vậy $xy=6$.
 ~chk
 x=root(lambda x:x*(x+1.5*x)-10,0.1,10); r=x*1.5*x
 
-@ Hai xe cùng đi một quãng đường | 1
-Hai ô tô khởi hành cùng lúc từ thành phố $M$ đến thành phố $N$ cách nhau 120 km. Mỗi giờ ô tô thứ nhất đi nhanh hơn ô tô thứ hai 10 km nên đến $N$ sớm hơn ô tô thứ hai đúng 1 giờ. Vận tốc mỗi xe không đổi trên cả quãng đường.
+@ Hai chuyến xe về quê ăn Tết | 1
+Chiều 28 Tết, gia đình Minh và gia đình cô Lan khởi hành cùng lúc trên hai ô tô từ thành phố $M$ về thành phố $N$ cách nhau 120 km. Mỗi giờ xe nhà Minh (ô tô thứ nhất) đi nhanh hơn xe nhà cô Lan (ô tô thứ hai) 10 km nên đến $N$ sớm hơn đúng 1 giờ, vừa kịp dọn cơm chờ sẵn. Coi vận tốc mỗi xe không đổi trên cả quãng đường.
 Hỏi vận tốc của ô tô thứ nhất là bao nhiêu km/h?
 ~ans 40 | km/h
 ~sol
@@ -56,9 +56,9 @@ Vậy $v=40$ km/h.
 ~chk
 r=root(lambda v:120/(v-10)-120/v-1,10.5,200)
 
-@ Hai vòi nước cùng chảy | 1
-Hai vòi nước cùng chảy vào một bể cạn thì sau 6 giờ bể đầy. Nếu chảy riêng thì vòi thứ nhất làm đầy bể nhanh hơn vòi thứ hai 5 giờ. Lưu lượng của mỗi vòi không đổi.
-Hỏi nếu chảy riêng thì vòi thứ nhất làm đầy bể sau bao nhiêu giờ?
+@ Hai vòi nước cho bể bơi | 1
+Trước giờ học bơi, bác phụ trách mở cả hai vòi nước cùng chảy vào bể bơi đang cạn và sau 6 giờ thì bể đầy. Hôm sau một vòi phải sửa nên chỉ dùng được một vòi. Bác nhớ rằng nếu chảy riêng thì vòi thứ nhất làm đầy bể nhanh hơn vòi thứ hai 5 giờ, và lưu lượng của mỗi vòi không đổi.
+Để mở nước kịp giờ học, bác cần biết: nếu chảy riêng thì vòi thứ nhất làm đầy bể sau bao nhiêu giờ?
 ~ans 10 | giờ
 ~sol
 Gọi $x$, $y$ (giờ) lần lượt là thời gian vòi thứ nhất, vòi thứ hai chảy riêng đầy bể, $x,y>6$. Trong một giờ, mỗi vòi chảy được $\dfrac1x$ và $\dfrac1y$ bể. Ta có hệ
@@ -68,8 +68,8 @@ Vì $x>6$ nên $x=10$. Vậy vòi thứ nhất chảy riêng trong 10 giờ thì
 ~chk
 r=root(lambda x:1/x+1/(x+5)-1/6,6.1,100)
 
-@ Hai xe gặp nhau trên đường | 2
-Cùng một lúc, xe thứ nhất đi từ $A$ đến $B$, xe thứ hai đi từ $B$ đến $A$ trên cùng một con đường, mỗi xe đi với vận tốc không đổi. Sau khi gặp nhau, xe thứ nhất đi tiếp 4 giờ nữa thì đến $B$, xe thứ hai đi tiếp 9 giờ nữa thì đến $A$.
+@ Hẹn gặp nhau giữa đường | 2
+Hai người bạn thân sống ở hai thị trấn $A$ và $B$. Sáng chủ nhật, cùng một lúc, bạn thứ nhất đạp xe từ $A$ đến $B$, bạn thứ hai đạp xe từ $B$ đến $A$ trên cùng một con đường, mỗi người đi với vận tốc không đổi. Gặp nhau, hai bạn vẫy tay chào rồi đi tiếp luôn. Sau khi gặp nhau, xe thứ nhất đi tiếp 4 giờ nữa thì đến $B$, xe thứ hai đi tiếp 9 giờ nữa thì đến $A$.
 Hỏi hai xe gặp nhau sau bao nhiêu giờ kể từ lúc khởi hành?
 ~fig scale=0.95
 \draw[thick] (0,0)--(8,0);\diem{(0,0)}{below}{$A$}\diem{(8,0)}{below}{$B$}\diem{(4.8,0)}{below}{$G$}
@@ -86,10 +86,10 @@ Vậy hai xe gặp nhau sau 6 giờ.
 ~chk
 r=root(lambda t:(9/t)*(4/t)-1,1,50)
 
-@ Hệ đổi vai trò của hai ẩn | 2
-Cho hệ phương trình $\begin{cases}x^3=8x+3y\\ y^3=8y+3x\end{cases}$ với $x$, $y$ là các số thực.
-Hỏi hệ có bao nhiêu nghiệm $(x;y)$?
-~ans 9 | nghiệm
+@ Trò chơi chọn số của hai bạn | 2
+Đức và Giang chơi một trò chơi: mỗi người bí mật ghi một số thực, Đức ghi số $x$, Giang ghi số $y$. Hai bạn thắng nếu lập phương số của mỗi người đúng bằng 8 lần số của mình cộng với 3 lần số của bạn kia. Nói cách khác, hai số phải thỏa mãn hệ phương trình $\begin{cases}x^3=8x+3y\\ y^3=8y+3x\end{cases}$. Chơi vài lượt, hai bạn mới tìm được cặp $(0;0)$ và muốn biết còn bao nhiêu cặp nữa.
+Hỏi có tất cả bao nhiêu cặp số thực $(x;y)$ giúp hai bạn chiến thắng?
+~ans 9 | cặp số
 ~sol
 Khi đổi chỗ $x$ và $y$, hai phương trình của hệ đổi chỗ cho nhau. Ta trừ rồi cộng vế với vế:
 $$ \begin{cases}(x-y)(x^2+xy+y^2-5)=0\\ (x+y)(x^2-xy+y^2-11)=0\end{cases}
@@ -101,14 +101,14 @@ Vậy hệ có $3+2+4=9$ nghiệm.
 ~chk
 x,y=sp.symbols('x y'); s=sp.solve([x**3-8*x-3*y,y**3-8*y-3*x],[x,y]); r=sum(1 for a,b in s if abs(sp.im(sp.N(a)))<1e-12 and abs(sp.im(sp.N(b)))<1e-12)
 
-@ Một phương trình phân tích được | 2
-Cho hệ phương trình $\begin{cases}x^2+xy-2y^2+3x+6y=0\\ x^2+y^2=5\end{cases}$ với $x$, $y$ là các số thực.
-Hỏi hệ có bao nhiêu nghiệm $(x;y)$ phân biệt?
+@ Lắp cột đèn quanh bờ hồ | 2
+Trên bản vẽ một quảng trường có hệ trục tọa độ $Oxy$, bờ của hồ nước tròn là đường $x^2+y^2=5$. Các lối đi bộ được kiến trúc sư mô tả bằng đúng một phương trình $x^2+xy-2y^2+3x+6y=0$. Người ta lắp một cột đèn tại mỗi điểm mà lối đi gặp bờ hồ, tức là tại mỗi điểm có tọa độ thỏa mãn hệ $\begin{cases}x^2+xy-2y^2+3x+6y=0\\ x^2+y^2=5\end{cases}$.
+Hỏi cần lắp bao nhiêu cột đèn?
 ~sfig scale=0.75
 \truc{-3.6}{3.6}{-3}{3.6}
 \draw[thick,xanh] (0,0) circle (2.236);\draw[thick,cam] (-3.4,1.7)--(3.4,-1.7) node[right]{$x+2y=0$};\draw[thick,la] (-3.4,-0.4)--(0.4,3.4) node[right]{$y=x+3$};
 \diem{(-2,1)}{left}{$A$}\diem{(2,-1)}{below}{$B$}\diem{(-1,2)}{above left}{$C$}
-~ans 3 | nghiệm
+~ans 3 | cột đèn
 ~sol
 Ta có $x^2+xy-2y^2=(x+2y)(x-y)$ và $3x+6y=3(x+2y)$, nên phương trình thứ nhất trở thành
 $$ (x+2y)(x-y+3)=0
@@ -119,10 +119,10 @@ Vậy hệ có 3 nghiệm phân biệt: $(-2;1)$, $(2;-1)$, $(-1;2)$.
 ~chk
 x,y=sp.symbols('x y',real=True); r=len(set(sp.solve([x**2+x*y-2*y**2+3*x+6*y,x**2+y**2-5],[x,y])))
 
-@ Hệ chứa căn của tích | 2
-Cho hai số thực dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+\sqrt{xy}=14\\ x^2+y^2+xy=84\end{cases}$
-Tính $x^2+y^2$.
-~ans 68
+@ Ba mảnh vườn hình vuông | 2
+Bà Tâm có hai mảnh vườn hình vuông cạnh lần lượt là $x$, $y$ (mét). Bà muốn làm thêm một vườn rau hình vuông có diện tích bằng diện tích hình chữ nhật có hai kích thước $x$, $y$, tức là cạnh của nó bằng $\sqrt{xy}$. Tính nhẩm, bà thấy tổng ba cạnh của ba mảnh vườn là 14 m, tổng diện tích của cả ba mảnh là 84 m². Vậy hai số dương $x$, $y$ thỏa mãn hệ $\begin{cases}x+y+\sqrt{xy}=14\\ x^2+y^2+xy=84\end{cases}$
+Tính tổng diện tích $x^2+y^2$ của hai mảnh vườn ban đầu theo đơn vị mét vuông.
+~ans 68 | m²
 ~sol
 Đặt $S=x+y$ và $Q=\sqrt{xy}$ ($S,Q>0$). Ta có $x^2+y^2+xy=(x+y)^2-xy=S^2-Q^2$.
 ? Phương trình thứ hai là hiệu hai bình phương, chứa đúng nhân tử $S+Q$ đã biết ở phương trình thứ nhất.
@@ -132,9 +132,9 @@ Vì $S^2-4xy=36\ge0$ nên $x$, $y$ tồn tại (là 2 và 8). Vậy $x^2+y^2=S^2
 ~chk
 s=opt.fsolve(lambda v:[v[0]+v[1]+sqrt(v[0]*v[1])-14,v[0]**2+v[1]**2+v[0]*v[1]-84],[1.5,9]); r=round(float(s[0]**2+s[1]**2),6)
 
-@ Điều kiện để hệ có nghiệm | 2
-Cho hệ phương trình $\begin{cases}x+y=m\\ x^2+y^2=m+6\end{cases}$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để hệ có nghiệm thực?
+@ Câu đố hai số thực | 2
+Người dẫn chương trình bốc thăm một số nguyên $m$ rồi ra câu đố cho hai đội: "Hãy tìm hai số thực có tổng bằng $m$ và có tổng các bình phương bằng $m+6$." Có lượt các đội trả lời được ngay, có lượt cả hai đội đều chịu thua vì không tồn tại hai số như vậy. Ban tổ chức muốn loại trước những lá thăm không có lời giải, tức là chỉ giữ lại các số $m$ để hệ $\begin{cases}x+y=m\\ x^2+y^2=m+6\end{cases}$ có nghiệm thực.
+Hỏi có bao nhiêu giá trị của $m$ được giữ lại?
 ~ans 7 | giá trị
 ~sol
 Từ hệ suy ra $2xy=(x+y)^2-(x^2+y^2)=m^2-m-6$, tức là $xy=\dfrac{m^2-m-6}{2}$.
@@ -144,8 +144,8 @@ Vì $\sqrt{13}\approx3,61$ nên các giá trị nguyên là $-2;-1;0;1;2;3;4$, c
 ~chk
 r=sum(1 for m in range(-50,51) if m+6>=0 and 2*(m+6)>=m*m)
 
-@ Hình tròn và hình thoi trên màn hình | 2
-Trên màn hình tọa độ $Oxy$, một phần mềm vẽ đồng thời đường tròn $x^2+y^2=10$ và đường gấp khúc khép kín $|x|+|y|=4$.
+@ Họa tiết trên khăn thổ cẩm | 2
+Một bạn thiết kế họa tiết cho khăn thổ cẩm bằng phần mềm có hệ trục tọa độ $Oxy$. Bạn vẽ một đường tròn $x^2+y^2=10$ rồi chồng lên đó một hình thoi có bờ là đường gấp khúc khép kín $|x|+|y|=4$. Ở mỗi điểm chung của hai đường, bạn sẽ đính một hạt cườm đỏ.
 Hỏi hai hình có bao nhiêu điểm chung?
 ~sfig scale=0.62
 \truc{-4.8}{5}{-4.8}{5}
@@ -160,9 +160,9 @@ Mỗi cặp $(a;b)$ dương cho $2\cdot2=4$ điểm $(\pm a;\pm b)$. Vậy hai h
 ~chk
 r=sum(1 for x in range(-4,5) for y in range(-4,5) if x*x+y*y==10 and abs(x)+abs(y)==4)
 
-@ Kích thước của thùng hàng | 2
-Một thùng hàng dạng hình hộp chữ nhật có tổng độ dài tất cả các cạnh là 48 dm, diện tích toàn phần là 88 dm² và thể tích là 48 dm³.
-Hỏi kích thước lớn nhất của thùng hàng là bao nhiêu đềximét?
+@ Chiếc thùng giữ nhiệt | 2
+Một cơ sở sản xuất thùng giữ nhiệt dạng hình hộp chữ nhật. Trên phiếu kĩ thuật của một mẫu cũ chỉ còn đọc được ba thông số: tổng độ dài tất cả các cạnh (phần viền kim loại) là 48 dm, diện tích toàn phần (phần vỏ cách nhiệt) là 88 dm² và thể tích là 48 dm³. Người quản lí cần biết chiếc thùng có để lọt vào cốp xe hay không.
+Hỏi kích thước lớn nhất của thùng là bao nhiêu đềximét?
 ~fig scale=0.52
 \filldraw[fill=nen,thick] (0,0)--(6,0)--(6,2)--(0,2)--cycle;\filldraw[fill=nen!60,thick] (0,2)--(1.8,3.2)--(7.8,3.2)--(6,2)--cycle;\filldraw[fill=xam,thick] (6,0)--(7.8,1.2)--(7.8,3.2)--(6,2)--cycle;
 \node[below] at (3,0) {$x$};\node[below right] at (6.9,0.6) {$y$};\node[left] at (0,1) {$z$};
@@ -178,8 +178,8 @@ Ba kích thước của thùng là 2 dm, 4 dm, 6 dm; kích thước lớn nhất
 r=max(np.roots([1,-12,44,-48]).real)
 r=round(float(r),6)
 
-@ Bình phương rồi cộng lại | 3
-Cho hai số thực $x$, $y$ thỏa mãn hệ $\begin{cases}x^3-3xy^2=2\\ 3x^2y-y^3=11\end{cases}$
+@ Vị trí của chiếc thuyền trên ra-đa | 3
+Màn hình ra-đa đặt trạm quan sát ở gốc tọa độ, vị trí chiếc thuyền là điểm có tọa độ $(x;y)$. Để bảo mật, trạm không gửi trực tiếp $x$ và $y$ mà gửi hai con số đã mã hóa, và người nhận biết rằng $\begin{cases}x^3-3xy^2=2\\ 3x^2y-y^3=11\end{cases}$. Anh kĩ thuật viên nói: "Tôi chưa cần biết thuyền ở đâu, chỉ cần biết nó cách trạm bao xa, nên tính $x^2+y^2$ là đủ".
 Tính $x^2+y^2$.
 ~ans 5
 ~sol
@@ -192,9 +192,9 @@ Do đó $x^2+y^2=5$. Cặp $(x;y)=(2;1)$ thỏa mãn hệ nên giá trị này �
 ~chk
 s=opt.fsolve(lambda v:[v[0]**3-3*v[0]*v[1]**2-2,3*v[0]**2*v[1]-v[1]**3-11],[1.5,1.5]); assert abs(s[0]**3-3*s[0]*s[1]**2-2)<1e-8; r=round(float(s@s),6)
 
-@ Nhân tử ẩn trong phân thức | 3
-Cho hệ phương trình $\begin{cases}x^2+y^2+\dfrac{6xy}{x+y}=9\\ \sqrt{x+y+1}=x^2-y-1\end{cases}$ với điều kiện $x+y>0$.
-Tính tổng các giá trị của tích $xy$ lấy trên tất cả các nghiệm $(x;y)$ của hệ.
+@ Phong bì số 14 của cuộc thi | 3
+Ở vòng về đích của một cuộc thi kiến thức cấp trường, đội của Mai bốc trúng phong bì số 14. Bên trong là hệ phương trình $\begin{cases}x^2+y^2+\dfrac{6xy}{x+y}=9\\ \sqrt{x+y+1}=x^2-y-1\end{cases}$ với điều kiện $x+y>0$. Mật khẩu để ghi điểm là tổng các giá trị của tích $xy$ lấy trên tất cả các nghiệm $(x;y)$ của hệ. Cả đội chỉ có 5 phút, và Mai đoán rằng phương trình thứ nhất giấu một nhân tử chung.
+Em hãy tìm mật khẩu đó.
 ~ans -16
 ~sol
 Đặt $S=x+y>0$, $P=xy$. Phương trình thứ nhất trở thành $S^2-2P+\dfrac{6P}{S}=9$. Nhân hai vế với $S$:
@@ -212,10 +212,10 @@ for a in np.arange(-8,8,0.5):
         if ok==1 and s[0]+s[1]>1e-6 and max(abs(i['fvec']))<1e-9: seen.add((round(float(s[0]),5),round(float(s[1]),5)))
 r=sum(a*b for a,b in seen)
 
-@ Hệ hoán vị vòng quanh ba ẩn | 3
-Cho hệ phương trình $\begin{cases}y(1+x^2)=2x\\ z(1+y^2)=2y\\ x(1+z^2)=2z\end{cases}$ với $x$, $y$, $z$ là các số thực.
-Hỏi hệ có bao nhiêu nghiệm $(x;y;z)$?
-~ans 3 | nghiệm
+@ Ba bạn đứng thành vòng tròn | 3
+An, Bình, Chi đứng thành vòng tròn, mỗi bạn cầm một tấm thẻ ghi một số thực, lần lượt là $x$, $y$, $z$. Luật chơi: số của mỗi bạn nhân với "1 cộng bình phương số của bạn đứng ngay trước" phải bằng hai lần số của bạn đứng ngay trước. Viết thành hệ phương trình, ta có $\begin{cases}y(1+x^2)=2x\\ z(1+y^2)=2y\\ x(1+z^2)=2z\end{cases}$.
+Hỏi có bao nhiêu bộ ba số $(x;y;z)$ thỏa mãn luật chơi?
+~ans 3 | bộ số
 ~sol
 Nếu $x=0$ thì $y=0$, rồi $z=0$; ta được nghiệm $(0;0;0)$. Nếu một trong ba ẩn khác 0 thì cả ba đều khác 0 và cùng dấu, vì $y=\dfrac{2x}{1+x^2}$ cùng dấu với $x$.
 Xét trường hợp $x,y,z>0$.

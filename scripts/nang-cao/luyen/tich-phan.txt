@@ -1,7 +1,7 @@
 intro: Tích phân là công cụ cộng dồn: cộng dồn vận tốc thành quãng đường, cộng dồn diện tích lát cắt thành thể tích, cộng dồn tốc độ thay đổi thành lượng thay đổi. Hãy luôn tự hỏi mình đang cộng dồn đại lượng nào.
 
-@ Xe đạp điện giảm tốc | 1
-Một người đi xe đạp điện với tốc độ 10 m/s thì bóp phanh. Từ lúc đó xe chuyển động chậm dần đều với vận tốc $v(t)=10-4t$ (m/s), trong đó $t$ là thời gian tính bằng giây kể từ lúc bóp phanh.
+@ Phanh xe trước vạch sang đường | 1
+Đang đi xe đạp điện với tốc độ 10 m/s, Hiếu thấy một cụ già bước xuống đường ở phía trước cách 15 m nên bóp phanh ngay. Từ lúc đó xe chuyển động chậm dần đều với vận tốc $v(t)=10-4t$ (m/s), trong đó $t$ là thời gian tính bằng giây kể từ lúc bóp phanh. Liệu xe có dừng kịp không?
 Hỏi từ lúc bóp phanh đến khi dừng hẳn, xe đi thêm được bao nhiêu mét?
 ~ans 12,5 | m
 ~sol
@@ -12,8 +12,8 @@ Vậy xe đi thêm được 12,5 m.
 ~chk
 r=round(quad(lambda t:10-4*t,0,2.5),9)
 
-@ Cổng chào hình parabol | 1
-Một cổng chào có dạng parabol rộng 8 m (tính theo chân cổng) và cao 8 m. Người ta muốn căng một tấm bạt phủ kín cả mặt cổng.
+@ Cổng chào ngày hội trường | 1
+Chuẩn bị cho ngày hội trường, đoàn trường dựng một cổng chào có dạng parabol rộng 8 m (tính theo chân cổng) và cao 8 m. Đêm trước ngày hội, người ta muốn căng một tấm bạt phủ kín cả mặt cổng để giữ bất ngờ. Bạt được bán theo mét vuông nên phải tính diện tích trước khi mua.
 Hỏi diện tích tấm bạt là bao nhiêu mét vuông (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=0.42
 \filldraw[fill=vang,thick] plot[domain=-4:4,samples=80] (\x,{8-\x*\x/2})--cycle;\draw[->] (-5,0)--(5.2,0) node[below]{$x$};\draw[->] (0,0)--(0,9.2) node[left]{$y$};\node[below left] at (0,0) {$O$};\node[below] at (-4,0) {$-4$};\node[below] at (4,0) {4};\node[above right] at (0,8) {8};
@@ -27,8 +27,8 @@ Vậy cần khoảng 42,7 m² bạt.
 r=quad(lambda x:8-x*x/2,-4,4)
 
 @ Bể nước bị rò rỉ | 1
-Một bể chứa 500 lít nước thì bị thủng ở đáy. Sau $t$ phút ($0\le t\le30$), nước chảy ra với tốc độ $20-0,5t$ (lít/phút).
-Hỏi sau 20 phút, trong bể còn lại bao nhiêu lít nước?
+Sáng sớm, bác bảo vệ phát hiện bể chứa 500 lít nước của trường bị thủng ở đáy. Nước chảy ra lúc đầu rất mạnh, sau yếu dần vì mực nước hạ xuống: sau $t$ phút ($0\le t\le30$), nước chảy ra với tốc độ $20-0,5t$ (lít/phút). Thợ sửa chữa có mặt và vá xong chỗ thủng đúng 20 phút sau khi bể bắt đầu rò.
+Hỏi khi đó trong bể còn lại bao nhiêu lít nước?
 ~ans 200 | lít
 ~sol
 Lượng nước chảy ra trong 20 phút đầu là
@@ -37,8 +37,8 @@ Trong bể còn lại $500-300=200$ lít nước.
 ~chk
 r=round(500-quad(lambda t:20-.5*t,0,20),8)
 
-@ Hoa văn giữa hai đường cong | 1
-Một viên gạch hình vuông cạnh 1 dm được đặt trong hệ trục $Oxy$ như hình vẽ. Phần tô màu là hình phẳng giới hạn bởi hai đường cong $y=x^2$ và $y=\sqrt x$.
+@ Chiếc lá trên viên gạch | 1
+Một xưởng gốm in hình chiếc lá lên viên gạch hình vuông cạnh 1 dm. Đặt viên gạch vào hệ trục $Oxy$ như hình vẽ, chiếc lá là hình phẳng giới hạn bởi hai đường cong $y=x^2$ và $y=\sqrt x$. Để tính lượng men màu cần mua, xưởng phải biết phần chiếc lá (phần tô màu) chiếm bao nhiêu diện tích viên gạch.
 Hỏi phần tô màu chiếm bao nhiêu phần trăm diện tích viên gạch (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=3.6
 \fill[vang] plot[domain=0:1,samples=60] (\x,{\x*\x})--plot[domain=1:0,samples=120] ({\x*\x},\x)--cycle;\draw[thick] (0,0) rectangle (1,1);\draw[->] (0,0)--(1.3,0) node[below]{$x$};\draw[->] (0,0)--(0,1.25) node[left]{$y$};\draw[thick,cam] plot[domain=0:1,samples=60] (\x,{\x*\x});\draw[thick,xanh] plot[domain=0:1,samples=60] ({\x*\x},\x);\node[below left] at (0,0) {$O$};\node[below] at (1,0) {1};\node[left] at (0,1) {1};
@@ -50,8 +50,8 @@ Diện tích viên gạch là 1 dm² nên phần tô màu chiếm $\dfrac13\appr
 ~chk
 r=100*quad(lambda x:sqrt(x)-x*x,0,1)
 
-@ Lều trại có mặt cắt ngang hình vuông | 2
-Một chiếc lều có đáy là hình vuông cạnh 4 m và cao 4 m. Bốn cạnh bên là bốn đường cong bằng nhau đi từ bốn đỉnh của đáy lên đỉnh lều. Cắt lều bằng mặt phẳng nằm ngang cách mặt đất $x$ mét ($0\le x\le4$), ta luôn được một hình vuông có độ dài cạnh bằng $2\sqrt{4-x}$ (mét).
+@ Chiếc lều có bốn cạnh cong | 2
+Trong kì trại hè, đội em dựng một chiếc lều có đáy là hình vuông cạnh 4 m và cao 4 m. Bốn cạnh bên là bốn thanh tre uốn cong bằng nhau đi từ bốn đỉnh của đáy lên đỉnh lều. Cắt lều bằng mặt phẳng nằm ngang cách mặt đất $x$ mét ($0\le x\le4$), ta luôn được một hình vuông có độ dài cạnh bằng $2\sqrt{4-x}$ (mét). Nhờ các cạnh cong, lều rộng rãi hơn hẳn so với lều hình chóp cùng đáy, cùng chiều cao.
 Tính thể tích bên trong lều theo đơn vị mét khối.
 ~fig scale=0.8
 \draw[thick] plot[domain=0:4,samples=70] ({-1-1*sqrt(4-\x)},{\x-0.3*sqrt(4-\x)});\draw[thick] plot[domain=0:4,samples=70] ({-1+0.55*sqrt(4-\x)},{\x-0.3*sqrt(4-\x)});\draw[thick] plot[domain=0:4,samples=70] ({-1+1*sqrt(4-\x)},{\x+0.3*sqrt(4-\x)});\draw[dashed] plot[domain=0:4,samples=70] ({-1-0.55*sqrt(4-\x)},{\x+0.3*sqrt(4-\x)});
@@ -66,8 +66,8 @@ Vậy thể tích bên trong lều là 32 m³.
 ~chk
 r=round(quad(lambda x:4*(4-x),0,4),8)
 
-@ Khoét quả cầu gỗ | 2
-Từ một quả cầu gỗ bán kính 5 cm, người ta khoan một lỗ hình trụ xuyên qua tâm, trục của lỗ trùng với một đường kính, bán kính lỗ bằng 3 cm, để làm hạt cườm.
+@ Hạt cườm gỗ | 2
+Để làm vòng đeo tay khổng lồ trang trí lễ hội, nghệ nhân cần những hạt cườm lớn. Từ một quả cầu gỗ bán kính 5 cm, anh khoan một lỗ hình trụ xuyên qua tâm, trục của lỗ trùng với một đường kính, bán kính lỗ bằng 3 cm. Muốn biết hạt cườm nặng bao nhiêu, anh phải tính được thể tích phần gỗ còn lại.
 Hỏi thể tích phần gỗ còn lại là bao nhiêu xentimét khối (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.48
 \fill[cam!30] plot[domain=-4:4,samples=80] (\x,{sqrt(25-\x*\x)})--(4,3)--(-4,3)--cycle;\fill[cam!30] plot[domain=-4:4,samples=80] (\x,{-sqrt(25-\x*\x)})--(4,-3)--(-4,-3)--cycle;\draw[thick] (0,0) circle (5);\draw[thick] (-4,3)--(4,3) (-4,-3)--(4,-3);\draw[dashed] (-4,-3)--(-4,3) (4,-3)--(4,3);
@@ -81,8 +81,8 @@ Vậy thể tích phần gỗ còn lại khoảng 268 cm³.
 ~chk
 r=pi*quad(lambda x:16-x*x,-4,4)
 
-@ Nêm gỗ cắt từ khối trụ | 2
-Từ một khúc gỗ hình trụ có bán kính đáy 3 cm, người ta cắt bằng một mặt phẳng đi qua một đường kính của đáy và tạo với mặt đáy một góc $45^\circ$ để lấy ra một cái nêm.
+@ Chiếc nêm chèn cửa | 2
+Cánh cửa phòng hay bị gió đóng sầm, bố làm một cái nêm gỗ để chèn. Từ một khúc gỗ hình trụ có bán kính đáy 3 cm, bố cắt bằng một mặt phẳng đi qua một đường kính của đáy và tạo với mặt đáy một góc $45^\circ$ để lấy ra một cái nêm như hình vẽ. Điều thú vị là tuy cái nêm có mặt cong nhưng thể tích lại là một số nguyên, không chứa số $\pi$.
 Tính thể tích của cái nêm theo đơn vị xentimét khối.
 ~fig x={(1cm,0cm)},y={(-0.45cm,-0.42cm)},z={(0cm,0.95cm)},scale=0.95
 \draw[thick] plot[domain=0:180,samples=60] ({3*cos(\x)},{3*sin(\x)},0);\draw[dashed] (-3,0,0)--(3,0,0);\filldraw[fill=vang,fill opacity=0.6,draw=black,thick] plot[domain=0:180,samples=60] ({3*cos(\x)},{3*sin(\x)},{3*sin(\x)})--cycle;
@@ -97,8 +97,8 @@ Vậy thể tích cái nêm là 18 cm³.
 ~chk
 r=round(quad(lambda x:(9-x*x)/2,-3,3),8)
 
-@ Hai xe đuổi nhau | 2
-Hai xe máy $A$ và $B$ xuất phát cùng lúc, cùng vị trí và chạy cùng chiều trên một đường thẳng. Vận tốc (m/s) của hai xe theo thời gian $t$ (giây) lần lượt là $v_A(t)=3t^2$ và $v_B(t)=24t-3t^2$ với $0\le t\le8$.
+@ Hai xe máy trên đường thử | 2
+Trên đường thử của một hãng xe, hai xe máy $A$ và $B$ xuất phát cùng lúc, cùng vị trí và chạy cùng chiều trên một đường thẳng. Xe $B$ tăng tốc rất mạnh lúc đầu nhưng nhanh đuối sức, còn xe $A$ khởi động chậm mà càng chạy càng nhanh: vận tốc (m/s) của hai xe theo thời gian $t$ (giây) lần lượt là $v_A(t)=3t^2$ và $v_B(t)=24t-3t^2$ với $0\le t\le8$.
 Hỏi trong thời gian đó, khoảng cách lớn nhất giữa hai xe khi xe $B$ còn ở phía trước là bao nhiêu mét?
 ~fig x=0.75cm,y=0.055cm
 \fill[vang] plot[domain=0:4,samples=50] (\x,{24*\x-3*\x*\x})--plot[domain=4:0,samples=50] (\x,{3*\x*\x})--cycle;\draw[->] (0,0)--(6.6,0) node[below]{$t$};\draw[->] (0,0)--(0,72) node[left]{$v$};\draw[thick,xanh] plot[domain=0:4.7,samples=60] (\x,{3*\x*\x}) node[right]{$v_A$};\draw[thick,cam] plot[domain=0:6.2,samples=60] (\x,{24*\x-3*\x*\x}) node[right]{$v_B$};\draw[dashed] (4,0)--(4,48)--(0,48);\node[below] at (4,0) {4};\node[left] at (0,48) {48};\node[below left] at (0,0) {$O$};
@@ -111,8 +111,8 @@ Vậy khoảng cách lớn nhất đó là 64 m (bằng diện tích phần tô 
 ~chk
 r=round(gmax(lambda T:12*T*T-2*T**3,0,8),7)
 
-@ Mô hình quả bóng bầu dục | 2
-Một quả bóng bầu dục được mô phỏng bằng khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi elip $\dfrac{x^2}{36}+\dfrac{y^2}9=1$ quanh trục $Ox$ (đơn vị trên mỗi trục là xentimét).
+@ Làm mô hình quả bóng bầu dục | 2
+Câu lạc bộ in 3D của trường in một mô hình quả bóng bầu dục làm quà lưu niệm. Mô hình là khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi elip $\dfrac{x^2}{36}+\dfrac{y^2}9=1$ quanh trục $Ox$ (đơn vị trên mỗi trục là xentimét). Máy in đặc ruột nên lượng nhựa cần dùng đúng bằng thể tích của mô hình.
 Hỏi thể tích của mô hình là bao nhiêu xentimét khối (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.5
 \filldraw[fill=cam!25,thick] (0,0) ellipse (6 and 3);\draw[dashed] (0,3) arc (90:-90:0.9 and 3);\draw (0,3) arc (90:270:0.9 and 3);\draw[->] (-7,0)--(7.3,0) node[below]{$x$};\draw[->] (0,-3.7)--(0,4.2) node[left]{$y$};\node[below right] at (6,0) {6};\node[below left] at (-6,0) {$-6$};\node[above right] at (0,3) {3};
@@ -124,8 +124,8 @@ Vậy thể tích của mô hình khoảng 226 cm³.
 ~chk
 r=pi*quad(lambda x:9-x*x/4,-6,6)
 
-@ Nhiệt độ trung bình trong ngày | 2
-Nhiệt độ ngoài trời (°C) tại một địa điểm vào lúc $t$ giờ được mô hình hóa bởi hàm số $T(t)=24+6\sin\dfrac{\pi(t-8)}{12}$ với $0\le t\le24$. Nhiệt độ trung bình trên khoảng thời gian từ $a$ giờ đến $b$ giờ bằng $\dfrac1{b-a}\displaystyle\int_a^bT(t)\,\mathrm dt$.
+@ Ban ngày nóng trung bình bao nhiêu độ? | 2
+Để chọn giống rau phù hợp, trang trại cần biết nhiệt độ trung bình từ sáng đến tối chứ không chỉ nhiệt độ lúc nóng nhất. Nhiệt độ ngoài trời (°C) vào lúc $t$ giờ được mô hình hóa bởi hàm số $T(t)=24+6\sin\dfrac{\pi(t-8)}{12}$ với $0\le t\le24$. Vì nhiệt độ thay đổi liên tục nên nhiệt độ trung bình trên khoảng thời gian từ $a$ giờ đến $b$ giờ được tính bằng $\dfrac1{b-a}\displaystyle\int_a^bT(t)\,\mathrm dt$.
 Hỏi nhiệt độ trung bình từ 8 giờ đến 20 giờ là bao nhiêu độ C (làm tròn kết quả đến hàng phần mười)?
 ~ans 27,8 | °C
 ~sol
@@ -137,8 +137,8 @@ Nhiệt độ trung bình bằng $24+\dfrac{12}\pi\approx27,8$ °C.
 ~chk
 r=quad(lambda t:24+6*sin(pi*(t-8)/12),8,20)/12
 
-@ Chia đôi mảnh đất | 2
-Một mảnh đất có dạng hình phẳng giới hạn bởi parabol $y=4-x^2$ và trục hoành (đơn vị trên mỗi trục là 10 m). Người ta chia mảnh đất thành hai phần có diện tích bằng nhau bằng một hàng rào nằm trên đường thẳng $y=k$, $0<k<4$.
+@ Chia đều mảnh đất cho hai người con | 2
+Ông Hai có mảnh đất ven sông dạng hình phẳng giới hạn bởi parabol $y=4-x^2$ và trục hoành (đơn vị trên mỗi trục là 10 m), trong đó trục hoành là con đường làng. Ông muốn chia mảnh đất cho hai người con thành hai phần có diện tích bằng nhau bằng một hàng rào song song với đường làng, nằm trên đường thẳng $y=k$, $0<k<4$. Hai người con nghĩ hàng rào phải nằm đúng giữa, tức là $k=2$, nhưng ông lắc đầu vì mảnh đất càng xa đường càng hẹp lại.
 Tìm $k$ (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.9
 \fill[vang] plot[domain=-1.5875:1.5875,samples=60] (\x,{4-\x*\x})--cycle;\fill[nen] plot[domain=-2:-1.5875,samples=20] (\x,{4-\x*\x})--plot[domain=1.5875:2,samples=20] (\x,{4-\x*\x})--cycle;\draw[thick,cam] (-1.5875,1.48)--(1.5875,1.48);\draw[->] (-3,0)--(3.2,0) node[below]{$x$};\draw[->] (0,0)--(0,4.7) node[left]{$y$};\draw[thick] plot[domain=-2:2,samples=70] (\x,{4-\x*\x});\node[below] at (-2,0) {$-2$};\node[below] at (2,0) {2};\node[above right] at (0,4) {4};\node[below left] at (0,1.5) {$k$};\node[below] at (0,0) {$O$};
@@ -152,8 +152,8 @@ Vậy $k=4-a^2=4-\sqrt[3]{16}\approx1,48$.
 ~chk
 r=root(lambda k:4*(4-k)**1.5/3-16/3,0,4)
 
-@ Thả diều và hai lần đổi chiều | 2
-Một con diều chuyển động lên xuống theo phương thẳng đứng với vận tốc $v(t)=t^2-6t+5$ (m/s), $0\le t\le6$ (giây), chiều dương hướng lên.
+@ Con diều lên xuống theo gió | 2
+Chiều hè, Long thả diều trên triền đê. Gió lúc mạnh lúc yếu nên con diều bay lên, hạ xuống rồi lại bay lên theo phương thẳng đứng với vận tốc $v(t)=t^2-6t+5$ (m/s), $0\le t\le6$ (giây), chiều dương hướng lên. Sau 6 giây, diều chỉ thấp hơn chỗ ban đầu 6 m, nhưng thật ra nó đã đi được một quãng đường dài hơn thế nhiều.
 Hỏi tổng quãng đường con diều đi được trong 6 giây đó là bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
 ~ans 15,3 | m
 ~sol
@@ -164,8 +164,8 @@ Quãng đường là $\dfrac73+\left(\dfrac73+\dfrac{25}3\right)+\left(-6+\dfrac
 ~chk
 r=quad(lambda t:abs(t*t-6*t+5),0,6)
 
-@ Cột nước trong bồn hình cầu | 3
-Một bồn chứa nước hình cầu có bán kính trong 2 m. Mực nước trong bồn, tính từ đáy bồn, cao 3 m.
+@ Bồn nước hình cầu còn bao nhiêu nước? | 3
+Khu chung cư có một bồn chứa nước hình cầu có bán kính trong 2 m. Thước đo gắn bên trong cho biết mực nước, tính từ đáy bồn, đang cao 3 m. Người quản lí nhìn thước và ghi vào sổ: "Còn 75% nước". Nhưng vì bồn hình cầu phình to ở giữa nên con số này không đúng.
 Hỏi lượng nước chiếm bao nhiêu phần trăm dung tích của bồn (làm tròn kết quả đến hàng phần mười)?
 ~fig scale=1
 \fill[cyan!25] (30:2) arc (30:-210:2)--cycle;\draw[thick] (0,0) circle (2);\draw[thick,xanh] (-1.732,1)--(1.732,1);\draw[dashed] (-1.732,1) arc (180:0:1.732 and 0.3);\draw[xanh] (-1.732,1) arc (180:360:1.732 and 0.3);\diem{(0,0)}{right}{$O$}\draw[dashed] (0,0)--(0,-2);\kt{(2.7,-2)}{(2.7,1)}{3 m}{right}\node[left] at (0,-1) {2 m};
@@ -178,10 +178,10 @@ Dung tích bồn là $\dfrac43\pi\cdot2^3=\dfrac{32\pi}3$. Tỉ lệ cần tìm 
 ~chk
 r=100*quad(lambda y:4-y*y,-2,1)/(32/3)
 
-@ Hàm số có phần đối xứng | 3
-Cho hàm số $y=f(x)$ liên tục trên $\mathbb R$ và thỏa mãn $f(x)+f(2-x)=x^2-2x+6$ với mọi $x\in\mathbb R$.
-Tính $\displaystyle\int_0^2f(x)\,\mathrm dx$ (làm tròn kết quả đến hàng phần trăm).
-~ans 5,33
+@ Lượng điện của hai ca đối xứng | 3
+Một trạm điện mặt trời hoạt động trong 2 giờ thử nghiệm, công suất (kW) tại thời điểm $x$ giờ là $f(x)$. Người ta không tìm được công thức của $f(x)$, chỉ phát hiện tổng công suất tại hai thời điểm đối xứng nhau qua mốc 1 giờ luôn tuân theo quy luật $f(x)+f(2-x)=x^2-2x+6$. Biết hàm số $y=f(x)$ liên tục trên $\mathbb R$ và quy luật trên đúng với mọi $x\in\mathbb R$. Lượng điện sản xuất được trong 2 giờ (kWh) bằng tích phân của công suất theo thời gian.
+Tính lượng điện đó, tức là $\displaystyle\int_0^2f(x)\,\mathrm dx$ (làm tròn kết quả đến hàng phần trăm).
+~ans 5,33 | kWh
 ~sol
 ? Không tìm được công thức của $f$, nhưng $x$ và $2-x$ đối xứng nhau trên đoạn $[0;2]$ nên $f(x)$ và $f(2-x)$ có cùng tích phân trên đoạn này.
 Đặt $t=2-x$ thì $\mathrm dx=-\mathrm dt$ và $\displaystyle\int_0^2f(2-x)\,\mathrm dx=\int_0^2f(t)\,\mathrm dt$. Lấy tích phân hai vế của đẳng thức đã cho trên đoạn $[0;2]$:
@@ -190,8 +190,8 @@ Vậy $\displaystyle\int_0^2f(x)\,\mathrm dx=\dfrac{16}3\approx5,33$.
 ~chk
 r=quad(lambda x:x*x-2*x+6,0,2)/2
 
-@ Đèn lồng tạo bởi hai khối trụ | 3
-Hai ống trụ có cùng bán kính đáy 3 cm, hai trục cắt nhau và vuông góc với nhau. Phần chung của hai khối trụ được dùng làm khuôn cho một chiếc đèn lồng.
+@ Đèn lồng từ hai ống trụ giao nhau | 3
+Một nghệ nhân tạo dáng đèn lồng bằng cách cho hai khối trụ xuyên qua nhau. Hai ống trụ có cùng bán kính đáy 3 cm, hai trục cắt nhau và vuông góc với nhau. Phần chung của hai khối trụ được dùng làm khuôn: nhìn từ hai phía nó là hình tròn, nhưng nhìn từ trên xuống lại là hình vuông.
 Tính thể tích phần chung đó theo đơn vị xentimét khối.
 ~sfig scale=0.62
 \begin{scope}\draw[thick] (0,0) circle (3);\draw[cam,very thick] (-2.236,2)--(2.236,2);\draw[dashed] (0,0)--(2.236,2) node[midway,below right]{3};\draw[dashed] (0,0)--(0,2) node[midway,left]{$|x|$};\diem{(0,0)}{below}{$O$}\node[above] at (0,2) {$2\sqrt{9-x^2}$};\node at (0,-3.7) {\footnotesize nhìn theo trục của một ống};\end{scope}

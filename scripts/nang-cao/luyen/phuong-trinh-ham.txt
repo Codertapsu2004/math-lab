@@ -1,8 +1,8 @@
 intro: Ở đây ẩn số là cả một hàm số. Công cụ chính là thay biến bằng những giá trị khéo chọn để tạo thêm phương trình, rồi loại dần các giá trị chưa biết.
 
-@ Đổi biến rồi mới thay số | 1
-Hàm số $f$ xác định trên $\mathbb R$ và thỏa mãn $f(x+1)=x^2-3x+5$ với mọi số thực $x$.
-Tính $f(5)$.
+@ Chiếc máy đổi số | 1
+Ở góc toán học của trường có một chiếc máy đổi số: gõ vào một số, máy trả ra một số khác. Tờ hướng dẫn bị rách, chỉ còn đọc được một dòng: nếu gõ số $x+1$ thì máy trả ra $x^2-3x+5$. Gọi số máy trả ra khi gõ số $t$ là $f(t)$, như vậy $f(x+1)=x^2-3x+5$ với mọi số thực $x$. Một bạn gõ số 5.
+Hỏi máy trả ra số nào, tức là $f(5)$ bằng bao nhiêu?
 ~ans 9
 ~sol
 Để biểu thức trong ngoặc bằng 5, ta chọn $x+1=5$, tức là $x=4$.
@@ -12,8 +12,8 @@ Lưu ý: thay $x=5$ vào vế phải là sai, vì khi đó vế trái là $f(6)$
 ~chk
 r=4**2-3*4+5
 
-@ Cước phí không phụ thuộc cách tách gói | 1
-Một công ty chuyển phát tính cước $f(x)$ (nghìn đồng) cho gói hàng nặng $x$ kilôgam, $x>0$. Để khách không phải tính toán khi tách hàng thành nhiều gói, công ty quy định $f(x+y)=f(x)+f(y)$ với mọi $x,y>0$. Biết gói hàng 3 kg có cước phí 12 nghìn đồng.
+@ Tách gói hàng có rẻ hơn không? | 1
+Nhiều khách gửi hàng cứ loay hoay tách một gói lớn thành nhiều gói nhỏ để mong được rẻ hơn. Một công ty chuyển phát quyết định tính cước $f(x)$ (nghìn đồng) cho gói hàng nặng $x$ kilôgam, $x>0$, sao cho tách hay gộp thì tổng tiền vẫn như nhau: $f(x+y)=f(x)+f(y)$ với mọi $x,y>0$. Biết gói hàng 3 kg có cước phí 12 nghìn đồng.
 Hỏi gói hàng nặng 25 kg có cước phí bao nhiêu nghìn đồng?
 ~ans 100 | nghìn đồng
 ~sol
@@ -24,10 +24,10 @@ Vậy cước phí của gói hàng 25 kg là 100 nghìn đồng.
 ~chk
 r=12/3*25
 
-@ Hàm biến tích thành tổng | 1
-Cho hàm số $f$ xác định trên tập hợp các số nguyên dương, thỏa mãn $f(xy)=f(x)+f(y)$ với mọi số nguyên dương $x$, $y$. Biết $f(2)=3$ và $f(5)=4$.
-Tính $f(1000)$.
-~ans 21
+@ Trò chơi ghép thẻ số | 1
+Trong một trò chơi thẻ bài, mỗi số nguyên dương $x$ được gán $f(x)$ điểm. Luật ghép thẻ là: khi ghép hai thẻ ghi số $x$ và $y$, người chơi nhận được thẻ ghi số $xy$ và điểm của thẻ mới bằng tổng điểm của hai thẻ cũ, tức là $f(xy)=f(x)+f(y)$ với mọi số nguyên dương $x$, $y$. Thẻ số 2 có 3 điểm, thẻ số 5 có 4 điểm, tức là $f(2)=3$ và $f(5)=4$.
+Hỏi thẻ số 1000 có bao nhiêu điểm?
+~ans 21 | điểm
 ~sol
 Phân tích $1000=2^3\cdot5^3$.
 Áp dụng giả thiết liên tiếp: $f(2^3)=f(2)+f(2)+f(2)=3f(2)=9$ và $f(5^3)=3f(5)=12$.
@@ -35,8 +35,8 @@ $$ f(1000)=f(2^3)+f(5^3)=9+12=21
 ~chk
 r=3*3+3*4
 
-@ Thay biến bằng nghịch đảo | 1
-Hàm số $f$ xác định với mọi $x\ne0$ và thỏa mãn $f(x)+2f\left(\dfrac1x\right)=3x$ với mọi $x\ne0$.
+@ Giải mã chiếc hộp đen | 1
+Một hộp đen nhận vào số $x\ne0$ và cho ra số $f(x)$. Người ta không biết công thức bên trong, chỉ biết khi cho cả số $x$ lẫn nghịch đảo của nó vào hộp thì các kết quả luôn liên hệ với nhau bởi $f(x)+2f\left(\dfrac1x\right)=3x$ với mọi $x\ne0$. Bạn Phong cho rằng một phương trình mà có tới hai ẩn thì không giải được, nhưng bạn Lan chỉ cần thay thêm một số nữa là xong.
 Tính $f\left(\dfrac12\right)$.
 ~ans 3,5
 ~sol
@@ -48,8 +48,8 @@ $$ f\left(\dfrac12\right)+12-4f\left(\dfrac12\right)=\dfrac32\Rightarrow f\left(
 ~chk
 s=np.linalg.solve(np.array([[1,2],[2,1.]]),np.array([1.5,6]));r=round(float(s[0]),9)
 
-@ Vòng ba giá trị | 2
-Hàm số $f$ xác định với mọi $x\ne0$, $x\ne1$ và thỏa mãn $f(x)+f\left(\dfrac1{1-x}\right)=x$ với mọi $x\ne0$, $x\ne1$.
+@ Ba người chuyền bóng | 2
+Ba người đứng thành vòng chuyền một con số cho nhau: ai nhận được số $x$ thì chuyền tiếp số $\dfrac1{1-x}$. Trọng tài ghi cho mỗi số $x$ một giá trị $f(x)$ sao cho tổng giá trị của số nhận được và số chuyền đi bằng đúng số nhận được: $f(x)+f\left(\dfrac1{1-x}\right)=x$ với mọi $x\ne0$, $x\ne1$. Điều thú vị là sau ba lần chuyền, con số lại trở về như lúc đầu.
 Tính $f(2)$.
 ~sfig scale=1.25
 \tikzset{n/.style={circle,draw,thick,fill=vang,minimum size=10mm,inner sep=1pt}}\node[n] (A) at (90:1.6) {$2$};\node[n] (B) at (-30:1.6) {$-1$};\node[n] (C) at (210:1.6) {$\frac12$};\draw[->,thick,cam] (A) to[bend left=25] (B);\draw[->,thick,cam] (B) to[bend left=25] (C);\draw[->,thick,cam] (C) to[bend left=25] (A);\node at (0,-0.1) {\footnotesize$x\mapsto\frac1{1-x}$};
@@ -63,10 +63,10 @@ Vậy $f(2)=1,75$.
 ~chk
 s=np.linalg.solve(np.array([[1,1,0],[0,1,1],[1,0,1.]]),np.array([2,-1,.5]));r=round(float(s[0]),9)
 
-@ Hệ thức có thêm số hạng mn | 2
-Hàm số $f$ xác định trên tập hợp các số nguyên dương, $f(1)=1$ và $f(m+n)=f(m)+f(n)+mn$ với mọi số nguyên dương $m$, $n$.
-Tính $f(20)$.
-~ans 210
+@ Điểm kết nối của một nhóm bạn | 2
+Một ứng dụng học nhóm chấm "điểm kết nối" cho các nhóm. Gọi $f(n)$ là điểm của nhóm có $n$ người. Một người học một mình được 1 điểm, tức là $f(1)=1$. Khi nhóm $m$ người gộp với nhóm $n$ người, điểm của nhóm mới bằng tổng điểm của hai nhóm cũ cộng thêm 1 điểm cho mỗi cặp gồm một người ở nhóm này và một người ở nhóm kia: $f(m+n)=f(m)+f(n)+mn$ với mọi số nguyên dương $m$, $n$.
+Hỏi nhóm 20 người có bao nhiêu điểm kết nối?
+~ans 210 | điểm
 ~sol
 Thay $m=1$: $f(n+1)=f(n)+f(1)+n=f(n)+n+1$ với mọi $n\ge1$.
 Cộng các đẳng thức từ $n=1$ đến $n=19$:
@@ -75,9 +75,9 @@ Thử lại: $f(n)=\dfrac{n(n+1)}{2}$ thỏa mãn $f(m+n)=f(m)+f(n)+mn$ với m�
 ~chk
 f=lambda n:n*(n+1)//2;assert all(f(m+n)==f(m)+f(n)+m*n for m in range(1,30) for n in range(1,30));r=f(20)
 
-@ Hàm số tuần hoàn ẩn | 2
-Hàm số $f$ xác định trên $\mathbb R$, luôn khác 0 và thỏa mãn $f(x+2)=-\dfrac{1}{f(x)}$ với mọi số thực $x$. Biết $f(1)=2$.
-Tính $f(2027)$.
+@ Tín hiệu lặp lại theo thời gian | 2
+Một trạm phát gửi tín hiệu liên tục, giá trị của tín hiệu tại giây thứ $x$ là $f(x)$, luôn khác 0, với $x$ là số thực. Kĩ sư phát hiện cứ sau 2 giây, tín hiệu lại đổi thành số đối của nghịch đảo: $f(x+2)=-\dfrac{1}{f(x)}$ với mọi số thực $x$. Tại giây thứ nhất, người ta đo được $f(1)=2$.
+Không cần chờ đến hơn nửa giờ sau, hãy tính giá trị của tín hiệu tại giây thứ 2027, tức là $f(2027)$.
 ~ans -0,5
 ~sol
 Áp dụng giả thiết hai lần:
@@ -89,9 +89,9 @@ v=F(2)
 for _ in range(1013): v=-1/v
 r=v
 
-@ Đa thức và các nghiệm của nó | 2
-Đa thức $P(x)$ thỏa mãn $x\,P(x-1)=(x-4)P(x)$ với mọi số thực $x$ và $P(5)=240$.
-Tính $P(6)$.
+@ Đa thức sinh mật mã | 2
+Một phần mềm bảo mật dùng đa thức $P(x)$ để tạo mật mã theo ngày: mật mã của ngày thứ $x$ là $P(x)$. Nhà lập trình không công bố đa thức mà chỉ cho biết nó thỏa mãn $x\,P(x-1)=(x-4)P(x)$ với mọi số thực $x$. Mật mã của ngày thứ 5 là 240, tức là $P(5)=240$.
+Hỏi mật mã của ngày thứ 6 là bao nhiêu?
 ~ans 720
 ~sol
 Có thể tính trực tiếp: thay $x=6$ vào đẳng thức được $6P(5)=2P(6)$, suy ra $P(6)=3\cdot240=720$.
@@ -102,27 +102,27 @@ Từ $P(5)=120c=240$ suy ra $c=2$. Đa thức $P(x)=2x(x-1)(x-2)(x-3)$ thỏa m�
 P=lambda x:2*x*(x-1)*(x-2)*(x-3);assert P(5)==240 and all(x*P(x-1)==(x-4)*P(x) for x in range(-9,20));r=P(6)
 
 @ Đổi chỗ từng cặp | 2
-Cho tập hợp $A=\{1;2;3;4;5\}$. Xét các hàm số $f:A\to A$ thỏa mãn $f(f(x))=x$ với mọi $x\in A$.
-Hỏi có bao nhiêu hàm số như vậy?
+Năm bạn mang số $1;2;3;4;5$ ngồi vào năm ghế mang số tương ứng. Cô giáo cho phép đổi chỗ theo quy tắc: bạn số $x$ chuyển đến ghế số $f(x)$, và nếu bạn $a$ sang ghế của bạn $b$ thì bạn $b$ phải sang ghế của bạn $a$; ai không muốn đổi thì ngồi yên. Nói cách khác, $f:A\to A$ với $A=\{1;2;3;4;5\}$ là hàm số thỏa mãn $f(f(x))=x$ với mọi $x\in A$.
+Hỏi có bao nhiêu cách đổi chỗ như vậy (kể cả trường hợp tất cả đều ngồi yên)?
 ~fig scale=0.9
 \foreach \i in {1,...,5}{\node[circle,draw,thick,fill=nen,inner sep=3pt] (a\i) at ({1.6*\i},0) {\i};}
 \draw[<->,cam,very thick] (a1) to[bend left=40] (a3);\draw[<->,cam,very thick] (a2) to[bend right=40] (a5);\draw[->,la,thick] (a4) to[out=60,in=120,looseness=6] (a4);
 \node[below] at (4.8,-1.1) {ví dụ: $f(1)=3$, $f(3)=1$, $f(2)=5$, $f(5)=2$, $f(4)=4$};
-~ans 26 | hàm số
+~ans 26 | cách
 ~sol
 Nếu $f(a)=b$ thì $f(b)=f(f(a))=a$. Vậy mỗi phần tử hoặc được giữ nguyên ($f(a)=a$), hoặc được đổi chỗ với đúng một phần tử khác.
 ? Bài toán trở thành: có bao nhiêu cách chọn ra một số cặp rời nhau từ 5 phần tử, các phần tử còn lại đứng yên?
 Không có cặp nào: 1 cách.
 Có đúng một cặp: $\mathrm C_5^2=10$ cách.
 Có đúng hai cặp: chọn phần tử đứng yên có 5 cách, chia 4 phần tử còn lại thành 2 cặp có 3 cách, được 15 cách.
-Vậy có $1+10+15=26$ hàm số.
+Vậy có $1+10+15=26$ cách đổi chỗ.
 ~chk
 r=sum(1 for t in product(range(5),repeat=5) if all(t[t[i]]==i for i in range(5)))
 
-@ Hàm biến tổng thành tích | 2
-Hàm số $f$ xác định trên $\mathbb R$, chỉ nhận giá trị dương và thỏa mãn $f(x+y)=f(x)\cdot f(y)$ với mọi số thực $x$, $y$. Biết $f(2)=9$.
-Tính $f\left(\dfrac12\right)$ (làm tròn kết quả đến hàng phần trăm).
-~ans 1,73
+@ Men làm bánh sinh sôi nhanh đến đâu? | 2
+Trong điều kiện lí tưởng, lượng men sau mỗi khoảng thời gian $x$ giờ được nhân lên $f(x)$ lần, không phụ thuộc vào thời điểm bắt đầu đo. Vì vậy, $f(x+y)=f(x)\cdot f(y)$ với mọi số thực $x$, $y$ (số âm ứng với việc tính ngược về trước) và $f$ chỉ nhận giá trị dương. Người ta đo được sau 2 giờ lượng men tăng gấp 9 lần, tức là $f(2)=9$.
+Hỏi sau nửa giờ lượng men được nhân lên bao nhiêu lần, tức là $f\left(\dfrac12\right)$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+~ans 1,73 | lần
 ~sol
 Thay $x=y=1$: $f(2)=f(1)^2=9$. Vì $f$ chỉ nhận giá trị dương nên $f(1)=3$.
 Thay $x=y=\dfrac12$: $f(1)=\left[f\left(\dfrac12\right)\right]^2=3$.
@@ -130,8 +130,8 @@ Vậy $f\left(\dfrac12\right)=\sqrt3\approx1,73$. (Hàm số $f(x)=3^x$ thỏa m
 ~chk
 r=9**0.25
 
-@ Cho một biến bằng 0 | 2
-Hàm số $f$ xác định trên $\mathbb R$ và thỏa mãn $f(x)f(y)-f(xy)=x+y$ với mọi số thực $x$, $y$.
+@ Manh mối duy nhất của trò chơi | 2
+Trong vòng chung kết câu lạc bộ Toán, người dẫn chương trình nghĩ ra một hàm số $f$ xác định trên $\mathbb R$ rồi đưa cho các đội một manh mối duy nhất: $f(x)f(y)-f(xy)=x+y$ với mọi số thực $x$, $y$. Đội nào gọi tên đúng giá trị $f(2026)$ trước thì thắng. Đội của Quân không thử các số lớn mà bắt đầu từ số đơn giản nhất.
 Tính $f(2026)$.
 ~ans 2027
 ~sol
@@ -142,10 +142,10 @@ Thử lại: $(x+1)(y+1)-(xy+1)=x+y$, đúng. Vậy $f(2026)=2027$.
 ~chk
 f=lambda x:x+1;assert all(f(x)*f(y)-f(x*y)==x+y for x in range(-9,9) for y in range(-9,9));r=f(2026)
 
-@ Hàm số và hệ nhị phân | 2
-Hàm số $f$ xác định trên tập hợp các số nguyên dương, $f(1)=1$ và với mọi số nguyên dương $n$ ta có $f(2n)=f(n)$, $f(2n+1)=f(n)+1$.
-Tính $f(2026)$.
-~ans 8
+@ Nhân đôi và cộng một | 2
+Một trò chơi bắt đầu từ số 1 với 1 điểm. Từ số $n$ đang có, người chơi được chọn một trong hai cách đi: chuyển sang số $2n$ và giữ nguyên số điểm, hoặc chuyển sang số $2n+1$ và được thêm 1 điểm. Gọi $f(n)$ là số điểm khi đến số $n$, ta có $f(1)=1$ và với mọi số nguyên dương $n$ thì $f(2n)=f(n)$, $f(2n+1)=f(n)+1$. Mỗi số chỉ có đúng một con đường đi đến.
+Hỏi khi đến số 2026, người chơi có bao nhiêu điểm?
+~ans 8 | điểm
 ~sol
 Giảm dần đối số bằng cách chia đôi:
 $$ 2026\to1013\to506\to253\to126\to63\to31\to15\to7\to3\to1
@@ -157,8 +157,8 @@ Các số lẻ lớn hơn 1 trong dãy là $1013;253;63;31;15;7;3$, có 7 số. 
 def f(n): return 1 if n==1 else f(n//2)+(n%2)
 r=f(2026)
 
-@ Đa thức giữ nguyên vô số giá trị | 3
-Đa thức $P(x)$ có hệ số thực thỏa mãn $P(0)=0$ và $P(x^2+1)=\left[P(x)\right]^2+1$ với mọi số thực $x$.
+@ Đa thức không chịu thay đổi | 3
+Thầy giáo viết lên bảng hai dữ kiện về một đa thức $P(x)$ có hệ số thực: $P(0)=0$ và $P(x^2+1)=\left[P(x)\right]^2+1$ với mọi số thực $x$. Thầy không cho biết bậc của đa thức. Bạn Linh thử tính $P(1)$, $P(2)$, $P(5)$, $P(26)$ rồi reo lên: "Em biết đó là đa thức nào rồi!".
 Tính $P(10)$.
 ~ans 10
 ~sol
@@ -170,9 +170,9 @@ Thử lại thấy $P(x)=x$ thỏa mãn đề bài. Do đó $P(10)=10$.
 ~chk
 r=10
 
-@ Hàm tăng và phép lặp | 3
-Hàm số $f$ xác định trên tập hợp các số nguyên dương, nhận giá trị nguyên dương, tăng thực sự (tức là $f(m)<f(n)$ khi $m<n$) và thỏa mãn $f(f(n))=3n$ với mọi số nguyên dương $n$.
-Tính $f(10)$.
+@ Mã hóa hai lần | 3
+Một chiếc máy mã hóa biến mỗi số nguyên dương $n$ thành một số nguyên dương $f(n)$. Máy giữ nguyên thứ tự: số lớn hơn luôn được mã hóa thành số lớn hơn, tức là $f(m)<f(n)$ khi $m<n$. Ngoài ra, nếu đưa kết quả vào máy mã hóa thêm một lần nữa thì được số gấp ba lần số ban đầu: $f(f(n))=3n$ với mọi số nguyên dương $n$. Hai đặc điểm đó đủ để biết máy làm gì với mọi số.
+Hỏi số 10 được mã hóa thành số nào?
 ~sfig x=0.8cm,y=0.75cm
 \fill[nen] (0,0) rectangle (1.3,2);\fill[vang] (10.3,0) rectangle (11.3,2);\draw (0,0) rectangle (11.3,2) (0,1)--(11.3,1);\node at (0.65,1.5) {$n$};\node at (0.65,0.5) {$f(n)$};\draw (1.3,0)--(1.3,2);\node at (1.8,1.5) {1};\node at (1.8,0.5) {2};\draw (2.3,0)--(2.3,2);\node at (2.8,1.5) {2};\node at (2.8,0.5) {3};\draw (3.3,0)--(3.3,2);\node at (3.8,1.5) {3};\node at (3.8,0.5) {6};\draw (4.3,0)--(4.3,2);\node at (4.8,1.5) {4};\node at (4.8,0.5) {7};\draw (5.3,0)--(5.3,2);\node at (5.8,1.5) {5};\node at (5.8,0.5) {8};\draw (6.3,0)--(6.3,2);\node at (6.8,1.5) {6};\node at (6.8,0.5) {9};\draw (7.3,0)--(7.3,2);\node at (7.8,1.5) {7};\node at (7.8,0.5) {12};\draw (8.3,0)--(8.3,2);\node at (8.8,1.5) {8};\node at (8.8,0.5) {15};\draw (9.3,0)--(9.3,2);\node at (9.8,1.5) {9};\node at (9.8,0.5) {18};\draw (10.3,0)--(10.3,2);\node at (10.8,1.5) {10};\node at (10.8,0.5) {19};
 ~ans 19
@@ -192,10 +192,10 @@ def g(n):
     return n+k if n<2*k else 3*(n-k)
 assert all(g(g(n))==3*n for n in range(1,300)) and all(g(n)<g(n+1) for n in range(1,300));r=g(10)
 
-@ Hiệu hai bình phương trong đối số | 3
-Hàm số $f$ xác định trên $\mathbb R$ và thỏa mãn $f(x^2-y^2)=(x-y)\left[f(x)+f(y)\right]$ với mọi số thực $x$, $y$. Biết $f(1)=3$.
-Tính $f(20)$.
-~ans 60
+@ Công thức giấu trong hiệu hai bình phương | 3
+Một hàm số $f$ xác định trên $\mathbb R$ được dùng để đổi đơn vị trong một trò chơi khoa học viễn tưởng. Người chơi tìm được hai mẩu giấy: mẩu thứ nhất ghi $f(x^2-y^2)=(x-y)\left[f(x)+f(y)\right]$ với mọi số thực $x$, $y$; mẩu thứ hai ghi 1 đồng vàng đổi được 3 viên ngọc, tức là $f(1)=3$.
+Hỏi 20 đồng vàng đổi được bao nhiêu viên ngọc, tức là $f(20)$ bằng bao nhiêu?
+~ans 60 | viên ngọc
 ~sol
 Thay $x=y=0$: $f(0)=0$. Thay $y=0$: $f(x^2)=x\,f(x)$. Thay $x=0$: $f(-y^2)=-y\,f(y)=-f(y^2)$ nên $f$ là hàm số lẻ.
 ? Trong giả thiết, đổi $y$ thành $-y$ thì vế trái không đổi. So sánh hai vế phải sẽ cho một hệ thức chỉ chứa $f(x)$, $f(y)$.

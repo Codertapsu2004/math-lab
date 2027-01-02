@@ -1,18 +1,18 @@
 intro: Trước khi nhân xác suất, hãy chắc rằng các biến cố độc lập. Trước khi cộng, hãy chắc rằng chúng xung khắc. Với câu hỏi "ít nhất một", xét biến cố đối thường nhanh hơn hẳn.
 
-@ Ít nhất một người bắn trúng | 1
-Hai xạ thủ cùng bắn vào một mục tiêu, mỗi người bắn một phát, kết quả của hai người độc lập với nhau. Xác suất bắn trúng của người thứ nhất là 0,8 và của người thứ hai là 0,7.
-Tính xác suất để mục tiêu bị bắn trúng (bởi ít nhất một người).
+@ Chỉ cần một mũi tên trúng đích | 1
+Ở phần thi đồng đội của hội thi bắn cung, hai cung thủ cùng nhắm vào một quả bóng bay, mỗi người bắn một mũi tên, kết quả của hai người độc lập với nhau. Người thứ nhất bắn trúng với xác suất 0,8, người thứ hai bắn trúng với xác suất 0,7. Đội ghi điểm nếu quả bóng bị bắn trúng, không cần biết do ai bắn.
+Tính xác suất để đội ghi điểm (bóng bị bắn trúng bởi ít nhất một người).
 ~ans 0,94
 ~sol
 Xét biến cố đối: cả hai người đều bắn trượt. Vì hai kết quả độc lập nên xác suất của biến cố này là
 $$ (1-0,8)(1-0,7)=0,2\cdot0,3=0,06
-Vậy xác suất để mục tiêu bị bắn trúng là $1-0,06=0,94$.
+Vậy xác suất để đội ghi điểm là $1-0,06=0,94$.
 ~chk
 r=round(1-0.2*0.3,9)
 
-@ Độ tin cậy của mạch điện | 1
-Một mạch điện gồm linh kiện $A$ mắc nối tiếp với cụm hai linh kiện $B$ và $C$ mắc song song như hình vẽ. Trong thời gian thử nghiệm, xác suất để mỗi linh kiện $A$, $B$, $C$ hoạt động tốt lần lượt là $0,9$; $0,8$; $0,8$ và các linh kiện hoạt động độc lập. Dòng điện đi qua được mạch khi $A$ hoạt động tốt và ít nhất một trong hai linh kiện $B$, $C$ hoạt động tốt.
+@ Chiếc đèn báo không được phép tắt | 1
+Đèn báo ở chỗ tàu hỏa cắt ngang đường bộ phải luôn sáng khi có tàu. Mạch điện của đèn gồm linh kiện $A$ mắc nối tiếp với cụm hai linh kiện $B$ và $C$ mắc song song như hình vẽ, trong đó $C$ là linh kiện dự phòng cho $B$. Trong thời gian thử nghiệm, xác suất để mỗi linh kiện $A$, $B$, $C$ hoạt động tốt lần lượt là $0,9$; $0,8$; $0,8$ và các linh kiện hoạt động độc lập. Dòng điện đi qua được mạch khi $A$ hoạt động tốt và ít nhất một trong hai linh kiện $B$, $C$ hoạt động tốt.
 Tính xác suất để dòng điện đi qua được mạch (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.9
 \draw[thick] (-0.8,0)--(0.6,0) (1.8,0)--(2.9,0) (2.9,0)--(2.9,0.8)--(3.7,0.8) (2.9,0)--(2.9,-0.8)--(3.7,-0.8) (4.9,0.8)--(5.7,0.8)--(5.7,-0.8)--(4.9,-0.8) (5.7,0)--(7,0);
@@ -25,8 +25,8 @@ $$ 0,9\cdot0,96=0,864\approx0,86
 ~chk
 r=sum(prod(p if s else 1-p for s,p in zip(t,(.9,.8,.8))) for t in product((0,1),repeat=3) if t[0] and (t[1] or t[2]))
 
-@ Dự báo thời tiết cuối tuần | 1
-Theo dự báo, xác suất có mưa vào thứ Bảy là 0,4 và xác suất có mưa vào Chủ nhật là 0,5. Giả sử việc có mưa trong hai ngày là độc lập với nhau.
+@ Cuối tuần có nên đi cắm trại? | 1
+Nhóm bạn định đi cắm trại hai ngày cuối tuần và mở dự báo thời tiết ra xem: xác suất có mưa vào thứ Bảy là 0,4 và xác suất có mưa vào Chủ nhật là 0,5. Giả sử việc có mưa trong hai ngày là độc lập với nhau. Cả nhóm thống nhất: nếu chỉ mưa đúng một ngày thì vẫn đi, ngày mưa sẽ chơi trong lều.
 Tính xác suất để trong hai ngày cuối tuần có đúng một ngày mưa.
 ~ans 0,5
 ~sol
@@ -37,8 +37,8 @@ Vậy xác suất cần tìm là $0,2+0,3=0,5$.
 ~chk
 r=round(.4*.5+.6*.5,9)
 
-@ Tích số chấm là số chẵn | 1
-Trong một trò chơi, người chơi gieo đồng thời hai con xúc xắc cân đối và được đi tiếp nếu tích số chấm trên hai con xúc xắc là số chẵn.
+@ Gieo xúc xắc để được đi tiếp | 1
+Chơi cờ cá ngựa với ông bà, mấy anh em đặt thêm một luật mới: gieo đồng thời hai con xúc xắc cân đối, nếu tích số chấm trên hai con xúc xắc là số chẵn thì được đi tiếp, ngược lại thì phải nhường lượt. Đứa em út kêu lên: "Chẵn với lẻ thì cơ hội năm ăn năm thua thôi!", nhưng người anh lắc đầu.
 Tính xác suất để người chơi được đi tiếp.
 ~sfig x=0.72cm,y=0.72cm
 \fill[white] (1,-1) rectangle (2,0);\node at (1.5,-0.5) {\footnotesize 1};\fill[vang] (1,-2) rectangle (2,-1);\node at (1.5,-1.5) {\footnotesize 2};\fill[white] (1,-3) rectangle (2,-2);\node at (1.5,-2.5) {\footnotesize 3};\fill[vang] (1,-4) rectangle (2,-3);\node at (1.5,-3.5) {\footnotesize 4};\fill[white] (1,-5) rectangle (2,-4);\node at (1.5,-4.5) {\footnotesize 5};\fill[vang] (1,-6) rectangle (2,-5);\node at (1.5,-5.5) {\footnotesize 6};\fill[vang] (2,-1) rectangle (3,0);\node at (2.5,-0.5) {\footnotesize 2};\fill[vang] (2,-2) rectangle (3,-1);\node at (2.5,-1.5) {\footnotesize 4};\fill[vang] (2,-3) rectangle (3,-2);\node at (2.5,-2.5) {\footnotesize 6};\fill[vang] (2,-4) rectangle (3,-3);\node at (2.5,-3.5) {\footnotesize 8};\fill[vang] (2,-5) rectangle (3,-4);\node at (2.5,-4.5) {\footnotesize 10};\fill[vang] (2,-6) rectangle (3,-5);\node at (2.5,-5.5) {\footnotesize 12};\fill[white] (3,-1) rectangle (4,0);\node at (3.5,-0.5) {\footnotesize 3};\fill[vang] (3,-2) rectangle (4,-1);\node at (3.5,-1.5) {\footnotesize 6};\fill[white] (3,-3) rectangle (4,-2);\node at (3.5,-2.5) {\footnotesize 9};\fill[vang] (3,-4) rectangle (4,-3);\node at (3.5,-3.5) {\footnotesize 12};\fill[white] (3,-5) rectangle (4,-4);\node at (3.5,-4.5) {\footnotesize 15};\fill[vang] (3,-6) rectangle (4,-5);\node at (3.5,-5.5) {\footnotesize 18};\fill[vang] (4,-1) rectangle (5,0);\node at (4.5,-0.5) {\footnotesize 4};\fill[vang] (4,-2) rectangle (5,-1);\node at (4.5,-1.5) {\footnotesize 8};\fill[vang] (4,-3) rectangle (5,-2);\node at (4.5,-2.5) {\footnotesize 12};\fill[vang] (4,-4) rectangle (5,-3);\node at (4.5,-3.5) {\footnotesize 16};\fill[vang] (4,-5) rectangle (5,-4);\node at (4.5,-4.5) {\footnotesize 20};\fill[vang] (4,-6) rectangle (5,-5);\node at (4.5,-5.5) {\footnotesize 24};\fill[white] (5,-1) rectangle (6,0);\node at (5.5,-0.5) {\footnotesize 5};\fill[vang] (5,-2) rectangle (6,-1);\node at (5.5,-1.5) {\footnotesize 10};\fill[white] (5,-3) rectangle (6,-2);\node at (5.5,-2.5) {\footnotesize 15};\fill[vang] (5,-4) rectangle (6,-3);\node at (5.5,-3.5) {\footnotesize 20};\fill[white] (5,-5) rectangle (6,-4);\node at (5.5,-4.5) {\footnotesize 25};\fill[vang] (5,-6) rectangle (6,-5);\node at (5.5,-5.5) {\footnotesize 30};\fill[vang] (6,-1) rectangle (7,0);\node at (6.5,-0.5) {\footnotesize 6};\fill[vang] (6,-2) rectangle (7,-1);\node at (6.5,-1.5) {\footnotesize 12};\fill[vang] (6,-3) rectangle (7,-2);\node at (6.5,-2.5) {\footnotesize 18};\fill[vang] (6,-4) rectangle (7,-3);\node at (6.5,-3.5) {\footnotesize 24};\fill[vang] (6,-5) rectangle (7,-4);\node at (6.5,-4.5) {\footnotesize 30};\fill[vang] (6,-6) rectangle (7,-5);\node at (6.5,-5.5) {\footnotesize 36};\draw[xstep=0.72cm,ystep=0.72cm] (1,0) grid (7,-6);\node at (1.5,0.45) {1};\node at (0.55,-0.5) {1};\node at (2.5,0.45) {2};\node at (0.55,-1.5) {2};\node at (3.5,0.45) {3};\node at (0.55,-2.5) {3};\node at (4.5,0.45) {4};\node at (0.55,-3.5) {4};\node at (5.5,0.45) {5};\node at (0.55,-4.5) {5};\node at (6.5,0.45) {6};\node at (0.55,-5.5) {6};\node[above] at (4,0.8) {\footnotesize con xúc xắc thứ nhất};\node[rotate=90] at (-0.2,-3) {\footnotesize con xúc xắc thứ hai};
@@ -49,19 +49,19 @@ Vậy xác suất để tích là số chẵn là $1-\dfrac14=0,75$.
 ~chk
 r=sum(1 for a,b in product(range(1,7),repeat=2) if a*b%2==0)/36
 
-@ Bắn cho đến khi trúng | 2
-Một người mang 4 viên đạn vào trường bắn và bắn lần lượt từng viên cho đến khi trúng mục tiêu thì dừng, hoặc hết đạn thì dừng. Xác suất trúng mục tiêu ở mỗi lần bắn là 0,4 và các lần bắn độc lập.
-Tính xác suất để người đó dùng ít nhất 3 viên đạn.
+@ Ném vòng cho đến khi trúng | 2
+Ở hội chợ, mỗi người chơi được phát 4 chiếc vòng và ném lần lượt từng chiếc vào cổ chai cho đến khi trúng thì dừng để nhận quà, hoặc hết vòng thì dừng. Xác suất ném trúng của Hải ở mỗi lần là 0,4 và các lần ném độc lập.
+Tính xác suất để Hải phải dùng ít nhất 3 chiếc vòng.
 ~ans 0,36
 ~sol
-? Câu hỏi về số viên đạn đã dùng nên đổi sang kết quả của các lần bắn: dùng ít nhất 3 viên nghĩa là sau hai viên đầu vẫn chưa được dừng.
-Người đó dùng ít nhất 3 viên khi và chỉ khi cả hai viên đầu tiên đều trượt.
-Các lần bắn độc lập, xác suất trượt mỗi lần là 0,6 nên xác suất cần tìm là $0,6\cdot0,6=0,36$.
+? Câu hỏi về số vòng đã dùng nên đổi sang kết quả của các lần ném: dùng ít nhất 3 chiếc nghĩa là sau hai chiếc đầu vẫn chưa được dừng.
+Hải dùng ít nhất 3 chiếc vòng khi và chỉ khi cả hai chiếc đầu tiên đều trượt.
+Các lần ném độc lập, xác suất trượt mỗi lần là 0,6 nên xác suất cần tìm là $0,6\cdot0,6=0,36$.
 ~chk
 r=round(.6*.6*.4+.6**3*.4+.6**4,9)
 
-@ Nhớ không đủ mật khẩu | 2
-Ông Bình quên hai chữ số cuối của mật khẩu két, chỉ nhớ rằng đó là hai chữ số chẵn khác nhau. Ông thử lần lượt các khả năng phù hợp một cách ngẫu nhiên, không thử lại khả năng đã thử.
+@ Ông Bình quên mật khẩu két | 2
+Ông Bình có chiếc két cũ nhưng lâu không mở nên quên hai chữ số cuối của mật khẩu, chỉ nhớ rằng đó là hai chữ số chẵn khác nhau. Ông thử lần lượt các khả năng phù hợp một cách ngẫu nhiên, không thử lại khả năng đã thử. Chiếc két sẽ tự khóa 24 giờ nếu nhập sai 3 lần liên tiếp, nên ông khá hồi hộp.
 Tính xác suất để ông mở được két trong không quá 3 lần thử.
 ~ans 0,15
 ~sol
@@ -71,8 +71,8 @@ Mở được trong không quá 3 lần nghĩa là khả năng đúng nằm ở 
 ~chk
 r=float(F(1,20)+F(19,20)*F(1,19)+F(19,20)*F(18,19)*F(1,18))
 
-@ Hòa nhau sau ba lượt sút | 2
-Hai đội bóng sút luân lưu, mỗi đội sút 3 quả. Mỗi cầu thủ đội $A$ sút thành công với xác suất 0,8, mỗi cầu thủ đội $B$ sút thành công với xác suất 0,7. Kết quả các lần sút độc lập với nhau.
+@ Hòa nhau sau ba lượt sút luân lưu | 2
+Trận bán kết giải bóng đá học sinh phải phân định bằng loạt sút luân lưu. Ba lượt đầu, mỗi đội sút 3 quả. Mỗi cầu thủ đội $A$ sút thành công với xác suất 0,8, mỗi cầu thủ đội $B$ sút thành công với xác suất 0,7. Kết quả các lần sút độc lập với nhau. Nếu sau ba lượt hai đội vẫn bằng nhau, trận đấu sẽ kéo dài thêm trong sự hồi hộp của khán giả.
 Tính xác suất để sau ba lượt sút, hai đội có số bàn thắng bằng nhau (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,36
 ~sol
@@ -85,8 +85,8 @@ Vậy xác suất cần tìm khoảng 0,36.
 ~chk
 r=sum(C(3,k)*.8**k*.2**(3-k)*C(3,k)*.7**k*.3**(3-k) for k in range(4))
 
-@ Chú chuột trong mê cung | 2
-Một chú chuột xuất phát từ $O$ trong một mê cung như hình vẽ và không quay lại. Tại mỗi ngã rẽ, chuột chọn ngẫu nhiên một trong các lối đi phía trước với khả năng như nhau. Ở cuối một số lối đi có đặt miếng phô mai (chấm vàng), các lối còn lại là ngõ cụt (chấm xám).
+@ Chú chuột tìm phô mai | 2
+Trong một thí nghiệm về hành vi động vật, một chú chuột xuất phát từ $O$ trong mê cung như hình vẽ và không quay lại. Lần đầu vào mê cung nên tại mỗi ngã rẽ, chuột chọn ngẫu nhiên một trong các lối đi phía trước với khả năng như nhau. Ở cuối một số lối đi có đặt miếng phô mai (chấm vàng), các lối còn lại là ngõ cụt (chấm xám). Người nghiên cứu muốn biết cơ hội thành công khi chuột chưa học được gì.
 Tính xác suất để chuột tìm được phô mai (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.9
 \draw[very thick] (0,0)--(2,1.5) (0,0)--(2,0) (0,0)--(2,-1.5) (2,1.5)--(4.2,2.1) (2,1.5)--(4.2,1.1) (2,0)--(4.2,0.45) (2,0)--(4.2,-0.1) (2,0)--(4.2,-0.65);
@@ -103,8 +103,8 @@ Các nhánh xung khắc nên xác suất cần tìm là $\dfrac16+\dfrac29=\dfra
 ~chk
 r=1/3*1/2+1/3*2/3
 
-@ Đoán mò câu đúng sai | 2
-Trong đề thi tốt nghiệp, mỗi câu trắc nghiệm đúng sai có 4 ý. Thí sinh trả lời đúng 1 ý được 0,1 điểm, đúng 2 ý được 0,25 điểm, đúng 3 ý được 0,5 điểm và đúng cả 4 ý được 1 điểm. Một thí sinh chọn ngẫu nhiên đúng hoặc sai cho cả 4 ý của một câu.
+@ Đoán mò câu đúng sai thì được mấy điểm? | 2
+Trong đề thi tốt nghiệp, mỗi câu trắc nghiệm đúng sai có 4 ý. Thí sinh trả lời đúng 1 ý được 0,1 điểm, đúng 2 ý được 0,25 điểm, đúng 3 ý được 0,5 điểm và đúng cả 4 ý được 1 điểm. Còn một phút là hết giờ, một thí sinh chưa kịp đọc câu cuối cùng nên chọn ngẫu nhiên đúng hoặc sai cho cả 4 ý.
 Tính xác suất để thí sinh đó được ít nhất 0,5 điểm ở câu này (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,31
 ~sol
@@ -114,9 +114,9 @@ Hai trường hợp xung khắc nên xác suất cần tìm là $\dfrac5{16}\app
 ~chk
 r=sum(1 for t in product((0,1),repeat=4) if sum(t)>=3)/16
 
-@ Hai đội cùng một bảng đấu | 2
-Ở một giải bóng đá có 12 đội, ban tổ chức bốc thăm ngẫu nhiên chia thành 3 bảng, mỗi bảng 4 đội. Trong 12 đội có hai đội của cùng một tỉnh.
-Tính xác suất để hai đội đó nằm cùng một bảng (làm tròn kết quả đến hàng phần trăm).
+@ Hai đội cùng tỉnh có gặp nhau sớm? | 2
+Giải bóng đá sinh viên có 12 đội, ban tổ chức bốc thăm ngẫu nhiên chia thành 3 bảng, mỗi bảng 4 đội. Trong 12 đội có hai đội của cùng một tỉnh. Cổ động viên tỉnh nhà mong hai đội không nằm cùng một bảng để khỏi phải loại nhau ngay từ vòng đầu.
+Tính xác suất để hai đội đó lại nằm cùng một bảng (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.8
 \node at (1,1.5) {Bảng A};\filldraw[fill=nen,thick,rounded corners=1.5pt] (0,0) rectangle (0.95,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (1.05,0) rectangle (2,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (0,-1.05) rectangle (0.95,-0.1);\filldraw[fill=nen,thick,rounded corners=1.5pt] (1.05,-1.05) rectangle (2,-0.1);\node at (4,1.5) {Bảng B};\filldraw[fill=nen,thick,rounded corners=1.5pt] (3,0) rectangle (3.95,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (4.05,0) rectangle (5,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (3,-1.05) rectangle (3.95,-0.1);\filldraw[fill=nen,thick,rounded corners=1.5pt] (4.05,-1.05) rectangle (5,-0.1);\node at (7,1.5) {Bảng C};\filldraw[fill=nen,thick,rounded corners=1.5pt] (6,0) rectangle (6.95,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (7.05,0) rectangle (8,0.95);\filldraw[fill=nen,thick,rounded corners=1.5pt] (6,-1.05) rectangle (6.95,-0.1);\filldraw[fill=nen,thick,rounded corners=1.5pt] (7.05,-1.05) rectangle (8,-0.1);
 ~ans 0,27
@@ -128,9 +128,9 @@ Kiểm tra bằng cách đếm: $\dfrac{3\cdot\mathrm C_{10}^2\cdot\mathrm C_8^4
 ~chk
 r=3*C(10,2)*C(8,4)/(C(12,4)*C(8,4))
 
-@ Tích ba số chia hết cho 3 | 2
-Một hộp có 20 thẻ giống nhau được đánh số từ 1 đến 20. Lấy ngẫu nhiên đồng thời 3 thẻ.
-Tính xác suất để tích các số ghi trên ba thẻ chia hết cho 3 (làm tròn kết quả đến hàng phần trăm).
+@ Rút thẻ nhận quà | 2
+Trong lễ hội mùa xuân có một hộp gồm 20 thẻ giống nhau được đánh số từ 1 đến 20. Mỗi khách lấy ngẫu nhiên đồng thời 3 thẻ và được nhận quà nếu tích các số ghi trên ba thẻ chia hết cho 3. Ban tổ chức chuẩn bị quà cho khoảng 300 khách nên cần ước lượng có bao nhiêu phần khách sẽ nhận được quà.
+Tính xác suất để một khách nhận được quà (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,68
 ~sol
 Số phần tử của không gian mẫu là $\mathrm C_{20}^3=1140$.
@@ -140,9 +140,9 @@ Vậy xác suất cần tìm là $1-\dfrac{364}{1140}\approx0,68$.
 ~chk
 r=sum(1 for t in comb(range(1,21),3) if prod(t)%3==0)/C(20,3)
 
-@ Chụp ảnh kỉ niệm | 2
-Sáu bạn nam và ba bạn nữ xếp ngẫu nhiên thành một hàng ngang để chụp ảnh.
-Tính xác suất để không có hai bạn nữ nào đứng cạnh nhau (làm tròn kết quả đến hàng phần trăm).
+@ Tấm ảnh chụp vội | 2
+Đội văn nghệ có sáu bạn nam và ba bạn nữ. Diễn xong, các bạn chạy ùa lên sân khấu, đứng ngẫu nhiên thành một hàng ngang để chụp ảnh. Xem lại ảnh, mọi người thấy thật đẹp vì ba bạn nữ mặc áo dài đỏ đứng xen giữa các bạn nam, không có hai bạn nữ nào đứng cạnh nhau, dù chẳng ai sắp xếp trước.
+Tính xác suất để điều đó xảy ra (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=0.9
 \foreach \i in {1,...,6}{\filldraw[fill=nen,thick] ({1.5*\i},0) circle (0.4);\node at ({1.5*\i},0) {\footnotesize nam};}
 \foreach \i in {0,...,6}{\draw[dashed,cam,thick] ({1.5*\i+0.75},0) ellipse (0.24 and 0.34);}
@@ -157,7 +157,7 @@ Vậy xác suất cần tìm là $\dfrac{6!\cdot210}{9!}=\dfrac{210}{504}=\dfrac
 r=sum(1 for t in comb(range(9),3) if t[1]-t[0]>1 and t[2]-t[1]>1)/C(9,3)
 
 @ Loạt điểm quyết định | 3
-Trong một ván bóng bàn, hai đấu thủ An và Bình đang hòa 10 – 10. Từ lúc này, người nào dẫn trước đối thủ 2 điểm thì thắng ván. Ở mỗi điểm số, An thắng với xác suất 0,6 và Bình thắng với xác suất 0,4, các điểm độc lập với nhau.
+Ván bóng bàn chung kết giữa An và Bình đang hòa 10 – 10. Theo luật, từ lúc này, người nào dẫn trước đối thủ 2 điểm thì thắng ván, nên về lí thuyết ván đấu có thể kéo dài rất lâu. Ở mỗi điểm số, An thắng với xác suất 0,6 và Bình thắng với xác suất 0,4, các điểm độc lập với nhau.
 Tính xác suất để An thắng ván đấu (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,69
 ~sol
@@ -169,8 +169,8 @@ Kết quả này trùng với tổng $0,36\left(1+0,48+0,48^2+\dots\right)$ củ
 ~chk
 r=sum(.36*.48**k for k in range(300))
 
-@ Con kiến trên hình lập phương | 3
-Một con kiến đậu ở đỉnh $A$ của một khung dây hình lập phương. Mỗi phút, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau và bò đến đỉnh ở đầu kia của cạnh đó.
+@ Con kiến trên khung đèn lồng | 3
+Một con kiến đậu ở đỉnh $A$ của một chiếc khung đèn lồng hình lập phương làm bằng dây thép. Mỗi phút, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng với khả năng như nhau và bò đến đỉnh ở đầu kia của cạnh đó. Bé Na ngồi quan sát và đoán xem bao giờ kiến trở về chỗ cũ.
 Tính xác suất để sau đúng 4 phút con kiến ở đỉnh $A$ (làm tròn kết quả đến hàng phần trăm).
 ~fig x={(-0.55cm,-0.42cm)},y={(1.25cm,0cm)},z={(0cm,1.2cm)},scale=1.7
 \coordinate (A) at (1,0,0);\coordinate (B) at (1,1,0);\coordinate (C) at (0,1,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (1,0,1);\coordinate (B1) at (1,1,1);\coordinate (C1) at (0,1,1);\coordinate (D1) at (0,0,1);
@@ -190,9 +190,9 @@ for m in product((1,2,4),repeat=4):
     n+=s==0
 r=n/81
 
-@ Ba số lập thành cấp số cộng | 3
-Từ các số nguyên dương $1;2;3;\dots;30$, người ta chọn ngẫu nhiên ba số khác nhau.
-Tính xác suất để ba số được chọn, khi sắp xếp theo thứ tự tăng dần, lập thành một cấp số cộng (làm tròn kết quả đến hàng phần trăm).
+@ Ba con số cách đều nhau | 3
+Trong một chương trình quay số, máy chọn ngẫu nhiên ba số khác nhau từ các số nguyên dương $1;2;3;\dots;30$. Khán giả trúng giải đặc biệt nếu ba số được chọn, khi sắp xếp theo thứ tự tăng dần, cách đều nhau, tức là lập thành một cấp số cộng, chẳng hạn $4;11;18$.
+Tính xác suất trúng giải đặc biệt (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,05
 ~sol
 Số phần tử của không gian mẫu là $\mathrm C_{30}^3=4060$.

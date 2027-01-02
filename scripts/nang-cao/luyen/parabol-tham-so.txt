@@ -1,7 +1,7 @@
 intro: Tham số $m$ xuất hiện trong phương trình, bất phương trình, đồ thị và cả trong vài tình huống thực tế. Trước khi kết luận, em hãy kiểm tra hai điều: hệ số bậc hai có thể bằng 0 không, và giá trị $m$ tìm được có thỏa mãn mọi điều kiện ban đầu không.
 
-@ Tam thức luôn dương | 1
-Cho hàm số bậc hai $f(x)=x^2-2(m-1)x+m+5$, trong đó $m$ là tham số nguyên.
+@ Tàu lượn không chạm mặt nước | 1
+Trong phòng máy tính của trường, nhóm của Khoa thiết kế một đường tàu lượn ảo. Trên màn hình tọa độ, trục hoành là mặt nước, còn đường ray là đồ thị của hàm số bậc hai $f(x)=x^2-2(m-1)x+m+5$, trong đó $m$ là tham số nguyên mà người dùng chỉnh bằng thanh trượt. Có những giá trị của $m$ làm đoạn ray thấp nhất chìm xuống nước và trò chơi báo lỗi.
 Hỏi có bao nhiêu giá trị của $m$ để đồ thị hàm số $y=f(x)$ nằm hoàn toàn phía trên trục hoành?
 ~ans 4 | giá trị
 ~sol
@@ -11,9 +11,9 @@ Các giá trị nguyên của $m$ là $0;1;2;3$, tổng cộng có 4 giá trị.
 ~chk
 r=sum(1 for m in range(-50,51) if (m-1)**2-(m+5)<0)
 
-@ Hệ số bậc hai chứa tham số | 1
-Xét bất phương trình $(m-2)x^2-2(m-2)x+5>0$ với ẩn $x$ và tham số $m$ là số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để bất phương trình nghiệm đúng với mọi số thực $x$?
+@ Công thức luôn cho kết quả dương | 1
+An viết một chương trình nhỏ tính năng lượng còn lại của nhân vật trong trò chơi theo công thức $E=(m-2)x^2-2(m-2)x+5$, trong đó $x$ là số thực do người chơi nhập vào và $m$ là số nguyên do An chọn trước. Nếu $E\le0$ thì nhân vật biến mất và người chơi sẽ phàn nàn. An muốn chọn $m$ sao cho dù người chơi nhập số $x$ nào thì vẫn có $(m-2)x^2-2(m-2)x+5>0$.
+Hỏi An có bao nhiêu cách chọn $m$?
 ~ans 5 | giá trị
 ~sol
 ? Hệ số của $x^2$ có thể bằng 0. Khi đó vế trái không còn là tam thức bậc hai, không được dùng $\Delta$, nên phải xét riêng.
@@ -24,8 +24,8 @@ Kết hợp hai trường hợp: $2\le m<7$, gồm 5 giá trị nguyên $2;3;4;5
 ~chk
 r=sum(1 for m in range(-50,51) if m==2 or (m>2 and (m-2)**2-5*(m-2)<0))
 
-@ Hai giao điểm gần nhau nhất | 1
-Cho parabol $(P_m): y=x^2-mx+m-2$, trong đó $m$ là tham số thực. Với mọi giá trị của $m$, parabol luôn cắt trục hoành tại hai điểm phân biệt $A$ và $B$.
+@ Khe hẹp nhất của chiếc máng | 1
+Hùng dùng phần mềm vẽ mặt cắt của một chiếc máng nước dưới dạng parabol $(P_m): y=x^2-mx+m-2$, trong đó $m$ là tham số thực điều khiển bằng thanh trượt; trục hoành là miệng máng. Kéo thanh trượt, Hùng thấy chiếc máng lúc rộng lúc hẹp nhưng parabol luôn cắt trục hoành tại hai điểm phân biệt $A$ và $B$. Bạn ấy tự hỏi miệng máng $AB$ có thể hẹp đến mức nào.
 Tính độ dài nhỏ nhất của đoạn thẳng $AB$ khi $m$ thay đổi.
 ~ans 2
 ~sol
@@ -36,8 +36,8 @@ Vậy $AB\ge2$, dấu bằng xảy ra khi $m=2$. Độ dài nhỏ nhất của $
 ~chk
 r=gmin(lambda m:abs(np.diff(np.roots([1,-m,m-2]).real)[0]),-10,10)
 
-@ Điểm cho trước là trung điểm | 1
-Cho parabol $(P): y=x^2$ và điểm $I(1;3)$. Đường thẳng $d$ đi qua $I$, có hệ số góc $m$ và cắt $(P)$ tại hai điểm phân biệt $A$, $B$.
+@ Treo đèn lồng giữa thung lũng | 1
+Lễ hội đèn lồng năm nay được tổ chức trong một thung lũng nhỏ. Mặt cắt của thung lũng là parabol $(P): y=x^2$ trong hệ trục $Oxy$. Ban tổ chức căng một sợi dây thẳng từ điểm $A$ ở sườn bên này sang điểm $B$ ở sườn bên kia, đi qua vị trí $I(1;3)$ là nơi treo chiếc đèn lồng lớn nhất. Đường thẳng $d$ chứa sợi dây có hệ số góc $m$. Để dây chịu lực đều, chiếc đèn phải nằm đúng chính giữa dây.
 Tìm giá trị của $m$ để $I$ là trung điểm của đoạn thẳng $AB$.
 ~fig x=1cm,y=0.5cm
 \truc{-2.1}{3.4}{-0.8}{8.6}
@@ -54,9 +54,9 @@ Vì $A$, $B$, $I$ cùng nằm trên $d$ nên $I$ là trung điểm của $AB$ kh
 m=sp.symbols('m'); r=sp.solve(m-2,m)[0]
 x=np.roots([1,-float(r),float(r)-3]); assert abs(x.mean()-1)<1e-9 and abs((x**2).mean()-3)<1e-9
 
-@ Hai nghiệm là hai cạnh góc vuông | 2
-Một tấm gỗ hình tam giác vuông có độ dài hai cạnh góc vuông (đơn vị đềximét) là hai nghiệm của phương trình $x^2-(m+4)x+3m+3=0$, trong đó $m$ là số thực. Biết cạnh huyền của tấm gỗ dài 5 dm.
-Tìm $m$.
+@ Tấm gỗ làm giá sách góc tường | 2
+Bác thợ mộc cưa một tấm gỗ hình tam giác vuông để làm giá sách ở góc tường. Trên bản vẽ, số đo hai cạnh góc vuông bị nhòe, chỉ còn dòng ghi chú: độ dài hai cạnh góc vuông (đơn vị đềximét) là hai nghiệm của phương trình $x^2-(m+4)x+3m+3=0$, trong đó $m$ là số thực, còn cạnh huyền dài 5 dm.
+Em hãy giúp bác khôi phục bản vẽ bằng cách tìm $m$.
 ~ans 3
 ~sol
 Gọi hai cạnh góc vuông là $x_1,x_2>0$. Theo định lí Viète, $x_1+x_2=m+4$ và $x_1x_2=3m+3$. Theo định lí Pythagore, $x_1^2+x_2^2=25$.
@@ -74,9 +74,9 @@ for m in range(-20,21):
         if u>0 and v>0 and abs(u*u+v*v-25)<1e-9: c.append(m)
 assert len(c)==1; r=c[0]
 
-@ Đúng một nghiệm trong khoảng | 2
-Cho phương trình $x^2-4x+m=0$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng một nghiệm thuộc khoảng $(0;3)$?
+@ Quả bóng bay ngang tầm camera | 2
+Một quả bóng được đá thẳng lên, sau $x$ giây đạt độ cao $4x-x^2$ (mét). Một camera đang lơ lửng ở độ cao $m$ mét, với $m$ là số nguyên. Quả bóng ngang tầm camera đúng vào những thời điểm $x$ thỏa mãn phương trình $x^2-4x+m=0$. Camera chỉ ghi hình trong khoảng thời gian $(0;3)$, tức là sau khi bóng rời chân và trước giây thứ 3.
+Hỏi có bao nhiêu giá trị của $m$ để camera ghi được đúng một lần quả bóng bay ngang tầm của nó, tức là phương trình có đúng một nghiệm thuộc khoảng $(0;3)$?
 ~sfig x=1cm,y=0.75cm
 \truc{-0.6}{4.3}{-0.6}{4.9}
 \draw[very thick,xanh] plot[domain=0:3,samples=60] (\x,{4*\x-\x*\x});\draw[dashed,gray] plot[domain=3:4,samples=20] (\x,{4*\x-\x*\x});
@@ -99,9 +99,9 @@ for m in range(-30,31):
     s={2+sqrt(D),2-sqrt(D)}; n+=sum(1 for x in s if 1e-9<x<3-1e-9)==1
 r=n
 
-@ Bốn nghiệm với dấu giá trị tuyệt đối | 2
-Cho phương trình $x^2-6|x|+5=m$ với $m$ là tham số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để phương trình có đúng bốn nghiệm phân biệt?
+@ Chữ W trên biểu trưng của lớp | 2
+Lớp em thiết kế biểu trưng có chữ W ghép từ hai nhánh parabol, chính là đồ thị của hàm số $y=x^2-6|x|+5$. Để trang trí, các bạn muốn kẻ thêm một vạch ngang $y=m$ với $m$ là số nguyên. Cả lớp thống nhất vạch ngang phải cắt chữ W tại đúng bốn điểm thì mới cân đối, nghĩa là phương trình $x^2-6|x|+5=m$ phải có đúng bốn nghiệm phân biệt.
+Hỏi các bạn có bao nhiêu cách chọn $m$?
 ~sfig x=0.55cm,y=0.42cm
 \truc{-7}{7.3}{-5}{7}
 \draw[very thick,xanh] plot[domain=0:6.3,samples=60] (\x,{\x*\x-6*\x+5}) plot[domain=-6.3:0,samples=60] (\x,{\x*\x+6*\x+5});
@@ -125,8 +125,8 @@ for m in range(-30,31):
     n+=len(s)==4
 r=n
 
-@ Thiết bị bay vượt qua bức tường | 2
-Một thiết bị bay được phóng từ gốc tọa độ $O$ trên mặt đất, quỹ đạo là parabol $y=-x^2+2mx$ (đơn vị trên mỗi trục là 10 mét), trong đó $m>0$ là thông số điều chỉnh được. Phía trước có một tòa nhà với mặt cắt là hình chữ nhật chiếm các vị trí từ $x=2$ đến $x=4$ và cao 4 đơn vị. Thiết bị không được bay thấp hơn nóc tòa nhà trong đoạn này (được phép vừa chạm nóc).
+@ Thiết bị bay giao thuốc vượt qua nóc nhà | 2
+Một thiết bị bay chở thuốc được phóng từ gốc tọa độ $O$ trên mặt đất, quỹ đạo là parabol $y=-x^2+2mx$ (đơn vị trên mỗi trục là 10 mét), trong đó $m>0$ là thông số phóng do người điều khiển chỉnh. Phía trước là một tòa nhà có mặt cắt hình chữ nhật, chiếm các vị trí từ $x=2$ đến $x=4$ và cao 4 đơn vị. Khi bay qua đoạn này, thiết bị không được thấp hơn nóc tòa nhà (được phép vừa chạm nóc). Giá trị $m$ càng nhỏ thì càng đỡ tốn pin.
 Tìm giá trị nhỏ nhất của $m$.
 ~fig x=0.95cm,y=0.5cm
 \truc{-0.6}{6.4}{-0.9}{8.8}
@@ -143,9 +143,9 @@ Kết hợp lại được $m\ge2,5$. Giá trị nhỏ nhất của $m$ là 2,5;
 ~chk
 r=max((4+x*x)/(2*x) for x in np.linspace(2,4,20001))
 
-@ Hai nghiệm đều là số nguyên | 2
-Xét các số nguyên $m$ sao cho phương trình $x^2-mx+m+5=0$ có hai nghiệm đều là số nguyên.
-Tính tổng tất cả các giá trị của $m$.
+@ Trò chơi tìm hai số nguyên | 2
+Trong giờ ra chơi, Linh đố các bạn: "Mình nghĩ ra một số nguyên $m$. Hãy tìm hai số nguyên có tổng bằng $m$ và có tích bằng $m+5$." Thử một lúc, các bạn nhận ra với phần lớn giá trị của $m$ thì không tìm được hai số như vậy. Tuấn nhanh trí đưa câu đố về việc tìm $m$ nguyên để phương trình $x^2-mx+m+5=0$ có hai nghiệm đều là số nguyên (hai nghiệm có thể bằng nhau).
+Tính tổng tất cả các giá trị của $m$ mà câu đố của Linh có lời giải.
 ~ans 8
 ~sol
 Gọi hai nghiệm nguyên là $x_1,x_2$. Theo định lí Viète, $x_1+x_2=m$ và $x_1x_2=m+5$.
@@ -161,9 +161,9 @@ for m in range(-500,501):
     if D>=0 and isqrt(D)**2==D and (m+isqrt(D))%2==0: S+=m
 r=S
 
-@ Hai phương trình có nghiệm chung | 2
-Cho hai phương trình $x^2+mx+8=0$ và $x^2+2x+4m=0$ với $m$ là tham số thực khác 2.
-Tìm $m$ để hai phương trình có ít nhất một nghiệm chung.
+@ Hai cánh cửa, một chiếc chìa khóa | 2
+Trong trò chơi "Căn phòng bí mật" ở hội trại, hai cánh cửa liền nhau được khóa bằng hai phương trình: cửa thứ nhất là $x^2+mx+8=0$, cửa thứ hai là $x^2+2x+4m=0$, với $m$ là số thực khác 2. Một con số mở được cửa nào thì phải là nghiệm của phương trình trên cửa đó. Người quản trò tiết lộ rằng có một con số mở được cả hai cửa.
+Em hãy tìm $m$ để hai phương trình có ít nhất một nghiệm chung.
 ~ans -6
 ~sol
 Giả sử $x_0$ là nghiệm chung. Khi đó $x_0^2+mx_0+8=0$ và $x_0^2+2x_0+4m=0$.
@@ -177,9 +177,9 @@ m,x=sp.symbols('m x',real=True)
 s=[a for a in sp.solve([x**2+m*x+8,x**2+2*x+4*m],[m,x],dict=True) if a[m]!=2]
 assert len(s)==1; r=s[0][m]
 
-@ Số 2 nằm giữa hai nghiệm | 2
-Một cảm biến ghi nhận hai thời điểm (giây) là hai nghiệm $x_1<x_2$ của phương trình $x^2-(2m+1)x+m^2-3=0$, trong đó $m$ là số nguyên.
-Hỏi có bao nhiêu giá trị của $m$ để thời điểm $x=2$ nằm giữa hai thời điểm đó, tức là $x_1<2<x_2$?
+@ Hai lần đèn cảm biến bật sáng | 2
+Một cảm biến ở cửa ra vào ghi lại hai thời điểm (giây) đèn bật sáng, đó là hai nghiệm $x_1<x_2$ của phương trình $x^2-(2m+1)x+m^2-3=0$, trong đó $m$ là số nguyên đặt trong phần cài đặt. Người lắp đặt muốn mốc thời gian $x=2$ luôn nằm giữa hai lần bật, tức là $x_1<2<x_2$, để camera kịp chụp ảnh (thời điểm âm nghĩa là trước khi đồng hồ bắt đầu đếm).
+Hỏi có bao nhiêu giá trị của $m$ đáp ứng yêu cầu này?
 ~ans 5 | giá trị
 ~sol
 Đặt $f(x)=x^2-(2m+1)x+m^2-3$. Tam thức có hệ số bậc hai dương nên $f(x)<0$ khi và chỉ khi $x$ nằm giữa hai nghiệm.
@@ -193,9 +193,9 @@ for m in range(-50,51):
     if D>0 and ((2*m+1)-sqrt(D))/2<2<((2*m+1)+sqrt(D))/2: n+=1
 r=n
 
-@ Giá trị nhỏ nhất trên một đoạn cho trước | 3
-Cho hàm số $f(x)=x^2-2mx+3$ với $m$ là tham số thực. Biết giá trị nhỏ nhất của hàm số trên đoạn $[0;2]$ bằng $-6$.
-Tìm $m$.
+@ Nhiệt độ thấp nhất trong kho lạnh | 3
+Kho lạnh bảo quản vắc-xin được theo dõi trong 2 giờ sau khi khởi động. Nhiệt độ (tính bằng °C) sau $x$ giờ được mô tả bởi hàm số $f(x)=x^2-2mx+3$ trên đoạn $[0;2]$, trong đó $m$ là thông số thực của máy lạnh. Nhật kí của kho ghi lại: trong suốt 2 giờ đó, nhiệt độ thấp nhất đo được bằng $-6$ °C.
+Dựa vào thông tin này, em hãy tìm $m$.
 ~ans 3,25
 ~sol
 Parabol $y=f(x)$ có bề lõm quay lên trên, đỉnh có hoành độ $x=m$.
@@ -208,8 +208,8 @@ Vậy $m=3,25$.
 mn=lambda m:min(x*x-2*m*x+3 for x in np.linspace(0,2,401))
 r=root(lambda m:mn(m)+6,0,10)
 
-@ Bốn nghiệm lập thành cấp số cộng | 3
-Phương trình $x^4-2(m+1)x^2+2m+1=0$ với $m$ là số nguyên có bốn nghiệm phân biệt. Khi sắp xếp theo thứ tự tăng dần và biểu diễn trên trục số, bốn nghiệm này cách đều nhau, tức là hiệu của hai nghiệm liên tiếp luôn bằng nhau.
+@ Bốn cọc cờ cách đều nhau | 3
+Để chuẩn bị đường chạy tiếp sức, thầy thể dục cắm bốn cọc cờ trên một đường thẳng. Lấy vạch giữa sân làm gốc, vị trí của bốn cọc trên trục số là bốn nghiệm phân biệt của phương trình $x^4-2(m+1)x^2+2m+1=0$ với $m$ là số nguyên. Thầy yêu cầu bốn cọc phải cách đều nhau, tức là hiệu vị trí của hai cọc liên tiếp luôn bằng nhau.
 Tìm $m$.
 ~sfig scale=1
 \draw[->] (-4,0)--(4.3,0) node[below]{$x$};
@@ -233,8 +233,8 @@ for m in range(-30,200):
         if abs(x[1]-x[0]-x[2]+x[1])<1e-9: c.append(m)
 assert len(c)==1; r=c[0]
 
-@ Đường thẳng tiếp xúc với mọi parabol của họ | 3
-Khi thay đổi lực ném, quỹ đạo của một vật được mô tả bởi họ parabol $(P_m): y=\dfrac12(x-m)^2+m$ với $m$ là số thực tùy ý. Người ta nhận thấy có một đường thẳng dạng $y=x+b$ tiếp xúc với tất cả các parabol của họ.
+@ Con dốc đỡ mọi chiếc võng | 3
+Trong phần mềm đồ họa, Vy vẽ một chiếc võng hình parabol rồi cho nó trượt đi khi kéo thanh trượt $m$. Mỗi vị trí của chiếc võng là một parabol trong họ $(P_m): y=\dfrac12(x-m)^2+m$ với $m$ là số thực tùy ý. Bật chế độ lưu vết, Vy ngạc nhiên thấy mọi chiếc võng đều tựa lên cùng một con dốc thẳng: có một đường thẳng dạng $y=x+b$ tiếp xúc với tất cả các parabol của họ.
 Tìm $b$.
 ~fig scale=0.8
 \begin{scope}\clip (-3,-3) rectangle (4.5,4.5);
@@ -254,9 +254,9 @@ b=-0.5
 for m in (-3,-1,0,2.5,7): assert abs((1+m)**2-4*0.5*(0.5*m*m+m-b))<1e-9
 r=root(lambda b:(1+2)**2-4*0.5*(0.5*4+2-b),-5,5)
 
-@ Biểu thức của hai nghiệm bị chặn | 3
-Phương trình $x^2-2(m-1)x+2m^2-3m+1=0$ với tham số thực $m$ có hai nghiệm $x_1,x_2$ (có thể trùng nhau).
-Biết giá trị lớn nhất của biểu thức $T=\left|x_1+x_2+x_1x_2\right|$ là phân số tối giản $\dfrac ab$ với $a,b$ là các số nguyên dương. Tính $a+b$.
+@ Điểm số của vòng quay may mắn | 3
+Ở gian hàng toán học của hội xuân, người chơi dừng một vòng quay để nhận số thực $m$. Nếu phương trình $x^2-2(m-1)x+2m^2-3m+1=0$ có hai nghiệm $x_1,x_2$ (có thể trùng nhau) thì người chơi được $T=\left|x_1+x_2+x_1x_2\right|$ điểm, ngược lại thì không có điểm. Người quản trò khoe rằng điểm cao nhất có thể đạt được là một phân số tối giản $\dfrac ab$ với $a,b$ là các số nguyên dương.
+Tính $a+b$.
 ~ans 17
 ~sol
 Phương trình có nghiệm khi

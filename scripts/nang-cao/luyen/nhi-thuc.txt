@@ -1,20 +1,20 @@
 intro: Hệ số nhị thức vừa là số cách chọn, vừa là số đường đi, vừa là hệ số trong khai triển. Ở mỗi câu, em hãy nhận ra cách nhìn nào đang được dùng rồi mới tính.
 
-@ Chọn món phủ cho bánh pizza | 1
-Một cửa hàng có 8 loại nguyên liệu phủ lên bánh pizza. Khách hàng được chọn tùy ý các loại nguyên liệu khác nhau, nhưng phải chọn ít nhất 2 loại. Thứ tự chọn không quan trọng.
-Hỏi khách hàng có bao nhiêu cách chọn nguyên liệu phủ?
+@ Tự chọn nhân cho chiếc bánh pizza | 1
+Quán pizza gần trường có chương trình "Chiếc bánh của riêng bạn": trên quầy bày 8 loại nhân như nấm, xúc xích, ngô, ớt chuông... Khách được chọn tùy ý các loại nhân khác nhau để phủ lên bánh, nhưng phải chọn ít nhất 2 loại. Thứ tự chọn không quan trọng. Tấm biển trước quán khoe rằng khách có thể ăn cả năm, mỗi ngày một chiếc, mà không lặp lại công thức nào.
+Để kiểm tra lời quảng cáo, em hãy tính xem có bao nhiêu cách chọn nhân bánh.
 ~ans 247 | cách
 ~sol
 Số cách chọn đúng $k$ loại là $\mathrm C_8^k$. Số cách cần tìm là $S=\mathrm C_8^2+\mathrm C_8^3+\dots+\mathrm C_8^8$.
 Cho $x=1$ trong khai triển $(1+x)^8=\mathrm C_8^0+\mathrm C_8^1x+\dots+\mathrm C_8^8x^8$ ta được
 $$ \mathrm C_8^0+\mathrm C_8^1+\mathrm C_8^2+\dots+\mathrm C_8^8=2^8=256
-Vậy $S=256-1-8=247$ cách.
+Vậy $S=256-1-8=247$ cách. Con số này nhỏ hơn 365 nên lời quảng cáo của quán hơi quá: mỗi ngày một chiếc thì chưa hết năm đã phải lặp lại công thức cũ.
 ~chk
 r=sum(C(8,k) for k in range(2,9))
 
-@ Viên bi rơi qua các hàng đinh | 1
-Trong một trò chơi, viên bi được thả từ đỉnh của một bảng có 6 hàng đinh. Mỗi khi chạm một chiếc đinh, viên bi lăn sang trái hoặc sang phải rồi rơi xuống hàng dưới. Sau 6 lần rẽ, viên bi rơi vào một trong 7 khe được đánh số từ 0 đến 6, số của khe bằng số lần viên bi rẽ sang phải.
-Hỏi có bao nhiêu đường đi khác nhau đưa viên bi vào khe số 2 hoặc khe số 3?
+@ Viên bi trên bảng đinh | 1
+Ở hội chợ có trò chơi bảng đinh. Viên bi được thả từ đỉnh của một bảng có 6 hàng đinh. Mỗi khi chạm một chiếc đinh, viên bi lăn sang trái hoặc sang phải rồi rơi xuống hàng dưới. Sau 6 lần rẽ, viên bi rơi vào một trong 7 khe được đánh số từ 0 đến 6, số của khe bằng số lần viên bi rẽ sang phải. Người chơi được thưởng gấu bông nếu bi rơi vào khe số 2 hoặc khe số 3.
+Hỏi có bao nhiêu đường đi khác nhau đưa viên bi vào hai khe có thưởng đó?
 ~fig scale=0.62
 \foreach \r in {0,...,5}{\foreach \c in {0,...,\r}{\fill[gray] ({\c-\r/2},{-0.85*\r}) circle (0.11);}}
 \foreach \c in {0,...,7}{\draw[thick] ({\c-3.5},-5)--({\c-3.5},-6.1);}\draw[thick] (-3.5,-6.1)--(3.5,-6.1);
@@ -30,9 +30,9 @@ Kết quả này cũng bằng $\mathrm C_7^3$, đúng với hệ thức Pascal $
 ~chk
 r=sum(1 for p in product((0,1),repeat=6) if sum(p) in (2,3))
 
-@ Sơn một khối lập phương lớn | 1
-Một khối lập phương cạnh $n$ cm ($n$ là số nguyên, $n\ge3$) được sơn đỏ toàn bộ mặt ngoài, sau đó được cắt thành $n^3$ khối lập phương nhỏ cạnh 1 cm. Người ta đếm được đúng 120 khối nhỏ có hai mặt được sơn đỏ.
-Tìm $n$.
+@ Khối gỗ sơn đỏ | 1
+Một xưởng đồ chơi sơn đỏ toàn bộ mặt ngoài của khối gỗ lập phương cạnh $n$ cm ($n$ là số nguyên, $n\ge3$), sau đó cưa thành $n^3$ khối lập phương nhỏ cạnh 1 cm để làm bộ xếp hình. Khi phân loại, người thợ thấy có khối ba mặt đỏ, có khối hai mặt đỏ, có khối một mặt đỏ và có khối không mặt nào đỏ. Riêng loại có hai mặt được sơn đỏ, anh đếm được đúng 120 khối.
+Từ con số này, hãy tìm $n$.
 ~fig scale=0.5
 \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\filldraw[fill=do!35] (\i,\j) rectangle ++(1,1);\filldraw[fill=do!20] ({\i+0.5*\j},{4+0.4*\j}) -- ++(1,0) -- ++(0.5,0.4) -- ++(-1,0) -- cycle;\filldraw[fill=do!50] ({4+0.5*\i},{\j+0.4*\i}) -- ++(0.5,0.4) -- ++(0,1) -- ++(-0.5,-0.4) -- cycle;}}
 ~ans 12
@@ -45,9 +45,9 @@ Từ $12(n-2)=120$ suy ra $n=12$.
 f=lambda n:sum(1 for a in product(range(n),repeat=3) if sum((t==0)+(t==n-1) for t in a)==2)
 r=[n for n in range(3,20) if f(n)==120][0]
 
-@ Tổng các hệ số bậc chẵn | 1
-Cho khai triển $(2x-1)^6=a_0+a_1x+a_2x^2+\dots+a_6x^6$.
-Tính tổng $S=a_0+a_2+a_4+a_6$ của các hệ số đứng trước lũy thừa bậc chẵn của $x$.
+@ Mã mở khóa từ một khai triển | 1
+Nhóm của Tùng soạn mật thư cho trò chơi lớn. Trong thư có khai triển $(2x-1)^6=a_0+a_1x+a_2x^2+\dots+a_6x^6$ và lời chỉ dẫn: "Mã mở khóa là tổng các hệ số đứng trước lũy thừa bậc chẵn của $x$, tức là $S=a_0+a_2+a_4+a_6$." Có đội cặm cụi khai triển từng số hạng, có đội chỉ cần thay hai giá trị của $x$ là ra đáp số.
+Hỏi mã mở khóa $S$ là số nào?
 ~ans 365
 ~sol
 Đặt $P(x)=(2x-1)^6$. Cho $x=1$ và $x=-1$:
@@ -57,9 +57,9 @@ Cộng vế với vế: $2S=730$. Vậy $S=365$.
 ~chk
 x=sp.Symbol('x'); p=sp.Poly((2*x-1)**6,x).all_coeffs()[::-1]; r=sum(p[::2])
 
-@ Số hạng không chứa x | 2
-Cho $n$ là số nguyên dương thỏa mãn $\mathrm C_n^0+\mathrm C_n^1+\mathrm C_n^2=79$.
-Tìm số hạng không chứa $x$ trong khai triển nhị thức $\left(x^2-\dfrac1x\right)^n$ với $x\ne0$.
+@ Mật khẩu wifi của quán bánh | 2
+Cắt một chiếc bánh pizza thật to bằng $n$ nhát cắt thẳng thì thu được nhiều nhất $\mathrm C_n^0+\mathrm C_n^1+\mathrm C_n^2$ miếng. Anh đầu bếp khoe mình vừa cắt được nhiều nhất có thể và đếm đúng 79 miếng, tức là $\mathrm C_n^0+\mathrm C_n^1+\mathrm C_n^2=79$. Anh còn đố khách: "Mật khẩu wifi của quán là số hạng không chứa $x$ trong khai triển nhị thức $\left(x^2-\dfrac1x\right)^n$ với $x\ne0$".
+Hỏi mật khẩu đó là số nào?
 ~ans 495
 ~sol
 Điều kiện $n\ge2$. Ta có $1+n+\dfrac{n(n-1)}{2}=79\Leftrightarrow n^2+n-156=0\Leftrightarrow n=12$ (loại $n=-13$).
@@ -70,9 +70,9 @@ Vậy số hạng cần tìm là $(-1)^8\mathrm C_{12}^8=495$.
 ~chk
 x=sp.Symbol('x'); r=sp.Poly(sp.expand((x**3-1)**12),x).coeff_monomial(x**12)
 
-@ Đếm các số hạng nguyên | 2
-Xét khai triển nhị thức $\left(\sqrt3+\sqrt[3]5\right)^{24}$ thành tổng của 25 số hạng.
-Hỏi trong khai triển này có bao nhiêu số hạng là số nguyên?
+@ Những tấm thẻ ghi số nguyên | 2
+Cô giáo khai triển nhị thức $\left(\sqrt3+\sqrt[3]5\right)^{24}$ thành tổng của 25 số hạng rồi viết mỗi số hạng lên một tấm thẻ. Phần lớn các thẻ đều chứa căn thức khá rối mắt, nhưng có vài tấm lại chỉ là một số nguyên. Cô đố cả lớp tìm số tấm thẻ đó mà không cần viết ra cả 25 số hạng.
+Hỏi có bao nhiêu số hạng là số nguyên?
 ~ans 5 | số hạng
 ~sol
 Số hạng tổng quát là $T_{k+1}=\mathrm C_{24}^k\left(\sqrt3\right)^{24-k}\left(\sqrt[3]5\right)^k=\mathrm C_{24}^k\cdot3^{\frac{24-k}{2}}\cdot5^{\frac k3}$ với $0\le k\le24$.
@@ -82,8 +82,8 @@ Vậy $k$ là bội của 6: $k\in\{0;6;12;18;24\}$. Có 5 số hạng nguyên.
 ~chk
 r=sum(1 for k in range(25) if (24-k)%2==0 and k%3==0)
 
-@ Kim tự tháp bằng những quả bóng | 2
-Người ta xếp các quả bóng giống nhau thành một khối chóp tam giác gồm 10 tầng. Tầng trên cùng có 1 quả; tầng thứ $k$ tính từ trên xuống là một tam giác đều gồm $k$ hàng, các hàng lần lượt có $1;2;3;\dots;k$ quả.
+@ Tháp bóng trong siêu thị | 2
+Siêu thị trưng bày những quả bóng giống nhau bằng cách xếp thành một khối chóp tam giác gồm 10 tầng. Tầng trên cùng có 1 quả; tầng thứ $k$ tính từ trên xuống là một tam giác đều gồm $k$ hàng, các hàng lần lượt có $1;2;3;\dots;k$ quả. Chị nhân viên cần biết phải lấy bao nhiêu quả bóng trong kho để xếp vừa đủ.
 Hỏi khối chóp có tất cả bao nhiêu quả bóng?
 ~fig scale=0.5
 \foreach \k/\s in {1/0,2/2,3/5,4/9}{\foreach \r in {1,...,\k}{\foreach \c in {1,...,\r}{\filldraw[fill=cam!40,draw=cam!80!black,thick] ({\s+\c-\r/2},{-0.87*\r}) circle (0.5);}}\node[below] at ({\s+0.5},{-0.87*\k-0.6}) {\footnotesize tầng \k};}
@@ -99,9 +99,9 @@ Vậy khối chóp có 220 quả bóng.
 ~chk
 r=sum(k*(k+1)//2 for k in range(1,11))
 
-@ Chọn nhóm và nhóm trưởng | 2
-Một câu lạc bộ có 10 thành viên. Người ta muốn lập một nhóm đi thi gồm ít nhất một người (số người tùy ý), trong đó có đúng một người được cử làm nhóm trưởng.
-Hỏi có bao nhiêu cách lập nhóm và cử nhóm trưởng?
+@ Lập đội đi thi và cử đội trưởng | 2
+Câu lạc bộ Robot có 10 thành viên đang háo hức chờ danh sách đội đi thi. Thầy phụ trách cho biết ban tổ chức không giới hạn số người, nên đội có thể gồm một người hoặc nhiều người tùy ý, miễn là trong đội có đúng một người được cử làm nhóm trưởng.
+Hỏi thầy có bao nhiêu cách lập đội và cử nhóm trưởng?
 ~ans 5120 | cách
 ~sol
 Nếu chọn nhóm $k$ người rồi cử nhóm trưởng trong số đó thì có $k\,\mathrm C_{10}^k$ cách. Tổng số cách là $S=\displaystyle\sum_{k=1}^{10}k\,\mathrm C_{10}^k$.
@@ -111,9 +111,9 @@ Vậy $S=10\cdot2^9=5120$ cách.
 ~chk
 r=sum(k*C(10,k) for k in range(1,11))
 
-@ Chọn 5 quả cho giỏ trái cây | 2
-Trong tủ có 4 quả táo giống nhau, 3 quả cam giống nhau và 2 quả lê giống nhau. An lấy ra đúng 5 quả để xếp vào một giỏ trái cây. Hai cách lấy được coi là như nhau nếu số quả mỗi loại như nhau.
-Hỏi An có bao nhiêu cách lấy?
+@ Giỏ trái cây thăm bà | 2
+Trong tủ lạnh có 4 quả táo giống nhau, 3 quả cam giống nhau và 2 quả lê giống nhau. An lấy ra đúng 5 quả để xếp vào một giỏ trái cây mang sang biếu bà. Với An, hai giỏ được coi là như nhau nếu số quả mỗi loại như nhau.
+Hỏi An có bao nhiêu cách chọn 5 quả cho giỏ trái cây?
 ~ans 11 | cách
 ~sol
 Gọi $a$, $c$, $l$ lần lượt là số táo, cam, lê được lấy: $a+c+l=5$ với $0\le a\le4$, $0\le c\le3$, $0\le l\le2$.
@@ -126,9 +126,9 @@ Vậy có $3+4+4=11$ cách.
 ~chk
 r=sum(1 for a in range(5) for c in range(4) for l in range(3) if a+c+l==5)
 
-@ Thứ mấy trong tuần | 2
-Ngày 01/01/2027 là thứ Sáu. Coi thứ Hai là ngày số 2, thứ Ba là ngày số 3, ..., thứ Bảy là ngày số 7 và Chủ nhật là ngày số 8.
-Hỏi ngày đứng sau ngày 01/01/2027 đúng $8^{2027}$ ngày là ngày số mấy trong tuần?
+@ Hôm đó là thứ mấy? | 2
+Ngày đầu năm 01/01/2027 là thứ Sáu. Bố đố Nhi một câu: nếu có thể sống mãi để chờ thêm đúng $8^{2027}$ ngày nữa kể từ hôm đó thì hôm ấy sẽ là thứ mấy? Nhi cười vì con số quá lớn, không máy tính nào bấm nổi, nhưng rồi nhớ ra các ngày trong tuần lặp lại đều đặn. Để tiện trả lời, hai bố con quy ước thứ Hai là ngày số 2, thứ Ba là ngày số 3, ..., thứ Bảy là ngày số 7 và Chủ nhật là ngày số 8.
+Hỏi ngày đó là ngày số mấy trong tuần?
 ~ans 7
 ~sol
 Các ngày trong tuần lặp lại với chu kì 7 ngày, nên ta cần số dư của $8^{2027}$ khi chia cho 7.
@@ -141,8 +141,8 @@ import datetime
 assert datetime.date(2027,1,1).weekday()==4
 r=[2,3,4,5,6,7,8][(4+pow(8,2027,7))%7]
 
-@ Hệ số lớn nhất trong khai triển | 2
-Cho khai triển $(1+2x)^{18}=a_0+a_1x+a_2x^2+\dots+a_{18}x^{18}$.
+@ Cột cao nhất trên biểu đồ | 2
+Trong phòng máy tính của trường, Kiên khai triển $(1+2x)^{18}=a_0+a_1x+a_2x^2+\dots+a_{18}x^{18}$ bằng máy tính rồi vẽ biểu đồ 19 cột, cột thứ $k$ có chiều cao ứng với hệ số $a_k$ (đánh số từ 0). Biểu đồ trông như một quả núi: các cột cao dần lên rồi thấp dần xuống. Chưa nhìn kĩ, các bạn đoán cột cao nhất nằm chính giữa, nhưng đoán như vậy là sai.
 Tìm số tự nhiên $k$ sao cho $a_k$ là hệ số lớn nhất trong các hệ số $a_0,a_1,\dots,a_{18}$.
 ~ans 12
 ~sol
@@ -154,8 +154,8 @@ Do đó $a_0<a_1<\dots<a_{12}$ và $a_{12}>a_{13}>\dots>a_{18}$. Vậy $a_{12}$ 
 ~chk
 r=max(range(19),key=lambda k:C(18,k)*2**k)
 
-@ Bảng đèn có số đèn sáng là số chẵn | 2
-Một bảng quảng cáo có 10 bóng đèn xếp thành một hàng, mỗi bóng có thể sáng hoặc tắt. Một trạng thái của bảng được gọi là đẹp nếu có ít nhất một bóng sáng và số bóng sáng là số chẵn.
+@ Bảng đèn chào năm mới | 2
+Lớp em làm một bảng đèn chào năm mới gồm 10 bóng đèn xếp thành một hàng, mỗi bóng có thể sáng hoặc tắt. Nguồn điện được đấu theo từng cặp nên bảng chỉ chạy ổn định khi số bóng sáng là số chẵn. Các bạn gọi một trạng thái của bảng là đẹp nếu có ít nhất một bóng sáng và số bóng sáng là số chẵn. Mỗi giây, bảng sẽ chuyển sang một trạng thái đẹp khác.
 Hỏi bảng đèn có bao nhiêu trạng thái đẹp?
 ~fig scale=0.75
 \foreach \i/\c in {0/vang,1/vang,2/xam,3/vang,4/xam,5/xam,6/vang,7/xam,8/xam,9/xam}{\filldraw[fill=\c,thick] (\i,0) circle (0.34);}
@@ -169,8 +169,8 @@ Suy ra tổng các $\mathrm C_{10}^k$ với $k$ chẵn bằng $2^9=512$. Bỏ tr
 ~chk
 r=sum(1 for p in product((0,1),repeat=10) if sum(p)>0 and sum(p)%2==0)
 
-@ Số nam bằng số nữ | 3
-Một đội tình nguyện có 6 nam và 6 nữ. Người ta cử một nhóm đi công tác sao cho số nam bằng số nữ và nhóm có ít nhất 2 người.
+@ Nhóm tình nguyện cân bằng nam nữ | 3
+Đội tình nguyện của trường có 6 nam và 6 nữ. Mỗi tuần, đội cử một nhóm đến giúp đỡ trung tâm bảo trợ trẻ em. Để công việc được chia đều, trong nhóm số nam phải bằng số nữ và nhóm có ít nhất 2 người; ngoài ra không giới hạn số người.
 Hỏi có bao nhiêu cách cử nhóm?
 ~ans 923 | cách
 ~sol
@@ -183,8 +183,8 @@ Loại trường hợp $k=0$ (không cử ai), ta được $S=924-1=923$.
 ~chk
 r=sum(C(6,k)**2 for k in range(1,7))
 
-@ Số dư khi chia cho 25 | 3
-Xếp $6^{2027}$ viên gạch thành các chồng, mỗi chồng 25 viên, cho đến khi số gạch còn lại không đủ một chồng.
+@ Những viên gạch còn lại | 3
+Trong một trò chơi xây dựng trên máy tính, Huy có một kho khổng lồ gồm $6^{2027}$ viên gạch. Nhân vật của Huy xếp gạch thành các chồng, mỗi chồng 25 viên, cho đến khi số gạch còn lại không đủ một chồng. Số gạch trong kho lớn đến mức không thể đếm, nhưng Huy tin rằng vẫn biết chắc còn dư mấy viên.
 Hỏi còn lại bao nhiêu viên gạch?
 ~ans 11 | viên
 ~sol
@@ -196,8 +196,8 @@ Vậy số dư là 11, tức là còn lại 11 viên gạch.
 ~chk
 r=pow(6,2027,25)
 
-@ Ba số liên tiếp trên tam giác Pascal | 3
-Trên một hàng của tam giác Pascal có ba số liên tiếp tỉ lệ với $3;4;5$. Hàng đó gồm các hệ số $\mathrm C_n^0,\mathrm C_n^1,\dots,\mathrm C_n^n$ của khai triển $(a+b)^n$.
+@ Ba số đặc biệt trên tam giác Pascal | 3
+Câu lạc bộ Toán in một tam giác Pascal thật dài để trang trí hành lang; mỗi hàng gồm các hệ số $\mathrm C_n^0,\mathrm C_n^1,\dots,\mathrm C_n^n$ của khai triển $(a+b)^n$. Một bạn tinh mắt phát hiện có một hàng chứa ba số liên tiếp tỉ lệ với $3;4;5$, giống như ba cạnh của tam giác vuông quen thuộc. Bạn ấy đố mọi người tìm ra hàng đó mà không cần dò từng số.
 Tìm $n$.
 ~fig scale=0.62
 \foreach \r/\l in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1}}{\foreach \v [count=\c from 0] in \l {\node at ({\c*1.2-\r*0.6},{-0.8*\r}) {$\v$};}}

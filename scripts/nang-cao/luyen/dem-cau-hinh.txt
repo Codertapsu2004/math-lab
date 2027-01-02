@@ -1,8 +1,8 @@
 intro: Mười lăm câu đi từ hàng ô, bảng ô vuông đến sơ đồ tô màu. Trước khi tính, em hãy quyết định sẽ đếm theo thứ tự nào để số lựa chọn ở mỗi bước không phụ thuộc vào các bước trước.
 
 @ Sơn hàng rào bằng đủ ba màu | 1
-Một hàng rào gồm 6 tấm gỗ xếp thẳng hàng như hình vẽ. Người thợ có ba loại sơn: trắng, xanh và vàng. Mỗi tấm gỗ được sơn đúng một màu, hai tấm đứng cạnh nhau phải khác màu và cả ba màu đều phải được dùng đến.
-Hỏi người thợ có bao nhiêu cách sơn hàng rào?
+Nhân dịp đầu năm học, các bạn sơn lại hàng rào quanh bồn hoa. Hàng rào gồm 6 tấm gỗ xếp thẳng hàng như hình vẽ. Có ba loại sơn: trắng, xanh và vàng. Mỗi tấm gỗ được sơn đúng một màu, hai tấm đứng cạnh nhau phải khác màu cho nổi bật, và cả ba màu đều phải được dùng đến vì mỗi tổ đã mang một hộp sơn.
+Hỏi các bạn có bao nhiêu cách sơn hàng rào?
 ~fig scale=0.95
 \too{1}{1}{white}\too{2}{1}{xanh!35}\too{3}{1}{vang}\too{4}{1}{white}\too{5}{1}{vang}\too{6}{1}{xanh!35}
 \luoi{6}{1}
@@ -17,8 +17,8 @@ Vậy số cách sơn thỏa mãn là $96-6=90$.
 ~chk
 r=sum(1 for c in product(range(3),repeat=6) if all(c[i]!=c[i+1] for i in range(5)) and len(set(c))==3)
 
-@ Mỗi cột có tổng là số lẻ | 1
-Một trò chơi dùng bảng 2 hàng, 4 cột và tám tấm thẻ đánh số từ 1 đến 8. Người chơi xếp ngẫu nhiên tám tấm thẻ vào tám ô của bảng, mỗi ô một thẻ. Người chơi thắng nếu tổng hai số trong mỗi cột đều là số lẻ.
+@ Xếp thẻ may mắn | 1
+Gian hàng của lớp 12A ở hội chợ có trò chơi xếp thẻ với bảng 2 hàng, 4 cột và tám tấm thẻ đánh số từ 1 đến 8. Người chơi úp các thẻ xuống rồi xếp ngẫu nhiên tám tấm thẻ vào tám ô của bảng, mỗi ô một thẻ. Khi lật thẻ lên, người chơi thắng nếu tổng hai số trong mỗi cột đều là số lẻ. Lớp cần ước lượng xác suất thắng để chuẩn bị đủ phần quà.
 Tính xác suất thắng của người chơi (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.95
 \luoi{4}{2}
@@ -40,8 +40,8 @@ for p in perm(range(1,9)):
 r=n/fac(8)
 
 @ Giao hàng khi một ngã tư bị cấm | 1
-Khu phố có các con đường tạo thành lưới ô vuông như hình vẽ, gồm 5 ô theo chiều ngang và 4 ô theo chiều dọc. Người giao hàng đi từ $A$ đến $B$, mỗi lần chỉ đi sang phải hoặc đi lên trên theo cạnh của ô vuông. Hôm nay ngã tư $P$ đang sửa chữa nên không thể đi qua.
-Hỏi người giao hàng có bao nhiêu cách đi từ $A$ đến $B$?
+Anh giao hàng thích đổi đường mỗi ngày cho đỡ chán. Khu phố có các con đường tạo thành lưới ô vuông như hình vẽ, gồm 5 ô theo chiều ngang và 4 ô theo chiều dọc. Anh đi từ $A$ đến $B$, mỗi lần chỉ đi sang phải hoặc đi lên trên theo cạnh của ô vuông để không phải đi vòng. Hôm nay ngã tư $P$ đang sửa chữa nên không thể đi qua.
+Hỏi anh giao hàng có bao nhiêu cách đi từ $A$ đến $B$?
 ~fig scale=0.9
 \luoi{5}{4}
 \draw[line width=2pt,xanh] (0,0)--(1,0)--(1,1)--(3,1)--(3,3)--(5,3)--(5,4);
@@ -61,7 +61,7 @@ def f(x,y):
 r=f(5,4)
 
 @ Ba số trúng thưởng | 1
-Trong hộp có 20 quả bóng đánh số từ 1 đến 20. Ban tổ chức lấy ra cùng một lúc 3 quả bóng; lượt quay được gọi là trúng thưởng nếu tổng ba số ghi trên ba quả bóng chia hết cho 3.
+Trong chương trình tri ân khách hàng của siêu thị, trong hộp có 20 quả bóng đánh số từ 1 đến 20. Khách lấy ra cùng một lúc 3 quả bóng; lượt quay được gọi là trúng thưởng nếu tổng ba số ghi trên ba quả bóng chia hết cho 3. Người quản lí cần biết có bao nhiêu bộ ba trúng thưởng để dự trù số quà.
 Hỏi có bao nhiêu bộ ba quả bóng làm cho lượt quay trúng thưởng?
 ~ans 384 | bộ
 ~sol
@@ -74,7 +74,7 @@ Vậy có $90+294=384$ bộ ba trúng thưởng.
 r=sum(1 for c in comb(range(1,21),3) if sum(c)%3==0)
 
 @ Mã mở két có tích chia hết cho 6 | 2
-Một két sắt điện tử dùng mã gồm 4 chữ số, mỗi chữ số lấy từ 1 đến 9 và được phép lặp lại. Nhà sản xuất quy định mã hợp lệ phải có tích bốn chữ số chia hết cho 6.
+Một két sắt điện tử dùng mã gồm 4 chữ số, mỗi chữ số lấy từ 1 đến 9 và được phép lặp lại. Để phát hiện người bấm nhầm, nhà sản xuất quy định mã hợp lệ phải có tích bốn chữ số chia hết cho 6; nếu không, két báo lỗi ngay mà không cần so với mã đã cài. Khách hàng lo quy định này làm số mã dùng được giảm đi quá nhiều.
 Hỏi có bao nhiêu mã hợp lệ?
 ~fig scale=1
 \foreach \i/\d in {0/2,1/7,2/5,3/9}{\filldraw[fill=nen,thick,rounded corners=2pt] ({1.15*\i},0) rectangle ({1.15*\i+0.95},1.1); \node at ({1.15*\i+0.475},0.55) {\Large \d};}
@@ -91,7 +91,7 @@ Số mã hợp lệ là $6561-625-1296+81=4721$.
 r=sum(1 for c in product(range(1,10),repeat=4) if prod(c)%6==0)
 
 @ Sáu luống rau trong nhà kính | 2
-Một nhà kính được chia thành 6 luống đất hình vuông xếp thành 2 hàng, 3 cột như hình vẽ. Bác nông dân có 4 loại hạt giống rau và gieo mỗi luống đúng một loại. Để tránh lây bệnh, hai luống có chung cạnh không được gieo cùng một loại.
+Một nhà kính được chia thành 6 luống đất hình vuông xếp thành 2 hàng, 3 cột như hình vẽ. Bác nông dân có 4 loại hạt giống rau và gieo mỗi luống đúng một loại. Cùng một loại rau trồng sát nhau thì sâu bệnh lan rất nhanh, nên hai luống có chung cạnh không được gieo cùng một loại. Mỗi vụ bác muốn thử một cách gieo mới.
 Hỏi có bao nhiêu cách gieo, biết không nhất thiết phải dùng hết 4 loại hạt giống?
 ~fig scale=1.15
 \too{1}{2}{la!25}\too{2}{2}{vang}\too{3}{2}{la!25}\too{1}{1}{cam!30}\too{2}{1}{la!25}\too{3}{1}{xanh!25}
@@ -107,8 +107,8 @@ Vậy số cách gieo là $12\cdot7\cdot7=588$.
 E=[(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]
 r=sum(1 for c in product(range(4),repeat=6) if all(c[i]!=c[j] for i,j in E))
 
-@ Lát nền hành lang | 2
-Một hành lang có dạng hình chữ nhật kích thước $2\times8$ (đơn vị mét). Người thợ lát kín hành lang bằng hai loại gạch: gạch chữ nhật $1\times2$ (được đặt ngang hoặc đặt dọc) và gạch vuông $2\times2$. Các viên gạch cùng loại giống hệt nhau, không được cắt gạch và không được đặt chồng lên nhau.
+@ Lát nền hành lang thư viện | 2
+Hành lang trước thư viện có dạng hình chữ nhật kích thước $2\times8$ (đơn vị mét). Người thợ lát kín hành lang bằng hai loại gạch: gạch chữ nhật $1\times2$ (được đặt ngang hoặc đặt dọc) và gạch vuông $2\times2$. Các viên gạch cùng loại giống hệt nhau, không được cắt gạch và không được đặt chồng lên nhau. Nhà trường cho học sinh bình chọn mẫu lát đẹp nhất trong tất cả các mẫu có thể.
 Hỏi có bao nhiêu cách lát kín hành lang?
 ~fig scale=0.85
 \filldraw[fill=nen,thick] (0,0) rectangle (1,2) (3,0) rectangle (4,2) (4,0) rectangle (5,2);
@@ -142,7 +142,7 @@ def f(mask):
 r=f(0)
 
 @ Chia kênh cho sáu trạm phát sóng | 2
-Sáu trạm phát sóng đặt tại sáu đỉnh của một lục giác đều. Mỗi trạm được gán một trong 4 kênh tần số. Hai trạm ở hai đỉnh kề nhau mà dùng cùng kênh thì sẽ gây nhiễu, nên phải được gán hai kênh khác nhau.
+Khi hai trạm phát sóng ở gần nhau dùng cùng một tần số, điện thoại trong vùng đó sẽ bị nhiễu. Sáu trạm phát sóng đặt tại sáu đỉnh của một lục giác đều quanh thành phố. Mỗi trạm được gán một trong 4 kênh tần số; hai trạm ở hai đỉnh kề nhau phải được gán hai kênh khác nhau, hai trạm không kề nhau thì dùng chung kênh cũng được.
 Hỏi có bao nhiêu cách gán kênh cho sáu trạm?
 ~fig scale=1.5
 \draw[thick] (0:1)\foreach \a in {60,120,...,300}{--(\a:1)}--cycle;
@@ -158,7 +158,7 @@ Với ba trạm, $V_3=4\cdot3\cdot2=24$. Suy ra $V_4=108-24=84$, $V_5=324-84=240
 r=sum(1 for c in product(range(4),repeat=6) if all(c[i]!=c[(i+1)%6] for i in range(6)))
 
 @ Phân công kĩ thuật viên | 2
-Một xưởng cần phân công 5 kĩ thuật viên $T_1,T_2,T_3,T_4,T_5$ vận hành 5 máy $M_1,M_2,M_3,M_4,M_5$, mỗi người một máy. Trong bảng dưới đây, ô tô màu cho biết kĩ thuật viên ở hàng đó chưa được đào tạo để vận hành máy ở cột đó: $T_i$ không vận hành được $M_i$ với mọi $i$, và $T_1$ cũng không vận hành được $M_5$.
+Một xưởng cần phân công 5 kĩ thuật viên $T_1,T_2,T_3,T_4,T_5$ vận hành 5 máy $M_1,M_2,M_3,M_4,M_5$, mỗi người một máy. Để bảo đảm an toàn, không ai được đứng máy mà mình chưa được đào tạo. Trong bảng dưới đây, ô tô màu cho biết kĩ thuật viên ở hàng đó chưa được đào tạo để vận hành máy ở cột đó: $T_i$ không vận hành được $M_i$ với mọi $i$, và $T_1$ cũng không vận hành được $M_5$.
 Hỏi có bao nhiêu cách phân công hợp lệ?
 ~fig scale=0.85
 \too{1}{5}{xam}\too{2}{4}{xam}\too{3}{3}{xam}\too{4}{2}{xam}\too{5}{1}{xam}\too{5}{5}{xam}
@@ -176,7 +176,7 @@ Số cách phân công hợp lệ là $44-11=33$.
 r=sum(1 for p in perm(range(5)) if all(p[i]!=i for i in range(5)) and p[0]!=4)
 
 @ Tháp người ba tầng | 2
-Trong tiết mục xiếc, sáu diễn viên có cân nặng đôi một khác nhau xếp thành tháp ba tầng như hình vẽ: tầng trên có 1 người, tầng giữa có 2 người, tầng dưới có 3 người. Mỗi người ở tầng trên và tầng giữa đứng trên vai của hai người ngay bên dưới (được nối bằng đoạn thẳng trong hình) và phải nhẹ hơn cả hai người đó.
+Trong tiết mục xiếc ở hội làng, sáu diễn viên có cân nặng đôi một khác nhau xếp thành tháp ba tầng như hình vẽ: tầng trên có 1 người, tầng giữa có 2 người, tầng dưới có 3 người. Mỗi người ở tầng trên và tầng giữa đứng trên vai của hai người ngay bên dưới (được nối bằng đoạn thẳng trong hình) và phải nhẹ hơn cả hai người đó thì tháp mới vững.
 Hỏi có bao nhiêu cách xếp sáu diễn viên vào sáu vị trí?
 ~fig scale=1.15
 \foreach \x/\y/\u/\v in {1/2/0.5/1,1/2/1.5/1,0.5/1/0/0,0.5/1/1/0,1.5/1/1/0,1.5/1/2/0}{\draw[thick] (\x,\y)--(\u,\v);}
@@ -192,8 +192,8 @@ Vậy trường hợp $b=2$ có 8 cách, tổng cộng có $2\cdot8=16$ cách x�
 ~chk
 r=sum(1 for a,b,c,d,e,f in perm(range(6)) if a<b and a<c and b<d and b<e and c<e and c<f)
 
-@ Bảng đèn không có hai bóng cạnh nhau cùng sáng | 3
-Một bảng đèn trang trí gồm 12 bóng đèn đặt trong các ô của bảng 2 hàng, 6 cột. Mỗi bóng đèn ở một trong hai trạng thái bật hoặc tắt. Để mạch không quá tải, hai bóng nằm ở hai ô có chung cạnh không được cùng bật.
+@ Bảng đèn không quá tải | 3
+Gian hàng hội xuân có một bảng đèn trang trí gồm 12 bóng đèn đặt trong các ô của bảng 2 hàng, 6 cột. Mỗi bóng đèn ở một trong hai trạng thái bật hoặc tắt. Để mạch không quá tải, hai bóng nằm ở hai ô có chung cạnh không được cùng bật. Người điều khiển muốn lập trình cho bảng đèn lần lượt hiện mọi trạng thái hợp lệ.
 Hỏi có bao nhiêu trạng thái hợp lệ của bảng đèn, kể cả trạng thái tất cả các bóng đều tắt?
 ~fig scale=0.9
 \too{1}{2}{vang}\too{3}{1}{vang}\too{4}{2}{vang}\too{6}{1}{vang}
@@ -217,8 +217,8 @@ for m in range(1<<12):
     n+=1
 r=n
 
-@ Chụp ảnh kỉ niệm theo chiều cao | 3
-Chín học sinh có chiều cao đôi một khác nhau đứng thành 3 hàng, 3 cột để chụp ảnh. Nhiếp ảnh gia yêu cầu: trong mỗi hàng, chiều cao tăng dần từ trái sang phải; trong mỗi cột, chiều cao tăng dần từ hàng trước (hàng trên cùng trong hình) đến hàng sau.
+@ Xếp chỗ chụp ảnh kỉ yếu | 3
+Chụp ảnh kỉ yếu mà người cao đứng trước thì che hết người sau. Chín học sinh có chiều cao đôi một khác nhau đứng thành 3 hàng, 3 cột. Nhiếp ảnh gia yêu cầu: trong mỗi hàng, chiều cao tăng dần từ trái sang phải; trong mỗi cột, chiều cao tăng dần từ hàng trước (hàng trên cùng trong hình) đến hàng sau.
 Hỏi có bao nhiêu cách xếp chỗ cho chín học sinh?
 ~fig scale=0.95
 \too{2}{2}{vang}
@@ -238,7 +238,7 @@ Vậy có $12+12+18=42$ cách xếp.
 r=sum(1 for p in perm(range(9)) if p[0]==0 and p[8]==8 and all(p[3*i+j]<p[3*i+j+1] for i in range(3) for j in range(2)) and all(p[3*i+j]<p[3*i+3+j] for i in range(2) for j in range(3)))
 
 @ Chong chóng năm cánh | 3
-Một cơ sở làm đồ chơi sản xuất chong chóng có 5 cánh giống hệt nhau, đặt cách đều quanh trục. Mỗi cánh được sơn một trong ba màu đỏ, vàng, xanh và không bắt buộc dùng đủ ba màu. Vì chong chóng quay được quanh trục nên hai cách sơn được coi là một mẫu nếu cách này trở thành cách kia sau một phép quay; không xét việc lật chong chóng.
+Làng nghề làm đồ chơi truyền thống sản xuất chong chóng có 5 cánh giống hệt nhau, đặt cách đều quanh trục. Mỗi cánh được sơn một trong ba màu đỏ, vàng, xanh và không bắt buộc dùng đủ ba màu. Vì chong chóng quay được quanh trục nên hai cách sơn được coi là một mẫu nếu cách này trở thành cách kia sau một phép quay; không xét việc lật chong chóng. Người thợ muốn làm mỗi mẫu một chiếc để trưng bày.
 Hỏi cơ sở có thể làm ra bao nhiêu mẫu chong chóng khác nhau?
 ~fig scale=1.35
 \foreach \a/\c in {90/do!45,162/vang,234/do!45,306/xanh!35,18/vang}{\filldraw[fill=\c,thick] (0,0)--(\a-26:0.62)--(\a:1.2)--(\a+26:0.62)--cycle;}
@@ -254,8 +254,8 @@ Số mẫu là $\dfrac{243-3}{5}+3=48+3=51$.
 ~chk
 r=len({min(c[i:]+c[:i] for i in range(5)) for c in product(range(3),repeat=5)})
 
-@ Bảng phân ca trực | 3
-Một phòng trực có 4 nhân viên và 4 ca trực trong ngày. Quản lí lập bảng 4 hàng, 4 cột, mỗi hàng ứng với một nhân viên, mỗi cột ứng với một ca; ô được đánh dấu nếu nhân viên đó trực ca đó. Yêu cầu là mỗi nhân viên trực đúng 2 ca và mỗi ca có đúng 2 nhân viên trực.
+@ Bảng phân ca trực công bằng | 3
+Ở phòng y tế có 4 nhân viên và 4 ca trực trong ngày. Để không ai phải làm nhiều hơn ai, mỗi nhân viên trực đúng 2 ca và mỗi ca có đúng 2 nhân viên trực. Trưởng phòng lập bảng 4 hàng, 4 cột, mỗi hàng ứng với một nhân viên, mỗi cột ứng với một ca; ô được đánh dấu nếu nhân viên đó trực ca đó. Mỗi ngày trưởng phòng muốn dùng một bảng khác để mọi người được đổi giờ.
 Hỏi có bao nhiêu cách lập bảng phân ca?
 ~fig scale=0.9
 \foreach \a/\b in {1/4,2/4,1/3,3/3,2/2,4/2,3/1,4/1}{\too{\a}{\b}{nen}}
@@ -274,8 +274,8 @@ Vậy số cách lập bảng là $6\cdot(1+8+6)=90$.
 R=[c for c in product((0,1),repeat=4) if sum(c)==2]
 r=sum(1 for t in product(R,repeat=4) if all(sum(x[j] for x in t)==2 for j in range(4)))
 
-@ Tô bảng ba hàng ba cột bằng ba màu | 3
-Một nghệ nhân ghép tranh kính hình vuông gồm 9 ô kính nhỏ xếp thành 3 hàng, 3 cột. Mỗi ô kính có một trong ba màu đỏ, vàng, xanh, và hai ô có chung cạnh phải khác màu.
+@ Bức tranh kính ba màu | 3
+Một nghệ nhân ghép tranh kính hình vuông cho ô cửa thư viện. Bức tranh gồm 9 ô kính nhỏ xếp thành 3 hàng, 3 cột. Mỗi ô kính có một trong ba màu đỏ, vàng, xanh, và hai ô có chung cạnh phải khác màu để khi nắng chiếu qua, các mảng màu không bị nhòe vào nhau.
 Hỏi có bao nhiêu cách ghép bức tranh, nếu hai bức tranh được coi là khác nhau khi có ít nhất một vị trí khác màu?
 ~fig scale=0.95
 \too{1}{3}{vang}\too{2}{3}{do!40}\too{3}{3}{xanh!35}\too{1}{2}{xanh!35}\too{2}{2}{vang}\too{3}{2}{do!40}\too{1}{1}{do!40}\too{2}{1}{xanh!35}\too{3}{1}{vang}

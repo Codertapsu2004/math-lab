@@ -1,8 +1,8 @@
 intro: Câu hỏi "lát được hay không" cần hai nửa lời giải: tô màu hoặc đếm để chỉ ra giới hạn, rồi đưa ra một cách lát đạt giới hạn đó. Em nhớ làm đủ cả hai.
 
-@ Gạch vuông lớn nhất | 1
-Một phòng khách hình chữ nhật dài 24 dm, rộng 15 dm được lát kín bằng các viên gạch hình vuông bằng nhau, cạnh là một số nguyên đề-xi-mét, không phải cắt viên nào. Chủ nhà muốn dùng loại gạch to nhất có thể.
-Hỏi cần bao nhiêu viên gạch?
+@ Chọn loại gạch cho phòng khách | 1
+Gia đình Hạnh lát lại phòng khách hình chữ nhật dài 24 dm, rộng 15 dm. Mẹ muốn lát kín phòng bằng các viên gạch hình vuông bằng nhau, cạnh là một số nguyên đề-xi-mét, không phải cắt viên nào vì cắt gạch vừa bụi vừa tốn công. Trong những loại dùng được, mẹ thích loại gạch to nhất để ít đường ron.
+Hỏi cần mua bao nhiêu viên gạch?
 ~ans 40 | viên
 ~sol
 Lát kín mà không cắt gạch thì cạnh viên gạch phải là ước của cả 24 và 15.
@@ -13,7 +13,7 @@ Số viên gạch là $\dfrac{24}{3}\cdot\dfrac{15}{3}=8\cdot5=40$.
 r=min((24//a)*(15//a) for a in range(1,16) if 24%a==0 and 15%a==0)
 
 @ Đặt thật nhiều quân domino | 1
-Trên một bảng $9\times9$ ô vuông, người ta đặt các quân domino, mỗi quân phủ đúng hai ô có chung cạnh, không quân nào chồng lên quân nào.
+Bé Bông có một bảng $9\times9$ ô vuông và một hộp đầy quân domino. Mỗi quân phủ đúng hai ô có chung cạnh, không quân nào chồng lên quân nào. Bông say sưa xếp cho đến khi không đặt thêm được nữa, rồi hỏi anh trai: liệu xếp khéo hơn thì có thêm được quân nào không?
 Hỏi đặt được nhiều nhất bao nhiêu quân domino?
 ~ans 40 | quân
 ~sol
@@ -25,8 +25,8 @@ Tổng cộng $36+4=40$ quân.
 import networkx as nx
 G=nx.grid_2d_graph(9,9); r=len(nx.max_weight_matching(G,maxcardinality=True))
 
-@ Trải chiếu vuông trên sàn | 1
-Sàn một phòng tập được kẻ thành $9\times9$ ô vuông. Người ta trải những chiếc chiếu hình vuông, mỗi chiếc phủ vừa đúng một khối $2\times2$ ô, không chiếc nào chồng lên chiếc nào và không thò ra ngoài sàn.
+@ Trải chiếu trong phòng tập võ | 1
+Sàn một phòng tập võ được kẻ thành $9\times9$ ô vuông. Mỗi võ sinh cần một chiếc chiếu hình vuông phủ vừa đúng một khối $2\times2$ ô, không chiếc nào chồng lên chiếc nào và không thò ra ngoài sàn. Thầy giáo nhẩm tính theo diện tích được hơn 20 chiếc nên định nhận 20 võ sinh, nhưng đến khi trải thử thì không đủ chỗ.
 Hỏi trải được nhiều nhất bao nhiêu chiếc chiếu?
 ~sfig scale=0.48
 \foreach \x in {2,4,6,8}{\foreach \y in {2,4,6,8}{\too{\x}{\y}{cam!55}}}\draw[thin] (0,0) grid (9,9);\draw[very thick] (0,0) rectangle (9,9);\draw[very thick,xanh] (2,3) rectangle (4,5) (5,5) rectangle (7,7) (0,0) rectangle (2,2);
@@ -40,8 +40,8 @@ Trải được 16 chiếc: xếp kín phần sàn $8\times8$ ở một góc.
 S={(i,j) for i in (2,4,6,8) for j in (2,4,6,8)}
 assert all(sum((i+a,j+b) in S for a in(0,1) for b in(0,1))==1 for i in range(1,9) for j in range(1,9)); r=len(S); assert r==(8//2)**2
 
-@ Lát lối vào hai hàng | 1
-Lối vào một ngôi nhà có dạng hình chữ nhật $2\times6$ ô vuông. Người thợ lát kín lối vào bằng các viên gạch $1\times2$, đặt ngang hoặc dọc.
+@ Lát lối vào nhà bà ngoại | 1
+Lối vào nhà bà ngoại có dạng hình chữ nhật $2\times6$ ô vuông. Bác thợ lát kín lối vào bằng các viên gạch $1\times2$, đặt ngang hoặc dọc. Bà bảo bác cứ lát theo kiểu nào cũng được, miễn là khác nhà hàng xóm. Nghe vậy, bác tò mò muốn biết mình có tất cả bao nhiêu kiểu để chọn.
 Hỏi có bao nhiêu cách lát?
 ~fig scale=0.8
 \foreach \x/\y/\w/\h in {0/0/1/2,1/1/2/1,1/0/2/1,3/0/1/2,4/0/1/2,5/0/1/2}{\filldraw[fill=vang,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}
@@ -64,8 +64,8 @@ def dem(n):
     return go(frozenset())
 r=dem(6); assert r==f(6)
 
-@ Đánh dấu ô để chặn mọi thanh dài ba | 2
-Trên một khu đất $6\times6$ ô vuông, người ta muốn cắm cờ vào một số ô sao cho bất kì ba ô liên tiếp nào nằm trên cùng một hàng hoặc cùng một cột cũng có ít nhất một ô cắm cờ.
+@ Cắm cờ trên bãi trồng cây | 2
+Để đánh dấu chỗ trồng cây chắn gió, người ta chia một khu đất thành $6\times6$ ô vuông rồi cắm cờ vào một số ô. Kĩ sư yêu cầu bất kì ba ô liên tiếp nào nằm trên cùng một hàng hoặc cùng một cột cũng có ít nhất một ô cắm cờ, như vậy gió thổi theo hướng nào cũng gặp cây.
 Hỏi cần cắm ít nhất bao nhiêu lá cờ?
 ~sfig scale=0.62
 \foreach \x/\y in {1/2,1/5,2/1,2/4,3/3,3/6,4/2,4/5,5/1,5/4,6/3,6/6}{\too{\x}{\y}{cam!45}}\luoi{6}{6}
@@ -80,8 +80,8 @@ S={(i,j) for i in range(1,7) for j in range(1,7) if (i+j)%3==0}
 T=[[(i,j+k) for k in range(3)] for i in range(1,7) for j in range(1,5)]+[[(j+k,i) for k in range(3)] for i in range(1,7) for j in range(1,5)]
 assert all(any(c in S for c in t) for t in T); r=len(S); assert r==36//3
 
-@ Gạch hình chữ T | 2
-Một mặt bàn $6\times6$ ô vuông được ghép bằng các miếng gỗ hình chữ T, mỗi miếng gồm 4 ô như hình vẽ, được phép xoay, không chồng lên nhau và không thò ra ngoài.
+@ Mặt bàn ghép từ miếng gỗ chữ T | 2
+Một nghệ nhân ghép mặt bàn $6\times6$ ô vuông bằng các miếng gỗ hình chữ T, mỗi miếng gồm 4 ô như hình vẽ, được phép xoay, không chồng lên nhau và không thò ra ngoài. Học trò của ông nói ngay: "Cần 9 miếng vì $36:4=9$." Ông lắc đầu và bảo học trò cứ ghép thử.
 Hỏi đặt được nhiều nhất bao nhiêu miếng?
 ~fig scale=0.7
 \foreach \x/\y in {0/1,1/1,2/1,1/0}{\filldraw[fill=vang,thick] (\x,\y) rectangle (\x+1,\y+1);}
@@ -103,8 +103,8 @@ def laT(k):
     g=Counter(sum(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for b in k) for a in k); return g=={3:1,1:3}
 assert all(laT(k) for k in K); assert all(sum((x+y)%2 for x,y in k)%2==1 for k in K); r=len(K)
 
-@ Thanh dài bốn trên sàn mười nhân mười | 2
-Một sàn nhảy $10\times10$ ô vuông được đặt các tấm thảm kích thước $1\times4$ ô, nằm ngang hoặc dọc, không chồng lên nhau và không thò ra ngoài. Biết rằng không thể lát kín sàn bằng 25 tấm thảm.
+@ Trải thảm cho sàn nhảy | 2
+Chuẩn bị cho đêm dạ hội, các bạn trải lên sàn nhảy $10\times10$ ô vuông những tấm thảm kích thước $1\times4$ ô, nằm ngang hoặc dọc, không chồng lên nhau và không thò ra ngoài. Loay hoay cả buổi chiều, các bạn được một anh kiến trúc sư cho biết: người ta đã chứng minh không thể lát kín sàn này bằng 25 tấm thảm.
 Hỏi đặt được nhiều nhất bao nhiêu tấm thảm?
 ~sfig scale=0.45
 \fill[xanh!25] (0,0) rectangle (4,6);\fill[cam!35] (4,0) rectangle (10,4);\fill[la!25] (6,4) rectangle (10,10);\fill[vang] (0,6) rectangle (6,10);\fill[xam] (4,4) rectangle (6,6);
@@ -121,7 +121,7 @@ A=[c for t in T for c in t]; assert len(A)==len(set(A))==96; r=len(T)
 m=lambda i,j:(i//2+j//2)%2; assert sum(m(i,j)==0 for i in range(10) for j in range(10))!=50
 
 @ Đi hết các phòng của bảo tàng | 2
-Một bảo tàng có 25 phòng xếp thành hình vuông $5\times5$, hai phòng có chung tường thì có cửa thông nhau. Một du khách muốn đi qua tất cả 25 phòng, mỗi phòng đúng một lần.
+Một bảo tàng có 25 phòng xếp thành hình vuông $5\times5$, hai phòng có chung tường thì có cửa thông nhau. Du khách muốn xem hết 25 phòng mà không phải quay lại phòng nào, tức là đi qua mỗi phòng đúng một lần. Nhân viên hướng dẫn cho biết có những phòng mà nếu bắt đầu từ đó thì không thể đi được như vậy.
 Hỏi có bao nhiêu phòng có thể chọn làm phòng xuất phát?
 ~fig scale=0.62
 \foreach \x in {0,...,4}{\foreach \y in {0,...,4}{\pgfmathparse{mod(\x+\y,2)}\ifdim\pgfmathresult pt=0pt\fill[nen] (\x,\y) rectangle (\x+1,\y+1);\fi}}\draw[very thick] (0,0) rectangle (5,5);\foreach \x in {1,...,4}{\foreach \y in {0,...,4}{\draw[thick] (\x,\y)--(\x,\y+0.3) (\x,\y+0.7)--(\x,\y+1) (\y,\x)--(\y+0.3,\x) (\y+0.7,\x)--(\y+1,\x);}}
@@ -141,8 +141,8 @@ def ham(s,n=5):
     return go(s,frozenset([s]))
 r=sum(ham((i,j)) for i in range(5) for j in range(5) if (i+j)%2==0); assert sum((i+j)%2==0 for i in range(5) for j in range(5))==13
 
-@ Ô trống duy nhất trên bảng năm nhân năm | 2
-Một bảng $5\times5$ ô vuông được đặt 8 thanh gỗ $1\times3$, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống.
+@ Ô trống duy nhất trong chiếc khay | 2
+Một món đồ chơi trí tuệ gồm chiếc khay $5\times5$ ô vuông và 8 thanh gỗ $1\times3$. Người chơi phải xếp cả 8 thanh vào khay, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống. Chơi nhiều lần, Nhím thấy lạ: lần nào xếp được thì ô trống cũng nằm ở những chỗ giống nhau.
 Hỏi ô trống có thể nằm ở bao nhiêu vị trí?
 ~sfig scale=0.75
 \foreach \x/\y/\w/\h/\c in {0/4/3/1/xanh!25,0/3/3/1/cam!35,3/2/1/3/la!25,4/2/1/3/vang,2/1/3/1/xanh!25,2/0/3/1/cam!35,0/0/1/3/la!25,1/0/1/3/vang}{\filldraw[fill=\c,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}\fill[xam] (2,2) rectangle (3,3);\draw[thick] (0,0) rectangle (5,5);
@@ -166,7 +166,7 @@ def phu(b):
 r=sum(phu(b) for b in range(25))
 
 @ Diện tích đẹp mà vẫn không lát được | 2
-Xét các hình chữ nhật kẻ ô vuông có hai cạnh là các số nguyên từ 1 đến 10, không phân biệt chiều dài với chiều rộng (hình $2\times6$ và hình $6\times2$ tính là một). Ta lát bằng các thanh $1\times4$, đặt ngang hoặc dọc, không được cắt.
+Một cửa hàng chỉ còn loại gạch $1\times4$ và nhận lát những ô sân hình chữ nhật kẻ ô vuông có hai cạnh là các số nguyên từ 1 đến 10 (không phân biệt chiều dài với chiều rộng, ô sân $2\times6$ và $6\times2$ tính là một). Gạch đặt ngang hoặc dọc, không được cắt. Nhân viên mới tưởng rằng cứ diện tích chia hết cho 4 là lát được, nên đã nhận nhầm vài đơn hàng.
 Hỏi có bao nhiêu hình có diện tích chia hết cho 4 mà vẫn không lát kín được?
 ~sfig scale=0.62
 \foreach \x in {0,...,5}{\foreach \y in {0,...,5}{\pgfmathtruncatemacro{\m}{mod(\x+\y,4)}\ifnum\m=0\fill[xanh!30] (\x,\y) rectangle +(1,1);\fi\ifnum\m=1\fill[cam!40] (\x,\y) rectangle +(1,1);\fi\ifnum\m=2\fill[la!30] (\x,\y) rectangle +(1,1);\fi\ifnum\m=3\fill[vang] (\x,\y) rectangle +(1,1);\fi}}\draw[thin] (0,0) grid (6,6);\draw[very thick] (0,0) rectangle (6,6);\draw[very thick,dashed] (2,6)--(2,0) (0,2)--(2,2);
@@ -183,7 +183,7 @@ L=[(a,b) for a in range(1,11) for b in range(a,11) if a*b%4==0 and a%4 and b%4]
 assert all(not mau(a,b) for a,b in L); r=len(L)
 
 @ Lối đi chỉ dùng gạch chữ L | 2
-Một lối đi $2\times9$ ô vuông được lát kín bằng các viên gạch hình chữ L, mỗi viên gồm 3 ô (là hình vuông $2\times2$ bỏ đi một ô), được phép xoay.
+Trong vườn có một lối đi $2\times9$ ô vuông. Ông thích những viên gạch hình chữ L, mỗi viên gồm 3 ô (là hình vuông $2\times2$ bỏ đi một ô), được phép xoay, và muốn lát kín lối đi chỉ bằng loại gạch này. Cháu gái ngồi bên vẽ ra giấy tất cả các kiểu lát để ông chọn.
 Hỏi có bao nhiêu cách lát?
 ~fig scale=0.75
 \draw[gray] (0,0) grid (9,2);\draw[very thick] (0,0) rectangle (9,2);\filldraw[fill=vang,very thick] (0,0)--(2,0)--(2,1)--(1,1)--(1,2)--(0,2)--cycle;\filldraw[fill=cam!35,very thick] (1,1)--(2,1)--(2,0)--(3,0)--(3,2)--(1,2)--cycle;
@@ -207,8 +207,8 @@ def go(u):
     return t
 r=go(0)
 
-@ Gạch hình thoi trong tam giác | 2
-Một tam giác đều cạnh 6 được chia thành 36 tam giác đều nhỏ cạnh 1. Người ta đặt các viên gạch hình thoi, mỗi viên phủ đúng hai tam giác nhỏ có chung cạnh, không chồng lên nhau.
+@ Gạch hình thoi trong sân tam giác | 2
+Một khoảng sân hình tam giác đều cạnh 6 được kẻ thành 36 tam giác đều nhỏ cạnh 1. Người thợ lát sân bằng các viên gạch hình thoi, mỗi viên phủ đúng hai tam giác nhỏ có chung cạnh, không chồng lên nhau. Anh mang theo 18 viên vì nghĩ rằng 36 chia 2 được 18, nhưng cuối ngày vẫn còn thừa gạch.
 Hỏi đặt được nhiều nhất bao nhiêu viên?
 ~fig scale=0.75
 \foreach \r in {0,...,5}{\foreach \c in {0,...,\r}{\filldraw[fill=nen,thin] ({\c-\r/2},{-\r*0.866})--({\c-\r/2-0.5},{-(\r+1)*0.866})--({\c-\r/2+0.5},{-(\r+1)*0.866})--cycle;}}\filldraw[fill=cam!50,thick] (-1,{-2*0.866})--(0,{-2*0.866})--(0.5,{-3*0.866})--(-0.5,{-3*0.866})--cycle;
@@ -226,9 +226,9 @@ for h in range(6):
         G.add_edge(('x',h,c),('l',h,c)); G.add_edge(('x',h,c),('l',h,c+1)); G.add_edge(('x',h,c),('l',h-1,c))
 r=len(nx.max_weight_matching(G,maxcardinality=True))
 
-@ Ô trống trên bảng bảy nhân bảy | 3
-Một bảng $7\times7$ ô vuông được đặt 16 thanh gỗ $1\times3$, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống.
-Hỏi ô trống có thể nằm ở bao nhiêu vị trí?
+@ Ô trống trên chiếc khay lớn | 3
+Phiên bản khó hơn của món đồ chơi xếp thanh gỗ gồm chiếc khay $7\times7$ ô vuông và 16 thanh gỗ $1\times3$, nằm ngang hoặc dọc, không chồng lên nhau, nên còn thừa đúng một ô trống. Nhà sản xuất muốn in sẵn dấu sao nhỏ ở tất cả những ô có thể là ô trống để gợi ý cho người chơi.
+Hỏi cần in bao nhiêu dấu sao, tức là ô trống có thể nằm ở bao nhiêu vị trí?
 ~sfig scale=0.6
 \foreach \x in {1,4,7}{\foreach \y in {1,4,7}{\too{\x}{\y}{cam!50}}}\luoi{7}{7}
 ~ans 9 | vị trí
@@ -250,9 +250,9 @@ def phu(b):
     return g(1<<b)
 r=sum(phu(b) for b in range(49) if (b//7+b%7+2)%3==2)
 
-@ Lát bảng bốn nhân bốn bằng domino | 3
-Một khay vuông $4\times4$ ô được xếp kín bằng 8 quân domino, mỗi quân phủ hai ô có chung cạnh.
-Hỏi có bao nhiêu cách xếp?
+@ Xếp domino vào khay vuông | 3
+Sau khi chơi xong, Tí phải cất 8 quân domino vào một khay vuông $4\times4$ ô, mỗi quân phủ hai ô có chung cạnh, xếp kín khay. Mỗi tối Tí xếp theo một kiểu khác và ghi lại để không lặp lại kiểu cũ.
+Hỏi Tí có bao nhiêu cách xếp?
 ~fig scale=0.75
 \foreach \x/\y/\w/\h in {0/3/2/1,2/3/2/1,0/1/1/2,1/2/2/1,1/1/2/1,3/1/1/2,0/0/2/1,2/0/2/1}{\filldraw[fill=vang,thick,rounded corners=1.5pt] (\x+0.05,\y+0.05) rectangle (\x+\w-0.05,\y+\h-0.05);}\draw[very thick,do,dashed] (2,-0.3)--(2,4.3);
 ~ans 36 | cách
@@ -271,8 +271,8 @@ def go(u):
     x,y=k; return sum(go(u|{k,q}) for q in((x+1,y),(x,y+1)) if q[0]<4 and q[1]<4 and q not in u)
 r=go(frozenset())
 
-@ Xếp viên gạch vào hộp lập phương | 3
-Một chiếc hộp hình lập phương có kích thước trong lòng $3\times3\times3$. Người ta xếp vào hộp các viên gạch kích thước $1\times2\times2$, các cạnh song song với cạnh hộp, mỗi viên chiếm đúng 4 ô lập phương đơn vị.
+@ Đóng gạch vào hộp lập phương | 3
+Xưởng gốm cần đóng gói những viên gạch kích thước $1\times2\times2$ vào chiếc hộp hình lập phương có kích thước trong lòng $3\times3\times3$. Các cạnh viên gạch phải song song với cạnh hộp, mỗi viên chiếm đúng 4 ô lập phương đơn vị. Thoạt nhìn, chị công nhân chỉ xếp được 5 viên, nhưng hộp vẫn còn khá nhiều chỗ trống.
 Hỏi xếp được nhiều nhất bao nhiêu viên?
 ~sfig scale=0.7
 \foreach \z/\L in {0/{0/0/1,0/1/1,0/2/3,1/2/3,1/0/6,2/0/6,1/1/6,2/1/6},1/{0/0/1,0/1/1,0/2/3,1/2/3,2/1/2,2/2/2,1/0/4,2/0/4},2/{2/1/2,2/2/2,1/0/4,2/0/4,0/1/5,0/2/5,1/1/5,1/2/5}}{\begin{scope}[xshift=\z*4cm]\foreach \x/\y/\n in \L{\ifcase\n\or\fill[xanh!30] (\x,\y) rectangle +(1,1);\or\fill[cam!40] (\x,\y) rectangle +(1,1);\or\fill[la!30] (\x,\y) rectangle +(1,1);\or\fill[vang] (\x,\y) rectangle +(1,1);\or\fill[do!25] (\x,\y) rectangle +(1,1);\or\fill[nen] (\x,\y) rectangle +(1,1);\fi\node at (\x+0.5,\y+0.5) {\n};}\draw[thick] (0,0) grid (3,3);\node[below] at (1.5,0) {tầng \the\numexpr\z+1\relax};\end{scope}}

@@ -1,7 +1,7 @@
 intro: Với câu hỏi "ít nhất bao nhiêu bước", lời giải luôn có hai phần: một cách làm dùng đúng số bước đó, và lí do không thể nhanh hơn.
 
 @ Đoán số từ 1 đến 200 | 1
-An nghĩ một số nguyên từ 1 đến 200. Bình được hỏi các câu mà An chỉ trả lời "đúng" hoặc "sai", và An luôn trả lời thật.
+Trên chuyến xe đường dài, An nghĩ thầm một số nguyên từ 1 đến 200 rồi đố Bình tìm ra. Bình được hỏi các câu mà An chỉ trả lời "đúng" hoặc "sai", và An luôn trả lời thật. Hỏi lung tung thì có khi phải mất cả trăm câu, nhưng nếu biết cách thì số câu hỏi ít đến bất ngờ.
 Hỏi Bình cần ít nhất bao nhiêu câu hỏi để chắc chắn tìm ra số An nghĩ?
 ~ans 8 | câu hỏi
 ~sol
@@ -15,8 +15,8 @@ def f(n): return 0 if n==1 else 1+f((n+1)//2)
 r=f(200); assert 2**(r-1)<200<=2**r
 
 @ Người ở lại cuối cùng | 1
-Có 41 người ngồi quanh một vòng tròn, đánh số từ 1 đến 41 theo chiều kim đồng hồ. Người số 1 loại người số 2, người số 3 loại người số 4, và cứ thế đi theo vòng: người đến lượt loại người còn lại gần nhất bên cạnh mình theo chiều kim đồng hồ rồi chuyển lượt cho người tiếp theo.
-Hỏi người cuối cùng còn lại mang số mấy?
+Trong trò chơi lửa trại, 41 người ngồi quanh một vòng tròn, đánh số từ 1 đến 41 theo chiều kim đồng hồ. Người số 1 loại người số 2, người số 3 loại người số 4, và cứ thế đi theo vòng: người đến lượt loại người còn lại gần nhất bên cạnh mình theo chiều kim đồng hồ rồi chuyển lượt cho người tiếp theo. Người cuối cùng còn lại được nhận phần quà lớn nhất.
+Hỏi muốn nhận quà thì phải ngồi vào chỗ mang số mấy?
 ~ans 19
 ~sol
 ? Nếu số người là lũy thừa của 2 thì sau mỗi vòng đúng một nửa bị loại, và lượt lại quay về người bắt đầu. Người bắt đầu là người ở lại.
@@ -29,7 +29,7 @@ while len(d)>1: d.rotate(-1); d.popleft()
 r=d[0]
 
 @ Bao nhiêu trận để có nhà vô địch? | 1
-Một giải cờ có 100 người tham gia, đấu loại trực tiếp: mỗi trận có đúng hai người, người thua rời giải ngay, không có trận hòa. Ban tổ chức xếp cặp thế nào cũng được, vòng nào thừa người thì người đó được nghỉ vòng ấy.
+Giải cờ tướng của tỉnh có 100 người tham gia, đấu loại trực tiếp: mỗi trận có đúng hai người, người thua rời giải ngay, không có trận hòa. Ban tổ chức xếp cặp thế nào cũng được, vòng nào thừa người thì người đó được nghỉ vòng ấy. Mỗi trận cần một trọng tài ghi biên bản nên phải biết trước tổng số trận.
 Hỏi phải đấu tất cả bao nhiêu trận để còn lại một nhà vô địch?
 ~ans 99 | trận
 ~sol
@@ -43,9 +43,9 @@ def f(n):
     return t
 r=f(100)
 
-@ Nướng bánh mì hai mặt | 1
-Một cái chảo mỗi lần nướng được hai lát bánh mì. Mỗi lát phải nướng đủ hai mặt, mỗi mặt mất 1 phút. Thời gian lật và đổi bánh không đáng kể.
-Muốn nướng xong 5 lát bánh thì cần ít nhất bao nhiêu phút?
+@ Bữa sáng thật nhanh | 1
+Sáng nào bố cũng nướng bánh mì cho cả nhà. Cái chảo mỗi lần nướng được hai lát. Mỗi lát phải nướng đủ hai mặt, mỗi mặt mất 1 phút; thời gian lật và đổi bánh không đáng kể. Hôm nay có khách nên bố cần 5 lát bánh, mà ai cũng sắp muộn giờ.
+Hỏi bố cần ít nhất bao nhiêu phút để nướng xong?
 ~ans 5 | phút
 ~sol
 Có $5\cdot2=10$ mặt phải nướng, mỗi phút chảo nướng được nhiều nhất 2 mặt, nên cần ít nhất 5 phút.
@@ -66,7 +66,7 @@ def f(s):
 r=f((2,)*5)
 
 @ Qua cầu trong đêm | 2
-Bốn người phải qua một cây cầu nhỏ trong đêm với một chiếc đèn pin. Mỗi lần cầu chịu được nhiều nhất hai người và ai qua cầu cũng phải có đèn đi cùng. Đi một mình, bốn người mất lần lượt 1, 3, 7 và 10 phút. Hai người đi cùng thì đi theo tốc độ của người chậm.
+Bốn nhà leo núi phải qua một cây cầu treo nhỏ trong đêm tối với một chiếc đèn pin duy nhất. Mỗi lần cầu chịu được nhiều nhất hai người và ai qua cầu cũng phải có đèn đi cùng. Đi một mình, bốn người mất lần lượt 1, 3, 7 và 10 phút. Hai người đi cùng thì đi theo tốc độ của người chậm. Cơn bão đang đến gần nên họ phải tính thật kĩ thứ tự qua cầu.
 Hỏi cần ít nhất bao nhiêu phút để cả bốn người qua cầu?
 ~ans 20 | phút
 ~sol
@@ -90,8 +90,8 @@ while h:
             heapq.heappush(h,(t+max(T[i] for i in c),k,N,1-d))
 
 @ Hai cái can không có vạch | 2
-Có một can 5 lít, một can 7 lít, cả hai không có vạch chia, và một vòi nước. Mỗi thao tác là một trong ba việc: đổ đầy một can, đổ bỏ hết nước trong một can, hoặc rót từ can này sang can kia đến khi can kia đầy hoặc can này hết.
-Ban đầu hai can đều rỗng. Cần ít nhất bao nhiêu thao tác để có đúng 4 lít nước trong một can?
+Bà nhờ Tuấn lấy đúng 4 lít nước để nấu chè, nhưng trong bếp chỉ có một can 5 lít, một can 7 lít, cả hai không có vạch chia, và một vòi nước. Mỗi thao tác là một trong ba việc: đổ đầy một can, đổ bỏ hết nước trong một can, hoặc rót từ can này sang can kia đến khi can kia đầy hoặc can này hết. Ban đầu hai can đều rỗng.
+Hỏi Tuấn cần ít nhất bao nhiêu thao tác để có đúng 4 lít nước trong một can?
 ~fig scale=0.55
 \filldraw[fill=xanh!18,thick] (0,0) rectangle (2.2,2.5);\draw[thick,rounded corners=2pt] (0.6,2.5) rectangle (1.6,2.85);\node at (1.1,1.25) {5 lít};\filldraw[fill=xanh!18,thick] (4,0) rectangle (6.4,3.5);\draw[thick,rounded corners=2pt] (4.7,3.5) rectangle (5.7,3.85);\node at (5.2,1.75) {7 lít};
 ~ans 6 | thao tác
@@ -111,8 +111,8 @@ while q:
     for w in ((5,y),(x,7),(0,y),(x,0),(x-t,y+t),(x+s,y-s)):
         if w not in D: D[w]=D[x,y]+1; q.append(w)
 
-@ Xếp lịch cho một phòng họp | 2
-Một phòng họp nhận được 8 đề nghị mượn phòng trong ngày: 7h đến 9h, 8h đến 11h, 9h đến 12h, 10h đến 11h, 11h đến 14h, 12h đến 13h, 13h đến 16h, 15h đến 17h. Mỗi lúc chỉ có một cuộc họp, cuộc sau có thể bắt đầu đúng lúc cuộc trước kết thúc.
+@ Xếp lịch cho phòng họp đông khách | 2
+Nhà văn hóa phường chỉ có một phòng họp nhưng nhận được 8 đề nghị mượn phòng trong cùng một ngày: 7h đến 9h, 8h đến 11h, 9h đến 12h, 10h đến 11h, 11h đến 14h, 12h đến 13h, 13h đến 16h, 15h đến 17h. Mỗi lúc chỉ có một cuộc họp, cuộc sau có thể bắt đầu đúng lúc cuộc trước kết thúc. Chị quản lí muốn giúp được nhiều nhóm nhất có thể.
 Hỏi có thể nhận nhiều nhất bao nhiêu cuộc họp?
 ~fig scale=0.72
 \foreach \g in {7,...,17}{\draw[gray!50] (\g,0.3)--(\g,-4.1);\node[above] at (\g,0.3) {\footnotesize\g h};}\foreach \a/\b/\r in {7/9/0,8/11/1,9/12/2,10/11/3,11/14/4,12/13/5,13/16/6,15/17/7}{\filldraw[fill=vang,thick] (\a,{-0.5*\r-0.38}) rectangle (\b,{-0.5*\r-0.05});}
@@ -131,7 +131,7 @@ r=max(k for k in range(1,9) for c in itertools.combinations(M,k) if all(a[1]<=b[
 assert all(any(a<t<b for t in (8.9,10.9,12.9,15.9)) for a,b in M)
 
 @ Dán ít tem nhất | 2
-Bưu điện chỉ có ba loại tem mệnh giá 1 nghìn, 7 nghìn và 12 nghìn đồng, loại nào cũng có rất nhiều. Một bưu phẩm cần dán tem với tổng mệnh giá đúng 39 nghìn đồng.
+Lan gửi một bưu phẩm cho bạn qua thư ở nước ngoài và cần dán tem với tổng mệnh giá đúng 39 nghìn đồng. Bưu điện chỉ có ba loại tem mệnh giá 1 nghìn, 7 nghìn và 12 nghìn đồng, loại nào cũng có rất nhiều. Mặt bưu phẩm khá nhỏ nên Lan muốn dán càng ít con tem càng tốt.
 Hỏi cần dán ít nhất bao nhiêu con tem?
 ~ans 5 | con tem
 ~sol
@@ -147,7 +147,7 @@ for i in range(1,40): d.append(1+min(d[i-s] for s in (1,7,12) if s<=i))
 r=d[39]
 
 @ Hai trăm ngọn đèn | 2
-Một hành lang có 200 ngọn đèn đánh số từ 1 đến 200, ban đầu đều tắt. Người thứ nhất bấm công tắc của mọi ngọn đèn. Người thứ hai bấm công tắc các đèn có số chia hết cho 2, người thứ ba bấm các đèn có số chia hết cho 3, cứ thế cho đến người thứ 200. Mỗi lần bấm, đèn đang tắt thì sáng, đang sáng thì tắt.
+Một rạp hát có hành lang 200 ngọn đèn đánh số từ 1 đến 200, ban đầu đều tắt. Trong một trò chơi vui, người thứ nhất bấm công tắc của mọi ngọn đèn. Người thứ hai bấm công tắc các đèn có số chia hết cho 2, người thứ ba bấm các đèn có số chia hết cho 3, cứ thế cho đến người thứ 200. Mỗi lần bấm, đèn đang tắt thì sáng, đang sáng thì tắt.
 Hỏi cuối cùng có bao nhiêu ngọn đèn sáng?
 ~ans 14 | ngọn đèn
 ~sol
@@ -162,7 +162,7 @@ for k in range(1,201):
 r=sum(L)
 
 @ Chiếc máy tính chỉ có hai phím | 2
-Một máy tính chỉ có hai phím: phím thứ nhất cộng thêm 1 vào số trên màn hình, phím thứ hai nhân đôi số trên màn hình. Ban đầu màn hình hiện số 0.
+Em trai của Hoàng nghịch ngợm làm hỏng máy tính bỏ túi, chỉ còn hai phím dùng được: phím thứ nhất cộng thêm 1 vào số trên màn hình, phím thứ hai nhân đôi số trên màn hình. Ban đầu màn hình hiện số 0. Hoàng đố em làm cho màn hình hiện số 100; nếu chỉ bấm phím thứ nhất thì phải bấm đúng 100 lần.
 Hỏi cần bấm ít nhất bao nhiêu lần để màn hình hiện số 100?
 ~ans 9 | lần
 ~sol
@@ -179,9 +179,9 @@ while q:
         if y<=100 and y not in D: D[y]=D[x]+1; q.append(y)
 r=D[100]
 
-@ Tìm cả số lớn nhất và nhỏ nhất | 2
-Có 20 quả cân đôi một khác khối lượng, nhìn giống hệt nhau. Mỗi lần cân chỉ so được hai quả xem quả nào nặng hơn.
-Hỏi cần ít nhất bao nhiêu lần cân để chắc chắn tìm được cả quả nặng nhất và quả nhẹ nhất?
+@ Tìm cả quả nặng nhất và quả nhẹ nhất | 2
+Trong phòng thí nghiệm có 20 quả cân đôi một khác khối lượng, nhìn giống hệt nhau vì nhãn đã bong hết. Mỗi lần cân chỉ so được hai quả xem quả nào nặng hơn. Thầy giáo cần tìm ra cả quả nặng nhất và quả nhẹ nhất để làm thí nghiệm, càng ít lần cân càng tốt.
+Hỏi cần ít nhất bao nhiêu lần cân để chắc chắn tìm được cả hai quả đó?
 ~ans 28 | lần cân
 ~sol
 Tìm riêng quả nặng nhất mất 19 lần, rồi tìm quả nhẹ nhất trong 19 quả còn lại mất 18 lần, tổng 37 lần. Có cách tốt hơn.
@@ -204,7 +204,7 @@ def f(a,b,c):
 r=f(20,0,0)
 
 @ Cắt tấm vải thành các hình vuông | 2
-Một tấm vải hình chữ nhật dài 45 cm, rộng 32 cm. Người thợ may cắt từ tấm vải một hình vuông to nhất có thể, rồi làm như vậy với mảnh hình chữ nhật còn lại, cứ tiếp tục cho đến khi mảnh còn lại cũng là hình vuông.
+Cô thợ may có một tấm vải thổ cẩm hình chữ nhật dài 45 cm, rộng 32 cm và muốn cắt thành những miếng lót hình vuông. Cô cắt từ tấm vải một hình vuông to nhất có thể, rồi làm như vậy với mảnh hình chữ nhật còn lại, cứ tiếp tục cho đến khi mảnh còn lại cũng là hình vuông. Như thế không bỏ phí một mẩu vải nào.
 Hỏi cuối cùng có tất cả bao nhiêu hình vuông?
 ~sfig scale=0.17
 \filldraw[fill=xanh!25,thick] (0,0) rectangle (32,32);\filldraw[fill=cam!35,thick] (32,0) rectangle (45,13);\filldraw[fill=cam!35,thick] (32,13) rectangle (45,26);\filldraw[fill=la!30,thick] (32,26) rectangle (38,32);\filldraw[fill=la!30,thick] (38,26) rectangle (44,32);\foreach \y in {26,...,31}{\filldraw[fill=vang,thin] (44,\y) rectangle (45,\y+1);}\draw[very thick] (0,0) rectangle (45,32);\node at (16,16) {32};\node at (38.5,6.5) {13};\node at (38.5,19.5) {13};\node at (35,29) {6};\node at (41,29) {6};
@@ -219,7 +219,7 @@ a,b,r=45,32,0
 while b: r+=a//b; a,b=b,a%b
 
 @ Xét nghiệm gộp trong một đợt | 3
-Trong 60 mẫu máu có đúng một mẫu dương tính. Người ta có thể lấy một ít máu từ nhiều mẫu trộn thành một mẫu gộp, mẫu gộp cho kết quả dương tính khi có chứa mẫu dương tính. Các mẫu gộp phải được chuẩn bị xong cùng một lúc rồi gửi đi, không được đợi kết quả của mẫu này rồi mới trộn mẫu khác.
+Trong 60 mẫu máu gửi đến phòng xét nghiệm có đúng một mẫu dương tính. Để tiết kiệm, người ta có thể lấy một ít máu từ nhiều mẫu trộn thành một mẫu gộp; mẫu gộp cho kết quả dương tính khi có chứa mẫu dương tính. Các mẫu gộp phải được chuẩn bị xong cùng một lúc rồi gửi đi, không được đợi kết quả của mẫu này rồi mới trộn mẫu khác, vì mỗi đợt chạy máy mất nhiều giờ.
 Hỏi cần ít nhất bao nhiêu mẫu gộp để chắc chắn tìm ra mẫu dương tính?
 ~ans 6 | mẫu gộp
 ~sol
@@ -233,7 +233,7 @@ r=next(k for k in range(1,10) if 2**k>=60)
 K={tuple(m>>i&1 for i in range(r)) for m in range(60)}; assert len(K)==60
 
 @ Hai quả trứng và tòa nhà 36 tầng | 3
-Một tòa nhà có 36 tầng. Người ta muốn biết tầng cao nhất mà thả một quả trứng đặc biệt xuống không vỡ (có thể trứng vỡ ngay từ tầng 1, cũng có thể thả từ tầng 36 vẫn không vỡ). Chỉ có hai quả trứng giống hệt nhau, trứng không vỡ thì dùng lại được.
+Một công ty chế tạo vỏ bọc chống sốc thử độ bền bằng cách thả quả trứng đã được bọc từ các tầng của một tòa nhà 36 tầng. Họ muốn biết tầng cao nhất mà thả xuống trứng vẫn không vỡ (có thể trứng vỡ ngay từ tầng 1, cũng có thể thả từ tầng 36 vẫn không vỡ). Chỉ có hai quả trứng mẫu giống hệt nhau, trứng không vỡ thì dùng lại được.
 Hỏi cần ít nhất bao nhiêu lần thả để chắc chắn tìm được tầng đó?
 ~ans 8 | lần
 ~sol
@@ -252,9 +252,9 @@ def f(n,e):
 r=f(36,2)
 
 @ Khi nào cách trả tham lam luôn đúng? | 3
-Một nước dùng ba loại xu mệnh giá 1, 8 và $b$ đồng với $b$ là số nguyên, $9\le b\le30$. Máy trả tiền lúc nào cũng trả nhiều xu $b$ đồng nhất có thể, rồi nhiều xu 8 đồng nhất có thể, còn lại là xu 1 đồng. Gọi $m$ là bội nhỏ nhất của 8 mà không nhỏ hơn $b$. Người ta đã chứng minh: nếu với số tiền $m$ máy trả ít xu nhất thì với mọi số tiền máy đều trả ít xu nhất.
-Hỏi có bao nhiêu giá trị của $b$ để với mọi số tiền, máy luôn trả ít xu nhất?
-~ans 7 | giá trị
+Ở một vương quốc tưởng tượng, người dân dùng ba loại xu mệnh giá 1, 8 và $b$ đồng với $b$ là số nguyên, $9\le b\le30$. Máy bán hàng tự động lúc nào cũng trả lại nhiều xu $b$ đồng nhất có thể, rồi nhiều xu 8 đồng nhất có thể, còn lại là xu 1 đồng. Nhà vua muốn chọn $b$ sao cho máy luôn trả ít xu nhất, với mọi số tiền. Gọi $m$ là bội nhỏ nhất của 8 mà không nhỏ hơn $b$. Các nhà toán học trong triều đã chứng minh: nếu với số tiền $m$ máy trả ít xu nhất thì với mọi số tiền máy đều trả ít xu nhất.
+Hỏi nhà vua có bao nhiêu cách chọn $b$?
+~ans 7 | cách
 ~sol
 Nhờ điều đã cho, chỉ cần kiểm tra một số tiền. Viết $m=8k$, khi đó $8k-7\le b\le8k$.
 ? So sánh hai cách trả $8k$ đồng: máy trả một xu $b$ rồi $8k-b$ xu 1 đồng (vì $8k-b<8$), còn cách kia trả $k$ xu 8 đồng.

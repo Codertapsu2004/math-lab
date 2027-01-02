@@ -1,8 +1,7 @@
 === ki-vong | 12 | hsg | Kì vọng: cộng từng phần và số lần chờ | Kì vọng
 out: Biến ngẫu nhiên rời rạc và kì vọng nằm trong Chuyên đề học tập Toán 12, không có trong SGK chính. Kì vọng hiểu đơn giản là giá trị trung bình khi lặp lại phép thử rất nhiều lần.
 brief: "Trung bình có bao nhiêu", "trung bình phải chờ bao lâu": tách thành từng phần nhỏ rồi cộng lại.
-seen: AIME (Mỹ) 2023 đề I bài 6 (đoán màu lá bài), AIME 2025 đề I bài 13 (số miền trung bình của hình tròn), AIME 2021 đề I bài 12 (ba con ếch), USAMO 1975 bài 5 (lật bài đến con át thứ hai), vòng 1 olympic tin học Iran khóa 25 câu 6 (tích hai con xúc xắc).
-tin: Bài Slučajna cesta của COCI 2023–2024 vòng 3 hỏi kì vọng của một chuyến đi ngẫu nhiên. Trong môn Tin, kì vọng còn dùng để đo thời gian chạy trung bình: thuật toán sắp xếp nhanh được phân tích đúng bằng phép cộng kì vọng như ở bài mẫu 1.
+seen: AIME (Mỹ) 2023 đề I bài 6 (đoán màu lá bài), AIME 2025 đề I bài 13 (số miền trung bình của hình tròn), AIME 2021 đề I bài 12 (ba con ếch), USAMO 1975 bài 5 (lật bài đến con át thứ hai).
 lead: Tìm cả bảng phân bố xác suất rồi mới tính kì vọng thường rất vất vả. Kì vọng có một tính chất hiếm có: kì vọng của tổng bằng tổng các kì vọng, kể cả khi các phần phụ thuộc lẫn nhau. Nhờ đó ta chỉ cần nhìn từng phần nhỏ.
 lessons: 10-26, 12-18, 12-19
 f: Định nghĩa :: E(X)=x_1p_1+x_2p_2+\dots+x_np_n
@@ -22,7 +21,7 @@ step: Cộng lại. Nếu không tách được thì lập truy hồi theo bư�
 trap: Cho rằng phải độc lập mới được cộng kì vọng.
 trap: Nhầm kì vọng với giá trị hay gặp nhất. Kì vọng có thể là một số không bao giờ xảy ra.
 --- ex | HSG | Nam và nữ đứng cạnh nhau
-q: Sáu bạn nam và bốn bạn nữ đứng ngẫu nhiên thành một hàng ngang. Trung bình có bao nhiêu cặp đứng cạnh nhau gồm một nam và một nữ?
+q: Chụp ảnh tập thể, sáu bạn nam và bốn bạn nữ chạy ùa vào đứng ngẫu nhiên thành một hàng ngang. Thầy phụ trách nhìn lại ảnh và đếm số cặp đứng cạnh nhau gồm một nam và một nữ. Hỏi trung bình có bao nhiêu cặp như vậy?
 ans: 4.8 | 0.01 | cặp
 hint: Hàng có 9 chỗ kề nhau. Xét riêng một chỗ, xác suất để hai bạn ở đó khác giới là bao nhiêu?
 hint: Chín chỗ ấy không độc lập với nhau, nhưng kì vọng vẫn cộng được.
@@ -40,7 +39,7 @@ look: Kiểm tra với 1 nam 1 nữ: có 1 chỗ kề nhau và luôn khác giớ
 look: Không hàng nào có đúng $4,8$ cặp. Con số này nói rằng nếu xếp rất nhiều lần rồi lấy trung bình thì được xấp xỉ $4,8$.
 --- ex | HSG | Đoán màu lá bài sắp lật
 src: Phỏng theo AIME (Mỹ) 2023 đề I bài 6, đề gốc có ba lá đỏ và ba lá đen
-q: Năm lá bài úp gồm ba lá đỏ và hai lá đen đã được xáo kĩ. Các lá được lật lần lượt. Trước mỗi lần lật, An đoán màu của lá sắp lật, và luôn đoán màu đang còn nhiều lá hơn (nếu hai màu còn bằng nhau thì đoán màu nào cũng được). Trung bình An đoán đúng bao nhiêu lá?
+q: Năm lá bài úp gồm ba lá đỏ và hai lá đen đã được xáo kĩ. Các lá được lật lần lượt, và trước mỗi lần lật, An được đoán màu của lá sắp lật; đoán đúng thì được một viên kẹo. An nhớ rõ những lá đã lật nên luôn đoán màu đang còn nhiều lá hơn (nếu hai màu còn bằng nhau thì đoán màu nào cũng được). Hỏi trung bình An đoán đúng bao nhiêu lá?
 ans: 3.6 | 0.01 | lá
 hint: Gọi $E(r;\ b)$ là số lá đoán đúng trung bình khi còn $r$ lá đỏ và $b$ lá đen. Sau khi lật một lá thì còn lại bài toán nào?
 hint: Khi chỉ còn một màu, An đoán đúng hết: $E(r;\ 0)=r$.
@@ -60,7 +59,7 @@ end: Trung bình An đoán đúng $3,6$ lá.
 look: Đoán bừa thì trung bình chỉ đúng $2,5$ lá. Nhớ những lá đã lật giúp An đúng thêm hơn một lá.
 look: Đề AIME: $E(3;\ 3)=\dfrac12+E(3;\ 2)=4,1$.
 --- ex | HSG | Sưu tập đủ sáu mẫu thẻ
-q: Mỗi gói bánh có một tấm thẻ thuộc một trong sáu mẫu, các mẫu xuất hiện với khả năng như nhau và độc lập giữa các gói. Trung bình phải mua bao nhiêu gói để có đủ cả sáu mẫu?
+q: Trong mỗi gói bánh có một tấm thẻ thuộc một trong sáu mẫu, các mẫu xuất hiện với khả năng như nhau và độc lập giữa các gói. Em trai muốn sưu tập đủ bộ. Lúc đầu gói nào cũng ra mẫu mới, nhưng càng về sau càng toàn gặp thẻ trùng. Hỏi trung bình phải mua bao nhiêu gói để có đủ cả sáu mẫu?
 ans: 14.7 | 0.05 | gói
 hint: Đã có $k$ mẫu thì gói tiếp theo cho mẫu mới với xác suất bao nhiêu?
 hint: Chia quá trình thành sáu chặng, mỗi chặng kết thúc khi có thêm một mẫu mới.

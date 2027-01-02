@@ -2,7 +2,6 @@
 out: Dãy số cho bằng hệ thức truy hồi có trong SGK lớp 11. Dùng nó để đếm thì SGK không có, nhưng không cần thêm công thức nào.
 brief: Đèn không ba bóng liền cùng màu, lát gạch hành lang: đếm trường hợp $n$ từ các trường hợp nhỏ hơn.
 seen: AIME (Mỹ) 2015 đề II bài 12 (xâu chữ A, B), AIME 2001 đề I bài 14 (bác đưa thư), EGMO 2022 bài 5 (số cách lát bảng bằng domino), HSG quốc gia Việt Nam 2025–2026 bài 4 (dãy $a_{k+3}=a_{k+2}+a_k$), USAJMO 2018 bài 1 (số không có hai chữ số liền nhau giống nhau).
-tin: Đây là quy hoạch động, nhóm bài lớn nhất trong đề HSG quốc gia môn Tin: khoảng 35 trên 119 bài từ 2005 đến 2026 theo thống kê của trang Chuyên Tin Online Judge. Bài Kocke của COCI 2023–2024 vòng 1 cũng là một bài đếm như vậy. Máy tính và em làm cùng một việc là điền bảng từ trái sang phải, máy chỉ điền nhanh hơn.
 lead: Nhiều bài đếm không có công thức tổ hợp nào đếm gọn được, vì mỗi lựa chọn phụ thuộc vào lựa chọn ngay trước. Khi đó hãy nhìn phần cuối (hoặc phần đầu) của dãy, bỏ nó đi, và hỏi phần còn lại là bài toán nào đã đếm rồi.
 lessons: 11-5, 10-23, 10-24
 f: Fibonacci :: F_1=F_2=1,\quad F_{n+1}=F_n+F_{n-1}
@@ -23,7 +22,7 @@ trap: Các kiểu kết thúc chồng lên nhau nên đếm trùng.
 trap: Nhớ thiếu thông tin: chỉ nhớ màu bóng cuối là chưa đủ để biết bóng tiếp theo có bị cấm hay không.
 --- ex | HSG | Dây đèn hai màu
 src: Phỏng theo AIME (Mỹ) 2015 đề II bài 12, đề gốc dài 10 và cấm bốn chữ liền nhau
-q: Một dây đèn có 12 bóng xếp thành hàng, mỗi bóng màu đỏ hoặc vàng. Có bao nhiêu cách chọn màu để không có ba bóng liên tiếp nào cùng màu?
+q: Trang trí hiên nhà đón Tết, chị em Linh treo một dây đèn có 12 bóng xếp thành hàng, mỗi bóng màu đỏ hoặc vàng. Để dây đèn trông xen kẽ vui mắt, hai chị em không muốn có ba bóng liên tiếp nào cùng màu. Hỏi có bao nhiêu cách chọn màu cho cả dây đèn?
 ans: 466 | 0.4 | cách
 hint: Nối thêm một bóng vào cuối. Lúc nào được chọn cả hai màu, lúc nào chỉ còn một màu?
 hint: Chia các dây hợp lệ thành hai loại: hai bóng cuối khác màu và hai bóng cuối cùng màu.
@@ -45,7 +44,7 @@ look: $s_n$ bằng hai lần số Fibonacci thứ $n+1$. Đề AIME cấm bốn 
 --- ex | HSG | Lát hành lang 3 × 8
 solFig: nc-khoi-3
 src: Cùng họ với EGMO 2022 bài 5 (số cách lát bảng bằng domino)
-q: Một hành lang rộng 3 ô, dài 8 ô được lát kín bằng 12 viên gạch kích thước 1 × 2, đặt ngang hoặc dọc. Có bao nhiêu cách lát?
+q: Hành lang của một ngôi nhà cổ rộng 3 ô, dài 8 ô sắp được lát lại bằng 12 viên gạch hoa kích thước 1 × 2, đặt ngang hoặc dọc. Mỗi cách xếp gạch tạo ra một hoa văn khác, và chủ nhà muốn biết mình có bao nhiêu lựa chọn. Hỏi có bao nhiêu cách lát kín hành lang?
 ans: 153 | 0.4 | cách
 hint: Nhìn từ trái sang, tìm vạch dọc đầu tiên không cắt viên gạch nào. Phần bên trái vạch đó dài bao nhiêu?
 hint: Khối dài 2 có 3 cách lát. Khối dài 4 mà không có vạch cắt ở giữa thì có mấy cách?
@@ -66,7 +65,7 @@ look: Trừ hai hệ thức liên tiếp được dạng gọn $a_n=4a_{n-1}-a_{
 look: Hành lang $3\times7$ không lát được, vì diện tích 21 là số lẻ. Đó là lí do chỉ xét chiều dài chẵn.
 --- ex | HSG | Bác đưa thư
 src: Phỏng theo AIME (Mỹ) 2001 đề I bài 14, đề gốc có 19 nhà
-q: Mười hai ngôi nhà nằm thành một hàng dọc phố. Bác đưa thư nhận thấy không ngày nào có hai nhà cạnh nhau cùng nhận thư, và cũng không ngày nào có ba nhà liên tiếp cùng không nhận thư. Trong một ngày, có bao nhiêu khả năng về những nhà được nhận thư?
+q: Mười hai ngôi nhà nằm thành một hàng dọc phố. Sau nhiều năm làm việc, bác đưa thư nhận thấy một điều kì lạ: không ngày nào có hai nhà cạnh nhau cùng nhận thư, và cũng không ngày nào có ba nhà liên tiếp cùng không nhận thư. Hỏi trong một ngày, có bao nhiêu khả năng về những nhà được nhận thư?
 ans: 49 | 0.4 | khả năng
 hint: Ghi 1 cho nhà nhận thư, 0 cho nhà không nhận. Giữa hai số 1 liền nhau trong dãy có thể có bao nhiêu số 0?
 hint: Đếm trước những dãy kết thúc bằng số 1.
@@ -90,7 +89,6 @@ look: Tính tiếp đến 19 nhà được 351, đáp số của đề AIME.
 out: SGK lớp 11 có quy tắc cộng và quy tắc nhân xác suất. Lập phương trình cho xác suất tại từng trạng thái thì SGK không có, nhưng chỉ dùng lại đúng hai quy tắc ấy.
 brief: Con kiến bò trên khối hình, tung đồng xu đến khi gặp một dãy mặt: lập phương trình thay cho vẽ cây.
 seen: AIME (Mỹ) 1985 bài 12 (kiến bò trên tứ diện), AIME 1995 bài 15 (5 mặt ngửa trước 2 mặt sấp), AIME 2019 đề II bài 2 (ếch nhảy trên lá sen), AIME 2021 đề II bài 8 (kiến bò trên hình lập phương), đề thi học sinh giỏi Trung Quốc (trò chơi cờ 100 ô).
-tin: Mô hình này tên là xích Markov. Bài Bojanje của COCI 2022–2023 vòng 4 và bài Island Vacation của USACO tháng 1 năm 2024 đều tính xác suất theo trạng thái. Máy lưu xác suất ở từng trạng thái vào một mảng rồi cập nhật sau mỗi bước.
 lead: Vẽ sơ đồ cây cho 6 bước đi thì có hàng trăm nhánh, cho quá trình không biết khi nào dừng thì cây dài vô tận. Nhưng nhiều nhánh đưa đến cùng một tình huống. Gộp chúng lại thành vài trạng thái, rồi viết phương trình giữa các trạng thái.
 lessons: 11-28, 11-30, 11-7, 10-26
 f: Sau một bước :: P(\text{đến }A)=\sum P(\text{đang ở }X)\cdot P(X\to A)
@@ -113,7 +111,7 @@ trap: Trong bài tung đồng xu, ra mặt khác thì mất cả chuỗi chứ k
 --- ex | HSG | Con kiến trên tứ diện
 fig: nc-kien
 src: Phỏng theo AIME (Mỹ) 1985 bài 12, đề gốc hỏi sau 7 bước
-q: Một con kiến đang ở đỉnh $A$ của tứ diện đều $ABCD$. Mỗi bước, nó chọn ngẫu nhiên một trong ba cạnh xuất phát từ đỉnh đang đứng rồi bò hết cạnh đó. Xác suất để sau đúng 6 bước con kiến ở đỉnh $A$ bằng $\dfrac{n}{243}$. Tìm $n$.
+q: Chiếc đèn lồng nhỏ có khung là tứ diện đều $ABCD$ làm bằng tre, một con kiến đang ở đỉnh $A$ của khung. Mỗi bước, nó chọn ngẫu nhiên một trong ba thanh tre xuất phát từ đỉnh đang đứng với khả năng như nhau rồi bò hết thanh đó. Xác suất để sau đúng 6 bước con kiến lại ở đỉnh $A$ bằng $\dfrac{n}{243}$. Tìm $n$.
 ans: 61 | 0.01 |
 ask: $n=$
 hint: Ba đỉnh $B$, $C$, $D$ có vai trò như nhau. Vậy chỉ cần phân biệt "đang ở $A$" và "không ở $A$".
@@ -133,7 +131,7 @@ look: Nếu vẽ cây thì có $3^6=729$ nhánh.
 --- ex | HSG | Ba mặt ngửa hay hai mặt sấp đến trước?
 solFig: nc-so-do-xu
 src: Phỏng theo AIME (Mỹ) 1995 bài 15, đề gốc là 5 mặt ngửa và 2 mặt sấp
-q: Tung liên tiếp một đồng xu cân đối. Tính xác suất để dãy ba mặt ngửa liên tiếp xuất hiện trước khi có hai mặt sấp liên tiếp.
+q: Hai bạn cùng theo dõi một đồng xu cân đối được tung liên tiếp. Bạn thứ nhất thắng nếu dãy ba mặt ngửa liên tiếp xuất hiện trước, bạn thứ hai thắng nếu hai mặt sấp liên tiếp xuất hiện trước. Ba mặt giống nhau khó ra hơn hai mặt giống nhau, nên bạn thứ nhất biết mình bất lợi, nhưng bất lợi đến mức nào? Tính xác suất để dãy ba mặt ngửa liên tiếp xuất hiện trước khi có hai mặt sấp liên tiếp.
 ans: 0.3 | 0.002 |
 hint: Tại mỗi thời điểm, điều cần nhớ chỉ là chuỗi mặt giống nhau đang có ở cuối dài bao nhiêu.
 hint: Gọi $x_1$, $x_2$ là xác suất thắng khi vừa có một, hai mặt ngửa liên tiếp; $y$ là xác suất thắng khi vừa có một mặt sấp. Viết ba phương trình.
@@ -155,7 +153,7 @@ look: Đề AIME đòi 5 mặt ngửa, xác suất chỉ còn $\dfrac3{34}\appro
 look: Trò chơi có thể kéo dài mãi không? Xác suất để sau $n$ lần tung vẫn chưa dừng giảm về 0, nên không cần lo trường hợp đó.
 --- ex | HSG | Vào ô 49 hay ô 50
 src: Phỏng theo trò chơi cờ 100 ô trong đề thi học sinh giỏi Trung Quốc; cùng ý với AIME 2019 đề II bài 2
-q: Một bàn cờ có các ô đánh số $0,\ 1,\ 2,\ \dots,\ 50$. Quân cờ xuất phát ở ô 0. Mỗi lượt tung một đồng xu cân đối: ra ngửa thì tiến 1 ô, ra sấp thì tiến 2 ô. Trò chơi dừng khi quân cờ vào ô 49 (thắng) hoặc ô 50 (thua). Tính xác suất thắng, làm tròn đến hàng phần trăm.
+q: Một trò chơi cờ có các ô đánh số $0,\ 1,\ 2,\ \dots,\ 50$. Quân cờ xuất phát ở ô 0. Mỗi lượt tung một đồng xu cân đối: ra ngửa thì tiến 1 ô, ra sấp thì tiến 2 ô. Ô 49 là kho báu, ô 50 là vực sâu, nên trò chơi dừng khi quân cờ vào ô 49 (thắng) hoặc ô 50 (thua). Tính xác suất thắng (làm tròn kết quả đến hàng phần trăm).
 ans: 0.67 | 0.006 |
 hint: Gọi $P_n$ là xác suất để quân cờ có lúc đứng ở ô $n$. Trước khi vào ô $n$, nó đứng ở đâu?
 hint: Xét hiệu $P_n-P_{n-1}$.
@@ -178,7 +176,6 @@ look: Muốn vào ô 50 thì phải từ ô 48 nhảy 2 ô, xác suất $\dfrac1
 out: SGK chỉ xét phép thử có hữu hạn kết quả. Ở đây kết quả là một điểm bất kì trong một miền, nên thay vì đếm số kết quả ta đo diện tích.
 brief: Hẹn gặp nhau, bẻ que thành ba đoạn, chọn điểm ngẫu nhiên: xác suất là tỉ số hai diện tích.
 seen: AIME (Mỹ) 1998 bài 9 (hai người uống cà phê), AIME 2017 đề II bài 3 (điểm gần một đỉnh nhất), AIME 2020 đề II bài 2 (độ dốc của đường thẳng qua điểm ngẫu nhiên), AIME 2010 đề II bài 2 (khoảng cách đến cạnh hình vuông).
-tin: Khi miền quá phức tạp, máy tính gieo ngẫu nhiên hàng triệu điểm rồi đếm số điểm rơi vào miền. Cách đó gọi là phương pháp Monte Carlo. Chia mặt phẳng thành các vùng "gần điểm nào nhất" như ở bài mẫu 3 là sơ đồ Voronoi, một chủ đề của hình học tính toán.
 lead: Chọn ngẫu nhiên một thời điểm trong một giờ thì có vô số khả năng, không thể đếm. Nhưng nếu mọi điểm đều như nhau thì khả năng rơi vào một phần của miền tỉ lệ với độ lớn của phần đó. Việc còn lại là vẽ đúng miền và tính diện tích.
 lessons: 10-3, 10-4, 10-26
 f: Một số ngẫu nhiên trên đoạn :: P=\dfrac{\text{độ dài phần thuận lợi}}{\text{độ dài cả đoạn}}
@@ -197,7 +194,7 @@ trap: Hai đại lượng không được chọn đều hoặc không độc l�
 --- ex | HSG | Chờ nhau mười lăm phút
 solFig: nc-hen-gap
 src: Phỏng theo AIME (Mỹ) 1998 bài 9
-q: Hai bạn hẹn nhau ở cổng trường trong khoảng từ 17 giờ đến 18 giờ. Mỗi bạn đến vào một thời điểm ngẫu nhiên trong khoảng đó, độc lập với nhau, chờ đúng 15 phút rồi về. Tính xác suất để hai bạn gặp nhau, làm tròn đến hàng phần trăm.
+q: Tan học, hai bạn hẹn nhau ở cổng trường trong khoảng từ 17 giờ đến 18 giờ nhưng cả hai đều hết pin điện thoại nên không liên lạc được. Mỗi bạn đến vào một thời điểm ngẫu nhiên trong khoảng đó, độc lập với nhau, chờ đúng 15 phút rồi về. Tính xác suất để hai bạn gặp nhau (làm tròn kết quả đến hàng phần trăm).
 ans: 0.44 | 0.006 |
 hint: Gọi $x$, $y$ là số phút sau 17 giờ mà hai bạn đến. Mỗi cặp $(x;\ y)$ là một điểm trong hình vuông cạnh 60.
 hint: Hai bạn gặp nhau khi $|x-y|\le15$. Phần bù là hai hình tam giác.
@@ -214,7 +211,7 @@ look: Chờ 15 phút trong 60 phút mà xác suất gặp nhau gần một nửa
 look: Đề AIME hỏi ngược: biết xác suất là 40%, tìm thời gian chờ. Giải $1-\left(1-\dfrac m{60}\right)^2=0,4$.
 --- ex | HSG | Bẻ que thành ba đoạn
 solFig: nc-be-que
-q: Một que thẳng dài 1 m bị bẻ tại hai điểm thành ba đoạn. Hai điểm bẻ được chọn ngẫu nhiên trên que, độc lập với nhau. Tính xác suất để ba đoạn đó ghép được thành một tam giác.
+q: Trong giờ thủ công, mỗi bạn nhận một que tre thẳng dài 1 m, nhắm mắt bẻ tại hai điểm thành ba đoạn rồi thử ghép ba đoạn đó thành một tam giác. Có bạn ghép được ngay, có bạn thì không tài nào ghép nổi. Giả sử hai điểm bẻ được chọn ngẫu nhiên trên que, độc lập với nhau. Tính xác suất để ba đoạn đó ghép được thành một tam giác.
 ans: 0.25 | 0.004 |
 hint: Ba đoạn có tổng bằng 1. Bất đẳng thức tam giác khi đó tương đương với điều kiện gì về từng đoạn?
 hint: Gọi hai điểm bẻ cách đầu que $x$ và $y$. Xét trước trường hợp $x<y$.
@@ -234,7 +231,7 @@ look: Đổi cách bẻ thì xác suất đổi theo: bẻ một lần, lấy đ
 --- ex | HSG | Gần đỉnh nào nhất?
 solFig: nc-vung-gan
 src: Phỏng theo AIME (Mỹ) 2017 đề II bài 3
-q: Trong mặt phẳng $Oxy$, tam giác $ABC$ có $A(0;\ 0)$, $B(12;\ 0)$, $C(4;\ 8)$. Chọn ngẫu nhiên một điểm $M$ bên trong tam giác. Tính xác suất để $M$ gần $A$ hơn cả $B$ và $C$, làm tròn đến hàng phần trăm.
+q: Ba trạm cứu hộ đặt ở ba đỉnh của một khu rừng hình tam giác. Trong mặt phẳng $Oxy$ (đơn vị trên mỗi trục là km), khu rừng là tam giác $ABC$ có $A(0;\ 0)$, $B(12;\ 0)$, $C(4;\ 8)$. Một du khách bị lạc ở vị trí ngẫu nhiên $M$ bên trong tam giác, và trạm gần nhất sẽ cử người đi tìm. Tính xác suất để trạm $A$ nhận nhiệm vụ, tức là $M$ gần $A$ hơn cả $B$ và $C$ (làm tròn kết quả đến hàng phần trăm).
 ans: 0.33 | 0.006 |
 hint: Những điểm cách đều $A$ và $B$ nằm trên đường nào?
 hint: Miền cần tìm bị chặn bởi hai đường trung trực của $AB$ và $AC$. Chúng cắt nhau ở điểm nào?

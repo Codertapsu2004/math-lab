@@ -16,9 +16,6 @@ import { PathTabs } from './GradeTabs';
 import { HaiThe, Luyen } from './AdvPractice';
 
 const TEN: Record<Goal, string> = { dh: 'Thi đại học', hsg: 'Ôn HSG' };
-type Loc = Goal | 'tin';
-const LOC: Record<Loc, string> = { ...TEN, tin: 'Có trong đề HSG Tin' };
-const khop = (a: AdvMeta, k: Loc) => k === 'tin' ? !!a.tin : a.goal.includes(k);
 const URL = '#/lo-trinh/nang-cao/';
 const tenBai = (id: string) => `Bài ${id.split('-')[1]} lớp ${id.split('-')[0]}`;
 
@@ -39,18 +36,18 @@ function GradeCards({ g }: { g: number }) {
 }
 
 function Overview({ g }: { g: number }) {
-  const [f, setF] = useState<Loc | null>(null);
+  const [f, setF] = useState<Goal | null>(null);
   useEffect(() => { document.title = `Dạng nâng cao lớp ${g} · Math Lab`; }, [g]);
-  const all = advOf(g), ds = all.filter(a => !f || khop(a, f));
+  const all = advOf(g), ds = all.filter(a => !f || a.goal.includes(f));
   return (
     <div className="wrap pg adv">
       <span className="kicker">Lộ trình học</span>
       <h1>Dạng nâng cao</h1>
-      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước, kể cả đề môn Tin. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước; {ADV.filter(a => coBo(a.slug)).length} dạng có thêm bộ luyện riêng {SO_CAU} câu trả lời ngắn.</p>
+      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước; {ADV.filter(a => coBo(a.slug)).length} dạng có thêm bộ luyện riêng {SO_CAU} câu trả lời ngắn.</p>
       <PathTabs on="adv" />
       <GradeCards g={g} />
       <div className="adv-loc" role="group" aria-label="Lọc theo mục tiêu">
-        {([null, 'dh', 'hsg', 'tin'] as (Loc | null)[]).map(k => <button key={k ?? 'all'} type="button" className={'tg' + (f === k ? ' on' : '')} aria-pressed={f === k} onClick={() => setF(k)}>{k ? LOC[k] : 'Tất cả'} ({k ? all.filter(a => khop(a, k)).length : all.length})</button>)}
+        {([null, 'dh', 'hsg'] as (Goal | null)[]).map(k => <button key={k ?? 'all'} type="button" className={'tg' + (f === k ? ' on' : '')} aria-pressed={f === k} onClick={() => setF(k)}>{k ? TEN[k] : 'Tất cả'} ({k ? all.filter(a => a.goal.includes(k)).length : all.length})</button>)}
       </div>
       <ol className="adv-list">
         {ds.map(a => (
@@ -58,7 +55,7 @@ function Overview({ g }: { g: number }) {
             <span className="adv-n">{a.n}</span>
             <b>{a.t}</b>
             <span className="adv-brief"><R s={a.brief} /></span>
-            <span className="adv-meta"><Nhan goal={a.goal} />{a.tin && <span className="adv-g g-tin">HSG Tin</span>}{a.out && <span className="adv-g g-out">Có phần ngoài SGK</span>}<span className="muted small">{a.ex} bài mẫu{coBo(a.slug) && `, ${SO_CAU} câu luyện`}</span><DaLuyen slug={a.slug} /></span>
+            <span className="adv-meta"><Nhan goal={a.goal} />{a.out && <span className="adv-g g-out">Có phần ngoài SGK</span>}<span className="muted small">{a.ex} bài mẫu{coBo(a.slug) && `, ${SO_CAU} câu luyện`}</span><DaLuyen slug={a.slug} /></span>
           </a></li>
         ))}
       </ol>
@@ -66,7 +63,7 @@ function Overview({ g }: { g: number }) {
         <summary>Các dạng này lấy từ đâu?</summary>
         <p>Math Lab đọc khoảng 60 đề từ năm học 2022–2023 đến 2026–2027: đề HSG tỉnh, thành phố, cụm trường của cả ba lớp, đề Olympic, đề tốt nghiệp THPT 2026, đề tham khảo đánh giá năng lực và đề thi thử. Gần 30 đề đọc được trọn hoặc gần trọn, số còn lại chỉ đọc được một vài câu trích.</p>
         <p>Vì vậy danh sách cho biết dạng nào đã gặp trong các đề đó, chưa phải thống kê đầy đủ của mọi tỉnh. Cấu trúc đề HSG mỗi tỉnh mỗi khác, em nên xem thêm đề các năm trước của tỉnh mình.</p>
-        <p>Các dạng có nhãn HSG Tin và các dạng tổ hợp, xác suất khác thường được lọc thêm từ gần 1 000 bài AIME của Mỹ (1983–2026), khoảng 3 300 bài của các kì thi quốc gia và khu vực (Canada, Ấn Độ, Bắc Âu, Baltic, châu Á – Thái Bình Dương, olympic toán quốc tế cho nữ...), 1 053 câu vòng 1 olympic tin học Iran, 403 bài của 14 kì olympic tin học 2023–2025, cùng đề HSG quốc gia môn Toán hai năm gần nhất và vài bài của môn Tin. Việc lọc dùng từ khóa, sau đó đọc những bài trúng, nên có thể còn sót.</p>
+        <p>Các dạng tổ hợp và xác suất khác thường được lọc thêm từ gần 1 000 bài AIME của Mỹ (1983–2026), khoảng 3 300 bài của các kì thi quốc gia và khu vực (Canada, Ấn Độ, Bắc Âu, Baltic, châu Á – Thái Bình Dương, olympic toán quốc tế cho nữ...), đề HSG quốc gia hai năm gần nhất và một số đề olympic khác. Việc lọc dùng từ khóa, sau đó đọc những bài trúng, nên có thể còn sót.</p>
         <p>Đề bài trong phần này do Math Lab tự soạn theo dạng đã gặp, không chép lại câu trong đề thi. Mọi đáp số đều được tính lại bằng máy.</p>
       </details>
     </div>
@@ -173,7 +170,7 @@ function Dang({ A }: { A: AdvMeta }) {
       <p className="adv-crumb"><a href={`${URL}lop-${A.g}`}>← Dạng nâng cao lớp {A.g}</a></p>
       <Pick A={A} />
       <header className="adv-head">
-        <span className="adv-meta"><span className="kick">Lớp {A.g} · Dạng {A.n}</span><Nhan goal={A.goal} />{A.tin && <span className="adv-g g-tin">HSG Tin</span>}</span>
+        <span className="adv-meta"><span className="kick">Lớp {A.g} · Dạng {A.n}</span><Nhan goal={A.goal} /></span>
         <h1>{A.t}</h1>
         {B && <p className="lead"><R s={B.lead} /></p>}
       </header>
@@ -211,7 +208,6 @@ function Dang({ A }: { A: AdvMeta }) {
             <ul className="adv-trap">{B.traps.map((k, i) => <li key={i}><R s={k} /></li>)}</ul>
             <h4>Đã gặp ở</h4>
             <p className="small adv-seen"><R s={B.seen} /></p>
-            {B.tin && <><h4>Trong đề HSG Tin</h4><p className="small adv-seen"><R s={B.tin} /></p></>}
           </section>
         </div>
         <h2 className="adv-exs">Bài mẫu có lời giải</h2>

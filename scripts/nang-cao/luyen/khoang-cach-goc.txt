@@ -1,7 +1,7 @@
 intro: Góc và khoảng cách trong không gian luôn được đưa về một tam giác vuông trong mặt phẳng. Việc khó nhất là tìm đúng hình chiếu, vì vậy hãy tìm đường vuông góc trước khi tính.
 
-@ Độ dốc của kim tự tháp | 1
-Một kim tự tháp có dạng hình chóp tứ giác đều với cạnh đáy dài 230 m và chiều cao 147 m.
+@ Kim tự tháp dốc đến mức nào? | 1
+Xem phim tài liệu về Ai Cập, em thấy người leo núi lắc đầu khi nhìn lên mặt bên của một kim tự tháp: dốc quá! Kim tự tháp ấy có dạng hình chóp tứ giác đều với cạnh đáy dài 230 m và chiều cao 147 m. Độ dốc được đo bằng góc giữa mặt bên và mặt đất.
 Hỏi mỗi mặt bên của kim tự tháp tạo với mặt đáy một góc bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?
 ~fig scale=0.9
 \coordinate (A) at (0,0);\coordinate (B) at (-1.4,-1.3);\coordinate (C) at (3.2,-1.3);\coordinate (D) at (4.6,0);\coordinate (O) at (1.6,-0.65);\coordinate (S) at (1.6,2.6);\coordinate (M) at (3.9,-0.65);
@@ -15,8 +15,8 @@ $$ \tan\widehat{SMO}=\dfrac{SO}{OM}=\dfrac{147}{115}\Rightarrow\widehat{SMO}\app
 ~chk
 r=degrees(atan(147/115))
 
-@ Góc giữa hai mái nhà | 1
-Mặt trước của một ngôi nhà có phần mái là tam giác $ABC$ cân tại $A$ với $AB=AC=5$ m, $BC=6$ m. Hai mái nhà là hai hình chữ nhật có chung cạnh là nóc nhà, nóc nhà vuông góc với mặt phẳng $(ABC)$.
+@ Cắt tấm ốp nóc nhà | 1
+Hai mái của một ngôi nhà gặp nhau ở nóc, và người thợ cần uốn tấm tôn ốp nóc đúng bằng góc giữa hai mái để nước mưa không lọt vào. Mặt trước của ngôi nhà có phần mái là tam giác $ABC$ cân tại $A$ với $AB=AC=5$ m, $BC=6$ m. Hai mái nhà là hai hình chữ nhật có chung cạnh là nóc nhà, nóc nhà vuông góc với mặt phẳng $(ABC)$.
 Tính số đo góc nhị diện tạo bởi hai mái nhà theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
 ~fig scale=0.62
 \coordinate (B) at (0,0);\coordinate (C) at (6,0);\coordinate (A) at (3,4);\coordinate (v) at (4,1.6);
@@ -31,19 +31,19 @@ Suy ra $\widehat{BAC}\approx73,7^\circ$.
 ~chk
 r=degrees(acos(14/50))
 
-@ Đường chéo của chiếc hộp | 1
-Một chiếc hộp có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=3$ dm, $AD=4$ dm và $AA'=5$ dm. Người ta đặt một thanh kim loại thẳng nối hai đỉnh $A$ và $C'$.
-Hỏi thanh kim loại tạo với mặt đáy $(ABCD)$ một góc bao nhiêu độ?
+@ Cây thước thép trong chiếc hộp | 1
+Bố có một cây thước thép dài hơn mọi cạnh của chiếc hộp đồ nghề nên phải đặt chéo mới vừa. Hộp có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=3$ dm, $AD=4$ dm và $AA'=5$ dm; cây thước nối đúng hai đỉnh đối diện $A$ và $C'$.
+Hỏi cây thước tạo với mặt đáy $(ABCD)$ một góc bao nhiêu độ?
 ~ans 45 | độ
 ~sol
 Vì $CC'\perp(ABCD)$ nên hình chiếu vuông góc của $AC'$ trên mặt phẳng $(ABCD)$ là $AC$. Góc cần tìm là $\widehat{C'AC}$.
 Ta có $AC=\sqrt{3^2+4^2}=5$ và $CC'=AA'=5$. Tam giác $ACC'$ vuông cân tại $C$.
-Vậy thanh kim loại tạo với mặt đáy góc $45^\circ$.
+Vậy cây thước tạo với mặt đáy góc $45^\circ$.
 ~chk
 r=degrees(atan(5/hypot(3,4)))
 
-@ Giá ba chân của máy ảnh | 1
-Một giá ba chân có ba chân dài bằng nhau và bằng 1,5 m, chụm lại tại đỉnh $S$. Khi đặt trên sàn phẳng, ba đầu chân giá tạo thành một tam giác đều cạnh 1,2 m.
+@ Đặt máy ảnh lên giá ba chân | 1
+Câu lạc bộ nhiếp ảnh chụp kỉ yếu cho lớp và muốn ống kính ở độ cao ngang ngực người đứng. Giá đỡ máy ảnh có ba chân dài bằng nhau và bằng 1,5 m, chụm lại tại đỉnh $S$. Khi đặt trên sàn phẳng, ba đầu chân giá tạo thành một tam giác đều cạnh 1,2 m.
 Hỏi đỉnh $S$ của giá cách mặt sàn bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (1.6,-1.1);\coordinate (C) at (3.9,0);\coordinate (S) at (1.83,3.3);\coordinate (G) at (1.83,-0.37);\coordinate (I) at ($(B)!0.5!(C)$);
@@ -59,8 +59,8 @@ Vậy đỉnh giá cách mặt sàn khoảng 1,33 m.
 ~chk
 r=sqrt(1.5**2-1.2**2/3)
 
-@ Đi chéo lên sườn dốc | 2
-Một sườn đồi phẳng tạo với mặt phẳng nằm ngang góc $30^\circ$. Để đỡ mệt, người đi bộ không leo theo đường dốc nhất mà đi theo đường thẳng nằm trên sườn đồi và tạo với đường dốc nhất một góc $45^\circ$.
+@ Vì sao nên đi chéo lên sườn dốc? | 2
+Người vùng cao gùi hàng ít khi leo thẳng lên đỉnh đồi mà thường đi chéo cho đỡ mệt. Một sườn đồi phẳng tạo với mặt phẳng nằm ngang góc $30^\circ$. Một người đi theo đường thẳng nằm trên sườn đồi và tạo với đường dốc nhất một góc $45^\circ$; quãng đường dài hơn nhưng độ dốc phải leo giảm đi.
 Hỏi đường đi của người đó tạo với mặt phẳng nằm ngang một góc bao nhiêu độ (làm tròn kết quả đến hàng phần mười)?
 ~fig x={(1cm,0cm)},y={(0.55cm,0.42cm)},z={(0cm,1cm)},scale=0.8
 \coordinate (A) at (0,0,0);\coordinate (P) at (6,0,0);\coordinate (Q) at (6,5,3);\coordinate (R) at (0,5,3);\coordinate (P1) at (6,5,0);\coordinate (R1) at (0,5,0);
@@ -75,14 +75,14 @@ $$ \sin\varphi=\cos45^\circ\cdot\sin30^\circ=\dfrac{\sqrt2}4\Rightarrow\varphi\a
 ~chk
 r=degrees(asin(cos(pi/4)*sin(pi/6)))
 
-@ Từ một đỉnh đến mặt bên đối diện | 2
-Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC)$, $SA=4$ và đáy $ABC$ là tam giác đều cạnh 4.
-Tính khoảng cách từ $A$ đến mặt phẳng $(SBC)$ (làm tròn kết quả đến hàng phần trăm).
+@ Dây đèn từ chân cột đến tấm bạt | 2
+Trên sân trường, các bạn dựng một gian hàng: cột $SA$ cao 4 m vuông góc với mặt sân $(ABC)$, trong đó $ABC$ là tam giác đều cạnh 4 m được kẻ bằng phấn. Một tấm bạt phẳng hình tam giác được căng từ đỉnh cột $S$ xuống hai điểm $B$, $C$. Từ chân cột $A$, người ta muốn nối một đoạn dây ngắn nhất đến tấm bạt $(SBC)$ để treo đèn.
+Hỏi đoạn dây đó, tức là khoảng cách từ $A$ đến mặt phẳng $(SBC)$, dài bao nhiêu mét (làm tròn kết quả đến hàng phần trăm)?
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (1.7,-1.5);\coordinate (C) at (4.6,0);\coordinate (S) at (0,3.8);\coordinate (M) at ($(B)!0.5!(C)$);\coordinate (H) at ($(S)!0.571!(M)$);
 \draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B);\draw[dashed] (A)--(C) (A)--(M);\draw[thick] (S)--(M);\draw[cam,thick,dashed] (A)--(H);
 \diem{(A)}{left}{$A$}\diem{(B)}{below}{$B$}\diem{(C)}{right}{$C$}\diem{(S)}{above}{$S$}\diem{(M)}{below right}{$M$}\diem{(H)}{above right}{$H$}\gv{A}{H}{S}
-~ans 2,62
+~ans 2,62 | m
 ~sol
 Gọi $M$ là trung điểm của $BC$. Ta có $AM\perp BC$ và $SA\perp BC$ nên $BC\perp(SAM)$.
 Kẻ $AH\perp SM$ tại $H$. Vì $AH\subset(SAM)$ nên $AH\perp BC$, do đó $AH\perp(SBC)$ và $AH$ là khoảng cách cần tìm.
@@ -91,8 +91,8 @@ $$ AH=\dfrac{SA\cdot AM}{\sqrt{SA^2+AM^2}}=\dfrac{8\sqrt3}{\sqrt{28}}\approx2,62
 ~chk
 A_=V(0,0,0);B=V(4,0,0);C_=V(2,2*sqrt(3),0);S=V(0,0,4);n=cross(B-S,C_-S);r=abs(dot(n,A_-S))/nrm(n)
 
-@ Hai đường ống chéo nhau | 2
-Trong một phòng máy có dạng hình lập phương $ABCD.A'B'C'D'$ cạnh 6 m, người ta lắp một đường ống thẳng dọc theo đường chéo $BD$ của sàn và một đường ống thẳng dọc theo đường chéo $AC'$ của phòng. Coi đường ống như các đoạn thẳng.
+@ Hai đường ống chéo nhau trong phòng máy | 2
+Khi lắp đặt phòng máy, kĩ sư phải bảo đảm ống nước nóng và ống dẫn dây điện không nằm quá gần nhau. Phòng có dạng hình lập phương $ABCD.A'B'C'D'$ cạnh 6 m. Một đường ống thẳng được lắp dọc theo đường chéo $BD$ của sàn, đường ống thẳng còn lại dọc theo đường chéo $AC'$ của phòng. Coi đường ống như các đoạn thẳng.
 Tính khoảng cách giữa hai đường ống theo đơn vị mét (làm tròn kết quả đến hàng phần trăm).
 ~fig x={(-0.5cm,-0.4cm)},y={(1cm,0cm)},z={(0cm,0.95cm)},scale=0.95
 \coordinate (A) at (4,0,0);\coordinate (B) at (4,4,0);\coordinate (C) at (0,4,0);\coordinate (D) at (0,0,0);\coordinate (A1) at (4,0,4);\coordinate (B1) at (4,4,4);\coordinate (C1) at (0,4,4);\coordinate (D1) at (0,0,4);
@@ -108,8 +108,8 @@ Vậy khoảng cách giữa hai đường ống khoảng 2,45 m.
 ~chk
 A_,B,D_,C1=V(0,0,0),V(6,0,0),V(0,6,0),V(6,6,6);n=cross(D_-B,C1-A_);r=abs(dot(n,B-A_))/nrm(n)
 
-@ Góc giữa mặt phẳng chéo và đáy | 2
-Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh 2, $SA$ vuông góc với mặt phẳng đáy và $SA=2$.
+@ Tấm pin mặt trời trên sân thượng | 2
+Ở góc sân thượng hình vuông $ABCD$ cạnh 2 m có một cây cột $SA$ cao 2 m vuông góc với mặt sân. Nhóm STEM định căng một tấm pin mặt trời mềm hình tam giác $SBD$, từ đỉnh cột xuống hai góc $B$, $D$ của sân. Hiệu suất của tấm pin phụ thuộc vào độ nghiêng của nó so với mặt sân.
 Tính góc giữa hai mặt phẳng $(SBD)$ và $(ABCD)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (2.6,-1.4);\coordinate (D) at (4.1,0);\coordinate (S) at (0,3.6);\coordinate (O) at (1.3,-0.7);
@@ -124,8 +124,8 @@ $$ \tan\widehat{SOA}=\dfrac{SA}{AO}=\dfrac{2}{\sqrt2}=\sqrt2\Rightarrow\widehat{
 ~chk
 n=cross(V(2,0,-2),V(0,2,-2));r=degrees(acos(abs(n[2])/nrm(n)))
 
-@ Tấm kính ở góc phòng | 2
-Ở góc $O$ của một căn phòng, hai bức tường và sàn nhà đôi một vuông góc với nhau. Người ta đặt một tấm kính phẳng hình tam giác $ABC$ sao cho $A$, $B$, $C$ nằm trên ba đường giao tuyến xuất phát từ $O$ với $OA=2$ m, $OB=3$ m, $OC=6$ m.
+@ Tấm kính ở góc phòng trưng bày | 2
+Một phòng trưng bày dùng tấm kính để che góc phòng, phía trong đặt cổ vật. Ở góc $O$ của căn phòng, hai bức tường và sàn nhà đôi một vuông góc với nhau. Tấm kính phẳng hình tam giác $ABC$ được đặt sao cho $A$, $B$, $C$ nằm trên ba đường giao tuyến xuất phát từ $O$ với $OA=2$ m, $OB=3$ m, $OC=6$ m. Khoảng cách từ góc phòng đến tấm kính cho biết có thể đặt cổ vật sâu đến đâu.
 Tính khoảng cách từ góc phòng $O$ đến tấm kính theo đơn vị mét (làm tròn kết quả đến hàng phần mười).
 ~fig x={(-0.6cm,-0.48cm)},y={(1cm,-0.06cm)},z={(0cm,0.75cm)},scale=0.95
 \coordinate (O) at (0,0,0);\coordinate (A) at (2.6,0,0);\coordinate (B) at (0,3.2,0);\coordinate (C) at (0,0,5);
@@ -140,8 +140,8 @@ Suy ra $OH=\sqrt{\dfrac{18}7}\approx1,6$ m.
 ~chk
 r=1/sqrt(1/4+1/9+1/36)
 
-@ Góc giữa đường thẳng và mặt bên | 2
-Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, $SA$ vuông góc với mặt phẳng đáy và $SA=2AB$.
+@ Tia laser quét lên bức tường | 2
+Ở một sân khấu, chiếc đèn laser $S$ được gắn trên đỉnh cột $SA$ vuông góc với mặt sàn hình vuông $ABCD$, cột cao gấp đôi cạnh sàn, tức là $SA=2AB$. Đèn chiếu một tia đến góc sàn $C$. Kĩ thuật viên cần biết góc của tia sáng so với tấm phông phẳng $(SAB)$ để điều chỉnh gương phản xạ.
 Tính góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
 ~sfig scale=0.9
 \coordinate (A) at (0,0);\coordinate (B) at (-1.3,-1.2);\coordinate (C) at (1.5,-1.2);\coordinate (D) at (2.8,0);\coordinate (S) at (0,4.6);
@@ -156,14 +156,14 @@ $$ \tan\widehat{CSB}=\dfrac{BC}{SB}=\dfrac{1}{\sqrt5}\Rightarrow\widehat{CSB}\ap
 ~chk
 r=degrees(asin(1/sqrt(1+1+4)))
 
-@ Khoảng cách giữa cạnh bên và đường chéo đáy | 2
-Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh 2, $SA$ vuông góc với mặt phẳng đáy và $SA=2$.
-Tính khoảng cách giữa hai đường thẳng $SC$ và $BD$ (làm tròn kết quả đến hàng phần trăm).
+@ Dây cáp và lối đi trên sân | 2
+Sân chơi của khu dân cư là hình vuông $ABCD$ cạnh 2 dam (1 dam = 10 m). Tại góc $A$ có cột đèn $SA$ cao 2 dam vuông góc với mặt sân. Một dây cáp thẳng được căng từ đỉnh cột $S$ đến góc sân $C$, còn lối đi bộ chạy dọc theo đường chéo $BD$. Ban quản lí lo dây cáp chạy quá gần lối đi nên muốn biết khoảng cách ngắn nhất giữa chúng.
+Tính khoảng cách giữa hai đường thẳng $SC$ và $BD$ theo đơn vị dam (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (-1.5,-1.4);\coordinate (C) at (2.6,-1.4);\coordinate (D) at (4.1,0);\coordinate (S) at (0,3.6);\coordinate (O) at (1.3,-0.7);\coordinate (H) at ($(C)!0.3333!(S)$);
 \draw[thick] (S)--(B)--(C)--(D)--cycle;\draw[dashed] (S)--(A)--(B) (A)--(D) (A)--(C);\draw[xanh,thick,dashed] (B)--(D);\draw[xanh,thick] (S)--(C);\draw[cam,thick,dashed] (O)--(H);\gv{O}{H}{S}
 \diem{(A)}{above left}{$A$}\diem{(B)}{left}{$B$}\diem{(C)}{below}{$C$}\diem{(D)}{right}{$D$}\diem{(S)}{above}{$S$}\diem{(O)}{below}{$O$}\diem{(H)}{right}{$H$}
-~ans 0,82
+~ans 0,82 | dam
 ~sol
 Gọi $O$ là tâm hình vuông. Ta có $BD\perp AC$, $BD\perp SA$ nên $BD\perp(SAC)$ tại $O$.
 Trong mặt phẳng $(SAC)$, kẻ $OH\perp SC$ tại $H$. Vì $BD\perp(SAC)$ nên $BD\perp OH$, do đó $OH$ là đoạn vuông góc chung của $SC$ và $BD$.
@@ -172,8 +172,8 @@ $$ OH=\dfrac{SA\cdot CO}{SC}=\dfrac{2\sqrt2}{2\sqrt3}=\dfrac{\sqrt6}{3}\approx0,
 ~chk
 S,C_,B,D_=V(0,0,2),V(2,2,0),V(2,0,0),V(0,2,0);n=cross(C_-S,D_-B);r=abs(dot(n,B-S))/nrm(n)
 
-@ Góc giữa hai mặt của hộp sữa | 2
-Một loại hộp sữa giấy có dạng tứ diện đều $ABCD$.
+@ Chiếc hộp sữa bốn mặt | 2
+Trước đây có loại hộp sữa giấy rất lạ: nó không có đáy vuông vức mà là một hình tứ diện đều $ABCD$, đặt mặt nào xuống bàn cũng đứng vững. Để thiết kế máy gấp hộp, kĩ sư phải biết hai mặt bất kì của hộp gặp nhau dưới góc nào.
 Hỏi hai mặt bất kì của hộp sữa tạo với nhau một góc bao nhiêu độ (làm tròn kết quả đến hàng phần mười)? Biết góc giữa hai mặt phẳng là góc không vượt quá $90^\circ$.
 ~sfig scale=0.9
 \coordinate (B) at (0,0);\coordinate (C) at (2.1,-1.3);\coordinate (D) at (5,0);\coordinate (A) at (2.37,3.4);\coordinate (M) at ($(C)!0.5!(D)$);\coordinate (G) at (2.37,-0.43);
@@ -188,9 +188,9 @@ $$ \cos\widehat{AMG}=\dfrac{GM}{AM}=\dfrac13\Rightarrow\widehat{AMG}\approx70,5^
 ~chk
 r=degrees(acos(1/3))
 
-@ Mặt bên vuông góc với đáy | 3
-Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh 4. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với mặt phẳng đáy.
-Tính góc giữa hai mặt phẳng $(SAC)$ và $(ABC)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
+@ Mái che dựng từ bức tường | 3
+Nhà Vy có một bức tường thẳng đứng đầu hồi hình tam giác đều $SAB$, dựng vuông góc với mặt sân. Trên sân, bố kẻ tam giác đều $ABC$ cạnh 4 m rồi căng hai tấm bạt phẳng $(SAC)$, $(SBC)$ từ đỉnh tường xuống để làm chỗ để xe. Bạt phải đủ dốc thì nước mưa mới không đọng lại.
+Tính góc giữa tấm bạt $(SAC)$ và mặt sân $(ABC)$ theo đơn vị độ (làm tròn kết quả đến hàng phần mười).
 ~sfig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (2.2,-1.6);\coordinate (C) at (4.8,0);\coordinate (H) at ($(A)!0.5!(B)$);\coordinate (S) at (1.1,3.4);\coordinate (K) at ($(A)!0.25!(C)$);\coordinate (M) at ($(A)!0.5!(C)$);
 \draw[thick] (S)--(A)--(B)--(C)--cycle (S)--(B) (S)--(H);\draw[dashed] (A)--(C) (H)--(K) (B)--(M);\draw[cam,thick,dashed] (S)--(K);
@@ -206,7 +206,7 @@ $$ \tan\widehat{SKH}=\dfrac{SH}{HK}=\dfrac{2\sqrt3}{\sqrt3}=2\Rightarrow\widehat
 A_,B,C_,S=V(0,0,0),V(4,0,0),V(2,2*sqrt(3),0),V(2,0,2*sqrt(3));n=cross(S-A_,C_-A_);r=degrees(acos(abs(n[2])/nrm(n)))
 
 @ Tấm bạt che nắng hình tam giác | 3
-Một tấm bạt phẳng hình tam giác $ABC$ được căng trên ba cột thẳng đứng. Chân ba cột lần lượt là $A'$, $B'$, $C'$ trên mặt sân nằm ngang, tạo thành tam giác vuông tại $A'$ với $A'B'=3$ m, $A'C'=4$ m. Độ cao của ba điểm $A$, $B$, $C$ so với mặt sân lần lượt là 3 m, 4 m và 5 m.
+Để che nắng cho khu vui chơi, nhà trường căng một tấm bạt phẳng hình tam giác $ABC$ trên ba cột thẳng đứng. Chân ba cột lần lượt là $A'$, $B'$, $C'$ trên mặt sân nằm ngang, tạo thành tam giác vuông tại $A'$ với $A'B'=3$ m, $A'C'=4$ m. Người ta cố ý làm ba cột cao thấp khác nhau để nước mưa chảy về một phía: độ cao của ba điểm $A$, $B$, $C$ so với mặt sân lần lượt là 3 m, 4 m và 5 m. Cửa hàng bán bạt tính tiền theo mét vuông.
 Tính diện tích của tấm bạt theo đơn vị mét vuông.
 ~fig x={(-0.9cm,-0.25cm)},y={(1cm,-0.08cm)},z={(0cm,0.95cm)},scale=0.95
 \coordinate (A1) at (0,0,0);\coordinate (B1) at (3,0,0);\coordinate (C1) at (0,4,0);\coordinate (A) at (0,0,3);\coordinate (B) at (3,0,4);\coordinate (C) at (0,4,5);
@@ -223,8 +223,8 @@ Vậy tấm bạt có diện tích 7 m².
 ~chk
 r=nrm(cross(V(3,0,1),V(0,4,2)))/2
 
-@ Lăng trụ xiên | 3
-Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh 4. Hình chiếu vuông góc của $A'$ trên mặt phẳng $(ABC)$ trùng với trọng tâm $G$ của tam giác $ABC$. Khoảng cách giữa hai đường thẳng $AA'$ và $BC$ bằng $\sqrt3$.
+@ Tòa nhà nghiêng có chủ ý | 3
+Một kiến trúc sư thiết kế tòa tháp nghiêng có dạng hình lăng trụ $ABC.A'B'C'$. Trên bản vẽ tính theo đơn vị dam (1 dam = 10 m), đáy $ABC$ là tam giác đều cạnh 4, hình chiếu vuông góc của $A'$ trên mặt phẳng $(ABC)$ trùng với trọng tâm $G$ của tam giác $ABC$. Khoảng cách giữa hai đường thẳng $AA'$ và $BC$ bằng $\sqrt3$. Muốn đánh giá độ an toàn, người ta cần biết cạnh bên nghiêng bao nhiêu so với mặt đất.
 Hỏi cạnh bên $AA'$ tạo với mặt đáy một góc bao nhiêu độ?
 ~fig scale=0.95
 \coordinate (A) at (0,0);\coordinate (B) at (1.9,-1.5);\coordinate (C) at (4.8,0);\coordinate (M) at ($(B)!0.5!(C)$);\coordinate (G) at ($(A)!0.6667!(M)$);\coordinate (A1) at ($(G)+(0,2.7)$);\coordinate (B1) at ($(B)+(A1)$);\coordinate (C1) at ($(C)+(A1)$);\coordinate (K) at ($(A)!0.62!(A1)$);

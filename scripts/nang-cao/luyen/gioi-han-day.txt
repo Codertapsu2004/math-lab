@@ -1,9 +1,9 @@
 intro: Tính giới hạn của dãy số là tìm xem số hạng nào quyết định khi n rất lớn. Với dãy cho bằng truy hồi, phải chứng minh dãy có giới hạn trước rồi mới được lập phương trình tìm giới hạn.
 
-@ Chia cho lũy thừa cao nhất | 1
-Cho dãy số $(u_n)$ với $u_n=\dfrac{\sqrt{9n^2+2n}+n}{2n+1}$ với mọi số nguyên dương $n$.
-Tìm giới hạn của dãy số khi $n$ dần đến dương vô cực.
-~ans 2
+@ Luyện gõ mười ngón | 1
+Để soạn văn bản nhanh hơn, Thảo luyện gõ bàn phím mười ngón mỗi ngày. Phần mềm dự đoán sau $n$ tuần luyện tập, tốc độ gõ của bạn là $u_n=\dfrac{\sqrt{9n^2+2n}+n}{2n+1}$ (từ mỗi giây) với mọi số nguyên dương $n$. Những tuần đầu tiến bộ rất nhanh, về sau tốc độ tăng chậm dần và gần như chạm trần.
+Hỏi khi $n$ dần đến dương vô cực, tốc độ gõ tiến dần đến bao nhiêu từ mỗi giây?
+~ans 2 | từ/giây
 ~sol
 Với $n\ge1$, chia cả tử và mẫu cho $n$ (lưu ý $\sqrt{9n^2+2n}=n\sqrt{9+\dfrac2n}$):
 $$ u_n=\dfrac{\sqrt{9+\frac2n}+1}{2+\frac1n}
@@ -11,8 +11,8 @@ Khi $n\to+\infty$ thì $\dfrac2n\to0$ và $\dfrac1n\to0$ nên $\lim u_n=\dfrac{3
 ~chk
 n=1e9;r=round((sqrt(9*n*n+2*n)+n)/(2*n+1),6)
 
-@ Số thập phân vô hạn tuần hoàn | 1
-Số thập phân vô hạn tuần hoàn $0,272727\ldots$ được viết dưới dạng phân số tối giản $\dfrac ab$ với $a$, $b$ là các số nguyên dương.
+@ Con số lặp lại trên màn hình máy tính | 1
+Gieo thử một số hạt giống rồi lấy số hạt không nảy mầm chia cho tổng số hạt, Mai thấy màn hình máy tính hiện $0,27272727$. Bạn nhận ra kết quả chính xác phải là số thập phân vô hạn tuần hoàn $0,272727\ldots$ và muốn biết đó là phân số nào. Gọi phân số tối giản cần tìm là $\dfrac ab$ với $a$, $b$ là các số nguyên dương.
 Tính $a+b$.
 ~ans 14
 ~sol
@@ -22,10 +22,10 @@ Vậy $a=3$, $b=11$ và $a+b=14$.
 ~chk
 q=F(27,99);r=q.numerator+q.denominator
 
-@ Hiệu của hai đại lượng cùng lớn | 1
-Cho dãy số $(u_n)$ xác định bởi $u_n=\sqrt{n^2+6n}-n$ với mọi số nguyên dương $n$.
-Tìm giới hạn của dãy số khi $n$ dần đến dương vô cực.
-~ans 3
+@ Đổi đất hình chữ nhật lấy đất hình vuông | 1
+Nhà bác Ngọc có mảnh đất hình chữ nhật chiều rộng $n$ mét, chiều dài hơn chiều rộng 6 mét. Xã muốn đổi cho bác một mảnh đất hình vuông có cùng diện tích. Cạnh của mảnh đất vuông dài hơn chiều rộng cũ một đoạn là $u_n=\sqrt{n^2+6n}-n$ (mét). Nếu mảnh đất nhỏ, đoạn này thay đổi theo $n$; còn nếu mảnh đất rất lớn, nó gần như là một số cố định.
+Tìm giới hạn của $u_n$ khi $n$ dần đến dương vô cực.
+~ans 3 | m
 ~sol
 Cả $\sqrt{n^2+6n}$ và $n$ đều dần đến dương vô cực nên chưa kết luận được. Nhân và chia với biểu thức liên hợp:
 $$ u_n=\dfrac{(n^2+6n)-n^2}{\sqrt{n^2+6n}+n}=\dfrac{6n}{\sqrt{n^2+6n}+n}=\dfrac{6}{\sqrt{1+\frac6n}+1}
@@ -33,9 +33,9 @@ Khi $n\to+\infty$, mẫu dần đến 2 nên $\lim u_n=3$.
 ~chk
 n=sp.Integer(10)**12;r=round(float(sp.N(sp.sqrt(n*n+6*n)-n,30)),6)
 
-@ So sánh các lũy thừa | 1
-Cho dãy số $(u_n)$ xác định bởi $u_n=\dfrac{2\cdot3^n+5^{n+1}}{5^n+2^n}$ với mọi số nguyên dương $n$.
-Tìm giới hạn của dãy số khi $n$ dần đến dương vô cực.
+@ Chủng vi khuẩn nào thắng thế? | 1
+Trong hai đĩa nuôi cấy, mỗi đĩa có hai chủng vi khuẩn cùng phát triển. Sau $n$ giờ, đĩa thứ nhất có $2\cdot3^n+5^{n+1}$ (nghìn con), đĩa thứ hai có $5^n+2^n$ (nghìn con). Nhóm nghiên cứu quan tâm đến tỉ số giữa số vi khuẩn ở đĩa thứ nhất và ở đĩa thứ hai, tức là $u_n=\dfrac{2\cdot3^n+5^{n+1}}{5^n+2^n}$.
+Hỏi về lâu dài (khi $n$ dần đến dương vô cực), tỉ số này tiến dần đến bao nhiêu?
 ~ans 5
 ~sol
 Trong các lũy thừa $2^n$, $3^n$, $5^n$ thì $5^n$ tăng nhanh nhất, nên chia cả tử và mẫu cho $5^n$:
@@ -44,10 +44,10 @@ Vì $\lim\left(\dfrac35\right)^n=\lim\left(\dfrac25\right)^n=0$ nên $\lim u_n=5
 ~chk
 n=200;r=round(float(F(2*3**n+5**(n+1),5**n+2**n)),8)
 
-@ Tổng có mẫu là tích ba số liên tiếp | 2
-Với mỗi số nguyên dương $n$, đặt $S_n=\dfrac1{1\cdot2\cdot3}+\dfrac1{2\cdot3\cdot4}+\dots+\dfrac1{n(n+1)(n+2)}$.
-Tìm giới hạn của $S_n$ khi $n$ dần đến dương vô cực.
-~ans 0,25
+@ Rót mãi mà bình không đầy | 2
+Hà rót nước vào một chiếc bình: lần thứ nhất rót $\dfrac1{1\cdot2\cdot3}$ lít, lần thứ hai rót $\dfrac1{2\cdot3\cdot4}$ lít, và cứ thế, lần thứ $k$ rót $\dfrac1{k(k+1)(k+2)}$ lít. Sau $n$ lần, trong bình có $S_n=\dfrac1{1\cdot2\cdot3}+\dfrac1{2\cdot3\cdot4}+\dots+\dfrac1{n(n+1)(n+2)}$ lít nước. Lần nào cũng có thêm nước, nhưng Hà thấy mực nước không bao giờ vượt qua được một vạch trên bình.
+Hỏi vạch đó ứng với bao nhiêu lít, tức là $S_n$ dần đến giá trị nào khi $n$ dần đến dương vô cực?
+~ans 0,25 | lít
 ~sol
 ? Muốn tổng tự rút gọn, hãy viết mỗi số hạng thành hiệu của hai biểu thức cùng dạng ở vị trí $k$ và $k+1$.
 $$ \dfrac{1}{k(k+1)(k+2)}=\dfrac12\left[\dfrac1{k(k+1)}-\dfrac{1}{(k+1)(k+2)}\right]
@@ -57,13 +57,13 @@ Vậy $\lim S_n=\dfrac14=0,25$.
 ~chk
 r=round(sum(1/(k*(k+1)*(k+2)) for k in range(1,20000)),7)
 
-@ Bậc thang xấp xỉ khối chóp | 2
-Một mô hình bậc thang gồm $n$ tầng chồng lên nhau, mỗi tầng là một khối hộp có chiều cao $\dfrac1n$ và đáy là hình vuông; cạnh đáy của các tầng tính từ trên xuống lần lượt là $\dfrac1n;\dfrac2n;\dfrac3n;\dots;\dfrac nn$. Gọi $V_n$ là tổng thể tích của $n$ tầng.
-Khi $n$ dần đến dương vô cực, $V_n$ dần đến giá trị bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+@ Kim tự tháp bậc thang trong bảo tàng | 2
+Một mô hình kim tự tháp bậc thang gồm $n$ tầng chồng lên nhau, mỗi tầng là một khối hộp có chiều cao $\dfrac1n$ m và đáy là hình vuông; cạnh đáy của các tầng tính từ trên xuống lần lượt là $\dfrac1n;\dfrac2n;\dfrac3n;\dots;\dfrac nn$ (mét). Càng chia nhiều tầng, các bậc càng nhỏ và mô hình trông càng giống một kim tự tháp có mặt phẳng nhẵn. Gọi $V_n$ là tổng thể tích của $n$ tầng.
+Khi $n$ dần đến dương vô cực, $V_n$ dần đến bao nhiêu mét khối (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=0.75
 \foreach \k in {1,...,6}{\pgfmathsetmacro{\w}{0.5*\k}\pgfmathsetmacro{\y}{-0.5*\k}\filldraw[fill=nen,thick] (-\w,\y) rectangle (\w,{\y+0.5});}
 \draw[dashed,cam,thick] (0,0)--(-3,-3) (0,0)--(3,-3);\kt{(3.5,-3)}{(3.5,0)}{1}{right}\kt{(-3,-3.4)}{(3,-3.4)}{1}{below}
-~ans 0,33
+~ans 0,33 | m³
 ~sol
 Tầng thứ $k$ có thể tích $\left(\dfrac kn\right)^2\cdot\dfrac1n=\dfrac{k^2}{n^3}$. Do đó
 $$ V_n=\dfrac{1^2+2^2+\dots+n^2}{n^3}=\dfrac{n(n+1)(2n+1)}{6n^3}=\dfrac16\left(1+\dfrac1n\right)\left(2+\dfrac1n\right)
@@ -73,8 +73,8 @@ Khi $n\to+\infty$ thì $V_n\to\dfrac16\cdot1\cdot2=\dfrac13\approx0,33$.
 n=10**6;r=round(n*(n+1)*(2*n+1)/(6*n**3),5)
 r=float(F(1,3))
 
-@ Chuỗi tam giác nối trung điểm | 2
-Cho tam giác đều có cạnh 4 cm. Nối trung điểm ba cạnh của tam giác này được tam giác thứ hai, nối trung điểm ba cạnh của tam giác thứ hai được tam giác thứ ba, và cứ tiếp tục như vậy mãi.
+@ Khăn thêu hình tam giác lồng nhau | 2
+Cô giáo dạy thêu vẽ lên vải một tam giác đều có cạnh 4 cm. Nối trung điểm ba cạnh của tam giác này được tam giác thứ hai, nối trung điểm ba cạnh của tam giác thứ hai được tam giác thứ ba. Cô bảo cả lớp cứ tưởng tượng làm tiếp như vậy mãi rồi thêu chỉ viền theo tất cả các cạnh. Nhiều bạn lo sẽ không có đủ chỉ, nhưng thực ra tổng chiều dài đường viền là một số hữu hạn.
 Tính tổng chu vi của tất cả các tam giác (kể cả tam giác ban đầu) theo đơn vị xentimét.
 ~fig scale=0.9
 \coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (60:4);\filldraw[fill=nen!60,thick] (A)--(B)--(C)--cycle;
@@ -90,10 +90,10 @@ Vậy tổng chu vi bằng 24 cm.
 ~chk
 r=round(sum(12*.5**k for k in range(100)),8)
 
-@ Thuật toán tính căn bậc hai | 2
-Nhiều máy tính cầm tay tính căn bậc hai của 7 bằng dãy số $(u_n)$ với $u_1=3$ và $u_{n+1}=\dfrac12\left(u_n+\dfrac7{u_n}\right)$ với mọi $n\ge1$. Người ta chứng minh được dãy này có giới hạn hữu hạn là một số dương.
+@ Người xưa tính căn bậc hai như thế nào? | 2
+Muốn cắt một tấm vải hình vuông có diện tích 7 m², phải biết căn bậc hai của 7. Khi chưa có máy tính, người ta bắt đầu từ một số đoán chừng rồi sửa dần: lấy trung bình cộng của số đang có và thương của 7 với số đó. Cách làm này cho dãy số $(u_n)$ với $u_1=3$ và $u_{n+1}=\dfrac12\left(u_n+\dfrac7{u_n}\right)$ với mọi $n\ge1$. Người ta chứng minh được dãy này có giới hạn hữu hạn là một số dương.
 Tính giới hạn của dãy số (làm tròn kết quả đến hàng phần trăm).
-~ans 2,65
+~ans 2,65 | m
 ~sol
 Gọi $L>0$ là giới hạn của dãy. Lấy giới hạn hai vế của hệ thức:
 $$ L=\dfrac12\left(L+\dfrac7L\right)\Leftrightarrow L^2=7\Leftrightarrow L=\sqrt7
@@ -104,8 +104,8 @@ u=3.0
 for _ in range(50): u=(u+7/u)/2
 r=u
 
-@ Vô số dấu căn lồng nhau | 2
-Cho dãy số $(u_n)$ xác định bởi $u_1=\sqrt{12}$ và $u_{n+1}=\sqrt{12+u_n}$ với mọi $n\ge1$.
+@ Bấm máy tính mãi một phím | 2
+Trong lúc chờ bạn, Dương nghịch máy tính: bấm $\sqrt{12}$, lấy kết quả cộng với 12 rồi lấy căn bậc hai, lại cộng với 12 rồi lấy căn bậc hai, cứ thế bấm mãi. Dãy các kết quả là $u_1=\sqrt{12}$ và $u_{n+1}=\sqrt{12+u_n}$ với mọi $n\ge1$. Các số ban đầu rất lẻ, nhưng càng về sau màn hình càng hiện gần sát một số nguyên.
 Tìm giới hạn của dãy số.
 ~sfig x=1.15cm,y=1.15cm
 \draw[->] (-0.3,0)--(5.6,0) node[below]{$x$};\draw[->] (0,-0.3)--(0,5.2) node[left]{$y$};\draw[thick,xanh] plot[domain=0:5,samples=60] (\x,{sqrt(12+\x)}) node[right]{$y=\sqrt{12+x}$};\draw (0,0)--(4.9,4.9) node[right]{$y=x$};\draw[cam,thick] (0,0)--(0.0000,3.4641)--(3.4641,3.4641)--(3.4641,3.9324)--(3.9324,3.9324)--(3.9324,3.9915)--(3.9915,3.9915)--(3.9915,3.9989)--(3.9989,3.9989)--(3.9989,3.9999)--(3.9999,3.9999);\draw[dashed] (4,0)--(4,4)--(0,4);\node[below] at (4,0) {4};\node[left] at (0,4) {4};\node[below left] at (0,0) {$O$};
@@ -122,7 +122,7 @@ for _ in range(100): u=sqrt(12+u)
 r=round(u,9)
 
 @ Dòng người di chuyển giữa hai vùng | 2
-Một thành phố có tổng dân số ổn định là 3 triệu người, gồm nội thành và ngoại thành. Mỗi năm có 10% dân nội thành chuyển ra ngoại thành và 5% dân ngoại thành chuyển vào nội thành. Lúc đầu nội thành có 2 triệu người.
+Khi lập quy hoạch trường học và bệnh viện, thành phố cần biết dân cư sẽ phân bố ra sao trong nhiều năm tới. Thành phố có tổng dân số ổn định là 3 triệu người, gồm nội thành và ngoại thành. Mỗi năm có 10% dân nội thành chuyển ra ngoại thành và 5% dân ngoại thành chuyển vào nội thành. Lúc đầu nội thành có 2 triệu người.
 Hỏi về lâu dài, dân số nội thành tiến dần đến bao nhiêu triệu người?
 ~fig scale=0.9
 \filldraw[fill=nen,thick] (0,0) circle (1.1);\node at (0,0) {nội thành};\filldraw[fill=vang,thick] (5.6,0) circle (1.1);\node at (5.6,0) {ngoại thành};
@@ -139,8 +139,8 @@ u=2.0
 for _ in range(400): u=.9*u+.05*(3-u)
 r=round(u,9)
 
-@ Tỉ số của hai số Fibonacci liên tiếp | 2
-Dãy Fibonacci được xác định bởi $F_1=F_2=1$ và $F_{n+2}=F_{n+1}+F_n$ với mọi $n\ge1$. Đặt $u_n=\dfrac{F_{n+1}}{F_n}$. Biết dãy $(u_n)$ có giới hạn hữu hạn.
+@ Tỉ số giấu trong dãy Fibonacci | 2
+Khi đếm số đường xoắn trên quả dứa hay nhị hoa hướng dương, người ta thường gặp các số $1;1;2;3;5;8;13;21;\dots$ của dãy Fibonacci. Dãy này được xác định bởi $F_1=F_2=1$ và $F_{n+2}=F_{n+1}+F_n$ với mọi $n\ge1$. Lập tỉ số của hai số liên tiếp, $u_n=\dfrac{F_{n+1}}{F_n}$, ta được các giá trị lúc cao lúc thấp nhưng dao động ngày càng ít. Biết dãy $(u_n)$ có giới hạn hữu hạn.
 Tính giới hạn đó (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.42
 \filldraw[fill=vang,thick] (0,0) rectangle (1,1);\filldraw[fill=vang!50,thick] (1,0) rectangle (2,1);\filldraw[fill=nen,thick] (0,1) rectangle (2,3);\filldraw[fill=cam!25,thick] (-3,0) rectangle (0,3);\filldraw[fill=la!20,thick] (-3,-5) rectangle (2,0);\filldraw[fill=cyan!20,thick] (2,-5) rectangle (10,3);\node at (0.5,0.5) {\scriptsize1};\node at (1.5,0.5) {\scriptsize1};\node at (1,2) {2};\node at (-1.5,1.5) {3};\node at (-0.5,-2.5) {5};\node at (6,-1) {8};
@@ -156,10 +156,10 @@ a,b=1,1
 for _ in range(80): a,b=b,a+b
 r=b/a
 
-@ Tích vô hạn | 2
-Với mỗi số nguyên $n\ge2$, đặt $P_n=\left(1-\dfrac1{2^2}\right)\left(1-\dfrac1{3^2}\right)\cdots\left(1-\dfrac1{n^2}\right)$.
+@ Cắt bớt dải lụa | 2
+Một dải lụa dài 1 mét. Lần thứ nhất, người ta cắt bỏ $\dfrac1{2^2}$ dải lụa; lần thứ hai cắt bỏ $\dfrac1{3^2}$ phần còn lại; cứ tiếp tục như vậy, mỗi lần cắt bỏ một phần ngày càng nhỏ của đoạn đang có, cho đến lần cắt bỏ $\dfrac1{n^2}$ phần còn lại. Chiều dài dải lụa lúc này là $P_n=\left(1-\dfrac1{2^2}\right)\left(1-\dfrac1{3^2}\right)\cdots\left(1-\dfrac1{n^2}\right)$ (mét), với $n\ge2$. Cắt mãi không thôi, liệu dải lụa có biến mất?
 Tìm giới hạn của $P_n$ khi $n$ dần đến dương vô cực.
-~ans 0,5
+~ans 0,5 | m
 ~sol
 ? Mỗi thừa số đều nhỏ hơn 1 và số thừa số tăng vô hạn, nhưng không vì thế mà tích dần đến 0. Hãy phân tích từng thừa số để rút gọn chéo.
 Ta có $1-\dfrac1{k^2}=\dfrac{k-1}{k}\cdot\dfrac{k+1}{k}$. Tách thành hai tích:
@@ -170,10 +170,10 @@ p=1.0
 for k in range(2,200000): p*=1-1/k**2
 r=round(p,4)
 
-@ Tổng nghịch đảo của một dãy tăng nhanh | 3
-Cho dãy số $(u_n)$ xác định bởi $u_1=6$ và $u_{n+1}=u_n^2-u_n+1$ với mọi $n\ge1$. Đặt $S_n=\dfrac1{u_1}+\dfrac1{u_2}+\dots+\dfrac1{u_n}$.
-Tìm giới hạn của $S_n$ khi $n$ dần đến dương vô cực.
-~ans 0,2
+@ Chia chiếc bánh cho những nhóm khách đông dần | 3
+Chủ tiệc có một chiếc bánh lớn và một quy tắc mời khách kì lạ. Lần thứ $n$, ông cắt ra $\dfrac1{u_n}$ chiếc bánh ban đầu, trong đó $u_1=6$ và $u_{n+1}=u_n^2-u_n+1$ với mọi $n\ge1$. Vì $u_n$ tăng rất nhanh nên các phần bánh nhỏ đi rất nhanh. Tổng số phần bánh đã cắt sau $n$ lần là $S_n=\dfrac1{u_1}+\dfrac1{u_2}+\dots+\dfrac1{u_n}$.
+Hỏi nếu cứ cắt mãi thì $S_n$ dần đến bao nhiêu phần chiếc bánh khi $n$ dần đến dương vô cực?
+~ans 0,2 | chiếc bánh
 ~sol
 Ta có $u_{n+1}-1=u_n(u_n-1)$. Vì $u_1>1$ nên bằng quy nạp $u_n>1$ với mọi $n$, các biểu thức dưới đây có nghĩa.
 ? Lấy nghịch đảo của $u_n(u_n-1)$ rồi tách thành hiệu hai phân số, $\dfrac1{u_n}$ sẽ xuất hiện.
@@ -185,8 +185,8 @@ u=6;s=F(0)
 for _ in range(7): s+=F(1,u);u=u*u-u+1
 r=round(float(s),12)
 
-@ Tốc độ tăng của một dãy | 3
-Cho dãy số $(u_n)$ xác định bởi $u_1=1$ và $u_{n+1}=u_n+\dfrac1{u_n}$ với mọi $n\ge1$.
+@ Cây càng cao càng lớn chậm | 3
+Một cây thông ở vùng lạnh có chiều cao $u_n$ (mét) vào đầu năm thứ $n$. Lúc bắt đầu theo dõi, cây cao $u_1=1$ m. Cây càng cao thì mỗi năm mọc thêm càng ít: trong năm thứ $n$, cây cao thêm $\dfrac1{u_n}$ mét, tức là $u_{n+1}=u_n+\dfrac1{u_n}$ với mọi $n\ge1$. Các nhà lâm nghiệp nhận thấy chiều cao của cây gần như tỉ lệ với $\sqrt n$ và muốn tìm hệ số tỉ lệ đó.
 Tính $\lim\dfrac{u_n}{\sqrt n}$ (làm tròn kết quả đến hàng phần trăm).
 ~ans 1,41
 ~sol
@@ -203,13 +203,13 @@ u=1.0
 for _ in range(2000000-1): u+=1/u
 assert abs(u/sqrt(2000000)-sqrt(2))<1e-4;r=sqrt(2)
 
-@ Đường gấp khúc xoắn vào trong | 3
-Trong mặt phẳng tọa độ $Oxy$, một chất điểm xuất phát từ gốc $O$, đi sang phải 1 đơn vị, rồi đi lên $\dfrac12$ đơn vị, sang trái $\dfrac14$ đơn vị, đi xuống $\dfrac18$ đơn vị, lại sang phải $\dfrac1{16}$ đơn vị, và cứ tiếp tục như vậy: mỗi lần rẽ trái $90^\circ$ và đi quãng đường bằng một nửa lần trước.
-Chất điểm tiến dần đến một điểm $I$. Tính khoảng cách $OI$ (làm tròn kết quả đến hàng phần trăm).
+@ Robot hút bụi đi xoắn vào trong | 3
+Một robot hút bụi bị lỗi phần mềm nên di chuyển rất lạ. Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là mét), robot xuất phát từ gốc $O$, đi sang phải 1 m, rồi đi lên $\dfrac12$ m, sang trái $\dfrac14$ m, đi xuống $\dfrac18$ m, lại sang phải $\dfrac1{16}$ m, và cứ tiếp tục như vậy: mỗi lần rẽ trái $90^\circ$ và đi quãng đường bằng một nửa lần trước.
+Coi robot như một chất điểm, nó tiến dần đến một điểm $I$. Hỏi điểm $I$ cách nơi xuất phát bao nhiêu mét, tức là $OI$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
 ~fig scale=5
 \draw[->] (-0.1,0)--(1.25,0) node[below]{$x$};\draw[->] (0,-0.08)--(0,0.68) node[left]{$y$};\node[below left] at (0,0) {$O$};
 \draw[very thick,cam] (0,0)--(1,0)--(1,0.5)--(0.75,0.5)--(0.75,0.375)--(0.8125,0.375)--(0.8125,0.40625)--(0.796875,0.40625);\fill[do] (0.8,0.4) circle (0.3pt);\node[above left] at (0.79,0.4) {$I$};\node[below] at (0.5,0) {1};\node[right] at (1,0.25) {$\frac12$};\node[above] at (0.875,0.5) {$\frac14$};
-~ans 0,89
+~ans 0,89 | m
 ~sol
 Tách chuyển động theo hai phương. Các đoạn nằm ngang có độ dài đại số lần lượt là $1;-\dfrac14;\dfrac1{16};-\dfrac1{64};\dots$, lập thành cấp số nhân lùi vô hạn có công bội $-\dfrac14$.
 $$ x_I=\dfrac{1}{1+\frac14}=\dfrac45

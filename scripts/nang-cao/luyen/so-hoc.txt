@@ -1,8 +1,8 @@
 intro: Số học không cần nhiều công thức nhưng cần quan sát tinh. Hãy chuyển câu chuyện thành phương trình nghiệm nguyên hoặc điều kiện chia hết, rồi khai thác ước số, số dư và tính chẵn lẻ.
 
-@ Ba dãy đèn cùng bật sáng | 1
-Ba dãy đèn trang trí cùng bật sáng lúc 19 giờ. Sau đó, dãy thứ nhất cứ 12 giây lại sáng một lần, dãy thứ hai cứ 18 giây lại sáng một lần, dãy thứ ba cứ 20 giây lại sáng một lần.
-Hỏi trong khoảng thời gian từ 19 giờ đến hết 20 giờ (tính cả hai thời điểm đầu và cuối), cả ba dãy đèn cùng sáng bao nhiêu lần?
+@ Ba dãy đèn trên cây thông | 1
+Cây thông trước nhà thờ được quấn ba dãy đèn. Đúng 19 giờ, cả ba dãy cùng bật sáng trong tiếng vỗ tay của mọi người. Sau đó, dãy thứ nhất cứ 12 giây lại sáng một lần, dãy thứ hai cứ 18 giây lại sáng một lần, dãy thứ ba cứ 20 giây lại sáng một lần. Khoảnh khắc đẹp nhất để chụp ảnh là khi cả ba dãy đèn cùng sáng.
+Hỏi trong khoảng thời gian từ 19 giờ đến hết 20 giờ (tính cả hai thời điểm đầu và cuối), có bao nhiêu lần cả ba dãy đèn cùng sáng?
 ~fig x=0.085cm,y=0.9cm
 \draw[->] (0,0)--(66,0);\node[left] at (-1,0) {dãy 1};\filldraw[fill=vang] (0,0) circle (2.6pt);\node[below] at (0,-0.05) {\scriptsize 0};\filldraw[fill=vang] (12,0) circle (2.6pt);\node[below] at (12,-0.05) {\scriptsize 12};\filldraw[fill=vang] (24,0) circle (2.6pt);\node[below] at (24,-0.05) {\scriptsize 24};\filldraw[fill=vang] (36,0) circle (2.6pt);\node[below] at (36,-0.05) {\scriptsize 36};\filldraw[fill=vang] (48,0) circle (2.6pt);\node[below] at (48,-0.05) {\scriptsize 48};\filldraw[fill=vang] (60,0) circle (2.6pt);\node[below] at (60,-0.05) {\scriptsize 60};\draw[->] (0,-1)--(66,-1);\node[left] at (-1,-1) {dãy 2};\filldraw[fill=cam] (0,-1) circle (2.6pt);\node[below] at (0,-1.05) {\scriptsize 0};\filldraw[fill=cam] (18,-1) circle (2.6pt);\node[below] at (18,-1.05) {\scriptsize 18};\filldraw[fill=cam] (36,-1) circle (2.6pt);\node[below] at (36,-1.05) {\scriptsize 36};\filldraw[fill=cam] (54,-1) circle (2.6pt);\node[below] at (54,-1.05) {\scriptsize 54};\draw[->] (0,-2)--(66,-2);\node[left] at (-1,-2) {dãy 3};\filldraw[fill=la] (0,-2) circle (2.6pt);\node[below] at (0,-2.05) {\scriptsize 0};\filldraw[fill=la] (20,-2) circle (2.6pt);\node[below] at (20,-2.05) {\scriptsize 20};\filldraw[fill=la] (40,-2) circle (2.6pt);\node[below] at (40,-2.05) {\scriptsize 40};\filldraw[fill=la] (60,-2) circle (2.6pt);\node[below] at (60,-2.05) {\scriptsize 60};\node[right] at (66,-2) {\footnotesize giây};
 ~ans 21 | lần
@@ -13,8 +13,8 @@ Một giờ có 3600 giây, gồm $3600:180=20$ khoảng. Tính cả lần đầ
 ~chk
 r=sum(1 for s in range(3601) if s%12==0 and s%18==0 and s%20==0)
 
-@ Xếp gạch thành hình chữ nhật | 1
-Có 360 viên gạch hình vuông giống nhau. Người thợ muốn dùng hết số gạch này để lát kín một hình chữ nhật, các viên gạch đặt sát nhau và không chồng lên nhau.
+@ Lát khoảng sân chơi | 1
+Nhà trường còn 360 viên gạch hình vuông giống nhau và muốn dùng hết số gạch này lát một khoảng sân chơi hình chữ nhật, các viên đặt sát nhau và không chồng lên nhau. Thầy hiệu trưởng giao cho lớp em liệt kê mọi kích thước có thể để cả trường bỏ phiếu chọn.
 Hỏi có bao nhiêu hình chữ nhật khác nhau có thể lát được? (Hai hình chữ nhật có cùng kích thước nhưng đổi chiều dài với chiều rộng được coi là như nhau.)
 ~fig scale=0.28
 \draw[thick,fill=nen] (0,0) rectangle (24,15);\draw[step=1,gray!70,very thin] (0,0) grid (24,15);\draw[thick] (0,0) rectangle (24,15);\node[below] at (12,-0.2) {24 viên};\node[left] at (-0.2,7.5) {15 viên};
@@ -27,8 +27,8 @@ Vậy lát được 12 hình chữ nhật khác nhau.
 ~chk
 r=sum(1 for a in range(1,361) if 360%a==0 and a*a<=360)
 
-@ Chữ số tận cùng | 1
-Một loại virus máy tính lây lan theo quy luật: mỗi máy nhiễm virus gửi bản sao đến đúng 7 máy mới trong bước tiếp theo. Ở bước thứ $n$, số máy nhiễm mới là $7^n$.
+@ Đường lây của virus máy tính | 1
+Trong buổi học về an toàn mạng, chuyên gia mô tả một loại virus máy tính: mỗi máy nhiễm virus gửi bản sao đến đúng 7 máy mới trong bước tiếp theo, nên ở bước thứ $n$, số máy nhiễm mới là $7^n$. Con số tăng nhanh đến mức máy tính cầm tay báo lỗi chỉ sau vài chục bước. Chuyên gia đố cả lớp: dù không thể viết hết con số ở bước thứ 2027, em vẫn biết chắc chữ số cuối cùng của nó.
 Hỏi số máy nhiễm mới ở bước thứ 2027 có chữ số tận cùng là chữ số nào?
 ~ans 3
 ~sol
@@ -38,8 +38,8 @@ Ta có $2027=4\cdot506+3$ nên $7^{2027}=\left(7^4\right)^{506}\cdot7^3$ có cù
 ~chk
 r=pow(7,2027,10)
 
-@ Phân thức nhận giá trị nguyên | 1
-Cho biểu thức $A=\dfrac{2n^2+n+10}{n+2}$ với $n$ là số nguyên khác $-2$.
+@ Máy biến đổi số nguyên | 1
+Ở gian hàng toán học có một chiếc "máy biến đổi": nhập vào một số nguyên $n$ khác $-2$ (có thể là số âm), máy tính $A=\dfrac{2n^2+n+10}{n+2}$ và in kết quả. Nếu kết quả là số nguyên, máy phát nhạc và người chơi được nhận quà. Sau vài lần thử, mọi người thấy rất ít khi máy phát nhạc.
 Hỏi có bao nhiêu giá trị của $n$ để $A$ nhận giá trị nguyên?
 ~ans 10 | giá trị
 ~sol
@@ -51,8 +51,8 @@ Vậy có 10 giá trị của $n$.
 ~chk
 r=sum(1 for n in range(-5000,5000) if n!=-2 and (2*n*n+n+10)%(n+2)==0)
 
-@ Mua bút và vở vừa hết tiền | 1
-Lan mang 200 nghìn đồng đi mua bút và vở. Mỗi chiếc bút giá 7 nghìn đồng, mỗi quyển vở giá 12 nghìn đồng. Lan mua cả hai loại và tiêu vừa hết số tiền mang theo.
+@ Sắm đồ dùng cho năm học mới | 1
+Mẹ cho Lan 200 nghìn đồng để mua bút và vở cho năm học mới. Ở hiệu sách, mỗi chiếc bút giá 7 nghìn đồng, mỗi quyển vở giá 12 nghìn đồng. Lan mua cả hai loại và khéo tính đến mức tiêu vừa hết số tiền mang theo, không phải nhận lại tiền lẻ.
 Hỏi Lan mua được nhiều nhất bao nhiêu món (tính tổng số bút và vở)?
 ~ans 25 | món
 ~sol
@@ -64,9 +64,9 @@ Vậy Lan mua được nhiều nhất 25 món.
 ~chk
 r=max(x+y for x in range(1,40) for y in range(1,40) if 7*x+12*y==200)
 
-@ Số sách trong thư viện nhỏ | 2
-Một tủ sách có ít hơn 315 quyển. Nếu xếp mỗi chồng 5 quyển thì thừa 2 quyển, xếp mỗi chồng 7 quyển thì thừa 3 quyển, xếp mỗi chồng 9 quyển thì thừa 4 quyển.
-Hỏi tủ sách có bao nhiêu quyển?
+@ Kiểm kê tủ sách của lớp | 2
+Cuối năm, lớp trưởng kiểm kê tủ sách dùng chung nhưng quên ghi lại tổng số quyển, chỉ nhớ là ít hơn 315 quyển. Các bạn trong tổ kể thêm: lúc xếp mỗi chồng 5 quyển thì thừa 2 quyển, lúc xếp mỗi chồng 7 quyển thì thừa 3 quyển, còn lúc xếp mỗi chồng 9 quyển thì thừa 4 quyển.
+Không cần đếm lại, em hãy cho biết tủ sách có bao nhiêu quyển.
 ~ans 157 | quyển
 ~sol
 Gọi $x$ là số sách, $0<x<315$. Theo đề bài, $x=5a+2=7b+3=9c+4$ với $a$, $b$, $c$ là các số tự nhiên.
@@ -77,8 +77,8 @@ Mà $2x+1$ là số lẻ và $1<2x+1<631$ nên $2x+1=315$ (loại 630 vì là s�
 ~chk
 L=[x for x in range(1,315) if x%5==2 and x%7==3 and x%9==4]; assert len(L)==1; r=L[0]
 
-@ Những số bánh không thể mua được | 2
-Một cửa hàng chỉ bán bánh theo hộp nguyên: hộp nhỏ có 5 chiếc và hộp lớn có 8 chiếc. Chẳng hạn, khách có thể mua đúng 13 chiếc (một hộp mỗi loại) nhưng không thể mua đúng 12 chiếc.
+@ Cửa hàng bánh không bán lẻ | 2
+Một cửa hàng bánh đậu xanh chỉ bán bánh theo hộp nguyên: hộp nhỏ có 5 chiếc và hộp lớn có 8 chiếc. Khách muốn mua đúng 13 chiếc thì được (một hộp mỗi loại), nhưng muốn mua đúng 12 chiếc thì cô bán hàng đành lắc đầu. Cô nhận thấy với những đơn hàng đủ lớn thì số nào cũng đáp ứng được.
 Hỏi số bánh lớn nhất mà khách không thể mua đúng là bao nhiêu?
 ~sfig x=0.95cm,y=0.68cm
 \filldraw[fill=vang] (0,0) rectangle (1,-1);\node at (0.5,-0.5) {0};\filldraw[fill=white] (1,0) rectangle (2,-1);\node at (1.5,-0.5) {1};\filldraw[fill=white] (2,0) rectangle (3,-1);\node at (2.5,-0.5) {2};\filldraw[fill=white] (3,0) rectangle (4,-1);\node at (3.5,-0.5) {3};\filldraw[fill=white] (4,0) rectangle (5,-1);\node at (4.5,-0.5) {4};\filldraw[fill=vang] (0,-1) rectangle (1,-2);\node at (0.5,-1.5) {5};\filldraw[fill=white] (1,-1) rectangle (2,-2);\node at (1.5,-1.5) {6};\filldraw[fill=white] (2,-1) rectangle (3,-2);\node at (2.5,-1.5) {7};\filldraw[fill=vang] (3,-1) rectangle (4,-2);\node at (3.5,-1.5) {8};\filldraw[fill=white] (4,-1) rectangle (5,-2);\node at (4.5,-1.5) {9};\filldraw[fill=vang] (0,-2) rectangle (1,-3);\node at (0.5,-2.5) {10};\filldraw[fill=white] (1,-2) rectangle (2,-3);\node at (1.5,-2.5) {11};\filldraw[fill=white] (2,-2) rectangle (3,-3);\node at (2.5,-2.5) {12};\filldraw[fill=vang] (3,-2) rectangle (4,-3);\node at (3.5,-2.5) {13};\filldraw[fill=white] (4,-2) rectangle (5,-3);\node at (4.5,-2.5) {14};\filldraw[fill=vang] (0,-3) rectangle (1,-4);\node at (0.5,-3.5) {15};\filldraw[fill=vang] (1,-3) rectangle (2,-4);\node at (1.5,-3.5) {16};\filldraw[fill=white] (2,-3) rectangle (3,-4);\node at (2.5,-3.5) {17};\filldraw[fill=vang] (3,-3) rectangle (4,-4);\node at (3.5,-3.5) {18};\filldraw[fill=white] (4,-3) rectangle (5,-4);\node at (4.5,-3.5) {19};\filldraw[fill=vang] (0,-4) rectangle (1,-5);\node at (0.5,-4.5) {20};\filldraw[fill=vang] (1,-4) rectangle (2,-5);\node at (1.5,-4.5) {21};\filldraw[fill=white] (2,-4) rectangle (3,-5);\node at (2.5,-4.5) {22};\filldraw[fill=vang] (3,-4) rectangle (4,-5);\node at (3.5,-4.5) {23};\filldraw[fill=vang] (4,-4) rectangle (5,-5);\node at (4.5,-4.5) {24};\filldraw[fill=vang] (0,-5) rectangle (1,-6);\node at (0.5,-5.5) {25};\filldraw[fill=vang] (1,-5) rectangle (2,-6);\node at (1.5,-5.5) {26};\filldraw[fill=white] (2,-5) rectangle (3,-6);\node at (2.5,-5.5) {27};\filldraw[fill=vang] (3,-5) rectangle (4,-6);\node at (3.5,-5.5) {28};\filldraw[fill=vang] (4,-5) rectangle (5,-6);\node at (4.5,-5.5) {29};\filldraw[fill=vang] (0,-6) rectangle (1,-7);\node at (0.5,-6.5) {30};\filldraw[fill=vang] (1,-6) rectangle (2,-7);\node at (1.5,-6.5) {31};\filldraw[fill=vang] (2,-6) rectangle (3,-7);\node at (2.5,-6.5) {32};\filldraw[fill=vang] (3,-6) rectangle (4,-7);\node at (3.5,-6.5) {33};\filldraw[fill=vang] (4,-6) rectangle (5,-7);\node at (4.5,-6.5) {34};\draw[very thick,do] (2,-5) rectangle (3,-6);\node[below] at (2.5,-7) {\footnotesize ô tô màu: số bánh mua được};
@@ -93,9 +93,9 @@ Các số dư còn lại cho số lớn nhất không mua được là $3;11;19$
 ~chk
 S={5*x+8*y for x in range(60) for y in range(60)}; r=max(n for n in range(200) if n not in S)
 
-@ Hai máy bơm | 2
-Hai máy bơm cùng hoạt động thì bơm đầy một bể cạn trong đúng 6 giờ. Nếu hoạt động riêng thì máy thứ nhất bơm đầy bể trong $x$ giờ, máy thứ hai bơm đầy bể trong $y$ giờ, với $x$, $y$ là các số nguyên dương.
-Hỏi có bao nhiêu cặp số $(x;y)$ thỏa mãn?
+@ Hai máy bơm chống hạn | 2
+Mùa khô, hợp tác xã dùng hai máy bơm để đưa nước vào một bể chứa đang cạn. Cùng hoạt động thì hai máy bơm đầy bể trong đúng 6 giờ. Nếu hoạt động riêng thì máy thứ nhất bơm đầy bể trong $x$ giờ, máy thứ hai bơm đầy bể trong $y$ giờ. Nhãn trên máy đã mờ, người ta chỉ còn nhớ $x$, $y$ đều là các số nguyên dương.
+Hỏi có bao nhiêu cặp số $(x;y)$ phù hợp với những điều đã biết?
 ~ans 9 | cặp
 ~sol
 Mỗi giờ hai máy bơm được $\dfrac1x$ và $\dfrac1y$ bể nên $\dfrac1x+\dfrac1y=\dfrac16$, tức là $6x+6y=xy$.
@@ -106,8 +106,8 @@ Số 36 có 9 ước dương, mỗi ước cho đúng một cặp $(x;y)$. Vậy
 ~chk
 r=sum(1 for x in range(1,200) for y in range(1,200) if 6*(x+y)==x*y)
 
-@ Khối đồng diễn hình vuông | 2
-Một đoàn đồng diễn xếp vừa đủ thành một khối hình vuông (số hàng bằng số cột). Sau khi có thêm 100 người, cả đoàn lại xếp vừa đủ thành một khối hình vuông lớn hơn.
+@ Khối đồng diễn trong lễ khai mạc | 2
+Tập luyện cho lễ khai mạc hội khỏe, đoàn đồng diễn của trường xếp vừa đủ thành một khối hình vuông (số hàng bằng số cột). Trước ngày biểu diễn, có thêm 100 bạn tham gia, và thật may mắn, cả đoàn lại xếp vừa đủ thành một khối hình vuông lớn hơn.
 Hỏi lúc đầu đoàn đồng diễn có bao nhiêu người?
 ~sfig scale=0.14
 \filldraw[fill=vang,thick] (0,0) rectangle (26,26);\filldraw[fill=nen,thick] (0,0) rectangle (20,20);\node at (10,10) {$x^2$ người};\node at (23,23) {};\draw[<->] (0,-2)--(20,-2) node[midway,below]{$x$};\draw[<->] (28,0)--(28,26) node[midway,right]{$y$};\node at (13,23) {thêm 100 người};
@@ -121,8 +121,8 @@ Suy ra $a=24$, $b=26$. Lúc đầu đoàn có $24^2=576$ người.
 ~chk
 L=[a*a for a in range(1,200) if isqrt(a*a+100)**2==a*a+100]; assert len(L)==1; r=L[0]
 
-@ Số chữ số 0 ở tận cùng | 2
-Một phần mềm tính và in ra số $2027!=1\cdot2\cdot3\cdots2027$ dưới dạng đầy đủ trong hệ thập phân.
+@ Những chữ số 0 ở cuối một số khổng lồ | 2
+Chào năm 2027, câu lạc bộ Toán viết chương trình in ra đầy đủ số $2027!=1\cdot2\cdot3\cdots2027$ trong hệ thập phân. Bản in dài mấy trang giấy, và điều khiến mọi người thích thú là ở cuối có cả một dãy dài toàn chữ số 0. Có bạn ngồi đếm từng chữ số, có bạn lại tìm được đáp án chỉ bằng vài phép chia.
 Hỏi số này có tận cùng bằng bao nhiêu chữ số 0 liên tiếp?
 ~ans 505 | chữ số
 ~sol
@@ -133,9 +133,9 @@ Số mũ của 5 là $405+81+16+3=505$. Vậy số đó có 505 chữ số 0 ở
 ~chk
 r=sum(2027//5**k for k in range(1,6))
 
-@ Mật mã của chiếc két | 2
-Mật mã của một chiếc két là một số có bốn chữ số dạng $\overline{aabb}$ (hai chữ số đầu giống nhau, hai chữ số cuối giống nhau, $a\ne0$). Chủ két chỉ nhớ rằng số này là bình phương của một số tự nhiên.
-Tìm mật mã của chiếc két.
+@ Mật mã của chiếc két cũ | 2
+Chiếc két sắt của ông nội có mật mã là một số có bốn chữ số dạng $\overline{aabb}$ (hai chữ số đầu giống nhau, hai chữ số cuối giống nhau, $a\ne0$). Lâu ngày không mở, ông quên mất mật mã và chỉ nhớ rằng ngày trước mình đã chọn nó vì nó là bình phương của một số tự nhiên.
+Em hãy giúp ông tìm lại mật mã của chiếc két.
 ~fig scale=1.1
 \foreach \i/\t in {0/a,1/a,2/b,3/b} {\filldraw[fill=nen,thick,rounded corners=2pt] (\i*1.1,0) rectangle (\i*1.1+1,1.2);\node at (\i*1.1+0.5,0.6) {\Large$\t$};}
 ~ans 7744
@@ -149,10 +149,10 @@ Vậy mật mã là $7744=88^2$.
 ~chk
 L=[1100*a+11*b for a in range(1,10) for b in range(10) if isqrt(1100*a+11*b)**2==1100*a+11*b]; assert len(L)==1; r=L[0]
 
-@ Những phân số chưa tối giản | 2
-Xét các phân số $\dfrac{3n+4}{5n+1}$ với $n$ là các số nguyên từ 1 đến 100.
-Hỏi trong các phân số này có bao nhiêu phân số chưa tối giản?
-~ans 6 | phân số
+@ Một trăm phân số của câu lạc bộ | 2
+Câu lạc bộ Toán có 100 thành viên mang số thứ tự từ 1 đến 100. Trong một trò chơi khởi động, bạn mang số $n$ viết lên bảng phân số $\dfrac{3n+4}{5n+1}$. Nhìn lướt qua, phân số nào cũng có vẻ tối giản, nhưng cô giáo nói rằng trong đó vẫn có những phân số rút gọn được.
+Hỏi có bao nhiêu bạn đã viết một phân số chưa tối giản?
+~ans 6 | bạn
 ~sol
 Gọi $d$ là ước chung lớn nhất của $3n+4$ và $5n+1$. Khi đó $d$ là ước của
 $$ 5(3n+4)-3(5n+1)=17
@@ -163,9 +163,9 @@ Các giá trị $n$ từ 1 đến 100 là $10;27;44;61;78;95$. Vậy có 6 phân
 ~chk
 r=sum(1 for n in range(1,101) if gcd(3*n+4,5*n+1)>1)
 
-@ Khi nào tổng các giai thừa là số chính phương | 3
-Với mỗi số nguyên dương $n$, đặt $S_n=1!+2!+3!+\dots+n!$.
-Tính tổng tất cả các giá trị của $n$ để $S_n$ là số chính phương.
+@ Xếp quân cờ thành hình vuông | 3
+Mỗi ngày Duy bỏ thêm quân cờ vào một chiếc hộp: ngày thứ nhất bỏ $1!$ quân, ngày thứ hai bỏ $2!$ quân, ngày thứ ba bỏ $3!$ quân, và cứ thế tiếp tục trong trí tưởng tượng. Sau ngày thứ $n$, hộp có $S_n=1!+2!+3!+\dots+n!$ quân cờ. Duy để ý xem những ngày nào có thể lấy hết số quân cờ xếp vừa đủ thành một hình vuông, tức là $S_n$ là số chính phương.
+Tính tổng tất cả các giá trị của $n$ có tính chất đó.
 ~ans 4
 ~sol
 Tính các giá trị đầu: $S_1=1$, $S_2=3$, $S_3=9$, $S_4=33$. Trong đó $S_1=1^2$ và $S_3=3^2$ là số chính phương.
@@ -180,9 +180,9 @@ for n in range(1,60):
     if isqrt(s)**2==s: L.append(n)
 r=sum(L)
 
-@ Lũy thừa của 2 cộng 36 | 3
-Một mẫu vi khuẩn ban đầu có 1 tế bào, sau mỗi lần phân chia số tế bào tăng gấp đôi, nên sau $n$ lần phân chia có $2^n$ tế bào. Khi thêm vào 36 tế bào cùng loại, người ta có thể xếp tất cả các tế bào thành một lưới hình vuông vừa đủ.
-Tìm số tự nhiên $n$.
+@ Lưới tế bào hình vuông | 3
+Trong phòng thí nghiệm sinh học, một mẫu vi khuẩn ban đầu có 1 tế bào, sau mỗi lần phân chia số tế bào tăng gấp đôi, nên sau $n$ lần phân chia có $2^n$ tế bào. Khi thêm vào 36 tế bào cùng loại, người làm thí nghiệm nhận thấy có thể xếp tất cả các tế bào thành một lưới hình vuông vừa đủ, không thừa không thiếu.
+Hỏi mẫu vi khuẩn đã phân chia bao nhiêu lần, tức là số tự nhiên $n$ bằng bao nhiêu?
 ~ans 6
 ~sol
 Ta cần tìm số tự nhiên $n$ sao cho $2^n+36=k^2$ với $k$ là số tự nhiên.
@@ -195,9 +195,9 @@ Vậy $n=a+b=6$. Thử lại: $2^6+36=100=10^2$.
 ~chk
 L=[n for n in range(0,300) if isqrt(2**n+36)**2==2**n+36]; assert len(L)==1; r=L[0]
 
-@ Những bóng đèn được bấm đúng ba lần | 3
-Một hành lang có 1000 bóng đèn đánh số từ 1 đến 1000. Có 1000 người lần lượt đi qua; người thứ $k$ bấm công tắc của tất cả các bóng đèn có số thứ tự là bội của $k$ (mỗi bóng một lần).
-Hỏi sau khi cả 1000 người đi qua, có bao nhiêu bóng đèn được bấm đúng 3 lần?
+@ Hành lang một nghìn bóng đèn | 3
+Một khách sạn tưởng tượng có hành lang với 1000 bóng đèn đánh số từ 1 đến 1000, và có 1000 vị khách lần lượt đi qua. Vị khách thứ $k$ bấm công tắc của tất cả các bóng đèn có số thứ tự là bội của $k$ (mỗi bóng một lần). Bác quản lí để ý rằng có những bóng đèn bị bấm rất nhiều lần, lại có những bóng chỉ bị bấm vài lần.
+Hỏi sau khi cả 1000 vị khách đi qua, có bao nhiêu bóng đèn được bấm đúng 3 lần?
 ~fig x=0.62cm,y=0.55cm
 \fill[vang] (1,-1) rectangle (2,0);\fill[vang] (2,-1) rectangle (3,0);\fill[vang] (3,-1) rectangle (4,0);\fill[vang] (4,-1) rectangle (5,0);\fill[vang] (5,-1) rectangle (6,0);\fill[vang] (6,-1) rectangle (7,0);\fill[vang] (7,-1) rectangle (8,0);\fill[vang] (8,-1) rectangle (9,0);\fill[vang] (9,-1) rectangle (10,0);\fill[vang] (10,-1) rectangle (11,0);\fill[vang] (11,-1) rectangle (12,0);\fill[vang] (12,-1) rectangle (13,0);\fill[vang] (2,-2) rectangle (3,-1);\fill[vang] (4,-2) rectangle (5,-1);\fill[vang] (6,-2) rectangle (7,-1);\fill[vang] (8,-2) rectangle (9,-1);\fill[vang] (10,-2) rectangle (11,-1);\fill[vang] (12,-2) rectangle (13,-1);\fill[vang] (3,-3) rectangle (4,-2);\fill[vang] (6,-3) rectangle (7,-2);\fill[vang] (9,-3) rectangle (10,-2);\fill[vang] (12,-3) rectangle (13,-2);\fill[vang] (4,-4) rectangle (5,-3);\fill[vang] (8,-4) rectangle (9,-3);\fill[vang] (12,-4) rectangle (13,-3);\fill[vang] (5,-5) rectangle (6,-4);\fill[vang] (10,-5) rectangle (11,-4);\fill[vang] (6,-6) rectangle (7,-5);\fill[vang] (12,-6) rectangle (13,-5);\draw[xstep=0.62cm,ystep=0.55cm] (1,0) grid (13,-6);\node at (1.5,0.5) {\footnotesize 1};\node at (2.5,0.5) {\footnotesize 2};\node at (3.5,0.5) {\footnotesize 3};\node at (4.5,0.5) {\footnotesize 4};\node at (5.5,0.5) {\footnotesize 5};\node at (6.5,0.5) {\footnotesize 6};\node at (7.5,0.5) {\footnotesize 7};\node at (8.5,0.5) {\footnotesize 8};\node at (9.5,0.5) {\footnotesize 9};\node at (10.5,0.5) {\footnotesize 10};\node at (11.5,0.5) {\footnotesize 11};\node at (12.5,0.5) {\footnotesize 12};\node[left] at (1,-0.5) {\footnotesize người 1};\node[left] at (1,-1.5) {\footnotesize người 2};\node[left] at (1,-2.5) {\footnotesize người 3};\node[left] at (1,-3.5) {\footnotesize người 4};\node[left] at (1,-4.5) {\footnotesize người 5};\node[left] at (1,-5.5) {\footnotesize người 6};\node[above] at (7,1) {\footnotesize số thứ tự của bóng đèn};\node[below] at (7,-6) {\footnotesize ô tô màu: người đó bấm công tắc của bóng đèn đó};
 ~ans 11 | bóng

@@ -1,8 +1,8 @@
 intro: Chìa khóa của dạng này là đọc đúng câu "biết rằng": điều đã biết thu hẹp không gian mẫu. Hãy vẽ sơ đồ cây, nhân xác suất dọc theo nhánh và cộng các nhánh cùng dẫn đến một kết quả.
 
-@ Hai dây chuyền đóng chai | 1
-Một nhà máy có hai dây chuyền đóng chai. Dây chuyền I làm ra 60% số chai, trong đó 2% bị lỗi nắp. Dây chuyền II làm ra 40% số chai còn lại, trong đó 3% bị lỗi nắp.
-Chọn ngẫu nhiên một chai của nhà máy. Hỏi xác suất để chai đó bị lỗi nắp là bao nhiêu phần trăm?
+@ Chai nước bị lỗi nắp | 1
+Một nhà máy nước giải khát có hai dây chuyền đóng chai. Dây chuyền I làm ra 60% số chai, trong đó 2% bị lỗi nắp. Dây chuyền II cũ hơn, làm ra 40% số chai còn lại, trong đó 3% bị lỗi nắp. Trước khi xuất xưởng, nhân viên kiểm tra chất lượng chọn ngẫu nhiên một chai của nhà máy.
+Hỏi xác suất để chai đó bị lỗi nắp là bao nhiêu phần trăm?
 ~sfig scale=0.9
 \tikzset{n/.style={circle,draw,thick,fill=nen,minimum size=7.5mm,inner sep=0.5pt},m/.style={midway,fill=white,inner sep=1.3pt}}\coordinate (R) at (0,0);\fill (R) circle (2pt);\node[n] (N0) at (2.9,1.5) {$A$};\draw[thick] (R)--(N0) node[m]{0,6};\node[n] (M00) at (6,2.12) {$B$};\draw[thick] (N0)--(M00) node[m]{0,02};\node[n] (M01) at (6,0.88) {$\overline B$};\draw[thick] (N0)--(M01) node[m]{0,98};\node[n] (N1) at (2.9,-1.5) {$\overline A$};\draw[thick] (R)--(N1) node[m]{0,4};\node[n] (M10) at (6,-0.88) {$B$};\draw[thick] (N1)--(M10) node[m]{0,03};\node[n] (M11) at (6,-2.12) {$\overline B$};\draw[thick] (N1)--(M11) node[m]{0,97};
 ~ans 2,4 | %
@@ -14,8 +14,8 @@ Vậy xác suất chai bị lỗi nắp là 2,4%.
 ~chk
 r=round(100*(.6*.02+.4*.03),9)
 
-@ Khảo sát sở thích bơi lội | 1
-Một trường khảo sát 200 học sinh về sở thích bơi lội và ghi lại kết quả trong bảng ở hình vẽ. Chọn ngẫu nhiên một học sinh trong số đó.
+@ Khảo sát trước khi mở lớp bơi | 1
+Trước khi mở lớp dạy bơi, một trường khảo sát 200 học sinh về sở thích bơi lội và ghi lại kết quả trong bảng ở hình vẽ. Nhà trường muốn biết trong số những bạn thích bơi, tỉ lệ nữ là bao nhiêu để chuẩn bị phòng thay đồ. Chọn ngẫu nhiên một học sinh trong số đã khảo sát.
 Biết rằng học sinh được chọn thích bơi, tính xác suất để học sinh đó là nữ (làm tròn kết quả đến hàng phần trăm).
 ~fig x=2.5cm,y=0.85cm
 \fill[nen] (0,2) rectangle (4,3);\fill[nen] (0,0) rectangle (1,3);\draw[xstep=2.5cm,ystep=0.85cm] (0,0) grid (4,3);\foreach \t/\x/\y in {Thích bơi/1/2,Không thích/2/2,Tổng/3/2,Nam/0/1,Nữ/0/0,70/1/1,50/2/1,120/3/1,35/1/0,45/2/0,80/3/0} \node at (\x+0.5,\y+0.5) {\t};
@@ -28,8 +28,8 @@ Vậy xác suất cần tìm khoảng 0,33.
 ~chk
 r=35/105
 
-@ Bốc thăm trước hay bốc thăm sau | 1
-Trong hộp có 10 lá thăm, trong đó có 3 lá trúng thưởng. An bốc trước một lá và giữ lại, sau đó Bình bốc một lá trong số còn lại.
+@ Bốc thăm trước có lợi hơn không? | 1
+Cuối năm, lớp tổ chức bốc thăm trúng quà. Trong hộp có 10 lá thăm, trong đó có 3 lá trúng thưởng. An bốc trước một lá và giữ lại, sau đó Bình bốc một lá trong số còn lại. Bình phàn nàn: "Bốc sau thì hết phần rồi còn gì!". Lớp trưởng đề nghị tính thử xem Bình có thật sự bị thiệt hay không.
 Tính xác suất để Bình bốc được lá trúng thưởng.
 ~sfig scale=0.9
 \tikzset{n/.style={circle,draw,thick,fill=nen,minimum size=7.5mm,inner sep=0.5pt},m/.style={midway,fill=white,inner sep=1.3pt}}\coordinate (R) at (0,0);\fill (R) circle (2pt);\node[n] (N0) at (2.9,1.6) {$A$};\draw[thick] (R)--(N0) node[m]{$\frac{3}{10}$};\node[n] (M00) at (6,2.3) {$B$};\draw[thick] (N0)--(M00) node[m]{$\frac29$};\node[n] (M01) at (6,0.9) {$\overline B$};\draw[thick] (N0)--(M01) node[m]{$\frac79$};\node[n] (N1) at (2.9,-1.6) {$\overline A$};\draw[thick] (R)--(N1) node[m]{$\frac{7}{10}$};\node[n] (M10) at (6,-0.9) {$B$};\draw[thick] (N1)--(M10) node[m]{$\frac39$};\node[n] (M11) at (6,-2.3) {$\overline B$};\draw[thick] (N1)--(M11) node[m]{$\frac69$};
@@ -42,8 +42,8 @@ $$ P(B)=\dfrac3{10}\cdot\dfrac29+\dfrac7{10}\cdot\dfrac39=\dfrac{27}{90}=0,3
 ~chk
 r=float(F(3,10)*F(2,9)+F(7,10)*F(3,9))
 
-@ Mưa và tắc đường | 1
-Theo thống kê, trong một buổi chiều ở thành phố, xác suất trời mưa là 0,4; xác suất xảy ra tắc đường là 0,5; xác suất xảy ra ít nhất một trong hai hiện tượng đó là 0,65.
+@ Trời mưa thì có tắc đường? | 1
+Mẹ thường đón Khôi lúc tan học buổi chiều. Theo thống kê ở thành phố nơi hai mẹ con sống, trong một buổi chiều, xác suất trời mưa là 0,4; xác suất xảy ra tắc đường là 0,5; xác suất xảy ra ít nhất một trong hai hiện tượng đó là 0,65. Chiều nay trời đổ mưa, Khôi muốn biết khả năng mẹ đến muộn vì tắc đường.
 Hỏi khi biết trời đã mưa, xác suất xảy ra tắc đường là bao nhiêu phần trăm?
 ~ans 62,5 | %
 ~sol
@@ -55,9 +55,9 @@ Vậy xác suất cần tìm là 62,5%.
 ~chk
 r=round(100*(.4+.5-.65)/.4,8)
 
-@ Kết quả dương tính có đáng lo | 2
-Một căn bệnh có tỉ lệ người mắc trong cộng đồng là 1%. Một loại xét nghiệm cho kết quả dương tính với 95% số người mắc bệnh và cũng cho kết quả dương tính (sai) với 4% số người không mắc bệnh.
-Chọn ngẫu nhiên một người trong cộng đồng đi xét nghiệm và người đó có kết quả dương tính. Hỏi xác suất để người đó thực sự mắc bệnh là bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?
+@ Kết quả dương tính có đáng lo? | 2
+Cầm tờ kết quả xét nghiệm dương tính, nhiều người hoảng hốt vì nghĩ chắc chắn mình đã mắc bệnh. Hãy dùng xác suất để xem điều đó có đúng không. Một căn bệnh có tỉ lệ người mắc trong cộng đồng là 1%. Một loại xét nghiệm cho kết quả dương tính với 95% số người mắc bệnh và cũng cho kết quả dương tính (sai) với 4% số người không mắc bệnh. Chọn ngẫu nhiên một người trong cộng đồng đi xét nghiệm và người đó có kết quả dương tính.
+Hỏi xác suất để người đó thực sự mắc bệnh là bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?
 ~sfig scale=0.9
 \tikzset{n/.style={circle,draw,thick,fill=nen,minimum size=7.5mm,inner sep=0.5pt},m/.style={midway,fill=white,inner sep=1.3pt}}\coordinate (R) at (0,0);\fill (R) circle (2pt);\node[n] (N0) at (2.9,1.5) {$A$};\draw[thick] (R)--(N0) node[m]{0,01};\node[n] (M00) at (6,2.12) {$B$};\draw[thick] (N0)--(M00) node[m]{0,95};\node[n] (M01) at (6,0.88) {$\overline B$};\draw[thick] (N0)--(M01) node[m]{0,05};\node[n] (N1) at (2.9,-1.5) {$\overline A$};\draw[thick] (R)--(N1) node[m]{0,99};\node[n] (M10) at (6,-0.88) {$B$};\draw[thick] (N1)--(M10) node[m]{0,04};\node[n] (M11) at (6,-2.12) {$\overline B$};\draw[thick] (N1)--(M11) node[m]{0,96};
 ~ans 19,3 | %
@@ -71,8 +71,8 @@ Vậy xác suất cần tìm khoảng 19,3%.
 ~chk
 r=100*.0095/.0491
 
-@ Chuyển bi từ hộp này sang hộp kia | 2
-Hộp I có 3 viên bi đỏ và 2 viên bi xanh, hộp II có 4 viên bi đỏ và 3 viên bi xanh như hình vẽ. Lấy ngẫu nhiên một viên bi từ hộp I bỏ sang hộp II, trộn đều rồi lấy ngẫu nhiên một viên bi từ hộp II.
+@ Viên bi lạc sang hộp khác | 2
+Trong giờ hoạt động trải nghiệm, Hộp I có 3 viên bi đỏ và 2 viên bi xanh, hộp II có 4 viên bi đỏ và 3 viên bi xanh như hình vẽ. Một bạn nhắm mắt lấy ngẫu nhiên một viên bi từ hộp I bỏ sang hộp II, trộn đều. Sau đó, người chơi lấy ngẫu nhiên một viên bi từ hộp II và được thưởng nếu đó là bi đỏ.
 Hỏi xác suất để viên bi lấy ra từ hộp II có màu đỏ là bao nhiêu phần trăm?
 ~fig scale=0.95
 \begin{scope}[shift={(0,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=cyan!60] (2.21,0.32) circle (0.26);\filldraw[fill=cyan!60] (0.38,0.9) circle (0.26);\node[below] at (1.3,0) {Hộp I};\end{scope}\begin{scope}[shift={(5,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=do!75] (2.21,0.32) circle (0.26);\filldraw[fill=cyan!60] (0.38,0.9) circle (0.26);\filldraw[fill=cyan!60] (0.99,0.9) circle (0.26);\filldraw[fill=cyan!60] (1.6,0.9) circle (0.26);\node[below] at (1.3,0) {Hộp II};\end{scope}\draw[->,very thick,cam] (1.3,2.1) to[out=60,in=120] (6.2,2.1);
@@ -85,9 +85,9 @@ Vậy xác suất cần tìm là 57,5%.
 ~chk
 r=float(100*(F(3,5)*F(5,8)+F(2,5)*F(4,8)))
 
-@ Đồng xu hai mặt ngửa | 2
-Trong túi có 5 đồng xu trông giống nhau: 4 đồng xu cân đối và 1 đồng xu đặc biệt có cả hai mặt đều là mặt ngửa. Lấy ngẫu nhiên một đồng xu rồi tung 3 lần, cả 3 lần đều xuất hiện mặt ngửa.
-Tính xác suất để đồng xu đã lấy là đồng xu đặc biệt (làm tròn kết quả đến hàng phần trăm).
+@ Đồng xu của nhà ảo thuật | 2
+Một nhà ảo thuật có trong túi 5 đồng xu trông giống nhau: 4 đồng xu cân đối và 1 đồng xu đặc biệt có cả hai mặt đều là mặt ngửa. Anh mời một khán giả lấy ngẫu nhiên một đồng xu rồi tung 3 lần, cả 3 lần đều xuất hiện mặt ngửa. Khán giả bắt đầu nghi ngờ mình đang cầm đồng xu đặc biệt.
+Tính xác suất để sự nghi ngờ đó là đúng, tức là đồng xu đã lấy là đồng xu đặc biệt (làm tròn kết quả đến hàng phần trăm).
 ~ans 0,67
 ~sol
 Gọi $A$ là biến cố lấy được đồng xu đặc biệt, $B$ là biến cố cả 3 lần tung đều ngửa. Ta có $P(A)=\dfrac15$, $P(B|A)=1$ và $P(B|\overline A)=\left(\dfrac12\right)^3=\dfrac18$.
@@ -98,7 +98,7 @@ Theo công thức Bayes: $P(A|B)=\dfrac15:\dfrac3{10}=\dfrac23\approx0,67$.
 r=float(F(1,5)/(F(1,5)+F(4,5)*F(1,8)))
 
 @ Trò chơi bốn cánh cửa | 2
-Trong một trò chơi truyền hình, sau một trong bốn cánh cửa có phần thưởng, ba cánh cửa còn lại không có gì. Người chơi chọn một cánh cửa nhưng chưa mở. Người dẫn chương trình biết vị trí phần thưởng và mở một cánh cửa không có phần thưởng trong số ba cánh cửa còn lại. Người chơi quyết định đổi, chọn ngẫu nhiên một trong hai cánh cửa chưa mở khác với cánh cửa đã chọn ban đầu.
+Trong một trò chơi truyền hình, sau một trong bốn cánh cửa có phần thưởng, ba cánh cửa còn lại không có gì. Người chơi chọn một cánh cửa nhưng chưa mở. Người dẫn chương trình biết vị trí phần thưởng và mở một cánh cửa không có phần thưởng trong số ba cánh cửa còn lại, rồi hỏi: "Bạn có muốn đổi không?". Người chơi quyết định đổi, chọn ngẫu nhiên một trong hai cánh cửa chưa mở khác với cánh cửa đã chọn ban đầu.
 Hỏi xác suất để người chơi nhận được phần thưởng là bao nhiêu phần trăm?
 ~fig scale=0.9
 \foreach \i/\c in {1/vang,2/vang,3/white,4/vang}{\filldraw[fill=\c,thick] (\i*2,0) rectangle (\i*2+1.4,2.6);\node at (\i*2+0.7,1.9) {\Large\i};\fill (\i*2+1.15,1.2) circle (0.07);}\node at (6.7,1.1) {\footnotesize trống};\draw[->,very thick,cam] (2.7,-0.9)--(2.7,-0.15);\node[below] at (2.7,-0.9) {\footnotesize chọn ban đầu};\node[below] at (6.7,-0.1) {\footnotesize đã mở};
@@ -118,8 +118,8 @@ for p in range(4):
         for g in rest: s+=F(1,4)*F(1,len(op))*F(1,2)*(g==p)
 r=float(100*s)
 
-@ Biết làm hay đoán mò | 2
-Trong một câu hỏi trắc nghiệm có 4 phương án, xác suất để Lan biết cách làm là 0,6. Khi biết cách làm, Lan luôn chọn đúng; khi không biết, Lan chọn ngẫu nhiên một phương án.
+@ Biết làm hay đoán mò? | 2
+Chấm bài trắc nghiệm, cô giáo hay tự hỏi: học sinh chọn đúng vì hiểu bài hay vì may mắn? Với một câu hỏi có 4 phương án, xác suất để Lan biết cách làm là 0,6. Khi biết cách làm, Lan luôn chọn đúng; khi không biết, Lan chọn ngẫu nhiên một phương án.
 Biết rằng Lan đã trả lời đúng câu hỏi, tính xác suất để Lan thực sự biết cách làm (làm tròn kết quả đến hàng phần trăm).
 ~sfig scale=0.9
 \tikzset{n/.style={circle,draw,thick,fill=nen,minimum size=7.5mm,inner sep=0.5pt},m/.style={midway,fill=white,inner sep=1.3pt}}\coordinate (R) at (0,0);\fill (R) circle (2pt);\node[n] (N0) at (2.9,1.5) {$A$};\draw[thick] (R)--(N0) node[m]{0,6};\node[n] (M00) at (6,1.5) {$B$};\draw[thick] (N0)--(M00) node[m]{1};\node[n] (N1) at (2.9,-1.5) {$\overline A$};\draw[thick] (R)--(N1) node[m]{0,4};\node[n] (M10) at (6,-0.88) {$B$};\draw[thick] (N1)--(M10) node[m]{0,25};\node[n] (M11) at (6,-2.12) {$\overline B$};\draw[thick] (N1)--(M11) node[m]{0,75};
@@ -132,8 +132,8 @@ Vậy xác suất cần tìm khoảng 0,86.
 ~chk
 r=.6/.7
 
-@ Tín hiệu bị nhiễu | 2
-Một trạm vũ trụ gửi về Trái Đất một bit (0 hoặc 1, hai khả năng như nhau). Để chống nhiễu, bit đó được gửi ba lần liên tiếp. Mỗi lần gửi, bit bị nhiễu thành bit kia với xác suất 0,1, độc lập với các lần khác. Trái Đất nhận được dãy 1, 1, 0.
+@ Tin nhắn từ vũ trụ | 2
+Tín hiệu từ vũ trụ về đến Trái Đất rất yếu và dễ bị nhiễu. Một trạm vũ trụ gửi về Trái Đất một bit (0 hoặc 1, hai khả năng như nhau). Để chống nhiễu, bit đó được gửi ba lần liên tiếp. Mỗi lần gửi, bit bị nhiễu thành bit kia với xác suất 0,1, độc lập với các lần khác. Trái Đất nhận được dãy 1, 1, 0. Kĩ sư đoán bit đã gửi là 1 vì số 1 chiếm đa số, và muốn biết mình có thể tin vào phán đoán này đến mức nào.
 Tính xác suất để bit đã gửi là bit 1.
 ~ans 0,9
 ~sol
@@ -145,8 +145,8 @@ Vậy xác suất bit đã gửi là 1 bằng 0,9.
 ~chk
 r=round(.081/.09,9)
 
-@ Dự báo nắng mưa nối tiếp | 2
-Ở một vùng, nếu hôm nay nắng thì xác suất ngày mai nắng là 0,8; nếu hôm nay mưa thì xác suất ngày mai nắng là 0,6 (mỗi ngày chỉ có nắng hoặc mưa). Thứ Hai trời nắng.
+@ Dự báo cho buổi dã ngoại thứ Năm | 2
+Lớp em định đi dã ngoại vào thứ Năm nên từ đầu tuần đã theo dõi thời tiết. Ở vùng đó, nếu hôm nay nắng thì xác suất ngày mai nắng là 0,8; nếu hôm nay mưa thì xác suất ngày mai nắng là 0,6 (mỗi ngày chỉ có nắng hoặc mưa). Thứ Hai trời nắng.
 Hỏi xác suất để thứ Năm cùng tuần trời nắng là bao nhiêu phần trăm?
 ~fig scale=1
 \tikzset{n/.style={circle,draw,very thick,minimum size=14mm}}\node[n,fill=vang] (N) at (0,0) {nắng};\node[n,fill=cyan!25] (M) at (4.2,0) {mưa};\draw[->,thick] (N) to[bend left=25] node[above]{0,2} (M);\draw[->,thick] (M) to[bend left=25] node[below]{0,6} (N);\draw[->,thick] (N) to[out=150,in=210,looseness=5] node[left]{0,8} (N);\draw[->,thick] (M) to[out=30,in=-30,looseness=5] node[right]{0,4} (M);
@@ -162,8 +162,8 @@ p=1
 for _ in range(3): p=.8*p+.6*(1-p)
 r=round(100*p,9)
 
-@ Ít nhất một bóng đèn hỏng | 2
-Trong hộp có 10 bóng đèn, trong đó có 4 bóng bị hỏng. Một người lấy ngẫu nhiên cùng lúc 2 bóng đèn.
+@ Mạch đèn nối tiếp không sáng | 2
+Trong hộp có 10 bóng đèn, trong đó có 4 bóng bị hỏng mà chưa ai kịp bỏ đi. Nhóm thực hành lấy ngẫu nhiên cùng lúc 2 bóng đèn rồi mắc nối tiếp vào mạch điện. Mạch không sáng, và với mạch nối tiếp, điều đó chỉ cho biết có ít nhất một trong hai bóng bị hỏng chứ không cho biết bóng nào hỏng. Một bạn lo rằng cả hai bóng đều hỏng.
 Biết rằng trong 2 bóng lấy ra có ít nhất một bóng hỏng, tính xác suất để cả hai bóng đều hỏng.
 ~ans 0,2
 ~sol
@@ -174,8 +174,8 @@ $$ P(A|B)=\dfrac{n(A)}{n(B)}=\dfrac6{30}=0,2
 ~chk
 L=list(comb(range(10),2));b=[x for x in L if min(x)<4];r=sum(1 for x in b if max(x)<4)/len(b)
 
-@ Xét nghiệm hai lần độc lập | 3
-Một bệnh có tỉ lệ người mắc là 2%. Một loại xét nghiệm cho kết quả dương tính với 90% số người mắc bệnh và với 5% số người không mắc bệnh. Một người được chọn ngẫu nhiên làm xét nghiệm hai lần và cả hai lần đều dương tính. Với mỗi người, kết quả của hai lần xét nghiệm độc lập với nhau.
+@ Vì sao bác sĩ cho xét nghiệm lại? | 3
+Sau kết quả dương tính lần đầu, bác sĩ thường yêu cầu xét nghiệm thêm một lần nữa rồi mới kết luận. Một bệnh có tỉ lệ người mắc là 2%. Một loại xét nghiệm cho kết quả dương tính với 90% số người mắc bệnh và với 5% số người không mắc bệnh. Một người được chọn ngẫu nhiên làm xét nghiệm hai lần và cả hai lần đều dương tính. Với mỗi người, kết quả của hai lần xét nghiệm độc lập với nhau.
 Hỏi xác suất để người đó mắc bệnh là bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?
 ~ans 86,9 | %
 ~sol
@@ -188,8 +188,8 @@ Vậy xác suất cần tìm khoảng 86,9%. Chỉ sau một lần dương tính
 ~chk
 r=100*.0162/(.0162+.98*.0025)
 
-@ Lần lấy thứ ba sẽ ra màu gì | 3
-Có bốn hộp giống hệt nhau, mỗi hộp chứa 4 viên bi cùng kích thước; hộp thứ $k$ có $k$ viên bi đỏ và $4-k$ viên bi xanh ($k=1,2,3,4$). Chọn ngẫu nhiên một hộp, rồi từ hộp đó lấy lần lượt từng viên bi, mỗi lần lấy xong đều trả lại và trộn đều. Hai lần đầu đều lấy được bi đỏ.
+@ Đoán màu viên bi thứ ba | 3
+Có bốn hộp giống hệt nhau, mỗi hộp chứa 4 viên bi cùng kích thước; hộp thứ $k$ có $k$ viên bi đỏ và $4-k$ viên bi xanh ($k=1,2,3,4$). Người dẫn trò chọn ngẫu nhiên một hộp và không cho ai biết đó là hộp nào, rồi từ hộp đó lấy lần lượt từng viên bi, mỗi lần lấy xong đều trả lại và trộn đều. Hai lần đầu đều lấy được bi đỏ. Các bạn đoán rằng hộp này có nhiều bi đỏ, nên lần sau dễ lại ra bi đỏ.
 Tính xác suất để lần thứ ba cũng lấy được bi đỏ (làm tròn kết quả đến hàng phần trăm).
 ~fig scale=0.9
 \begin{scope}[shift={(0,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=cyan!60] (0.99,0.32) circle (0.26);\filldraw[fill=cyan!60] (1.6,0.32) circle (0.26);\filldraw[fill=cyan!60] (2.21,0.32) circle (0.26);\node[below] at (1.3,0) {Hộp 1};\end{scope}\begin{scope}[shift={(3.4,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=cyan!60] (1.6,0.32) circle (0.26);\filldraw[fill=cyan!60] (2.21,0.32) circle (0.26);\node[below] at (1.3,0) {Hộp 2};\end{scope}\begin{scope}[shift={(6.8,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=cyan!60] (2.21,0.32) circle (0.26);\node[below] at (1.3,0) {Hộp 3};\end{scope}\begin{scope}[shift={(10.2,0)}]\draw[very thick] (0,1.9)--(0,0)--(2.6,0)--(2.6,1.9);\filldraw[fill=do!75] (0.38,0.32) circle (0.26);\filldraw[fill=do!75] (0.99,0.32) circle (0.26);\filldraw[fill=do!75] (1.6,0.32) circle (0.26);\filldraw[fill=do!75] (2.21,0.32) circle (0.26);\node[below] at (1.3,0) {Hộp 4};\end{scope}
@@ -204,9 +204,9 @@ $$ P(D|B)=\dfrac{P(D)}{P(B)}=\dfrac{100}{64}:\dfrac{30}{16}=\dfrac56\approx0,83
 ~chk
 r=sum(k**3 for k in range(1,5))/64/(sum(k*k for k in range(1,5))/16)
 
-@ Khảo sát câu hỏi tế nhị | 3
-Để ước lượng tỉ lệ học sinh từng quay cóp mà không làm lộ câu trả lời của từng người, mỗi học sinh tung kín một đồng xu cân đối. Nếu đồng xu sấp, học sinh trả lời "Có" bất kể thực tế; nếu đồng xu ngửa, học sinh trả lời thật câu hỏi "Bạn đã từng quay cóp chưa?". Kết quả có 62% số học sinh trả lời "Có"; coi tỉ lệ này là xác suất một học sinh trả lời "Có".
-Chọn ngẫu nhiên một học sinh đã trả lời "Có". Hỏi xác suất để học sinh đó thực sự từng quay cóp là bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?
+@ Hỏi điều tế nhị mà không làm ai khó xử | 3
+Làm sao biết được tỉ lệ học sinh từng quay cóp mà không bạn nào sợ bị lộ? Câu lạc bộ Thống kê dùng một mẹo: mỗi học sinh tung kín một đồng xu cân đối. Nếu đồng xu sấp, học sinh trả lời "Có" bất kể thực tế; nếu đồng xu ngửa, học sinh trả lời thật câu hỏi "Bạn đã từng quay cóp chưa?". Người hỏi không biết đồng xu sấp hay ngửa nên không thể suy ra điều gì chắc chắn. Kết quả có 62% số học sinh trả lời "Có"; coi tỉ lệ này là xác suất một học sinh trả lời "Có". Chọn ngẫu nhiên một học sinh đã trả lời "Có".
+Hỏi xác suất để học sinh đó thực sự từng quay cóp là bao nhiêu phần trăm (làm tròn kết quả đến hàng phần mười)?
 ~sfig scale=0.9
 \tikzset{n/.style={circle,draw,thick,fill=nen,minimum size=7.5mm,inner sep=0.5pt},m/.style={midway,fill=white,inner sep=1.3pt}}\coordinate (R) at (0,0);\fill (R) circle (2pt);\node[n] (N0) at (2.9,1.5) {$S$};\draw[thick] (R)--(N0) node[m]{0,5};\node[n] (M00) at (6,1.5) {$B$};\draw[thick] (N0)--(M00) node[m]{1};\node[n] (N1) at (2.9,-1.5) {$N$};\draw[thick] (R)--(N1) node[m]{0,5};\node[n] (M10) at (6,-0.88) {$B$};\draw[thick] (N1)--(M10) node[m]{$p$};\node[n] (M11) at (6,-2.12) {$\overline B$};\draw[thick] (N1)--(M11) node[m]{$1-p$};
 ~ans 38,7 | %
