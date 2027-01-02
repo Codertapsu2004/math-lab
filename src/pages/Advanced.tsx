@@ -43,7 +43,7 @@ function Overview({ g }: { g: number }) {
     <div className="wrap pg adv">
       <span className="kicker">Lộ trình học</span>
       <h1>Dạng nâng cao</h1>
-      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước; {ADV.filter(a => coBo(a.slug)).length} dạng có thêm bộ luyện riêng {SO_CAU} câu trả lời ngắn.</p>
+      <p className="lead">{ADV.length} dạng cho ba lớp, chọn từ đề thi đại học gần đây, đề thi học sinh giỏi của các tỉnh, của Việt Nam và nhiều nước. Mỗi dạng có cách nhận ra, cách nghĩ và bài mẫu với lời giải mở dần từng bước; {ADV.every(a => coBo(a.slug)) ? 'mỗi dạng' : `${ADV.filter(a => coBo(a.slug)).length} dạng`} có thêm bộ luyện riêng {SO_CAU} câu trả lời ngắn.</p>
       <PathTabs on="adv" />
       <GradeCards g={g} />
       <div className="adv-loc" role="group" aria-label="Lọc theo mục tiêu">

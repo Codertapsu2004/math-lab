@@ -421,7 +421,7 @@ def _():
     b=0
     for k in range(1,6): b=(b+10*k)*1.06
     return b
-# ---- HSG các nước và môn Tin ----
+# ---- đề HSG các nước ----
 @ck('duong-di',0)
 def _():
     d={}

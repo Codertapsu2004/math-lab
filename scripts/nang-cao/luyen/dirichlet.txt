@@ -234,7 +234,7 @@ while q:
 r=D[0]
 
 @ Nối dây trong phòng máy | 3
-Phòng máy của trường có 12 máy tính. Thầy quản trị nối một số cặp máy trực tiếp với nhau bằng dây cáp (mỗi cặp nhiều nhất một dây) để truyền dữ liệu cho nhanh. Tuy nhiên, nếu có ba máy đôi một nối trực tiếp với nhau thì tín hiệu sẽ chạy vòng tròn và gây xung đột, nên thầy phải tránh điều đó.
+Phòng máy của trường có 12 máy tính. Thầy quản trị nối một số cặp máy trực tiếp với nhau bằng dây cáp (mỗi cặp nhiều nhất một dây) để truyền dữ liệu cho nhanh. Tuy nhiên, phần mềm điều khiển của phòng máy sẽ báo lỗi mỗi khi có ba máy đôi một nối trực tiếp với nhau, nên thầy phải tránh điều đó.
 Hỏi thầy có thể dùng nhiều nhất bao nhiêu dây cáp?
 ~sfig scale=0.8
 \foreach \i in {1,...,6}{\foreach \j in {1,...,6}{\draw[gray!60] (\i,0)--(\j,2.4);}}
