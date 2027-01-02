@@ -41,6 +41,8 @@ async function loadProfile(uid: string) {
 let started = false
 export function startAuth() {
   if (started) return; started = true
+  // BẢN THỬ: không nối máy chủ tài khoản, chỉ mở phần Dạng nâng cao.
+  useAuth.setState({ mode: 'guest' }); if (location) return
   void getClient().then(async c => {
     if (!c) { useAuth.setState({ mode: 'off' }); return }
     const apply = (s: { user: { id: string; email?: string } } | null) => {

@@ -50,7 +50,7 @@ export function Sol({ t }: { t: string }) {
 /** Hình vẽ TikZ của đề, hiện đúng cỡ đã vẽ (pt) và co lại trên màn hình hẹp. */
 export function Fig({ n }: { n: string }) {
   const wh = (TZ as Record<string, number[]>)[n];
-  return <figure className="ex-fig"><img className="ex-tikz" src={'de-hinh/' + n + '.svg'} alt="Hình vẽ của câu hỏi" loading="lazy" style={wh ? { width: wh[0] * 1.3 + 'pt', aspectRatio: wh[0] + ' / ' + wh[1] } : undefined} /></figure>;
+  return <figure className="ex-fig"><img className="ex-tikz" src={'de-hinh/' + n + '.svg'} alt="Hình vẽ của câu hỏi" style={wh ? { width: wh[0] * 1.3 + 'pt', aspectRatio: wh[0] + ' / ' + wh[1] } : undefined} /></figure>;
 }
 
 /** Bảng số liệu trong đề: ô viết công thức trong \( \). */

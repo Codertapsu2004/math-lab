@@ -13,7 +13,7 @@ import { Fig } from '../ui/Quiz';
 import { useAuth } from '../store/auth';
 import { useLearn, STATE_NAME } from '../store/learn';
 import { PathTabs } from './GradeTabs';
-import { HaiThe, Luyen } from './AdvPractice';
+import { HaiThe, Luyen, TranL } from './AdvPractice';
 
 const TEN: Record<Goal, string> = { dh: 'Thi đại học', hsg: 'Ôn HSG' };
 const URL = '#/lo-trinh/nang-cao/';
@@ -96,8 +96,9 @@ function DungSai({ it }: { it: [string, boolean][] }) {
 
 /** Bài mẫu: tự làm trước, mở dần gợi ý, rồi mở dần từng bước của lời giải. */
 function Bai({ e, i }: { e: AdvEx; i: number }) {
-  const [h, setH] = useState(0);
-  const [k, setK] = useState(0);
+  const mo = /mo|tran/.test(location.search) ? 99 : 0;
+  const [h, setH] = useState(mo);
+  const [k, setK] = useState(mo);
   const N = e.steps.length, xong = k >= N;
   return (
     <article className="card adv-ex" aria-labelledby={'adv-ex-' + i}>
@@ -223,7 +224,30 @@ function Dang({ A }: { A: AdvMeta }) {
   );
 }
 
+function Tran() {
+  const [bs, setBs] = useState<AdvBody[]>([]), [out, setOut] = useState<string[] | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { void Promise.all([10, 11, 12].map(loadAdv)).then(x => setBs(x.flat())); }, []);
+  useEffect(() => {
+    if (!bs.length) return;
+    void document.fonts.ready.then(() => setTimeout(() => {
+      const r: string[] = []; let n = 0;
+      box.current?.querySelectorAll<HTMLElement>('[data-s]').forEach(d => {
+        const lim = d.getBoundingClientRect().right;
+        d.querySelectorAll<HTMLElement>('.katex-base').forEach(b => { n++; if (b.closest('.mb')) { const m = b.closest('.mb')!; if (m.scrollWidth > m.clientWidth + 4 && !r.some(x => x.includes((m.textContent ?? '').slice(0, 30)))) r.push(d.dataset.s + ' [MB +' + (m.scrollWidth - m.clientWidth) + '] ' + (m.textContent ?? '').slice(0, 30)); return; }
+          const over = Math.round(b.getBoundingClientRect().right - lim); if (over > 1) r.push(d.dataset.s + ' [+' + over + '] ' + (b.textContent ?? '').slice(0, 60)); });
+        if (d.scrollWidth > d.clientWidth + 1) r.push(d.dataset.s + ' KHUNG +' + (d.scrollWidth - d.clientWidth));
+        d.querySelectorAll('.katex-error').forEach(x => r.push(d.dataset.s + ' LỖI ' + x.textContent));
+      });
+      setOut([bs.length + ' dạng, ' + n + ' mẩu công thức', ...r]);
+    }, 1500));
+  }, [bs]);
+  if (out) return <pre style={{ whiteSpace: 'pre-wrap', fontSize: 11 }}>{out.join('\n')}</pre>;
+  return <div className="wrap adv" ref={box}>{bs.map(b => <div key={b.slug} data-s={b.slug}>{b.ex.map((e, i) => <Bai key={i} e={e} i={i} />)}<div className="adv-side card">{b.formulas.map(f => <div key={f.k} className="adv-f"><MV t={f.tex} d /></div>)}{[b.lead, b.seen, ...b.know, ...b.sign, ...b.think, ...b.steps, ...b.traps].map((s, i) => <p key={i}><R s={s} /></p>)}</div></div>)}</div>;
+}
 export default function Advanced({ id }: { id: string }) {
+  const tl = location.search.match(/tranl=(\d+)/); if (tl) return <TranL g={+tl[1]} />;
+  if (location.search.includes('tran')) return <Tran />;
   const pg = useAuth(s => s.profile?.grade);
   const A = advBySlug(id), P = id.startsWith('luyen-') ? advBySlug(id.slice(6)) : undefined, m = id.match(/^lop-(10|11|12)$/);
   if (A) return <Dang A={A} />;

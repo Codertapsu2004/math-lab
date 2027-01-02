@@ -66,9 +66,10 @@ function Foot() {
 }
 
 /** Khách chưa đăng nhập xem thử được một bài học, phòng thực hành của bài đó và một bài Toán đời sống, giống Physics Lab. */
-const xemThu = (r: Route) => (r.k === 'lesson' && r.id === '10-16') || (r.k === 'lifeapp' && r.id === 'gia-ban');
+const xemThu = (r: Route) => r.k === 'adv' || (r.k === 'lesson' && r.id === '10-16') || (r.k === 'lifeapp' && r.id === 'gia-ban');
 const nho = (k: string) => { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } };
 
+const chi = new URLSearchParams(location.search).get('mo'), hep = location.search.includes('hep');
 export default function App() {
   const r = useRoute();
   const mode = useAuth(st => st.mode);
@@ -111,8 +112,8 @@ export default function App() {
   return (
     <div className={khach ? 'khach' : ''}>
       <Head k={r.k === 'lesson' && r.lab ? 'lab' : r.k} khach={khach} />
-      {khach && <div className="khach-bar"><div className="wrap">Em đang xem thử. <a href="#/tai-khoan">Đăng nhập hoặc tạo tài khoản</a> để mở mọi bài và lưu tiến độ.</div></div>}
-      <main><Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}>{page}</Suspense></main>
+      {khach && <div className="khach-bar"><div className="wrap">Bản thử phần Dạng nâng cao. Các phần khác xem ở trang chính.</div></div>}
+      <main>{hep && <style>{`body{width:375px}`}</style>}{chi && <style>{`.adv-split,.adv-head,.adv-pick,.adv-crumb,.adv-exs,.adv-exs+p,.adv-nav,.foot,.head,.khach-bar,.adv-out{display:none!important}.adv-ex:not(:has(#adv-ex-${+chi - 1})){display:none}.pg{padding-top:0!important}`}</style>}<Suspense fallback={<div className="wrap pg"><p className="muted">Đang mở…</p></div>}>{page}</Suspense></main>
       <Foot />
       <Chuyen />
     </div>

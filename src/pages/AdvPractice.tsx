@@ -29,7 +29,7 @@ const LOI: Record<Exclude<Cham, 'ok'>, string> = {
 
 function LoiGiai({ c, dong }: { c: Cau; dong: () => void }) {
   const B = buoc(c.sol), N = B.length;
-  const [k, setK] = useState(1);
+  const [k, setK] = useState(/mo|tran/.test(location.search) ? 99 : 1);
   const xong = k >= N;
   return (
     <div className="adv-sol">
@@ -52,7 +52,7 @@ function LoiGiai({ c, dong }: { c: Cau; dong: () => void }) {
 }
 
 function CauHoi({ c, i, l, dat }: { c: Cau; i: number; l: Luu; dat: (i: number, d: { v?: string; s?: Luu['s'][number]; x?: boolean }) => void }) {
-  const [mo, setMo] = useState(false);
+  const [mo, setMo] = useState(/mo|tran/.test(location.search));
   const [kq, setKq] = useState<Cham | null>(null);
   const s = l.s[i], v = l.v[i], id = 'cau-' + (i + 1);
   const kiem = () => { const r = cham(v, c); setKq(r); if (r !== 'so') dat(i, { s: r === 'ok' ? 'ok' : 'no' }); };
@@ -144,4 +144,26 @@ export function Luyen({ A }: { A: AdvMeta }) {
       </nav>
     </div>
   );
+}
+
+export function TranL({ g }: { g: number }) {
+  const [bs, setBs] = useState<{ s: string; b: Bo }[]>([]), [out, setOut] = useState<string[] | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { void Promise.all(advOf(g).map(a => loadBo(a.slug).then(b => ({ s: a.slug, b })))).then(setBs); }, []);
+  useEffect(() => {
+    if (!bs.length) return;
+    void document.fonts.ready.then(() => setTimeout(() => {
+      const r: string[] = []; let n = 0;
+      box.current?.querySelectorAll<HTMLElement>('[data-s]').forEach(d => d.querySelectorAll<HTMLElement>('article').forEach(a => {
+        const ten = d.dataset.s + ' ' + a.id, lim = a.getBoundingClientRect().right - 10;
+        a.querySelectorAll<HTMLElement>('.katex-base').forEach(b => { n++; const m = b.closest('.mb'); if (m) { if (m.scrollWidth > m.clientWidth + 4 && !r.some(x => x.startsWith(ten + ' [MB') && x.includes((m.textContent ?? '').slice(0, 30)))) r.push(ten + ' [MB +' + (m.scrollWidth - m.clientWidth) + '] ' + (m.textContent ?? '').slice(0, 30)); return; }
+          const over = Math.round(b.getBoundingClientRect().right - lim); if (over > 1) r.push(ten + ' [+' + over + '] ' + (b.textContent ?? '').slice(0, 60)); });
+        if (a.scrollWidth > a.clientWidth + 1) r.push(ten + ' KHUNG +' + (a.scrollWidth - a.clientWidth));
+        a.querySelectorAll('.katex-error').forEach(x => r.push(ten + ' LỖI ' + x.textContent));
+      }));
+      setOut([bs.length + ' bộ, ' + n + ' mẩu công thức', ...r]);
+    }, 2500));
+  }, [bs]);
+  if (out) return <pre style={{ whiteSpace: 'pre-wrap', fontSize: 11 }}>{out.join('\n')}</pre>;
+  return <div className="wrap adv" ref={box}>{bs.map(x => <div key={x.s} data-s={x.s}>{x.b.qs.map((c, i) => <CauHoi key={i} c={c} i={i} l={trong()} dat={() => {}} />)}</div>)}</div>;
 }
