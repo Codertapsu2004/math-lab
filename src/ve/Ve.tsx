@@ -135,7 +135,7 @@ function DoThi({ s }: { s: string }) {
       {tcx.map(x => <Duong key={'x' + x} a={1} b={0} c={x} cl="tc" dut />)}{tcy.map(y => { const g = doc(y); return <Cong key={y} f={x => g(x)} cl="tc" />; })}
       {o.truc !== undefined && <Duong a={1} b={0} c={so(o.truc)} cl="tc" dut />}
       {ds.map((d, i) => 'giong' in o && <g key={i} className="ve-giong"><Giong p={d.p} /></g>)}
-      {fs.map((f, i) => <Cong key={i} f={f} cl={MAU[i % 6]} a={Math.max(xa, mh[i].a)} b={Math.min(xb, mh[i].b)} />)}{lo.map((d, i) => <g key={'lo' + i} className="ve-lo"><Ch p={d.p} c="lo" s={d.ten ?? ''} /></g>)}
+      {fs.map((f, i) => <Cong key={i} f={f} cl={MAU['mot' in o ? 0 : i % 6]} a={Math.max(xa, mh[i].a)} b={Math.min(xb, mh[i].b)} />)}{lo.map((d, i) => <g key={'lo' + i} className="ve-lo"><Ch p={d.p} c="lo" s={d.ten ?? ''} /></g>)}
       {(['duong', 'am'] as const).map(t => t in o && <Cong key={t} f={x => { const y = d0(x), z = fs.length > 1 && o[t] === '2' ? y - fs[1](x) : y; return (t === 'duong' ? z > 0 : z < 0) ? y : NaN; }} cl={t === 'duong' ? 'duong' : 'amt'} a={xa} b={xb} />)}
       {tt !== null && <><Cong f={x => dd * (x - tt) + d0(tt)} cl="m2" /><Ch p={[tt, d0(tt)]} c="tot" s={diemChu([tt, d0(tt)])} /></>}
       {ds.map((d, i) => <Ch key={i} p={d.p} c="tot" s={(d.ten ? d.ten + (d.ten.length > 2 ? ' ' : '') : '') + diemChu(d.p)} dy={d.p[1] < 0 ? 17 : -9} />)}
