@@ -1,0 +1,83 @@
+=1
+B $[m;\,m + 2] \subset [-1;\,2]$ khi mút trái không vượt ra ngoài và mút phải không vượt ra ngoài.
+B $m \ge -1$ và $m + 2 \le 2$, tức $-1 \le m \le 0$.
+B Số nguyên: $-1, 0$, có $2$ số.
+T $[a;\,b] \subset [c;\,d]$ khi $c \le a$ và $b \le d$.
+1 Em loại một đầu mút. Cả $m = -1$ (đoạn $[-1;\,1]$) và $m = 0$ (đoạn $[0;\,2]$) đều nằm trong $B$.
+2 Em nhận $m = 1$: đoạn $[1;\,3]$ vượt quá $2$.
+3 Em mới dùng $m \in [-1;\,2]$, quên rằng mút phải là $m + 2$.
+V truc B=[-1,2] ; A với m là −1=[-1,1] ; A với m là 0=[0,2] ; A với m là 1=[1,3]
+=2
+B $|x| \le 2$ với $x$ nguyên: $A = \{-2;\,-1;\,0;\,1;\,2\}$, có $5$ phần tử.
+B Bắt buộc có $0$. Bốn phần tử còn lại, mỗi phần tử có hai khả năng: lấy hoặc không.
+B Số tập con: $2^4 = 16$.
+T Tập có $n$ phần tử có $2^n$ tập con.
+1 $32 = 2^5$ là tổng số tập con, chưa dùng điều kiện chứa $0$.
+2 $8 = 2^3$: em đếm thiếu một phần tử. Ngoài $0$ còn $4$ số.
+3 Em trừ đi một. Tập $\{0\}$ (không lấy thêm số nào) cũng được tính.
+V o 1 2 2 2 2 | viec số 0: bắt buộc; −2: lấy hay không; −1; 1; 2
+=3
+B Cộng ba môn: $25 + 20 + 18 = 63$. Các bạn giỏi hai môn bị tính hai lần nên trừ $10 + 8 + 7 = 25$.
+B Các bạn giỏi cả ba môn vừa bị trừ hết nên cộng lại $5$: $63 - 25 + 5 = 43$.
+B Không giỏi môn nào: $45 - 43 = 2$ bạn.
+T $|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |B \cap C| - |C \cap A| + |A \cap B \cap C|$.
+1 Em quên cộng lại $5$ bạn giỏi cả ba môn: $63 - 25 = 38$, $45 - 38 = 7$.
+2 Em trừ thêm $5$ thay vì cộng: $63 - 25 - 5 = 33$, $45 - 33 = 12$.
+3 Số bạn giỏi ít nhất một môn là $43$, chưa đủ $45$.
+V bang Vùng & Số bạn ; Chỉ Toán & 12 ; Chỉ Văn & 8 ; Chỉ Anh & 8 ; Đúng hai môn & 10 ; Cả ba môn & 5 ; Tổng & 43!
+=4
+B Giao gồm các phần tử có mặt ở cả hai tập: $3$ và $4$.
+T $A \cap B$: thuộc $A$ và thuộc $B$.
+1 Đó là hợp $A \cup B$, lấy tất cả phần tử của hai tập.
+2 Đó là $A \setminus B$, các phần tử chỉ có trong $A$.
+3 Đó là $B \setminus A$.
+V ven 1;2 3;4 5 | to giao
+=5
+B Lấy $A$ rồi bỏ đi những phần tử cũng có trong $B$.
+B $\{1;\,2;\,3;\,4\}$ bỏ $3$ và $4$, còn $\{1;\,2\}$.
+T $A \setminus B$: thuộc $A$ nhưng không thuộc $B$. Thứ tự quan trọng.
+0 Đó là $B \setminus A$, em làm ngược thứ tự.
+2 Đó là $A \cap B$, phần phải bỏ đi.
+3 $5$ không thuộc $A$ nên không thể có trong $A \setminus B$.
+V ven 1;2 3;4 5 | to a
+=6
+B Dấu $\le$ ở $-2$: lấy $-2$, dùng ngoặc vuông.
+B Dấu $<$ ở $5$: không lấy $5$, dùng ngoặc tròn. Kết quả $[-2;\,5)$.
+T Có dấu bằng thì ngoặc vuông, không có dấu bằng thì ngoặc tròn.
+0 Em bỏ mất $-2$, trong khi $-2 \le -2$ đúng.
+1 Em lấy cả $5$, trong khi $5 < 5$ sai.
+3 Em đặt ngược hai loại ngoặc.
+V truc A=[-2,5)
+=7
+B Mút trái của phần chung là số lớn hơn trong $-1$ và $0$: $0$, thuộc cả hai tập nên lấy.
+B Mút phải là số nhỏ hơn trong $3$ và $5$: $3$, thuộc cả hai tập nên lấy. Kết quả $[0;\,3]$.
+T Giao hai khoảng: trái lấy số lớn, phải lấy số nhỏ.
+1 Đó là hợp của hai tập.
+2 Em bỏ mất $0$ và $3$. Cả hai số đều thuộc cả hai tập.
+3 Em bỏ mất $3$: $3 \in (-1;\,3]$ và $3 \in [0;\,5)$.
+V truc A=(-1,3] ; B=[0,5) ; A giao B=[0,3]
+=8
+B Hai tập chồng lên nhau ở đoạn $[1;\,2)$ nên hợp lại liền một mạch.
+B Bắt đầu từ $-\infty$, kết thúc ở $4$ và lấy cả $4$: $(-\infty;\,4]$.
+T Hợp: lấy mọi phần được tô ở ít nhất một tập.
+0 $[1;\,2)$ là giao, phần chung của hai tập.
+2 Em bỏ mất $4$, trong khi $4 \in [1;\,4]$.
+3 Hợp phải rộng hơn từng tập, không thể nhỏ hơn $(-\infty;\,2)$.
+V truc A=(-inf,2) ; B=[1,4] ; A hop B=(-inf,4]
+=9
+B Phần bù trong $\mathbb R$ gồm các số thực không thuộc $[3;\,+\infty)$.
+B Đó là các số $x < 3$. Vì $3$ thuộc tập đã cho nên phần bù không chứa $3$: $(-\infty;\,3)$.
+T Lấy phần bù thì loại ngoặc ở mút bị đổi: vuông thành tròn, tròn thành vuông.
+0 Em giữ nguyên $3$. Số $3$ đã thuộc $[3;\,+\infty)$ nên không thể thuộc phần bù.
+2 $(3;\,+\infty)$ là một phần của tập đã cho, không phải phần bù.
+3 $3$ thuộc tập đã cho.
+V truc A=[3,inf) ; Phần bù=(-inf,3)
+=10
+B Số bạn học thêm ít nhất một môn: $40 - 7 = 33$.
+B $25 + 18 = 43$ đã tính các bạn học cả hai môn hai lần, thừa $43 - 33 = 10$.
+B Vậy có $10$ bạn học cả hai môn.
+T $n(A \cap B) = n(A) + n(B) - n(A \cup B)$.
+1 Kiểm lại phép trừ: $43 - 33 = 10$.
+2 $7$ là số bạn không học môn nào.
+3 Kiểm lại: $40 - 7 = 33$, không phải $32$.
+V ven 15 10 8 | ten Toán, Anh | ngoai 7 | to giao

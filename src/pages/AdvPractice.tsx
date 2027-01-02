@@ -6,6 +6,8 @@ import { buoc, cham, coBo, docLuu, ghiLuu, loadBo, soDung, SO_CAU, trong, type B
 import { Lines, R } from '../ui/AdvText';
 import { Fig } from '../ui/Quiz';
 import { Nhan, Pick } from './Advanced';
+import { DoSai } from '../giai/DoSai';
+import '../styles/ve.css';
 
 const URL = '#/lo-trinh/nang-cao/';
 const MUC = { 1: 'Vận dụng', 2: 'Vận dụng cao', 3: 'Mức HSG' } as const;
@@ -73,6 +75,7 @@ function CauHoi({ c, i, l, dat }: { c: Cau; i: number; l: Luu; dat: (i: number, 
             <div aria-live="polite">
               {s === 'ok' && <p className="fb ok">Chính xác!{l.x[i] ? ' Câu này em đã xem lời giải trước khi làm đúng.' : ''}</p>}
               {s !== 'ok' && (kq || s === 'no') && <p className="fb no">{LOI[kq && kq !== 'ok' ? kq : 'no']}{(!kq || kq === 'no') && /làm tròn/.test(c.q.join(' ')) && ' Chú ý đơn vị và cách làm tròn đề yêu cầu.'}</p>}
+              {s === 'no' && (!kq || kq === 'no') && !mo && <DoSai key={v} buoc={buoc(c.sol).map((b, j) => <Lines key={j} b={b} />)} />}
             </div>
           </div>
           {!mo && <div className="adv-btns"><button type="button" className="tg" onClick={() => { setMo(true); if (s !== 'ok' && !l.x[i]) dat(i, { x: true }); }}>{s === 'ok' ? 'So với lời giải' : 'Mở lời giải từng bước'}</button></div>}

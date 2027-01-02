@@ -1,0 +1,82 @@
+=1
+B Tổng năm điểm bằng $5\cdot 7{,}6 = 38$.
+B $7 + 8 + 6 + 9 = 30$ nên $x = 38 - 30 = 8$.
+T Tổng bằng số trung bình nhân số lượng.
+1 Kiểm lại: $7 + 8 + 6 + 7 + 9 = 37$, trung bình $7{,}4$.
+2 $7 + 8 + 6 + 9 + 9 = 39$, trung bình $7{,}8$.
+3 $7{,}6$ là số trung bình. Bốn điểm kia có trung bình $7{,}5$ nên $x$ phải lớn hơn $7{,}6$.
+V sl cot 6:1 7:1 8:2 9:1 | tb 7.6
+=2
+B Xếp tăng dần: $1;\,3;\,5;\,7;\,9$.
+B Có $5$ số, số đứng giữa là số thứ $3$: $5$.
+T Phải xếp thứ tự trước khi tìm trung vị.
+0 $9$ đứng giữa khi chưa xếp thứ tự.
+1 $3$ là số thứ hai.
+3 $7$ là số thứ tư.
+V sl cot 1:1 3:1 5:1 7:1 9:1 | tv 5
+=3
+B Mẫu đã xếp thứ tự, có $6$ số (chẵn).
+B Trung vị là trung bình của số thứ $3$ và thứ $4$: $\dfrac{7 + 9}2 = 8$.
+T Số lượng chẵn: lấy trung bình cộng hai số đứng giữa.
+0 $7$ mới là số thứ ba.
+2 $9$ mới là số thứ tư.
+3 $7{,}5$ gần với số trung bình ($\tfrac{44}6 \approx 7{,}3$), không phải trung vị.
+V sl cot 2:1 4:1 7:1 9:1 10:1 12:1 | tv 8
+=4
+B Có $9$ số, trung vị là số thứ $5$: $8$.
+B Nửa trên (không kể $8$): $9;\,12;\,15;\,20$. Trung vị của nửa này: $\dfrac{12 + 15}2 = 13{,}5$.
+T $Q_3$ là trung vị của nửa số liệu lớn hơn $Q_2$. Khi $n$ lẻ thì bỏ trung vị ra.
+1 $12$ là một trong hai số giữa của nửa trên, còn phải lấy trung bình với $15$.
+2 $15$ cũng vậy.
+3 $3{,}5$ là $Q_1$, trung vị của nửa dưới $1;\,3;\,4;\,6$.
+V sl hop 1 3.5 8 13.5 20
+=5
+B $8$ số, nửa dưới là $1;\,2;\,3;\,4$.
+B Trung vị của nửa dưới: $\dfrac{2 + 3}2 = 2{,}5$.
+T $Q_1$ là trung vị của nửa số liệu nhỏ.
+0 $2$ là một trong hai số giữa.
+2 $3$ là số còn lại, phải lấy trung bình với $2$.
+3 Em tính trung vị của $1;\,2$, tức là chia nửa thêm lần nữa.
+V sl hop 1 2.5 4.5 6.5 8
+=6
+B $7$ số, trung vị là $7$. Bỏ $7$ ra, nửa trên là $9;\,11;\,13$.
+B Trung vị của nửa trên: $11$.
+T Khi $n$ lẻ, không tính trung vị vào hai nửa.
+0 $9$ là số nhỏ nhất của nửa trên.
+1 Em để cả $7$ vào nửa trên: $7;\,9;\,11;\,13$ có trung vị $10$.
+3 Em lấy trung bình của $11$ và $13$.
+V sl hop 1 3 7 11 13
+=7
+B Tổng giá trị: $1\cdot 2 + 2\cdot 3 + 3\cdot 5 = 23$. Số phần tử: $2 + 3 + 5 = 10$.
+B Trung bình: $\dfrac{23}{10} = 2{,}3$.
+T Nhân mỗi giá trị với tần số của nó rồi chia cho tổng tần số.
+0 Em lấy trung bình của $1, 2, 3$, không dùng tần số.
+2 $2{,}5$ gần trung vị của mẫu, không phải trung bình.
+3 Em cộng $1 + 2 + 3$.
+V sl cot 1:2 2:3 3:5 | tb 2.3
+=8
+B Giá trị bất thường kéo số trung bình lệch hẳn về phía nó.
+B Trung vị chỉ phụ thuộc số đứng giữa nên hầu như không đổi.
+T Có giá trị bất thường: dùng trung vị để đại diện.
+0 Số trung bình bị kéo lên theo giá trị lớn.
+2 Giá trị lớn nhất chính là giá trị bất thường.
+3 Tổng cũng bị kéo lên, và không đại diện cho một phần tử.
+V sl cot 4:1 5:2 6:2 7:1 30:1 | tb 9 | tv 6 | ghi một giá trị 30 kéo số trung bình lên 9, trung vị vẫn là 6
+=9
+B Trước: trung bình $5$, trung vị $5$.
+B Sau khi thêm $100$: trung bình $\dfrac{115}4 = 28{,}75$; trung vị $\dfrac{5 + 6}2 = 5{,}5$.
+B Số trung bình thay đổi nhiều nhất.
+T Số trung bình dùng mọi giá trị nên nhạy với giá trị bất thường.
+1 Trung vị chỉ tăng từ $5$ lên $5{,}5$.
+2 Mẫu không có giá trị nào lặp lại, mốt không thay đổi theo cách đó.
+3 Cả số trung bình và trung vị đều đổi.
+V bang  & Trung bình & Trung vị ; 4, 5, 6 & 5 & 5 ; 4, 5, 6, 100 & 28,75! & 5,5
+=10
+B Xếp $a \le b \le 7 \le d \le e$, tổng $35$. Mốt duy nhất là $10$ nên $10$ xuất hiện ít nhất hai lần: $d = e = 10$.
+B Còn $a + b = 35 - 7 - 20 = 8$.
+B Muốn $a$ lớn nhất: $a = b = 4$ thì $4$ cũng xuất hiện hai lần, tạo thêm một mốt. Vậy $a < b$, $a = 3$, $b = 5$.
+T Mốt duy nhất: không có giá trị nào khác xuất hiện nhiều bằng nó.
+1 $a = 4$ thì $b = 4$: mẫu $4; 4; 7; 10; 10$ có hai mốt.
+2 $a = 2$, $b = 6$ thỏa mãn nhưng chưa phải lớn nhất.
+3 $a = 1$, $b = 7$ thì $7$ xuất hiện hai lần, lại có hai mốt.
+V sl cot 3:1 5:1 7:1 10:2 | tb 7 | tv 7 | mot 10

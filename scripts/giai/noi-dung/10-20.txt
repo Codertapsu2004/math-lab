@@ -1,0 +1,80 @@
+=1
+B Song song thì hệ số tỉ lệ: $\dfrac{m + 1}1 = \dfrac{-2}{-1} = 2$.
+B $m = 1$. Khi đó $d_1$: $2x - 2y + 3 = 0$, tỉ số hệ số tự do là $3 \ne 2$, không trùng.
+T Tìm được $m$ rồi phải kiểm tra hai đường không trùng nhau.
+1 Sai dấu: $\tfrac{-2}{-1} = +2$, không phải $-2$.
+2 Em quên trừ $1$: $m + 1 = 2$.
+3 $m = 0$: $x - 2y + 3 = 0$, hệ số không tỉ lệ với $(1;\,-1)$.
+V mp duong 2x-2y=-3 d₁; duong x-y=-1 d₂ | khung -4 4 -3 4
+=2
+B Điểm trên $Ox$: $M(x;\,0)$. Khoảng cách: $\dfrac{|3x + 2|}{\sqrt{9 + 16}} = \dfrac{|3x + 2|}5 = 2$.
+B $|3x + 2| = 10$ nên $3x + 2 = 10$ hoặc $3x + 2 = -10$.
+B $x = \tfrac83$ hoặc $x = -4$.
+T $|A| = k$ với $k > 0$ cho hai trường hợp $A = k$ và $A = -k$.
+1 Em bỏ sót trường hợp $3x + 2 = -10$.
+2 Em bỏ sót trường hợp $3x + 2 = 10$.
+3 Sai dấu cả hai khi chuyển số $2$.
+V mp A(2.667,0)!; B(-4,0)!; duong 3x-4y=-2 d; H(1.467,1.6); K(-2.8,-1.6); dut AH nhan 2; dut BK nhan 2
+=3
+B Pháp tuyến: $(2;\,1)$ và $(1;\,-2)$.
+B Tích vô hướng $2\cdot 1 + 1\cdot(-2) = 0$ nên hai đường vuông góc.
+T Hai đường vuông góc khi $a_1a_2 + b_1b_2 = 0$.
+0 $\tfrac21 \ne \tfrac1{-2}$ nên không song song.
+1 Trùng nhau thì các hệ số phải tỉ lệ hết.
+3 Tích vô hướng bằng $0$ nên góc đúng bằng $90^\circ$.
+V mp I(1,1); duong 2x+y=3 d₁; duong x-2y=-1 d₂ | khung -3 5 -2 4
+=4
+B Cộng hai phương trình: $2x - 4 = 0$, $x = 2$.
+B Thay vào phương trình đầu: $y = 1$. Giao điểm $(2;\,1)$.
+T Giao điểm là nghiệm của hệ hai phương trình.
+1 Em đổi chỗ $x$ và $y$: $1 - 2 - 1 = -2 \ne 0$.
+2 $(3;\,0)$ thuộc đường thứ nhất nhưng $3 - 0 - 1 = 2 \ne 0$.
+3 $(2;\,-1)$: $2 - 1 - 3 = -2 \ne 0$.
+V mp I(2,1)!; duong x+y=3; duong x-y=1 | khung -2 5 -2 4
+=5
+B Đường qua $A(1;\,1)$: $a(x - 1) + b(y - 1) = 0$. Khoảng cách từ $B(4;\,5)$: $\dfrac{|3a + 4b|}{\sqrt{a^2 + b^2}} = 3$.
+B Bình phương: $9a^2 + 24ab + 16b^2 = 9a^2 + 9b^2$, tức $b(24a + 7b) = 0$.
+B $b = 0$: $x = 1$. $24a = -7b$: chọn $a = 7$, $b = -24$: $7x - 24y + 17 = 0$.
+T Giữ cả $a$ và $b$ để không mất đường thẳng đứng.
+1 Em chỉ nhận trường hợp $b = 0$, bỏ sót $24a + 7b = 0$.
+2 Em đổi vai trò $a$ và $b$: $y = 1$ cách $B$ một khoảng $4$.
+3 Thay $B$: $\dfrac{|12 + 20 - 7|}5 = 5 \ne 3$. Đường này vuông góc với $AB$.
+V mp A(1,1); B(4,5); tron B 3; duong x=1; duong 7x-24y=-17
+=6
+B $d = \dfrac{|3\cdot 1 + 4\cdot 1 + 3|}{\sqrt{3^2 + 4^2}} = \dfrac{10}5 = 2$.
+T $d(M, \Delta) = \dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$.
+1 Em chia cho $3 + 4 = 7$. Mẫu là $\sqrt{9 + 16} = 5$.
+2 $10$ mới là tử số, chưa chia.
+3 Tính lại tử: $3 + 4 + 3 = 10$.
+V mp M(1,1); H(-0.2,-0.6); duong 3x+4y=-3; dam MH nhan 2; vuong MHO; O(-1.8,0.6) | an
+=7
+B $d = \dfrac{|0 - 0 + 2|}{\sqrt{1 + 1}} = \dfrac2{\sqrt2} = \sqrt2$.
+T Với gốc $O$, tử số chỉ còn $|c|$.
+0 Em quên chia cho $\sqrt2$.
+2 Em chia cho $2$: mẫu là $\sqrt{1^2 + (-1)^2} = \sqrt2$.
+3 Em nhân thay vì chia.
+V mp O(0,0); H(-1,1); duong x-y=-2; dam OH nhan √2; A(0,2); vuong OHA
+=8
+B Hai đường song song. Lấy một điểm trên đường thứ nhất: $M(1;\,0)$.
+B $d = \dfrac{|1 + 0 + 4|}{\sqrt{1 + 4}} = \dfrac5{\sqrt5} = \sqrt5$.
+T Khoảng cách hai đường song song: $\dfrac{|c_1 - c_2|}{\sqrt{a^2 + b^2}}$.
+1 Em quên chia cho $\sqrt5$.
+2 Em lấy $|4 - 1| = 3$. Phải lấy $|4 - (-1)| = 5$.
+3 Em chia $5$ cho $5$: mẫu là $\sqrt5$.
+V mp M(1,0); H(0,-2); duong x+2y=1; duong x+2y=-4; dam MH nhan √5
+=9
+B Pháp tuyến $(m;\,1)$ và $(1;\,-2)$.
+B Vuông góc: $m\cdot 1 + 1\cdot(-2) = 0$, $m = 2$.
+T Vuông góc: tích vô hướng hai pháp tuyến bằng $0$.
+1 Sai dấu khi chuyển vế.
+2 Em nhân ngược: $m\cdot 2 = 1$.
+3 $m = -\tfrac12$ là điều kiện song song: $\tfrac m1 = \tfrac1{-2}$.
+V mp duong 2x+y=1 d₁; duong x-2y=0 d₂; I(0.4,0.2) | khung -3 4 -2 3
+=10
+B $\cos\varphi = \dfrac{|a_1a_2 + b_1b_2|}{\sqrt{a_1^2 + b_1^2}\sqrt{a_2^2 + b_2^2}}$.
+B Tử: $|1\cdot 2 + 2\cdot(-1)| = 0$, nên $\cos\varphi = 0$, góc $90^\circ$.
+T $\cos\varphi = 0$ nghĩa là hai đường vuông góc.
+1 $\cos\varphi = 1$ khi hai đường song song hoặc trùng.
+2 Em quên dấu trừ: $2 + 2 = 4$, chia $5$.
+3 Kiểm lại tử: $2 - 2 = 0$.
+V mp duong x+2y=0; duong 2x-y=-3; I(-1.2,0.6) | khung -4 3 -2 3

@@ -1,0 +1,83 @@
+=1
+B $|\vec a + \vec b|^2 = |\vec a|^2 + |\vec b|^2 + 2\vec a\cdot\vec b$.
+B $16 = 4 + 9 + 2\vec a\cdot\vec b$, suy ra $2\vec a\cdot\vec b = 3$.
+B $\vec a\cdot\vec b = \tfrac32$.
+T Bình phương độ dài bằng bình phương vô hướng: $|\vec u|^2 = \vec u\cdot\vec u$.
+1 $3$ là $2\vec a\cdot\vec b$, còn phải chia $2$.
+2 $16 - 13 = 3$, rồi chia $2$ được $1{,}5$.
+3 $6 = 2\cdot 3$ là khi hai vectơ cùng hướng, lúc đó $|\vec a + \vec b| = 5$.
+V mp O(0,0); A(2,0); C(2.75,2.905); vt OA nhan 2; vt AC nhan 3; vt OC nhan 4 | an | ghi ba cạnh tam giác: 2, 3 và 4
+=2
+B $\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos(\vec a, \vec b) = 3\cdot 4\cdot\cos60^\circ$.
+B $= 12\cdot\tfrac12 = 6$.
+T $\cos60^\circ = \tfrac12$.
+0 Em quên nhân $\cos60^\circ$.
+2 Em dùng $\sin60^\circ = \tfrac{\sqrt3}2$.
+3 Góc $60^\circ$ nhọn nên tích dương. Dấu âm ứng với $120^\circ$.
+V mp O(0,0); A(3,0); B(2,3.464); H(2,0); vt OA nhan 3; vt OB nhan 4; dut BH; vuong BHA; goc AOB 60° | an | ghi hình chiếu của b lên a dài 2, tích bằng 3·2 = 6
+=3
+B Nhân hoành độ với hoành độ, tung độ với tung độ rồi cộng.
+B $1\cdot 3 + 2\cdot(-1) = 3 - 2 = 1$.
+T $(x;\,y)\cdot(x';\,y') = xx' + yy'$.
+1 Em quên dấu âm: $3 + 2 = 5$.
+2 Em trừ sai thứ tự: $3 - 2 = 1$.
+3 Em nhân chéo: $1\cdot(-1) + \ldots$. Phải nhân cùng loại tọa độ.
+V mp O(0,0); A(1,2); B(3,-1); vt OA nhan a; vt OB nhan b
+=4
+B $\overrightarrow{AB} = (3;\,1)$, $\overrightarrow{AC} = (1;\,3)$.
+B Tích vô hướng: $3\cdot 1 + 1\cdot 3 = 6$. Độ dài: $\sqrt{10}$ và $\sqrt{10}$.
+B $\cos A = \dfrac6{10} = \tfrac35$.
+T $\cos A = \dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{AB\cdot AC}$, cả hai vectơ xuất phát từ $A$.
+1 $\tfrac45$ là $\sin A$.
+2 Em dùng $\overrightarrow{BA}\cdot\overrightarrow{AC}$. Hai vectơ phải cùng xuất phát từ $A$.
+3 Kiểm lại: tử $6$, mẫu $10$.
+V mp A(1,2); B(4,3); C(2,5); doan BC; vt AB; vt AC; goc BAC A
+=5
+B Vuông góc khi tích vô hướng bằng $0$: $2\cdot 3 + m\cdot(-6) = 0$.
+B $6 - 6m = 0$, $m = 1$.
+T $\vec a \perp \vec b \Leftrightarrow \vec a\cdot\vec b = 0$.
+1 Sai dấu khi chuyển vế: $6 = 6m$.
+2 $m = 4$: $6 - 24 = -18 \ne 0$.
+3 $m = -4$ là điều kiện cùng phương: $\tfrac23 = \tfrac m{-6}$.
+V mp O(0,0); A(2,1); B(3,-6); vt OA nhan a; vt OB nhan b; vuong AOB
+=6
+B $\vec a\cdot\vec b = 1$, $|\vec a| = \sqrt2$, $|\vec b| = 1$.
+B $\cos = \dfrac1{\sqrt2} = \dfrac{\sqrt2}2$, góc $45^\circ$.
+T $(1;\,1)$ nằm trên tia phân giác của góc phần tư thứ nhất.
+0 $\cos30^\circ = \tfrac{\sqrt3}2$.
+2 $\cos60^\circ = \tfrac12$. Em quên khai căn khi tính $|\vec a|$.
+3 Tích vô hướng bằng $1 \ne 0$ nên không vuông góc.
+V mp O(0,0); A(1,1); B(1,0); vt OA nhan a; vt OB nhan b; goc BOA 45°
+=7
+B Hai vectơ cùng xuất phát từ $A$ nên góc giữa chúng là $\widehat{BAC} = 60^\circ$.
+B $a\cdot a\cdot\cos60^\circ = \dfrac{a^2}2$.
+T Góc giữa hai vectơ đo khi đặt chúng chung điểm đầu.
+0 Em quên nhân $\cos60^\circ$.
+2 Dấu âm là của $\overrightarrow{AB}\cdot\overrightarrow{BC}$ (góc $120^\circ$).
+3 Em dùng $\sin60^\circ$.
+V mp A(0,0); B(4,0); C(2,3.464); doan BC; vt AB; vt AC; goc BAC 60° | an
+=8
+B Đưa về chung điểm đầu: dời $\overrightarrow{AB}$ tới $B$ thành $\overrightarrow{BD}$. Góc $\widehat{DBC} = 180^\circ - 60^\circ = 120^\circ$.
+B $a\cdot a\cdot\cos120^\circ = -\dfrac{a^2}2$.
+T Hai vectơ nối đuôi nhau thì góc giữa chúng bù với góc của tam giác.
+0 Em lấy góc $60^\circ$ của tam giác. $\overrightarrow{AB}$ và $\overrightarrow{BC}$ không chung điểm đầu.
+2 Em quên nhân $\cos$.
+3 Chỉ bằng $0$ khi vuông góc.
+V mp A(0,0); B(4,0); C(2,3.464); D(8,0); dut AC; vt AB; vt BC; dut BD; goc DBC 120° | an
+=9
+B $BM = 2MC$: $\overrightarrow{AM} = \tfrac13\overrightarrow{AB} + \tfrac23\overrightarrow{AC}$.
+B $\overrightarrow{AB}\cdot\overrightarrow{AC} = 2\cdot 3\cdot\tfrac12 = 3$.
+B $AM^2 = \tfrac19\cdot 4 + \tfrac49\cdot 9 + 2\cdot\tfrac13\cdot\tfrac23\cdot 3 = \tfrac49 + 4 + \tfrac43 = \tfrac{52}9$, $AM = \dfrac{2\sqrt{13}}3$.
+T Tính độ dài bằng cách bình phương vô hướng.
+1 Em khai căn sai: $\sqrt{52} = 2\sqrt{13}$.
+2 $\sqrt7$ là độ dài $BC$.
+3 Em trừ số hạng cuối nên được $\tfrac{28}9$. Phải cộng: $\tfrac49 + \tfrac{36}9 + \tfrac{12}9 = \tfrac{52}9$.
+V mp A(0,0); B(2,0); C(1.5,2.598); M(1.667,1.732); doan AB nhan 2; doan AC nhan 3; doan BC; dam AM nhan ?; goc BAC 60° | an
+=10
+B $\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\varphi$, hai độ dài đều dương.
+B Tích âm nên $\cos\varphi < 0$, góc lớn hơn $90^\circ$.
+T Tích dương: góc nhọn. Tích bằng $0$: góc vuông. Tích âm: góc tù (hoặc $180^\circ$).
+0 Góc nhọn có $\cos > 0$, tích dương.
+1 Góc vuông có tích bằng $0$.
+3 Góc $0^\circ$ có $\cos = 1$, tích dương lớn nhất.
+V mp O(0,0); A(4,0); B(-2,2.6); vt OA nhan a; vt OB nhan b; goc AOB φ | an

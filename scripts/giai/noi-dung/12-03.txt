@@ -1,0 +1,82 @@
+=1
+B Tập xác định: $x \ge -1$, $x \ne -1$, $x \ne 3$ (mẫu bằng $(x + 1)(x - 3)$), tức $x > -1$ và $x \ne 3$.
+B Rút gọn: $y = \dfrac{\sqrt{x + 1}}{(x + 1)(x - 3)} = \dfrac1{(x - 3)\sqrt{x + 1}}$.
+B $x \to -1^+$: mẫu tiến tới $0$ nên $y \to -\infty$. $x \to 3$: $y \to \pm\infty$. $x \to +\infty$: $y \to 0$. Có $3$ tiệm cận: $x = -1$, $x = 3$, $y = 0$.
+T Mẫu bằng $0$ tại $x_0$ chưa chắc là tiệm cận. Phải kiểm tra giới hạn tại $x_0$ có bằng $\pm\infty$ không.
+1 Em bỏ sót $x = -1$ vì nghĩ tử cũng bằng $0$. Sau rút gọn, $\sqrt{x + 1}$ vẫn còn ở mẫu nên $y \to -\infty$.
+2 Em mới tìm được một đường. Xét cả $x \to -1^+$, $x \to 3$ và $x \to +\infty$.
+3 Chỉ có một phía $x \to +\infty$ (vì $x > -1$), nên chỉ một tiệm cận ngang $y = 0$.
+V dt 1/((x-3)*sqrt(x+1)) | tc x=-1 x=3 y=0 | xd -0.999 12 | khung -2.5 9 -3.5 3.5
+=2
+B Tiệm cận ngang: $y = \dfrac{\text{hệ số } x \text{ ở tử}}{\text{hệ số } x \text{ ở mẫu}} = m$. Vậy $m = 2$.
+B Tiệm cận đứng: mẫu bằng $0$ khi $x = m = 2$. Tử $2\cdot 2 + 1 = 5 \ne 0$ nên nhận.
+T $y = \dfrac{ax + b}{cx + d}$: tiệm cận ngang $y = \dfrac ac$, tiệm cận đứng $x = -\dfrac dc$.
+1 Mẫu là $x - m$, nghiệm là $x = m = 2$, không phải $-2$.
+2 Mẫu $x - 2$ tại $x = 1$ bằng $-1$, khác $0$.
+3 $y = 2$ là tiệm cận ngang đề đã cho. Tiệm cận đứng phải có dạng $x = \ldots$
+V dt (2x+1)/(x-2) | tc x=2 y=2 | khung -6 9 -5 9
+=3
+B Bậc tử nhỏ hơn bậc mẫu nên luôn có tiệm cận ngang $y = 0$. Cần đúng một tiệm cận đứng.
+B $m > 1$: mẫu vô nghiệm, không có tiệm cận đứng. $m < 1$: mẫu có hai nghiệm khác $1$, có hai tiệm cận đứng.
+B $m = 1$: $y = \dfrac{x - 1}{(x - 1)^2} = \dfrac1{x - 1}$, có đúng một. Vậy chỉ có $m = 1$.
+T Mẫu $x^2 - 2x + m$ có $\Delta' = 1 - m$.
+1 Em tưởng có thêm giá trị làm $x = 1$ là nghiệm của mẫu để triệt tiêu, nhưng $1 - 2 + m = 0$ cũng cho $m = 1$.
+2 Với $m = 1$ thì $y = \tfrac1{x - 1}$ có tiệm cận $x = 1$ và $y = 0$, đúng hai đường.
+3 Với $m < 1$ có tới ba đường, với $m > 1$ chỉ có một đường.
+V dt 1/(x-1) ; (x-1)/(x^2-2x-3) | tc x=1 | khung -4 6 -4 4 | ghi m = 1 có một tiệm cận đứng; m = −3 có hai tiệm cận đứng x = −1 và x = 3
+=4
+B Mẫu $x^2 - 1 = (x - 1)(x + 1)$, tử $x + 1$. Rút gọn $y = \dfrac1{x - 1}$ với $x \ne -1$.
+B $x \to 1$: $y \to \pm\infty$, là tiệm cận đứng. $x \to -1$: $y \to -\tfrac12$, không phải tiệm cận.
+T Nghiệm của mẫu mà cũng là nghiệm của tử (cùng bậc) thì bị triệt tiêu, đồ thị chỉ thủng một điểm.
+1 Em đếm cả $x = -1$. Tử cũng bằng $0$ tại đó nên giới hạn là $-\tfrac12$, hữu hạn.
+2 $x = 1$: tử bằng $2 \ne 0$, mẫu bằng $0$ nên có tiệm cận.
+3 Mẫu bậc hai có nhiều nhất hai nghiệm.
+V dt 1/(x-1) | tc x=1 y=0 | diem (-1,-0.5) | khung -5 6 -4 4 | ghi tại x = −1 đồ thị bị thủng một điểm
+=5
+B $y - (x + 2) = \dfrac1x$.
+B $x \to \pm\infty$ thì $\dfrac1x \to 0$, nên tiệm cận xiên là $y = x + 2$.
+T $y = ax + b$ là tiệm cận xiên khi $\lim\limits_{x \to \pm\infty}[f(x) - (ax + b)] = 0$.
+1 Hiệu $y - x = 2 + \tfrac1x \to 2$, không tiến tới $0$. Em bỏ quên số $2$.
+2 $x = 0$ là tiệm cận đứng.
+3 Khi $x \to +\infty$ thì $y \to +\infty$ nên không có tiệm cận ngang.
+V dt x+2+1/x | tc x=0 y=x+2 | khung -6 6 -5 9
+=6
+B Chia tử cho mẫu: $x^2 = (x - 1)(x + 1) + 1$ nên $y = x + 1 + \dfrac1{x - 1}$.
+B Khi $x \to \pm\infty$, $\dfrac1{x - 1} \to 0$. Tiệm cận xiên $y = x + 1$.
+T Bậc tử hơn bậc mẫu đúng $1$ thì có tiệm cận xiên, tìm bằng phép chia đa thức.
+1 Hiệu $y - x = \dfrac x{x - 1} \to 1$, không tiến tới $0$.
+2 Em nhầm dấu khi chia: $(x - 1)(x - 1) = x^2 - 2x + 1$, không khớp với $x^2$.
+3 Hệ số góc $a = \lim \dfrac yx = \lim \dfrac x{x - 1} = 1$, không phải $2$.
+V dt x^2/(x-1) | tc x=1 y=x+1 | khung -5 7 -5 10
+=7
+B Hệ số của $x$ ở tử là $-4$, ở mẫu là $2$.
+B Tiệm cận ngang $y = \dfrac{-4}2 = -2$.
+T Viết tử và mẫu theo thứ tự $ax + b$ trước khi lấy tỉ số hệ số.
+1 Em quên dấu trừ: tử là $1 - 4x$ nên hệ số của $x$ là $-4$.
+2 $1$ là tỉ số hai hệ số tự do $\tfrac11$, đó là giá trị tại $x = 0$.
+3 $-\tfrac12$ là nghiệm của mẫu, cho tiệm cận đứng $x = -\tfrac12$.
+V dt (1-4x)/(2x+1) | tc x=-0.5 y=-2 | khung -5 4 -7 3
+=8
+B Cần mẫu bằng $0$ tại $x = 1$ và tử khác $0$ tại đó.
+B $y = \dfrac x{x - 1}$: mẫu bằng $0$, tử bằng $1$. Đúng.
+T $x = x_0$ là tiệm cận đứng khi $\lim y = \pm\infty$ tại $x_0$.
+1 Mẫu là $x$, tiệm cận đứng là $x = 0$.
+2 Đa thức không có tiệm cận.
+3 $\dfrac{x^2 - 1}{x - 1} = x + 1$ khi $x \ne 1$: giới hạn tại $1$ bằng $2$, hữu hạn. || dt x+1 | diem (1,2) | ghi chỉ thủng một điểm, không có tiệm cận
+V dt x/(x-1) | tc x=1 y=1 | khung -5 6 -4 5
+=9
+B Khi $t \to +\infty$, $e^{-t} \to 0$ nên $60e^{-t} \to 0$.
+B $T(t) \to 20$. Tiệm cận ngang $T = 20$.
+T $\lim\limits_{t \to +\infty} e^{-t} = 0$.
+1 $80 = 20 + 60$ là nhiệt độ lúc $t = 0$.
+2 $60$ là phần chênh lệch lúc đầu, phần này giảm dần về $0$.
+3 Em quên cộng $20$. Vật nguội về nhiệt độ phòng $20$, không về $0$.
+V dt 20+60*e^(-x) | xd 0 7 | tc y=20 | khung -0.7 7 -8 90 | leo | diem (0,80)
+=10
+B Mẫu $x^2 - 4 = 0$ khi $x = \pm2$, tử khác $0$: hai tiệm cận đứng.
+B Bậc tử nhỏ hơn bậc mẫu: $y \to 0$, một tiệm cận ngang $y = 0$. Tổng $3$.
+T Bậc tử nhỏ hơn bậc mẫu thì tiệm cận ngang là $y = 0$.
+1 Em quên tiệm cận ngang $y = 0$, hoặc quên một trong hai nghiệm $\pm2$.
+2 Kiểm lại $x^2 = 4$ có hai nghiệm $x = 2$ và $x = -2$.
+3 Hai phía $x \to +\infty$ và $x \to -\infty$ cùng cho $y = 0$, chỉ tính một đường.
+V dt 2x/(x^2-4) | tc x=-2 x=2 y=0 | khung -6 6 -4 4

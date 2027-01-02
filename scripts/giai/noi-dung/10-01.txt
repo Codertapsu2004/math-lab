@@ -1,0 +1,81 @@
+=1
+B $P$ đúng khi $x^2 - 2mx + 4 > 0$ với mọi $x$.
+B Viết $x^2 - 2mx + 4 = (x - m)^2 + 4 - m^2$. Nhỏ nhất bằng $4 - m^2$ (khi $x = m$), nên cần $4 - m^2 > 0$.
+B $-2 < m < 2$, số nguyên: $-1, 0, 1$, có $3$ số.
+T Mệnh đề "với mọi" đúng khi không có trường hợp nào sai.
+1 Em nhận cả $m = \pm2$. Khi $m = 2$: $x^2 - 4x + 4 = (x - 2)^2$ bằng $0$ tại $x = 2$, mà $0 > 0$ sai.
+2 Em nhận thêm một đầu mút. Cả $m = 2$ và $m = -2$ đều phải loại.
+3 Em bỏ sót một số, thường là $m = 0$: $x^2 + 4 > 0$ luôn đúng.
+V dt x^2-2x+4 ; x^2-4x+4 ; x^2-6x+4 | khung -2 6 -5.5 7 | ghi m = 1 nằm trên trục hoành; m = 2 chạm; m = 3 có phần nằm dưới
+=2
+B $P(1) = 3$, $P(2) = 7$, $P(3) = 13$ là số nguyên tố. $P(4) = 21 = 3\cdot 7$ không nguyên tố.
+B Chỉ một trường hợp sai là đủ để mệnh đề "với mọi $n$" sai.
+T Muốn chỉ ra mệnh đề $\forall$ sai: tìm một phản ví dụ.
+1 $P(1)$: $1 + 1 + 1 = 3$ là số nguyên tố nên mệnh đề đúng. Đề hỏi mệnh đề sai.
+2 $P(3)$: $9 + 3 + 1 = 13$ là số nguyên tố nên đúng.
+3 Chỉ cần một $n$ thỏa mãn, ví dụ $n = 1$, nên mệnh đề "tồn tại" đúng.
+V bang n & 1 & 2 & 3 & 4 ; n²+n+1 & 3 & 7 & 13 & 21! ; Nguyên tố? & có & có & có & không!
+=3
+B (1) Thử $x = \tfrac12$: $\tfrac14 \ge \tfrac12$ sai, nên (1) sai. (2) $x^2 = 2$ cho $x = \pm\sqrt2$ không phải số hữu tỉ, nên (2) sai.
+B (3) $n^2$ chia cho $3$ dư $0$ hoặc $1$, nên $n^2 + 1$ dư $1$ hoặc $2$: (3) đúng. (4) $x = \tfrac12$: $\tfrac12 > \tfrac14$ đúng.
+B Có $2$ mệnh đề đúng.
+T $\forall$: cần đúng hết. $\exists$: chỉ cần một trường hợp đúng.
+1 Em bỏ sót một mệnh đề đúng. Xem lại (3) và (4).
+2 Em tính nhầm (1) hoặc (2) là đúng. (1) sai với các số nằm giữa $0$ và $1$.
+3 (1) và (2) đều sai, mỗi mệnh đề có lí do riêng ở phần lời giải.
+V dt x^2 ; x | khung -1.5 2 -0.8 2.6 | diem (0.5,0.25) ; (0.5,0.5) | ghi giữa 0 và 1, x² nằm dưới x
+=4
+B $P$: "$2 > 3$" sai. $Q$: "$4 < 5$" đúng.
+B $P \Rightarrow Q$ chỉ sai khi $P$ đúng mà $Q$ sai. Ở đây $P$ sai nên $P \Rightarrow Q$ đúng.
+T Mệnh đề kéo theo chỉ sai trong một trường hợp: giả thiết đúng, kết luận sai.
+0 $2 > 3$ là sai.
+1 $Q$ đúng, $P$ sai: đây đúng là trường hợp duy nhất làm mệnh đề kéo theo sai.
+3 Tương đương cần hai mệnh đề cùng đúng hoặc cùng sai. Ở đây một đúng, một sai.
+V bang P & Q & P⇒Q & Q⇒P ; Đúng & Đúng & Đúng & Đúng ; Đúng & Sai & Sai & Đúng ; Sai & Đúng & Đúng! & Sai ; Sai & Sai & Đúng & Đúng | ghi bài này ứng với dòng P sai, Q đúng
+=5
+B Mệnh đề có dạng $P \Rightarrow Q$ với $P$: "$ABC$ đều", $Q$: "$ABC$ cân".
+B Mệnh đề đảo là $Q \Rightarrow P$: "Nếu $ABC$ cân thì nó đều".
+T Mệnh đề đảo đổi chỗ giả thiết và kết luận. Mệnh đề đúng có thể có mệnh đề đảo sai.
+1 Đây là phủ định cả hai vế ($\overline P \Rightarrow \overline Q$), không phải đảo.
+2 Đây là mệnh đề phản đảo ($\overline Q \Rightarrow \overline P$), vừa đổi chỗ vừa phủ định.
+3 Đây là mệnh đề "P và Q", không có dạng nếu thì.
+V bang Ba cạnh & Đều? & Cân? ; 3, 3, 3 & có & có ; 3, 3, 2 & không! & có ; 3, 4, 5 & không & không | ghi tam giác cạnh 3, 3, 2 cân mà không đều, nên mệnh đề đảo sai
+=6
+B Phủ định của $\forall$ là $\exists$.
+B Phủ định của "$> 0$" là "$\le 0$". Vậy được $\exists x \in \mathbb R,\ x^2 + 1 \le 0$.
+T $\overline{\forall x, P(x)}$ là $\exists x, \overline{P(x)}$.
+0 Em quên đổi $\forall$ thành $\exists$.
+1 Em quên phủ định dấu $>$.
+3 Phủ định của $>$ là $\le$, phải có cả dấu bằng.
+V bang Mệnh đề & Phủ định ; ∀ & ∃ ; ∃ & ∀ ; > & ≤ ; ≥ & < ; = & ≠
+=7
+B Xét $n^2 - n = n(n - 1)$. Với $n = 0$ hoặc $n = 1$ tích bằng $0$, với $n \ge 2$ tích dương.
+B Vậy $n^2 \ge n$ với mọi số tự nhiên $n$.
+T Chứng minh $A \ge B$ bằng cách xét dấu của $A - B$.
+0 Sai tại $x = 0$: $0^2 = 0$, không lớn hơn $0$.
+1 $x^2 = 3$ cho $x = \pm\sqrt3$, không phải số tự nhiên.
+3 $x^2 + 1 \ge 1 > 0$ nên không thể bằng $0$.
+V bang n & 0 & 1 & 2 & 3 & 4 ; n² & 0 & 1 & 4 & 9 & 16 | ghi n² không bao giờ nhỏ hơn n khi n là số tự nhiên
+=8
+B Thay từng giá trị vào $x^2 - 3x + 2$.
+B $x = 2$: $4 - 6 + 2 = 0$, đúng.
+T Mệnh đề chứa biến trở thành mệnh đề đúng hoặc sai khi thay giá trị cụ thể.
+0 $x = 0$: $0 - 0 + 2 = 2 \ne 0$.
+2 $x = 3$: $9 - 9 + 2 = 2 \ne 0$.
+3 $x = -1$: $1 + 3 + 2 = 6 \ne 0$. Chú ý $-3\cdot(-1) = +3$.
+V dt x^2-3x+2 | diem (1,0) ; (2,0) ; (0,2) ; (3,2) | khung -1.5 5 -1 5
+=9
+B Định lí dạng $P \Rightarrow Q$: $P$ là điều kiện đủ để có $Q$, $Q$ là điều kiện cần để có $P$.
+B $P$: "$a, b$ cùng chia hết cho $3$", $Q$: "$a + b$ chia hết cho $3$". Vậy $P$ là điều kiện đủ để có $Q$.
+T Có $P$ thì chắc chắn có $Q$: $P$ đủ. Không có $Q$ thì không thể có $P$: $Q$ cần.
+0 Ngược lại. $a = 1$, $b = 2$ không chia hết cho $3$ mà tổng vẫn chia hết, nên $P$ không cần.
+1 $a + b$ chia hết cho $3$ chưa đủ để kết luận: $1 + 2 = 3$.
+3 Muốn cần và đủ thì mệnh đề đảo cũng phải đúng, mà $a = 1$, $b = 2$ cho thấy đảo sai.
+V bang a & b & a+b & a, b chia hết cho 3? & a+b chia hết cho 3? ; 3 & 6 & 9 & có & có ; 1 & 2 & 3 & không & có!
+=10
+B Tam giác có ba cạnh bằng nhau thì ba góc bằng nhau, và ngược lại. Hai chiều đều đúng.
+T $P \Leftrightarrow Q$ đúng khi cả $P \Rightarrow Q$ và $Q \Rightarrow P$ đều đúng.
+0 Chiều ngược sai: $x = -3$ có $x^2 = 9 > 4$ nhưng $-3 > 2$ sai.
+1 Chiều ngược sai: hình chữ nhật có $4$ góc vuông nhưng chưa chắc là hình vuông.
+2 Chiều thuận sai: $x^2 = 9$ còn có nghiệm $x = -3$.
+V mp A(0,0); B(4,0); C(2,3.464); doan ABC; doan CA; goc BAC 60°; goc ABC 60°; goc BCA 60° | an

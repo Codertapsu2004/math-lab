@@ -4,9 +4,12 @@ import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
 import { Page, Summary, Judge, Drill, rnd, pickOne, mix, type DrillQ } from '../../ui/kit';
 import { Plane } from '../../ui/Plane';
-import { Out, Line, ineqTex, flip, type Ineq, type Sign } from '../../ui/Half';
+import { Out, Line, ineqTex, flip, lhs, type Ineq, type Sign } from '../../ui/Half';
+import { num } from '../../lib/fmt';
 import { Budget, DrawHP, HalfLab } from './lab';
 import { Quiz15 } from './quiz';
+import { BamMien } from '../l10-04/nhieu';
+import { BoThem } from '../../ui/CauHoi';
 
 function gen(): DrillQ {
   let a = rnd(-3, 3), b = rnd(-3, 3);
@@ -15,12 +18,16 @@ function gen(): DrillQ {
   const s: Sign = pickOne(['<', '<=', '>', '>=']);
   const q: Ineq = { a, b, c, s };
   const strictSwap: Sign = ({ '<': '<=', '<=': '<', '>': '>=', '>=': '>' } as const)[s];
-  const o = [ineqTex(q), ineqTex({ ...q, s: flip(strictSwap) }), ineqTex({ ...q, s: strictSwap }), ineqTex({ ...q, c: c === 0 ? 2 : -c })];
-  const [opts, ans] = mix([...new Set(o)].map(t => <M t={t} />));
+  const diem: [number, number] = a ? [Math.round(((c - 0) / a) * 100) / 100, 0] : [0, Math.round((c / b) * 100) / 100], ngat = s === '<' || s === '>';
+  const o: [string, React.ReactNode][] = [[ineqTex(q), null],
+    [ineqTex({ ...q, s: flip(strictSwap) }), <>Ngược phía. Lấy một điểm trong phần không tô thay vào bất phương trình em chọn thì được kết quả sai.</>],
+    [ineqTex({ ...q, s: strictSwap }), <>Đúng phía nhưng nhầm bờ. Bờ trong hình vẽ nét {ngat ? 'đứt nên không có dấu bằng' : 'liền nên phải có dấu bằng'}.</>],
+    [ineqTex({ ...q, c: c === 0 ? 2 : -c }), <>Sai bờ. Đường trong hình đi qua <M t={`(${num(diem[0])};\\,${num(diem[1])})`} />, còn đường <M t={`${lhs(a, b)} = ${num(c === 0 ? 2 : -c)}`} /> thì không.</>]];
+  const [pa, ans] = mix(o.filter((x, i) => o.findIndex(y => y[0] === x[0]) === i)), opts = pa.map(x => <M t={x[0]} />);
   return {
     q: <><p style={{ margin: '0 0 6px' }}>Phần không bị tô là miền nghiệm (nét đứt: không kể bờ, nét liền: kể cả bờ). Đó là miền nghiệm của bất phương trình nào?</p>
       <div style={{ maxWidth: 420 }}><Plane v={{ x0: -5, x1: 5, y0: -4, y1: 4 }} H={300}><Out q={q} /><Line a={a} b={b} c={c} dash={s === '<' || s === '>'} /></Plane></div></>,
-    opts, ans, why: <>Lấy một điểm trong phần không tô (ví dụ gốc O nếu nó không nằm trên bờ) thay vào để chọn dấu, rồi nhìn nét của bờ: <M t={ineqTex(q)} />.</>,
+    opts, ans, sai: pa.map(x => x[1]), why: <>Lấy một điểm trong phần không tô (ví dụ gốc O nếu nó không nằm trên bờ) thay vào để chọn dấu, rồi nhìn nét của bờ: <M t={ineqTex(q)} />.</>,
   };
 }
 
@@ -104,6 +111,11 @@ export default function L10_03({ part }: { part?: string }) {
     { id: 'luyen-tap', t: 'Luyện tập: đọc miền nghiệm từ hình', el: <>
       <p>Mỗi câu là một hình mới do máy vẽ. Chọn bất phương trình đúng.</p>
       <Drill gen={gen} />
+    </> },
+    { id: 'nhieu-bo', t: 'Nhiều đường thẳng trên cùng một hình', el: <>
+      <p>Trong đề, hình thường có nhiều đường thẳng cùng lúc. Mỗi đường chia mặt phẳng làm hai phía, em xét lần lượt từng đường rồi lấy phần chung.</p>
+      <BamMien hai />
+      <BoThem id="10-3" />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
     { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-2" next="10-4" items={[

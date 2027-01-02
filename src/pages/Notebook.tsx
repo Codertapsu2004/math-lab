@@ -9,10 +9,13 @@ import { GRADES, titleOf } from '../data/curriculum';
 import { Rich, Tab, Fig } from '../ui/Quiz';
 import { M } from '../ui/M';
 import { parse } from '../ui/Ask';
+import { useGiai, khoa, type Giai } from '../giai';
+import { LoiGiai, Hinh } from '../giai/LoiGiai';
+import { Sol } from '../ui/Quiz';
 
 const when = (s: string) => new Date(s).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const vn = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',');
-type QP = { t: 'mc'; q: string; opts: string[]; ans: number; sol: string; fig?: string; tab?: string[][] }
+type QP = { t: 'mc'; q: string; opts: string[]; ans: number; sol: string; fig?: string; tab?: string[][]; ve?: string }
   | { t: 'tf'; q: string; it: [string, boolean][]; sol: string; fig?: string; tab?: string[][] }
   | { t: 'sa'; q: string; ans: number; sol: string; fig?: string; tab?: string[][] };
 const TABS: [string, string][] = [['tong-quan', 'Tổng quan'], ['cau-sai', 'Câu sai cần ôn'], ['ghi-chu', 'Ghi chú'], ['lich-su', 'Lịch sử làm bài']];
@@ -26,7 +29,14 @@ function Chosen({ q, c }: { q: QP; c: unknown }) {
 }
 
 /** Làm lại một câu đã sai; kết quả ghi lên máy chủ và máy chủ tự dời lịch ôn. */
-function Retry({ m, q }: { m: Mistake; q: QP }) {
+/** Lời giải của câu đã lưu: đề kiểm tra 15 phút lưu lời giải ở dạng công thức, các nguồn khác ở dạng chữ. */
+const Ngan = ({ q }: { q: QP }) => q.t === 'mc' && /\\text\{/.test(q.sol) && !/\\\(/.test(q.sol) ? <Sol t={q.sol} /> : <Rich s={q.sol} />;
+function Cham({ q, g, chon, dung }: { q: QP; g?: Giai; chon: unknown; dung: boolean }) {
+  return q.t === 'mc' ? <LoiGiai kieu="mc" g={g} dung={dung} opts={q.opts} ans={q.ans} chon={typeof chon === 'number' ? chon : null} ngan={<Ngan q={q} />} />
+    : q.t === 'tf' ? <LoiGiai kieu="tf" g={g} dung={dung} it={q.it} chon={Array.isArray(chon) ? chon as (boolean | null)[] : q.it.map(() => null)} ngan={<Ngan q={q} />} />
+    : <LoiGiai kieu="sa" g={g} dung={dung} ans={vn(q.ans)} chon={String(chon ?? '')} ngan={<Ngan q={q} />} />;
+}
+function Retry({ m, q, g }: { m: Mistake; q: QP; g?: Giai }) {
   const [a, setA] = useState<number | null>(null), [tf, setTf] = useState<(boolean | null)[]>([null, null, null, null]), [s, setS] = useState('');
   const [done, setDone] = useState<null | boolean>(null), [st, setSt] = useState('');
   const check = () => {
@@ -40,7 +50,7 @@ function Retry({ m, q }: { m: Mistake; q: QP }) {
       {q.t === 'tf' && <div className="tf">{q.it.map(([t, v], j) => <div key={j} className={'tf-row' + (done !== null ? (tf[j] === v ? ' ok' : ' no') : '')}><span><b>{'abcd'[j]})</b> <Rich s={t} /></span><span className="tf-b">{[true, false].map(b => <button key={String(b)} type="button" disabled={done !== null} className={'tg' + (tf[j] === b ? ' on' : '') + (done !== null && v === b ? ' right' : '')} onClick={() => setTf(x => x.map((y, k) => k === j ? b : y))}>{b ? 'Đúng' : 'Sai'}</button>)}</span></div>)}</div>}
       {q.t === 'sa' && <input className="sa-in" inputMode="decimal" disabled={done !== null} value={s} placeholder="Đáp số" aria-label="Đáp số" onChange={e => setS(e.target.value)} />}
       {done === null ? <button type="button" className="btn btn-s btn-p" disabled={q.t === 'mc' ? a === null : q.t === 'tf' ? tf.some(x => x === null) : !s.trim()} onClick={check}>Kiểm tra</button>
-        : <p className={'msg ' + (done ? 'ok' : 'no')}><b>{done ? 'Chính xác. Lịch ôn của câu này được giãn ra.' : 'Vẫn chưa đúng. Câu này được hẹn ôn lại sau 1 ngày.'}</b> {q.t === 'sa' && <>Đáp số: {vn(q.ans)}. </>}<Rich s={q.sol} /></p>}
+        : <><p className={'msg ' + (done ? 'ok' : 'no')}><b>{done ? 'Chính xác. Lịch ôn của câu này được giãn ra.' : 'Vẫn chưa đúng. Câu này được hẹn ôn lại sau 1 ngày.'}</b></p><Cham q={q} g={g} dung={done} chon={q.t === 'mc' ? a : q.t === 'tf' ? tf : s} /></>}
       {st && <p className="sync-line" role="status">{st === 'saved' ? 'Đã lưu lần làm lại vào tài khoản.' : st === 'saving' ? 'Đang lưu…' : st === 'queued' ? 'Mạng đang chập chờn, lần làm này sẽ tự gửi lại khi có mạng; chưa lưu xong.' : 'Máy chủ chưa nhận lần làm này.'}</p>}
     </div>
   );
@@ -48,7 +58,7 @@ function Retry({ m, q }: { m: Mistake; q: QP }) {
 
 function MistakeCard({ m }: { m: Mistake }) {
   const [open, setOpen] = useState(false), [retry, setRetry] = useState(false), [note, setNote] = useState(m.note), [msg, setMsg] = useState('');
-  const q = m.question as QP;
+  const q = m.question as QP, ma = unm(m.lesson_id), kho = useGiai(open ? ma : undefined, open && /^\d+-\d+$/.test(ma) ? 'bai-' + ma : undefined), g = q?.t ? kho[khoa(q as { q: string })] : undefined;
   const hist = useData(() => open ? answersOf(m.question_key) : Promise.resolve({ ok: true as const, data: [] }), [open, m.question_key]);
   const save = async (p: Parameters<typeof editMistake>[1], ok: string) => { setMsg('Đang lưu…'); const r = await editMistake(m.id, p); setMsg(r.ok ? ok : r.msg); };
   if (!q || !q.t) return null;
@@ -60,14 +70,14 @@ function MistakeCard({ m }: { m: Mistake }) {
         <span className="muted small">Hẹn ôn: {new Date(m.due_at) <= new Date() ? 'hôm nay' : when(m.due_at)}</span>
       </button>
       {open && <div className="mk-detail">
-        <p><Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{q.fig && <Fig n={q.fig} />}
+        <p><Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{q.fig && <Fig n={q.fig} />}{q.t === 'mc' && q.ve && <Hinh s={q.ve} />}
         {!retry ? <>
           {q.t === 'mc' && <ol className="mk-opts" type="A">{q.opts.map((o, j) => <li key={j} className={j === q.ans ? 'right' : m.last_chosen === j ? 'wrong' : ''}><M t={o} />{j === q.ans && <b> · đáp án đúng</b>}{m.last_chosen === j && <b> · bạn đã chọn</b>}</li>)}</ol>}
           {q.t === 'tf' && <ol className="mk-opts" type="a">{q.it.map(([t, v], j) => <li key={j}><Rich s={t} /> <b>{v ? 'Đúng' : 'Sai'}</b></li>)}</ol>}
           <p><b>Lần gần nhất bạn trả lời:</b> <Chosen q={q} c={m.last_chosen} /></p>
-          <p><b>Lời giải.</b> {q.t === 'sa' && <>Đáp số {vn(q.ans)}. </>}<Rich s={q.sol} /></p>
+          <Cham q={q} g={g} dung={false} chon={m.last_chosen} />
           <div className="row"><button type="button" className="btn btn-s btn-p" onClick={() => setRetry(true)}>Làm lại câu này</button>{/^\d+-\d+$/.test(unm(m.lesson_id)) && <a className="btn btn-s" href={'#/bai/' + unm(m.lesson_id)}>Xem lại bài</a>}</div>
-        </> : <><Retry m={m} q={q} /><button type="button" className="linkbtn" onClick={() => setRetry(false)}>Đóng phần làm lại</button></>}
+        </> : <><Retry m={m} q={q} g={g} /><button type="button" className="linkbtn" onClick={() => setRetry(false)}>Đóng phần làm lại</button></>}
         <div className="mk-meta">
           <label className="small"><b>Vì sao bạn sai?</b> <span className="muted">Bạn tự chọn; hệ thống không tự đoán nguyên nhân.</span>
             <select value={m.category ?? ''} onChange={e => void save({ category: (e.target.value || null) as Mistake['category'] }, 'Đã lưu nguyên nhân.')}>

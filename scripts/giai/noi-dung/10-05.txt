@@ -1,0 +1,79 @@
+=1
+B Góc nhọn nên $\cos\alpha \ne 0$. Chia cả tử và mẫu cho $\cos\alpha$.
+B $P = \dfrac{\tan\alpha + 1}{\tan\alpha - 1} = \dfrac{2 + 1}{2 - 1} = 3$.
+T $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$. Biểu thức cùng bậc thì chia cho $\cos\alpha$.
+1 Sai dấu ở mẫu: $\tan\alpha - 1 = 2 - 1 = 1 > 0$.
+2 Em lật ngược phân số.
+3 $2$ là giá trị của $\tan\alpha$, chưa thay vào $P$.
+V mp A(0,0); B(1,0); C(1,2); doan ABC; doan CA; vuong ABC; goc BAC α; doan AB nhan 1; doan BC nhan 2 | an | ghi tam giác vuông có tan α = 2
+=2
+B Thay $\sin^2\alpha = 1 - \cos^2\alpha$: $P = 1 - \cos^2\alpha + 3\cos^2\alpha = 1 + 2\cos^2\alpha$.
+B $\cos^2\alpha = \tfrac19$ nên $P = 1 + \tfrac29 = \tfrac{11}9$.
+T $\sin^2\alpha + \cos^2\alpha = 1$.
+1 $\tfrac13$ là $\cos\alpha$, hoặc $3\cos^2\alpha$, còn thiếu $\sin^2\alpha = \tfrac89$.
+2 Em viết $P = 1 + \cos^2\alpha$. Đúng phải là $1 + 2\cos^2\alpha$.
+3 Em quên bình phương $\cos\alpha$, hoặc cộng nhầm $1 + \tfrac13$.
+V lg 70.5288 | ghi cos α = 1/3, góc khoảng 70,5°
+=3
+B Góc tù có điểm $M$ nằm ở góc phần tư thứ hai: tung độ dương, hoành độ âm.
+B $\sin\alpha > 0$, $\cos\alpha < 0$ nên $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha} < 0$.
+T $\sin$ là tung độ, $\cos$ là hoành độ của $M$ trên nửa đường tròn đơn vị.
+0 Mọi góc từ $0^\circ$ đến $180^\circ$ đều có $\sin\alpha \ge 0$.
+1 $M$ ở bên trái trục tung nên $\cos\alpha < 0$.
+3 $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$ cũng âm.
+V lg 130 | tan
+=4
+B $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$ không xác định khi mẫu $\cos\alpha = 0$.
+B Từ $0^\circ$ đến $180^\circ$ chỉ có $\cos90^\circ = 0$.
+T $\tan$ cần $\cos\alpha \ne 0$, $\cot$ cần $\sin\alpha \ne 0$.
+0 $\tan0^\circ = \tfrac01 = 0$. Em nhầm với $\cot0^\circ$.
+2 $\tan180^\circ = \tfrac0{-1} = 0$.
+3 $\tan45^\circ = 1$.
+V lg 90 ; 45
+=5
+B Điểm $M$ ứng với $\alpha$ và $M'$ ứng với $180^\circ - \alpha$ đối xứng nhau qua trục tung.
+B Hai điểm có cùng tung độ: $\sin(180^\circ - \alpha) = \sin\alpha$; hoành độ đối nhau: $\cos(180^\circ - \alpha) = -\cos\alpha$.
+T Hai góc bù nhau: $\sin$ bằng nhau, $\cos$, $\tan$, $\cot$ đối nhau.
+0 Thử $\alpha = 30^\circ$: $\sin150^\circ = \tfrac12$, không phải $-\tfrac12$.
+1 Thử $\alpha = 60^\circ$: $\cos120^\circ = -\tfrac12 \ne \tfrac12$.
+3 Đó gần với công thức góc phụ nhau $\cos(90^\circ - \alpha) = \sin\alpha$.
+V lg 40 ; 140
+=6
+B $\cos^2\alpha = 1 - \sin^2\alpha = 1 - \tfrac9{25} = \tfrac{16}{25}$.
+B Góc tù nên $\cos\alpha < 0$: $\cos\alpha = -\tfrac45$.
+T Từ $\cos^2\alpha$ suy ra hai giá trị, nhìn góc nhọn hay tù để chọn dấu.
+0 Đúng độ lớn nhưng sai dấu. $\alpha$ là góc tù nên $\cos$ âm.
+2 Em lấy lại số $\tfrac35$ của $\sin$. Phải tính $\sqrt{1 - \tfrac9{25}}$.
+3 $\tfrac{16}{25}$ là $\cos^2\alpha$, còn phải khai căn và chọn dấu âm.
+V lg 143.1301 | ghi sin α = 3/5, góc tù nên cos α = −4/5
+=7
+B Bình phương: $\sin^2\alpha + \cos^2\alpha + 2\sin\alpha\cos\alpha = 2$, suy ra $\sin\alpha\cos\alpha = \tfrac12$.
+B $\tan\alpha + \cot\alpha = \dfrac{\sin^2\alpha + \cos^2\alpha}{\sin\alpha\cos\alpha} = \dfrac1{1/2} = 2$.
+T $\tan\alpha + \cot\alpha = \dfrac1{\sin\alpha\cos\alpha}$.
+1 Em nhầm $\tan\alpha\cdot\cot\alpha = 1$. Đề hỏi tổng.
+2 $\sqrt2$ là giá trị của $\sin\alpha + \cos\alpha$ đã cho.
+3 Em lấy $\sin\alpha\cos\alpha = \tfrac14$. Từ $1 + 2\sin\alpha\cos\alpha = 2$ được $\tfrac12$.
+V lg 45 | tan | ghi sin α + cos α = √2 chỉ xảy ra khi α = 45°
+=8
+B $\cot\alpha = \dfrac1{\tan\alpha} = \dfrac1{-2} = -\tfrac12$.
+T $\tan\alpha\cdot\cot\alpha = 1$: hai số nghịch đảo nhau, luôn cùng dấu.
+0 Em đổi dấu thay vì lấy nghịch đảo.
+2 Sai dấu. Nghịch đảo của số âm vẫn là số âm.
+3 Em giữ nguyên giá trị, chưa lấy nghịch đảo.
+V lg 116.565 | tan | ghi tan α = −2 nên cot α = −1/2
+=9
+B Ghép theo từng góc: $(\sin^240^\circ + \cos^240^\circ) + (\sin^2140^\circ + \cos^2140^\circ)$.
+B Mỗi ngoặc bằng $1$. Tổng bằng $2$.
+T $\sin^2\alpha + \cos^2\alpha = 1$ với mọi $\alpha$.
+0 Bốn bình phương đều không âm và không cùng bằng $0$, tổng không thể bằng $0$.
+1 Em mới tính một góc. Ở đây có hai góc $40^\circ$ và $140^\circ$.
+3 Có bốn số hạng nhưng cứ hai số hạng mới được $1$.
+V lg 40 ; 140
+=10
+B $\cos\alpha$ âm nên $\alpha$ là góc tù.
+B $\cos45^\circ = \tfrac{\sqrt2}2$, góc bù với $45^\circ$ là $135^\circ$: $\cos135^\circ = -\tfrac{\sqrt2}2$.
+T $\cos(180^\circ - \alpha) = -\cos\alpha$.
+0 $\cos45^\circ = +\tfrac{\sqrt2}2$, sai dấu.
+2 $\cos120^\circ = -\tfrac12$.
+3 $\cos150^\circ = -\tfrac{\sqrt3}2$.
+V lg 135 ; 45

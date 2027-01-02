@@ -1,0 +1,83 @@
+=1
+B Lấy $3$ trong $15$ bi: $C_{15}^3 = 455$.
+B Cùng màu: $C_4^3 + C_5^3 + C_6^3 = 4 + 10 + 20 = 34$.
+B $P = \dfrac{34}{455}$.
+T Ba trường hợp màu không xảy ra cùng lúc nên cộng.
+1 Kiểm lại tổng: $4 + 10 + 20 = 34$, không phải $60$.
+2 Ba màu không đồng khả năng và không phải chỉ có ba kết quả.
+3 $\tfrac4{455}$ mới là cả ba bi đỏ.
+V bang Màu & Đỏ & Xanh & Vàng & Tổng ; Cách lấy 3 bi & 4 & 10 & 20 & 34!
+=2
+B Lấy $2$ trong $8$ bi: $C_8^2 = 28$.
+B Một đỏ, một xanh: $3\cdot 5 = 15$.
+B $P = \dfrac{15}{28}$.
+T Khác màu: lấy một bi từ mỗi nhóm rồi nhân.
+1 $\tfrac38$ là xác suất bi đầu tiên đỏ.
+2 Em dùng $A_8^2 = 56$ ở mẫu nhưng tử không kể thứ tự. Phải cùng kiểu đếm.
+3 Không phải hai khả năng bằng nhau.
+V cay Đỏ 3/8 (Đỏ 2/7, Xanh 5/7); Xanh 5/8 (Đỏ 3/7, Xanh 4/7) | to Đỏ.Xanh Xanh.Đỏ
+=3
+B Lấy $3$ trong $8$: $C_8^3 = 56$. Không có bi đỏ: $C_5^3 = 10$.
+B $P = 1 - \dfrac{10}{56} = \dfrac{46}{56} = \dfrac{23}{28}$.
+T "Ít nhất một" thì dùng biến cố đối.
+1 $\tfrac5{28} = \tfrac{10}{56}$ là xác suất không có bi đỏ.
+2 $\tfrac38$ là xác suất khi chỉ lấy một bi.
+3 $\tfrac1{56}$ là cả ba bi đỏ.
+V bang Số bi đỏ & 0 & 1 & 2 & 3 ; Số cách & 10 & 30! & 15! & 1!
+=4
+B Không trả lời được câu nào: cả hai câu rơi vào $4$ câu chưa học: $\dfrac{C_4^2}{C_{10}^2} = \dfrac6{45} = \dfrac2{15}$.
+B $P = 1 - \dfrac2{15} = \dfrac{13}{15}$.
+T Biến cố đối của "ít nhất một câu" là "không câu nào".
+1 $\tfrac2{15}$ là xác suất không trả lời được câu nào.
+2 $\tfrac13 = \tfrac{15}{45}$ là trả lời được cả hai câu.
+3 Kiểm lại: $45 - 6 = 39$, $\tfrac{39}{45} = \tfrac{13}{15}$.
+V cay Học 6/10 (Học 5/9, Chưa 4/9); Chưa 4/10 (Học 6/9, Chưa 3/9) | to Học.Học Học.Chưa Chưa.Học
+=5
+B Buộc An và Bình thành một khối: $4$ đối tượng, $4!$ cách xếp. Trong khối đổi chỗ: $2$ cách.
+B $P = \dfrac{2\cdot 4!}{5!} = \dfrac{48}{120} = \dfrac25$.
+T Đứng cạnh nhau: coi như một khối, nhớ nhân số cách đổi chỗ bên trong.
+1 Em quên nhân $2$ cho việc đổi chỗ An và Bình.
+2 $\tfrac1{10}$: có $4$ cặp ghế kề nhau trên $C_5^2 = 10$ cặp, được $\tfrac4{10}$.
+3 Có $10$ cặp ghế, chỉ $4$ cặp kề nhau.
+V luoi abs(i-j)=1 | co 5 5 | ghi hàng: ghế của An, cột: ghế của Bình. Bỏ 5 ô trùng ghế còn 20 ô: 8/20 = 2/5
+=6
+B Không có mặt $6$: $5\cdot 5 = 25$ kết quả.
+B $P = 1 - \dfrac{25}{36} = \dfrac{11}{36}$.
+T Ô $(6;\,6)$ chỉ đếm một lần.
+1 $\tfrac13 = \tfrac{12}{36}$: em cộng $\tfrac16 + \tfrac16$, tính ô $(6;\,6)$ hai lần.
+2 $\tfrac1{36}$ là cả hai mặt $6$.
+3 $\tfrac{25}{36}$ là không có mặt $6$.
+V luoi (6-i)*(6-j)=0
+=7
+B $C_{15}^2 = 105$ cách chọn. Hai nữ: $C_5^2 = 10$.
+B $P = \dfrac{10}{105} = \dfrac2{21}$.
+T Rút gọn phân số sau khi tính.
+1 $\tfrac13 = \tfrac5{15}$ là xác suất một bạn nữ.
+2 $\tfrac19 = \left(\tfrac13\right)^2$: em coi như chọn có lặp lại.
+3 Kiểm lại $C_5^2 = 10$.
+V cay Nữ 5/15 (Nữ 4/14, Nam 10/14); Nam 10/15 (Nữ 5/14, Nam 9/14) | to Nữ.Nữ
+=8
+B Tam giác nội tiếp vuông khi có một cạnh là đường kính. Đa giác $12$ cạnh có $6$ đường kính.
+B Mỗi đường kính ghép với một trong $10$ đỉnh còn lại: $6\cdot 10 = 60$ tam giác vuông.
+B $P = \dfrac{60}{C_{12}^3} = \dfrac{60}{220} = \dfrac3{11}$.
+T Góc nội tiếp chắn nửa đường tròn là góc vuông.
+1 $\tfrac1{11} = \tfrac{20}{220}$: em mới tính hai đường kính. Đa giác này có $6$ đường kính.
+2 Em tính gấp đôi: $12\cdot 10$ đếm mỗi đường kính hai lần.
+3 Em lấy một nửa. Hai phía của đường kính đều có đỉnh.
+V mp O(0,0); A(3,0); B(-3,0); C(1.5,2.598); tron O 3; doan AB; doan BC; dam AC; vuong BCA; D(2.598,1.5); E(0,3); F(-1.5,2.598); G(-2.598,1.5); H(-2.598,-1.5); I(-1.5,-2.598); K(0,-3); L(1.5,-2.598); M(2.598,-1.5) | an
+=9
+B Mỗi câu đúng với xác suất $\dfrac14$.
+B Ba câu: $\left(\dfrac14\right)^3 = \dfrac1{64}$.
+T Ba câu cho $4^3 = 64$ cách chọn, chỉ một cách đúng hết.
+1 $\tfrac34$ là xác suất sai một câu.
+2 $\tfrac1{12}$: em nhân $4$ với $3$. Phải nhân $4\cdot 4\cdot 4$.
+3 $\tfrac{27}{64}$ là sai cả ba câu.
+V o 4 4 4 | viec câu 1; câu 2; câu 3
+=10
+B Mỗi câu sai với xác suất $\dfrac34$.
+B Ba câu: $\left(\dfrac34\right)^3 = \dfrac{27}{64}$.
+T Mỗi câu có $3$ phương án sai: $3^3 = 27$ cách sai hết.
+1 $\tfrac1{64}$ là đúng cả ba câu.
+2 $\tfrac34$ mới là một câu.
+3 $\tfrac{37}{64}$ là có ít nhất một câu đúng.
+V o 3 3 3 | viec câu 1 sai; câu 2 sai; câu 3 sai

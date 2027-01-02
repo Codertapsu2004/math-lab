@@ -1,0 +1,81 @@
+=1
+B Hình bình hành $ABDC$ (đọc theo vòng $A, B, D, C$): $\overrightarrow{AB} = \overrightarrow{CD}$.
+B $\overrightarrow{AB} = (2;\,-3)$.
+B $D = (-2 + 2;\,4 - 3) = (0;\,1)$.
+T Viết đúng thứ tự đỉnh: hai cạnh đối của $ABDC$ là $AB$ và $CD$.
+1 Kiểm lại: khi đó $\overrightarrow{CD} = (6;\,-7)$, khác $\overrightarrow{AB} = (2;\,-3)$.
+2 Em làm với thứ tự $ABCD$: khi đó $D = A + C - B = (-4;\,7)$.
+3 Kiểm lại $\overrightarrow{CD} = (4;\,1)$, khác $\overrightarrow{AB} = (2;\,-3)$.
+V mp A(1,2); B(3,-1); C(-2,4); D(0,1)!; doan ABDCA; vt AB; vt CD
+=2
+B $\overrightarrow{AB} = (x_B - x_A;\,y_B - y_A) = (4 - 1;\,-1 - 2) = (3;\,-3)$.
+T Lấy tọa độ điểm cuối trừ điểm đầu.
+1 Em cộng hai tọa độ.
+2 Em trừ ngược, đó là $\overrightarrow{BA}$.
+3 Sai dấu: $-1 - 2 = -3$.
+V mp A(1,2); B(4,-1); vt AB
+=3
+B $M(x;\,0)$. Cân tại $M$: $MA^2 = MB^2$.
+B $(x - 2)^2 + 1 = (x - 5)^2 + 25$. Khai triển: $-4x + 5 = -10x + 50$.
+B $6x = 45$, $x = 7{,}5$.
+T Điểm trên $Ox$ có tung độ $0$. So bình phương khoảng cách để khỏi căn.
+1 $3{,}5$ là hoành độ trung điểm $AB$, không phải điểm cách đều nằm trên $Ox$.
+2 Sai dấu khi chuyển vế.
+3 $M(5;\,0)$: $MA^2 = 10$, $MB^2 = 25$, không bằng nhau.
+V mp A(2,1); B(5,5); M(7.5,0)!; doan MA; doan MB; doan AB; I(3.5,3); dut IM; vuong MIA
+=4
+B $A, B$ cùng phía với $Oy$. Lấy $A'(-1;\,1)$ đối xứng với $A$ qua $Oy$: $MA = MA'$.
+B $MA + MB = MA' + MB \ge A'B$, dấu bằng khi $M$ nằm trên $A'B$.
+B $A'B$: $y = 1 + \tfrac45(x + 1)$. Cho $x = 0$: $y = 1{,}8$.
+T Đường ngắn nhất giữa hai điểm là đoạn thẳng. Hai điểm cùng phía thì lấy đối xứng một điểm.
+1 Tính $MA + MB$ với $M(0;\,2)$ được $\sqrt2 + 5 \approx 6{,}41$, còn $A'B = \sqrt{41} \approx 6{,}40$ nhỏ hơn.
+2 $(0;\,1)$ là hình chiếu của $A$ lên $Oy$, chỉ làm $MA$ nhỏ nhất.
+3 Sai dấu tung độ. Cả $A$ và $B$ đều ở phía trên $Ox$.
+V mp A(1,1); B(4,5); C(-1,1); M(0,1.8)!; dut CA; dut CB; dam AM; dam MB | ghi C là điểm A′ đối xứng với A qua Oy
+=5
+B Trung điểm: lấy trung bình cộng từng tọa độ.
+B $\left(\dfrac{-2 + 4}2;\,\dfrac{5 + 1}2\right) = (1;\,3)$.
+T $I\left(\dfrac{x_A + x_B}2;\,\dfrac{y_A + y_B}2\right)$.
+1 Em quên chia cho $2$.
+2 Em trừ thay vì cộng: $\tfrac{4 - (-2)}2 = 3$ là nửa độ dài theo phương ngang.
+3 Kiểm lại tung độ: $\tfrac{5 + 1}2 = 3$.
+V mp A(-2,5); B(4,1); I(1,3)!; doan AB
+=6
+B Trọng tâm: trung bình cộng ba tọa độ.
+B $x_G = \dfrac{1 + 3 + 5}3 = 3$, $y_G = \dfrac{2 - 4 + 8}3 = 2$.
+T $G\left(\dfrac{x_A + x_B + x_C}3;\,\dfrac{y_A + y_B + y_C}3\right)$.
+1 Em quên chia cho $3$.
+2 Em chia $y$ sai: tổng tung độ là $6$, chia $3$ được $2$.
+3 Kiểm lại hoành độ: $9 : 3 = 3$.
+V mp A(1,2); B(3,-4); C(5,8); G(3,2)!; doan ABC; doan CA
+=7
+B $|\vec u| = \sqrt{x^2 + y^2} = \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$.
+T Bình phương của số âm là số dương.
+0 Em cộng $-3 + 4$.
+2 Em cộng $3 + 4$.
+3 $25$ là $|\vec u|^2$, còn phải khai căn.
+V mp O(0,0); A(-3,4); H(-3,0); vt OA nhan 5; dut OH nhan 3; dut HA nhan 4; vuong OHA
+=8
+B Cùng phương khi $\dfrac24 = \dfrac m6$.
+B $m = 3$. Khi đó $\vec b = 2\vec a$.
+T $(x;\,y)$ và $(x';\,y')$ cùng phương $\Leftrightarrow xy' - x'y = 0$.
+1 Em nhân hai lần: $\vec b = 2\vec a$ nên $6 = 2m$.
+2 Sai dấu: $2\cdot 6 - 4m = 0$ cho $m = 3$.
+3 Em lập tỉ lệ sai cặp: $\tfrac24$ phải so với $\tfrac m6$.
+V mp O(0,0); A(2,3); B(4,6); vt OB nhan b; vt OA nhan a
+=9
+B $ABCD$ là hình bình hành: $\overrightarrow{AD} = \overrightarrow{BC}$.
+B $\overrightarrow{BC} = (1;\,3)$ nên $D = (1 + 1;\,1 + 3) = (2;\,4)$.
+T Cách nhanh: $D = A + C - B$.
+1 $(6;\,6)$ là $B + C - A$, ứng với hình bình hành $ABDC$.
+2 $(0;\,-2)$ là $A + B - C$, ứng với $ACBD$.
+3 Kiểm lại tung độ: $1 + 5 - 2 = 4$.
+V mp A(1,1); B(3,2); C(4,5); D(2,4)!; doan ABCDA; vt BC; vt AD
+=10
+B $\overrightarrow{AB} = (3;\,4)$.
+B $AB = \sqrt{9 + 16} = 5$.
+T $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
+1 Em cộng $3 + 4$ rồi mới khai căn.
+2 $25$ là $AB^2$.
+3 Em tính $y$ sai: $2 - (-2) = 4$.
+V mp A(1,-2); B(4,2); H(4,-2); dam AB; dut AH nhan 3; dut HB nhan 4; vuong AHB

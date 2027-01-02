@@ -1,0 +1,83 @@
+=1
+B Chu vi gần đúng: $2(2{,}56 + 4{,}2) = 13{,}52$ m.
+B Sai số của tổng $x + y$ là $0{,}01 + 0{,}01 = 0{,}02$. Nhân $2$ được $0{,}04$.
+B $P = 13{,}52 \pm 0{,}04$ m.
+T Khi cộng thì sai số cộng lại, khi nhân với $k$ thì sai số nhân với $k$.
+1 $0{,}02$ là sai số của nửa chu vi $x + y$, em quên nhân $2$.
+2 $0{,}01$ là sai số của một cạnh. Chu vi gồm bốn cạnh.
+3 $10{,}75$ gần với diện tích $2{,}56\cdot 4{,}2$, không phải chu vi.
+V bang  & Nhỏ nhất & Gần đúng & Lớn nhất ; x & 2,55 & 2,56 & 2,57 ; y & 4,19 & 4,2 & 4,21 ; P & 13,48! & 13,52! & 13,56!
+=2
+B $d = 150$ nhỏ hơn $1000$ nhưng lớn hơn $100$, nên chữ số hàng trăm không còn chắc chắn.
+B Quy tròn đến hàng nghìn: $37\,975\,421$, chữ số hàng trăm là $4 < 5$ nên giữ nguyên hàng nghìn.
+B Kết quả $37\,975\,000$.
+T Độ chính xác đến hàng nào thì quy tròn đến hàng liền trước (lớn hơn) hàng đó.
+1 Em quy tròn đến hàng trăm. Với $d = 150$, hàng trăm đã có thể sai.
+2 Hàng trăm là $4$, nhỏ hơn $5$ nên không làm tròn lên.
+3 Em quy tròn quá mức, đến hàng chục nghìn.
+V truc Khoảng=[37975271,37975571] | diem 37975000 | ghi khoảng chứa số đúng: cách 37 975 421 không quá 150
+=3
+B Cạnh nằm trong $[9{,}98;\,10{,}02]$ nên $99{,}6 \le S \le 100{,}4$.
+B Sai số tuyệt đối của $S$ không quá khoảng $0{,}4$.
+B Sai số tương đối: $\dfrac{0{,}4}{100} = 0{,}4\%$.
+T Sai số tương đối bằng sai số tuyệt đối chia cho giá trị. Bình phương thì sai số tương đối tăng gấp đôi.
+1 $0{,}2\%$ là sai số tương đối của cạnh.
+2 Em lệch một chữ số: $0{,}4 : 100 = 0{,}004 = 0{,}4\%$.
+3 $2\%$: em lấy $0{,}02$ đổi thẳng ra phần trăm.
+V mp A(0,0); B(4,0); C(4,4); D(0,4); E(4.3,0); F(4.3,4.3); G(0,4.3); da ABCD; doan ABCDA; dut BEFGD; chu (2,2) S≈100; chu (2,-0.5) 10±0,02 | an
+=4
+B $d = 300 < 1000$ nên quy tròn đến hàng nghìn.
+B $2\,841\,675$: hàng trăm là $6 \ge 5$ nên hàng nghìn tăng $1$: $2\,842\,000$.
+T Chữ số ngay sau hàng quy tròn $\ge 5$ thì tăng thêm $1$.
+0 Em quy tròn đến hàng trăm, trong khi $d = 300$ làm hàng trăm không chắc chắn.
+2 Em quy tròn đến hàng chục nghìn.
+3 Em quên làm tròn lên: chữ số hàng trăm là $6$.
+V bang Số & Hàng nghìn & Hàng trăm & Kết quả ; 2 841 675 & 1 & 6 & 2 842 000!
+=5
+B $0{,}001 < d = 0{,}002 < 0{,}01$ nên quy tròn đến hàng phần trăm.
+B $3{,}1415926$: chữ số phần nghìn là $1 < 5$, giữ nguyên: $3{,}14$.
+T Chỉ giữ những chữ số chắc chắn đúng.
+1 Hàng phần nghìn không chắc chắn vì sai số có thể tới $0{,}002$.
+2 Em bỏ quá nhiều chữ số.
+3 Em giữ thừa chữ số, sai số $0{,}002$ không cho phép.
+V truc Khoảng=[3.1395926,3.1435926] | diem 3.14 | ghi số đúng nằm trong khoảng này, chỉ chắc chắn đến 3,14
+=6
+B Sai số tương đối $\le \dfrac{0{,}5}{200} = 0{,}0025$.
+B Đổi ra phần trăm: $0{,}25\%$.
+T $\delta \le \dfrac d{|a|}$.
+0 Em lấy luôn $0{,}5$ làm phần trăm, quên chia cho $200$.
+2 Lệch một chữ số: $0{,}0025 = 0{,}25\%$.
+3 Lệch một chữ số theo chiều ngược lại.
+V bang Giá trị & Sai số & Tỉ số & Phần trăm ; 200 m & 0,5 m & 0,0025 & 0,25%!
+=7
+B Giá trị gần đúng là điểm giữa: $\dfrac{4{,}1 + 4{,}3}2 = 4{,}2$.
+B Độ chính xác là nửa độ dài: $\dfrac{4{,}3 - 4{,}1}2 = 0{,}1$.
+T $a \pm d$ nghĩa là $a - d \le \bar a \le a + d$.
+1 $4{,}2 \pm 0{,}2$ là đoạn $[4;\,4{,}4]$, rộng gấp đôi.
+2 $4{,}1 \pm 0{,}2$ là đoạn $[3{,}9;\,4{,}3]$.
+3 $4{,}3 \pm 0{,}1$ là đoạn $[4{,}2;\,4{,}4]$.
+V truc Đề cho=[4.1,4.3] ; A=[4.1,4.3] ; B=[4,4.4] ; C=[3.9,4.3]
+=8
+B $1{,}414 < \sqrt2 < 1{,}415$. Trừ $1{,}41$: $0{,}004 < \sqrt2 - 1{,}41 < 0{,}005$.
+B Sai số nhỏ hơn $0{,}005$, lấy $d = 0{,}005$.
+T Độ chính xác $d$ là số thỏa mãn $|\bar a - a| \le d$.
+0 Sai số thực đã lớn hơn $0{,}004$, nên $0{,}001$ quá nhỏ, không bảo đảm.
+2 $0{,}01$ vẫn đúng nhưng thô hơn mức đề cho phép.
+3 $0{,}1$ quá thô so với thông tin đã biết.
+V truc √2 nằm trong=(1.414,1.415) | diem 1.41
+=9
+B A: $\dfrac1{50} = 2\%$. B: $\dfrac{0{,}2}5 = 4\%$.
+B Sai số tương đối của A nhỏ hơn nên A chính xác hơn.
+T So độ chính xác của hai phép đo bằng sai số tương đối, không phải sai số tuyệt đối.
+1 Em so $1$ m với $0{,}2$ m. Phải xét sai số so với độ lớn được đo.
+2 $2\% \ne 4\%$.
+3 So được bằng sai số tương đối.
+V bang Phép đo & Sai số tuyệt đối & Sai số tương đối ; A: 50 m & 1 m & 2%! ; B: 5 m & 0,2 m & 4%
+=10
+B Hàng phần nghìn của $0{,}04823$ là chữ số $8$.
+B Chữ số ngay sau là $2 < 5$ nên giữ nguyên: $0{,}048$.
+T Hàng phần mười, phần trăm, phần nghìn lần lượt là chữ số thứ nhất, hai, ba sau dấu phẩy.
+1 Em làm tròn lên, nhưng chữ số sau là $2 < 5$.
+2 Em quy tròn đến hàng phần trăm.
+3 Em quy tròn đến hàng phần chục nghìn.
+V truc Khoảng=[0.048,0.049] | diem 0.04823 | ghi 0,04823 gần 0,048 hơn

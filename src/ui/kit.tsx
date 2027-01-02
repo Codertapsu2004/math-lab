@@ -69,8 +69,8 @@ export function Judge({ items: own }: { items: [string, boolean, string][] }) {
   );
 }
 
-/** Một câu luyện tập do máy sinh: q là đề, ans là đáp số (số) hoặc chỉ số phương án đúng trong opts. */
-export type DrillQ = { q: React.ReactNode; ans: number; opts?: React.ReactNode[]; why: React.ReactNode; tol?: number };
+/** Một câu luyện tập do máy sinh: q là đề, ans là đáp số (số) hoặc chỉ số phương án đúng trong opts. sai: lí do sai của từng phương án, hoặc hàm đoán chỗ sai từ con số em nhập. */
+export type DrillQ = { q: React.ReactNode; ans: number; opts?: React.ReactNode[]; why: React.ReactNode; tol?: number; sai?: React.ReactNode[] | ((x: number) => React.ReactNode) };
 
 /** Luyện tập vô hạn: mỗi lần bấm Câu mới, gen() sinh một câu khác. */
 export function Drill({ gen, title }: { gen: () => DrillQ; title?: string }) {
@@ -78,10 +78,11 @@ export function Drill({ gen, title }: { gen: () => DrillQ; title?: string }) {
   const [v, setV] = useState('');
   const [pick, setPick] = useState<number | null>(null);
   const [st, setSt] = useState<'' | 'ok' | 'no'>('');
-  const [n, setN] = useState({ ok: 0, all: 0 });
+  const [n, setN] = useState({ ok: 0, all: 0 }), [xem, setXem] = useState(false);
   const judge = (good: boolean) => { setSt(good ? 'ok' : 'no'); if (st === '') setN({ ok: n.ok + (good ? 1 : 0), all: n.all + 1 }); };
   const check = () => { const x = parse(v); judge(x !== null && Math.abs(x - q.ans) <= (q.tol ?? 0.01)); };
-  const next = () => { setQ(gen()); setV(''); setPick(null); setSt(''); };
+  const next = () => { setQ(gen()); setV(''); setPick(null); setSt(''); setXem(false); };
+  const so = parse(v), ly = st !== 'no' ? null : Array.isArray(q.sai) ? pick !== null && q.sai[pick] : q.sai && so !== null ? q.sai(so) : null;
   return (
     <div className={'drill card ' + st}>
       {title && <b>{title}</b>}
@@ -97,7 +98,7 @@ export function Drill({ gen, title }: { gen: () => DrillQ; title?: string }) {
         </div>
       )}
       {st === 'ok' && <p className="fb ok">Chính xác! {q.why}</p>}
-      {st === 'no' && <p className="fb no">Chưa đúng. {q.opts ? q.why : 'Thử lại, hoặc bấm Câu mới để xem câu khác.'}</p>}
+      {st === 'no' && <><p className="fb no">{q.opts && pick !== null ? `Em chọn ${'ABCD'[pick]}, đáp án đúng là ${'ABCD'[q.ans]}.` : 'Chưa đúng. Em sửa lại rồi kiểm tra tiếp.'}</p>{ly && <div className="lg-sai"><b>Sai ở đâu</b><p>{ly}</p></div>}{q.opts || xem ? <p><b>Lời giải.</b> {q.why}</p> : <button type="button" className="tg" onClick={() => setXem(true)}>Xem lời giải câu này</button>}</>}
       <div className="fig-btns"><button type="button" className="tg" onClick={next}>Câu mới →</button><span className="muted">Đúng {n.ok}/{n.all}</span></div>
     </div>
   );

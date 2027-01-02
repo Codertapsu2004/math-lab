@@ -1,0 +1,85 @@
+=1
+B Hai con xúc xắc có $36$ kết quả.
+B Tổng chia hết cho $4$: tổng $4$ ($3$ kết quả), tổng $8$ ($5$), tổng $12$ ($1$): $9$ kết quả.
+B $P = \dfrac9{36} = \dfrac14$.
+T $P(A) = \dfrac{\text{số kết quả thuận lợi}}{\text{số kết quả có thể}}$.
+1 Em bỏ sót tổng $4$ hoặc đếm thiếu: $\tfrac6{36}$.
+2 Kiểm lại số ô: có $9$ ô, không phải $12$.
+3 $\tfrac5{36}$ mới là tổng bằng $8$.
+V luoi cos(pi*(i+j)/2)=1
+=2
+B Chọn hai số: $C_{10}^2 = 45$ cách.
+B Tổng lẻ khi có một số lẻ, một số chẵn: $5\cdot 5 = 25$ cách.
+B $P = \dfrac{25}{45} = \dfrac59$.
+T Lẻ cộng chẵn là lẻ. Hai số cùng tính chẵn lẻ có tổng chẵn.
+1 $\tfrac49$ là xác suất tổng chẵn.
+2 Hai trường hợp chẵn và lẻ không đều nhau vì hai số phải khác nhau.
+3 $\tfrac29 = \tfrac{10}{45}$ mới là hai số cùng lẻ.
+V bang Kiểu chọn & Số cách ; Một lẻ, một chẵn & 25! ; Hai số lẻ & 10 ; Hai số chẵn & 10 ; Tổng & 45
+=3
+B Tổng $7$: $(1;6), (2;5), (3;4), (4;3), (5;2), (6;1)$, có $6$ kết quả.
+B $P = \dfrac6{36} = \dfrac16$.
+T $(2;\,5)$ và $(5;\,2)$ là hai kết quả khác nhau.
+1 Em đếm thừa một kết quả.
+2 Em đếm $3$ cặp không kể thứ tự.
+3 Có $11$ giá trị của tổng nhưng chúng không đồng khả năng.
+V luoi i+j=7
+=4
+B Hai mặt giống nhau: $(1;1), \ldots, (6;6)$, có $6$ kết quả.
+B $P = \dfrac6{36} = \dfrac16$.
+T Đếm trên bảng $6 \times 6$ cho chắc.
+1 $\tfrac1{36}$ là xác suất của một cặp cụ thể như $(6;\,6)$.
+2 Kiểm lại số ô trên đường chéo: $6$ ô.
+3 Em tính thừa gấp đôi.
+V luoi i=j
+=5
+B Không gian mẫu: $2^3 = 8$ kết quả.
+B Đúng hai lần sấp: $C_3^2 = 3$ (SSN, SNS, NSS).
+B $P = \dfrac38$.
+T Chọn vị trí của các lần sấp bằng tổ hợp.
+1 Em bỏ sót một kết quả.
+2 Em lấy $2$ lần sấp trên $3$ lần tung.
+3 Số lần sấp không chia đều: $0, 1, 2, 3$ lần có xác suất $\tfrac18, \tfrac38, \tfrac38, \tfrac18$.
+V bang Số lần sấp & 0 & 1 & 2 & 3 ; Số kết quả & 1 & 3 & 3! & 1
+=6
+B Có $10$ bi, $4$ bi đỏ.
+B $P = \dfrac4{10} = \dfrac25$.
+T Mẫu là tổng số bi, không phải số bi màu kia.
+1 $\tfrac23 = \tfrac46$: em lấy bi đỏ chia bi xanh.
+2 $\tfrac14$: em lấy một bi trên bốn bi đỏ.
+3 $\tfrac35$ là xác suất bi xanh.
+V bang Màu & Đỏ & Xanh & Tổng ; Số bi & 4! & 6 & 10
+=7
+B Lấy $2$ bi: $C_{10}^2 = 45$ cách.
+B Cả hai xanh: $C_6^2 = 15$ cách.
+B $P = \dfrac{15}{45} = \dfrac13$.
+T Lấy cùng lúc thì dùng tổ hợp ở cả tử và mẫu.
+1 $\tfrac9{25} = \left(\tfrac6{10}\right)^2$: em coi như lấy có hoàn lại.
+2 $\tfrac35$ là xác suất một bi xanh.
+3 $\tfrac2{15} = \tfrac6{45}$ là cả hai bi đỏ.
+V cay Xanh 6/10 (Xanh 5/9, Đỏ 4/9); Đỏ 4/10 (Xanh 6/9, Đỏ 3/9) | to Xanh.Xanh
+=8
+B Xếp $6$ bạn: $6! = 720$.
+B Xếp $3$ nam: $3! = 6$. Tạo ra $4$ chỗ trống (hai đầu và hai khe), đặt $3$ nữ vào $3$ chỗ khác nhau: $A_4^3 = 24$.
+B $P = \dfrac{6\cdot 24}{720} = \dfrac15$.
+T Muốn không đứng cạnh nhau: xếp nhóm kia trước rồi chèn vào các khe.
+1 $\tfrac1{10}$ là khi nam nữ xen kẽ hoàn toàn. Hai nam đứng cạnh nhau vẫn được phép.
+2 Em dùng $C_4^3$ hoặc quên hoán vị nữ.
+3 Em nhân đôi nhầm. Kiểm lại $6\cdot 24 = 144$, $144 : 720 = \tfrac15$.
+V o 6 24 | viec xếp 3 nam; đặt 3 nữ vào 3 trong 4 khe | ghi _ Nam _ Nam _ Nam _
+=9
+B Biến cố đối: cả bốn lần đều sấp, xác suất $\dfrac1{2^4} = \dfrac1{16}$.
+B $P = 1 - \dfrac1{16} = \dfrac{15}{16}$.
+T $P(A) = 1 - P(\overline A)$.
+1 $\tfrac1{16}$ là xác suất không có lần ngửa nào.
+2 $\tfrac14 = \tfrac4{16}$ là đúng một lần ngửa.
+3 $\tfrac12$ là xác suất ngửa của một lần tung.
+V bang Số lần ngửa & 0 & 1 & 2 & 3 & 4 ; Số kết quả & 1 & 4! & 6! & 4! & 1!
+=10
+B Các số chia hết cho $4$: $4, 8, 12, 16, 20$, có $5$ số.
+B $P = \dfrac5{20} = \dfrac14$.
+T Từ $1$ đến $n$ có $\left[\dfrac n4\right]$ số chia hết cho $4$.
+1 Em bỏ sót số $20$: $\tfrac4{20}$.
+2 $\tfrac1{20}$ là xác suất của một số cụ thể.
+3 $\tfrac12$ là xác suất số chẵn.
+V truc 1 đến 20=[1,20] | diem 4 8 12 16 20

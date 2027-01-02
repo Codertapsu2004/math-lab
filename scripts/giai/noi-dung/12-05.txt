@@ -1,0 +1,88 @@
+=1
+B Nửa chu vi $20$ m. Một cạnh $x$, cạnh kia $20 - x$: $S = x(20 - x)$.
+B $S' = 20 - 2x = 0 \Leftrightarrow x = 10$. $S = 10\cdot 10 = 100\ \text{m}^2$.
+T Cùng chu vi, hình vuông có diện tích lớn nhất.
+1 $80 = 4\cdot 20$ hoặc hình $20$ nhân $4$, không thỏa mãn chu vi $40$.
+2 $96 = 8\cdot 12$: đúng chu vi nhưng chưa lớn nhất.
+3 $400 = 20\cdot 20$: em lấy tổng hai cạnh bằng $40$. Chu vi $40$ thì tổng hai cạnh là $20$.
+V dt x*(20-x) | xd 0 20 | khung -3 22 -15 115 | leo | diem (10,100) ; (8,96)
+=2
+B Vận tốc $v = s' = 3t^2 - 12t + 15$.
+B $v' = 6t - 12 = 0 \Leftrightarrow t = 2$, đổi từ âm sang dương nên $v$ nhỏ nhất, $v(2) = 3$.
+T Vận tốc là đạo hàm của quãng đường. Tìm vận tốc nhỏ nhất thì đạo hàm thêm một lần nữa.
+1 $v(0) = 15$, là lúc đang chạy nhanh.
+2 $v(1) = 6$, chưa phải nhỏ nhất.
+3 $v(3) = 6$, đã tăng trở lại.
+V dt 3x^2-12x+15 | xd 0 5 | khung -0.6 5 -3 20 | leo | diem (2,3) ; (1,6) ; (3,6)
+=3
+B Cắt góc cạnh $x$: đáy hộp là hình vuông cạnh $6 - 2x$, cao $x$. $V = x(6 - 2x)^2$, $0 < x < 3$.
+B $V' = (6 - 2x)^2 - 4x(6 - 2x) = (6 - 2x)(6 - 6x) = 0$, được $x = 1$ (loại $x = 3$).
+B $V(1) = 16$ là lớn nhất.
+T $(uv)' = u'v + uv'$. Với bìa cạnh $a$: $x = \dfrac a6$.
+1 $V(2) = 2\cdot 4 = 8$, nhỏ hơn $16$.
+2 $V(1{,}5) = 1{,}5\cdot 9 = 13{,}5$, nhỏ hơn $16$.
+3 $V(0{,}5) = 0{,}5\cdot 25 = 12{,}5$, nhỏ hơn $16$.
+V bbt x*(6-2x)^2 | tren [0,3] | ten V
+V dt x*(6-2x)^2 | xd 0 3 | khung -0.4 3.3 -2.5 19 | leo | diem (1,16) ; (2,8)
+=4
+B Lãi một sản phẩm $x - 40$, số lượng $120 - x$: $L(x) = (x - 40)(120 - x)$.
+B $L'(x) = (120 - x) - (x - 40) = 160 - 2x = 0 \Leftrightarrow x = 80$.
+B Lãi lớn nhất $40\cdot 40 = 1600$ nghìn đồng mỗi ngày.
+T Hai thừa số có tổng không đổi ($80$) thì tích lớn nhất khi chúng bằng nhau.
+1 $x = 60$: $20\cdot 60 = 1200$, nhỏ hơn $1600$. Em tối đa doanh thu $x(120 - x)$ mà quên trừ giá nhập.
+2 $x = 120$: không bán được sản phẩm nào, lãi bằng $0$.
+3 $x = 100$: $60\cdot 20 = 1200$.
+V dt (x-40)*(120-x) | xd 40 120 | khung -8 130 -250 1900 | leo | diem (80,1600) ; (60,1200) ; (100,1200)
+=5
+B Cạnh đáy $x$, chiều cao $h = \dfrac{32}{x^2}$.
+B $S = x^2 + 4xh = x^2 + \dfrac{128}x$. $S' = 2x - \dfrac{128}{x^2} = 0 \Leftrightarrow x^3 = 64 \Leftrightarrow x = 4$.
+B $S(4) = 16 + 32 = 48\ \text{dm}^2$.
+T Không nắp thì diện tích gồm một đáy và bốn mặt bên.
+1 $64$ là tính cả nắp: $2\cdot 16 + 32$. Đề nói không nắp.
+2 $32$ mới là bốn mặt bên, còn thiếu đáy $16$.
+3 $56$ chưa phải nhỏ nhất, ví dụ thử $x = 4$ đã được $48$.
+V bbt x^2+128/x | tren (0,inf) | ten S
+=6
+B $V = \pi r^2h$ không đổi nên $h = \dfrac V{\pi r^2}$. $S = 2\pi r^2 + 2\pi rh = 2\pi r^2 + \dfrac{2V}r$.
+B $S' = 4\pi r - \dfrac{2V}{r^2} = 0 \Leftrightarrow V = 2\pi r^3$.
+B So với $V = \pi r^2h$ được $h = 2r$: chiều cao bằng đường kính đáy.
+T Rút một ẩn theo điều kiện cố định rồi đạo hàm theo ẩn còn lại.
+1 $h = r$ là trường hợp hộp trụ không nắp. Lon có cả hai đáy.
+2 Thay $h = 3r$ vào $S'$: $V = 3\pi r^3 \ne 2\pi r^3$ nên $S' \ne 0$.
+3 Số $\pi$ bị triệt tiêu khi so hai biểu thức của $V$, không còn trong kết quả.
+V dt 2*pi*x^2+2*16*pi/x | xd 0.6 5 | khung -0.5 5 -18 190 | leo | diem (2,24pi) | ghi ví dụ V = 16π: nhỏ nhất khi r = 2, h = 4 = 2r
+=7
+B $\bar C'(x) = 1 - \dfrac{100}{x^2} = 0 \Leftrightarrow x^2 = 100 \Leftrightarrow x = 10$ (vì $x > 0$).
+B $\bar C(10) = 10 + 10 = 20$ là nhỏ nhất.
+T $x + \dfrac{100}x \ge 2\sqrt{100} = 20$, dấu bằng khi $x = 10$.
+1 Em quên khai căn: $x^2 = 100$ thì $x = 10$.
+2 $20$ là giá trị nhỏ nhất của $\bar C$, không phải $x$.
+3 $\bar C(5) = 5 + 20 = 25 > 20$.
+V bbt x+100/x | tren (0,inf) | ten C
+=8
+B Tốc độ tăng là $N'(t) = 10 - 2t$.
+B $N'$ giảm dần theo $t$, nên lớn nhất tại thời điểm đầu $t = 0$: $N'(0) = 10$.
+T "Tăng nhanh nhất" là tìm giá trị lớn nhất của $N'$, không phải của $N$.
+1 $t = 5$ là lúc số dân đông nhất, khi đó tốc độ tăng bằng $0$.
+2 $t = 10$: $N' = -10$, số dân đang giảm.
+3 $N'(2) = 6 < 10$.
+V dt 10-2x | xd 0 6 | khung -0.8 6 -3 12 | leo | diem (0,10) ; (5,0) ; (2,6) | ghi đồ thị của tốc độ tăng N'(t)
+=9
+B $BM = x$, $AM = \sqrt{9 + x^2}$, $MC = 6 - x$. Thời gian $T(x) = \dfrac{\sqrt{9 + x^2}}4 + \dfrac{6 - x}6$.
+B $T' = \dfrac x{4\sqrt{9 + x^2}} - \dfrac16 = 0 \Leftrightarrow 6x = 4\sqrt{9 + x^2} \Leftrightarrow 36x^2 = 16(9 + x^2)$.
+B $20x^2 = 144$, $x^2 = 7{,}2$, $x \approx 2{,}68$ km.
+T Thời gian bằng quãng đường chia vận tốc, mỗi đoạn một vận tốc.
+1 $T(3) \approx 1{,}561$ giờ, lớn hơn $T(2{,}68) \approx 1{,}559$ giờ một chút nên chưa phải nhỏ nhất.
+2 $x = 6$ là chèo thẳng tới $C$: $T = \tfrac{\sqrt{45}}4 \approx 1{,}68$ giờ.
+3 $T(1{,}5) \approx 0{,}839 + 0{,}75 = 1{,}589$ giờ, còn lớn hơn.
+V mp B(0,0); C(6,0); A(0,3); M(2.68,0); doan BC; dut AB nhan 3; dam AM; dam MC; vuong ABC | an | ghi đoạn đỏ là đường đi: chèo thuyền AM rồi đi bộ MC
+V dt sqrt(9+x^2)/4+(6-x)/6 | xd 0 6 | khung -0.6 6.3 1.5 1.8 | leo | diem (2.683,1.559)
+=10
+B Hai cạnh vuông góc với tường dài $x$, cạnh song song dài $60 - 2x$. $S = x(60 - 2x)$.
+B $S' = 60 - 4x = 0 \Leftrightarrow x = 15$. Cạnh kia $30$ m.
+B $S = 15\cdot 30 = 450\ \text{m}^2$.
+T Sát tường chỉ rào ba cạnh: $2x + y = 60$.
+1 $225 = 15\cdot 15$: em rào cả bốn cạnh. Tường đã thay một cạnh.
+2 $900 = 30\cdot 30$: cần $30 + 30 + 30 = 90$ m rào, quá $60$ m.
+3 $400 = 20\cdot 20$: đủ $60$ m rào nhưng chưa lớn nhất.
+V dt x*(60-2x) | xd 0 30 | khung -4 33 -60 520 | leo | diem (15,450) ; (20,400)

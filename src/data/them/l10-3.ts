@@ -1,0 +1,11 @@
+import type { Q } from '../../ui/Quiz';
+const r = String.raw;
+const q: Q[] = [
+  { lv: 'NB', q: r`Phần trắng trong hình (không kể bờ nét đứt) là miền nghiệm của bất phương trình nào?`, ve: 'mien x-2y<2 | khung -3 5 -3 4 | de', opts: [r`x - 2y < 2`, r`x - 2y > 2`, r`x - 2y \le 2`, r`2x - y < 2`], ans: 0, sol: r`\text{Bờ qua } (2;0), (0;-1);\ O \text{ thuộc miền và } 0 < 2;\ \text{nét đứt nên dấu ngặt.}` },
+  { lv: 'TH', q: r`Phần trắng nằm giữa hai đường thẳng song song trong hình (kể cả hai bờ) gồm các điểm thỏa mãn điều kiện nào?`, ve: 'mien x+y>=1; x+y<=4 | khung -2 6 -2 6 | de', opts: [r`1 \le x + y \le 4`, r`x + y \ge 4`, r`x + y \le 1`, r`1 \le x - y \le 4`], ans: 0, sol: r`\text{Bờ dưới } x + y = 1, \text{ bờ trên } x + y = 4; \text{ điểm } (1;1) \text{ ở giữa có } x + y = 2.` },
+  { lv: 'TH', q: r`Hai đường thẳng \(d_1\colon x - y = 0\) và \(d_2\colon x + y = 4\) chia mặt phẳng thành bốn góc. Góc chứa điểm \((2;\,4)\) là miền nghiệm của hệ nào?`, ve: 'mien y>=x; x+y>=4 | diem (2,4) A | khung -2 7 -2 7 | de', opts: [r`\begin{cases} x - y \le 0 \\ x + y \ge 4 \end{cases}`, r`\begin{cases} x - y \ge 0 \\ x + y \ge 4 \end{cases}`, r`\begin{cases} x - y \le 0 \\ x + y \le 4 \end{cases}`, r`\begin{cases} x - y \ge 0 \\ x + y \le 4 \end{cases}`], ans: 0, sol: r`2 - 4 = -2 \le 0,\ 2 + 4 = 6 \ge 4.` },
+  { lv: 'VD', q: r`Một đường thẳng đi qua \(A(-2;\,0)\) và \(B(0;\,4)\). Nửa mặt phẳng chứa gốc \(O\), không kể bờ, là miền nghiệm của bất phương trình nào?`, opts: [r`2x - y > -4`, r`2x - y < -4`, r`2x + y > -4`, r`x - 2y > -4`], ans: 0, sol: r`\tfrac{x}{-2} + \tfrac y4 = 1 \Leftrightarrow 2x - y = -4;\ O: 0 > -4.` },
+  { lv: 'VD', q: r`Tìm tất cả các giá trị của \(m\) để hai điểm \(A(1;\,2)\) và \(B(3;\,1)\) nằm về hai phía khác nhau của đường thẳng \(x + 2y = m\).`, opts: [r`\varnothing`, r`m > 5`, r`m < 5`, r`m = 5`], ans: 0, sol: r`1 + 4 = 5,\ 3 + 2 = 5:\ \text{hai giá trị bằng nhau nên } A, B \text{ luôn cùng phía hoặc cùng nằm trên đường.}` },
+  { lv: 'VDC', q: r`Có bao nhiêu số nguyên \(m\) để đoạn thẳng nối \(A(0;\,1)\) với \(B(4;\,3)\) cắt đường thẳng \(x + y = m\)?`, opts: ['7', '6', '5', '8'], ans: 0, sol: r`\text{Giá trị } x + y \text{ tại } A \text{ là } 1, \text{ tại } B \text{ là } 7;\ \text{cắt khi } 1 \le m \le 7.` },
+];
+export default q;

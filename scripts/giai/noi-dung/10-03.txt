@@ -1,0 +1,91 @@
+=1
+B Điểm $M$ thuộc miền nghiệm khi tọa độ của nó làm bất phương trình đúng. Thay $x = m$, $y = 1 - m$: $2m - 3(1 - m) + 1 > 0$.
+B Phá ngoặc, nhớ đổi dấu cả hai số hạng: $2m - 3 + 3m + 1 > 0$.
+B Thu gọn: $5m - 2 > 0$, tức $m > \tfrac25$.
+T $M(x_0;\,y_0)$ thuộc miền nghiệm của $ax + by > c$ khi và chỉ khi $ax_0 + by_0 > c$.
+T Chia hai vế cho một số dương thì giữ nguyên chiều bất đẳng thức.
+1 Em đổi chiều bất đẳng thức ở bước cuối. Từ $5m > 2$, chia cho $5$ là số dương nên chiều giữ nguyên: $m > \tfrac25$. Thử $m = 0$: điểm $(0;\,1)$ cho $-2 > 0$, sai.
+2 Em chuyển vế mà quên đổi dấu: $5m - 2 > 0$ phải thành $5m > 2$, không phải $5m > -2$.
+3 Đề cho dấu $>$ nên bờ không thuộc miền nghiệm. Tại $m = \tfrac25$ vế trái bằng $0$, mà $0 > 0$ sai, nên phải loại $m = \tfrac25$.
+V mien 2x-3y>-1 | diem (1,0) ; (0,1) ; (2/5,3/5)
+=2
+B Thay từng cặp số vào $x - 2y + 3$ rồi xem kết quả có dương không.
+B $(2;\,1)$: $2 - 2 + 3 = 3 > 0$, đúng. Đây là nghiệm.
+B $(0;\,2)$ cho $-1$; $(1;\,3)$ cho $-2$; $(-1;\,1)$ cho $0$: cả ba đều không lớn hơn $0$.
+T Cặp $(x_0;\,y_0)$ là nghiệm khi thay vào thì được một bất đẳng thức đúng.
+0 Thay $(0;\,2)$: $0 - 2\cdot 2 + 3 = -1$, mà $-1 > 0$ sai. Hay nhầm vì quên nhân $2$ với $y$.
+1 Thay $(1;\,3)$: $1 - 6 + 3 = -2$, không lớn hơn $0$.
+2 Thay $(-1;\,1)$: $-1 - 2 + 3 = 0$. Điểm này nằm đúng trên bờ, mà dấu $>$ không nhận bờ.
+V mien x-2y>-3 | diem (2,1) ; (0,2) ; (1,3) ; (-1,1)
+=3
+B Số tiền mua là $5x + 8y$ nghìn đồng. An có 60 nghìn nên phải có $5x + 8y \le 60$.
+B 6 bút, 4 vở: $5\cdot 6 + 8\cdot 4 = 62 > 60$. Vượt quá.
+B Ba phương án còn lại cho $60$; $60$; $58$, đều không vượt quá $60$.
+T "Không vượt quá" viết là $\le$, nên bằng $60$ vẫn mua được.
+1 4 bút, 5 vở hết $20 + 40 = 60$ nghìn, vừa đủ tiền. Vừa đủ không phải là vượt quá.
+2 12 bút hết $60$ nghìn, vừa đủ tiền, không vượt quá.
+3 2 bút, 6 vở hết $10 + 48 = 58$ nghìn, còn thừa 2 nghìn.
+V mien 5x+8y<=60; x>=0; y>=0 | diem (6,4) ; (4,5) ; (12,0) ; (2,6)
+=4
+B Vẽ bờ $x + y = 2$ qua $(2;\,0)$ và $(0;\,2)$.
+B Lấy $O(0;\,0)$ thử: $0 + 0 \le 2$ đúng, nên miền nghiệm là phía chứa $O$.
+B Dấu là $\le$ (có dấu bằng) nên lấy cả bờ.
+T Một điểm thử đúng thì cả nửa mặt phẳng chứa nó đều đúng.
+T Dấu $\le, \ge$: kể cả bờ, vẽ nét liền. Dấu $<, >$: không kể bờ, vẽ nét đứt.
+1 Em chọn sai phía. Thay $O$ vào được $0 \le 2$ là đúng, nên miền nghiệm phải chứa $O$.
+2 Em đúng phía nhưng bỏ mất bờ. Điểm $(1;\,1)$ trên bờ cho $2 \le 2$ đúng, nên bờ thuộc miền nghiệm.
+3 Sai cả hai chỗ: $O$ thỏa mãn $0 \le 2$ nên phải chứa $O$, và dấu $\le$ nên phải kể cả bờ.
+V mien x+y<=2 | diem (0,0) O
+=5
+B Thay từng điểm vào $3x - y$ rồi so với $0$.
+B $(2;\,7)$: $3\cdot 2 - 7 = -1$, không lớn hơn $0$. Điểm này không thuộc miền nghiệm.
+B Ba điểm còn lại cho $2$; $4$; $7$, đều dương nên thuộc miền nghiệm.
+T Bờ $3x - y = 0$ đi qua $O$, nên không dùng $O$ làm điểm thử được. Ở đây ta thử trực tiếp từng điểm.
+0 $(1;\,1)$ cho $3 - 1 = 2 > 0$ đúng, nên điểm này thuộc miền nghiệm. Đề hỏi điểm không thuộc.
+2 $(1;\,-1)$ cho $3 - (-1) = 4 > 0$ đúng. Chú ý trừ một số âm thành cộng.
+3 $(3;\,2)$ cho $9 - 2 = 7 > 0$ đúng, nên thuộc miền nghiệm.
+V mien 3x-y>0 | diem (2,7) ; (1,1) ; (1,-1) ; (3,2)
+=6
+B Bờ của miền nghiệm có được bằng cách thay dấu bất đẳng thức bằng dấu $=$.
+B Từ $2x - y < 4$ được đường thẳng $2x - y = 4$, đi qua $(2;\,0)$ và $(0;\,-4)$.
+T Bờ của miền nghiệm của $ax + by < c$ là đường thẳng $ax + by = c$.
+1 Em đổi chỗ hệ số của $x$ và $y$. Hệ số của $x$ là $2$, của $y$ là $-1$ nên bờ là $2x - y = 4$.
+2 Em viết sai dấu trước $y$: đề cho $2x - y$, không phải $2x + y$.
+3 Đường $y = 2x$ là $2x - y = 0$, thiếu mất số $4$ ở vế phải. Nó song song với bờ chứ không phải bờ.
+V mien 2x-y<4
+=7
+B Cho $y$ chạy từ $0$, với mỗi $y$ đếm số giá trị của $x$ từ $2x \le 12 - 3y$.
+B $y = 0$: $x \le 6$, có $7$ giá trị. $y = 1$: $x \le 4{,}5$, có $5$ giá trị.
+B $y = 2$: $x \le 3$, có $4$ giá trị. $y = 3$: $x \le 1{,}5$, có $2$ giá trị. $y = 4$: $x = 0$, có $1$ giá trị.
+B Cộng lại: $7 + 5 + 4 + 2 + 1 = 19$ cặp.
+T Từ $0$ đến $k$ có $k + 1$ số tự nhiên, vì $0$ cũng là số tự nhiên.
+1 Em thiếu một cặp. Hay sót cặp $(0;\,4)$ ở hàng $y = 4$, hoặc quên cặp $(0;\,0)$.
+2 Em đếm thừa một cặp. Khi $y = 1$ thì $x \le 4{,}5$ nên $x$ lớn nhất là $4$, không làm tròn lên $5$.
+3 Em mới đếm một phần. Kiểm lại từng hàng $y = 0, 1, 2, 3, 4$: phải có $7, 5, 4, 2, 1$ cặp.
+V mien 2x+3y<=12; x>=0; y>=0 | nguyen
+=8
+B Thay $x = 1$, $y = m$ vào bất phương trình: $1 + 2m \le 5$.
+B Suy ra $2m \le 4$, tức $m \le 2$.
+B Trong bốn giá trị đã cho chỉ có $m = 2$ thỏa mãn. Khi đó $M$ nằm đúng trên bờ, và dấu $\le$ nhận cả bờ.
+T Điểm nằm trên bờ vẫn thuộc miền nghiệm khi dấu là $\le$ hoặc $\ge$.
+0 $m = 3$ cho $1 + 6 = 7$, mà $7 \le 5$ sai.
+2 $m = 2{,}5$ cho $1 + 5 = 6 > 5$. Em lấy $5 : 2$ mà quên trừ $1$ trước.
+3 $m = 4$ cho $1 + 8 = 9 > 5$. Em mới tính tới $2m \le 4$ mà chưa chia cho $2$.
+V mien x+2y<=5 | diem (1,2) ; (1,3) ; (1,2.5) ; (1,4)
+=9
+B $x$ bi đỏ nặng $5x$ gam, $y$ bi xanh nặng $8y$ gam, tổng là $5x + 8y$.
+B "Không quá 100" nghĩa là nhỏ hơn hoặc bằng $100$: $5x + 8y \le 100$.
+T Không quá, tối đa, nhiều nhất: $\le$. Ít nhất, tối thiểu, không dưới: $\ge$.
+1 Thiếu dấu bằng. Nặng đúng $100$ g vẫn là "không quá 100 g", nên phải dùng $\le$.
+2 Em gắn nhầm khối lượng: $x$ là số bi đỏ, mỗi viên nặng $5$ g nên phải là $5x$, còn $8$ đi với $y$.
+3 Ngược chiều. "Không quá" là $\le$. Dấu $\ge$ là "ít nhất 100 g".
+V mien 5x+8y<=100; x>=0; y>=0 | ngan
+=10
+B Đường thẳng cắt hai trục tại $(2;\,0)$ và $(0;\,3)$ có phương trình đoạn chắn $\tfrac x2 + \tfrac y3 = 1$, nhân $6$ được $3x + 2y = 6$.
+B Thay $O$ vào vế trái được $0 < 6$. Mà $O$ nằm trong phần bị tô (bị loại), nên miền nghiệm là phía có $3x + 2y$ lớn hơn $6$.
+B Kể cả bờ nên dùng $\ge$: $3x + 2y \ge 6$.
+T Đường thẳng qua $(a;\,0)$ và $(0;\,b)$ với $a, b \ne 0$ có phương trình $\tfrac xa + \tfrac yb = 1$.
+1 Em lấy đúng bờ nhưng ngược phía. $O$ thỏa mãn $0 \le 6$, trong khi $O$ bị tô tức là bị loại.
+2 Em đổi chỗ hệ số. Thử $(2;\,0)$ vào $2x + 3y$ được $4 \ne 6$, nên đường này không đi qua $(2;\,0)$.
+3 Đề nói kể cả bờ nên phải có dấu bằng: $\ge$, không phải $>$.
+V mien 3x+2y>=6 | diem (0,0) O

@@ -5,11 +5,13 @@ import { qkey, recordAll, SaveLine, useLesson } from './Sync';
 import { mid } from '../store/api';
 import { useAuth } from '../store/auth';
 import type { SaveState } from '../store/outbox';
+import { useGiai, khoa } from '../giai';
+import { LoiGiai, Hinh } from '../giai/LoiGiai';
 
 /** Mức độ: nhận biết, thông hiểu, vận dụng, vận dụng cao. */
 export type Lv = 'NB' | 'TH' | 'VD' | 'VDC';
-/** fig: tên hình vẽ bằng TikZ (src/exams/tikz/<tên>.tex, vẽ ra de-hinh/<tên>.svg); tab: bảng số liệu, dòng đầu là tiêu đề. */
-export type Q = { q: string; opts: string[]; ans: number; sol: string; lv?: Lv; fig?: string; tab?: string[][] };
+/** fig: tên hình vẽ bằng TikZ (src/exams/tikz/<tên>.tex, vẽ ra de-hinh/<tên>.svg); tab: bảng số liệu, dòng đầu là tiêu đề; ve: hình vẽ bằng mô tả (src/ve). */
+export type Q = { q: string; opts: string[]; ans: number; sol: string; lv?: Lv; fig?: string; tab?: string[][]; ve?: string };
 
 /** Xáo thứ tự các lựa chọn mỗi lần mở trang, để đáp án không dồn vào một chữ cái. */
 function shuffle(q: Q): Q {
@@ -59,8 +61,8 @@ export function Tab({ t }: { t: string[][] }) {
 }
 
 /** Đề câu hỏi kèm bảng và hình nếu có. */
-export function Stem({ n, q }: { n: number; q: { q: string; fig?: string; tab?: string[][] } }) {
-  return <><p className="qz-q"><b>Câu {n}.</b> <Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{q.fig && <Fig n={q.fig} />}</>;
+export function Stem({ n, q }: { n: number; q: { q: string; fig?: string; tab?: string[][]; ve?: string } }) {
+  return <><p className="qz-q"><b>Câu {n}.</b> <Rich s={q.q} /></p>{q.tab && <Tab t={q.tab} />}{q.fig && <Fig n={q.fig} />}{q.ve && <Hinh s={q.ve} />}</>;
 }
 
 /** Bài kiểm tra trắc nghiệm có đồng hồ, tự chấm, có lời giải. raw: đề gốc, store: khóa lưu điểm cao nhất. */
@@ -82,11 +84,11 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
   useEffect(() => {
     if (done && score > best) { setBest(score); try { localStorage.setItem(store, String(score)); } catch { /* trình duyệt chặn bộ nhớ */ } }
   }, [done]);
-  const L = useLesson();
+  const L = useLesson(), kho = useGiai(L?.id);
   const [sv, setSv] = useState<SaveState | 'saving' | ''>('');
   useEffect(() => {
     if (!done || !L || useAuth.getState().mode !== 'user') return;
-    const list = QS.flatMap((q, i) => pick[i] === null ? [] : [{ question_key: 'm:' + L.id + ':' + qkey(q.q), lesson_id: mid(L.id), lesson_title: L.title, source: 'kiem-tra' as const, level: q.lv ?? '', question: { t: 'mc', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol, fig: q.fig, tab: q.tab }, chosen: pick[i], is_correct: pick[i] === q.ans }]);
+    const list = QS.flatMap((q, i) => pick[i] === null ? [] : [{ question_key: 'm:' + L.id + ':' + qkey(q.q), lesson_id: mid(L.id), lesson_title: L.title, source: 'kiem-tra' as const, level: q.lv ?? '', question: { t: 'mc', q: q.q, opts: q.opts, ans: q.ans, sol: q.sol, fig: q.fig, tab: q.tab, ve: q.ve }, chosen: pick[i], is_correct: pick[i] === q.ans }]);
     if (!list.length) return;
     setSv('saving'); void recordAll(list).then(setSv);
   }, [done]);
@@ -121,7 +123,7 @@ export function Quiz({ raw, store, min = 15 }: { raw: Q[]; store: string; min?: 
                 </button>
               ))}
             </div>
-            {done && <p className="qz-s"><b>{pick[i] === q.ans ? 'Đúng.' : `Đáp án ${'ABCD'[q.ans]}.`}</b> <Sol t={q.sol} /></p>}
+            {done && <LoiGiai kieu="mc" g={kho[khoa(q)]} dung={pick[i] === q.ans} opts={q.opts} ans={q.ans} chon={pick[i]} ngan={<Sol t={q.sol} />} />}
           </li>
         ))}
       </ol>

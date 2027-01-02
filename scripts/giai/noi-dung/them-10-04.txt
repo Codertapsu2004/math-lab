@@ -1,0 +1,89 @@
+=1
+B Bờ dốc xuống cắt hai trục tại $(6;\,0)$, $(0;\,6)$: $x + y = 6$. Bờ dốc lên cắt tại $(2;\,0)$, $(0;\,-2)$: $x - y = 2$.
+B Lấy điểm $(1;\,1)$ trong phần trắng: $1 + 1 = 2 \le 6$ và $1 - 1 = 0 \le 2$.
+B Cùng với $x \ge 0$, $y \ge 0$ được hệ cần tìm.
+T Cách làm chung: viết phương trình từng bờ, rồi lấy một điểm trong miền để chọn dấu cho từng bờ.
+1 $x - y \ge 2$: thay $(1;\,1)$ được $0 \ge 2$ sai. Hệ này cho phần tam giác nằm dưới đường dốc lên. || mien x+y<=6; x-y>=2; x>=0; y>=0 | ngan
+2 $x + y \ge 6$: thay $(1;\,1)$ được $2 \ge 6$ sai. Hệ này cho phần phía trên đường dốc xuống. || mien x+y>=6; x-y<=2; x>=0; y>=0 | ngan
+3 Bờ $x - y = -2$ cắt $Oy$ tại $(0;\,2)$, không phải bờ trong hình (cắt $Ox$ tại $(2;\,0)$). || mien x+y<=6; x-y<=-2; x>=0; y>=0 | ngan
+V mien x+y<=6; x-y<=2; x>=0; y>=0 | diem (1,1)
+=2
+B Hai bờ song song dốc lên: một bờ qua $(0;\,2)$ là $x - y = -2$, bờ kia qua $(2;\,0)$ là $x - y = 2$.
+B Miền nằm giữa hai bờ đó: $-2 \le x - y \le 2$. Bờ dốc xuống là $x + y = 6$, miền nằm phía $O$: $x + y \le 6$.
+B Năm bờ ứng với năm cạnh của ngũ giác.
+T Số cạnh của miền không vượt quá số bất phương trình.
+1 $x - y \ge 2$ là phần bên phải bờ qua $(2;\,0)$. Thử $(1;\,1)$: $0 \ge 2$ sai. || mien x+y<=6; x-y>=2; x>=0; y>=0 | ngan
+2 $x + y \ge 6$ là phần phía trên bờ dốc xuống. Thử $(1;\,1)$: $2 \ge 6$ sai. || mien x+y>=6; x-y<=2; x-y>=-2; x>=0; y>=0 | ngan
+3 $x - y \le -2$ là phần phía trên bờ qua $(0;\,2)$. Thử $(1;\,1)$: $0 \le -2$ sai. || mien x+y<=6; x-y<=-2; x>=0; y>=0 | ngan
+V mien y<=x+2; x+y<=6; y>=x-2; x>=0; y>=0 | diem (1,1)
+=3
+B Giải từng cặp bờ. $x + y = 3$ và $x - y = 1$ cho $(2;\,1)$.
+B $y = 4$ với $x + y = 3$ cho $(-1;\,4)$; $y = 4$ với $x - y = 1$ cho $(5;\,4)$.
+B Ba đỉnh đều thỏa mãn cả hệ và miền bị chặn phía trên bởi $y = 4$, nên là tam giác.
+T Muốn chắc chắn, vẽ hình rồi kiểm từng giao điểm có thỏa mãn các bất phương trình còn lại không.
+1 Hệ chỉ có ba bất phương trình nên miền có nhiều nhất ba cạnh.
+2 Nếu chỉ có hai bất phương trình đầu thì miền là một góc mở lên trên. Điều kiện $y \le 4$ đã chặn góc đó lại.
+3 Không rỗng: $(2;\,2)$ thỏa mãn cả ba vì $4 \ge 3$, $0 \le 1$, $2 \le 4$.
+V mien x+y>=3; x-y<=1; y<=4
+=4
+B Cộng, trừ từng cặp bờ để tìm đỉnh: $(2;\,-1)$, $(4;\,1)$, $(1;\,4)$, $(-1;\,2)$.
+B Cạnh từ $(2;\,-1)$ đến $(4;\,1)$ dài $\sqrt{2^2 + 2^2} = 2\sqrt2$. Cạnh từ $(4;\,1)$ đến $(1;\,4)$ dài $\sqrt{3^2 + 3^2} = 3\sqrt2$.
+B Diện tích $2\sqrt2\cdot 3\sqrt2 = 12$.
+T Đường $x + y = c$ và $x - y = d$ luôn vuông góc với nhau.
+T Độ dài $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
+1 $24 = 4\cdot 6$ là lấy hiệu $5 - 1 = 4$ và $3 - (-3) = 6$ làm hai cạnh. Đó là hiệu hai vế phải, không phải độ dài cạnh. Cạnh phải tính bằng công thức khoảng cách.
+2 $6 = 2\cdot 3$, em quên nhân $\sqrt2\cdot\sqrt2 = 2$.
+3 $10$ không khớp: tính lại $2\sqrt2\cdot 3\sqrt2 = 6\cdot 2 = 12$.
+V mien x+y>=1; x+y<=5; x-y<=3; x-y>=-3 | dientich
+=5
+B Tìm đỉnh: $x - 2y = 2$ và $2x - y = -2$ cho $(-2;\,-2)$; $x - 2y = 2$ và $x + y = 5$ cho $(4;\,1)$; $2x - y = -2$ và $x + y = 5$ cho $(1;\,4)$.
+B $F = 2x + y$: $-6$; $9$; $6$. Lớn nhất bằng $9$ tại $(4;\,1)$.
+T Miền là tam giác thì chỉ cần tính $F$ tại ba đỉnh.
+1 $6$ là giá trị tại $(1;\,4)$. Tại $(4;\,1)$ còn lớn hơn.
+2 $10$ là $2\cdot 5$, tức lấy điểm $(5;\,0)$. Điểm này có $5 - 0 = 5 \le 2$ sai nên không thuộc miền.
+3 $5$ là giá trị của $x + y$ trên bờ, không phải của $2x + y$.
+V mien x-2y<=2; 2x-y>=-2; x+y<=5 | F=2x+y max
+=6
+B Tính $F = x - y$ tại ba đỉnh: $(-2;\,-2)$ cho $0$; $(4;\,1)$ cho $3$; $(1;\,4)$ cho $-3$.
+B Nhỏ nhất $-3$, lớn nhất $3$. Miền là một hình liền nên $F$ nhận mọi giá trị ở giữa: đoạn $[-3;\,3]$.
+T Tập giá trị của $F$ trên miền đa giác là đoạn từ giá trị nhỏ nhất đến giá trị lớn nhất tại các đỉnh.
+1 Em bỏ sót đỉnh $(1;\,4)$, ở đó $F = 1 - 4 = -3$.
+2 Em bỏ sót đỉnh $(4;\,1)$, ở đó $F = 4 - 1 = 3$.
+3 Tại $(-2;\,-2)$ thì $F = -2 - (-2) = 0$, không phải $-4$. Trừ số âm thành cộng.
+V mien x-2y<=2; 2x-y>=-2; x+y<=5 | F=x-y max
+=7
+B Kiểm từng điểm với cả bốn bất phương trình.
+B $(9;\,0)$: $x + y = 9 \le 5$ sai, nên không thuộc miền, không thể là đỉnh.
+B Ba điểm còn lại đều là giao của hai bờ và thỏa mãn cả hệ.
+T Giao điểm của hai bờ chỉ là đỉnh khi nó thỏa mãn các bất phương trình còn lại.
+1 $(5;\,0)$ là giao của $x + y = 5$ với $Ox$; $5 + 0 \le 9$ đúng. Đây là một đỉnh.
+2 $(3;\,2)$ là giao của hai bờ xiên: $3 + 6 = 9$ và $3 + 2 = 5$. Đây là một đỉnh.
+3 $(0;\,3)$ là giao của $x + 3y = 9$ với $Oy$; $0 + 3 \le 5$ đúng. Đây là một đỉnh.
+V mien x+3y<=9; x+y<=5; x>=0; y>=0 | diem (9,0) ; (3,2)
+=8
+B Cộng hai bất phương trình đầu: $3x + 3y \le 18$, tức $x + y \le 6$.
+B Như vậy điểm nào thỏa mãn hai điều kiện đầu thì tự động có $x + y \le 6 \le 9$. Điều kiện $x + y \le 9$ là thừa.
+B Nhìn hình: đường $x + y = 9$ không chạm vào miền nghiệm.
+T Một bất phương trình là thừa khi bờ của nó không cắt được phần nào của miền.
+1 Bỏ $x + 2y \le 8$ thì $(0;\,9)$ lọt vào miền, trong khi $0 + 18 > 8$.
+2 Bỏ $2x + y \le 10$ thì $(8;\,0)$ lọt vào miền, trong khi $16 > 10$.
+3 Bỏ $y \ge 0$ thì miền kéo dài xuống dưới trục $Ox$, ví dụ $(1;\,-5)$.
+V mien x+2y<=8; 2x+y<=10; x+y<=9; x>=0; y>=0
+=9
+B Ba bờ: $x = 1$, $y = m$, $x + y = 6$. Giao: $(1;\,m)$, $(6 - m;\,m)$, $(1;\,5)$.
+B Cạnh ngang dài $6 - m - 1 = 5 - m$, cạnh đứng dài $5 - m$, với $m < 5$. Tam giác vuông cân.
+B $\tfrac12(5 - m)^2 = 8 \Rightarrow (5 - m)^2 = 16 \Rightarrow 5 - m = 4 \Rightarrow m = 1$.
+T Độ dài luôn dương nên chỉ nhận $5 - m = 4$.
+1 $m = 9$ là từ $5 - m = -4$. Khi đó $y \ge 9$ và $x \ge 1$ thì $x + y \ge 10 > 6$, hệ vô nghiệm.
+2 $m = -3$ cho $\tfrac12\cdot 8^2 = 32$. Em quên khai căn: $(5 - m)^2 = 16$ cho $5 - m = 4$, không phải $8$.
+3 $m = 3$ cho $\tfrac12\cdot 2^2 = 2$, không bằng $8$.
+V mien x+y<=6; x>=1; y>=1 | dientich
+=10
+B Bốn bờ tạo thành hình vuông có đỉnh $(2;\,0)$, $(0;\,2)$, $(-2;\,0)$, $(0;\,-2)$.
+B Đếm theo hàng: $y = 0$ có $x = -2, \ldots, 2$, $5$ điểm. $y = 1$ và $y = -1$ mỗi hàng $3$ điểm. $y = 2$ và $y = -2$ mỗi hàng $1$ điểm.
+B Tổng $5 + 3 + 3 + 1 + 1 = 13$.
+T $|x| + |y| \le k$ là hình vuông có bốn đỉnh nằm trên hai trục.
+1 $9$ là số điểm của hình vuông $-1 \le x, y \le 1$. Còn thiếu bốn đỉnh $(\pm2;\,0)$, $(0;\,\pm2)$.
+2 Em quên gốc $O$.
+3 $25$ là số điểm của hình vuông lớn $-2 \le x, y \le 2$. Các điểm như $(2;\,1)$ có $2 + 1 = 3 > 2$.
+V mien x+y<=2; x-y<=2; -x+y<=2; -x-y<=2 | nguyen

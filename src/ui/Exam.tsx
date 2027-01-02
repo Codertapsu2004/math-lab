@@ -7,6 +7,8 @@ import { qkey, recordAll, SaveLine } from './Sync';
 import { mid } from '../store/api';
 import { useAuth } from '../store/auth';
 import type { AnswerIn, SaveState } from '../store/outbox';
+import { useGiai, khoa } from '../giai';
+import { LoiGiai } from '../giai/LoiGiai';
 
 /** Câu đúng sai: một đề dẫn và 4 ý a, b, c, d. */
 export type TF = { q: string; it: [string, boolean][]; sol: string; lv?: Lv[]; fig?: string; tab?: string[][] };
@@ -118,7 +120,7 @@ function Paper({ e: e0, withKey }: { e: ExamDef; withKey: boolean }) {
 
 /** Đề thi theo cấu trúc đề tốt nghiệp THPT môn Toán từ năm 2025: luyện tập không tính giờ hoặc thi thử có đồng hồ, in đề và đáp án. */
 export function Exam({ e }: { e: ExamDef }) {
-  const P1 = useMemo(() => e.p1.map(q => shuffle(q)), [e]);
+  const P1 = useMemo(() => e.p1.map(q => shuffle(q)), [e]), kho = useGiai(e.id);
   const key = 'ml-de-' + e.id;
   const [on, setOn] = useState(false);
   const [mode, setMode] = useState<Mode>('luyen');
@@ -224,7 +226,7 @@ export function Exam({ e }: { e: ExamDef }) {
               ))}
             </div>
             {chk(k, a1[i] !== null)}
-            {sh && <p className="qz-s"><b>{a1[i] === q.ans ? 'Đúng.' : `Đáp án ${'ABCD'[q.ans]}.`}</b> <Rich s={q.sol} /></p>}
+            {sh && <LoiGiai kieu="mc" g={kho[khoa(q)]} dung={a1[i] === q.ans} opts={q.opts} ans={q.ans} chon={a1[i]} ngan={<Rich s={q.sol} />} />}
           </li>
         ); })}
       </ol>
@@ -247,7 +249,7 @@ export function Exam({ e }: { e: ExamDef }) {
                 ))}
               </div>
               {chk(k, a2[i].some(x => x !== null))}
-              {sh && <p className="qz-s"><b>Đúng {n}/4 ý, được {vn(tfPts(n))} điểm.</b> <Rich s={q.sol} /></p>}
+              {sh && <LoiGiai kieu="tf" g={kho[khoa(q)]} dung={n === 4} dau={`Được ${vn(tfPts(n))} điểm.`} it={q.it} chon={a2[i]} ngan={<Rich s={q.sol} />} />}
             </li>
           );
         })}
@@ -259,7 +261,7 @@ export function Exam({ e }: { e: ExamDef }) {
             <Stem n={i + 1} q={q} />
             <input className="sa-in" inputMode="decimal" disabled={sh} value={a3[i]} placeholder="Đáp số" aria-label={'Đáp số câu ' + (i + 1)} onChange={ev => setA3(a3.map((x, y) => y === i ? ev.target.value : x))} />
             {chk(k, a3[i].trim() !== '')}
-            {sh && <p className="qz-s"><b>{ok3(i) ? 'Đúng.' : `Đáp số: ${vn(q.ans)}.`}</b> <Rich s={q.sol} /></p>}
+            {sh && <LoiGiai kieu="sa" g={kho[khoa(q)]} dung={ok3(i)} ans={vn(q.ans)} chon={a3[i]} ngan={<Rich s={q.sol} />} />}
           </li>
         ); })}
       </ol>

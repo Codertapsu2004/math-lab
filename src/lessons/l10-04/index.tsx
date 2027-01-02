@@ -1,26 +1,12 @@
 import { Box } from '../../ui/Lesson';
 import { M, MB } from '../../ui/M';
 import { Reveal } from '../../ui/Reveal';
-import { Page, Summary, Judge, Drill, Stepper, rnd, type DrillQ } from '../../ui/kit';
-import { ineqTex, type Ineq } from '../../ui/Half';
-import { num } from '../../lib/fmt';
-import { Shop, SysLab, OptLab, verts } from './lab';
+import { Page, Summary, Judge, Stepper } from '../../ui/kit';
+import { Shop, SysLab, OptLab } from './lab';
 import { Quiz15 } from './quiz';
-
-function gen(): DrillQ {
-  const p = rnd(3, 8), q = rnd(4, 10);
-  const qs: Ineq[] = [{ a: 1, b: 1, c: p, s: '<=' }, { a: 1, b: 2, c: q, s: '<=' }, { a: 1, b: 0, c: 0, s: '>=' }, { a: 0, b: 1, c: 0, s: '>=' }];
-  const fa = rnd(1, 5), fb = rnd(1, 5);
-  const vs = verts(qs);
-  const vals = vs.map(([x, y]) => fa * x + fb * y);
-  const mx = Math.max(...vals);
-  if (!Number.isInteger(mx * 2)) return gen();
-  return {
-    q: <>Tìm giá trị lớn nhất của <M t={`F = ${fa === 1 ? '' : fa}x + ${fb === 1 ? '' : fb}y`} /> với <M t={`\\begin{cases} ${qs.map(t => ineqTex(t)).join(' \\\\ ')} \\end{cases}`} /></>,
-    ans: mx, tol: 0.01,
-    why: <>Các đỉnh {vs.map(([x, y], i) => <span key={i}><M t={`(${num(x)};\\,${num(y)})`} />{i < vs.length - 1 ? ', ' : ''}</span>)} cho <M t={`F = ${vals.map(v => num(v)).join(';\\ ')}`} />. Lớn nhất là <M t={num(mx)} />.</>,
-  };
-}
+import { NhieuDuong, TinhMien } from './nhieu';
+import { BoThem } from '../../ui/CauHoi';
+import { Hinh } from '../../giai/LoiGiai';
 
 export default function L10_04({ part }: { part?: string }) {
   const parts = [
@@ -64,6 +50,7 @@ export default function L10_04({ part }: { part?: string }) {
         <>Vẽ bốn bờ, xác định miền nghiệm là tứ giác (Hệ 3 ở phần thao tác).</>,
         <>Giải từng cặp bờ để được các đỉnh <M t="\left(\tfrac43;\,\tfrac23\right),\ (4;\,2),\ (4;\,3),\ (-1;\,3)" />.</>,
         <>Tính <M t="F" />: <M t="\tfrac43 + \tfrac43 = \tfrac83" />; <M t="4 + 4 = 8" />; <M t="4 + 6 = 10" />; <M t="-1 + 6 = 5" />.</>,
+        <><Hinh s="mien x+y>=2; x<=4; y<=3; x-2y<=0 | F=x+2y min" /></>,
         <>Nhỏ nhất <M t="F = \tfrac83" /> tại <M t="\left(\tfrac43;\,\tfrac23\right)" />.</>,
       ]} />
     </> },
@@ -72,7 +59,8 @@ export default function L10_04({ part }: { part?: string }) {
         <p><b>Ví dụ.</b> Biểu diễn miền nghiệm của hệ <M t="\begin{cases} x - y \le 1 \\ x + y \le 5 \\ x \ge 0,\ y \ge 0 \end{cases}" /> và tìm các đỉnh.</p>
         <Reveal q="Xem lời giải">
           <p>Vẽ bốn bờ. Thử <M t="O" />: thỏa cả hệ, nên miền nghiệm nằm phía chứa <M t="O" /> của hai bờ đầu, trong góc phần tư thứ nhất.</p>
-          <p>Đỉnh: <M t="O(0;\,0)" />, <M t="(1;\,0)" /> (giao <M t="x - y = 1" /> với Ox), <M t="(3;\,2)" /> (giải <M t="x - y = 1,\ x + y = 5" />), <M t="(0;\,5)" />. Đây là Hệ 1 ở phần thao tác.</p>
+          <p>Đỉnh: <M t="O(0;\,0)" />, <M t="(1;\,0)" /> (giao <M t="x - y = 1" /> với Ox), <M t="(3;\,2)" /> (giải <M t="x - y = 1,\ x + y = 5" />), <M t="(0;\,5)" />.</p>
+          <Hinh s="mien x-y<=1; x+y<=5; x>=0; y>=0 | diem (0,0) O" />
         </Reveal>
       </div>
     </> },
@@ -85,8 +73,13 @@ export default function L10_04({ part }: { part?: string }) {
       </Reveal>
     </> },
     { id: 'luyen-tap', t: 'Luyện tập', el: <>
-      <p>Mỗi câu là một hệ và một biểu thức mới. Tìm đỉnh, tính <M t="F" />, nhập giá trị lớn nhất.</p>
-      <Drill gen={gen} />
+      <p>Mỗi câu là một hệ và một biểu thức mới. Tìm đỉnh, tính <M t="F" />, nhập đáp số. Sai thì máy chỉ ra em nhầm ở đỉnh nào.</p>
+      <TinhMien l="F" />
+    </> },
+    { id: 'nhieu-duong', t: 'Miền nghiệm nhiều đường thẳng', el: <>
+      <p>Dạng hay gặp nhất trong đề: hình có ba đến năm đường thẳng. Chọn một kiểu hỏi, mỗi lần máy vẽ một hệ mới.</p>
+      <NhieuDuong />
+      <BoThem id="10-4" />
     </> },
     { id: 'kiem-tra', t: 'Kiểm tra 15 phút', el: <Quiz15 /> },
     { id: 'tong-ket', t: 'Tổng kết', el: <Summary prev="10-3" next="10-5" items={[

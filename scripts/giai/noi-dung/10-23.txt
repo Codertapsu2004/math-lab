@@ -1,0 +1,85 @@
+=1
+B Chữ số hàng trăm khác $0$: $5$ cách.
+B Chữ số hàng chục khác chữ số hàng trăm nhưng được dùng $0$: $5$ cách. Hàng đơn vị: $4$ cách.
+B $5\cdot 5\cdot 4 = 100$ số.
+T Chọn vị trí có điều kiện khó nhất trước.
+1 $120 = 6\cdot 5\cdot 4$: em cho phép chữ số đầu là $0$.
+2 $180 = 5\cdot 6\cdot 6$: em cho phép lặp chữ số.
+3 $60 = 5\cdot 4\cdot 3$: em bỏ hẳn số $0$ ra khỏi mọi vị trí.
+V o 5 5 4 | viec hàng trăm, khác 0; hàng chục, được dùng 0; hàng đơn vị
+=2
+B Chọn cam: $5$ cách. Chọn táo: $4$ cách.
+B Phải làm cả hai việc nên nhân: $5\cdot 4 = 20$.
+T Làm liên tiếp nhiều việc: nhân. Chọn một trong nhiều trường hợp: cộng.
+1 $9 = 5 + 4$ là số cách chọn đúng một quả.
+2 $10 = C_5^2$ là chọn hai quả cam.
+3 $45 = 5\cdot 9$: em cho lấy quả thứ hai tùy ý.
+V o 5 4 | viec chọn cam; chọn táo
+=3
+B Mỗi ước có dạng $2^a\cdot 3^b\cdot 5^c$ với $a \in \{0,1,2,3\}$, $b \in \{0,1,2\}$, $c \in \{0,1\}$.
+B $4\cdot 3\cdot 2 = 24$ ước.
+T Số ước của $p^m q^n \ldots$ bằng $(m + 1)(n + 1)\ldots$
+1 Em bỏ sót thừa số ứng với $5$: $4\cdot 3 = 12$.
+2 Mỗi thừa số chỉ cộng $1$ vào số mũ: $3 + 1$, $2 + 1$, $1 + 1$.
+3 Em lấy $3\cdot 3\cdot 2$: số mũ của $2$ là $3$ nên có $4$ cách chọn.
+V o 4 3 2 | viec số mũ của 2: 0 đến 3; số mũ của 3: 0 đến 2; số mũ của 5: 0 hoặc 1
+=4
+B Ba vị trí khác nhau: $5$ cách, rồi $4$, rồi $3$.
+B $5\cdot 4\cdot 3 = 60$.
+T Không lặp thì mỗi bước sau ít đi một lựa chọn.
+1 $125 = 5^3$ là cho phép lặp.
+2 $10 = C_5^3$: em không kể thứ tự. $123$ và $321$ là hai số khác nhau.
+3 Em cộng hoặc nhân $5\cdot 3$.
+V o 5 4 3 | viec hàng trăm; hàng chục; hàng đơn vị
+=5
+B Mỗi vị trí đều có $5$ cách vì được lặp.
+B $5\cdot 5\cdot 5 = 125$.
+T Được lặp thì số lựa chọn giữ nguyên ở mỗi vị trí.
+1 $60$ là khi các chữ số khác nhau.
+2 $15 = 5\cdot 3$: phải nhân ba lần số $5$.
+3 $243 = 3^5$: em đổi cơ số với số mũ.
+V o 5 5 5 | viec hàng trăm; hàng chục; hàng đơn vị
+=6
+B Mỗi chữ số có $10$ cách ($0$ đến $9$), kể cả chữ số đầu.
+B $10\cdot 10\cdot 10\cdot 10 = 10^4$.
+T Mã khác với số: mã được bắt đầu bằng $0$.
+1 Em đổi cơ số với số mũ: có $4$ vị trí, mỗi vị trí $10$ cách.
+2 $40 = 10\cdot 4$: các bước nối tiếp nhau thì nhân các số cách với nhau.
+3 Đó là khi bốn chữ số phải khác nhau. Đề không yêu cầu.
+V o 10 10 10 10 | viec chữ số 1; chữ số 2; chữ số 3; chữ số 4
+=7
+B Số lẻ thì hàng đơn vị là $1, 3, 5, 7, 9$: $5$ cách.
+B Hàng chục: $9$ cách (được lặp).
+B $9\cdot 5 = 45$.
+T Tính chẵn lẻ do chữ số hàng đơn vị quyết định.
+1 $81 = 9\cdot 9$ là tất cả các số có hai chữ số lập được.
+2 $40 = 8\cdot 5$ là khi hai chữ số khác nhau.
+3 $36 = 9\cdot 4$ là số các số chẵn.
+V o 9 5 | viec hàng chục; hàng đơn vị lẻ
+=8
+B $72 = 2^3\cdot 3^2$.
+B Số ước: $(3 + 1)(2 + 1) = 12$.
+T Mỗi số mũ cộng thêm $1$ vì được chọn cả số mũ $0$.
+1 $6 = 3\cdot 2$: em quên cộng $1$ vào mỗi số mũ.
+2 $5 = 3 + 2$: em cộng hai số mũ.
+3 $72$ là chính số đó.
+V o 4 3 | viec số mũ của 2: 0, 1, 2, 3; số mũ của 3: 0, 1, 2
+=9
+B Lúc đi: $A \to B$ có $3$ cách, $B \to C$ có $4$ cách.
+B Lúc về không đi lại đường cũ: $C \to B$ còn $3$ cách, $B \to A$ còn $2$ cách.
+B $3\cdot 4\cdot 3\cdot 2 = 72$.
+T Điều kiện "không đi lại" làm mỗi chặng về mất một lựa chọn.
+1 $144 = 12\cdot 12$ là khi được đi lại đường cũ.
+2 $12$ mới là số cách đi, chưa tính lượt về.
+3 Em nhân thiếu. Kiểm lại $12\cdot 6 = 72$.
+V o 3 4 3 2 | viec A đến B; B đến C; C về B; B về A
+=10
+B Chia hết cho $5$ thì tận cùng là $0$ hoặc $5$. Xét hai trường hợp.
+B Tận cùng $0$: ba chữ số còn lại $9\cdot 8\cdot 7 = 504$.
+B Tận cùng $5$: chữ số đầu khác $0$ và $5$ có $8$ cách, rồi $8\cdot 7$: $448$. Tổng $504 + 448 = 952$.
+T Chữ số $0$ có điều kiện riêng ở hàng đầu nên phải tách trường hợp.
+1 $1008 = 2\cdot 504$: em quên rằng khi tận cùng là $5$ thì chữ số đầu không được là $0$.
+2 $504$ mới là trường hợp tận cùng $0$.
+3 $896 = 2\cdot 448$: em tính cả hai trường hợp như nhau.
+V o 9 8 7 | viec tận cùng 0: hàng nghìn; hàng trăm; hàng chục
+V o 8 8 7 | viec tận cùng 5: hàng nghìn, khác 0 và 5; hàng trăm; hàng chục

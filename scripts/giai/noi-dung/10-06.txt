@@ -1,0 +1,83 @@
+=1
+B Trung tuyến từ $A$: $AM^2 = \dfrac{2(AB^2 + AC^2) - BC^2}4$.
+B $AM^2 = \dfrac{2(25 + 64) - 49}4 = \dfrac{129}4$.
+B $AM = \dfrac{\sqrt{129}}2 \approx 5{,}68$.
+T Công thức trung tuyến: $m_a^2 = \dfrac{2(b^2 + c^2) - a^2}4$.
+1 Em quên chia cho $2$ sau khi khai căn: $\sqrt{\tfrac{129}4} = \tfrac{\sqrt{129}}2$.
+2 $\tfrac{129}4$ là $AM^2$, còn phải khai căn.
+3 Em khai căn sai: $\sqrt4 = 2$, không phải $4$.
+V mp A(0.714,4.949); B(0,0); C(7,0); M(3.5,0); da ABC; doan AB nhan 5; doan AC nhan 8; doan BM; doan MC; dam AM nhan ?; chu (3.5,-0.9) BC=7 | an
+=2
+B Biết hai cạnh và góc xen giữa: $a^2 = b^2 + c^2 - 2bc\cos A$.
+B $a^2 = 9 + 25 - 2\cdot 3\cdot 5\cdot\tfrac12 = 34 - 15 = 19$, $a = \sqrt{19}$.
+T Định lí côsin. $\cos60^\circ = \tfrac12$.
+1 Em cộng thay vì trừ: $34 + 15 = 49$. Dấu cộng ứng với góc $120^\circ$.
+2 $\sqrt{34}$ là dùng Pythagore, chỉ đúng khi $\widehat A = 90^\circ$.
+3 $4 = \sqrt{16}$ ứng với tam giác vuông cạnh $3, 4, 5$, không có góc $60^\circ$ xen giữa.
+V mp A(0,0); B(5,0); C(1.5,2.598); da ABC; doan AB nhan 5; doan AC nhan 3; dam BC nhan a; goc BAC 60° | an
+=3
+B $\cos C = \dfrac{a^2 + b^2 - c^2}{2ab} = \dfrac{9 + 25 - 49}{2\cdot 3\cdot 5} = \dfrac{-15}{30} = -\tfrac12$.
+B $\widehat C = 120^\circ$.
+T Góc đối diện với cạnh lớn nhất là góc lớn nhất. $c^2 > a^2 + b^2$ thì $\widehat C$ tù.
+0 $\cos60^\circ = +\tfrac12$. Em bỏ mất dấu trừ.
+1 Vuông thì phải có $c^2 = a^2 + b^2$, mà $49 \ne 34$.
+3 $\cos150^\circ = -\tfrac{\sqrt3}2$, không phải $-\tfrac12$.
+V mp C(0,0); B(3,0); A(-2.5,4.33); da ABC; doan CB nhan 3; doan CA nhan 5; doan AB nhan 7; goc BCA 120° | an
+=4
+B $\widehat C = 180^\circ - 60^\circ - 75^\circ = 45^\circ$.
+B $AC$ đối diện góc $B$: $\dfrac{AC}{\sin75^\circ} = \dfrac{300}{\sin45^\circ}$.
+B $AC = \dfrac{300\sin75^\circ}{\sin45^\circ} \approx 409{,}8$ m.
+T Định lí sin: cạnh chia cho sin của góc đối diện.
+1 $367{,}4$ m là $BC$ (đối diện góc $A$): em dùng $\sin60^\circ$ thay vì $\sin75^\circ$.
+2 $300$ m là $AB$, chỉ bằng $AC$ khi $\widehat B = \widehat C$.
+3 Em chỉ nhân $300\cdot\sin45^\circ$, chưa lập tỉ số.
+V mp A(0,0); B(3,0); C(2.049,3.549); da ABC; doan AB nhan 300; dam AC nhan ?; doan BC; goc BAC 60°; goc CBA 75°; goc ACB 45° | an
+=5
+B $\dfrac a{\sin A} = 2R$.
+B $2R = \dfrac6{1/2} = 12$, $R = 6$.
+T Định lí sin: $\dfrac a{\sin A} = \dfrac b{\sin B} = \dfrac c{\sin C} = 2R$.
+0 Em nhân thay vì chia: $6\cdot\tfrac12 = 3$.
+2 $12$ là $2R$, đường kính. Còn phải chia $2$.
+3 Em dùng $\tfrac{\sqrt3}2$ hoặc $\tan$. $\sin30^\circ = \tfrac12$.
+V mp O(0,0); A(-3,5.196); B(-3,-5.196); C(3,-5.196); tron O 6; doan ABC; doan CA; dam BC nhan 6; goc BAC 30° | an
+=6
+B $S = \tfrac12bc\sin A$ với $\widehat A$ là góc xen giữa $b$ và $c$.
+B $S = \tfrac12\cdot 4\cdot 6\cdot\tfrac12 = 6$.
+T Diện tích bằng nửa tích hai cạnh nhân sin của góc xen giữa.
+0 Em quên nhân $\tfrac12$ của công thức, hoặc quên $\sin30^\circ$.
+2 Em dùng $\cos30^\circ = \tfrac{\sqrt3}2$ thay cho $\sin30^\circ$.
+3 $24 = 4\cdot 6$: thiếu cả $\tfrac12$ và $\sin30^\circ$.
+V mp A(0,0); B(6,0); C(3.464,2); H(3.464,0); da ABC; doan AB nhan 6; doan AC nhan 4; doan BC; dut CH nhan 2; vuong CHB; goc BAC 30° | an | ghi chiều cao CH = 4·sin 30° = 2
+=7
+B Nửa chu vi $p = \dfrac{5 + 12 + 13}2 = 15$.
+B $S = \sqrt{15\cdot(15 - 5)(15 - 12)(15 - 13)} = \sqrt{15\cdot 10\cdot 3\cdot 2} = 30$.
+T Kiểm nhanh: $5^2 + 12^2 = 13^2$ nên tam giác vuông, $S = \tfrac12\cdot 5\cdot 12 = 30$.
+1 $60 = 5\cdot 12$: em quên chia $2$.
+2 $32{,}5 = \tfrac12\cdot 5\cdot 13$: $13$ là cạnh huyền, không phải cạnh góc vuông.
+3 $15$ là nửa chu vi $p$, không phải diện tích.
+V mp A(0,0); B(12,0); C(0,5); da ABC; doan ABC; doan AB nhan 12; doan AC nhan 5; doan BC nhan 13; vuong BAC | an
+=8
+B $S = 30$ và $p = 15$ (câu trước).
+B $S = pr$ nên $r = \dfrac Sp = \dfrac{30}{15} = 2$.
+T $S = pr$ với $p$ là nửa chu vi. Tam giác vuông: $r = \dfrac{5 + 12 - 13}2 = 2$.
+0 Em chia cho cả chu vi: $\tfrac{30}{30} = 1$. Phải dùng nửa chu vi $p = 15$.
+2 Kiểm lại phép chia $30 : 15 = 2$.
+3 $6{,}5$ là bán kính đường tròn ngoại tiếp (nửa cạnh huyền).
+V mp A(0,0); B(12,0); C(0,5); I(2,2); doan ABC; doan CA; tron I 2; vuong BAC | an
+=9
+B $\sin A = \dfrac a{2R}$, $\sin B = \dfrac b{2R}$, $\cos C = \dfrac{a^2 + b^2 - c^2}{2ab}$.
+B Thay vào: $a = 2b\cdot\dfrac{a^2 + b^2 - c^2}{2ab}$, tức $a^2 = a^2 + b^2 - c^2$.
+B Suy ra $b^2 = c^2$, $b = c$: tam giác cân tại $A$.
+T Đổi mọi thứ về cạnh bằng định lí sin và côsin.
+1 Không có hệ thức $a^2 = b^2 + c^2$ nào xuất hiện.
+2 Chỉ suy ra $b = c$, chưa có $a = b$.
+3 $b = c$ nghĩa là $AC = AB$, hai cạnh chung đỉnh $A$, nên cân tại $A$.
+V mp A(2,4); B(0,0); C(4,0); doan ABC; doan CA; doan AB nhan c; doan AC nhan b; doan BC nhan a | an
+=10
+B $\widehat A = 180^\circ - 45^\circ - 75^\circ = 60^\circ$.
+B $b = \dfrac{a\sin B}{\sin A} = \dfrac{10\sin45^\circ}{\sin60^\circ} \approx 8{,}16$.
+T Cần góc $A$ đối diện cạnh $a$ đã biết để lập tỉ số.
+1 $11{,}15$ là cạnh $c$, em dùng $\sin75^\circ$.
+2 $7{,}07 = 10\sin45^\circ$: em quên chia cho $\sin60^\circ$.
+3 Em lập tỉ số ngược: $\dfrac{10\sin60^\circ}{\sin45^\circ} \approx 12{,}25$.
+V mp B(0,0); C(10,0); A(7.887,7.887); da ABC; doan BC nhan 10; dam AC nhan b; doan AB; goc CBA 45°; goc ACB 75°; goc BAC 60° | an

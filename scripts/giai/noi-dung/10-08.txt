@@ -1,0 +1,81 @@
+=1
+B Quy tắc hình bình hành: $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$.
+B Tổng ba vectơ bằng $2\overrightarrow{AC}$.
+B $AC = \sqrt{3^2 + 4^2} = 5$ nên độ dài bằng $10$.
+T Gộp các vectơ trước, tính độ dài sau.
+1 $5$ là $AC$. Tổng có thêm một $\overrightarrow{AC}$ nữa.
+2 $12 = 3 + 5 + 4$: em cộng các độ dài. Các vectơ không cùng hướng nên không cộng được như vậy.
+3 $7 = 3 + 4$: em cộng độ dài hai cạnh.
+V mp A(0,0); B(3,0); C(3,4); D(0,4); doan BC; doan DC; vt AB nhan 3; vt AD nhan 4; vt AC nhan 5 | an
+=2
+B $\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \vec 0$ nên $\overrightarrow{GB} + \overrightarrow{GC} = -\overrightarrow{GA}$.
+B Độ dài bằng $GA = \dfrac23\cdot\dfrac{a\sqrt3}2 = \dfrac{a\sqrt3}3$.
+T Trọng tâm cách đỉnh $\tfrac23$ đường trung tuyến.
+1 $\tfrac{a\sqrt3}2$ là cả đường trung tuyến, chưa nhân $\tfrac23$.
+2 Em cộng hai độ dài $GB + GC$. Hai vectơ tạo góc $120^\circ$ nên không cộng độ dài được.
+3 $a$ là độ dài $BC$, tức là $|\overrightarrow{GB} - \overrightarrow{GC}|$.
+V mp A(2,3.464); B(0,0); C(4,0); G(2,1.155); D(2,-1.155); doan ABC; doan CA; vt GB; vt GC; vt GD nhan tổng; dut BDC | an
+=3
+B Hai vectơ chung điểm đầu $A$ là hai cạnh của hình bình hành.
+B Tổng là đường chéo xuất phát từ $A$: $\overrightarrow{AC}$.
+T $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$ (quy tắc hình bình hành).
+0 $\overrightarrow{BD} = \overrightarrow{AD} - \overrightarrow{AB}$, đó là hiệu.
+2 Ngược hướng: tổng phải xuất phát từ $A$.
+3 $\overrightarrow{DB} = \overrightarrow{AB} - \overrightarrow{AD}$, đó là hiệu.
+V mp A(0,0); B(4,0); C(5.2,2.4); D(1.2,2.4); doan BCD; vt AB; vt AD; vt AC | an
+=4
+B $I$ là trung điểm thì $\overrightarrow{IA}$ và $\overrightarrow{IB}$ cùng độ dài, ngược hướng: hai vectơ đối nhau.
+B Tổng hai vectơ đối nhau bằng $\vec 0$.
+T $I$ là trung điểm $AB \Leftrightarrow \overrightarrow{IA} + \overrightarrow{IB} = \vec 0$.
+0 $\overrightarrow{IA}$ và $\overrightarrow{IB}$ ngược hướng nên không bằng nhau.
+2 $\overrightarrow{AI} + \overrightarrow{BI} = \vec 0$, không phải $\overrightarrow{AB}$.
+3 $IA$ và $IB$ là độ dài, đều dương nên tổng không thể bằng $0$.
+V mp A(0,0); I(2.5,0); B(5,0); vt IA; vt IB | an
+=5
+B Gọi $M$ là trung điểm $BC$: $\overrightarrow{GB} + \overrightarrow{GC} = 2\overrightarrow{GM}$.
+B $GA = 2GM$ và ngược hướng nên $\overrightarrow{GA} = -2\overrightarrow{GM}$. Cộng lại được $\vec 0$.
+T $G$ là trọng tâm $\Leftrightarrow \overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \vec 0$.
+1 Sai dấu: $\overrightarrow{AG} + \overrightarrow{BG} = -\overrightarrow{CG} = \overrightarrow{GC}$. Vế phải phải là $\overrightarrow{GC}$.
+2 $GA = GB = GC$ là tính chất của tâm đường tròn ngoại tiếp.
+3 Sai dấu: $\overrightarrow{GA} + \overrightarrow{GB} = -\overrightarrow{GC}$.
+V mp A(1.5,3.3); B(0,0); C(5,0); M(2.5,0); G(2.1667,1.1); doan ABC; doan CA; dut AM; vt GA; vt GB; vt GC | an
+=6
+B Đổi chỗ để chữ cuối nối với chữ đầu: $\overrightarrow{MN} + \overrightarrow{NP} + \overrightarrow{PQ}$.
+B Bỏ các điểm trung gian $N, P$: $\overrightarrow{MQ}$.
+T Quy tắc ba điểm: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$. Phép cộng vectơ đổi chỗ được.
+1 Em mới cộng hai vectơ đầu $\overrightarrow{MN} + \overrightarrow{NP}$.
+2 Em bỏ quên $\overrightarrow{MN}$.
+3 Tổng bằng $\vec 0$ chỉ khi đường đi quay về điểm xuất phát.
+V mp M(0,0); N(2,1.6); P(4,0.8); Q(6,2.4); vt MN; vt NP; vt PQ; vt MQ | an
+=7
+B Quy tắc hiệu: $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}$.
+B $CB = a$.
+T $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}$: hai vectơ chung điểm đầu, kết quả đi từ ngọn vectơ trừ tới ngọn vectơ bị trừ.
+0 Em trừ hai độ dài $a - a$. Hai vectơ khác hướng nên hiệu khác $\vec 0$.
+2 $a\sqrt3$ là độ dài của tổng $\overrightarrow{AB} + \overrightarrow{AC}$.
+3 Em cộng hai độ dài.
+V mp A(0,0); B(4,0); C(2,3.464); vt AB; vt AC; vt CB | an
+=8
+B $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$.
+B $AC = \sqrt{1 + 1} = \sqrt2$.
+T Đường chéo hình vuông cạnh $a$ bằng $a\sqrt2$.
+0 Em cộng độ dài $1 + 1$. Hai vectơ vuông góc nên tổng ngắn hơn.
+1 $1$ là độ dài một cạnh.
+3 Đó là nửa đường chéo.
+V mp A(0,0); B(3,0); C(3,3); D(0,3); doan BCD; vt AB nhan 1; vt AD nhan 1; vt AC nhan √2 | an
+=9
+B Vật đứng yên: $\vec F_1 + \vec F_2 + \vec F_3 = \vec 0$ nên $|\vec F_3| = |\vec F_1 + \vec F_2|$.
+B Tổng hai lực là đường chéo của hình thoi cạnh $50$, góc $60^\circ$: $2\cdot 50\cdot\cos30^\circ = 50\sqrt3 \approx 86{,}6$ N.
+T Hai vectơ cùng độ dài $a$, góc $\alpha$: tổng dài $2a\cos\tfrac\alpha2$.
+1 $100$ N chỉ khi hai lực cùng hướng.
+2 $50$ N là khi góc giữa hai lực bằng $120^\circ$.
+3 $50\sqrt2$ N là khi hai lực vuông góc.
+V mp O(0,0); A(4,0); B(2,3.464); C(6,3.464); D(-6,-3.464); dut ACB; vt OA nhan F₁; vt OB nhan F₂; vt OC nhan F₁+F₂; vt OD nhan F₃; goc AOB 60° | an
+=10
+B Ba vectơ $\vec a$, $\vec b$, $\vec a + \vec b$ tạo thành ba cạnh của tam giác (hoặc nằm trên một đường thẳng).
+B Một cạnh luôn không dài hơn tổng hai cạnh kia: $|\vec a + \vec b| \le |\vec a| + |\vec b|$.
+T Dấu bằng khi hai vectơ cùng hướng, hoặc có một vectơ bằng $\vec 0$.
+0 Chỉ đúng khi cùng hướng. Ví dụ hai cạnh góc vuông $3, 4$ có tổng dài $5 \ne 7$.
+2 Ngược chiều bất đẳng thức tam giác.
+3 Ví dụ hai cạnh góc vuông $3, 4$: hiệu dài $5$, không phải $-1$.
+V mp A(0,0); B(4,0); C(4,3); vt AB nhan 4; vt BC nhan 3; vt AC nhan 5 | an | ghi 5 < 4 + 3
