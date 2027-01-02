@@ -1,0 +1,120 @@
+=1
+1 Hai mặt phẳng có một điểm chung thì có cả một đường thẳng chung.
+2 Khi đó hai mặt phẳng cắt nhau.
+3 Hai mặt phẳng cắt nhau vẫn có thể cùng song song với một đường thẳng.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); E(0,0,2.6); F(4,0,2.6); G(4,5,2.6); H(0,5,2.6); da ABCD; da EFGH; doan ABCDA; doan EFGHE | an
+=2
+1 $(ABB'A')$ cắt $(ABCD)$ theo $AB$.
+2 $(ACC'A')$ cắt $(ABCD)$ theo $AC$.
+3 $(BCC'B')$ cắt $(ABCD)$ theo $BC$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); da ABCD; da A'B'C'D'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'
+=3
+1 Nếu cắt nhau thì hai đường cùng song song với giao tuyến, trái với việc chúng cắt nhau.
+2 Hai đường thẳng song song với $(Q)$ không nằm trong $(Q)$.
+3 Hai mặt phẳng không thể có đúng một điểm chung.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); E(0,0,2.6); F(4,0,2.6); G(4,5,2.6); H(0,5,2.6); M(3.2,1,2.6); N(0.8,4,2.6); P(0.8,1,2.6); Q(3.2,4,2.6); da ABCD; da EFGH; doan ABCDA; doan EFGHE; dam MN; dam PQ | an
+=4
+1 Chỉ đúng với lăng trụ đứng.
+2 Mặt bên là tam giác là của hình chóp.
+3 Mặt bên không nhất thiết có các cạnh bằng nhau.
+V kg A(0,0,0); B(2.2,2.4,0); C(0,4,0); A'(0,0,3.4); B'(2.2,2.4,3.4); C'(0,4,3.4); da ABB'A'; doan ABCC'A'A; doan BB'; doan A'B'C'; dut AC
+=5
+1 Em quên hai mặt đáy.
+2 Em chỉ tính hai mặt đáy.
+3 $8$ là số đỉnh.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'
+=6
+1 Giao điểm của $a$ và $b$ sẽ là điểm chung của $(P)$ và $(Q)$.
+2 $a$ và $b$ cùng nằm trong $(R)$ nên không chéo nhau.
+3 $(P)$ và $(Q)$ không có điểm chung.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4.5,0); D(0,4.5,0); E(0,0,2.6); F(3.6,0,2.6); G(3.6,4.5,2.6); H(0,4.5,2.6); I(0,2.4,0); K(3.6,1.6,0); M(0,2.4,2.6); N(3.6,1.6,2.6); da ABCD; da EFGH; da IKNM; doan ABCDA; doan EFGHE; doan IM; doan KN; dam IK nhan b; dam MN nhan a | an
+=7
+1 Hai mặt phẳng này cắt nhau theo $BB'$.
+2 Hai mặt phẳng này cắt nhau theo $AA'$.
+3 Hai mặt phẳng này cắt nhau theo $AA'$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); da ABB'A'; da DCC'D'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'
+=8
+B $BD \parallel B'D'$ và $A'B \parallel D'C$.
+B $(A'BD)$ chứa hai đường cắt nhau cùng song song với $(CB'D')$.
+1 $(BC'D)$ và $(A'BD)$ cùng chứa $BD$.
+2 $(ACD')$ cắt $(A'BD)$ vì $AC$ cắt $BD$.
+3 $(AB'C)$ cắt $(A'BD)$ vì $AC$ cắt $BD$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da A'BD; da CB'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut A'B; dut BD; dut DA'; dam CB'D'; dam CD'
+=9
+B $\dfrac{AB}{BC} = \dfrac{A'B'}{B'C'}$ nên $\dfrac23 = \dfrac4{B'C'}$.
+B $B'C' = 6$.
+1 Em cộng chênh lệch $1$; Thalès dùng tỉ số, không dùng hiệu.
+2 Em lật ngược và quên nhân.
+3 Em nhân $4\cdot2$.
+V mp A(0,5); B(1,3); C(2.5,0); A'(4,5); B'(4.5,3); C'(5.25,0); dut AA'; dut BB'; dut CC'; dam AC; dam A'C' | an | ghi ba đường nét đứt nằm trên ba mặt phẳng song song
+=10
+B Thiết diện đồng dạng với đáy theo tỉ số $\dfrac{SM}{SA} = \dfrac12$.
+B Diện tích: $\dfrac14\cdot40 = 10$.
+1 Em nhân với $\tfrac12$; diện tích nhân với bình phương tỉ số.
+2 Em nhân với $\tfrac13$.
+3 Em nhân với $\tfrac18$, đó là tỉ số thể tích.
+T Tỉ số đồng dạng $k$ thì tỉ số diện tích là $k^2$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); P(0.9,3,2); Q(0.9,1,2); da MNPQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MNP; dut PQM
+=11
+B Tỉ số đồng dạng $\dfrac23$ nên diện tích $\dfrac49\cdot45 = 20$.
+1 Em nhân với $\tfrac23$, quên bình phương.
+2 Em nhân với $\tfrac13$.
+3 Em nhân với $\tfrac12$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(3,0.6667,1.3333); N(3,3.3333,1.3333); P(0.6,3.3333,1.3333); Q(0.6,0.6667,1.3333); da MNPQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MNP; dut PQM
+=12
+B Hai mặt phẳng song song chia $AC'$ thành ba đoạn bằng nhau.
+B $G_1G_2 = \dfrac{12}3 = 4$.
+1 Em chia đôi đường chéo.
+2 Em chia đường chéo thành bốn phần.
+3 Em lấy hai phần ba.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); G1(1.333,1.333,1.333); G2(2.667,2.667,2.667); da A'BD; da CB'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut A'B; dut BD; dut DA'; dam CB'D'; dam CD'; dut AC'
+=13
+a Hai mặt đáy.
+b Hai mặt bên đối diện nên song song.
+c $BD \parallel B'D'$, $A'B \parallel D'C$.
+d Cả hai chứa đường thẳng nối tâm hai đáy nên cắt nhau.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); O(2,2,0); O'(2,2,3.4); da ACC'A'; da BDD'B'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dut BD; doan A'C'; doan B'D'; dut OO'; dam OO'
+=14
+a Các cạnh bên của lăng trụ song song với nhau.
+b Tính chất của lăng trụ.
+c Hai mặt đáy.
+d $3 + 3 + 3 = 9$.
+V kg A(0,0,0); B(2.2,2.4,0); C(0,4,0); A'(0,0,3.4); B'(2.2,2.4,3.4); C'(0,4,3.4); da ABC; da A'B'C'; doan ABCC'A'A; doan BB'; doan A'B'C'; dut AC
+=15
+a $MN \parallel AB$ và $M$ là trung điểm $SA$.
+b $MN \parallel PQ$ và $MN = PQ = \dfrac12AB$.
+c $MN$ là đường trung bình của tam giác $SAB$.
+d $\left(\dfrac12\right)^2 = \dfrac14$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); P(0.9,3,2); Q(0.9,1,2); da MNPQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MNP; dut PQM
+=16
+a $\dfrac{A'B'}{B'C'} = \dfrac{AB}{BC} = \dfrac35$.
+b $A'B' = \dfrac38\cdot16 = 6$.
+c $B'C' = 16 - 6 = 10$.
+d $\dfrac{AC}{A'C'} = \dfrac8{16} = \dfrac12$.
+V mp A(0,5); B(1,3); C(2.5,0); A'(4,5); B'(4.5,3); C'(5.25,0); dut AA'; dut BB'; dut CC'; dam AC; dam A'C' | an | ghi ba đường nét đứt nằm trên ba mặt phẳng song song
+=17
+B Ba cặp: hai đáy, trước và sau, trái và phải.
+X 6: Đó là số mặt.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'
+=18
+B $5$ cạnh bên và $2\cdot5 = 10$ cạnh đáy: $15$.
+X 10: Em quên các cạnh bên.
+V kg A(0,0.8,0); B(1.6,0,0); C(3.2,1.2,0); D(2.6,3.2,0); E(0.6,3,0); A'(0,0.8,3.4); B'(1.6,0,3.4); C'(3.2,1.2,3.4); D'(2.6,3.2,3.4); E'(0.6,3,3.4); doan BCDE; dut BAE; doan A'B'C'D'E'A'; doan BB'; doan CC'; doan DD'; doan EE'; dut AA'
+=19
+B $\dfrac{AB}{BC} = \dfrac{A'B'}{B'C'}$ nên $B'C' = \dfrac{5\cdot3}2 = 7{,}5$.
+X 6: Em cộng thêm $1$; Thalès dùng tỉ số.
+X 3,33: Em lật ngược tỉ số.
+V mp A(0,5); B(1,3); C(2.5,0); A'(4,5); B'(4.5,3); C'(5.25,0); dut AA'; dut BB'; dut CC'; dam AC; dam A'C' | an | ghi ba đường nét đứt nằm trên ba mặt phẳng song song
+=20
+B Tỉ số đồng dạng $\dfrac13$ nên diện tích $\dfrac19\cdot36 = 4$.
+X 12: Em nhân với $\tfrac13$, quên bình phương.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.4,1.3333,2.6667); N(2.4,2.6667,2.6667); P(1.2,2.6667,2.6667); Q(1.2,1.3333,2.6667); da MNPQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MNP; dut PQM
+=21
+B Hai mặt phẳng chia $AC'$ thành ba phần bằng nhau: $15 : 3 = 5$.
+X 7,5: Em chia đôi.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); G1(1.333,1.333,1.333); G2(2.667,2.667,2.667); da A'BD; da CB'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut A'B; dut BD; dut DA'; dam CB'D'; dam CD'; dut AC'
+=22
+B $\left(\dfrac{SM}{SA}\right)^2 = \dfrac8{50} = 0{,}16$.
+B $\dfrac{SM}{SA} = 0{,}4$.
+X 0,16: Em quên lấy căn bậc hai.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.52,1.2,2.4); N(2.52,2.8,2.4); P(1.08,2.8,2.4); Q(1.08,1.2,2.4); da MNPQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MNP; dut PQM

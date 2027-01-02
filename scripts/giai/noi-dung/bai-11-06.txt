@@ -1,0 +1,131 @@
+=1
+1 Mỗi số gấp đôi số trước: cấp số nhân.
+2 Các hiệu là $3, 5, 7$, không bằng nhau.
+3 Các hiệu là $-2, 2, -2$.
+T Cấp số cộng: $u_{n + 1} - u_n = d$ không đổi.
+V day 3n-2 1 4 | noi
+=2
+B $u_5 = u_1 + 4d = 3 + 8 = 11$.
+1 Em nhân $d$ với $5$.
+2 Kiểm tra: $3;\,5;\,7;\,9;\,11$.
+3 $9$ là $u_4$.
+V day 2n+1 1 5
+=3
+B $u_4 = u_1 + 3d$ nên $3d = 9$, $d = 3$.
+1 Kiểm tra: $2;\,6;\,10;\,14$.
+2 Em chia $9$ cho $4$; từ $u_1$ đến $u_4$ có $3$ bước.
+3 Kiểm tra: $2;\,4;\,6;\,8$.
+V day 3n-1 1 4
+=4
+B $u_{10} = 19$.
+B $S_{10} = \dfrac{10(1 + 19)}2 = 100$.
+1 Em lấy $u_{10} = 21$.
+2 Em lấy $u_{10} = 17$.
+3 $19$ là $u_{10}$.
+T $S_n = \dfrac{n(u_1 + u_n)}2$
+V bang số số hạng & 1 & 2 & 3 & 4 & 10 ; tổng & 1 & 4 & 9 & 16 & 100!
+=5
+1 $2;\,5;\,9$ có hiệu $3$ và $4$.
+2 $3;\,5;\,9$ có hiệu $2$ và $4$.
+3 $-1;\,5;\,9$ có hiệu $6$ và $4$.
+T Số đứng giữa bằng trung bình cộng hai số bên cạnh.
+=6
+B $u_7 - u_3 = 4d = 12$ nên $d = 3$.
+B $u_1 = 7 - 2\cdot3 = 1$.
+1 $3$ là công sai.
+2 $4$ là $u_2$.
+3 Em trừ ba lần $d$; từ $u_1$ đến $u_3$ chỉ có hai bước.
+V day 3n-2 1 7
+=7
+B Số số hạng: $\dfrac{99 - 1}2 + 1 = 50$.
+B $\dfrac{50(1 + 99)}2 = 2500$.
+1 Em lấy $51$ số hạng.
+2 Em quên chia $2$.
+3 Em lấy $49$ số hạng.
+=8
+B $u_1 = S_1 = 2$; $S_2 = 10$ nên $u_2 = 8$.
+B $d = 8 - 2 = 6$.
+1 Công sai gấp đôi hệ số của $n^2$.
+2 Tính lại: $u_2 = S_2 - S_1 = 8$.
+3 $2$ là $u_1$.
+V day 6n-4 1 5
+=9
+B Gọi ba số $5 - d$, $5$, $5 + d$ (tổng $15$).
+B $5(25 - d^2) = 105$ nên $d^2 = 4$.
+B Ba số: $3;\,5;\,7$.
+1 $9$ ứng với $1;\,5;\,9$, tích $45$.
+2 $5$ là số đứng giữa.
+3 $6$ ứng với $4;\,5;\,6$, tích $120$.
+=10
+B $u_{15} = 20 + 14\cdot2 = 48$.
+B $S_{15} = \dfrac{15(20 + 48)}2 = 510$.
+1 $300 = 15\cdot20$, quên phần tăng thêm.
+2 Em tính nhầm số ghế hàng cuối.
+3 Em lấy hàng cuối có $52$ ghế.
+V day 2n+18 1 15 | ghi số ghế mỗi hàng
+=11
+B $u_1 + u_9 = 2u_5$ nên $3u_5 = 24$, $u_5 = 8$.
+B $S_9 = 9u_5 = 72$.
+1 Em nhân với $8$ số hạng.
+2 Em lấy $u_5 = 9$.
+3 Đó mới là tổng ba số hạng.
+T Trong cấp số cộng, $u_1 + u_9 = u_2 + u_8 = \ldots = 2u_5$.
+=12
+B $\dfrac{n(n + 1)}2 > 1000$.
+B $n = 44$: $990$. $n = 45$: $1035$.
+1 Tổng mới là $990$.
+2 $46$ cũng thỏa mãn nhưng không nhỏ nhất.
+3 Em giải $n^2 > 1000$.
+V bang n & 43 & 44 & 45 & 46 ; tổng & 946 & 990 & 1035! & 1081
+=13
+a $-2 + 3 = 1$; em nhân thay vì cộng.
+b $-2 + 3(n - 1) = 3n - 5$.
+c $60 - 5 = 55$.
+d $u_{10} = 25$: $\dfrac{10(-2 + 25)}2 = 115$.
+V day 3n-5 1 6
+=14
+a $u_5 - u_2 = 3d = 9$.
+b $u_1 = 5 - 3 = 2$.
+c $u_{10} = 29$: $\dfrac{10(2 + 29)}2 = 155$.
+d $3n - 1 = 101$ nên $n = 34$.
+V day 3n-1 1 6
+=15
+a Năm thứ ba tăng hai lần: $120 + 18 = 138$.
+b $120 + 9(n - 1) = 111 + 9n$.
+c $\dfrac{10}2(240 + 81) = 1605$.
+d $111 + 135 = 246$.
+V bang năm & 1 & 2 & 3 & 4 & 10 & 15 ; triệu đồng & 120 & 129 & 138 & 147 & 201 & 246
+=16
+a Tổng ba góc bằng ba lần góc giữa: $180^\circ : 3$.
+b $60^\circ - 30^\circ = 30^\circ$.
+c Ba góc là $30^\circ$, $60^\circ$, $90^\circ$.
+d Không có hai góc nào bằng nhau.
+V mp C(0,0); A(3,0); B(0,1.732); doan ABC; doan CA; vuong ACB; goc BAC 30°; goc CBA 60° | an
+=17
+B $u_{10} = 4 + 9\cdot(-3) = -23$.
+X -26: Em nhân $d$ với $10$.
+X 31: Em quên dấu âm của công sai.
+=18
+B $u_{20} = 5 + 19\cdot4 = 81$.
+B $S_{20} = \dfrac{20(5 + 81)}2 = 860$.
+X 81: Đó là $u_{20}$.
+X 1720: Em quên chia $2$.
+=19
+B $u_4 + u_6 = 2u_5 = 20$ nên $u_5 = 10$.
+X 20: Em quên chia $2$.
+=20
+B $12;\,15;\ldots;\,99$: số số hạng $\dfrac{99 - 12}3 + 1 = 30$.
+B $\dfrac{30(12 + 99)}2 = 1665$.
+X 1609,5: Em lấy $29$ số hạng, quên cộng $1$.
+=21
+B Mét thứ $20$ giá $80 + 19\cdot5 = 175$ nghìn đồng.
+B $S_{20} = \dfrac{20(80 + 175)}2 = 2550$ nghìn đồng $= 2{,}55$ triệu đồng.
+X 1,6: Em tính mọi mét theo giá $80$ nghìn.
+X 2550: Đề hỏi theo triệu đồng.
+V day 5n+75 1 20 | ghi giá mỗi mét (nghìn đồng)
+=22
+B $S_n = \dfrac{n(6 + 4(n - 1))}2 = n(2n + 1)$.
+B $S_{31} = 1953$; $S_{32} = 2080 > 2000$.
+B Nhỏ nhất: $n = 32$.
+X 31: $S_{31}$ vẫn nhỏ hơn $2000$.
+V bang n & 30 & 31 & 32 & 33 ; tổng & 1830 & 1953 & 2080! & 2211

@@ -1,0 +1,108 @@
+=1
+1 $a^0 = \dfrac{a^n}{a^n} = 1$.
+2 $a$ là $a^1$.
+3 Chỉ $0^0$ mới không có nghĩa.
+=2
+1 Nhân số mũ là khi lấy lũy thừa của lũy thừa.
+2 Trừ số mũ là khi chia.
+3 Cơ số giữ nguyên, không nhân $2$.
+T $a^ma^n = a^{m + n}$; $\dfrac{a^m}{a^n} = a^{m - n}$; $(a^m)^n = a^{mn}$.
+=3
+B $8^{\frac23} = (2^3)^{\frac23} = 2^2 = 4$.
+1 $2$ là $8^{\frac13}$.
+2 Em nhân $8\cdot2$.
+3 Em nhân $8$ với $\tfrac23$.
+=4
+1 Em nhân hai số mũ.
+2 Cộng số mũ: $\tfrac13 + \tfrac23 = 1$.
+3 Kiểm tra: $\sqrt a = a^{\frac12}$.
+=5
+B $27^{-\frac13} = \dfrac1{27^{\frac13}} = \dfrac13$.
+1 Số mũ âm cho nghịch đảo, không cho số âm.
+2 Em nhân $27\cdot\left(-\tfrac13\right)$.
+3 Em quên dấu trừ của số mũ.
+=6
+B $a\sqrt a = a^{\frac32}$; lấy căn: $a^{\frac34}$.
+1 Em quên căn ngoài.
+2 Em chỉ nhân $\tfrac12\cdot\tfrac12$.
+3 Kiểm tra: $\tfrac32\cdot\tfrac12 = \tfrac34$.
+=7
+1 $\sqrt3 \approx 1{,}732 > 1{,}7$ và cơ số lớn hơn $1$.
+2 Hai số mũ khác nhau.
+3 Cơ số lớn hơn $1$, số mũ dương thì lũy thừa lớn hơn $1$.
+V dt 2^x | diem (1.7,3.249) ; (1.732,3.322) | khung -2 3 -0.6 6
+=8
+B Tử $= ab\left(a^{\frac13} + b^{\frac13}\right)$.
+B Rút gọn: $P = ab$.
+1 Em đặt nhân tử chung nhầm.
+2 Thử $a = b = 1$: $P = 1$, còn $a + b = 2$.
+3 Thử $a = 8$, $b = 1$: $P = 8$.
+=9
+B $0{,}25 = 4^{-1}$ nên $(0{,}25)^{-1{,}5} = 4^{1{,}5} = 2^3 = 8$.
+1 Em quên dấu trừ của số mũ.
+2 Em lấy $4^1$.
+3 Em lấy $4^2$.
+=10
+1 Chỉ đúng khi cơ số lớn hơn $1$; ở đây $\sqrt2 - 1 \approx 0{,}41$.
+2 Hai lũy thừa khác nhau nên số mũ khác nhau.
+3 Chiều bất đẳng thức phải đổi lại.
+T Cơ số lớn hơn $1$: số mũ lớn hơn thì lũy thừa lớn hơn. Cơ số nhỏ hơn $1$: ngược lại.
+V dt (sqrt(2)-1)^x | khung -2 4 -0.5 5 | ghi cơ số nhỏ hơn 1: đồ thị đi xuống
+=11
+B Cần $1{,}08^n > 2$.
+B $1{,}08^9 \approx 1{,}999$; $1{,}08^{10} \approx 2{,}159$. Nhỏ nhất: $n = 10$.
+1 $1{,}08^9$ vẫn nhỏ hơn $2$ một chút.
+2 $12$ cũng vượt nhưng không nhỏ nhất.
+3 $1{,}08^8 \approx 1{,}851$.
+V dt 100*1.08^x ; 200 | diem (10,215.9) | khung -1 13 -25 280 | leo | ghi số tiền (triệu đồng) theo số năm
+=12
+B $(2^x + 2^{-x})^2 = 4^x + 2 + 4^{-x} = 9$.
+B $2^x + 2^{-x} > 0$ nên bằng $3$.
+1 Em quên cộng $2$.
+2 Em quên lấy căn.
+3 Em trừ $2$: $7 - 2$.
+=13
+a Cộng số mũ: $2^{-2} = \dfrac14$; em nhân số mũ.
+b $3^{2\cdot\frac12} = 3$.
+c $16^{\frac34} = 2^3 = 8$.
+d $5^{\frac12 + \frac12} = 5$.
+=14
+a Định nghĩa lũy thừa với số mũ $\tfrac12$.
+b $a^{-2} = \dfrac1{a^2}$, là số dương.
+c $\sqrt2\cdot\sqrt2 = 2$ nên bằng $a^2$.
+d $\dfrac13 + \dfrac12 = \dfrac56$.
+=15
+a Cơ số $3 > 1$ và $0{,}5 > 0{,}4$ nên $3^{0{,}5}$ lớn hơn.
+b $0{,}25 < 0{,}5$.
+c $\dfrac12 > \dfrac14$.
+d $\sqrt2 \approx 1{,}414 > 1{,}4$, cơ số lớn hơn $1$.
+V dt 3^x ; 0.5^x | khung -2 2.5 -0.6 6 | ghi cơ số lớn hơn 1 thì đi lên, nhỏ hơn 1 thì đi xuống
+=16
+a $2^0 = 1$.
+b $1000\cdot2^1 = 2000$.
+c $1000\cdot2^2 = 4000$.
+d $1000\cdot2^{\frac{10}3} \approx 10\,079$.
+V dt 1000*2^(x/3) @ [0,12] | diem (3,2000) ; (6,4000) ; (10,10079) | khung -1 12.5 -1500 17000 | giong | ghi số vi khuẩn theo giờ
+=17
+B $32^{0{,}4} = (2^5)^{0{,}4} = 2^2 = 4$.
+X 12,8: Em nhân $32$ với $0{,}4$.
+=18
+B $\left(\dfrac19\right)^{-1{,}5} = 9^{1{,}5} = 3^3 = 27$.
+X 13,5: Em nhân $9$ với $1{,}5$.
+=19
+B Số mũ: $2\sqrt2 + (1 - \sqrt2) - (\sqrt2 + 1) = 0$.
+B $P = 5^0 = 1$.
+X 25: Em quên đổi dấu cả $1$ khi trừ số mũ.
+=20
+B $(2^x + 2^{-x})^2 = 14 + 2 = 16$ nên bằng $4$.
+X 16: Em quên lấy căn.
+=21
+B Cần $1{,}06^n > 1{,}5$.
+B $1{,}06^6 \approx 1{,}419$; $1{,}06^7 \approx 1{,}504$.
+X 9: Em tính lãi đơn: $50 : 6$.
+V dt 1.06^x ; 1.5 | diem (7,1.504) | khung -1 11 -0.3 2.2 | leo | ghi số tiền so với ban đầu theo số năm
+=22
+B $m(75) = 200\cdot2^{-\frac{75}{30}} = 200\cdot2^{-2{,}5}$.
+B $\approx 35{,}4$ gam.
+X 80: Em coi khối lượng giảm đều theo thời gian.
+V dt 200*(1/2)^(x/30) @ [0,120] | diem (30,100) ; (60,50) ; (75,35.36) | khung -10 125 -25 230 | giong | ghi khối lượng (gam) theo số năm

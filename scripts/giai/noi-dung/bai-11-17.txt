@@ -1,0 +1,118 @@
+=1
+1 Xác định chưa đủ, giới hạn có thể khác giá trị.
+2 Giới hạn phải bằng đúng $f(x_0)$.
+3 Đó mới là liên tục từ bên phải.
+V dt x+1 | lo (1,2) | diem (1,3) | khung -3 4 -2 5 | ghi ví dụ hàm xác định tại x = 1 nhưng không liên tục
+=2
+1 Đa thức liên tục cả ở các số âm.
+2 Đa thức liên tục cả ở các số âm.
+3 Tại $x = 0$ đa thức vẫn liên tục.
+=3
+1 Tại $x = 1$ hàm số không xác định.
+2 $x = 1$ không thuộc tập xác định.
+3 $x = 1$ không thuộc tập xác định.
+V dt 1/(x-1) | tc x=1 | khung -4 6 -5 5
+=4
+1 $\tan0 = 0$, liên tục tại đó.
+2 $\tan\pi = 0$, liên tục tại đó.
+3 $\tan\tfrac\pi4 = 1$, liên tục tại đó.
+V dt tan(x) | tc x=-pi/2 x=pi/2 x=3pi/2 | khung -2.6 5.6 -4 4
+=5
+B $\dfrac{x^2 - 1}{x - 1} = x + 1 \to 2$ nên $a = 2$.
+1 $1$ là hoành độ, không phải giới hạn.
+2 Dạng $\tfrac00$ phải rút gọn trước.
+3 Em rút gọn nhầm thành $x - 2$.
+V dt x+1 | lo (1,2) | khung -3 4 -2 5 | ghi chấm rỗng được lấp khi a = 2
+=6
+1 Gián đoạn tại $x = 0$.
+2 Chỉ xác định khi $x \ge 0$.
+3 Gián đoạn tại $x = \tfrac\pi2 + k\pi$.
+V dt x^3-x+1 | khung -3 3 -5 7
+=7
+1 Chỉ xác định khi $x \ge 2$.
+2 Với $x < 2$ căn không có nghĩa.
+3 $\sqrt{x - 2} \to 0 = f(2)$ khi $x \to 2^+$ nên liên tục từ bên phải.
+V dt sqrt(x-2) @ [2,9] | diem (2,0) | khung -1 9 -1 4
+=8
+B $f(0) = -1$, $f(1) = 1$ trái dấu và $f$ liên tục nên có nghiệm trong $(0;\,1)$.
+1 $f(1) = 1$, $f(2) = 9$ cùng dấu.
+2 $f(-1) = -3$, $f(0) = -1$ cùng dấu.
+3 $f(2)$, $f(3)$ cùng dương.
+T $f$ liên tục trên $[a;\,b]$ và $f(a)f(b) < 0$ thì có nghiệm trong $(a;\,b)$.
+V dt x^3+x-1 | diem (0,-1) ; (1,1) | khung -2 2.5 -4 5
+=9
+B Giới hạn trái: $4 + m$. Giới hạn phải: $5$.
+B $4 + m = 5$ nên $m = 1$.
+1 $5$ là giới hạn phải.
+2 Em chuyển vế sai dấu.
+3 $m = 0$: hai phía là $4$ và $5$.
+V dt x^2+1 @ (-3,2] ; 3x-1 @ (2,4) | diem (2,5) | khung -3 4 -2 11
+=10
+1 $x^2 - 4 = 0$ có hai nghiệm.
+2 Mẫu có nghiệm nên hàm gián đoạn.
+3 $x = -1$ chỉ làm tử bằng $0$.
+V dt (x+1)/(x^2-4) | tc x=-2 x=2 | khung -6 6 -5 5
+=11
+B Nhân liên hợp: $\dfrac{x - 1}{(x - 1)(\sqrt{x + 3} + 2)} \to \dfrac14$.
+1 Em quên cộng $2$ ở mẫu.
+2 $2$ là $\sqrt{1 + 3}$.
+3 Em lật ngược.
+V dt (sqrt(x+3)-2)/(x-1) @ [-3,8] | lo (1,0.25) | khung -4 8 -0.15 0.7 | leo
+=12
+B $f(-2) = -25$; $f(0) = 1$; $f(1) = -1$; $f(2) = 27$.
+B Đổi dấu trên $(-2;\,0)$, $(0;\,1)$, $(1;\,2)$: ít nhất $3$ nghiệm.
+1 Còn hai khoảng đổi dấu nữa.
+2 Còn khoảng $(-2;\,0)$ hoặc $(1;\,2)$.
+3 Ba lần đổi dấu chỉ cho chắc chắn $3$ nghiệm.
+V dt x^5-3x+1 | khung -2 2 -5 5 | ghi đồ thị cắt trục hoành ba lần
+=13
+a $x = 1$ dùng nhánh $2x$.
+b $1 + 1 = 2$.
+c Hai phía đều dần tới $2 = f(1)$.
+d Quanh $0$ hàm số là $x + 1$.
+V dt x+1 @ (-3,1) ; 2x @ [1,3] | diem (1,2) | khung -3 3 -2 6
+=14
+a $0 - 1 = -1$.
+b $0 - 2 = -2$.
+c $-1 \ne -2$ nên gián đoạn tại $0$.
+d Quanh $1$ hàm số là $x - 2$, liên tục.
+V dt x^2-1 @ (-2.5,0] ; x-2 @ (0,4) | diem (0,-1) | lo (0,-2) | khung -2.5 4 -3 4
+=15
+a Đa thức liên tục trên $\mathbb R$.
+b $f(0)\cdot f(1) = 1\cdot(-1) < 0$.
+c $f(1) = -1$, $f(2) = 3$ trái dấu.
+d Đổi dấu ba lần; phương trình bậc ba có tối đa ba nghiệm.
+V dt x^3-3x+1 | diem (-2,-1) ; (-1,3) ; (0,1) ; (1,-1) ; (2,3) | khung -3 3 -4 5
+=16
+a Nhánh đầu: $15$.
+b $15 + 12\cdot9 = 123$.
+c $15 + 12\cdot19 = 243$ bằng giá trị bắt đầu của nhánh ba.
+d $243 + 10\cdot5 = 293$.
+V dt 15 @ [0,1] ; 15+12*(x-1) @ [1,20] ; 243+10*(x-20) @ [20,30] | diem (20,243) ; (25,293) | khung -3 31 -40 380 | ghi cước (nghìn đồng) theo quãng đường (km)
+=17
+B $\dfrac{x^2 - 4}{x - 2} = x + 2 \to 4$ nên $a = 4$.
+X 0: Dạng $\tfrac00$ phải rút gọn trước.
+V dt x+2 | lo (2,4) | khung -3 5 -2 7
+=18
+B Giới hạn trái: $2 + m$. Giá trị tại $1$: $4$.
+B $m = 2$.
+X 4: Em quên cộng $2x = 2$.
+V dt 2x+2 @ (-2.5,1) ; x^2+3 @ [1,2.5] | diem (1,4) | khung -3 3 -3 9
+=19
+B $x^3 - x = x(x - 1)(x + 1) = 0$ tại $-1$, $0$, $1$.
+B Hàm số không xác định tại ba điểm này nên có $3$ điểm gián đoạn.
+X 2: Tại $x = 1$ dù rút gọn được, hàm số vẫn không xác định.
+V dt 1/(x*(x+1)) | tc x=-1 x=0 | lo (1,0.5) | khung -4 4 -6 6
+=20
+B $\dfrac{(x - 1)(x + 2)}{x - 1} = x + 2 \to 3$.
+X 0: Dạng $\tfrac00$ phải rút gọn trước.
+V dt x+2 | lo (1,3) | khung -4 4 -2 6
+=21
+B Nhân liên hợp: $\dfrac x{x(\sqrt{x + 1} + 1)} \to \dfrac12$.
+X 1: Em quên cộng $1$ ở mẫu.
+V dt (sqrt(x+1)-1)/x @ [-1,6] | lo (0,0.5) | khung -2 6 -0.3 1.2 | leo
+=22
+B Tử phải bằng $0$ tại $x = 1$: $1 + a + b = 0$.
+B Tử $= (x - 1)(x + 1 + a)$ nên $2 + a = 3$, $a = 1$, $b = -2$.
+X 1: Đó là $a$.
+V dt x+2 | lo (1,3) | khung -4 4 -2 6

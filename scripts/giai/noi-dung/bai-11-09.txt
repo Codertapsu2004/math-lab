@@ -1,0 +1,127 @@
+=1
+1 Hết nhóm này mới có $17$ giá trị, chưa đến giá trị thứ $20$.
+2 Đến hết nhóm trước đã có $31$ giá trị.
+3 Nhóm này chỉ có $5$ giá trị đầu.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=2
+1 Phải nhân mỗi giá trị đại diện với tần số của nhóm.
+2 Đó là tần số trung bình của mỗi nhóm.
+3 Em quên nhân với tần số.
+=3
+B $42{,}5\cdot5 + 47{,}5\cdot12 + 52{,}5\cdot14 + 57{,}5\cdot6 + 62{,}5\cdot3 = 2050$.
+B $2050 : 40 = 51{,}25$.
+1 Đó là trung bình của năm giá trị đại diện, quên tần số.
+2 Em dùng đầu mút hoặc tính nhầm tổng.
+3 $51$ là mốt.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | tb 51.25
+=4
+1 Nhóm này chỉ có $5$ giá trị đầu, chưa đến giá trị thứ $10$.
+2 Đó là nhóm chứa trung vị.
+3 Đến hết nhóm trước đã có $31$ giá trị.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=5
+B Nhóm $[50;\,55)$ có tần số lớn nhất.
+B $M_o = 50 + \dfrac{14 - 12}{(14 - 12) + (14 - 6)}\cdot5 = 51$.
+1 Đó là giá trị đại diện của nhóm.
+2 Em quên nhân đủ độ dài nhóm $5$.
+3 $14$ là tần số.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | mot 51
+=6
+B $\dfrac n2 = 20$; trước nhóm $[50;\,55)$ có $17$ giá trị.
+B $M_e = 50 + \dfrac{20 - 17}{14}\cdot5 \approx 51{,}07$.
+1 Đó là giá trị đại diện của nhóm.
+2 Đó là số trung bình.
+3 Em lấy $\tfrac1{14}$ thay cho $\tfrac3{14}$.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | tv 51.0714
+=7
+1 Giá trị thứ $30$ đã nằm trong nhóm trước vì tích lũy đến đó là $31$.
+2 Hết nhóm này mới có $17$ giá trị.
+3 Nhóm này gồm ba giá trị cuối.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=8
+B $\dfrac n4 = 10$; trước nhóm $[45;\,50)$ có $5$ giá trị.
+B $Q_1 = 45 + \dfrac{10 - 5}{12}\cdot5 \approx 47{,}08$.
+1 Em quên nhân với độ dài nhóm $5$.
+2 Đó là giá trị đại diện của nhóm.
+3 Em lấy $\tfrac3{12}$ thay cho $\tfrac5{12}$.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | q1 47.0833
+=9
+B $\dfrac{3n}4 = 30$; trước nhóm $[50;\,55)$ có $17$ giá trị.
+B $Q_3 = 50 + \dfrac{30 - 17}{14}\cdot5 \approx 54{,}64$.
+1 Giá trị này vượt ra ngoài nhóm $[50;\,55)$.
+2 Đó là giá trị đại diện của nhóm kế tiếp.
+3 Em lấy $\tfrac{11}{14}$ thay cho $\tfrac{13}{14}$.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | q3 54.6429
+=10
+B $10\cdot6 + 30\cdot14 + 50\cdot10 + 70\cdot6 + 90\cdot4 = 1760$.
+B $1760 : 40 = 44$.
+1 $40$ là trung vị.
+2 Đó là trung bình của các giá trị đại diện, quên tần số.
+3 Tính lại tổng: $1760$.
+V sl hist 0~20:6 20~40:14 40~60:10 60~80:6 80~100:4 | tb 44
+=11
+B Nhóm $[20;\,40)$ có tần số lớn nhất.
+B $M_o = 20 + \dfrac8{8 + 4}\cdot20 \approx 33{,}33$.
+1 Đó là giá trị đại diện của nhóm.
+2 Em đổi chỗ hai hiệu trong công thức.
+3 $40$ là trung vị.
+V sl hist 0~20:6 20~40:14 40~60:10 60~80:6 80~100:4 | mot 33.3333
+=12
+B $\dfrac n2 = 20$; trước nhóm $[20;\,40)$ có $6$ giá trị.
+B $M_e = 20 + \dfrac{20 - 6}{14}\cdot20 = 40$.
+1 Đó là giá trị đại diện của nhóm $[20;\,40)$.
+2 $44$ là số trung bình.
+3 Đó là giá trị đại diện của nhóm $[40;\,60)$.
+V sl hist 0~20:6 20~40:14 40~60:10 60~80:6 80~100:4 | tv 40
+=13
+a $5$ là số nhóm; cỡ mẫu là $6 + 14 + 10 + 6 + 4 = 40$.
+b $1760 : 40 = 44$.
+c Nhóm có tần số lớn nhất ($14$).
+d $20 + \dfrac{14}{14}\cdot20 = 40$ phút.
+V sl hist 0~20:6 20~40:14 40~60:10 60~80:6 80~100:4 | tb 44 | tv 40 | mot 33.3333
+=14
+a $\dfrac{5865}{36} \approx 162{,}9$.
+b $160 + \dfrac{18 - 11}{12}\cdot5 \approx 162{,}9$.
+c $160 + \dfrac4{4 + 3}\cdot5 \approx 162{,}9$; $167{,}5$ là giá trị đại diện của nhóm khác.
+d $155 + \dfrac{9 - 3}8\cdot5 = 158{,}75$.
+V sl hist 150~155:3 155~160:8 160~165:12 165~170:9 170~175:4 | tb 162.92 | q1 158.75
+=15
+a $\dfrac{464}{50} = 9{,}28$ triệu đồng.
+b $9 + \dfrac2{2 + 10}\cdot2 \approx 9{,}33$.
+c $9 + \dfrac{25 - 23}{17}\cdot2 \approx 9{,}24$; em cộng thừa $1$.
+d $9 + \dfrac{37{,}5 - 23}{17}\cdot2 \approx 10{,}71$.
+V sl hist 5~7:8 7~9:15 9~11:17 11~13:7 13~15:3 | tb 9.28 | q3 10.7059
+=16
+a $51{,}25 > 51{,}07$.
+b Mốt $51$, nhỏ hơn trung vị $51{,}07$.
+c $25\%$ học sinh nặng dưới $Q_1 \approx 47{,}08$ kg; dưới $45$ kg chỉ có $12{,}5\%$.
+d $75\%$ học sinh nặng dưới $Q_3 \approx 54{,}64$ kg.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3 | q1 47.0833 | tv 51.0714 | q3 54.6429
+=17
+B $2{,}5\cdot7 + 7{,}5\cdot13 + 12{,}5\cdot16 + 17{,}5\cdot9 + 22{,}5\cdot5 = 585$.
+B $585 : 50 = 11{,}7$ km.
+X 12,5: Em lấy trung bình các giá trị đại diện, quên tần số.
+V sl hist 0~5:7 5~10:13 10~15:16 15~20:9 20~25:5 | tb 11.7
+=18
+B Nhóm $[10;\,15)$ có tần số lớn nhất.
+B $M_o = 10 + \dfrac3{3 + 7}\cdot5 = 11{,}5$.
+X 12,5: Đó là giá trị đại diện của nhóm.
+X 13,5: Em đổi chỗ hai hiệu trong công thức.
+V sl hist 0~5:7 5~10:13 10~15:16 15~20:9 20~25:5 | mot 11.5
+=19
+B $\dfrac n2 = 18$; trước nhóm $[160;\,165)$ có $11$ giá trị.
+B $M_e = 160 + \dfrac7{12}\cdot5 \approx 163$ cm.
+V sl hist 150~155:3 155~160:8 160~165:12 165~170:9 170~175:4 | tv 162.9167
+=20
+B $\dfrac n4 = 12{,}5$; trước nhóm $[5;\,10)$ có $7$ giá trị.
+B $Q_1 = 5 + \dfrac{5{,}5}{13}\cdot5 \approx 7{,}1$ km.
+X 9,8: Em quên trừ $7$ giá trị của nhóm trước.
+V sl hist 0~5:7 5~10:13 10~15:16 15~20:9 20~25:5 | q1 7.1154
+=21
+B $\dfrac{3n}4 = 37{,}5$; trước nhóm $[15;\,20)$ có $36$ giá trị.
+B $Q_3 = 15 + \dfrac{1{,}5}9\cdot5 \approx 15{,}8$ km.
+V sl hist 0~5:7 5~10:13 10~15:16 15~20:9 20~25:5 | q3 15.8333
+=22
+B $\dfrac{5\cdot5 + 15x + 25\cdot10 + 35\cdot5}{20 + x} = 20$.
+B $450 + 15x = 400 + 20x$ nên $x = 10$.
+V sl hist 0~10:5 10~20:10 20~30:10 30~40:5 | tb 20

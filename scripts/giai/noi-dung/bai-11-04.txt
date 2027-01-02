@@ -1,0 +1,122 @@
+=1
+1 Đó là nghiệm của $\cos x = 0$.
+2 Còn thiếu các nghiệm $\pi, 3\pi, \ldots$
+3 Đó là nghiệm của $\sin x = 1$.
+V lg 0; pi | ghi sin x = 0 tại hai điểm trên trục ngang, cách nhau π
+=2
+1 Tại $x = \pi$ thì $\cos\pi = -1$.
+2 Đó là nghiệm của $\sin x = 1$.
+3 Đó là nghiệm của $\cos x = -1$.
+V lg - | ke cos 1
+=3
+1 $\tan\tfrac\pi6 = \tfrac{\sqrt3}3$.
+2 Tang có chu kì $\pi$, em bỏ sót một nửa số nghiệm.
+3 Sai cả góc và chu kì.
+V lg pi/3; 4pi/3 | tan
+=4
+1 $\sin\left(-\tfrac\pi6\right) = -\tfrac12$; dấu $\pm$ dùng cho cos.
+2 $\sin\left(\tfrac\pi6 + \pi\right) = -\tfrac12$.
+3 Đó là nghiệm của $\cos x = \tfrac12$.
+V lg - | ke sin 1/2
+=5
+B $2x = \dfrac\pi2 + k\pi$ nên $x = \dfrac\pi4 + \dfrac{k\pi}2$.
+1 Đó là nghiệm của $\cos x = 0$.
+2 Em quên chia $k\pi$ cho $2$.
+3 Tại $x = 0$: $\cos0 = 1 \ne 0$.
+V lg pi/4; 3pi/4; 5pi/4; 7pi/4 | ghi bốn vị trí của x, cách nhau π/2
+=6
+1 Có nghiệm $x = \pi + k2\pi$.
+2 Tang nhận mọi giá trị thực.
+3 $-\tfrac{\sqrt2}2$ nằm trong $[-1;\,1]$.
+V dt sin(x) ; 1.5 | khung -3.5 6.5 -1.6 2 | ghi đường y = 1,5 không chạm đồ thị
+=7
+1 Chu kì $k\pi$ chỉ dùng cho tang và côtang.
+2 Đó là công thức nghiệm của $\sin x = \sin\tfrac\pi5$.
+3 Em dùng $k\pi$ thay cho $k2\pi$.
+V lg pi/5; -pi/5
+=8
+1 Còn nghiệm $\tfrac{5\pi}6$.
+2 Mỗi vòng đường thẳng $y = \tfrac12$ cắt đường tròn tại hai điểm.
+3 Đoạn $[0;\,2\pi]$ chỉ dài một vòng.
+V dt sin(x) ; 0.5 | xd 0 2pi | khung -0.5 6.9 -1.4 1.4 | leo | diem (pi/6,0.5) ; (5pi/6,0.5)
+=9
+B $2\sin x\cos x - \cos x = 0$ nên $\cos x(2\sin x - 1) = 0$.
+B $x = \dfrac\pi2$; $x = \dfrac\pi6$; $x = \dfrac{5\pi}6$.
+1 Em chia cho $\cos x$ nên mất nghiệm $\tfrac\pi2$.
+2 Kiểm tra $x = 0$: $0 \ne 1$.
+3 $\sin x = \tfrac12$ còn cho hai nghiệm.
+V dt sin(2x) ; cos(x) | xd 0 pi | khung -0.4 3.6 -1.4 1.4 | leo | diem (pi/6,0.866) ; (pi/2,0) ; (5pi/6,-0.866)
+=10
+B $2x = \pm\dfrac\pi3 + k2\pi$ nên $x = \pm\dfrac\pi6 + k\pi$.
+B Trong $(0;\,\pi)$: $\dfrac\pi6$ và $\dfrac{5\pi}6$, tổng $\pi$.
+1 Em lấy $\tfrac\pi6 + \tfrac\pi6$.
+2 Em xét trên cả $(0;\,2\pi)$ hoặc quên chia $2$.
+3 Trung bình của hai nghiệm là $\tfrac\pi2$, tổng gấp đôi.
+V dt cos(2x) ; 0.5 | xd 0 pi | khung -0.5 3.6 -1.4 1.4 | leo | diem (pi/6,0.5) ; (5pi/6,0.5)
+=11
+B $\sin x = \dfrac{1 - m}2$ nên $-2 \le 1 - m \le 2$.
+B $-1 \le m \le 3$: $m = -1;\,0;\,1;\,2;\,3$.
+1 Em bỏ sót một đầu mút hoặc số $0$.
+2 Em bỏ cả hai đầu mút.
+3 Đếm lại: $3 - (-1) + 1 = 5$.
+V truc m=[-1,3]
+=12
+B $\sqrt2\sin\left(x + \dfrac\pi4\right) = 1$.
+B $x = k2\pi$ hoặc $x = \dfrac\pi2 + k2\pi$; nghiệm dương nhỏ nhất $\dfrac\pi2$.
+1 $2\pi$ cũng là nghiệm nhưng lớn hơn.
+2 $x = \tfrac\pi4$ cho $\sqrt2 \ne 1$.
+3 $x = \pi$ cho $-1 \ne 1$.
+V dt sin(x)+cos(x) ; 1 | khung -1 7 -1.8 1.8 | leo | diem (0,1) ; (pi/2,1) ; (2pi,1)
+=13
+a Chuyển vế rồi chia $2$.
+b $\cos\dfrac\pi3 = \dfrac12$ nên $x = \pm\dfrac\pi3 + k2\pi$.
+c $\dfrac\pi3$ và $\dfrac{5\pi}3$.
+d Nghiệm âm gần $0$ nhất là $-\dfrac\pi3$.
+V lg - | ke cos 1/2
+=14
+a Phải là $x + \dfrac\pi6 \ne \dfrac\pi2 + k\pi$, tức $x \ne \dfrac\pi3 + k\pi$.
+b $x + \dfrac\pi6 = \dfrac\pi4 + k\pi$.
+c Chỉ có $\dfrac\pi{12}$.
+d $0 < \dfrac\pi{12} < \dfrac\pi2$.
+V dt tan(x+pi/6) ; 1 | tc x=pi/3 x=-2pi/3 x=4pi/3 | khung -2.6 4.6 -4 4 | diem (pi/12,1) ; (13pi/12,1)
+=15
+a $3x = x + k2\pi$ cho $x = k\pi$.
+b $3x = \pi - x + k2\pi$ cho $x = \dfrac\pi4 + \dfrac{k\pi}2$.
+c Có $4$ nghiệm: $0$, $\dfrac\pi4$, $\dfrac{3\pi}4$, $\pi$.
+d $0 + \dfrac\pi4 + \dfrac{3\pi}4 + \pi = 2\pi$.
+V dt sin(3x) ; sin(x) | xd 0 pi | khung -0.4 3.6 -1.4 1.4 | leo | diem (0,0) ; (pi/4,0.7071) ; (3pi/4,0.7071) ; (pi,0)
+=16
+a $x(0) = 4\cos0 = 4$: vật ở vị trí biên.
+b $\dfrac{\pi t}2 = \dfrac\pi2$ nên $t = 1$.
+c $\cos\dfrac{\pi t}2 = \dfrac12$ chỉ có $t = \dfrac23$ và $t = \dfrac{10}3$.
+d $\dfrac{\pi t}2 = \dfrac{2\pi}3$ nên $t = \dfrac43$; lúc $t = 2$ li độ là $-4$.
+V dt 4*cos(pi*x/2) @ [0,4] ; 2 | diem (2/3,2) ; (10/3,2) ; (1,0) ; (4/3,-2) | khung -0.5 4.6 -5 5.2 | ghi li độ (cm) theo thời gian (giây)
+=17
+B $x = \dfrac\pi2 + k\pi$: $1{,}57;\ 4{,}71;\ 7{,}85;\ 11{,}0$.
+B Trong $[0;\,10]$ có $3$ nghiệm.
+X 2: Em chỉ tính tới $2\pi$.
+V dt cos(x) | khung -1 11 -1.5 1.5 | diem (pi/2,0) ; (3pi/2,0) ; (5pi/2,0)
+=18
+B $2x = 45^\circ + k180^\circ$ nên $x = 22{,}5^\circ + k90^\circ$.
+X 45: Em quên chia cho $2$.
+=19
+B Hai nghiệm: $\dfrac{7\pi}6$ và $\dfrac{11\pi}6$.
+B Tổng: $3\pi$ nên $a = 3$.
+X 1: Đó là tổng hai nghiệm của $\sin x = \tfrac12$.
+V dt sin(x) ; -0.5 | xd 0 2pi | khung -0.5 6.9 -1.4 1.4 | leo | diem (7pi/6,-0.5) ; (11pi/6,-0.5)
+=20
+B $2x = \dfrac\pi6 + k2\pi$ hoặc $2x = \dfrac{5\pi}6 + k2\pi$.
+B $x = \dfrac\pi{12} + k\pi$ hoặc $x = \dfrac{5\pi}{12} + k\pi$: bốn nghiệm.
+X 2: Em quên chu kì của $\sin2x$ là $\pi$ nên đồ thị lặp hai lần.
+V dt sin(2x) ; 0.5 | xd 0 2pi | khung -0.5 6.9 -1.4 1.4 | leo | diem (pi/12,0.5) ; (5pi/12,0.5) ; (13pi/12,0.5) ; (17pi/12,0.5)
+=21
+B Có nghiệm khi $-1 \le m - 2 \le 1$, tức $1 \le m \le 3$: $3$ số.
+B Vô nghiệm: $21 - 3 = 18$.
+X 3: Đó là số giá trị $m$ để phương trình có nghiệm.
+V truc m=[1,3] | ghi trong đoạn này phương trình có nghiệm
+=22
+B $28 - 25\cos\dfrac{\pi t}{15} = 40{,}5$ nên $\cos\dfrac{\pi t}{15} = -\dfrac12$.
+B $\dfrac{\pi t}{15} = \dfrac{2\pi}3$ nên $t = 10$.
+X 5: Em lấy $\cos = \tfrac12$.
+X 20: Đó là lần thứ hai cabin ở độ cao này, khi đi xuống.
+V dt 28-25*cos(pi*x/15) @ [0,30] ; 40.5 | diem (10,40.5) ; (20,40.5) | khung -2 32 -5 60 | giong | ghi độ cao (m) theo thời gian (phút)

@@ -1,0 +1,121 @@
+=1
+1 Em quên dấu trừ của $-x$.
+2 Em bỏ qua $2x^2 - x$.
+3 Hàm đa thức có giới hạn hữu hạn tại mọi điểm.
+V dt 2x^2-x+4 | diem (1,5) | khung -2 3 -1 12 | giong
+=2
+1 $\tfrac1x$ nhỏ dần về $0$.
+2 Mẫu ra vô cực thì phân số dần về $0$.
+3 $\tfrac1x$ dương khi $x > 0$.
+V dt 1/x | khung -1 10 -1 4 | tc y=0
+=3
+B $\dfrac{(x - 1)(x + 1)}{x + 1} = x - 1 \to -2$.
+1 Tử và mẫu cùng bằng $0$: phải rút gọn trước.
+2 Em rút gọn thành $x + 1$ hoặc thay nhầm dấu.
+3 Sau khi rút gọn mẫu không còn.
+V dt x-1 | lo (-1,-2) | khung -4 4 -5 3
+=4
+1 Em lấy tỉ số hai số hạng tự do.
+2 Em quên hệ số $2$.
+3 Tử và mẫu cùng bậc nên giới hạn hữu hạn.
+V dt (2x+3)/(x-1) | tc x=1 y=2 | khung -6 10 -6 10
+=5
+1 Với $x > 2$ mẫu dương nên phân số dương.
+2 Mẫu dần về $0$ thì phân số lớn dần.
+3 Em thay $x = 4$ hoặc quên mẫu dần về $0$.
+V dt 1/(x-2) | tc x=2 | khung -2 6 -5 5
+=6
+1 Lũy thừa bậc lẻ giữ dấu âm của $x$.
+2 $x^3$ lớn vô hạn về phía âm.
+3 Em chỉ lấy $1 - \tfrac2{x^2} \to 1$.
+V dt x^3-2x | khung -3 3 -8 8 | leo
+=7
+B Nhân liên hợp: $\dfrac{(x + 4) - 4}{x(\sqrt{x + 4} + 2)} = \dfrac1{\sqrt{x + 4} + 2}$.
+B Thay $x = 0$: $\dfrac14$.
+1 Em quên cộng $2$ ở mẫu.
+2 Dạng $\tfrac00$ phải biến đổi trước.
+3 Em lật ngược.
+V dt (sqrt(x+4)-2)/x @ [-4,8] | lo (0,0.25) | khung -5 8 -0.2 0.8 | leo
+=8
+B Nhân liên hợp: $\dfrac x{\sqrt{x^2 + x} + x} = \dfrac1{\sqrt{1 + \frac1x} + 1} \to \dfrac12$.
+1 Dạng vô cực trừ vô cực phải biến đổi trước.
+2 Em quên mẫu dần tới $2$.
+3 Hai vô cực bù trừ nhau.
+V dt sqrt(x^2+x)-x @ [0,12] ; 0.5 | khung -1 12 -0.2 0.8 | leo
+=9
+B Với $x < 0$: $\sqrt{x^2 + 1} = -x\sqrt{1 + \dfrac1{x^2}}$.
+B Giới hạn: $-1$.
+1 Em quên $\sqrt{x^2} = -x$ khi $x < 0$.
+2 Tử và mẫu cùng bậc nên giới hạn khác $0$.
+3 Tử và mẫu cùng bậc nên giới hạn hữu hạn.
+V dt sqrt(x^2+1)/x | tc x=0 y=1 y=-1 | khung -6 6 -4 4
+=10
+B $\dfrac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 1)} = \dfrac{x^2 + x + 1}{x + 1} \to \dfrac32$.
+1 Tử sau khi rút gọn bằng $3$, mẫu bằng $2$.
+2 Em lật ngược.
+3 Em quên chia cho $x + 1 = 2$.
+V dt (x^2+x+1)/(x+1) @ (-0.9,4) | lo (1,1.5) | khung -1 4 -1 5
+=11
+B Giới hạn phải: $1 + 1 = 2$. Giới hạn trái: $2 + m$.
+B $2 + m = 2$ nên $m = 0$.
+1 $m = 1$: giới hạn trái bằng $3$.
+2 $m = 2$: giới hạn trái bằng $4$.
+3 $m = -1$: giới hạn trái bằng $1$.
+V dt 2x @ (-2,1) ; x^2+1 @ [1,3] | diem (1,2) | khung -2 3 -3 8
+=12
+B Tử phải bằng $0$ tại $x = 2$: $4 + 2a + b = 0$.
+B Tử $= (x - 2)(x + 2 + a)$ nên giới hạn $4 + a = 5$, $a = 1$, $b = -6$.
+B $a + b = -5$.
+1 $5$ là giá trị của giới hạn.
+2 Em lấy $b - a$.
+3 $1$ là $a$.
+V dt x+3 | lo (2,5) | khung -4 5 -2 8
+=13
+a Mẫu bằng $0$ tại $x = 2$.
+b $f(x) = x + 2$ khi $x \ne 2$ nên giới hạn bằng $4$.
+c $x + 2 \to +\infty$.
+d $x = 2$ không thuộc tập xác định; $4$ là giới hạn.
+V dt x+2 | lo (2,4) | khung -3 5 -2 7
+=14
+a Với $x > 0$ thì $\dfrac1x > 0$ nên ra $+\infty$.
+b Với $x < 0$ thì $\dfrac1x < 0$.
+c Giới hạn trái và giới hạn phải khác nhau.
+d $x^2 > 0$ ở cả hai phía.
+V dt 1/x ; 1/x^2 | tc x=0 | khung -4 4 -6 6
+=15
+a Tỉ số hệ số bậc hai: $\dfrac31$.
+b Bậc hai nên hai phía giống nhau.
+c Thay $x = 0$: $\dfrac02 = 0$.
+d $\dfrac{3 - 1}{1 + 2} = \dfrac23$.
+V dt (3x^2-x)/(x^2+2) | tc y=3 | khung -10 10 -1 4 | leo
+=16
+a $\dfrac{5000 + 2000}{100} = 70$.
+b $C(x) = 50 + \dfrac{2000}x \to 50$.
+c $\dfrac{2000}x$ giảm nên $C(x)$ giảm.
+d $\dfrac{2000}x > 0$ nên $C(x) > 50$.
+V dt 50+2000/x @ [20,300] | tc y=50 | diem (100,70) | khung -20 300 -15 165 | leo | ghi chi phí trung bình (nghìn đồng)
+=17
+B $\dfrac{(x - 3)(x + 3)}{x - 3} = x + 3 \to 6$.
+X 0: Dạng $\tfrac00$ phải rút gọn trước.
+V dt x+3 | lo (3,6) | khung -3 6 -1 9
+=18
+B Chia tử và mẫu cho $x^2$: $\dfrac{4 - \frac1{x^2}}{2 + \frac1x} \to 2$.
+X 4: Em quên chia cho $2$.
+V dt (4x^2-1)/(2x^2+x) @ [0.2,14] | tc y=2 | khung -1 14 -3 4 | leo
+=19
+B Nhân liên hợp: $\dfrac{2x}{x(\sqrt{1 + 2x} + 1)} = \dfrac2{\sqrt{1 + 2x} + 1} \to 1$.
+X 0,5: Em quên hệ số $2$ của $x$.
+V dt (sqrt(1+2x)-1)/x @ [-0.5,6] | lo (0,1) | khung -1 6 -0.5 2.4
+=20
+B Nhân liên hợp: $\dfrac{6x}{\sqrt{x^2 + 6x} + x} \to \dfrac62 = 3$.
+X 6: Em quên mẫu dần tới $2$.
+V dt sqrt(x^2+6x)-x @ [0,30] ; 3 | khung -2 30 -0.5 4 | leo
+=21
+B $\dfrac{(x - 1)(x + 3)}{x - 1} = x + 3 \to 4$.
+X 0: Dạng $\tfrac00$ phải rút gọn trước.
+V dt x+3 | lo (1,4) | khung -4 4 -2 7
+=22
+B Thêm bớt $1 + 2x$ để tách thành hai phần.
+B $\dfrac{\sqrt{1 + 4x} - (1 + 2x)}{x^2} = \dfrac{-4}{\sqrt{1 + 4x} + 1 + 2x} \to -2$.
+B $\dfrac{(1 + 2x) - \sqrt[3]{1 + 6x}}{x^2} \to \dfrac{12}3 = 4$. Tổng: $2$.
+X 0: Hai căn đều gần bằng $1 + 2x$ nhưng còn phần bậc hai.

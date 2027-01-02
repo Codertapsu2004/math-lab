@@ -1,0 +1,113 @@
+=1
+1 Khi đường thẳng cùng phương chiếu thì ảnh chỉ là một điểm.
+2 Đường thẳng kéo dài mãi nên ảnh không phải đoạn thẳng.
+3 Ảnh của một đường không thể là cả mặt phẳng.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.8,2.6); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.52,3.32,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P
+=2
+1 Đoạn thẳng có thể dài ra hoặc ngắn lại.
+2 Góc vuông có thể thành góc nhọn hoặc góc tù.
+3 Diện tích có thể thay đổi.
+T Giữ nguyên: thẳng hàng, song song, tỉ số hai đoạn cùng phương. Không giữ: độ dài, góc, diện tích.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.8,2.6); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.52,3.32,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P
+=3
+1 Hai cặp cạnh song song vẫn song song sau khi chiếu.
+2 Bốn đỉnh không thẳng hàng chiếu thành bốn đỉnh.
+3 Số đỉnh không tăng lên.
+V mp A(0,0); B(2,0); C(2,2); D(0,2); A'(3.4,0); B'(5.4,0.2); C'(6.3,1.7); D'(4.3,1.5); doan ABCDA; dam A'B'C'D'A' | an | ghi hình thật và hình biểu diễn
+=4
+1 Độ dài các cạnh không được bảo toàn.
+2 Hai cạnh bằng nhau không nhất thiết vẫn bằng nhau.
+3 Góc không được bảo toàn.
+V mp A(0,2.6); B(-1.5,0); C(1.5,0); M(0,0); G(0,0.867); A'(4,2.4); B'(3,0.2); C'(6.4,0); M'(4.7,0.1); G'(4.467,0.867); doan ABC; doan CA; doan AM; doan A'B'C'; doan C'A'; dam A'M' | an | ghi hình thật và hình chiếu
+=5
+1 Đường cong không biến thành hình có cạnh thẳng.
+2 Đường cong không biến thành hình có cạnh thẳng.
+3 Chỉ khi mặt phẳng của đường tròn song song với phương chiếu, hình như vậy không dùng để biểu diễn.
+=6
+1 Ba điểm thẳng hàng chiếu thành ba điểm thẳng hàng.
+2 Hai đường song song chiếu thành hai đường song song hoặc trùng nhau.
+3 Tỉ số hai đoạn cùng phương được giữ nguyên.
+V mp A(0,0); B(2,0); C(2,2); D(0,2); A'(3.4,0); B'(5.4,0.2); C'(6.3,1.7); D'(4.3,1.5); doan ABCDA; dam A'B'C'D'A' | an | ghi hình thật và hình biểu diễn
+=7
+1 Tỉ số $1 : 1$ được giữ nguyên nên vẫn ở chính giữa.
+2 Vị trí của nó được xác định bởi tỉ số.
+3 Thứ tự ba điểm được giữ nguyên.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.3,2.7); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.54,2.84,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P | ghi M là trung điểm AB thì M′ là trung điểm A′B′
+=8
+1 Hai đường song song không thể chiếu thành hai đường cắt nhau.
+2 Hai ảnh cùng nằm trong một mặt phẳng nên không chéo nhau.
+3 Chỉ xảy ra khi chúng cùng phương chiếu.
+V kg A(0,0,0); B(4.6,0,0); C(4.6,5,0); D(0,5,0); E(3.4,0.8,3); F(3.4,3.6,3); G(1.4,1.2,3); H(1.4,4,3); I(3.4,0.8,0); K(3.4,3.6,0); M(1.4,1.2,0); N(1.4,4,0); da ABCD; doan ABCDA; doan EF; doan GH; dam IK; dam MN; dut EI; dut FK; dut GM; dut HN | an
+=9
+1 Tỉ số $AB : CD = 2$ được giữ nên hai đáy không bằng nhau.
+2 Tỉ số phải là $2$, không phải $1$.
+3 Hai cạnh bên bằng nhau không được bảo toàn.
+V mp A(0,0); B(4,0); C(3,1.8); D(1,1.8); A'(5,0); B'(8.6,0.4); C'(8.2,2.2); D'(6.4,2); doan ABCDA; dam A'B'C'D'A' | an | ghi AB = 2CD và A′B′ = 2C′D′
+=10
+1 Trực tâm gắn với góc vuông, không được bảo toàn.
+2 Tâm đường tròn ngoại tiếp gắn với độ dài, không được bảo toàn.
+3 Trọng tâm nằm bên trong tam giác.
+V mp A(0,2.6); B(-1.5,0); C(1.5,0); M(0,0); G(0,0.867); A'(4,2.4); B'(3,0.2); C'(6.4,0); M'(4.7,0.1); G'(4.467,0.867); doan ABC; doan CA; doan AM; doan A'B'C'; doan C'A'; dam A'M' | an | ghi hình thật và hình chiếu
+=11
+1 Độ dài và góc có thể thay đổi.
+2 Các cặp cạnh đối phải song song và bằng nhau.
+3 Số đỉnh không đổi.
+V mp A(1.5,0); B(0.75,1.3); C(-0.75,1.3); D(-1.5,0); E(-0.75,-1.3); F(0.75,-1.3); G(6.5,0.2); H(5.4,1.1); I(3.6,0.9); K(2.9,-0.2); L(4,-1.1); M(5.8,-0.9); doan ABCDEFA; dam GHIKLMG | an | giau A B C D E F G H I K L M | ghi lục giác đều và hình biểu diễn
+=12
+1 Khi đó hình chiếu là tam giác bằng tam giác $ABC$.
+2 Hình dạng của tam giác không quyết định.
+3 Khi đó hình chiếu vẫn là tam giác.
+=13
+a Tính chất của phép chiếu song song.
+b Tỉ số hai đoạn cùng phương được giữ nguyên.
+c Đoạn thẳng có thể dài ra hoặc ngắn lại.
+d Khi đường thẳng cùng phương chiếu.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.8,2.6); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.52,3.32,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P
+=14
+a Hai cặp cạnh đối vẫn song song.
+b Hai cặp cạnh đối vẫn song song.
+c Chỉ chắc chắn là hình thang, hai cạnh bên có thể không bằng nhau.
+d Chỉ chắc chắn là hình bình hành.
+V mp A(0,0); B(2,0); C(2,2); D(0,2); A'(3.4,0); B'(5.4,0.2); C'(6.3,1.7); D'(4.3,1.5); doan ABCDA; dam A'B'C'D'A' | an | ghi hình thật và hình biểu diễn
+=15
+a Thứ tự ba điểm được giữ nguyên nên $M'$ ở giữa.
+b $AM = 2MB$ nên $A'M' = 2M'B'$.
+c $\dfrac{AM}{AB} = \dfrac23$.
+d $\dfrac{MB}{AB} = \dfrac13$.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.8,2.6); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.52,3.32,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P
+=16
+a Các tia nắng song song nên đây là phép chiếu song song.
+b Hai cạnh đối của hình bình hành bằng nhau.
+c Trung điểm được giữ nguyên.
+d Góc vuông không được bảo toàn.
+V kg A(3.4,1.2,1.2); B(3.4,3.4,1.2); C(3.4,3.4,3.2); D(3.4,1.2,3.2); A'(2.8,1.8,0); B'(2.8,4,0); C'(1.8,5,0); D'(1.8,2.8,0); da ABCD; da A'B'C'D'; doan ABCDA; dam A'B'C'D'A'; dut AA'; dut BB'; dut CC'; dut DD'
+=17
+B $\dfrac{A'M'}{A'B'} = \dfrac{AM}{AB} = \dfrac23$.
+B $A'M' = \dfrac23\cdot9 = 6$.
+X 4,5: Em coi $M$ là trung điểm.
+X 3: Đó là $M'B'$.
+V kg K(0,0,0); L(4,0,0); N(4,5.4,0); P(0,5.4,0); A(2,0.8,3); B(2,3.8,2.4); M(2,2.8,2.6); A'(2.6,1.4,0); B'(2.48,4.28,0); M'(2.52,3.32,0); da KLNP; doan KLNPK; doan AB; dut AA'; dut BB'; dut MM'; dam A'B' | giau K L N P
+=18
+B $\dfrac{A'B'}{C'D'} = \dfrac{AB}{CD} = 3$ nên $C'D' = 4$.
+X 36: Em nhân thay vì chia.
+V mp A(0,0); B(4.5,0); C(3,1.8); D(1.5,1.8); doan ABCDA | ghi AB = 3CD, tỉ số này giữ nguyên sau khi chiếu | an
+=19
+B $\dfrac{A'G'}{A'M'} = \dfrac{AG}{AM} = \dfrac23$.
+B $A'G' = 4$.
+X 2: Đó là $G'M'$.
+V mp A(0,2.6); B(-1.5,0); C(1.5,0); M(0,0); G(0,0.867); A'(4,2.4); B'(3,0.2); C'(6.4,0); M'(4.7,0.1); G'(4.467,0.867); doan ABC; doan CA; doan AM; doan A'B'C'; doan C'A'; dam A'M' | an | ghi hình thật và hình chiếu
+=20
+B Giữ nguyên: song song, tỉ số hai đoạn cùng phương, thẳng hàng. Có $3$ yếu tố.
+X 5: Độ dài và góc không được bảo toàn.
+V bang yếu tố & độ dài & góc & song song & tỉ số & thẳng hàng ; giữ nguyên & không & không & có! & có! & có!
+=21
+B $BM = 3MC$ nên $\dfrac{BM}{BC} = \dfrac34$.
+B $B'M' = \dfrac34\cdot8 = 6$.
+X 2: Đó là $M'C'$.
+X 2,67: Em lấy $\tfrac13$.
+V mp A(2,2.6); B(0,0); C(4,0); M(3,0); doan ABC; doan CA; dam AM | an
+=22
+B Trong lục giác đều: $BC \parallel AD$ và $BC = \dfrac12AD$.
+B $B'C' = \dfrac12A'D' = 6$.
+X 12: Em coi $BC = AD$.
+V mp A(2,0); B(1,1.732); C(-1,1.732); D(-2,0); E(-1,-1.732); F(1,-1.732); doan ABCDEFA; dam AD; dam BC | an

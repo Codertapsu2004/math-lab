@@ -28,7 +28,7 @@
 .ve-svg .dam,.ve-svg .dam text{font-weight:700}.ve-chon{fill:var(--ok);opacity:.17}
 .ve-tr line{stroke:var(--c);stroke-width:5}.ve-tr line.nen{stroke:var(--line);stroke-width:2}.ve-tr circle{stroke:var(--c);stroke-width:2.4;fill:var(--surface)}.ve-tr .kin{fill:var(--c)}
 .ve-tron{fill:none;stroke:var(--edge);stroke-width:2}.ve-cung{fill:none;stroke:var(--c);stroke-width:2}.ve-bk{stroke:var(--c);stroke-width:2.4}.ve-dd{fill:var(--c,var(--ink))}
-.ve-doan{stroke:var(--ink);stroke-width:1.9;fill:none;stroke-linejoin:round}.ve-doan.dut{stroke-dasharray:6 5;stroke:var(--muted)}.ve-doan.dam{stroke:var(--accent);stroke-width:3}.ve-doan.mo{stroke:var(--line)}
+.ve-doan{stroke:var(--ink);stroke-width:1.9;fill:none;stroke-linejoin:round}.ve-doan.dut{stroke-dasharray:6 5;stroke:var(--muted)}.ve-doan.dam{stroke:var(--accent);stroke-width:3}.ve-doan.dam.khuat{stroke-dasharray:7 5}.ve-doan.mo{stroke:var(--line)}
 .ve-vt{stroke:var(--c);stroke-width:2.6}.ve-mt.m1,.ve-mt.m2,.ve-mt.m3,.ve-mt.m4,.ve-mt.m5,.ve-mt.m6{fill:var(--c)}.ve-vuong{fill:none;stroke:var(--ink);stroke-width:1.5}
 .ve-hop line,.ve-hop rect{stroke:var(--ink);stroke-width:1.8;fill:var(--surface-2)}.ve-hop .tv{stroke:var(--accent);stroke-width:3.5}
 .ve-cot rect{fill:var(--brand);opacity:.82}.ve-svg .ve-so{font-weight:500}.ve-svg .ve-so.on{font-weight:700;fill:var(--accent)}

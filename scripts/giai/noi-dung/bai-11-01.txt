@@ -1,0 +1,114 @@
+=1
+1 $\tfrac\pi6$ ứng với $30^\circ$.
+2 $\tfrac\pi4$ ứng với $45^\circ$.
+3 $\tfrac{2\pi}3$ ứng với $120^\circ$.
+T $180^\circ = \pi$ rad.
+V lg pi/3
+=2
+1 $120^\circ = \tfrac{2\pi}3$.
+2 $150^\circ = \tfrac{5\pi}6$.
+3 $45^\circ = \tfrac\pi4$, em quên nhân $3$.
+V lg 135
+=3
+1 Em chia $5 : 2$; độ dài cung bằng bán kính nhân số đo radian.
+2 Cung dài bằng bán kính có số đo $1$ rad.
+3 Em nhân thừa $2$.
+T $l = R\alpha$ ($\alpha$ tính bằng radian).
+=4
+1 Ở phần tư thứ hai điểm nằm phía trên trục ngang nên sin dương.
+2 Đó là phần tư thứ nhất.
+3 Đó là phần tư thứ ba.
+V lg 3pi/4 | ghi phần tư thứ hai: bên trái trục đứng, phía trên trục ngang
+=5
+1 Góc đối có cos bằng nhau, không đổi dấu.
+2 Đó là $\sin\tfrac\pi3$.
+3 Đó là $\sin\left(-\tfrac\pi3\right)$.
+V lg pi/3; -pi/3
+=6
+B $\dfrac{31\pi}6 = 2\cdot2\pi + \dfrac{7\pi}6$.
+B $\sin\dfrac{7\pi}6 = -\sin\dfrac\pi6 = -\dfrac12$.
+1 Em quên dấu trừ của góc hơn kém $\pi$.
+2 Đó là $\sin\tfrac\pi3$.
+3 Đó là $\cos\tfrac{7\pi}6$.
+V lg pi/6; 7pi/6 | ghi 31π/6 trùng điểm cuối với 7π/6
+=7
+B $\sin^2\alpha = 1 - \dfrac{144}{169} = \dfrac{25}{169}$.
+B Phần tư thứ tư nên $\sin\alpha = -\dfrac5{13}$.
+1 Góc ở phần tư thứ tư có sin âm.
+2 Sin không thể nhỏ hơn $-1$.
+3 Em lấy $5$ chia $12$, đó là giá trị tuyệt đối của tang.
+V lg -22.6199 | ghi cos α = 12/13, góc ở phần tư thứ tư
+=8
+B Chia tử và mẫu cho $\cos\alpha$: $\dfrac{\tan\alpha + 1}{\tan\alpha - 1} = \dfrac31 = 3$.
+1 Em đổi dấu mẫu thành $1 - \tan\alpha$.
+2 Em lật ngược phân số.
+3 Tử và mẫu khác nhau nên không bằng $1$.
+=9
+1 Em trừ nhầm: $-\sin(\pi + x) = +\sin x$.
+2 Dấu của cả ba số hạng đều là cộng $\sin x$.
+3 Ba số hạng cùng dấu nên không triệt tiêu.
+V lg 35; 145; 215 | ghi sin(π − x) = sin x; sin(π + x) = −sin x
+=10
+B Mỗi giây quay $2{,}5$ vòng.
+B $2{,}5\cdot2\pi\cdot30 = 150\pi$ cm.
+1 Đó là quãng đường trong $2$ giây.
+2 Em lấy chu vi bằng $\pi R$.
+3 Đó là quãng đường của một vòng.
+=11
+B $(\sin\alpha - \cos\alpha)^2 = 1 - 2\sin\alpha\cos\alpha = \dfrac14$.
+B $\sin\alpha\cos\alpha = \dfrac38$.
+1 Em chuyển vế sai dấu.
+2 Em quên chia $2$.
+3 Em lấy luôn $\left(\tfrac12\right)^2$.
+=12
+B $\sin^2\alpha = 1 - \dfrac19 = \dfrac89$; phần tư thứ ba nên $\sin\alpha = -\dfrac{2\sqrt2}3$.
+B $\tan\alpha = 2\sqrt2$.
+1 Ở phần tư thứ ba sin và cos cùng âm nên tang dương.
+2 Đó là $\cot\alpha$.
+3 Sai cả dấu và lật ngược phân số.
+V lg 250.5288 | tan | ghi góc ở phần tư thứ ba, cos α = −1/3
+=13
+a $\dfrac{5\pi}6 = 150^\circ$.
+b $\sin150^\circ = \sin30^\circ$.
+c Phần tư thứ hai có cos âm.
+d $\dfrac12 : \left(-\dfrac{\sqrt3}2\right) = -\dfrac{\sqrt3}3$.
+V lg 5pi/6 | tan
+=14
+a Phần tư thứ tư nằm dưới trục ngang.
+b $\sin^2\alpha = 1 - \dfrac{16}{25} = \dfrac9{25}$, lấy dấu âm.
+c $\dfrac{-3/5}{4/5} = -\dfrac34$.
+d Nghịch đảo của $-\dfrac34$.
+V lg -36.8699 | tan | ghi cos α = 4/5, góc ở phần tư thứ tư
+=15
+a $l = 20\cdot1$.
+b $45^\circ = \dfrac\pi4$: $l = 5\pi$ cm.
+c $40 : 20 = 2$.
+d $\dfrac{10\pi}{20} = \dfrac\pi2 = 90^\circ$.
+=16
+a $15$ phút là $\dfrac14$ vòng: $\dfrac\pi2$.
+b $\dfrac\pi2\cdot10 = 5\pi$.
+c $12$ giờ mới hết một vòng: $\dfrac{2\pi}{12} = \dfrac\pi6$.
+d $\dfrac23\cdot20\pi \approx 41{,}9$ cm; $62{,}8$ cm là cả một vòng.
+=17
+B $2{,}5\cdot\dfrac{180}\pi \approx 143$.
+X 450: Em quên chia cho $\pi$.
+=18
+B Chia tử và mẫu cho $\cos\alpha$: $\dfrac{2\tan\alpha + 1}{\tan\alpha - 2} = \dfrac71 = 7$.
+=19
+B $\sin^280^\circ = \cos^210^\circ$ nên $\sin^210^\circ + \sin^280^\circ = 1$.
+B Có $4$ cặp: $(10;80)$, $(20;70)$, $(30;60)$, $(40;50)$. $A = 4$.
+X 8: Em coi mỗi số hạng bằng $1$.
+V lg 20; 70 | ghi hai góc phụ nhau: sin góc này bằng cos góc kia
+=20
+B $\cos^2\alpha = 1 - \dfrac49 = \dfrac59$.
+B $\tan^2\alpha = \dfrac{4/9}{5/9} = 0{,}8$.
+X 1,25: Em lật ngược phân số.
+V lg 41.8103 | tan | ghi sin α = 2/3
+=21
+B Một vòng xe đi được $\pi d = 0{,}68\pi$ m.
+B $10$ vòng: $6{,}8\pi \approx 21{,}4$ m.
+X 42,7: Em lấy $2\pi\cdot0{,}68$; $0{,}68$ m là đường kính.
+=22
+B $\sin\alpha\cos\alpha = \dfrac{1{,}44 - 1}2 = 0{,}22$.
+B $\sin^4\alpha + \cos^4\alpha = 1 - 2\cdot0{,}22^2 \approx 0{,}90$.
+X 1: $\sin^2\alpha + \cos^2\alpha = 1$ nhưng lũy thừa bậc bốn thì nhỏ hơn.

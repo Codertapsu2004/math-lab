@@ -1,0 +1,130 @@
+=1
+1 Góc giữa hai đường thẳng lấy góc không tù; chỉ góc giữa hai vectơ mới tới $180^\circ$.
+2 Góc $0^\circ$ (song song) và $90^\circ$ (vuông góc) đều có thể xảy ra.
+3 Góc giữa hai đường thẳng không vượt quá $90^\circ$.
+V mp A(-3,0); B(3,0); C(2.6,1.5); D(-2.6,-1.5); O(0,0); E(3,0); dam AB nhan a; dam CD nhan b; goc EOC α | an | giau A B C D O E
+=2
+1 Cắt nhau chưa chắc vuông góc.
+2 Chéo nhau chưa chắc vuông góc.
+3 Cùng nằm trong một mặt phẳng có thể song song.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam CC' | ghi AB và CC′ vuông góc nhưng không cắt nhau
+=3
+B $B'C' \parallel BC$ nên góc cần tìm là $\widehat{ABC} = 90^\circ$.
+1 $45^\circ$ là góc giữa cạnh và đường chéo của mặt.
+2 $60^\circ$ là góc giữa hai đường chéo của hai mặt kề nhau.
+3 Mặt $ABCD$ là hình vuông nên góc là $90^\circ$.
+T Dời một đường song song để hai đường cắt nhau rồi mới đo góc.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam B'C'; dam BC
+=4
+B $A'C' \parallel AC$ nên góc cần tìm là $\widehat{BAC} = 45^\circ$.
+1 $AC$ là đường chéo hình vuông, không vuông góc với cạnh.
+2 Tam giác $ABC$ vuông cân nên góc là $45^\circ$.
+3 Tam giác $ABC$ vuông cân nên góc là $45^\circ$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam A'C'; dut AC; goc BAC 45°
+=5
+1 $AD'$ và $BC'$ song song nên góc bằng $0^\circ$.
+2 Hai đường chéo này nằm trên hai mặt đối diện và song song.
+3 Đường vuông góc với $AD'$ là $B'C$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AD'; dam BC'; dam AD'
+=6
+B $A'B \parallel D'C$ nên góc cần tìm là góc giữa $D'C$ và $B'C$.
+B Tam giác $B'CD'$ có ba cạnh là đường chéo mặt nên đều: góc $60^\circ$.
+1 $45^\circ$ là góc giữa cạnh và đường chéo mặt.
+2 Ba cạnh bằng nhau nên góc là $60^\circ$.
+3 Ba cạnh bằng nhau nên góc là $60^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da CB'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut A'B; dam B'C; dam CD'; doan B'D'; goc B'CD' 60°
+=7
+1 $c$ tạo với $b$ góc $90^\circ$ nên không song song.
+2 $c$ có thể chéo với $b$.
+3 $c$ có thể cắt $b$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam CC'; dut CD; dam A'B' | ghi AB ∥ A′B′ và CC′ ⊥ AB nên CC′ ⊥ A′B′
+=8
+B Gọi $M$ là trung điểm $CD$: $CD \perp AM$ và $CD \perp BM$.
+B $CD \perp (ABM)$ nên $CD \perp AB$.
+1 $60^\circ$ là góc giữa hai cạnh có chung đỉnh.
+2 Hai cạnh đối của tứ diện đều luôn vuông góc.
+3 Hai cạnh đối của tứ diện đều luôn vuông góc.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,4.25,0); da ABM; doan ABCD; doan AC; doan AD; dut BD; dam AM; dut BM; dam CD; dam AB
+=9
+B Gọi $P$ là trung điểm $AC$: $PM \parallel AB$, $PN \parallel CD$, $PM = PN = a$.
+B $\cos\widehat{MPN} = \dfrac{a^2 + a^2 - 3a^2}{2a^2} = -\dfrac12$ nên $\widehat{MPN} = 120^\circ$.
+B Góc giữa hai đường thẳng: $180^\circ - 120^\circ = 60^\circ$.
+1 $30^\circ$ là góc ở đáy của tam giác cân $MPN$.
+2 $90^\circ$ khi $MN = a\sqrt2$.
+3 Kiểm tra lại cos của góc $MPN$: $-\tfrac12$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,1.75,0); N(0.6,3.6,2); P(2.35,2.85,2); doan ABCD; doan AC; doan AD; dut BD; dam PM nhan a; dam PN nhan a; dut MN
+=10
+B $CD \parallel AB$ nên góc cần tìm là $\widehat{SAB}$.
+B Tam giác $SAB$ có ba cạnh bằng $a$ nên góc là $60^\circ$.
+1 $45^\circ$ là góc giữa $SA$ và mặt đáy.
+2 $SA$ vuông góc với $SC$, không vuông góc với $CD$.
+3 Tam giác $SAB$ đều.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; dam AB; dam CD; goc SAB 60°
+=11
+B $\overrightarrow{AC} = (1;\,2;\,0)$, $\overrightarrow{B'D} = (-1;\,2;\,-2)$.
+B $\cos = \dfrac{|-1 + 4|}{\sqrt5\cdot3} = \dfrac{\sqrt5}5$.
+1 Em lấy $\tfrac{1 + 4 + 1}{3\sqrt5}$ hoặc quên dấu âm.
+2 Em quên độ dài $\sqrt5$ của $AC$.
+3 Em quên chia cho $3$ hoặc rút gọn nhầm.
+V kg A(0,0,0); B(2,0,0); C(2,4,0); D(0,4,0); A'(0,0,4); B'(2,0,4); C'(2,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut AC; dut B'D; dam AC; dam B'D
+=12
+B Gọi $N$ là trung điểm $AC$: $MN \parallel BC$.
+B $OM = ON = MN = \dfrac{OA\sqrt2}2$ nên tam giác $OMN$ đều: góc $60^\circ$.
+1 $45^\circ$ là góc giữa $OM$ và $OA$.
+2 Ba cạnh bằng nhau nên góc là $60^\circ$.
+3 Ba cạnh bằng nhau nên góc là $60^\circ$.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); M(1.7,0,1.7); N(0,1.9,1.7); da OMN; doan ABCA; dut AOB; dut OC; dam OM; dam MN; dut ON; dam BC
+=13
+a $BB' \perp AB$ vì $ABB'A'$ là hình vuông.
+b $AC \parallel A'C'$ nên góc bằng $0^\circ$.
+c $AB' \parallel DC'$, mà hai đường chéo $DC'$ và $CD'$ của hình vuông vuông góc.
+d $BC' \parallel AD'$, tam giác $AB'D'$ đều nên góc $60^\circ$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB'; dut CD'; dam CD'; dut DC'
+=14
+a Hai cạnh đối của tứ diện đều vuông góc với nhau.
+b $AM$ là trung tuyến của tam giác đều $ACD$.
+c $BM$ là trung tuyến của tam giác đều $BCD$.
+d Tam giác $ABC$ đều.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,4.25,0); da ABM; doan ABCD; doan AC; doan AD; dut BD; dam AM; dut BM; dam CD
+=15
+a Ba cạnh đều bằng $a$.
+b $CD \parallel AB$, góc $\widehat{SAB} = 60^\circ$.
+c $SA^2 + SC^2 = 2a^2 = AC^2$ nên $SA \perp SC$.
+d $AD \parallel BC$, tam giác $SBC$ đều.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; dam SC; dut AC
+=16
+a $OA \perp OB$, $OA \perp OC$ nên $OA \perp BC$: góc $90^\circ$.
+b $AB^2 = 1 + 1$.
+c Ba cạnh đều bằng $\sqrt2$: tam giác đều.
+d Với $N$ là trung điểm $AC$, tam giác $OMN$ đều nên góc $60^\circ$.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); M(1.7,0,1.7); N(0,1.9,1.7); da OMN; doan ABCA; dut AOB; dut OC; dam OM; dam MN; dut ON
+=17
+B $A'C' \parallel AC$, mà $AC \perp BD$ (hai đường chéo của hình vuông).
+X 45: Đó là góc giữa đường chéo và cạnh.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dut BD; dam BD; dam A'C'
+=18
+B $C'D' \parallel CD$. Tam giác $A'DC$ vuông tại $D$.
+B $\cos\widehat{A'CD} = \dfrac{CD}{A'C} = \dfrac1{\sqrt3}$ nên góc $\approx 54{,}7^\circ$.
+X 35,3: Đó là góc còn lại của tam giác vuông $A'DC$.
+X 45: $A'C$ là đường chéo của cả hình lập phương, không phải của một mặt.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); da A'DC; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut A'C; dam A'C; dam CD; dut A'D; dam C'D'
+=19
+B $AB \parallel DC$, $DC'$ là đường chéo của hình vuông $CDD'C'$: góc $45^\circ$.
+X 90: $DC'$ không vuông góc với $DC$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dut DC'; dam DC'; dam CD; goc CDC' 45°
+=20
+B Gọi $P$ là trung điểm $AC$: $PM = \dfrac{AB}2 = 3$, $PN = \dfrac{CD}2 = 4$.
+B $3^2 + 4^2 = 5^2 = MN^2$ nên $\widehat{MPN} = 90^\circ$.
+X 60: Chỉ đúng khi cos của góc $MPN$ bằng $\pm\tfrac12$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,1.75,0); N(0.6,3.6,2); P(2.35,2.85,2); doan ABCD; doan AC; doan AD; dut BD; dam PM nhan 3; dam PN nhan 4; dut MN nhan 5
+=21
+B $\overrightarrow{AC} = (2;\,3;\,0)$, $\overrightarrow{B'D} = (-2;\,3;\,-1)$.
+B $\cos = \dfrac{|-4 + 9|}{\sqrt{13}\cdot\sqrt{14}} = \dfrac5{\sqrt{182}} \approx 0{,}37$.
+X 0,96: Em cộng $4 + 9$, quên dấu âm.
+V kg A(0,0,0); B(3,0,0); C(3,4.5,0); D(0,4.5,0); A'(0,0,1.8); B'(3,0,1.8); C'(3,4.5,1.8); D'(0,4.5,1.8); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut AC; dut B'D; dam AC; dam B'D
+=22
+B $AB^2 + AC^2 = BC^2$ nên $AB \perp AC$; tam giác $SAB$ đều.
+B $\overrightarrow{SC}\cdot\overrightarrow{AB} = \overrightarrow{AC}\cdot\overrightarrow{AB} - \overrightarrow{AS}\cdot\overrightarrow{AB} = 0 - \dfrac{a^2}2$.
+B $|\cos| = \dfrac12$ nên góc $60^\circ$.
+X 120: Góc giữa hai đường thẳng không tù.
+V kg A(2,2,0); B(0,0,0); C(0,4,0); S(0,2,2.6); doan SBAC; doan SC; doan SA; dut BC; dam SC; dam AB

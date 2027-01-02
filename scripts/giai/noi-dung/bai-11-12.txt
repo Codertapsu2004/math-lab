@@ -1,0 +1,124 @@
+=1
+1 Đó là đường thẳng cắt mặt phẳng.
+2 Đó là đường thẳng nằm trong mặt phẳng.
+3 Đường thẳng song song với $a$ phải nằm trong $(P)$ và $a$ không nằm trong $(P)$.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); E(2,0.6,0); F(2,4.4,0); G(1.2,0.6,2.6); H(1.2,4.4,2.6); da ABCD; doan ABCDA; dam EF nhan b; dam GH nhan a | giau A B C D E F G H
+=2
+1 $a$ không có điểm chung với $(P)$.
+2 Đề đã cho $a$ không nằm trong $(P)$.
+3 Đề cho $a \parallel b$.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); E(2,0.6,0); F(2,4.4,0); G(1.2,0.6,2.6); H(1.2,4.4,2.6); da ABCD; da EFHG; doan ABCDA; doan EG; doan FH; dam EF nhan b; dam GH nhan a | giau A B C D E F G H
+=3
+1 $AB$ cắt $(SAD)$ tại $A$.
+2 $AB$ cắt $(SBC)$ tại $B$.
+3 $AB$ cắt $(SAC)$ tại $A$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); da SCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam AB; dut CD
+=4
+1 $AB$ nằm trong $(ABB'A')$.
+2 $AB$ cắt $(BCC'B')$ tại $B$.
+3 $AB$ cắt $(ADD'A')$ tại $A$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); da A'B'C'D'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam A'B'
+=5
+1 $MN$ cắt $(BCD)$ tại $N$.
+2 $MN$ nằm trong $(ACD)$.
+3 $MN$ cắt $(ABC)$ tại $M$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(2.35,2.85,2); N(1.75,4.25,0); da ABD; doan ABCD; doan AC; doan AD; dut BD; dam MN; dam AD
+=6
+1 $b$ nằm trong $(P)$, nếu cắt $a$ thì $a$ có điểm chung với $(P)$.
+2 $a$ và $b$ cùng nằm trong $(Q)$ nên không chéo nhau.
+3 $a$ không nằm trong $(P)$.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); E(2,0.6,0); F(2,4.4,0); G(1.2,0.6,2.6); H(1.2,4.4,2.6); da ABCD; da EFHG; doan ABCDA; doan EG; doan FH; dam EF nhan b; dam GH nhan a | giau A B C D E F G H
+=7
+1 $MN$ nằm trong $(SAB)$.
+2 $MN$ cắt $(SAD)$ tại $M$.
+3 $MN$ cắt $(SBC)$ tại $N$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da ABCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN; dam AB
+=8
+B Gọi $N$ là trung điểm $AD$: $\dfrac{BG}{BN} = \dfrac23 = \dfrac{BM}{BC}$.
+B $GM \parallel NC$, mà $NC$ nằm trong $(ACD)$.
+1 $G$ thuộc $(ABD)$ nên $GM$ cắt mặt phẳng này.
+2 $M$ thuộc $(ABC)$.
+3 $M$ thuộc $(BCD)$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); N(0.6,3.6,2); G(0.4,2.4,1.333); M(2.333,2.333,0); da ACD; doan ABCD; doan AC; doan AD; dut BD; dut BN; doan NC; dam GM
+=9
+B $AB \parallel CD$ nên $AB \parallel (SCD)$; giao tuyến $MN \parallel AB$.
+B $MN < CD = AB$ nên là hình thang.
+1 $MN < AB$ nên hai cạnh đối không bằng nhau.
+2 Hình chữ nhật cũng có các cạnh đối bằng nhau.
+3 $MN \parallel AB$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(0.9,3,2); N(0.9,1,2); da ABMN; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam AB; doan BM; dut MN; dut NA
+=10
+1 Mặt phẳng này cắt cả bốn mặt của tứ diện.
+2 Hai cặp cạnh đối đều song song.
+3 Tứ diện chỉ có bốn mặt.
+T $(P) \parallel AC$ thì $(P)$ cắt các mặt chứa $AC$ theo giao tuyến song song với $AC$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM
+=11
+B Các cạnh: $\dfrac{AC}2 = 3$ và $\dfrac{BD}2 = 4$.
+B Chu vi: $2(3 + 4) = 14$.
+1 Em quên chia $2$ khi tính các cạnh.
+2 Em chỉ cộng hai cạnh.
+3 Em nhân nhầm $3\cdot4\cdot2$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN nhan 3; doan PQ; dut NP; dut QM
+=12
+B $AM = x\cdot AB$: hai cạnh là $(1 - x)\cdot6$ và $x\cdot6$.
+B Chu vi: $2[6(1 - x) + 6x] = 12$, không phụ thuộc $x$.
+1 Em chỉ cộng hai cạnh.
+2 Em nhân gấp đôi lần nữa.
+3 $x$ bị triệt tiêu vì $AC = BD$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.4,0.7333,1.3333); N(1.1667,1.1667,0); P(1.1667,4.5,0); Q(0.4,4.0667,1.3333); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM
+=13
+a $MN$ là đường trung bình của tam giác $SAB$ nên $MN \parallel AB$.
+b $AB$ nằm trong $(ABCD)$.
+c $MN \parallel AB \parallel CD$.
+d $N$ thuộc $SB$ nên thuộc $(SBC)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da SCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN; dam AB; dut CD
+=14
+a $BC \parallel AD$, $AD$ nằm trong $(P)$.
+b $(SBC)$ chứa $BC \parallel (P)$ nên $MN \parallel BC$.
+c Bốn điểm cùng nằm trong $(P)$.
+d $MN < BC = AD$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da AMND; doan SBCD; doan SC; doan SD; dut BAD; dut SA; dam MN; dut AM; dam AD; doan DN
+=15
+a $MN \parallel AC$, $M$ là trung điểm $AB$ nên $N$ là trung điểm $BC$: $BN = NC$.
+b $MQ \parallel BD$ nên $Q$ là trung điểm $AD$.
+c Thiết diện cắt bốn cạnh: hình bình hành.
+d $MN = \dfrac{AC}2 = \dfrac{BD}2 = MQ$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM
+=16
+a $AB \parallel A'B'$.
+b $AC \parallel A'C'$ nên song song với mặt trên.
+c $A'C' \parallel AC$ nên song song với mặt đáy.
+d $B$ thuộc $(ABCD)$ nên $BD'$ cắt mặt phẳng này tại $B$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); da ABCD; da A'B'C'D'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dam A'C'; dut BD'
+=17
+B $MN \parallel AB$ nên $MN \parallel (ABCD)$; $MN \parallel CD$ nên $MN \parallel (SCD)$.
+B $MN$ nằm trong $(SAB)$, cắt $(SBC)$ và $(SDA)$. Có $2$ mặt phẳng.
+X 3: $(SAB)$ chứa $MN$ nên không tính.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da ABCD; da SCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN
+=18
+B Cạnh song song với $AC$: $\dfrac{BM}{BA}\cdot AC = \dfrac23\cdot9 = 6$.
+B Cạnh song song với $BD$: $\dfrac{AM}{AB}\cdot BD = \dfrac13\cdot12 = 4$.
+B Chu vi: $2(6 + 4) = 20$.
+X 22: Em đổi chỗ hai tỉ số: $2(3 + 8)$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.8,1.4667,2.6667); N(2.3333,2.3333,0); P(2.3333,4,0); Q(0.8,3.1333,2.6667); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN nhan 6; doan PQ; dut NP; dut QM
+=19
+B $AD \parallel BC$ nên $MN \parallel BC$.
+B $\dfrac{MN}{BC} = \dfrac{SM}{SB} = \dfrac13$, $BC = 9$ nên $MN = 3$.
+X 6: Em lấy tỉ số $\tfrac{BM}{SB} = \tfrac23$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); S(1.8,2,4); M(2.4,1.3333,2.6667); N(2.4,2.6667,2.6667); da AMND; doan SBCD; doan SC; doan SD; dut BAD; dut SA; dam MN; dut AM; dam AD; doan DN
+=20
+B Gọi $N$ là trung điểm $AD$; $G$ thuộc $BN$.
+B $GM \parallel NC$ nên $\dfrac{BM}{BC} = \dfrac{BG}{BN} = \dfrac23 \approx 0{,}67$.
+X 0,33: Đó là $\tfrac{CM}{BC}$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); N(0.6,3.6,2); G(0.4,2.4,1.333); M(2.333,2.333,0); da ACD; doan ABCD; doan AC; doan AD; dut BD; dut BN; doan NC; dam GM
+=21
+B $AB \parallel (A'B'C'D')$ và $AB \parallel (CDD'C')$.
+X 4: Hai mặt phẳng chứa $AB$ không được tính.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); da A'B'C'D'; da CDD'C'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB
+=22
+B $AM = x\cdot AB$: hai cạnh là $6(1 - x)$ và $8x$.
+B Hình thoi: $6(1 - x) = 8x$ nên $x = \dfrac37$, cạnh $\dfrac{24}7$.
+B Chu vi: $\dfrac{96}7 \approx 13{,}7$.
+X 14: Em lấy $M$ là trung điểm, khi đó hai cạnh là $3$ và $4$, không phải hình thoi.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6857,1.2571,2.2857); N(2,2,0); P(2,4.1429,0); Q(0.6857,3.4,2.2857); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM

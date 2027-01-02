@@ -1,0 +1,127 @@
+=1
+1 $0^\circ$ là khi $d$ song song hoặc nằm trong $(P)$.
+2 $45^\circ$ là một trường hợp khác.
+3 Góc giữa đường thẳng và mặt phẳng không vượt quá $90^\circ$.
+T Góc giữa đường thẳng và mặt phẳng là góc giữa nó và hình chiếu của nó.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da ABCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; vuong SAB; vuong SAD
+=2
+1 $SB$ không vuông góc với mặt đáy.
+2 $SC$ không vuông góc với mặt đáy.
+3 Tâm là hình chiếu của $S$ trong hình chóp đều.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da ABCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; vuong SAB
+=3
+1 Hình chiếu của $SC$ là $AC$, không phải $BC$.
+2 Hình chiếu của $SC$ là $AC$, không phải $DC$.
+3 Góc phải có đỉnh tại giao điểm $C$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; goc SCA α; vuong SAC
+=4
+1 Hình chiếu của $SB$ là $AB$, không phải $BC$.
+2 Góc phải có đỉnh tại giao điểm $B$.
+3 Hình chiếu của $SB$ là $AB$, không phải $BD$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam AB; goc SBA α; vuong SAB
+=5
+B Góc cần tìm: $\widehat{SBA}$. Tam giác $SAB$ vuông cân tại $A$ nên bằng $45^\circ$.
+1 $60^\circ$ cần $SA = a\sqrt3$.
+2 $30^\circ$ cần $SA = \tfrac{a\sqrt3}3$.
+3 $90^\circ$ là góc giữa $SA$ và đáy.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam AB; goc SBA 45°; vuong SAB
+=6
+B $AC = a\sqrt2 = SA$ nên tam giác $SAC$ vuông cân tại $A$.
+B $\widehat{SCA} = 45^\circ$.
+1 $\tan60^\circ = \sqrt3$; ở đây $\tan = 1$.
+2 $\tan30^\circ = \tfrac{\sqrt3}3$; ở đây $\tan = 1$.
+3 $90^\circ$ là góc giữa $SA$ và đáy.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,5); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; goc SCA 45°; vuong SAC
+=7
+B Hình chiếu của $A'C$ là $AC$: $\tan\widehat{A'CA} = \dfrac{AA'}{AC} = \dfrac a{a\sqrt2} = \dfrac{\sqrt2}2$.
+1 Em lật ngược phân số.
+2 Em lấy $AC = a$.
+3 Đó là $\sin$ của góc này.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); da A'AC; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dam AC; dut A'C; dam A'C; goc A'CA α
+=8
+B $\tan\widehat{SBA} = \dfrac{SA}{AB} = \sqrt3$ nên góc $60^\circ$.
+1 Đó là góc $\widehat{BSA}$.
+2 $45^\circ$ cần $SA = AB$.
+3 $90^\circ$ là góc giữa $SA$ và đáy.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,5.5); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam AB; goc SBA 60°; vuong SAB
+=9
+B $BC \perp (SAB)$ nên hình chiếu của $SC$ trên $(SAB)$ là $SB$.
+B $SB = a\sqrt3$; $\tan\widehat{CSB} = \dfrac a{a\sqrt3} = \dfrac{\sqrt3}3$ nên góc $30^\circ$.
+1 $45^\circ$ là góc giữa $SC$ và mặt đáy.
+2 Em lật ngược phân số.
+3 $SC$ không vuông góc với $(SAB)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,5); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam SC; dam BC; goc CSB 30°; vuong SBC
+=10
+B Hình chiếu của $SA$ là $OA = \dfrac{a\sqrt2}2$.
+B $\cos\widehat{SAO} = \dfrac{OA}{SA} = \dfrac{\sqrt2}2$ nên góc $45^\circ$.
+1 $60^\circ$ là góc của mặt bên (tam giác đều).
+2 $\cos30^\circ = \tfrac{\sqrt3}2$.
+3 $SO$ mới vuông góc với đáy.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); O(1.8,2,0); da SAO; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dut SO; dam SA; dam AO; goc SAO 45°; vuong SOA
+=11
+B Tâm đáy cách đỉnh $\dfrac{a\sqrt3}3$.
+B $\cos = \dfrac{a\sqrt3/3}{2a} = \dfrac{\sqrt3}6$.
+1 Em quên chia cho $2$.
+2 Em lấy nửa cạnh đáy chia nhầm.
+3 Đó là $\cos30^\circ$, không liên quan tới cạnh $2a$.
+V kg A(0,0,0); B(3,1.3,0); C(0,4,0); O(1,1.767,0); S(1,1.767,4); da SAO; doan SABC; doan SC; doan SB; dut AC; dut SO; dut AO; dam SA; dam AO; vuong SOA; goc SAO α
+=12
+B Gọi $M$ là trung điểm $A'B'$: $C'M \perp A'B'$, $C'M \perp AA'$ nên $C'M \perp (ABB'A')$.
+B $C'M = \dfrac{a\sqrt3}2$, $AC' = a\sqrt2$.
+B $\sin = \dfrac{a\sqrt3/2}{a\sqrt2} = \dfrac{\sqrt6}4$.
+1 Em quên chia cho $\sqrt2$.
+2 Em lấy $C'M = \tfrac a2$.
+3 Kiểm tra: $\tfrac{\sqrt3}{2\sqrt2} = \tfrac{\sqrt6}4$.
+V kg A(0,0,0); B(2.2,2.4,0); C(0,4,0); A'(0,0,3.4); B'(2.2,2.4,3.4); C'(0,4,3.4); M(1.1,1.2,3.4); da ABB'A'; doan ABCC'A'A; doan BB'; doan A'B'C'; dut AC; dam C'M; dut AC'; dam AC'; doan AM
+=13
+a $SA \perp (ABCD)$ nên hình chiếu của $SC$ là $AC$.
+b $AC = a\sqrt2 = SA$.
+c $\dfrac{SA}{AB} = \sqrt2$.
+d $\tan\widehat{SDA} = \dfrac{SA}{AD} = \sqrt2 \ne 1$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,5); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; goc SCA 45°; vuong SAC
+=14
+a $A'A \perp (ABCD)$.
+b $\dfrac{AA'}{AC} = \dfrac1{\sqrt2}$; em lật ngược.
+c $A'B$ có hình chiếu $AB = AA'$ nên góc $45^\circ$.
+d $\tan = \dfrac{\sqrt2}2 < 1$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); da A'AC; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dam AC; dut A'C; dam A'C; goc A'CA α; doan A'B
+=15
+a Hình chóp đều: hình chiếu của $S$ là tâm $O$.
+b $OA = \sqrt2$ nên $SO = \sqrt{4 - 2} = \sqrt2$.
+c $SO = OA$ nên góc $\widehat{SAO} = 45^\circ$.
+d $AO \perp (SBD)$ nên góc là $\widehat{ASO} = 45^\circ$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); O(1.8,2,0); da SAO; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dut SO; dam SA; dam SO; vuong SOA
+=16
+a $\sqrt{25 - 9} = 4$.
+b $\cos = \dfrac35$; $\dfrac45$ là $\sin$.
+c $\cos\alpha = 0{,}6$ nên $\alpha \approx 53{,}1^\circ$.
+d $90^\circ - 53{,}1^\circ \approx 36{,}9^\circ$.
+V mp A(0,0); B(3,0); C(0,4); doan AB nhan 3; doan AC nhan 4; dam BC nhan 5; vuong BAC; goc CBA 53,1° | an
+=17
+B Hình chiếu của $SD$ là $AD$: $\tan\widehat{SDA} = \dfrac{SA}{AD} = 2$.
+X 0,5: Em lật ngược phân số.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,6); da SAD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut SD; dam SD; dam AD; goc SDA α; vuong SAD
+=18
+B $AC = \sqrt2$; $\tan\widehat{SCA} = \dfrac{\sqrt6}{\sqrt2} = \sqrt3$ nên góc $60^\circ$.
+X 30: Em lật ngược phân số.
+X 67,8: Em dùng $AB$ thay cho $AC$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,7); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; goc SCA 60°; vuong SAC
+=19
+B $\cos = \dfrac{AC}{A'C} = \dfrac{\sqrt2}{\sqrt3} \approx 0{,}82$.
+X 0,58: Đó là $\sin$ của góc này.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); da A'AC; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dam AC; dut A'C; dam A'C; goc A'CA α
+=20
+B Tâm đáy cách đỉnh $\dfrac{3\sqrt3}3 = \sqrt3$.
+B $\cos = \dfrac{\sqrt3}2$ nên góc $30^\circ$.
+X 60: Em lấy $\sin$ thay cho $\cos$.
+V kg A(0,0,0); B(3,1.3,0); C(0,4,0); O(1,1.767,0); S(1,1.767,2.2); da SAO; doan SABC; doan SC; doan SB; dut AC; dut SO; dut AO; dam SA; dam AO; vuong SOA; goc SAO 30°
+=21
+B $BC \perp (SAB)$ nên góc cần tìm là $\widehat{CSB}$.
+B $SB = AB\sqrt2$; $\tan = \dfrac{BC}{SB} = \dfrac1{\sqrt2}$ nên góc $\approx 35{,}3^\circ$.
+X 54,7: Em lật ngược phân số.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam SC; dam BC; goc CSB α; vuong SBC
+=22
+B Hạ $C'H \perp A'B'$: $C'H \perp (ABB'A')$, $C'H = \sqrt3$.
+B $AC' = \sqrt{4 + 1} = \sqrt5$; $\sin = \dfrac{\sqrt3}{\sqrt5} \approx 0{,}77$.
+X 1,73: Em quên chia cho $AC'$.
+V kg A(0,0,0); B(2.2,2.4,0); C(0,4,0); A'(0,0,3.4); B'(2.2,2.4,3.4); C'(0,4,3.4); H(1.1,1.2,3.4); da ABB'A'; doan ABCC'A'A; doan BB'; doan A'B'C'; dut AC; dam C'H; dut AC'; dam AC'; doan AH

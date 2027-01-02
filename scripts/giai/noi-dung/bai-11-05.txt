@@ -1,0 +1,120 @@
+=1
+1 Em lấy $n = 2$.
+2 Em lấy $n = 4$.
+3 Em quên cộng $1$.
+V day 2n+1 1 5
+=2
+1 $n = 3$ cho $7 \ne 9$.
+2 $n = 1$ cho $2 \ne 1$.
+3 $n = 1$ cho $2 \ne 1$.
+V day n^2 1 4
+=3
+B $u_2 = 3\cdot2 - 1 = 5$.
+B $u_3 = 3\cdot5 - 1 = 14$.
+1 $5$ là $u_2$.
+2 Tính lại: $15 - 1 = 14$.
+3 $41$ là $u_4$.
+V day [2,5,14,41] 1 4
+=4
+1 $1;\ \tfrac12;\ \tfrac13;\ldots$ giảm dần.
+2 $-1;\,1;\,-1;\ldots$ lúc tăng lúc giảm.
+3 $4;\,3;\,2;\ldots$ giảm dần.
+V day 2n-5 1 6
+=5
+1 $n^2$ lớn tùy ý.
+2 $2^n$ lớn tùy ý.
+3 $n$ lớn tùy ý.
+T Bị chặn nghĩa là mọi số hạng nằm giữa hai số cố định.
+V day 1/(n+1) 1 7 | gh 0
+=6
+1 $n = 10$ cho $\tfrac{10}{11}$.
+2 $n = 8$ cho $\tfrac89$.
+3 $n = 11$ cho $\tfrac{11}{12}$.
+=7
+1 $(-1)^4 = 1$ nên số hạng dương.
+2 Mẫu là $2\cdot4 = 8$.
+3 Sai cả dấu và mẫu.
+V day (-1)^n/(2n) 1 6 | gh 0
+=8
+B $u_n = (n - 3)^2 + 1 \ge 1$, dấu bằng khi $n = 3$.
+1 $10$ là giá trị khi $n = 0$ hoặc $n = 6$.
+2 $2$ là $u_2$ và $u_4$.
+3 $5$ là $u_1$ và $u_5$.
+V day n^2-6n+10 1 6
+=9
+B $u_n = 2 - \dfrac3{n + 1}$: $n$ tăng thì $\dfrac3{n + 1}$ giảm nên $u_n$ tăng.
+B $\dfrac12 \le u_n < 2$.
+1 $u_1 = \tfrac12 < u_2 = 1$ nên dãy tăng.
+2 Mọi số hạng đều nhỏ hơn $2$.
+3 Mỗi số hạng sau đều lớn hơn số hạng trước.
+V day (2n-1)/(n+1) 1 8 | gh 2
+=10
+B $u_n = \dfrac1n - \dfrac1{n + 1}$.
+B Tổng rút gọn còn $1 - \dfrac1{11} = \dfrac{10}{11}$.
+1 Đó là phần phải trừ đi.
+2 Tổng này luôn nhỏ hơn $1$.
+3 Đó là tổng của $9$ số hạng.
+V bang Số số hạng & 1 & 2 & 3 & 4 & 10 ; Tổng & 1/2 & 2/3 & 3/4 & 4/5 & 10/11!
+=11
+B $u_{10} = u_1 + 2(1 + 2 + \ldots + 9) = 1 + 90 = 91$.
+1 Em quên cộng $u_1 = 1$.
+2 Em cộng đến $10$ rồi tính nhầm.
+3 Kiểm tra: $u_n = n^2 - n + 1$ nên $u_{10} = 91$.
+V day n^2-n+1 1 5
+=12
+B $u_n = \dfrac1{n + \frac{16}n}$; mẫu nhỏ nhất là $8$ khi $n = 4$.
+B Lớn nhất: $\dfrac18$.
+1 Đó là $u_3 = 0{,}12$.
+2 Đó là $u_5 \approx 0{,}122$.
+3 Đó là $u_1$.
+V bang n & 1 & 2 & 3 & 4 & 5 & 6 ; số hạng & 0,059 & 0,1 & 0,12 & 0,125! & 0,122 & 0,115
+=13
+a $3 - 2 = 1$.
+b $30 - 2 = 28$; em quên trừ $2$.
+c Mỗi số hạng sau hơn số trước $3$.
+d $3n = 102$ nên $n = 34$.
+V day 3n-2 1 6
+=14
+a $u_2 = 3$, $u_3 = 7$.
+b $2(2^n - 1) + 1 = 2^{n + 1} - 1$.
+c $2^n - 1$ lớn tùy ý.
+d $2^{10} - 1 = 1023$.
+V day 2^n-1 1 5
+=15
+a $\dfrac42 = 2$.
+b $u_n = 1 + \dfrac2{n + 1}$ giảm dần.
+c $\dfrac2{n + 1} > 0$.
+d $\dfrac2{n + 1} = 0{,}1$ nên $n = 19$.
+V day (n+3)/(n+1) 1 8 | gh 1
+=16
+a $100\cdot1{,}06 = 106$.
+b Mỗi năm nhân với $1{,}06$.
+c Nhân với số lớn hơn $1$ nên tăng.
+d $100\cdot1{,}06^5 \approx 133{,}8$ triệu đồng, chưa đến $140$.
+V bang năm & 1 & 2 & 3 & 4 & 5 ; triệu đồng & 106 & 112,4 & 119,1 & 126,2 & 133,8
+=17
+B $7^2 + 1 = 50$.
+X 15: Em tính $2\cdot7 + 1$.
+=18
+B $u_n = 2 + \dfrac3{n + 1}$.
+B $n + 1$ là ước của $3$ và $n \ge 1$ nên $n = 2$.
+X 2: $n + 1 = 1$ cho $n = 0$, không thuộc dãy.
+V day (2n+5)/(n+1) 1 6 | gh 2
+=19
+B Mỗi bước cộng $3$, từ $u_1$ đến $u_{20}$ có $19$ bước.
+B $5 + 19\cdot3 = 62$.
+X 65: Em nhân với $20$.
+V day 3n+2 1 6
+=20
+B $u_{10} = S_{10} - S_9 = 120 - 99 = 21$.
+X 120: Đó là tổng $S_{10}$.
+V day [3,5,7,9,11] 1 5
+=21
+B $u_n = (n - 5)^2 + 5 \ge 5$, dấu bằng khi $n = 5$.
+X 30: Đó là giá trị khi $n = 0$.
+V day n^2-10n+30 1 9
+=22
+B Bước cuối lên $1$ bậc hoặc $2$ bậc nên $u_n = u_{n - 1} + u_{n - 2}$.
+B $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$.
+X 55: Đó là số cách lên $9$ bậc.
+V bang số bậc & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 ; số cách & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 & 89!

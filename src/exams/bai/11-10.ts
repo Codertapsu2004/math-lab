@@ -195,10 +195,10 @@ const E: ExamDef = {
     "VD",
     "VDC"
    ],
-   "q": "Cho tứ diện \\(ABCD\\). Gọi \\(M\\) là trung điểm \\(AB\\), \\(N\\) thuộc cạnh \\(AC\\) sao cho \\(AN = 2NC\\).",
+   "q": "Cho tứ diện \\(ABCD\\). Gọi \\(M\\) là trung điểm \\(AB\\), \\(N\\) thuộc cạnh \\(AC\\) sao cho \\(AN = 2NC\\). Gọi \\(I\\) là giao điểm của hai đường thẳng \\(MN\\) và \\(BC\\).",
    "it": [
     [
-     "\\(MN \\parallel BC\\).",
+     "\\(\\dfrac{AM}{AB} = \\dfrac{AN}{AC}\\).",
      false
     ],
     [
@@ -214,7 +214,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "Theo định lí Menelaus cho tam giác \\(ABC\\): \\(\\dfrac{MA}{MB} \\cdot \\dfrac{IB}{IC} \\cdot \\dfrac{NC}{NA} = 1\\) nên \\(\\dfrac{IB}{IC} = 2\\), điểm \\(I\\) nằm ngoài đoạn \\(BC\\), về phía \\(C\\). a) Sai, đúng là: \\(MN\\) và \\(BC\\) cắt nhau tại một điểm \\(I\\).",
+   "sol": "Theo định lí Menelaus cho tam giác \\(ABC\\): \\(\\dfrac{MA}{MB} \\cdot \\dfrac{IB}{IC} \\cdot \\dfrac{NC}{NA} = 1\\) nên \\(\\dfrac{IB}{IC} = 2\\), điểm \\(I\\) nằm ngoài đoạn \\(BC\\), về phía \\(C\\). a) Sai: \\(\\dfrac{AM}{AB} = \\dfrac12\\), \\(\\dfrac{AN}{AC} = \\dfrac23\\), hai tỉ số khác nhau nên \\(MN\\) cắt \\(BC\\).",
    "fig": "b11-tudien"
   },
   {

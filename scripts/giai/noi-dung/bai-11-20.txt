@@ -1,0 +1,111 @@
+=1
+1 Không có lôgarit của số âm và số $0$.
+2 $\log_20$ không xác định.
+3 Số âm cũng bị loại.
+V dt ln(x)/ln(2) | diem (1,0) ; (2,1) | khung -1 6 -4 3.5
+=2
+1 Cơ số $2 > 1$ nên đồ thị đi lên.
+2 Đồng biến trên cả $\mathbb R$.
+3 $2^0 \ne 2^1$.
+V dt 2^x | diem (0,1) ; (1,2) | khung -3 3 -1 6
+=3
+1 $x = 3$ cho $\log0$, không xác định.
+2 Biểu thức trong lôgarit phải dương.
+3 $x < 3$ cho số âm.
+V dt log(x-3) | tc x=3 | khung -1 10 -3 2
+=4
+1 Cơ số $3 > 1$: đồng biến.
+2 Cơ số $e \approx 2{,}718 > 1$: đồng biến.
+3 Cơ số $\sqrt2 \approx 1{,}414 > 1$: đồng biến.
+V dt (1/3)^x ; 3^x | khung -2.5 2.5 -0.6 5
+=5
+1 $a^1 = a \ne 0$.
+2 $a^0 = 1$, không phải $0$.
+3 $a^1 = a$, chỉ bằng $1$ khi $a = 1$.
+V dt 2^x ; 3^x ; (1/2)^x | diem (0,1) | khung -2.5 2.5 -0.6 5
+=6
+1 Tại $x = \pm2$ biểu thức bằng $0$.
+2 Ở đó $4 - x^2 < 0$.
+3 Ví dụ $x = 3$ cho $\ln(-5)$.
+V dau 4-x^2 > 0
+=7
+1 $2^x$ không bao giờ âm.
+2 $2^x$ không bao giờ bằng $0$.
+3 Với $x < 0$ thì $0 < 2^x < 1$.
+V dt 2^x | tc y=0 | khung -5 3 -1 6
+=8
+1 Cơ số $0{,}5 < 1$ nên nghịch biến.
+2 Hàm số chỉ xác định khi $x > 0$.
+3 Hàm số chỉ xác định khi $x > 0$.
+V dt ln(x)/ln(0.5) | diem (1,0) ; (2,-1) ; (0.5,1) | khung -1 6 -3.5 3.5
+=9
+1 Trong khoảng $(2;\,3)$ biểu thức âm.
+2 Trong đoạn này biểu thức âm hoặc bằng $0$.
+3 Em mới loại hai nghiệm, chưa loại khoảng ở giữa.
+V dau x^2-5x+6 > 0
+=10
+1 Cơ số $3 > 1$ nên số lớn hơn có lôgarit lớn hơn.
+2 Cơ số $0{,}3 < 1$ nên chiều bất đẳng thức đổi lại.
+3 $\log_35 > \log_33 = 1$.
+V dt ln(x)/ln(3) ; ln(x)/ln(0.3) | diem (4,1.262) ; (5,1.465) | khung -0.8 7 -2.5 2.5
+=11
+B Cần $x^2 - 2x + m > 0$ với mọi $x$: $\Delta' = 1 - m < 0$.
+B $m > 1$: $m = 2;\,3;\ldots;\,10$, có $9$ số.
+1 Em tính cả $m = 1$; khi đó $(x - 1)^2 = 0$ tại $x = 1$.
+2 Em bỏ sót một đầu mút.
+3 Em lấy $m \ge 0$.
+V dt x^2-2x+2 ; x^2-2x+1 | khung -2 4 -1 6 | ghi m = 2 nằm hẳn phía trên, m = 1 chạm trục hoành
+=12
+B $S = 80e^{0{,}012\cdot10} = 80e^{0{,}12} \approx 90{,}2$.
+1 Em tính $80(1 + 0{,}12)$, tăng đều.
+2 Em lấy $r = 1{,}8\%$ hoặc nhân nhầm.
+3 Đó là dân số sau khoảng $1$ năm.
+V dt 80*e^(0.012x) | diem (0,80) ; (10,90.2) | khung -2 20 -10 115 | leo | ghi dân số (triệu người) theo số năm
+=13
+a Biểu thức trong lôgarit phải dương.
+b Cơ số $3 > 1$ nên đồng biến.
+c $\log_33 = 1$.
+d Lôgarit nhận mọi giá trị thực.
+V dt ln(x)/ln(3) | diem (1,0) ; (3,1) | khung -1 7 -3 3
+=14
+a Lũy thừa với cơ số dương xác định với mọi $x$.
+b Cơ số $0{,}5 < 1$.
+c $x = -1$ cho $y = 2 > 1$.
+d $y(1) = 0{,}5$; điểm đúng là $(1;\,0{,}5)$.
+V dt 0.5^x | diem (0,1) ; (1,0.5) ; (-1,2) | khung -3 4 -1 5
+=15
+a $x + 1 > 0$ nên $x > -1$, không lấy $-1$.
+b $x^2 > 0$ với mọi $x \ne 0$.
+c $x^2 + 1 \ge 1 > 0$.
+d $2 - x > 0$ nên $x < 2$.
+=16
+a $\left(\dfrac12\right)^1$.
+b $11\,460 = 2\cdot5730$ nên $\left(\dfrac12\right)^2 = \dfrac14$.
+c Cơ số $\dfrac12 < 1$.
+d $\left(\dfrac12\right)^{\frac{1000}{5730}} \approx 0{,}886$, chỉ còn $88{,}6\%$.
+V dt 100*(1/2)^(x/5730) @ [0,18000] | diem (5730,50) ; (11460,25) | khung -1500 18500 -12 115 | giong | ghi phần trăm còn lại theo số năm
+=17
+B $32 = 2^5$ nên $y = 5$.
+X 16: Em chia $32 : 2$.
+=18
+B $9 - x^2 > 0$ nên $-3 < x < 3$.
+B Các số: $-2;\,-1;\,0;\,1;\,2$.
+X 7: Tại $x = \pm3$ biểu thức bằng $0$ nên không lấy.
+V dau 9-x^2 > 0
+=19
+B $a^2 = 9$ và $a > 0$ nên $a = 3$.
+X 4,5: Em chia $9 : 2$.
+V dt 3^x | diem (2,9) ; (0,1) | khung -3 3 -1.5 10
+=20
+B $\log_a8 = 3$ nên $a^3 = 8$, $a = 2$.
+X 2,67: Em chia $8 : 3$.
+V dt ln(x)/ln(2) | diem (8,3) ; (1,0) | khung -1 10 -3 4
+=21
+B $S = 80e^{0{,}12} \approx 90{,}2$.
+X 89,6: Em tính tăng đều $1{,}2\%$ của $80$ mỗi năm.
+V dt 80*e^(0.012x) | diem (0,80) ; (10,90.2) | khung -2 20 -10 115 | leo | ghi dân số (nghìn người) theo số năm
+=22
+B $\Delta' = m^2 - 4 < 0$ nên $-2 < m < 2$.
+B $m = -1;\,0;\,1$.
+X 5: $m = \pm2$ cho biểu thức bằng $0$ tại một điểm.
+V dau m^2-4 < 0

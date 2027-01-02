@@ -1,0 +1,111 @@
+=1
+1 Đếm lại: có năm cột số liệu.
+2 Bảng có sáu cột nhưng cột đầu là tên hàng.
+3 $40$ là số học sinh (cỡ mẫu).
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3
+=2
+1 $40$ là đầu mút trái của nhóm đầu tiên.
+2 $45 - 40 = 5$.
+3 $10$ kg là độ dài của hai nhóm liền nhau.
+=3
+1 $50$ là đầu mút trái.
+2 $55$ là đầu mút phải.
+3 Trung điểm của $50$ và $55$ là $52{,}5$.
+T Giá trị đại diện là trung bình cộng hai đầu mút của nhóm.
+V truc [50,55) | diem 52.5
+=4
+1 $5$ là tần số của nhóm từ $40$ đến dưới $45$.
+2 $14$ là tần số của nhóm từ $50$ đến dưới $55$.
+3 $17$ là số học sinh nặng dưới $50$ kg.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3
+=5
+1 Em quên cộng nhóm đầu tiên.
+2 Em quên cộng nhóm thứ hai.
+3 $31$ là số học sinh nặng dưới $55$ kg.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=6
+1 $14$ là tần số của riêng nhóm này.
+2 Em quên cộng nhóm đầu tiên.
+3 $37$ là tần số tích lũy của nhóm tiếp theo.
+T Tần số tích lũy bằng tổng tần số từ nhóm đầu đến nhóm đang xét.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=7
+1 $15\%$ chỉ là nhóm từ $55$ đến dưới $60$.
+2 $7{,}5\%$ chỉ là nhóm từ $60$ đến dưới $65$.
+3 Đó là tỉ lệ học sinh nặng dưới $55$ kg.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3
+=8
+1 Các giá trị: $21, 22, 25, 27$.
+2 $30$ không thuộc nhóm $[20;\,30)$.
+3 Đếm lại: $21, 22, 25, 27$.
+V sl hist 10~20:3 20~30:4 30~40:3
+=9
+1 Em lấy $27{,}5$ làm đầu mút trái.
+2 Em lấy $27{,}5$ làm đầu mút phải.
+3 Nhóm này chỉ dài $2{,}5$.
+V truc [25,30) | diem 27.5
+=10
+1 Chỉ biết giá trị lớn nhất nằm trong nhóm cuối.
+2 Các nhóm thường có độ dài bằng nhau.
+3 Giá trị đại diện có thể không xuất hiện trong mẫu.
+=11
+1 Em quên cộng nhóm từ $55$ đến dưới $60$.
+2 Đó là tần số của nhóm từ $40$ đến dưới $50$.
+3 Đó là tổng $12 + 14$.
+V sl hist 40~50:17 50~60:20 60~70:3
+=12
+1 $5$ là tần số, chưa chia cho $40$.
+2 Kiểm tra: $10\%$ của $40$ là $4$.
+3 $15\%$ của $40$ là $6$.
+T Tần số tương đối bằng tần số chia cho cỡ mẫu.
+=13
+a $5 + 12 + 14 + 6 + 3 = 40$.
+b $\dfrac{60 + 65}2 = 62{,}5$.
+c $5 + 12 + 14 + 6 = 37$.
+d $14 + 6 + 3 = 23$.
+V bang cân nặng & dưới 45 & dưới 50 & dưới 55 & dưới 60 & dưới 65 ; số bạn & 5 & 17 & 31 & 37 & 40
+=14
+a $3 + 8 + 12 + 9 + 4 = 36$.
+b $155 - 150 = 5$.
+c $3 + 8 + 12 = 23$; $32$ là số người cao dưới $170$ cm.
+d $\dfrac4{36} \approx 11{,}1\%$.
+V sl hist 150~155:3 155~160:8 160~165:12 165~170:9 170~175:4
+=15
+a Bốn số $7$ và năm số $8$: $9$ giá trị.
+b Hai số $5$ và ba số $6$: $5$ giá trị.
+c $\dfrac{9 + 11}2 = 10$.
+d $1 + 5 + 9 = 15$.
+V sl hist 3~5:1 5~7:5 7~9:9 9~11:5
+=16
+a $4 + 10 + 7 + 3 = 24$.
+b $\dfrac{12 + 14}2 = 13$.
+c $\dfrac7{24} \approx 29{,}2\%$.
+d $4 + 10 = 14$; em cộng $10 + 7$.
+V sl hist 10~12:4 12~14:10 14~16:7 16~18:3
+=17
+B $\dfrac{55 + 60}2 = 57{,}5$.
+X 6: Đó là tần số của nhóm.
+=18
+B $14 + 6 + 3 = 23$.
+X 9: Em quên nhóm từ $50$ đến dưới $55$.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3
+=19
+B $12 + 14 = 26$ học sinh.
+B $\dfrac{26}{40} = 65\%$.
+X 26: Đó là số học sinh, chưa đổi ra phần trăm.
+V sl hist 40~45:5 45~50:12 50~55:14 55~60:6 60~65:3
+=20
+B Các giá trị: $35, 36, 38, 41, 44$.
+X 4: Giá trị $35$ thuộc nhóm $[35;\,45)$.
+V sl hist 15~25:2 25~35:3 35~45:5 45~55:2
+=21
+B Đầu mút cách giá trị đại diện $5 : 2 = 2{,}5$.
+B $b = 47{,}5 + 2{,}5 = 50$.
+X 52,5: Em cộng cả độ dài $5$.
+X 45: Đó là $a$.
+V truc [45,50) | diem 47.5
+=22
+B $x = 100 - 10 - 25 - 20 = 45$.
+B $80\cdot45\% = 36$.
+X 45: Đó là phần trăm, đề hỏi tần số.
+V sl hist 0~2:8 2~4:20 4~6:36 6~8:16

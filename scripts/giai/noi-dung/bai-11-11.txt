@@ -1,0 +1,116 @@
+=1
+1 Hai đường thẳng song song cũng không có điểm chung.
+2 Hai đường thẳng cắt nhau cũng không song song.
+3 Đó là định nghĩa hai đường thẳng song song.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); doan ABCD; doan AC; doan AD; dut BD; dam AC; dam BD
+=2
+1 Chúng cùng phương với đường thứ ba nên không chéo nhau.
+2 Hai đường song song với đường thứ ba không cắt nhau.
+3 Đề cho hai đường phân biệt.
+V kg A(0,0.5,0); B(2.6,1.4,0); C(0,3.6,0); D(0,0.5,3.4); E(2.6,1.4,3.4); F(0,3.6,3.4); doan ABC; dut AC; doan DEFD; dam AD; dam BE; dam CF | an
+=3
+1 $O$ không thuộc $(SAB)$.
+2 $AD$ không nằm trong $(SAB)$ và $(SCD)$.
+3 $AC$ không nằm trong $(SAB)$.
+T Hai mặt phẳng có điểm chung $S$ và chứa hai đường song song thì giao tuyến qua $S$ và song song với hai đường đó.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); P(1.8,0,4); Q(1.8,4,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dam PQ nhan d; dam AB; dut CD | giau P Q
+=4
+1 $AB \parallel CD$, mà $CD$ cắt $SC$.
+2 $SC$ gặp mặt đáy tại $C$, $C$ không thuộc $AB$.
+3 Hai đường này không chung điểm nào.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dam AB; dam SC
+=5
+1 $CD$ không nằm trong mặt phẳng $(ABC)$.
+2 $BD$ không nằm trong mặt phẳng $(ABC)$.
+3 $AD$ cắt mặt phẳng $(ABC)$ tại $A$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(2.35,2.85,2); doan ABCD; doan AC; doan AD; dut BD; dam MN; dam BC
+=6
+1 $B'C' \parallel BC$, mà $BC$ cắt $AB$.
+2 $CC' \parallel BB'$, mà $BB'$ cắt $AB$.
+3 $A'D' \parallel AD$, mà $AD$ cắt $AB$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dam C'D'
+=7
+1 $AB$ không nằm trong $(SAD)$ và $(SBC)$.
+2 $SC$ đi qua $S$ nên cắt giao tuyến.
+3 $AC$ không nằm trong $(SAD)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); P(4,2,4); Q(-0.4,2,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dam PQ nhan d; dut AD; dam BC | giau P Q
+=8
+1 Chỉ là hình chữ nhật khi $AC \perp BD$.
+2 Chỉ là hình vuông khi thêm $AC = BD$.
+3 $MN = PQ = \tfrac12AC$ nên hai cạnh đối bằng nhau.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM
+=9
+1 Nếu $c \parallel b$ thì $a \parallel b$, trái đề bài.
+2 $c$ có thể được vẽ qua một điểm của $b$, khi đó hai đường cắt nhau.
+3 $c$ có thể không gặp $b$.
+=10
+B Gọi $M$, $N$ là trung điểm $BC$, $BD$: $\dfrac{AG_1}{AM} = \dfrac{AG_2}{AN} = \dfrac23$.
+B $G_1G_2 \parallel MN \parallel CD$.
+1 $G_1G_2$ và $AB$ chéo nhau.
+2 $G_1G_2$ và $BC$ chéo nhau.
+3 $G_1G_2$ và $AD$ chéo nhau.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,1.75,0); N(0,2.5,0); G1(1.567,1.9,1.333); G2(0.4,2.4,1.333); doan ABCD; doan AC; doan AD; dut BD; doan AM; dut AN; dut MN; dam CD; dam G1G2
+=11
+B $G_1G_2 = \dfrac23MN$, $MN = \dfrac12CD$.
+B $\dfrac{G_1G_2}{CD} = \dfrac23\cdot\dfrac12 = \dfrac13$.
+1 Đó là tỉ số $\tfrac{G_1G_2}{MN}$.
+2 Đó là tỉ số $\tfrac{MN}{CD}$.
+3 Kiểm tra: $\tfrac23\cdot\tfrac12 = \tfrac13$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,1.75,0); N(0,2.5,0); G1(1.567,1.9,1.333); G2(0.4,2.4,1.333); doan ABCD; doan AC; doan AD; dut BD; doan AM; dut AN; dut MN; dam CD; dam G1G2
+=12
+1 $MN = \tfrac12CD$ nên hai cạnh song song không bằng nhau.
+2 Hình chữ nhật cũng là hình bình hành.
+3 $MN \parallel CD$ nên bốn điểm đồng phẳng.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da MNCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN; dut CD; dut MD; doan NC
+=13
+a Đáy là hình bình hành.
+b Giao tuyến qua $S$ và song song với $AB$, $CD$.
+c $AD \parallel BC$ nên giao tuyến song song với $AD$.
+d $SA$ gặp đáy tại $A$, $A$ không thuộc $BC$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); P(1.8,0,4); Q(1.8,4,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dam PQ nhan d | giau P Q
+=14
+a $MN$ là đường trung bình của tam giác $ABC$.
+b $PQ$ là đường trung bình của tam giác $ACD$.
+c $MN = PQ = \dfrac{AC}2$.
+d $AC = BD$ chỉ cho bốn cạnh bằng nhau: hình thoi.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; doan PQ; dut NP; dut QM
+=15
+a Đường trung bình của tam giác $SAB$.
+b $AB \parallel CD$.
+c $MN = \dfrac12AB = \dfrac12CD$.
+d $M$, $N$, $C$, $D$ đồng phẳng, $DM$ và $CN$ là hai cạnh bên của hình thang nên cắt nhau.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da MNCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN; dut CD; dut MD; doan NC
+=16
+a $AA' \parallel BB' \parallel CC'$.
+b $A'B' \parallel AB \parallel CD$.
+c $AB \parallel CD \parallel C'D'$.
+d $BD \parallel B'D'$, mà $B'D'$ cắt $A'C'$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut BD; doan B'D'; dam A'C'
+=17
+B $MN$ là đường trung bình của tam giác $ABC$: $MN = \dfrac{BC}2 = 4$.
+X 16: Em nhân $2$ thay vì chia.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(2.35,2.85,2); doan ABCD; doan AC; doan AD; dut BD; dam MN; dam BC nhan 8
+=18
+B $MN = PQ = \dfrac{AC}2 = 3$; $NP = MQ = \dfrac{BD}2 = 5$.
+B Chu vi: $2(3 + 5) = 16$.
+X 32: Em quên chia $2$ khi tính các cạnh.
+X 8: Em chỉ cộng hai cạnh.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN nhan 3; doan PQ; dut NP; dut QM
+=19
+B $G_1G_2 = \dfrac23\cdot\dfrac{CD}2 = \dfrac13CD = 3$.
+X 6: Em lấy $\tfrac23CD$.
+X 4,5: Đó là đoạn nối hai trung điểm.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(1.75,1.75,0); N(0,2.5,0); G1(1.567,1.9,1.333); G2(0.4,2.4,1.333); doan ABCD; doan AC; doan AD; dut BD; doan AM; dut AN; dut MN; dam CD; dam G1G2
+=20
+B Các cạnh: $CD$, $A'B'$, $C'D'$.
+X 4: Em tính cả $AB$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dam AB; dut CD; dam A'B'; dam C'D'
+=21
+B $3$ cạnh song song, $4$ cạnh cắt $AB$.
+B $11 - 3 - 4 = 4$ cạnh chéo: $CC'$, $DD'$, $A'D'$, $B'C'$.
+X 8: Em chỉ trừ ba cạnh song song.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,3.4); B'(4,4,3.4); C'(0,4,3.4); D'(0,0,3.4); doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; doan AB; dam CC'; dam A'D'; dam B'C'; dut DD'
+=22
+B Mỗi cạnh chéo với $4$ cạnh khác.
+B $\dfrac{12\cdot4}2 = 24$ cặp.
+X 48: Mỗi cặp bị đếm hai lần.

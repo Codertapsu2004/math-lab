@@ -1,0 +1,120 @@
+=1
+1 Vuông góc với một đường chưa đủ.
+2 Hai đường song song chỉ tính như một phương.
+3 Không cắt thì song song hoặc nằm trong mặt phẳng.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da ABCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; vuong SAB; vuong SAD
+=2
+1 $d$ vuông góc với mọi đường trong $(P)$ nên không song song.
+2 $d$ không nằm trong $(P)$.
+3 Hai đường cắt nhau là đủ để $d \perp (P)$.
+T Muốn chứng minh $d \perp (P)$: chỉ ra $d$ vuông góc với hai đường cắt nhau trong $(P)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da ABCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SA; dam AB; dam AD; vuong SAB; vuong SAD
+=3
+1 $BC \parallel AD$ nên $BC \parallel (SAD)$.
+2 $BC$ không vuông góc với $AC$.
+3 $BC$ cắt $(SCD)$ tại $C$ nhưng không vuông góc với $SD$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam BC; vuong ABC
+=4
+1 $BD$ không vuông góc với $AB$.
+2 $BD$ không vuông góc với $AD$.
+3 $BD$ không vuông góc với $BC$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dam BD
+=5
+1 $CD \parallel AB$ nên $CD \parallel (SAB)$.
+2 $CD$ không vuông góc với $AC$.
+3 $CD$ không vuông góc với $SB$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam CD; vuong CDA
+=6
+1 Luôn có một mặt phẳng như vậy.
+2 Mặt phẳng này là duy nhất.
+3 Có vô số đường vuông góc qua điểm đó, nhưng chúng cùng nằm trong một mặt phẳng.
+=7
+B $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$.
+B Suy ra $BC \perp SB$: tam giác vuông tại $B$.
+1 $SC$ là cạnh huyền nên góc vuông không ở $C$.
+2 $SC > SB$ nên không đều.
+3 $SC$ là cạnh huyền nên góc vuông không ở $S$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SBC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; dam BC; vuong SBC
+=8
+B $BC \perp (SAB)$ nên $BC \perp AH$; thêm $AH \perp SB$.
+B $AH \perp (SBC)$ nên $AH \perp SC$.
+1 $SD$ không nằm trong $(SBC)$.
+2 $AC$ không nằm trong $(SBC)$.
+3 $CD \parallel AB$, mà $AH$ không vuông góc với $AB$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); H(3.6,2,2); da SBC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam AH; vuong AHB
+=9
+1 $OA$ không vuông góc với $AB$ nên không vuông góc với $(ABC)$.
+2 Tam giác $OAB$ vuông tại $O$, không vuông tại $A$.
+3 $OA \perp BC$.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); da OBC; doan ABCA; dut AOB; dut OC; dam OA; vuong AOB; vuong AOC
+=10
+1 Đường trung trực chỉ xét trong một mặt phẳng.
+2 Trung điểm chỉ là một điểm của mặt phẳng này.
+3 Trên đường thẳng $AB$ chỉ có trung điểm cách đều $A$ và $B$.
+V kg A(0,0.4,1.5); B(0,4.4,1.5); I(0,2.4,1.5); E(1.8,2.4,0); F(-1.8,2.4,0); G(-1.8,2.4,3); H(1.8,2.4,3); da EFGH; doan EFGHE; dam AB | giau E F G H
+=11
+1 Em bỏ sót mặt $SBC$.
+2 Em chỉ tính hai mặt chứa $SA$.
+3 Cả bốn mặt đều là tam giác vuông.
+V kg A(0,0,0); B(2,2,0); C(0,4,0); S(0,0,3.6); doan SABC; doan SC; doan SB; dut AC; dam BC; vuong SAB; vuong ABC; vuong SBC
+=12
+B $AC = a\sqrt2$.
+B $SC = \sqrt{SA^2 + AC^2} = \sqrt{a^2 + 2a^2} = a\sqrt3$.
+1 $a\sqrt2$ là $AC$, cũng là $SB$.
+2 Em cộng $a + a$.
+3 $a$ là $SA$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; vuong SAC
+=13
+a $SA$ vuông góc với mọi đường trong mặt đáy.
+b $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$.
+c $BC \perp (SAB)$.
+d $CD \perp (SAD)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dam BD; vuong SBC
+=14
+a $BC \perp AB$, $BC \perp SA$.
+b $BC \perp SB$.
+c Nếu $AB \perp SC$ thì $AB \perp (SAC)$, suy ra $AB \perp AC$: trái với tam giác vuông tại $B$.
+d $AH \perp (SBC)$; góc $\widehat{SAH}$ là góc nhọn.
+V kg A(0,0,0); B(2,2,0); C(0,4,0); S(0,0,3.6); H(0.895,0.895,1.989); da SBC; doan SABC; doan SC; doan SB; dut AC; dam AH; vuong AHB; vuong ABC
+=15
+a $OA \perp OB$, $OA \perp OC$ nên $OA \perp (OBC)$.
+b $OA \perp (OBC)$ nên $OA \perp BC$; tam giác $OAB$ vuông tại $O$.
+c $AH$ nằm trong mặt phẳng vuông góc với $BC$, tương tự cho hai đỉnh kia.
+d $\dfrac1{OH^2} = 1 + 1 + 1 = 3$.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); H(1.133,1.267,1.133); da ABC; doan ABCA; dut AOB; dut OC; dut OH; dam OH
+=16
+a $AA'$ vuông góc với mặt đáy.
+b $BD \perp AC$, $BD \perp AA'$.
+c $AC'$ nằm trong $(ACC'A')$.
+d $A'C$ hợp với mặt đáy một góc khoảng $35^\circ$.
+V kg A(4,0,0); B(4,4,0); C(0,4,0); D(0,0,0); A'(4,0,4); B'(4,4,4); C'(0,4,4); D'(0,0,4); da ACC'A'; doan ABCC'D'A'A; doan BB'; doan A'B'C'; dut ADC; dut DD'; dut AC; dut BD; dam BD; dut AC'
+=17
+B Tam giác $SAB$ vuông tại $A$: $SB = \sqrt{9 + 16} = 5$.
+X 7: Em cộng $3 + 4$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); da SAB; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SB; vuong SAB
+=18
+B $AC = 2\sqrt2$.
+B $SC = \sqrt{4 + 8} = 2\sqrt3 \approx 3{,}46$.
+X 2,83: Đó là $SB$ hoặc $AC$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dam AC; dam SC; vuong SAC
+=19
+B $\dfrac1{OH^2} = \dfrac1{OA^2} + \dfrac1{OB^2} + \dfrac1{OC^2} = 3$.
+B $OH = \dfrac1{\sqrt3} \approx 0{,}58$.
+X 0,33: Em quên lấy căn bậc hai.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); H(1.133,1.267,1.133); da ABC; doan ABCA; dut AOB; dut OC; dut OH; dam OH
+=20
+B $SAB$, $SAD$ vuông tại $A$.
+B $BC \perp (SAB)$ nên $SBC$ vuông tại $B$; $CD \perp (SAD)$ nên $SCD$ vuông tại $D$.
+X 2: Em bỏ sót hai mặt $SBC$ và $SCD$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(3.6,0,4); doan SABC; doan SC; doan SB; dut ADC; dut SD; vuong SAB; vuong SAD; vuong SBC; vuong SDC
+=21
+B $SB = \sqrt{4 + 4} = 2\sqrt2$; $BC \perp SB$.
+B $S = \dfrac12\cdot2\sqrt2\cdot2 = 2\sqrt2 \approx 2{,}83$.
+X 5,66: Em quên nhân $\tfrac12$.
+X 2: Đó là diện tích tam giác $ABC$.
+V kg A(0,0,0); B(2,2,0); C(0,4,0); S(0,0,3.6); da SBC; doan SABC; doan SC; doan SB; dut AC; dam SB; dam BC; vuong SBC
+=22
+B $\dfrac1{h^2} = 1 + \dfrac14 + \dfrac14 = \dfrac32$.
+B $h = \sqrt{\dfrac23} \approx 0{,}82$.
+X 0,67: Em quên lấy căn bậc hai.
+V kg O(0,0,0); A(0,0,3.4); B(3.4,0,0); C(0,3.8,0); da ABC; doan ABCA; dut AOB; dut OC

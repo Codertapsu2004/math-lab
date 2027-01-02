@@ -218,7 +218,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "c) Sai, đúng là: \\(MNPQ\\) là hình bình hành. d) Khi \\(AC = BD\\) thì \\(MN = NP\\), ta chỉ có hình thoi.",
+   "sol": "c) Sai, đúng là: \\(MN = PQ = \\dfrac{AC}{2}\\). d) Khi \\(AC = BD\\) thì \\(MN = NP\\), ta chỉ có hình thoi.",
    "fig": "b11-tudien"
   },
   {
