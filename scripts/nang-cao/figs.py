@@ -223,7 +223,7 @@ fig('nc-cay-livestream',r'''
 \draw (N.east)--(NC.west) node[midway,above]{$0{,}15$}; \draw (N.east)--(NK.west) node[midway,below]{$0{,}85$};
 \node[right=3pt of GC,orange!90!black] {$0{,}3$}; \node[right=3pt of NC,orange!90!black] {$0{,}09$};
 ''','scale=0.9')
-# ---- HSG các nước và môn Tin ----
+# ---- đề HSG các nước ----
 o6=lambda c,x,y,a=1,b=1:f'\\fill[{c}] ({x},{y}) rectangle ({x+a},{y+b});\n'
 # lưới đường, hai nút đang sửa
 fig('nc-luoi-duong',r'\draw[gray!70] (0,0) grid (6,4);'+'\n'+rf'\draw[very thick,{BL}] (0,0)--(1,0)--(1,2)--(3,2)--(3,3)--(3,4)--(6,4);'+'\n'
