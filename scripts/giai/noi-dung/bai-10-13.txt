@@ -1,0 +1,124 @@
+=1
+1 $7$ chỉ xuất hiện $2$ lần.
+2 Đó là số trung bình.
+3 Đó là giá trị lớn nhất.
+V sl cot 6:1 7:2 8:3 9:1 10:1 | mot 8
+=2
+B Tổng: $7 + 8 + 6 + 9 + 10 + 8 + 7 + 8 = 63$.
+B $63 : 8 = 7{,}875$.
+1 $8$ là mốt.
+2 Em tính nhầm tổng; tổng đúng là $63$.
+3 Kiểm tra: trung bình $9$ thì tổng phải là $72$.
+V sl cot 6:1 7:2 8:3 9:1 10:1 | tb 7.875
+=3
+B Sắp xếp: $8;\,9;\,11;\,12;\,14;\,16$.
+B Có $6$ số nên trung vị là trung bình của số thứ $3$ và thứ $4$: $\dfrac{11 + 12}2 = 11{,}5$.
+1 Số lượng chẵn nên phải lấy trung bình hai số giữa.
+2 Số lượng chẵn nên phải lấy trung bình hai số giữa.
+3 Em lấy số giữa khi chưa sắp xếp.
+=4
+B Trung vị chia dãy thành hai nửa: $3;\,5;\,6;\,7$ và $8;\,9;\,11;\,13$.
+B $Q_1 = \dfrac{5 + 6}2 = 5{,}5$.
+1 Nửa dưới có $4$ số nên lấy trung bình của $5$ và $6$.
+2 Nửa dưới có $4$ số nên lấy trung bình của $5$ và $6$.
+3 Đó là trung vị $Q_2$.
+V sl hop 3 5.5 7.5 10 13
+=5
+1 Trung vị cũng là một giá trị trong dãy nên tăng theo.
+2 Tổng tăng nên số trung bình cũng tăng.
+3 Cộng $2$ chứ không nhân $2$.
+=6
+1 Số trung bình $8{,}5$ bị giá trị $50$ kéo lên cao.
+2 $50$ là giá trị bất thường.
+3 Tổng không cho biết mức của từng bạn.
+V sl cot 1:1 2:2 3:3 4:1 50:1 | tv 3
+=7
+B $Q_2$ là số thứ $4$: $7$.
+B Nửa dưới $5;\,6;\,6$: $Q_1 = 6$. Nửa trên $8;\,9;\,10$: $Q_3 = 9$.
+1 Nửa trên không gồm trung vị $7$ nên $Q_3 = 9$.
+2 Nửa dưới có $3$ số nên $Q_1$ là số giữa: $6$.
+3 Số thứ $4$ trong $7$ số là $7$.
+V sl hop 5 6 7 9 10
+=8
+B Tổng $5$ số: $60$. Tổng $6$ số: $78$.
+B Số thứ sáu: $78 - 60 = 18$.
+1 Thêm số $13$ thì trung bình vẫn dưới $13$.
+2 Thêm $15$ thì trung bình là $12{,}5$.
+3 Em cộng $12 + 13$.
+=9
+B $20$ số nên trung vị là trung bình của số thứ $10$ và $11$.
+B Điểm $5, 6$ chiếm $7$ số đầu, điểm $7$ từ số thứ $8$ đến $13$. Cả hai số đều là $7$.
+1 Hai số giữa đều bằng $7$, không có số $6$.
+2 Hai số giữa đều bằng $7$, không có số $8$.
+3 Điểm $8$ bắt đầu từ số thứ $14$.
+V sl cot 5:2 6:5 7:6 8:4 9:3 | tv 7
+=10
+B Tổng điểm: $5\cdot2 + 6\cdot5 + 7\cdot6 + 8\cdot4 + 9\cdot3 = 141$.
+B $141 : 20 = 7{,}05$.
+1 Em cộng các điểm rồi chia $5$, quên tần số.
+2 Tính lại tổng: $141$, không phải $139$.
+3 Tính lại tổng: $141$, không phải $144$.
+V sl cot 5:2 6:5 7:6 8:4 9:3 | tb 7.05
+=11
+B Sắp xếp $a \le b \le 7 \le d \le e$. Mốt duy nhất là $8$ nên $d = e = 8$.
+B Tổng $30$ nên $a + b = 7$, $a \ne b$.
+B $a$ lớn nhất khi $(a;\,b) = (3;\,4)$: $a = 3$.
+1 Cặp $(3;\,4)$ vẫn thỏa mãn nên $a$ còn lớn hơn $2$.
+2 $a = 4$ thì $b = 3 < a$, trái thứ tự.
+3 $1$ là giá trị nhỏ nhất của $a$.
+=12
+B Sáu số đã biết: $10;\,12;\,14;\,15;\,18;\,20$.
+B Trung vị là số thứ $4$ trong $7$ số. Nó bằng $15$ khi $x \ge 15$.
+B Có vô số số nguyên $x \ge 15$.
+1 Ví dụ $x = 16$ thỏa mãn.
+2 $x = 15$ và $x = 16$ đều thỏa mãn.
+3 Mọi $x \ge 15$ đều được, không chỉ $5$ số.
+=13
+a $8$ xuất hiện $3$ lần, nhiều nhất.
+b Tổng là $80$ nên trung bình là $8$.
+c Số thứ $5$ và thứ $6$ đều là $8$.
+d Nửa trên $8;\,8;\,9;\,10;\,14$ nên $Q_3 = 9$.
+V sl cot 4:1 6:2 7:1 8:3 9:1 10:1 14:1 | tb 8 | tv 8
+=14
+a Khi $x = 9$: $8$ và $9$ cùng xuất hiện $2$ lần nên có hai mốt.
+b $5;\,5;\,7;\,8;\,8;\,9$: trung vị $\dfrac{7 + 8}2 = 7{,}5$.
+c $37 + x = 42$ nên $x = 5$.
+d $x \ge 8$ thì hai số giữa đều là $8$; $x \le 7$ thì số thứ ba nhỏ hơn $8$.
+=15
+a Tổng: $91 + 60 = 151$, chia $10$ được $15{,}1$.
+b Số thứ $5$ và thứ $6$ đều là $10$.
+c Lương giám đốc rất cao kéo số trung bình lên, nên dùng trung vị.
+d $91 : 9 \approx 10{,}1$.
+V sl cot 8:1 9:2 10:3 11:1 12:2 60:1 | tb 15.1 | tv 10
+=16
+a $4 + 10 + 18 + 6 + 2 = 40$ gia đình.
+b $2$ con có $18$ gia đình, nhiều nhất.
+c Số thứ $20$ và $21$ đều là $2$ nên trung vị là $2$.
+d $\dfrac{0 + 10 + 36 + 18 + 8}{40} = 1{,}8$.
+V sl cot 0:4 1:10 2:18 3:6 4:2 | tb 1.8 | tv 2
+=17
+B Tổng phải bằng $5\cdot6 = 30$.
+B $3 + 5 + 7 + 10 = 25$ nên $x = 5$.
+=18
+B Sắp xếp: $7;\,9;\,11;\,12;\,14;\,15;\,18;\,20$.
+B Trung vị: $\dfrac{12 + 14}2 = 13$.
+X 14,5: Em chưa sắp xếp dãy.
+X 13,25: Đó là số trung bình.
+=19
+B $9$ số nên trung vị là số thứ $5$: $8$.
+B Nửa trên: $10;\,12;\,13;\,15$ nên $Q_3 = \dfrac{12 + 13}2 = 12{,}5$.
+X 12: Em tính cả trung vị vào nửa trên.
+V sl hop 2 4.5 8 12.5 15
+=20
+B Tổng điểm: $25\cdot7{,}2 + 15\cdot6{,}4 = 180 + 96 = 276$.
+B $276 : 40 = 6{,}9$.
+X 6,8: Em lấy trung bình cộng của $7{,}2$ và $6{,}4$; số nữ và nam khác nhau.
+=21
+B Cần tổng ít nhất $5\cdot8 = 40$.
+B Bốn bài đầu được $30$ nên bài thứ năm ít nhất $10$.
+X 8: Bốn bài đầu mới đạt trung bình $7{,}5$ nên bài cuối phải cao hơn.
+=22
+B Tổng bằng $70$, số đứng giữa là $8$.
+B Các số khác nhỏ nhất: $1, 2, 3$ và $9, 10$.
+B Số lớn nhất: $70 - 6 - 8 - 19 = 37$.
+X 38: Các số phải đôi một khác nhau.

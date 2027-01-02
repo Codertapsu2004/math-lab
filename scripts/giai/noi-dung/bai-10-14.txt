@@ -1,0 +1,122 @@
+=1
+1 Em lấy giá trị lớn nhất, quên trừ giá trị nhỏ nhất.
+2 Kiểm tra: lớn nhất $20$, nhỏ nhất $5$.
+3 Em lấy $20 - 12$, số đầu chưa phải số nhỏ nhất.
+=2
+B Số trung bình: $6$. Các độ lệch: $-4;\,-2;\,0;\,2;\,4$.
+B $s^2 = \dfrac{16 + 4 + 0 + 4 + 16}5 = 8$.
+1 Đó là độ lệch chuẩn $s$.
+2 Đó là số trung bình.
+3 Em quên chia cho $5$.
+V sl cot 2:1 4:1 6:1 8:1 10:1 | tb 6
+=3
+1 Đó là phương sai; phải lấy căn bậc hai.
+2 Em lấy một nửa phương sai.
+3 Phương sai là $8$, không phải $6$.
+T $s = \sqrt{s^2}$
+=4
+B Nửa dưới $2;\,4;\,5;\,7$: $Q_1 = 4{,}5$. Nửa trên $9;\,10;\,12;\,15$: $Q_3 = 11$.
+B $\Delta_Q = 11 - 4{,}5 = 6{,}5$.
+1 $8$ là trung vị.
+2 $13$ là khoảng biến thiên.
+3 $4{,}5$ là $Q_1$.
+V sl hop 2 4.5 8 11 15
+=5
+1 Độ lệch chuẩn lớn hơn thì điểm phân tán hơn.
+2 Hai lớp cùng điểm trung bình.
+3 $0{,}8 \ne 1{,}6$.
+T Độ lệch chuẩn càng nhỏ thì số liệu càng tập trung quanh số trung bình.
+=6
+1 Phương sai mới tăng $9$ lần.
+2 Các khoảng cách tới số trung bình đều dài gấp $3$.
+3 Nhân thì độ lệch chuẩn cũng nhân, không cộng.
+=7
+B $Q_1 = 2$, $Q_3 = 6$ nên $\Delta_Q = 4$.
+B Đoạn $[2 - 6;\,6 + 6] = [-4;\,12]$; chỉ $30$ nằm ngoài.
+1 $1$ nằm trong đoạn $[-4;\,12]$.
+2 $6$ nằm trong đoạn $[-4;\,12]$.
+3 $30 > 12$ nên có một giá trị bất thường.
+V sl cot 1:1 2:1 3:1 4:1 5:1 6:1 30:1 | q1 2 | q3 6
+=8
+1 Ví dụ $-1;\,1$ có trung bình $0$ nhưng phương sai $1$.
+2 Ví dụ $-1;\,0;\,1$ có trung vị $0$ nhưng phương sai khác $0$.
+3 Ví dụ $1;\,1;\,2$ có một mốt nhưng phương sai khác $0$.
+=9
+B $\bar x = 9$; $s^2 = \dfrac{4 + 1 + 1 + 0 + 0 + 0 + 1 + 9}8 = 2$.
+B $s = \sqrt2 \approx 1{,}41$.
+1 Tính lại tổng bình phương độ lệch: $16$.
+2 $2$ là phương sai.
+3 $1{,}73 = \sqrt3$; phương sai là $2$.
+V sl cot 7:1 8:2 9:3 10:1 12:1 | tb 9
+=10
+B $s^2 = 109 - 10^2 = 9$.
+B $s = 3$.
+1 $9$ là phương sai.
+2 Em quên trừ $\bar x^2$.
+3 $109 - 100 = 9$, căn bậc hai là $3$.
+T $s^2 = \dfrac1n\sum x_i^2 - \bar x^2$
+=11
+1 Cộng trừ một số không làm đổi độ lệch chuẩn: chỉ nhân $2$.
+2 Em quên trừ $5$ ở số trung bình.
+3 $16$ là khi nhân với $2^2$; độ lệch chuẩn chỉ nhân với $2$.
+T $y = ax + b$: $\bar y = a\bar x + b$, $s_y = |a|s_x$.
+=12
+B Mẫu cũ có trung bình $5$. Thêm số càng xa $5$ thì số liệu càng phân tán.
+B Phương sai nhỏ nhất khi $x = 5$.
+1 $0$ nằm ngoài, làm số liệu phân tán hơn.
+2 $9$ ở mép phải nên phương sai lớn hơn.
+3 $1$ ở mép trái nên phương sai lớn hơn.
+V dt (40+5/6*(x-5)^2)/6 @ [0,10] | diem (5,6.667) | khung -1 11 -1 11 | giong | ghi phương sai theo giá trị x thêm vào
+=13
+a Cả hai thành phố có trung bình $25$.
+b $30$ là nhiệt độ cao nhất; khoảng biến thiên là $30 - 20 = 10$.
+c $s_A^2 = \dfrac87$, $s_B^2 = 10$.
+d $\sqrt{\dfrac87} \approx 1{,}07 > 1$.
+V bang thành phố & trung bình & phương sai ; A & 25 & 8/7! ; B & 25 & 10
+=14
+a $8$ số nên trung vị là $\dfrac{15 + 16}2 = 15{,}5$.
+b $Q_1 = 12{,}5$, $Q_3 = 19$ nên $\Delta_Q = 6{,}5$.
+c $Q_3 + 1{,}5\Delta_Q = 28{,}75 < 40$.
+d Khoảng biến thiên từ $30$ còn $10$.
+V sl hop 10 12.5 15.5 19 40
+=15
+a Tổng của cả hai đều là $45$ nên trung bình là $9$.
+b $\dfrac{1 + 0 + 1 + 0 + 0}5 = 0{,}4$.
+c $\dfrac{1 + 4 + 1 + 1 + 1}5 = 1{,}6$.
+d Phương sai của An nhỏ hơn nên An ổn định hơn.
+V bang xạ thủ & trung bình & phương sai ; An & 9 & 0,4! ; Bình & 9 & 1,6
+=16
+a Mẫu $2;\,4;\,6;\,8;\,10$ có $s^2 = 8$.
+b Trung bình $5$: $s^2 = \dfrac{9 + 1 + 1 + 9}5 = 4$.
+c Với $x$ thuộc $[2;\,8]$, lớn nhất vẫn là $8$, nhỏ nhất vẫn là $2$.
+d Nhỏ nhất khi $x$ bằng trung bình của bốn số còn lại: $x = 5$.
+=17
+B Trung bình: $5$.
+B $s^2 = \dfrac{16 + 4 + 0 + 4 + 16}5 = 8$.
+X 2,83: Đó là độ lệch chuẩn.
+X 40: Em quên chia cho $5$.
+=18
+B Trung vị $12$. Nửa dưới $4;\,7;\,8;\,10$: $Q_1 = 7{,}5$.
+B Nửa trên $13;\,15;\,18;\,20$: $Q_3 = 16{,}5$.
+B $\Delta_Q = 16{,}5 - 7{,}5 = 9$.
+X 16: Đó là khoảng biến thiên.
+V sl hop 4 7.5 12 16.5 20
+=19
+B Trung bình $8$; $s^2 = \dfrac{4 + 1 + 0 + 1 + 4}5 = 2$.
+B $s = \sqrt2 \approx 1{,}41$.
+X 2: Đó là phương sai.
+=20
+B $\bar x = \dfrac{905}{30} \approx 30{,}17$.
+B $\dfrac1{30}\sum n_ix_i^2 = \dfrac{28\,325}{30} \approx 944{,}17$.
+B $s^2 = 944{,}17 - \left(\dfrac{905}{30}\right)^2 \approx 34{,}1$.
+X 5,8: Đó là độ lệch chuẩn.
+V sl cot 20:3 25:7 30:10 35:6 40:4 | tb 30.1667
+=21
+B Tổng bình phương độ lệch của mẫu cũ: $10\cdot4 = 40$.
+B Thêm $8$ đúng bằng trung bình nên tổng vẫn là $40$: $s^2 = \dfrac{40}{11} \approx 3{,}64$.
+X 4: Số giá trị tăng lên $11$ nên phương sai giảm.
+=22
+B Tổng $30$ nên $a + b = 12$.
+B Tổng bình phương độ lệch là $10$: $4 + 0 + 4 + (a - 6)^2 + (b - 6)^2 = 10$.
+B Suy ra $(a - 6)^2 = (b - 6)^2 = 1$: hai số là $5$ và $7$, tích $35$.
+X 36: Nếu $a = b = 6$ thì phương sai chỉ là $1{,}6$.

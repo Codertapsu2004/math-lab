@@ -1,0 +1,124 @@
+=1
+1 Đó là $A \setminus B$.
+2 Đó là $A \cup B$.
+3 Đó là $B \setminus A$.
+V ven 3 2 1 | ten A, B | to giao
+=2
+1 $\overrightarrow{BD} = \overrightarrow{AD} - \overrightarrow{AB}$.
+2 $\overrightarrow{AB} - \overrightarrow{AD} = \overrightarrow{DB}$.
+3 $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$.
+V mp A(0,0); B(4,0); C(5.5,2.5); D(1.5,2.5); doan BC; doan CD; vt AB; vt AD; dam AC; dut BD | an
+=3
+1 $3$ xuất hiện $2$ lần.
+2 $7$ là trung vị.
+3 $10$ là giá trị lớn nhất.
+V sl cot 2:1 3:2 5:1 7:1 8:3 10:1 | mot 8
+=4
+1 Đó là $\vec a - \vec b$.
+2 Tung độ: $-3 + 4 = 1$.
+3 Em nhân từng tọa độ.
+V mp O(0,0); A(2,-3); B(1,4); C(3,1); vt OA nhan a; vt OB nhan b; dut AC; dut BC; dam OC | giau A B
+=5
+B Sắp xếp: $4;\,6;\,7;\,9;\,10;\,15$.
+B Trung vị: $\dfrac{7 + 9}2 = 8$.
+1 Có $6$ số nên lấy trung bình hai số giữa.
+2 Có $6$ số nên lấy trung bình hai số giữa.
+3 Đó là số trung bình ($51 : 6 = 8{,}5$).
+=6
+B $Q_1 = \dfrac{5 + 6}2 = 5{,}5$; $Q_3 = \dfrac{9 + 11}2 = 10$.
+B $\Delta_Q = 10 - 5{,}5 = 4{,}5$.
+1 Em tính nhầm một trong hai tứ phân vị.
+2 $10$ là $Q_3$, cũng là khoảng biến thiên.
+3 $5{,}5$ là $Q_1$.
+V sl hop 3 5.5 7.5 10 13
+=7
+1 Em quên nhân $\cos60^\circ$.
+2 Góc giữa hai vectơ chung gốc $A$ là $60^\circ$ nên tích dương.
+3 Em dùng $\sin60^\circ$.
+V mp A(0,0); B(3,0); C(1.5,2.598); vt AB; vt AC; doan BC; goc BAC 60° | an
+=8
+B $\cos = \dfrac{2 + 3}{\sqrt{10}\cdot\sqrt5} = \dfrac{\sqrt2}2$ nên góc $45^\circ$.
+1 Tích vô hướng dương nên góc nhọn.
+2 $\cos60^\circ = \tfrac12$.
+3 $\cos30^\circ = \tfrac{\sqrt3}2$.
+V mp O(0,0); A(1,3); B(2,1); vt OA nhan a; vt OB nhan b; goc AOB 45° | giau A B
+=9
+B $\widehat A = 180^\circ - 45^\circ - 75^\circ = 60^\circ$.
+B $AC = \dfrac{6\sin45^\circ}{\sin60^\circ} = 2\sqrt6$.
+1 Em quên chia cho $\sin60^\circ$.
+2 Em quên chia $2$: $\sin45^\circ = \tfrac{\sqrt2}2$.
+3 $4\sqrt3$ là $\tfrac6{\sin60^\circ}$, em quên nhân $\sin45^\circ$.
+V mp B(0,0); C(6,0); A(4.732,4.732); doan BC nhan 6; doan AB; dam AC; goc CBA 45°; goc ACB 75°; goc BAC 60° | an
+=10
+1 Đẳng thức này đúng với trọng tâm, không phải với $I$.
+2 Hệ số $2$ phải ở $\overrightarrow{IA}$.
+3 $\overrightarrow{IB} + \overrightarrow{IC} = -2\overrightarrow{IA}$ nên phải cộng.
+V mp A(1,4); B(-3,-2); C(5,-2); M(1,-2); I(1,1); doan ABC; doan CA; dut AM; vt IA; vt IB; vt IC | an
+=11
+1 $8$ là phương sai.
+2 $2\sqrt{10} = \sqrt{40}$: em quên chia cho $5$.
+3 Em chia cho $4$; ở đây chia cho số giá trị $5$.
+V sl cot 2:1 4:1 6:1 8:1 10:1 | tb 6
+=12
+B Vế trái bằng $3MG$, vế phải bằng $BC$.
+B $MG = \dfrac{BC}3$.
+1 Em quên chia $3$.
+2 Trung trực ứng với $MB = MC$.
+3 Tổng ba vectơ quy về trọng tâm $G$, không quy về $A$.
+V mp A(1,4); B(-3,-2); C(5,-2); G(1,0); doan ABC; doan CA; tron G 2.667 | an
+=13
+a $\sqrt{16 + 9} = 5$.
+b $\overrightarrow{DM} = \tfrac12\overrightarrow{AB}$ nên $\overrightarrow{AM} = \overrightarrow{AD} + \tfrac12\overrightarrow{AB}$.
+c $(2;\,3)\cdot(-4;\,3) = -8 + 9 = 1$.
+d $N(t;\,0)$: $2t - 9 = 0$ cho $t = 4{,}5 > 4$, ngoài cạnh $AB$.
+V mp A(0,0); B(4,0); C(4,3); D(0,3); M(2,3); doan ABCDA; vt AM; vt BD | an
+=14
+a $12$ là tần số; mốt là điểm $8$.
+b $\dfrac{297}{40} = 7{,}425$.
+c Số thứ $20$ là $7$, số thứ $21$ là $8$ nên trung vị là $7{,}5$.
+d $s \approx 1{,}36$.
+V sl cot 5:4 6:6 7:10 8:12 9:5 10:3 | tb 7.425 | tv 7.5
+=15
+a Bình phương của tổng có dấu cộng ở số hạng giữa.
+b $30\cdot40\cdot\cos60^\circ = 600$.
+c $|\vec F|^2 = 900 + 1600 + 1200 = 3700$.
+d $\vec F_3 = -\vec F$ nên cùng độ lớn.
+V mp O(0,0); A(3,0); B(2,3.464); C(5,3.464); vt OA nhan 30 N; vt OB nhan 40 N; dut AC; dut BC; dam OC nhan F; goc AOB 60° | an | giau A B C
+=16
+a $(0;\,0 + 3)$.
+b $(0;\,3)$ nằm gọn trong $[-1;\,4]$.
+c $m = -1$ cho $(-1;\,2)$ và $m = 1$ cho $(1;\,4)$ vẫn nằm trong $A$.
+d $-4 < m < 4$: từ $-3$ đến $3$ có $7$ số.
+V truc A=[-1,4] ; B khi m bằng −1=(-1,2) ; B khi m bằng 1=(1,4)
+=17
+B $\overrightarrow{AB} + \overrightarrow{AC} = 2\overrightarrow{AM}$, $AM = 3\sqrt3$.
+B $6\sqrt3 \approx 10{,}4$.
+X 12: Em cộng hai độ dài.
+X 5,2: Em quên nhân $2$.
+V mp A(0,0); B(3,-1.732); C(3,1.732); D(6,0); M(3,0); vt AB nhan 6; vt AC nhan 6; dut BD; dut CD; dut BC; dam AD | an | giau D
+=18
+B Tổng bảy số: $8{,}5\cdot7 = 59{,}5$.
+B Tổng sáu số đã biết: $52$ nên $x = 7{,}5$.
+X 8,5: Đó là số trung bình.
+=19
+B Lúc $10$ giờ: tàu $A$ đi $3$ giờ được $90$ km, tàu $B$ đi $2$ giờ được $80$ km.
+B $\sqrt{90^2 + 80^2 - 2\cdot90\cdot80\cdot\tfrac12} = \sqrt{7300} \approx 85$ km.
+X 108: Em cho cả hai tàu cùng đi $3$ giờ ($90$ km và $120$ km).
+X 120: Em quên số hạng $-2ab\cos60^\circ$.
+V mp O(0,0); A(9,0); B(4,6.928); vt OA nhan 90 km; vt OB nhan 80 km; dam AB; goc AOB 60° | an
+=20
+B $\overrightarrow{BM} = \dfrac23\overrightarrow{BC}$ nên $\overrightarrow{AM} = \dfrac13\overrightarrow{AB} + \dfrac23\overrightarrow{AC}$.
+B $3(x + 2y) = 1 + 4 = 5$.
+X 4: Em đổi chỗ $x$ và $y$.
+V mp A(1,3.5); B(0,0); C(6,0); M(4,0); vt AB; vt AC; doan BM nhan 2 phần; doan MC nhan 1 phần; dam AM | an
+=21
+B $\overrightarrow{AM} = \dfrac12(\vec b + \vec c)$, $\overrightarrow{BN} = \dfrac t3\vec c - \vec b$ với $\vec b\cdot\vec c = 3$.
+B $(\vec b + \vec c)\cdot\left(\dfrac t3\vec c - \vec b\right) = t - 4 + 3t - 3 = 0$.
+B $4t = 7$ nên $t = 1{,}75$.
+X 1,5: Đó là trung điểm của $AC$.
+V mp A(0,0); C(3,0); B(1,1.732); M(2,0.866); N(1.75,0); doan ABC; doan CA; dam AM; dam BN | an
+=22
+B Sắp xếp $a \le b \le 7 \le d \le e$; mốt duy nhất là $8$ nên $d = e = 8$.
+B $a + b = 30 - 23 = 7$; khoảng biến thiên $8 - a$ lớn nhất khi $a = 1$.
+B $8 - 1 = 7$.
+X 5: Ứng với $a = 3$, $b = 4$, chưa lớn nhất.

@@ -1,0 +1,130 @@
+=1
+1 Em nhầm dấu: $(x - a)$ ứng với tâm có hoành độ $+a$.
+2 $16$ là $R^2$, bán kính là $4$.
+3 Sai cả dấu của tâm và bán kính.
+T $(x - a)^2 + (y - b)^2 = R^2$: tâm $I(a;\,b)$, bán kính $R$.
+V mp I(2,-3); tron I 4
+=2
+1 Hệ số của $x^2$ và $y^2$ khác nhau.
+2 Hệ số của $x^2$ và $y^2$ trái dấu.
+3 $a^2 + b^2 - c = 1 + 4 - 10 < 0$.
+T $x^2 + y^2 - 2ax - 2by + c = 0$ là đường tròn khi $a^2 + b^2 - c > 0$.
+=3
+1 Đó là $R^2$; em quên lấy căn.
+2 Kiểm tra hiệu tung độ: $2 - (-2) = 4$.
+3 Em cộng $3 + 4$.
+V mp I(1,-2); M(4,2); tron I 5; dam IM nhan 5
+=4
+B $-2a = -6$ nên $a = 3$; $-2b = 8$ nên $b = -4$.
+B $R = \sqrt{9 + 16 - 0} = 5$.
+1 Em quên đổi dấu.
+2 $25$ là $R^2$.
+3 Em quên chia $2$.
+V mp I(3,-4); tron I 5
+=5
+B Tâm: trung điểm $(1;\,3)$.
+B $AB = \sqrt{16 + 4} = 2\sqrt5$ nên $R = \sqrt5$, $R^2 = 5$.
+1 $20$ là $AB^2$; bán kính bằng nửa đường kính.
+2 Em nhầm dấu tọa độ tâm.
+3 Vế phải là $R^2$, không phải $R$.
+V mp A(-1,2); B(3,4); I(1,3); tron I 2.236; dam AB
+=6
+1 Em quên chia cho $5$.
+2 Tính lại tử: $6 - 4 + 8 = 10$.
+3 Em tính $6 + 4\cdot\ldots$; phải là $3\cdot2 - 4\cdot1 + 8 = 10$.
+T Tiếp xúc: $R = d(I,\,\Delta)$.
+V mp I(2,1); H(0.8,2.6); tron I 2; duong 3x-4y+8=0; dam IH nhan 2 | giau H
+=7
+B Tiếp tuyến qua $M(3;\,4)$, pháp tuyến $\overrightarrow{OM} = (3;\,4)$.
+B $3(x - 3) + 4(y - 4) = 0$ nên $3x + 4y - 25 = 0$.
+1 Đó là đường thẳng $OM$.
+2 Thay $M$: $9 + 16 + 25 \ne 0$.
+3 Đường này qua $M$ nhưng không vuông góc với $OM$.
+V mp O(0,0); M(3,4); K(-1,7); tron O 5; dam OM; duong 3x+4y-25=0; vuong OMK | giau K | khung -6 8 -6 8
+=8
+B $d(O,\,\Delta) = \dfrac4{\sqrt2} = 2\sqrt2 \approx 2{,}83 > 2$.
+1 Tiếp xúc khi khoảng cách bằng $2$.
+2 Cắt khi khoảng cách nhỏ hơn $2$.
+3 Thay $O$: $-4 \ne 0$.
+V mp O(0,0); H(2,2); tron O 2; duong x+y-4=0; dam OH | giau H
+=9
+B Tam giác vuông tại $A$ nên cạnh huyền $BC = 10$ là đường kính, $R = 5$.
+1 $10$ là đường kính.
+2 Em lấy trung bình cộng hai cạnh góc vuông.
+3 Em lấy một nửa cạnh $8$.
+V mp A(0,0); B(6,0); C(0,8); I(3,4); tron I 5; da ABC; vuong BAC
+=10
+B $6^2 + (y - 12)^2 = 100$ nên $y - 12 = \pm8$.
+B Ở nửa trên: $y = 20$ m.
+1 Em cộng $12 + 6$.
+2 Đó là vị trí ở nửa dưới.
+3 Đó là điểm cao nhất của đu quay.
+V mp I(0,12); M(6,20); H(6,12); tron I 10; dam IM nhan 10; dut IH nhan 6; dut HM nhan 8 | giau H
+=11
+B $R^2 = m^2 + 4 - (2m + 7) = m^2 - 2m - 3$.
+B Cần $0 < m^2 - 2m - 3 < 25$.
+B $m < -1$ hoặc $m > 3$, và $1 - \sqrt{29} < m < 1 + \sqrt{29}$: $-4;\,-3;\,-2;\,4;\,5;\,6$.
+1 $m = -1$ và $m = 3$ cho $R = 0$, phải loại.
+2 Kiểm tra $m = -4$: $R^2 = 21 < 25$, vẫn đúng.
+3 Em quên điều kiện $R^2 > 0$.
+V dt x^2-2x-3 ; 25 | khung -6 8 -6 30 | ghi R² theo m (trục ngang là m): cần nằm giữa 0 và 25
+=12
+B $I(1;\,2)$, $R = 3$, $MI = \sqrt{9 + 16} = 5$.
+B Tam giác $MTI$ vuông tại $T$: $MT = \sqrt{25 - 9} = 4$.
+1 $5$ là khoảng cách $MI$.
+2 $3$ là bán kính.
+3 Em cộng thêm vào dưới căn; phải trừ $R^2$.
+V mp I(1,2); M(4,6); T(4,2); tron I 3; dam MT nhan 4; doan IM nhan 5; dut IT nhan 3; vuong ITM
+=13
+a $-2a = -4$ nên $a = 2$; $-2b = 6$ nên $b = -3$.
+b $R = \sqrt{4 + 9 + 12} = 5$; em quên $a^2 + b^2$.
+c $IA = \sqrt{9 + 16} = 5 = R$ nên $A$ nằm trên đường tròn.
+d Pháp tuyến $\overrightarrow{IA} = (3;\,4)$, qua $A(5;\,1)$.
+V mp I(2,-3); A(5,1); tron I 5; dam IA; duong 3x+4y-19=0
+=14
+a $d = \dfrac4{\sqrt{10}} \approx 1{,}26$, nhỏ hơn $R = \sqrt{10}$ nên cắt.
+b $1{,}26 < 3{,}16$ nên cắt tại hai điểm.
+c $|4 + m| = 10$: $m = 6$ và $m = -14$.
+d $m = -4$: đường thẳng qua tâm, dây là đường kính $2\sqrt{10}$.
+V mp I(1,1); tron I 3.1623; duong x+3y=0 m=0; duong x+3y+6=0 m=6; duong x+3y-14=0 m=−14; duong x+3y-4=0 m=−4
+=15
+a Bán kính $20$ nên vế phải là $20^2 = 400$.
+b $\dfrac{75}5 = 15$ km.
+c $15 < 20$ nên đường đi cắt vùng sáng.
+d $2\sqrt{20^2 - 15^2} = 10\sqrt7$ km.
+V mp H(0,0); K(9,12); tron H 20; duong 3x+4y-75=0; dam HK nhan 15 | giau K
+=16
+a $CA = CB = \sqrt{4 + 16}$.
+b Tâm nằm trên trung trực của $AB$: đường $x = 1$.
+c $IA^2 = IC^2$: $4 + b^2 = (4 - b)^2$ nên $b = 1{,}5$.
+d $R = 4 - 1{,}5 = 2{,}5$.
+V mp A(-1,0); B(3,0); C(1,4); I(1,1.5); tron I 2.5; da ABC
+=17
+B $a = -2$, $b = 1$, $c = -20$.
+B $R = \sqrt{4 + 1 + 20} = 5$.
+X 25: Em quên lấy căn bậc hai.
+=18
+B Khoảng cách từ $I$ đến trục tung bằng $|x_I| = 3$.
+X 1: Đó là khoảng cách đến trục hoành.
+V mp I(3,-1); H(0,-1); tron I 3; dam IH nhan 3 | giau H
+=19
+B $d(O,\,\Delta) = \dfrac1{\sqrt2}$.
+B $AB = 2\sqrt{5 - \dfrac12} = 3\sqrt2 \approx 4{,}24$.
+X 2,12: Em quên nhân $2$.
+V mp O(0,0); A(1,2); B(-2,-1); H(-0.5,0.5); tron O 2.236; duong x-y+1=0; dam AB; dut OH | giau H
+=20
+B $\dfrac{|3 + 8 + m|}5 = 2$ nên $|11 + m| = 10$.
+B $m = -1$ hoặc $m = -21$; lớn nhất là $-1$.
+X -21: Đó là giá trị nhỏ hơn.
+V mp I(1,2); tron I 2; duong 3x+4y-1=0; duong 3x+4y-21=0
+=21
+B Tâm trên trung trực $x = 3$: $I(3;\,b)$ với $R = b$.
+B $4 + (b - 2)^2 = b^2$ nên $b = 2$, $R = 2$.
+X 4: Đó là độ dài $AB$, tức đường kính.
+V mp A(1,2); B(5,2); I(3,2); tron I 2; doan AB
+=22
+B Dây ngắn nhất khi $AB$ vuông góc với $OM$.
+B $OM^2 = 5$: $AB = 2\sqrt{25 - 5} = 2\sqrt{20} \approx 8{,}94$.
+X 4,47: Em quên nhân $2$.
+X 10: Đó là dây dài nhất (đường kính).
+V mp O(0,0); M(1,2); A(-3,4); B(5,0); tron O 5; dam AB; doan OM; vuong OMB

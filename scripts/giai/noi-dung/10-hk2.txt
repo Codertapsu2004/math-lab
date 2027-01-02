@@ -1,0 +1,130 @@
+=1
+1 $5^2$ không ứng với bài này.
+2 Đó chỉ là số cách chọn người đứng đầu.
+3 $5\cdot4\cdot3$ mới xếp được ba chỗ.
+V o 5 4 3 2 1
+=2
+1 Đó là $A_6^2$; tổ hợp không tính thứ tự nên chia $2$.
+2 Em nhân $6\cdot2$.
+3 Em tính $6^2$.
+T $C_n^k = \dfrac{n!}{k!(n - k)!}$
+=3
+1 $4$ là $a$, trục lớn dài $2a$.
+2 $6$ là độ dài trục nhỏ.
+3 $16$ là $a^2$.
+V mp A(-4,0); B(4,0); elip 4 3; dam AB nhan 8 | giau A B | khung -5 5 -4 4
+=4
+1 Có $3$ mặt chẵn: $2, 4, 6$.
+2 Đó là xác suất của một mặt cụ thể.
+3 Chỉ có $3$ mặt chẵn.
+V bang mặt & 1 & 2 & 3 & 4 & 5 & 6 ; số chấm & lẻ & chẵn! & lẻ & chẵn! & lẻ & chẵn!
+=5
+B $\overrightarrow{AB} = (2;\,4)$ nên pháp tuyến $(2;\,-1)$.
+B $2(x - 1) - (y + 2) = 0$ nên $2x - y - 4 = 0$.
+1 Em dùng chỉ phương $(1;\,2)$ làm pháp tuyến.
+2 Thay $B$: $6 + 2 \ne 0$.
+3 Thay $B$: $3 - 4 - 5 \ne 0$.
+V mp A(1,-2); B(3,2); duong 2x-y-4=0
+=6
+B $C_5^3(2x)^3(-1)^2 = 10\cdot8x^3 = 80x^3$.
+1 $(-1)^2 = 1$ nên dấu dương.
+2 Em nhân với $4$; $2^3 = 8$.
+3 Em quên nhân $2^3$.
+=7
+1 $6^3$ là khi cho lặp chữ số.
+2 Đó là $C_6^3$, chưa tính thứ tự.
+3 Đó là $5\cdot4\cdot3$, ứng với $5$ chữ số.
+V o 6 5 4 | viec Trăm; Chục; Đơn vị
+=8
+B $n(\Omega) = C_9^2 = 36$; cùng đỏ $10$, cùng xanh $6$.
+B $\dfrac{16}{36} = \dfrac49$.
+1 Đó là xác suất hai viên khác màu.
+2 Em chỉ tính hai viên đỏ.
+3 Em chỉ tính hai viên xanh.
+V cay Đỏ 5/9 (Đỏ 4/8, Xanh 4/8); Xanh 4/9 (Đỏ 5/8, Xanh 3/8) | to Đỏ.Đỏ Xanh.Xanh
+=9
+B Tâm $I(3;\,2)$; $AB = \sqrt{16 + 4} = 2\sqrt5$ nên $R = \sqrt5$.
+1 $20$ là $AB^2$; bán kính bằng nửa $AB$.
+2 Em nhầm dấu tọa độ tâm.
+3 Vế phải là $R^2 = 5$.
+V mp A(1,1); B(5,3); I(3,2); tron I 2.236; dam AB
+=10
+B Tận cùng $0$: $5\cdot4\cdot3 = 60$ số.
+B Tận cùng $2$ hoặc $4$: chữ số đầu $4$ cách, hai chữ số giữa $4\cdot3 = 12$ cách: $96$ số.
+B Tổng: $156$.
+1 Em để chữ số $0$ đứng đầu: $3\cdot60$.
+2 Em bỏ sót một phần trường hợp tận cùng khác $0$.
+3 Em quên trường hợp tận cùng $0$.
+V bang chữ số cuối & chữ số đầu & hai chữ số giữa & số lượng ; 0 & 5 & 12 & 60 ; 2 hoặc 4 & 4 & 12 & 96
+=11
+B Cả ba là nam: $\dfrac{C_6^3}{C_{10}^3} = \dfrac{20}{120} = \dfrac16$.
+B $1 - \dfrac16 = \dfrac56$.
+1 Đó là xác suất của biến cố đối.
+2 Đó là xác suất có đúng một bạn nữ.
+3 Cộng lại: $60 + 36 + 4 = 100$ cách, $\tfrac{100}{120} = \tfrac56$.
+V bang số nữ & 0 & 1! & 2! & 3! ; số cách & 20 & 60! & 36! & 4!
+=12
+B Dư $0$: $3$ số. Dư $1$: $4$ số. Dư $2$: $3$ số.
+B Cùng nhóm: $1 + 4 + 1 = 6$. Mỗi nhóm một số: $3\cdot4\cdot3 = 36$. Tổng: $42$.
+B $\dfrac{42}{120} = \dfrac7{20}$.
+1 Em chỉ tính trường hợp mỗi nhóm một số.
+2 Không phải cứ ba số thì một phần ba chia hết; ba nhóm không đều nhau.
+3 Kiểm tra: $48 \ne 42$.
+V bang dư 0 & 3 & 6 & 9 & ; dư 1 & 1 & 4 & 7 & 10 ; dư 2 & 2 & 5 & 8 &
+=13
+a $20 + 15 = 35$.
+b Đội không phân thứ tự nên là $C_{35}^5$.
+c Chọn $2$ nữ rồi chọn $3$ nam: nhân.
+d Tất cả trừ đội toàn nam và đội toàn nữ.
+=14
+a $6\cdot6 = 36$.
+b Có $6$ cặp tổng bằng $7$.
+c Tích lẻ chỉ khi cả hai lẻ: $\dfrac9{36}$; tích chẵn $\dfrac34$.
+d $6$ cặp bằng nhau và $10$ cặp hơn kém $1$: $\dfrac{16}{36} = \dfrac49$.
+V luoi abs(i-j)<=1
+=15
+a $-\dfrac{-4}2 = 2$.
+b $a > 0$ nên bên trái đỉnh hàm số nghịch biến.
+c Trên $[0;\,3]$: $f(0) = m$, $f(2) = m - 4$, $f(3) = m - 3$.
+d Cần số lớn hơn trong $|m|$ và $|m - 4|$ bằng $3$: $m = 3$ hoặc $m = 1$.
+V dt x^2-4x+3 @ [0,3] | diem (0,3) ; (2,-1) ; (3,0) | khung -1 4 -2 4 | ghi trường hợp m = 3
+=16
+a Bán kính $50$ nên vế phải là $2500$.
+b Thay $A$: $-60 - 180 + 240 = 0$. Thay $B$: $60 - 300 + 240 = 0$.
+c $\dfrac{240}{\sqrt{37}} \approx 39{,}5 < 50$.
+d Dây cung dài $\approx 61{,}4$ km, bay hết khoảng $6{,}1$ phút.
+V mp O(0,0); A(-60,30); B(60,50); H(-6.486,38.919); tron O 50; duong x-6y+240=0; dam OH; vuong OHB | giau H | khung -70 75 -58 68
+=17
+B Tận cùng $0$: $9\cdot8 = 72$ số.
+B Tận cùng $5$: chữ số đầu $8$ cách, chữ số giữa $8$ cách: $64$ số.
+B Tổng: $136$.
+X 144: Em quên điều kiện chữ số đầu khác $0$ khi tận cùng là $5$.
+V bang chữ số cuối & trăm & chục & số lượng ; 0 & 9 & 8 & 72 ; 5 & 8 & 8 & 64
+=18
+B Số hạng tổng quát: $C_5^k(-2)^kx^{10 - 3k}$.
+B $10 - 3k = 4$ nên $k = 2$: hệ số $10\cdot4 = 40$.
+X -40: $(-2)^2 = 4$ mang dấu dương.
+X 10: Em quên nhân $(-2)^2$.
+=19
+B Tích lẻ: $C_{10}^2 = 45$ trong $C_{20}^2 = 190$ cách.
+B $1 - \dfrac{45}{190} \approx 0{,}76$.
+X 0,24: Đó là xác suất tích lẻ.
+X 0,75: $1 - \tfrac14$ là khi chọn có hoàn lại.
+V cay Chẵn 10/20 (Chẵn 9/19, Lẻ 10/19); Lẻ 10/20 (Chẵn 10/19, Lẻ 9/19) | to Chẵn.Chẵn Chẵn.Lẻ Lẻ.Chẵn
+=20
+B $I(1;\,2)$, $R = 3$, $IM = \sqrt{4 + 1} = \sqrt5$.
+B Dây ngắn nhất khi vuông góc với $IM$: $2\sqrt{9 - 5} = 4$.
+X 2: Em quên nhân $2$.
+X 6: Đó là dây dài nhất (đường kính).
+V mp I(1,2); M(3,1); A(3.894,2.789); B(2.106,-0.789); tron I 3; dam AB; doan IM; vuong IMA | giau A B
+=21
+B Một màu $2$ viên, hai màu kia mỗi màu $1$ viên: $180 + 240 + 300 = 720$.
+B $\dfrac{720}{C_{15}^4} = \dfrac{720}{1365} \approx 0{,}53$.
+X 1,05: Em lấy $4\cdot5\cdot6\cdot12 = 1440$, mỗi cách bị đếm hai lần.
+V bang màu có 2 viên & đỏ & xanh & vàng ; số cách & 180 & 240 & 300
+=22
+B Đủ $30$ km: $12 + 29\cdot15 = 447$ nghìn đồng.
+B Còn $53$ nghìn đồng, giá $11$ nghìn đồng mỗi km: $\dfrac{53}{11} \approx 4{,}8$ km.
+B Tổng: $34{,}8$ km.
+X 33,5: Em tính tất cả phần sau km đầu theo giá $15$ nghìn đồng.
+V dt 12 @ [0,1] ; 12+15*(x-1) @ [1,30] ; 447+11*(x-30) @ [30,45] | diem (30,447) ; (34.818,500) | khung -4 46 -60 640 | giong | ghi cước (nghìn đồng) theo quãng đường (km)

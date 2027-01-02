@@ -1,0 +1,110 @@
+=1
+1 Chữ số sau là $8 \ge 5$ nên phải cộng thêm $1$.
+2 Đó là quy tròn đến hàng phần mười.
+3 Đó là quy tròn đến hàng phần nghìn.
+T Nhìn chữ số ngay sau hàng cần quy tròn: từ $5$ trở lên thì cộng thêm $1$.
+=2
+1 $\pi - 3{,}14 \approx 0{,}0016$, nhỏ hơn $0{,}01$.
+2 $\pi$ là số vô tỉ nên không thể bằng $3{,}14$.
+3 Sai số nhỏ hơn rất nhiều.
+V truc [3.14,3.142] | diem 3.1416 | ghi π nằm giữa 3,14 và 3,142
+=3
+B Sai số tương đối: $\dfrac{0{,}2}{152} \approx 0{,}0013 = 0{,}13\%$.
+1 $0{,}2$ là sai số tuyệt đối (mét), không phải phần trăm.
+2 Em nhầm một bậc $10$ khi đổi ra phần trăm.
+3 Em nhầm khi chia.
+T $\delta_a \le \dfrac d{|a|}$
+=4
+B $d = 100$ là hàng trăm nên quy tròn đến hàng nghìn.
+B $47\,516$: chữ số hàng trăm là $5$ nên làm tròn lên: $48\,000$.
+1 Em quy tròn đến hàng trăm.
+2 Em quy tròn đến hàng chục.
+3 Chữ số hàng trăm là $5$ nên phải làm tròn lên.
+=5
+1 $|\sqrt2 - 1{,}41| \approx 0{,}0042$, lớn hơn $0{,}001$.
+2 Sai số lớn hơn $0{,}0001$.
+3 $0{,}01\cdot10^{-2} = 0{,}0001$, nhỏ hơn sai số thật.
+V truc [1.41,1.415] | diem 1.4142 | ghi √2 cách 1,41 khoảng 0,0042
+=6
+B $P = 2(2{,}56 + 4{,}2) = 13{,}52$ m.
+B Sai số cộng lại rồi nhân $2$: $2(0{,}01 + 0{,}01) = 0{,}04$ m.
+1 Em mới cộng sai số của hai cạnh, chưa nhân $2$.
+2 Em lấy sai số của một cạnh.
+3 Đó là nửa chu vi.
+=7
+1 So độ chính xác phải dùng sai số tương đối.
+2 $0{,}48\%$ khác $0{,}67\%$.
+3 Sai số tương đối không có đơn vị nên so được.
+V bang phép đo & sai số tương đối ; sân bóng & 0,48%! ; chiếc bút & 0,67%
+=8
+1 $d = 0{,}003$ ở hàng phần nghìn nên phải quy tròn đến hàng phần trăm.
+2 Em quy tròn đến hàng phần mười.
+3 Hàng này nhỏ hơn cả độ chính xác.
+T Quy tròn đến hàng lớn hơn liền kề hàng của $d$.
+=9
+B Cạnh nằm trong $[9{,}9;\,10{,}1]$.
+B Diện tích từ $9{,}9^2 = 98{,}01$ đến $10{,}1^2 = 102{,}01$.
+1 Em cộng trừ sai số của cạnh vào diện tích.
+2 Em lấy sai số diện tích bằng $1$.
+3 Hai đầu mút phải tính bằng bình phương của cạnh.
+V truc [98.01,102.01] | diem 100 | ghi diện tích (cm²)
+=10
+B Sai số: $2\cdot10\cdot|\pi - 3{,}1| = 20\cdot0{,}0416 \approx 0{,}83$ cm.
+1 $0{,}04$ là sai số của $\pi$, chưa nhân với $20$.
+2 Em quên nhân $2$ trong chu vi.
+3 Em nhầm một bậc $10$.
+=11
+B Bán kính lớn nhất $5{,}1$: $\dfrac{5{,}1^2 - 5^2}{5^2} = 0{,}0404 \approx 4\%$.
+1 $2\%$ là sai số tương đối của bán kính, diện tích có bình phương nên gấp đôi.
+2 Em lấy sai số tuyệt đối của bán kính.
+3 Em nhân thừa.
+=12
+1 $d = 0{,}2$ ở hàng phần mười nên phải quy tròn đến hàng đơn vị.
+2 Chưa quy tròn.
+3 Em quy tròn đến hàng chục, quá mức cần thiết.
+=13
+a $3{,}14 < \pi < 3{,}1428\ldots$ nên $a < \pi < b$.
+b $\pi - 3{,}14 \approx 0{,}0016$.
+c $\tfrac{22}7 - \pi \approx 0{,}0013 < 0{,}0016$.
+d Chữ số tiếp theo là $5$ nên làm tròn lên: $3{,}142$.
+V truc [3.14,3.142857] | diem 3.141593 | ghi a = 3,14; π; b = 22/7
+=14
+a $P = 130$ m, sai số $2(0{,}5 + 0{,}5) = 2$ m.
+b Nhỏ nhất: $39{,}5\cdot24{,}5 = 967{,}75$ m².
+c Lớn nhất: $40{,}5\cdot25{,}5 = 1032{,}75$ m².
+d Lệch nhiều nhất so với $1000$ là $32{,}75$ m².
+V truc [967.75,1032.75] | diem 1000 | ghi diện tích (m²)
+=15
+a Sai số $300$ lớn hơn nửa đơn vị hàng trăm ($50$) nên chữ số hàng trăm không chắc.
+b $d$ ở hàng trăm nên quy tròn đến hàng nghìn: $2\,842\,000$.
+c Đó là quy tròn đến hàng trăm.
+d $\dfrac{300}{2\,841\,675} \approx 0{,}0106\%$.
+=16
+a $5 \pm 0{,}05$ kg.
+b Cùng chiếc cân nên sai số tuyệt đối tối đa đều là $50$ g.
+c $\dfrac{50}{200} = 25\%$, em nhầm một bậc $10$.
+d Túi gạo có sai số tương đối $1\%$, nhỏ hơn $25\%$.
+V bang vật & khối lượng & sai số tương đối ; túi gạo & 5000 g & 1%! ; quả táo & 200 g & 25%
+=17
+B Chữ số hàng phần nghìn là $2 < 5$ nên giữ nguyên: $3{,}87$.
+X 3,88: Chỉ cộng thêm $1$ khi chữ số sau từ $5$ trở lên.
+=18
+B Chu vi gồm $4$ cạnh: $4\cdot0{,}1 = 0{,}4$ m.
+X 0,1: Đó là sai số của một cạnh.
+=19
+B $\dfrac{0{,}05}{12{,}5} = 0{,}004 = 0{,}4\%$.
+X 0,004: Em quên đổi ra phần trăm.
+=20
+B Cạnh lớn nhất: $2{,}01$ m.
+B $2{,}01^3 \approx 8{,}12$ m³.
+X 8,01: Em cộng sai số của cạnh vào thể tích.
+=21
+B Lớn nhất: $3{,}02\cdot5{,}02 = 15{,}1604$.
+B Nhỏ nhất: $2{,}98\cdot4{,}98 = 14{,}8404$.
+B Lệch nhiều nhất: $0{,}1604 \approx 0{,}16$ m².
+X 0,04: Em cộng sai số hai cạnh; với diện tích phải tính lại cả tích.
+V truc [14.8404,15.1604] | diem 15 | ghi diện tích (m²)
+=22
+B Mặt Trăng: $\dfrac{250}{384\,400} \approx 0{,}65$ phần nghìn.
+B Sợi dây: $\dfrac{0{,}001}{1{,}2} \approx 0{,}83$ phần nghìn, lớn hơn.
+X 0,65: Đó là sai số tương đối của phép đo Mặt Trăng, nhỏ hơn.

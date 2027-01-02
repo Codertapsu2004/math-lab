@@ -23,7 +23,7 @@ Kiểu hình (ngăn tùy chọn bằng " | "):
     kg A(0,0,0); S(0,0,4); doan SAB; dut AC; dam SA nhan a; vt AB; da ABC; vuong SAB; goc SCA 45°
     sl cot 5:2 6:4 | tb 6 | tv 6 | mot 6      sl hist 0~10:5 10~20:8      sl hop 2 4 6 8 11
     cay A 0.6 (B 0.3, B' 0.7); A' 0.4 (B 0.2, B' 0.8) | to A.B A'.B
-    ven 12 5 8 | ten Toán, Văn | ngoai 5 | to a giao b ngoai
-    o 5 4 3 | viec Trưởng; Phó; Thư kí        luoi i+j=7 | co 6 6
+    ven 12 5 8 | ten Toán, Văn | ngoai 5 | to a giao b ngoai      (7 số là ba tập: chỉ A, AB, chỉ B, AC, cả ba, BC, chỉ C)
+    o 5 4 3 | viec Trưởng; Phó; Thư kí        luoi i+j=7 | co 6 6 | cap   (cap: chỉ xét cặp không thứ tự)
     day 2n+1 1 6 | gh 0 | noi                 bang x & 1 & 2 ; y & 3 & 4!
     Mọi kiểu nhận thêm | ghi <chú thích>

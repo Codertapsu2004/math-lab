@@ -1,0 +1,128 @@
+=1
+1 Đó là $\overrightarrow{BA}$: em lấy điểm đầu trừ điểm cuối.
+2 Em cộng tọa độ hai điểm.
+3 Tung độ là $-2 - 2 = -4$.
+T $\overrightarrow{AB} = (x_B - x_A;\,y_B - y_A)$
+V mp A(1,2); B(4,-2); vt AB
+=2
+1 Đó là $\vec a - \vec b$.
+2 Tung độ là $-1 + 4 = 3$.
+3 Em nhân từng tọa độ.
+V mp O(0,0); A(2,-1); B(-3,4); C(-1,3); vt OA nhan a; vt OB nhan b; dut AC; dut BC; dam OC | giau A B
+=3
+1 Em quên chia $2$.
+2 Em trừ tọa độ rồi chia $2$.
+3 Đó là $\overrightarrow{AB}$.
+V mp A(2,5); B(4,-1); I(3,2); doan AI; doan IB
+=4
+1 Hoành độ: $\tfrac{1 + 4 + 1}3 = 2$.
+2 Tung độ: $\tfrac{1 + 2 + 6}3 = 3$.
+3 Em quên chia $3$.
+V mp A(1,1); B(4,2); C(1,6); G(2,3); doan ABC; doan CA
+=5
+1 Em cộng $3 + 4$.
+2 Em trừ $4 - 3$.
+3 Em quên lấy căn bậc hai.
+V mp O(0,0); A(3,-4); H(3,0); vt OA nhan 5; dut OH; dut HA; vuong OHA | giau H
+=6
+1 Em cộng $\vec b$ thay vì trừ.
+2 Trừ số âm: $4 - (-1) = 5$.
+3 Hoành độ: $2 - 3 = -1$.
+=7
+B $\overrightarrow{AB} = (2;\,2)$, $\overrightarrow{AC} = (4;\,m - 2)$.
+B Cùng phương: $m - 2 = 4$ nên $m = 6$.
+1 Với $m = 5$: $\overrightarrow{AC} = (4;\,3)$ không cùng phương $(2;\,2)$.
+2 Em quên trừ tung độ của $A$.
+3 Với $m = 8$: $\overrightarrow{AC} = (4;\,6)$ không cùng phương $(2;\,2)$.
+V mp A(1,2); B(3,4); C(5,6); doan AB; doan BC
+=8
+B $\overrightarrow{AD} = \overrightarrow{BC} = (1;\,3)$.
+B $D(1 + 1;\,1 + 3) = (2;\,4)$.
+1 Đó là đỉnh để $ABDC$ là hình bình hành.
+2 Đó là đỉnh để $ADBC$ là hình bình hành.
+3 Trùng với điểm $B$.
+V mp A(1,1); B(4,2); C(5,5); D(2,4); doan ABCDA
+=9
+B Hệ: $2x + 3y = 7$ và $x + 4y = 2$.
+B $x = 2 - 4y$ nên $4 - 5y = 7$, $y = -\tfrac35$, $x = \tfrac{22}5$.
+B $x + y = \tfrac{19}5$.
+1 Em quên dấu âm của $y$: $\tfrac{22}5 + \tfrac35 = 5$.
+2 Thử lại: cặp này không thỏa mãn cả hai phương trình.
+3 Đó mới là $x$.
+=10
+B $\overrightarrow{AB} = (4;\,-4)$, $M(x;\,0)$: $\overrightarrow{AM} = (x + 1;\,-2)$.
+B $\dfrac{x + 1}4 = \dfrac{-2}{-4}$ nên $x = 1$.
+1 Với $x = -1$: $\overrightarrow{AM} = (0;\,-2)$ thẳng đứng, khác phương $\overrightarrow{AB}$.
+2 Với $x = 2$: $\overrightarrow{AM} = (3;\,-2)$ không cùng phương.
+3 Với $x = 3$: $\overrightarrow{AM} = (4;\,-2)$ không cùng phương.
+V mp A(-1,2); B(3,-2); M(1,0); doan AM; doan MB
+=11
+B Trọng tâm $G\left(1;\,\tfrac23\right)$, tổng ba vectơ bằng $3\overrightarrow{MG}$.
+B $MG$ ngắn nhất khi $M$ là hình chiếu của $G$ trên $Oy$: tung độ $\tfrac23$.
+1 $M(0;\,0)$ cách $G$ xa hơn.
+2 $2$ là tổng các tung độ, chưa chia $3$.
+3 Tính lại tung độ $G$: $\tfrac{3 + 0 - 1}3 = \tfrac23$.
+V mp A(1,3); B(-2,0); C(4,-1); G(1,0.667); M(0,0.667); doan ABC; doan CA; dam MG
+=12
+B Mỗi giờ tàu đi $\sqrt{12^2 + 5^2} = 13$ km.
+B $65 : 13 = 5$ giờ.
+1 $4$ giờ tàu đi được $52$ km.
+2 $6$ giờ tàu đi được $78$ km.
+3 $3$ giờ tàu đi được $39$ km.
+V mp O(0,0); A(12,5); H(12,0); vt OA nhan 13; dut OH nhan 12; dut HA nhan 5; vuong OHA | an | giau A H
+=13
+a $\overrightarrow{AB} = (5 - 2;\,5 - 1) = (3;\,4)$.
+b $AB = \sqrt{9 + 16} = 5$.
+c $\left(\tfrac{2 + 5 - 2}3;\,\tfrac{1 + 5 + 4}3\right) = \left(\tfrac53;\,\tfrac{10}3\right)$.
+d $\overrightarrow{AC} = (-4;\,3)$: $AC = 5$ và $3\cdot(-4) + 4\cdot3 = 0$.
+V mp A(2,1); B(5,5); C(-2,4); da ABC; vuong BAC
+=14
+a $(1 + 3;\,2 + 2) = (4;\,4)$.
+b Cùng phương khi $m(m + 1) = 2\cdot3$.
+c $m^2 + m - 6 = 0$ có hai nghiệm $2$ và $-3$.
+d $\vec a = (-3;\,2)$, $\vec b = (3;\,-2)$ nên $\vec b = -\vec a$.
+=15
+a Điểm cuối bước một là $(3;\,4)$.
+b $(3 + 5;\,4 - 2) = (8;\,2)$.
+c Quãng đường là $5 + \sqrt{29} \approx 10{,}4$ m; $\sqrt{68}$ là khoảng cách tới $O$.
+d Quay về thì đi theo vectơ đối $(-8;\,-2)$.
+V mp O(0,0); A(3,4); B(8,2); vt OA; vt AB; dam OB
+=16
+a $AB = \sqrt{9 + 16} = 5$ và $AC = 5$.
+b Trung điểm $BC$ là $(0;\,0)$.
+c $\overrightarrow{AD} = \overrightarrow{BC} = (6;\,0)$ nên $D(6;\,4)$.
+d Chu vi: $5 + 5 + 6 = 16$.
+V mp A(0,4); B(-3,0); C(3,0); D(6,4); doan ABC; doan CA; dut CD; dut AD
+=17
+B $\overrightarrow{AB} = (4;\,3)$.
+B $AB = \sqrt{16 + 9} = 5$.
+X 7: Em cộng $4 + 3$.
+X 25: Em quên lấy căn bậc hai.
+=18
+B Trọng tâm trên trục hoành thì tung độ bằng $0$.
+B $3 + 1 + m = 0$ nên $m = -4$.
+X 4: Em quên đổi dấu.
+=19
+B $\overrightarrow{BM} = \tfrac12\overrightarrow{AB} = (1;\,2)$.
+B $M(3 + 1;\,5 + 2) = (4;\,7)$.
+X 2: Em lấy trung điểm của $AB$.
+V mp A(1,1); B(3,5); M(4,7); doan AB; vt BM
+=20
+B $A$ và $B$ cùng phía $Ox$: lấy $A'(1;\,-2)$ đối xứng với $A$.
+B $MA + MB = MA' + MB \ge A'B$, dấu bằng khi $M$ thuộc $A'B$.
+B $\overrightarrow{A'B} = (4;\,6)$, đi $\tfrac13$ đường thì tới $Ox$: $x = 1 + \tfrac43 \approx 2{,}33$.
+X 3: Em lấy trung điểm của $AB$.
+V mp A(1,2); B(5,4); C(1,-2); M(2.333,0); doan AM; doan MB; dut CM; dut AC; chu (0.4,-2.5) A' | giau C
+=21
+B $\overrightarrow{AB} = (6;\,2)$, $\overrightarrow{AC} = (4;\,-4)$.
+B $S = \tfrac12|6\cdot(-4) - 2\cdot4| = 16$.
+X 32: Em quên nhân $\tfrac12$.
+X 8: Hai tích phải trừ nhau: $-24 - 8 = -32$.
+V mp A(-2,1); B(4,3); C(2,-3); da ABC
+=22
+B Sau $t$ giờ: $\overrightarrow{AB} = (30 - 10t;\,10t)$.
+B $AB^2 = 200t^2 - 600t + 900$ nhỏ nhất khi $t = 1{,}5$.
+B $AB^2 = 450$ nên $AB \approx 21{,}2$ km.
+X 450: Em quên lấy căn bậc hai.
+X 30: Đó là khoảng cách lúc đầu.
+V dt sqrt(200x^2-600x+900) @ [0,4] | diem (1.5,21.213) | khung -0.5 4.6 -4 46 | giong | ghi khoảng cách (km) theo thời gian (giờ)

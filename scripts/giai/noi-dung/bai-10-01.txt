@@ -1,0 +1,128 @@
+=1
+1 Đây là câu cảm thán, không khẳng định điều đúng hay sai.
+2 Đây là câu hỏi.
+3 Đây là mệnh đề chứa biến: đúng hay sai còn tùy $x$.
+T Mệnh đề là câu khẳng định có tính đúng hoặc sai, không thể vừa đúng vừa sai.
+=2
+1 Số không hữu tỉ chưa chắc đã là số nguyên.
+2 Phủ định nói về $\sqrt2$, không nói về $-\sqrt2$.
+3 Câu này đúng nhưng không phải phủ định của câu đã cho.
+T Phủ định của $P$ là "không phải $P$". Hai câu luôn có một câu đúng, một câu sai.
+=3
+1 Sai tại $x = 0$: $0^2 > 0$ không đúng.
+2 $n^2 = 3$ cho $n = \sqrt3$, không là số tự nhiên.
+3 Sai tại $x = -1$: $-1 > 1$ không đúng.
+T Muốn bác bỏ "với mọi", chỉ cần một phản ví dụ.
+V dt x^2; 2 | diem (-1.414,2) ; (1.414,2)
+=4
+1 Phủ định của $> 0$ phải gồm cả trường hợp bằng $0$.
+2 Phủ định của "với mọi" là "tồn tại".
+3 Sai cả hai chỗ: kí hiệu $\forall$ và dấu bất đẳng thức.
+T $\overline{\forall x,\ P(x)}$ là $\exists x,\ \overline{P(x)}$.
+V bang phủ định của & là ; với mọi & tồn tại! ; > & ≤! ; = & ≠!
+=5
+1 $1^2 + 1 = 2$ không chia hết cho $5$.
+2 $4^2 + 1 = 17$ không chia hết cho $5$.
+3 $5^2 + 1 = 26$ không chia hết cho $5$.
+V bang n & 1 & 2 & 4 & 5 ; n² + 1 & 2 & 5! & 17 & 26
+=6
+1 Tam giác đều có ba góc $60^\circ$ nên $Q \Rightarrow P$ cũng đúng.
+2 Hai góc $60^\circ$ thì góc thứ ba là $180^\circ - 120^\circ = 60^\circ$, nên $P \Rightarrow Q$ đúng.
+3 Cả hai chiều đều đúng.
+V mp A(0,0); B(4,0); C(2,3.464); da ABC; goc BAC 60°; goc CBA 60°; goc ACB 60° | an | giau A B C
+=7
+1 Đó là mệnh đề phủ định cả hai vế, không phải mệnh đề đảo.
+2 Đó là mệnh đề phản đảo, luôn cùng đúng cùng sai với mệnh đề gốc.
+3 Đó là mệnh đề tương đương, gồm cả hai chiều.
+T Mệnh đề đảo của $P \Rightarrow Q$ là $Q \Rightarrow P$.
+=8
+1 Sai tại $x = -3$: $9 > 4$ nhưng $-3 < 2$.
+2 Sai tại $x = 0$: $0 > -2$ nhưng $0 < 4$.
+3 Chiều từ trái sang phải sai tại $x = -3$.
+V dt x^2; 4 | diem (-2,4) ; (2,4)
+=9
+1 Phương trình có hai nghiệm nguyên là $1$ và $2$.
+2 Phương trình có nghiệm vì $\Delta = 9 - 8 = 1 > 0$.
+3 Phương trình bậc hai có tối đa hai nghiệm.
+V dt x^2-3x+2 | diem (1,0) ; (2,0)
+=10
+B Tam thức luôn dương khi $a = 1 > 0$ và $\Delta' < 0$.
+B $\Delta' = 1 - m < 0$ nên $m > 1$.
+B Trong $[-5;\,5]$: $m = 2, 3, 4, 5$. Có $4$ số.
+1 Em tính cả $m = 1$, khi đó $x = 1$ làm vế trái bằng $0$.
+2 Em lấy nhầm $m \ge 0$.
+3 Em bỏ sót một trong các số $2, 3, 4, 5$.
+V dt x^2-2x+2; x^2-2x+1 | khung -2 4 -0.8 6 | ghi m = 2 nằm hẳn trên trục, m = 1 chạm trục
+=11
+1 $n$ lẻ thì $n^2$ lẻ, nên $P$ cũng là điều kiện đủ.
+2 $n^2$ lẻ bắt buộc $n$ lẻ, nên $P$ cũng là điều kiện cần.
+3 Cả hai chiều đều đúng.
+T $P \Rightarrow Q$ đúng: $P$ là điều kiện đủ. $Q \Rightarrow P$ đúng: $P$ là điều kiện cần.
+=12
+B Mệnh đề "tồn tại" sai khi biểu thức không âm với mọi $x$.
+B $\Delta = (m + 1)^2 - 4m = (m - 1)^2 \le 0$.
+B Bình phương không âm nên chỉ có $m = 1$.
+1 Với $m = 1$ biểu thức là $(x - 1)^2 \ge 0$, mệnh đề sai. Vậy tập này không rỗng.
+2 Với $m = 0$: $x^2 - x < 0$ tại $x = 0{,}5$, mệnh đề đúng.
+3 Với $m = 3$: biểu thức âm tại $x = 2$, mệnh đề đúng.
+V dt x^2-2x+1; x^2-x | khung -2 4 -1 5 | ghi m = 1 không có điểm nào dưới trục, m = 0 thì có
+=13
+a $x = -1$: $(-1)^2 = 1$ nên $P$ đúng; $-1 \ne 1$ nên $Q$ sai.
+b Nếu $x = 1$ thì $x^2 = 1$, luôn đúng.
+c $Q \Rightarrow P$ đúng nên $P$ là điều kiện cần để có $Q$.
+d Phủ định của $P \Rightarrow Q$ là "$P$ và không $Q$". Lấy $x = -1$ thì câu này đúng.
+V truc [-2,2] | diem -1 1 | ghi P đúng tại −1 và 1, Q chỉ đúng tại 1
+=14
+a $n = 0$ hoặc $n = 1$ thỏa mãn.
+b $n^2 + n = n(n + 1)$ là tích hai số liên tiếp nên chẵn.
+c Phản ví dụ $n = 40$: $40\cdot 41 + 41 = 41^2$, không là số nguyên tố.
+d Đảo: $n$ chia hết cho $3$ thì $n^2$ chia hết cho $9$, nên chia hết cho $3$.
+=15
+a Đó là định lí Pythagore.
+b Định lí Pythagore đảo cũng đúng nên $Q \Rightarrow P$ đúng.
+c Phủ định của dấu $=$ là dấu $\ne$.
+d $3^2 + 4^2 = 25$ còn $6^2 = 36$ nên $P$ và $Q$ đều sai, "$P$ hoặc $Q$" sai.
+V mp A(0,0); B(3,0); C(0,4); da ABC; vuong BAC; doan AB nhan 3; doan AC nhan 4; doan BC nhan 5 | an
+=16
+a Với $m = 3$, tại $x = 2$ được $-1 < 0$ nên mệnh đề sai.
+b $P(2)$: $4 - 8 + 4 = 0 \ge 0$, đúng.
+c $\Delta' = 4 - m \le 0$ nên $m \ge 4$, lấy cả $m = 4$.
+d Mệnh đề tồn tại đúng khi $m < 4$: $m = 0, 1, 2, 3$, có $4$ giá trị.
+V dt x^2-4x+3; x^2-4x+4 | khung -1 5 -2 5 | ghi m = 3 có phần dưới trục, m = 4 chỉ chạm trục
+=17
+B $n$ chia hết cho $3$: $n^2 + 2$ chia $3$ dư $2$, loại.
+B $n$ không chia hết cho $3$: $n^2$ chia $3$ dư $1$, nên $n^2 + 2$ chia hết cho $3$.
+B Từ $0$ đến $19$ có $20$ số, $7$ số chia hết cho $3$: còn $13$ số.
+X 12: Em tính từ $1$ đến $19$ rồi trừ $7$; số $0$ đã nằm trong $7$ số bị loại.
+X 7: Đó là số các $n$ chia hết cho $3$.
+V bang n chia 3 dư & 0 & 1 & 2 ; n² + 2 chia 3 dư & 2 & 0! & 0!
+=18
+B Cần $\Delta' = m^2 - 9 < 0$.
+B $-3 < m < 3$, các số nguyên: $-2, -1, 0, 1, 2$. Có $5$ số.
+X 7: Em lấy cả $m = \pm3$, khi đó vế trái bằng $0$ tại một điểm.
+V truc (-3,3) | diem -2 -1 0 1 2
+=19
+B $m = 1$: $-2x + 1 = 0$ có nghiệm $x = \tfrac12$, mệnh đề đúng.
+B $m \ne 1$: vô nghiệm khi $\Delta' = 1 - (m - 1) = 2 - m < 0$.
+B $m > 2$ nên $a = 2$.
+X 1: Em chỉ xét hệ số $m - 1$, chưa xét $\Delta'$.
+=20
+B Kéo theo chỉ sai khi vế trước đúng, vế sau sai.
+B Bội của $4$ đến $30$: $4, 8, 12, 16, 20, 24, 28$.
+B Bỏ $12$ và $24$ vì chia hết cho $6$: còn $5$ số.
+X 7: Em quên bỏ các số chia hết cho cả $4$ và $6$.
+X 2: Đó là số các $n$ làm cả hai vế đúng.
+V bang n & 4 & 8 & 12 & 16 & 20 & 24 & 28 ; chia hết cho 6 & không! & không! & có & không! & không! & có & không!
+=21
+B $P$: $(x - 1)(x - 4) \le 0$ nên $1 \le x \le 4$.
+B $Q$: $3 - m \le x \le 3 + m$.
+B Cần $[1;\,4] \subset [3 - m;\,3 + m]$: $m \ge 2$ và $m \ge 1$. Nhỏ nhất $m = 2$.
+X 1: $m = 1$ cho đoạn $[2;\,4]$, chưa chứa $x = 1$.
+V truc P=[1,4] ; Q=[1,5] | ghi m = 2 thì đoạn của Q vừa đủ chứa đoạn của P
+=22
+B Thử số dư của $n$ khi chia $7$: chỉ dư $2$ ($7$) và dư $4$ ($21$) thỏa mãn.
+B Dư $2$: $2, 9, \ldots, 100$ có $15$ số. Dư $4$: $4, 11, \ldots, 95$ có $14$ số.
+B Tổng $29$ số.
+X 28: $100$ chia $7$ dư $2$ nên dư $2$ có $15$ số, không phải $14$.
+X 14: Em mới tính một loại số dư.
+V bang dư của n & 0 & 1 & 2 & 3 & 4 & 5 & 6 ; n² + n + 1 & 1 & 3 & 7! & 13 & 21! & 31 & 43

@@ -180,7 +180,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "b) Sai: \\(t = 2\\). c) Pháp tuyến \\((2;\\,1)\\) qua \\((2;\\,1)\\). d) Pháp tuyến \\((1;\\,-2)\\) không cùng phương với \\((2;\\,1)\\)."
+   "sol": "b) Sai: \\(x = 0\\) khi \\(t = 2\\), lúc đó \\(y = 5\\). c) Pháp tuyến \\((2;\\,1)\\) qua \\((2;\\,1)\\). d) Pháp tuyến \\((1;\\,-2)\\) không cùng phương với \\((2;\\,1)\\)."
   },
   {
    "lv": [
@@ -264,7 +264,7 @@ const E: ExamDef = {
      false
     ]
    ],
-   "sol": "a) Sai, đúng là: Trung điểm của \\(AB\\) là \\(I(3;\\,2)\\). b) Pháp tuyến \\(\\overrightarrow{AB} = (4;\\,2)\\) qua \\(I\\). c) Sai: \\(C\\) thuộc trung trực: \\(0 + 8 - 8 = 0\\). d) \\(AB\\colon x - 2y + 1 = 0\\), gốc tọa độ không thỏa."
+   "sol": "a) Sai, đúng là: Trung điểm của \\(AB\\) là \\(I(3;\\,2)\\). b) Pháp tuyến \\(\\overrightarrow{AB} = (4;\\,2)\\) qua \\(I\\). c) Sai: \\(2 \\cdot 1 + 8 - 8 = 2 \\ne 0\\) nên \\(C\\) không thuộc trung trực. d) \\(AB\\colon x - 2y + 1 = 0\\), gốc tọa độ không thỏa."
   }
  ],
  "p3": [

@@ -1,0 +1,110 @@
+=1
+1 Số số hạng nhiều hơn số mũ $1$ đơn vị.
+2 Số mũ là $4$ nên có $4 + 1 = 5$ số hạng.
+3 Kiểm tra: $a^4$, $a^3b$, $a^2b^2$, $ab^3$, $b^4$.
+T $(a + b)^n$ có $n + 1$ số hạng.
+=2
+1 $4$ là hệ số của $a^3b$ và $ab^3$.
+2 Em nhầm với hằng đẳng thức bậc hai.
+3 Đó là $A_4^2$.
+V bang số hạng & a⁴ & a³b & a²b² & ab³ & b⁴ ; hệ số & 1 & 4 & 6! & 4 & 1
+=3
+1 $5$ là hệ số của $x^4$ và $x$.
+2 Em quên hệ số $C_5^3$.
+3 Đó là $A_5^2$.
+V bang số hạng & x⁵ & x⁴ & x³ & x² & x & 1 ; hệ số & 1 & 5 & 10! & 10 & 5 & 1
+=4
+1 $16$ chỉ là hệ số tự do $2^4$.
+2 Thay $x = 1$: $(1 + 2)^4$, không phải $2^5$.
+3 Kiểm tra: $3^4 = 81$.
+T Tổng các hệ số của $P(x)$ bằng $P(1)$.
+=5
+B $C_4^2(2x)^2(-1)^2 = 6\cdot4x^2 = 24x^2$.
+1 $(-1)^2 = 1$ nên dấu dương.
+2 Em quên bình phương số $2$ trong $2x$.
+3 Em quên bình phương cả $2$ và $-1$.
+=6
+B Số mũ của $x$ bằng $0$ khi lấy $2$ lần $x$ và $2$ lần $\dfrac2x$.
+B $C_4^2\cdot2^2 = 24$.
+1 Em quên nhân $2^2$.
+2 Em quên $C_4^2$ và lấy $2^4$.
+3 Em nhân $6\cdot2$, quên bình phương số $2$.
+=7
+B $C_5^3(-2x)^3 = 10\cdot(-8)x^3 = -80x^3$.
+1 $(-2)^3 = -8$ mang dấu âm.
+2 Em nhân với $-4$; phải là $(-2)^3$.
+3 Sai cả dấu và lũy thừa.
+=8
+1 Cộng lại: $1 + 4 + 6 + 4 + 1$.
+2 $2^3$ ứng với $n = 3$.
+3 $2^5$ ứng với $n = 5$.
+T $C_n^0 + C_n^1 + \ldots + C_n^n = 2^n$.
+V bang k & 0 & 1 & 2 & 3 & 4 ; tổ hợp & 1 & 4 & 6 & 4 & 1
+=9
+B $(1 + 0{,}02)^5 \approx 1 + 5\cdot0{,}02 + 10\cdot0{,}02^2$.
+B $1 + 0{,}1 + 0{,}004 = 1{,}104$.
+1 Em mới lấy hai số hạng đầu.
+2 Em chưa nâng lên lũy thừa $5$.
+3 Em nhân nhầm $5\cdot0{,}04$.
+=10
+B $(x + 1)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$.
+B $x^3$ tạo từ: $1\cdot4x^3$, $x\cdot6x^2$, $x^2\cdot4x$. Tổng: $4 + 6 + 4 = 14$.
+1 Cộng lại: $4 + 6 + 4$.
+2 Em quên một trong ba cách ghép.
+3 Em chỉ lấy $1\cdot4x^3$.
+V bang lấy từ thừa số đầu & 1 & x & x² ; lấy từ thừa số sau & 4x³ & 6x² & 4x ; hệ số & 4 & 6 & 4
+=11
+1 $32$ là tổng khi thay $x = 1$.
+2 Thay $x = -1$ thì $1 + x = 0$.
+3 $0^5 = 0$, không phải $1$.
+T Tổng đan dấu $a_0 - a_1 + a_2 - \ldots$ bằng $P(-1)$.
+=12
+B Các hệ số $C_5^k2^k$: $1;\,10;\,40;\,80;\,80;\,32$.
+1 $40$ là hệ số của $x^2$.
+2 $32$ là hệ số của $x^5$.
+3 Em quên nhân $2^k$.
+V bang k & 0 & 1 & 2 & 3 & 4 & 5 ; hệ số & 1 & 10 & 40 & 80! & 80! & 32
+=13
+a Số mũ $4$ nên có $5$ số hạng.
+b $C_4^1x^3\cdot(-2) = -8x^3$, dấu âm.
+c $(-2)^4 = 16$.
+d Thay $x = 1$: $(1 - 2)^4 = 1$; $16$ là hệ số tự do.
+V bang số hạng & x⁴ & x³ & x² & x & 1 ; hệ số & 1 & −8 & 24 & −32 & 16
+=14
+a $C_5^1\cdot2^4 = 80$.
+b $C_5^2\cdot2^3 = 80$.
+c Hệ số của $x^5$ là $1$; $32 = 2^5$ là số hạng tự do.
+d $(2 + 1)^5 = 243$.
+V bang số hạng & 1 & x & x² & x³ & x⁴ & x⁵ ; hệ số & 32 & 80 & 80 & 40 & 10 & 1
+=15
+a $n + \dfrac{n(n - 1)}2 = 15$ cho $n = 5$; $n = 6$ cho $21$.
+b $n = 5$ nên có $6$ số hạng.
+c $C_5^2 = 10$.
+d $2^5 = 32$.
+=16
+a Hệ số thứ ba là $C_4^2 = 6$, không phải $4$.
+b $1 - 0{,}04 = 0{,}96$.
+c $0{,}96 + 6\cdot0{,}0001 = 0{,}9606$.
+d $0{,}99^4 \approx 0{,}96060$, nhỏ hơn $0{,}961$.
+=17
+B $C_4^1x^3\cdot3 = 12x^3$.
+X 4: Em quên nhân với $3$.
+=18
+B $C_6^k(2x)^{6 - k}\left(-\dfrac1x\right)^k$: số mũ của $x$ là $6 - 2k = 0$ nên $k = 3$.
+B $C_6^3\cdot2^3\cdot(-1)^3 = 20\cdot8\cdot(-1) = -160$.
+X 160: Em quên dấu âm: $(-1)^3 = -1$.
+X -20: Em quên nhân $2^3$.
+=19
+B Thay $x = 1$: $(3 - 1)^5 = 32$.
+X 243: Em quên số $-1$.
+=20
+B Trong $(1 + x)^4$: $C_4^4 = 1$. Trong $(1 + x)^5$: $C_5^4 = 5$. Tổng: $6$.
+X 5: Em quên số hạng $x^4$ của $(1 + x)^4$.
+=21
+B $C_5^2a^2 = 10a^2 = 90$ nên $a^2 = 9$.
+B $a > 0$ nên $a = 3$.
+X 9: Đó là $a^2$.
+=22
+B $(1 - x)^2(1 + x)^4 = (1 - x^2)^2(1 + x)^2$.
+B $(1 - 2x^2 + x^4)(1 + 2x + x^2)$: $x^3$ chỉ tạo từ $-2x^2\cdot2x = -4x^3$.
+X 4: Em quên dấu âm.

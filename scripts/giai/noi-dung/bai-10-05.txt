@@ -1,0 +1,126 @@
+=1
+1 Sin của góc từ $0^\circ$ đến $180^\circ$ không âm.
+2 Đó là $\sin 60^\circ$ hoặc $\sin 120^\circ$.
+3 Đó là $\cos 150^\circ$.
+T Hai góc bù nhau: $\sin(180^\circ - \alpha) = \sin\alpha$.
+V lg 30; 150
+=2
+1 Đó là $\cos 60^\circ$. Góc tù có cos âm.
+2 Đó là $\cos 150^\circ$.
+3 Đó là $\sin 120^\circ$.
+T Hai góc bù nhau: $\cos(180^\circ - \alpha) = -\cos\alpha$.
+V lg 60; 120
+=3
+1 Em đổi chỗ dấu của sin và cos.
+2 $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$: tử dương, mẫu âm nên âm.
+3 $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$: tử âm, mẫu dương nên âm.
+V lg 130 | tan
+=4
+B $\cos^2\alpha = 1 - \sin^2\alpha = 1 - \tfrac9{25} = \tfrac{16}{25}$.
+B Góc tù nên cos âm: $\cos\alpha = -\tfrac45$.
+1 Góc tù thì cos phải âm.
+2 Em lấy lại giá trị của sin rồi đổi dấu.
+3 Đó là $|\tan\alpha|$.
+V lg 143.1301 | ghi sin α = 3/5, góc tù nên cos α = −4/5
+=5
+1 $\sin30^\circ\cos60^\circ$ chỉ bằng $\tfrac14$, chưa phải cả tổng.
+2 Em nhân nhầm $\sin60^\circ$ với $\cos30^\circ$: tích này là $\tfrac34$.
+3 Em trừ hai số hạng hoặc nhầm $\cos60^\circ$.
+V bang góc & 30° & 60° ; sin & 1/2 & √3/2 ; cos & √3/2 & 1/2
+=6
+B $\dfrac1{\cos^2\alpha} = 1 + \tan^2\alpha = 5$ nên $\cos^2\alpha = \tfrac15$.
+B $\tan\alpha < 0$ nên $\alpha$ là góc tù, $\cos\alpha = -\tfrac{\sqrt5}5$.
+1 Góc tù có cos âm.
+2 Đó là giá trị đối của $\sin\alpha = \tfrac{2\sqrt5}5$.
+3 Đó là $\sin\alpha$.
+V lg 116.565 | tan | ghi tan α = −2
+=7
+1 Sin của hai góc bù nhau bằng nhau, không đối nhau.
+2 $\cos\alpha$ là sin của góc phụ $90^\circ - \alpha$.
+3 $-\cos\alpha$ là $\cos(180^\circ - \alpha)$.
+V lg 40; 140
+=8
+B $(\sin\alpha + \cos\alpha)^2 = 1 + 2\sin\alpha\cos\alpha = \tfrac14$.
+B $\sin\alpha\cos\alpha = \tfrac12\left(\tfrac14 - 1\right) = -\tfrac38$.
+1 $\tfrac14 - 1$ là số âm.
+2 Em quên chia $2$.
+3 Em quên trừ $1$: lấy $\tfrac14 : 2$.
+=9
+B $\cos(180^\circ - x) = -\cos x$.
+B Ghép cặp $0^\circ$ với $180^\circ$, $20^\circ$ với $160^\circ$, $40^\circ$ với $140^\circ$, $60^\circ$ với $120^\circ$, $80^\circ$ với $100^\circ$: mỗi cặp bằng $0$.
+1 Em quên số hạng $\cos180^\circ = -1$.
+2 Em quên số hạng $\cos0^\circ = 1$.
+3 $\cos0^\circ + \cos180^\circ = 1 - 1 = 0$, không phải $2$.
+V lg 20; 160; 60; 120
+=10
+1 Nửa đường tròn phía trên trục hoành nên tung độ dương; góc tù nên hoành độ âm.
+2 Đó là điểm ứng với góc $45^\circ$.
+3 Đó là điểm ứng với góc $120^\circ$.
+T $M(\cos\alpha;\,\sin\alpha)$
+V lg 135
+=11
+B Bình phương: $1 + 2\sin\alpha\cos\alpha = \tfrac1{25}$ nên $\sin\alpha\cos\alpha = -\tfrac{12}{25}$.
+B $\sin\alpha$, $\cos\alpha$ là nghiệm của $t^2 - \tfrac15t - \tfrac{12}{25} = 0$: $t = \tfrac45$ hoặc $t = -\tfrac35$.
+B $\sin\alpha > 0$ nên $\sin\alpha = \tfrac45$, $\cos\alpha = -\tfrac35$, $\tan\alpha = -\tfrac43$.
+1 Em đổi chỗ sin và cos; khi đó $\sin\alpha = -\tfrac35 < 0$, không được.
+2 Tích sin và cos âm nên tan âm.
+3 Tích sin và cos âm nên tan âm.
+V lg 126.87 | tan | ghi sin α = 4/5, cos α = −3/5
+=12
+B $(3\sin\alpha + 4\cos\alpha)^2 \le (3^2 + 4^2)(\sin^2\alpha + \cos^2\alpha) = 25$.
+B $P \le 5$. Dấu bằng khi $\sin\alpha = \tfrac35$, $\cos\alpha = \tfrac45$.
+1 $7$ cần $\sin\alpha = \cos\alpha = 1$, không thể cùng xảy ra.
+2 $4$ là giá trị tại $\alpha = 0^\circ$, chưa lớn nhất.
+3 $3$ là giá trị tại $\alpha = 90^\circ$.
+V dt 3sin(pi*x/180)+4cos(pi*x/180) @ [0,180] | diem (36.87,5) | khung -20 195 -5 6.5 | giong | ghi trục ngang tính bằng độ
+=13
+a $\sin120^\circ = \sin60^\circ = \tfrac{\sqrt3}2$.
+b $\cos120^\circ = -\cos60^\circ = -\tfrac12$.
+c $\tan120^\circ = -\tan60^\circ = -\sqrt3$.
+d $\tfrac34 - \tfrac14 = \tfrac12$.
+V lg 120 | tan
+=14
+a Cos âm nên $\alpha$ là góc tù.
+b $\sin^2\alpha = 1 - \tfrac19 = \tfrac89$, sin dương nên $\sin\alpha = \tfrac{2\sqrt2}3$.
+c $\tan\alpha = \tfrac{2\sqrt2}3 : \left(-\tfrac13\right) = -2\sqrt2$.
+d $\cot\alpha = \dfrac1{-2\sqrt2} = -\tfrac{\sqrt2}4$.
+V lg 109.4712 | tan | ghi cos α = −1/3
+=15
+a $A$ và $B + C$ bù nhau nên sin bằng nhau: $\sin A = \sin(B + C)$.
+b Hai góc bù nhau có cos đối nhau: $\cos A = -\cos(B + C)$.
+c $\hat A = 120^\circ$ thì $\hat B < 60^\circ$ là góc nhọn nên $\cos B > 0$.
+d $\sin(B + C) = \sin A = \sqrt{1 - 0{,}36} = 0{,}8$.
+=16
+a Tung độ của $M$ là $\sin\alpha$.
+b Góc tù thì $M$ nằm bên trái trục tung.
+c $\cos\alpha = -\tfrac12$ trong nửa đường tròn chỉ có $\alpha = 120^\circ$.
+d $M$ đi từ phải sang trái nên hoành độ giảm từ $1$ xuống $-1$.
+V lg 45; 120
+=17
+B $\sin^2 45^\circ = \tfrac12$, $\cos60^\circ = \tfrac12$.
+B $4\cdot\tfrac12 + 2\cdot\tfrac12 = 3$.
+X 3,83: Em quên bình phương $\sin45^\circ$.
+=18
+B $\sin\alpha = \sqrt{1 - 0{,}36} = 0{,}8$.
+B $\tan\alpha = \dfrac{0{,}8}{-0{,}6} = -\tfrac43$.
+B $10\cdot0{,}8 + 3\cdot\left(-\tfrac43\right) = 8 - 4 = 4$.
+X 12: Góc tù có tan âm.
+V lg 126.87 | tan
+=19
+B $\cos^2\alpha = 1 - \tfrac19 = \tfrac89$.
+B $9\cdot\tfrac89 + 3\cdot\tfrac13 = 8 + 1 = 9$.
+=20
+B Chia cả tử và mẫu cho $\cos\alpha$: $P = \dfrac{\tan\alpha + 1}{\tan\alpha - 1}$.
+B $P = \dfrac{3 + 1}{3 - 1} = 2$.
+X 0,5: Em lật ngược tử và mẫu.
+=21
+B Bình phương: $1 - 2\sin\alpha\cos\alpha = \tfrac1{25}$.
+B $\sin\alpha\cos\alpha = \tfrac{12}{25}$ nên đáp số là $12$.
+X -12: Bình phương của hiệu có $-2\sin\alpha\cos\alpha$.
+X 24: Em quên chia $2$.
+=22
+B $P^2 \le (1 + 3)(\sin^2\alpha + \cos^2\alpha) = 4$ nên $P \le 2$.
+B Dấu bằng khi $\dfrac{\sin\alpha}1 = \dfrac{\cos\alpha}{\sqrt3}$, tức $\tan\alpha = \tfrac1{\sqrt3}$.
+B $\alpha = 30^\circ$.
+X 60: Em lật ngược tỉ số, $\tan60^\circ = \sqrt3$.
+V dt sin(pi*x/180)+1.732cos(pi*x/180) @ [0,180] | diem (30,2) | khung -20 195 -2.3 2.8 | giong | ghi trục ngang tính bằng độ

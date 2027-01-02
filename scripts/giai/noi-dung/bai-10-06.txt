@@ -1,0 +1,135 @@
+=1
+1 Trước $2bc\cos A$ là dấu trừ.
+2 Em thiếu hệ số $2$.
+3 Định lí côsin dùng cos, không dùng sin.
+T Khi $\hat A = 90^\circ$ thì $\cos A = 0$, trở về định lí Pythagore.
+V mp A(2,4); B(0,0); C(5,0); doan ABC; doan CA; doan AB nhan c; doan AC nhan b; doan BC nhan a; goc CAB A | an
+=2
+1 Tỉ số bằng đường kính $2R$, không phải $R$.
+2 Sin nằm ở mẫu.
+3 Định lí sin dùng sin, không dùng cos.
+T $\dfrac a{\sin A} = \dfrac b{\sin B} = \dfrac c{\sin C} = 2R$
+=3
+B $a^2 = 3^2 + 5^2 - 2\cdot3\cdot5\cdot\cos60^\circ = 34 - 15 = 19$.
+B $a = \sqrt{19} \approx 4{,}36$.
+1 $7$ là khi góc $A = 120^\circ$: em cộng thay vì trừ.
+2 $\sqrt{34}$ là khi góc $A = 90^\circ$.
+3 Kiểm tra: $4^2 = 16$, khác $19$.
+V mp A(0,0); B(5,0); C(1.5,2.598); da ABC; doan AB nhan 5; doan AC nhan 3; dam BC nhan a; goc BAC 60° | an
+=4
+B $S = \tfrac12bc\sin A = \tfrac12\cdot4\cdot6\cdot\tfrac12 = 6$.
+1 Em quên hệ số $\tfrac12$.
+2 Em dùng $\cos30^\circ$ thay cho $\sin30^\circ$.
+3 Em nhân thừa $\tfrac12$.
+V mp A(0,0); B(6,0); C(3.464,2); H(3.464,0); da ABC; doan AB nhan 6; doan AC nhan 4; doan BC; dut CH nhan 2; vuong CHB; goc BAC 30° | an
+=5
+B $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc} = \dfrac{25 + 9 - 49}{30} = -\tfrac12$.
+B $\hat A = 120^\circ$.
+1 Em bỏ dấu trừ: $\cos60^\circ = +\tfrac12$.
+2 $\cos150^\circ = -\tfrac{\sqrt3}2$.
+3 $\cos135^\circ = -\tfrac{\sqrt2}2$.
+V mp A(0,0); B(3,0); C(-2.5,4.33); da ABC; doan AB nhan 3; doan AC nhan 5; doan BC nhan 7; goc BAC 120° | an
+=6
+B $2R = \dfrac a{\sin A} = \dfrac6{0{,}5} = 12$ nên $R = 6$.
+1 Em nhân $6$ với $\sin30^\circ$.
+2 $12$ là đường kính.
+3 Em dùng $\cos30^\circ$.
+V mp O(0,0); A(-3,5.196); B(-3,-5.196); C(3,-5.196); tron O 6; doan ABC; doan CA; dam BC nhan 6; dut OC nhan R; goc BAC 30° | an
+=7
+B $5^2 + 12^2 = 13^2$ nên tam giác vuông, $S = \tfrac12\cdot5\cdot12 = 30$.
+B $p = \tfrac{5 + 12 + 13}2 = 15$, $r = \dfrac Sp = 2$.
+1 Em chia $S$ cho một số nhỏ hơn $p$; kiểm tra: $4\cdot15 = 60 \ne 30$.
+2 $6{,}5$ là bán kính đường tròn ngoại tiếp.
+3 Kiểm tra: $3\cdot15 = 45 \ne 30$.
+V mp A(0,0); B(12,0); C(0,5); I(2,2); doan ABC; doan CA; tron I 2; vuong BAC; doan AB nhan 12; doan AC nhan 5 | an
+=8
+B $p = \tfrac{13 + 14 + 15}2 = 21$.
+B $S = \sqrt{21\cdot8\cdot7\cdot6} = 84$.
+1 Em chia thừa $2$.
+2 Em nhân thừa $2$.
+3 Kiểm tra lại tích dưới căn: $21\cdot8\cdot7\cdot6 = 7056 = 84^2$.
+V mp B(0,0); C(14,0); A(5,12); H(5,0); da ABC; doan AB nhan 13; doan AC nhan 15; doan BC nhan 14; dut AH nhan 12; vuong AHB | an
+=9
+B $\hat C = 180^\circ - 60^\circ - 70^\circ = 50^\circ$.
+B $AC = \dfrac{AB\sin B}{\sin C} = \dfrac{100\sin70^\circ}{\sin50^\circ} \approx 122{,}7$ m.
+1 $113$ m là độ dài $BC$: em dùng $\sin60^\circ$.
+2 Kiểm tra lại: cần $\sin70^\circ$ ở tử và $\sin50^\circ$ ở mẫu.
+3 $94$ m là $100\sin70^\circ$, em quên chia $\sin50^\circ$.
+V mp A(0,0); B(100,0); C(61.33,106.23); da ABC; doan AB nhan 100 m; dam AC nhan ?; doan BC; goc BAC 60°; goc CBA 70°; goc ACB 50° | an
+=10
+B $m_a^2 = \dfrac{2b^2 + 2c^2 - a^2}4 = \dfrac{32 + 72 - 64}4 = 10$.
+B $m_a = \sqrt{10}$.
+1 Em quên lấy căn bậc hai.
+2 Em tính sai tử số: $32 + 72 - 64 = 40$.
+3 Kiểm tra: $(2\sqrt6)^2 = 24$, khác $10$.
+V mp B(0,0); C(8,0); A(5.25,2.905); M(4,0); da ABC; doan AB nhan 6; doan AC nhan 4; doan BM; doan MC; dam AM nhan ?; chu (4,-0.8) BC=8 | an
+=11
+B $c^2 = 12 + 4 - 2\cdot2\sqrt3\cdot2\cdot\tfrac{\sqrt3}2 = 4$ nên $c = 2 = b$.
+B Cân tại $A$: $\hat B = \hat C = 30^\circ$ nên $\hat A = 120^\circ$.
+1 Ba cạnh $2\sqrt3;\,2;\,2$ không bằng nhau.
+2 $a^2 = 12$ khác $b^2 + c^2 = 8$.
+3 Hai cạnh bằng nhau là $b$ và $c$, chung đỉnh $A$.
+V mp A(0,1); B(-1.732,0); C(1.732,0); da ABC; doan AB nhan 2; doan AC nhan 2; doan BC; goc ACB 30°; goc CBA 30°; goc BAC 120° | an
+=12
+B Sau $2$ giờ: $OA = 80$ km, $OB = 60$ km.
+B $AB^2 = 80^2 + 60^2 - 2\cdot80\cdot60\cdot\tfrac12 = 5200$.
+B $AB = 20\sqrt{13} \approx 72{,}1$ km.
+1 $100$ km là khi hai hướng vuông góc.
+2 Em cộng thay vì trừ, ứng với góc $120^\circ$.
+3 Em quên nhân với $2$ giờ.
+V mp O(0,0); A(80,0); B(30,51.96); da OAB; doan OA nhan 80; doan OB nhan 60; dam AB nhan ?; goc AOB 60° | an
+=13
+a $BC^2 = 25 + 64 - 2\cdot5\cdot8\cdot\tfrac12 = 49$.
+b $S = \tfrac12\cdot5\cdot8\cdot\tfrac{\sqrt3}2 = 10\sqrt3$, em quên hệ số $\tfrac12$.
+c $R = \dfrac7{2\sin60^\circ} = \dfrac7{\sqrt3} = \dfrac{7\sqrt3}3$.
+d $p = 10$ nên $r = \dfrac{10\sqrt3}{10} = \sqrt3$.
+V mp A(0,0); B(5,0); C(4,6.928); da ABC; doan AB nhan 5; doan AC nhan 8; doan BC nhan 7; goc BAC 60° | an
+=14
+a Góc ngoài tại $B$: $60^\circ = 30^\circ + \widehat{ACB}$ nên $\widehat{ACB} = 30^\circ$.
+b Tam giác $ABC$ có hai góc $30^\circ$ nên cân tại $B$: $BC = AB = 40$ m.
+c $CH = BC\sin60^\circ = 40\cdot\tfrac{\sqrt3}2 = 20\sqrt3$ m.
+d $BH = 40\cos60^\circ = 20$ m nên $AH = 60$ m.
+V mp A(0,0); B(40,0); H(60,0); C(60,34.64); doan AB nhan 40; doan BH nhan 20; doan AC; doan BC; dam CH; vuong CHB; goc BAC 30°; goc HBC 60° | an
+=15
+a $6^2 + 8^2 = 10^2$ nên góc vuông là $C$, đối diện cạnh $10$.
+b $R$ bằng nửa cạnh huyền: $10 : 2 = 5$.
+c $S = 24$, $p = 12$ nên $r = 2$.
+d Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền: $5$.
+V mp C(0,0); A(8,0); B(0,6); M(4,3); doan CA nhan 8; doan CB nhan 6; doan AM; doan MB; dam CM nhan 5; vuong ACB | an
+=16
+a $180^\circ - 45^\circ - 60^\circ = 75^\circ$.
+b $\hat B < \hat C$ nên $b < c$.
+c $\dfrac bc = \dfrac{\sin45^\circ}{\sin60^\circ} = \dfrac{\sqrt2}{\sqrt3} = \dfrac{\sqrt6}3$.
+d $R = \dfrac{10}{2\sin75^\circ} \approx 5{,}18$; $10{,}35$ là đường kính.
+V mp B(0,0); C(10,0); A(6.34,6.34); da ABC; doan BC nhan 10; doan AB nhan c; doan AC nhan b; goc CBA 45°; goc ACB 60°; goc BAC 75° | an
+=17
+B $\cos C = \dfrac{a^2 + b^2 - c^2}{2ab} = \dfrac{25 + 36 - 49}{60} = 0{,}2$.
+X 0,71: Đó là $\cos A$.
+X 0,54: Đó là $\cos B$.
+=18
+B $p = 9$, $S = \sqrt{9\cdot4\cdot3\cdot2} = \sqrt{216}$.
+B $S = 6\sqrt6 \approx 14{,}7$.
+X 216: Em quên lấy căn bậc hai.
+=19
+B Phần từ tầm mắt trở lên: $30\tan50^\circ \approx 35{,}75$ m.
+B Cộng chiều cao mắt: $35{,}75 + 1{,}6 \approx 37{,}4$ m, làm tròn $37$ m.
+X 36: Em quên cộng $1{,}6$ m.
+X 27: Em dùng cot hoặc quên tan, lấy $30 : \tan50^\circ + 1{,}6$.
+V mp O(0,0); H(30,0); D(30,35.75); K(30,-1.6); E(0,-1.6); doan OH nhan 30; dam HD; doan HK; doan EK; doan EO; doan OD; vuong OHD; goc HOD 50° | an | giau E K
+=20
+B $AB^2 = 200^2 + 180^2 - 2\cdot200\cdot180\cos100^\circ$.
+B $\cos100^\circ \approx -0{,}1736$ nên $AB^2 \approx 84\,903$, $AB \approx 291$ m.
+X 269: Em bỏ qua số hạng chứa $\cos100^\circ$.
+X 245: Cos của góc tù âm nên số hạng cuối phải cộng thêm.
+V mp C(0,0); A(200,0); B(-31.26,177.27); da ABC; doan CA nhan 200; doan CB nhan 180; dam AB nhan ?; goc ACB 100° | an
+=21
+B $4AM^2 = 2AB^2 + 2AC^2 - BC^2$.
+B $64 = 32 + 72 - BC^2$ nên $BC^2 = 40$, $BC \approx 6{,}32$.
+X 40: Em quên lấy căn bậc hai.
+V mp B(0,0); C(6.325,0); A(1.581,3.674); M(3.162,0); da ABC; doan AB nhan 4; doan AC nhan 6; doan BM; doan MC; dam AM nhan 4 | an
+=22
+B $S = \tfrac12bc\sin60^\circ = \tfrac{\sqrt3}4bc = 10\sqrt3$ nên $bc = 40$.
+B $49 = b^2 + c^2 - bc = (b + c)^2 - 3bc$.
+B $(b + c)^2 = 169$ nên $b + c = 13$.
+X 169: Em quên lấy căn bậc hai.
+V mp A(0,0); B(5,0); C(4,6.928); da ABC; doan AB nhan c; doan AC nhan b; doan BC nhan 7; goc BAC 60° | an

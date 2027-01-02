@@ -1,0 +1,127 @@
+=1
+1 Hai pháp tuyến cùng phương nên không cắt nhau.
+2 $\tfrac13 \ne \tfrac12$ nên không trùng nhau.
+3 $2\cdot4 + (-1)\cdot(-2) = 10 \ne 0$.
+T $\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \ne \dfrac{c_1}{c_2}$: hai đường thẳng song song.
+V mp duong 2x-y+1=0 d₁; duong 4x-2y+3=0 d₂ | khung -3 3 -3 5
+=2
+B $d = \dfrac{|3 + 8 - 1|}{\sqrt{9 + 16}} = \dfrac{10}5 = 2$.
+1 Em quên chia cho $\sqrt{a^2 + b^2} = 5$.
+2 Tính lại tử: $3\cdot1 + 4\cdot2 - 1 = 10$.
+3 Tính lại: $10 : 5 = 2$.
+V mp M(1,2); H(-0.2,0.4); duong 3x+4y-1=0; dam MH nhan 2; K(-1,1); vuong MHK | giau H K | khung -3 4 -2 4
+=3
+B Pháp tuyến: $(1;\,-1)$ và $(1;\,0)$.
+B $\cos\varphi = \dfrac{|1|}{\sqrt2\cdot1} = \dfrac{\sqrt2}2$ nên $\varphi = 45^\circ$.
+1 Tích vô hướng hai pháp tuyến bằng $1 \ne 0$.
+2 $\cos60^\circ = \tfrac12$.
+3 $\cos30^\circ = \tfrac{\sqrt3}2$.
+V mp A(3,4); B(5,6); C(3,6); duong x-y+1=0; duong x=3; goc BAC 45° | giau A B C | khung -1 7 -1 7
+=4
+1 Hai pháp tuyến $(1;\,2)$, $(2;\,-1)$ không cùng phương.
+2 Hai pháp tuyến không cùng phương nên cắt nhau.
+3 Tích vô hướng bằng $0$ nên góc là $90^\circ$.
+V mp A(0.2,1.4); B(1.2,3.4); C(2.2,0.4); duong x+2y-3=0; duong 2x-y+1=0; vuong BAC | giau A B C | khung -3 4 -2 5
+=5
+B Cộng hai phương trình: $2x - 2 = 0$ nên $x = 1$, $y = 2$.
+1 Em đổi chỗ hoành độ và tung độ.
+2 Thay vào phương trình sau: $-1 - 4 + 1 \ne 0$.
+3 Thay vào phương trình sau: $3 - 0 + 1 \ne 0$.
+V mp I(1,2); duong x+y-3=0; duong x-y+1=0 | khung -3 5 -2 5
+=6
+B Hai đường có cùng $a$, $b$: $d = \dfrac{|2 - (-8)|}5 = 2$.
+1 Em quên chia cho $5$.
+2 Em lấy $|2| - |-8|$; phải lấy $2 - (-8) = 10$.
+3 Em lấy $\tfrac{|2 - 8|}5$, quên dấu âm của $-8$.
+V mp A(-2,-1); B(-0.8,-2.6); duong 3x-4y+2=0; duong 3x-4y-8=0; dam AB nhan 2 | giau A B | khung -5 5 -5 4
+=7
+B $\dfrac m2 = \dfrac2m$ nên $m^2 = 4$, $m = \pm2$.
+B Với cả hai giá trị tỉ số này khác $\dfrac{-1}3$ nên hai đường song song, không trùng.
+1 $m = -2$: $-2x + 2y - 1 = 0$ và $2x - 2y + 3 = 0$ cũng song song.
+2 $m = 2$: $2x + 2y - 1 = 0$ và $2x + 2y + 3 = 0$ cũng song song.
+3 $m = 0$: $2y - 1 = 0$ và $2x + 3 = 0$ vuông góc.
+=8
+B $\cos\varphi = \dfrac{|2\cdot1 + 1\cdot(-3)|}{\sqrt5\cdot\sqrt{10}} = \dfrac1{5\sqrt2} = \dfrac{\sqrt2}{10}$.
+1 Em cộng $2 + 3 = 5$, quên dấu âm.
+2 $\sqrt5\cdot\sqrt{10} = 5\sqrt2$, không phải $5$.
+3 Em quên nhân $\sqrt5$ ở mẫu.
+T $\cos\varphi = \dfrac{|a_1a_2 + b_1b_2|}{\sqrt{a_1^2 + b_1^2}\sqrt{a_2^2 + b_2^2}}$
+=9
+B $AC = 5$ nằm trên đường $y = 1$, chiều cao từ $B$ là $5 - 1 = 4$.
+B $S = \dfrac12\cdot5\cdot4 = 10$.
+1 Em quên nhân $\tfrac12$.
+2 Em nhân nhầm $\tfrac14$.
+3 Kiểm tra: đáy $6 - 1 = 5$, không phải $6$.
+V mp A(1,1); B(4,5); C(6,1); H(4,1); da ABC; dam BH nhan 4; vuong BHC | giau H
+=10
+B Giao lộ: $x = 2y - 4$ nên $5y = 15$, $y = 3$, $x = 2$.
+B $MI = \sqrt{3^2 + 3^2} = 3\sqrt2$.
+1 Kiểm tra giao lộ $(2;\,3)$: hai hiệu đều bằng $3$.
+2 Em lấy một cạnh và quên căn.
+3 Đó là hiệu hoành độ, chưa phải khoảng cách.
+V mp I(2,3); M(5,6); duong x-2y+4=0; duong 2x+y-7=0; dam IM
+=11
+B $MN = \sqrt{4 + 4} = 2\sqrt2 > 2$.
+B $M$ nằm ngoài đường tròn tâm $N$ bán kính $2$ nên có hai tiếp tuyến.
+1 Một đường khi $MN = 2$.
+2 Không có đường nào khi $MN < 2$.
+3 Từ một điểm kẻ nhiều nhất hai tiếp tuyến tới một đường tròn.
+V mp M(2,1); N(0,3); tron N 2; duong x=2; duong y=1
+=12
+B $\dfrac12\cdot\sqrt{13}\cdot d(M,\,AB) = 5$ nên $d(M,\,AB) = \dfrac{10}{\sqrt{13}}$.
+B Tập các điểm cách $AB$ một khoảng như vậy là hai đường song song với $AB$; mỗi đường cắt $d$ tại một điểm.
+1 Ở hai phía của $AB$ đều có một điểm.
+2 Vô số điểm khi $d$ song song với $AB$ và đúng khoảng cách.
+3 $d$ cắt $AB$ nên khoảng cách nhận mọi giá trị từ $0$.
+V mp A(1,1); B(3,-2); C(3.25,2.625); D(-1.75,0.125); doan AB; duong x-2y+2=0 d; duong 3x+2y-15=0; duong 3x+2y+5=0 | khung -5 6 -4 5 | giau C D
+=13
+a $1\cdot2 + (-2)\cdot1 = 0$.
+b Thay $(2;\,1)$: $2 - 2 + 3 = 3 \ne 0$. Giao điểm là $(1;\,2)$.
+c $\dfrac{|3|}{\sqrt{1 + 4}}$.
+d $\dfrac4{\sqrt5} > \dfrac3{\sqrt5}$.
+V mp O(0,0); I(1,2); duong x-2y+3=0 d₁; duong 2x+y-4=0 d₂ | khung -4 4 -2 5
+=14
+a $4 - (-2) = 6$.
+b $BC$ nằm trên $y = -2$: $2 - (-2) = 4$.
+c $\dfrac12\cdot6\cdot4 = 12$; em quên nhân $\tfrac12$.
+d $AB = \sqrt{9 + 16} = 5$.
+V mp A(1,2); B(-2,-2); C(4,-2); H(1,-2); da ABC; dam AH nhan 4; vuong AHC
+=15
+a $\dfrac{|-24|}5 = 4{,}8$ km.
+b $4{,}8 < 5$ nên đường bay cắt vùng quét.
+c Hình chiếu của $O$: $t(3;\,4)$ với $25t = 24$.
+d $2\sqrt{5^2 - 4{,}8^2} = 2{,}8$ km.
+V mp O(0,0); H(2.88,3.84); tron O 5; duong 3x+4y-24=0; dam OH nhan 4,8 | giau H
+=16
+a Thay $(2;\,1)$: $2m + 1 - 2m - 1 = 0$.
+b $m = 1$: pháp tuyến $(1;\,1)$ và $(1;\,-1)$ vuông góc.
+c $d(O,\,d) \le OA = \sqrt5$.
+d $m = 0$: $y = 1$, khoảng cách bằng $1$.
+V mp O(0,0); A(2,1); duong x+y-3=0; duong y-1=0; duong 2x+y-5=0; dam OA | khung -2 5 -2 5 | ghi mọi đường đều qua A; xa O nhất khi vuông góc với OA
+=17
+B $d = \dfrac{|15 + 36 + 4|}{13} = \dfrac{55}{13} \approx 4{,}23$.
+X 1,31: Em tính $-12\cdot(-3) = -36$; hai dấu âm cho $+36$.
+=18
+B $\cos\varphi = \dfrac{|1\cdot1|}{2\cdot1} = \dfrac12$ nên $\varphi = 60^\circ$.
+X 30: Đó là góc giữa đường thẳng đầu và trục hoành.
+V mp A(1,1.155); B(1,3.155); C(2.732,2.155); duong x-1.732y+1=0 d; duong x=1; goc BAC 60° | giau A B C | khung -2 4 -1 4
+=19
+B $\dfrac{|7 + m|}5 = 2$ nên $|7 + m| = 10$.
+B $m = 3$ hoặc $m = -17$; lấy $m > 0$: $m = 3$.
+X -17: Đề yêu cầu $m > 0$.
+=20
+B Các đỉnh: $(0;\,0)$, $(4;\,0)$, $(0;\,6)$.
+B $S = \dfrac12\cdot4\cdot6 = 12$.
+X 24: Em quên nhân $\tfrac12$.
+V mp O(0,0); A(4,0); B(0,6); da OAB; duong 3x+2y-12=0
+=21
+B Đường ngắn nhất là đường vuông góc.
+B $d = \dfrac{|1 + 4 - 10|}{\sqrt5} = \sqrt5 \approx 2{,}24$.
+X 5: Em quên chia cho $\sqrt5$.
+V mp A(1,2); H(2,4); K(4,3); duong x+2y-10=0; dam AH; vuong AHK | giau H K | khung -1 8 -1 6
+=22
+B $AB$: $4x - 3y + 5 = 0$, $AB = 5$.
+B $S = \dfrac12\cdot5\cdot\dfrac{|4x + 5|}5 \le 10$ nên $|4x + 5| \le 20$.
+B $-6{,}25 \le x \le 3{,}75$: từ $-6$ đến $3$ có $10$ số nguyên.
+X 9: Em quên số $0$.
+V mp A(1,3); B(4,7); M(-6.25,0); N(3.75,0); doan AB; duong 4x-3y+5=0; dam MN | giau M N

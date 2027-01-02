@@ -21,6 +21,7 @@
 .ve-svg .ve-d.dung text{fill:var(--ok)}.ve-svg .ve-d.sai text{fill:var(--accent)}
 .ve-giong line,.ve-giong1{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
 .ve-ke{stroke:var(--edge);stroke-width:1.2;fill:none}.ve-ke.mo{stroke:var(--line);stroke-dasharray:3 3}
+.ve-gay{stroke:var(--ink);stroke-width:1.5;fill:none}
 .ve-mten{stroke:var(--muted);stroke-width:1.9}
 .ve-svg .duong{fill:var(--ok)}.ve-svg .amt{fill:var(--accent)}.ve-c.duong,.ve-c.amt{fill:none!important}
 .ve-svg text.duong,.ve-svg text.amt{font-size:18px;font-weight:700}

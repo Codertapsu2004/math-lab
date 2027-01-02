@@ -1,0 +1,120 @@
+=1
+1 $36$ là khi gieo hai con xúc xắc.
+2 Em cộng $6 + 6$; đề chỉ gieo một con.
+3 Mỗi mặt là một kết quả khác nhau.
+=2
+1 Đó là không gian mẫu của một lần gieo.
+2 $SN$ và $NS$ là hai kết quả khác nhau.
+3 Còn thiếu $SS$ và $NN$.
+V cay S 1/2 (S 1/2, N 1/2); N 1/2 (S 1/2, N 1/2)
+=3
+1 Có $3$ mặt chẵn: $2, 4, 6$.
+2 $\tfrac16$ là xác suất của một mặt cụ thể.
+3 Chỉ có $3$ mặt chẵn trong $6$ mặt.
+V bang mặt & 1 & 2 & 3 & 4 & 5 & 6 ; số chấm & lẻ & chẵn! & lẻ & chẵn! & lẻ & chẵn!
+=4
+1 Đó là xác suất lấy bi đỏ.
+2 Mẫu là tổng số bi $8$, không phải số bi đỏ.
+3 Em lấy $1$ chia số bi xanh.
+T $P(A) = \dfrac{n(A)}{n(\Omega)}$
+=5
+1 Xác suất hai biến cố đối có tổng bằng $1$.
+2 Xác suất không vượt quá $1$.
+3 Biến cố đối có thể xảy ra vì $P(A) < 1$.
+T $P(\overline A) = 1 - P(A)$
+=6
+1 Số kết quả có tổng $7$ là $6$, không phải $7$.
+2 $5$ là số kết quả có tổng $6$ hoặc tổng $8$.
+3 Em coi $(1;6)$ và $(6;1)$ là một.
+V luoi i+j=7
+=7
+B $n(\Omega) = C_7^2 = 21$, số cách chọn $2$ nữ: $C_3^2 = 3$.
+B $\dfrac3{21} = \dfrac17$.
+1 Đó là tỉ lệ nữ trong nhóm.
+2 Đó là xác suất chọn được $2$ nam ($\tfrac6{21}$).
+3 Số cách chọn $2$ nữ là $3$, không phải $1$.
+=8
+1 Em cộng $10 + 6 = 16$, quên trừ các số chia hết cho $15$.
+2 Kiểm tra: có $14$ số, không phải $15$.
+3 Có $14$ số, em trừ thừa.
+V ven 8 2 4 | ten Bội của 3, Bội của 5 | ngoai 16 | to a giao b
+=9
+B Biến cố đối: cả ba mặt ngửa, xác suất $\dfrac18$.
+B $1 - \dfrac18 = \dfrac78$.
+1 Đó là xác suất của biến cố đối.
+2 Đó là xác suất có đúng một mặt sấp.
+3 Chỉ đúng với một đồng xu.
+V bang số mặt sấp & 0 & 1! & 2! & 3! ; số kết quả & 1 & 3! & 3! & 1!
+=10
+B Tất cả: $5! = 120$. Hai nữ cạnh nhau: $4!\cdot2 = 48$.
+B $\dfrac{48}{120} = \dfrac25$.
+1 Em quên nhân $2$ vì hai nữ đổi chỗ được.
+2 Đó là xác suất hai nữ không đứng cạnh nhau.
+3 Kiểm tra: $48 \ne 60$.
+=11
+B Có $C_6^3 = 20$ tam giác, trong đó $2$ tam giác đều.
+B $\dfrac2{20} = \dfrac1{10}$.
+1 Em chỉ đếm một tam giác đều.
+2 Số tam giác đều là $2$, không phải $4$.
+3 Số tam giác đều là $2$, không phải $6$.
+V mp A(2,0); B(1,1.732); C(-1,1.732); D(-2,0); E(-1,-1.732); F(1,-1.732); doan ABCDEFA; dam AC; dam CE; dam EA; dut BD; dut DF; dut FB | an
+=12
+B Chia theo số dư khi chia cho $3$: mỗi nhóm có $3$ số.
+B Cùng một nhóm: $3$ cách. Mỗi nhóm một số: $27$ cách. Tổng: $30$.
+B $\dfrac{30}{C_9^3} = \dfrac{30}{84} = \dfrac5{14}$.
+1 $\tfrac13$ là tỉ lệ số chia hết cho $3$, không áp dụng cho tổng.
+2 Em chỉ tính trường hợp ba số cùng nhóm.
+3 Em đếm thiếu cách chọn mỗi nhóm một số.
+V bang dư 0 & 3 & 6 & 9 ; dư 1 & 1 & 4 & 7 ; dư 2 & 2 & 5 & 8
+=13
+a $6\cdot6 = 36$.
+b Có $6$ kết quả bằng nhau: $\dfrac6{36} = \dfrac16$.
+c $(5;6)$, $(6;5)$, $(6;6)$: $\dfrac3{36} = \dfrac1{12}$.
+d Tích lẻ khi cả hai đều lẻ: $\dfrac9{36}$.
+V luoi i=j
+=14
+a $C_{15}^3 = 455$.
+b $C_4^3 + C_5^3 + C_6^3 = 4 + 10 + 20 = 34$.
+c $\dfrac{4\cdot5\cdot6}{455} = \dfrac{120}{455} = \dfrac{24}{91}$; em chia thừa cho $3$.
+d $\dfrac{C_{11}^3}{455} = \dfrac{165}{455} = \dfrac{33}{91}$.
+=15
+a $\dfrac{15}{25} = 0{,}6$.
+b $\dfrac{15 + 12 - 5}{25} = \dfrac{22}{25} = 0{,}88$.
+c $1 - 0{,}88 = 0{,}12$.
+d $\dfrac{12 - 5}{25} = 0{,}28$.
+V ven 10 5 7 | ten Toán, Văn | ngoai 3
+=16
+a $10\cdot10\cdot10$.
+b $\dfrac{10\cdot9\cdot8}{1000} = 0{,}72$.
+c Biến cố đối của câu b: $1 - 0{,}72$.
+d Không gian mẫu có $1000$ phần tử nên là $\dfrac1{1000}$.
+V o 10 9 8 | viec Chữ số đầu; Chữ số giữa; Chữ số cuối
+=17
+B Có $5$ kết quả: $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$, $(6;2)$.
+B $\dfrac5{36} \approx 0{,}14$.
+X 0,17: Đó là xác suất tổng bằng $7$.
+V luoi i+j=8
+=18
+B Không có nữ nào: $\dfrac{C_6^3}{C_{10}^3} = \dfrac{20}{120} = \dfrac16$.
+B $1 - \dfrac16 \approx 0{,}83$.
+X 0,17: Đó là xác suất không có nữ nào.
+X 0,5: Đó là xác suất có đúng $1$ nữ.
+V bang số nữ & 0 & 1! & 2! & 3! ; số cách & 20 & 60! & 36! & 4!
+=19
+B Có $9$ số: $11;\,22;\ldots;\,99$, trong $90$ số.
+B $\dfrac9{90} = 0{,}1$.
+X 0,09: Số có hai chữ số là từ $10$ đến $99$: $90$ số, không phải $100$.
+=20
+B Coi $3$ quyển Văn là một khối: $5!\cdot3! = 720$.
+B $\dfrac{720}{7!} = \dfrac17 \approx 0{,}14$.
+X 0,02: Em quên nhân $3!$ cách xếp trong khối.
+=21
+B Tích lẻ khi cả hai thẻ lẻ: $C_3^2 = 3$ trong $C_5^2 = 10$ cách.
+B $1 - 0{,}3 = 0{,}7$.
+X 0,3: Đó là xác suất tích là số lẻ.
+V luoi cos(pi*i*j/2)^2=1 | co 5 5 | cap | ghi ba ô trắng là các cặp có tích lẻ
+=22
+B Số cách rút không ai trúng thiệp của mình: $6!\left(\dfrac1{2!} - \dfrac1{3!} + \dfrac1{4!} - \dfrac1{5!} + \dfrac1{6!}\right) = 265$.
+B $\dfrac{265}{720} \approx 0{,}37$.
+X 0,63: Đó là xác suất có ít nhất một bạn rút trúng thiệp của mình.
+X 0,33: $\left(\tfrac56\right)^6 \approx 0{,}33$ coi các lượt rút độc lập, nhưng thiệp đã rút thì không còn trong hộp.

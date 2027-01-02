@@ -180,7 +180,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "b) Sai: = |\\vec a|^2 - |\\vec b|^2 = 0\\). c) \\(|\\vec a + \\vec b|^2 = 25 + 25 + 0 = 50\\). d) \\((\\vec a + \\vec b)\\cdot(\\vec a - \\vec"
+   "sol": "b) Sai, đúng là: \\(|\\vec a| = |\\vec b| = 5\\). c) \\(|\\vec a + \\vec b|^2 = 25 + 25 + 0 = 50\\). d) \\((\\vec a + \\vec b)\\cdot(\\vec a - \\vec b) = |\\vec a|^2 - |\\vec b|^2 = 0\\)."
   },
   {
    "lv": [

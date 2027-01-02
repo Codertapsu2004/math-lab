@@ -50,7 +50,7 @@ export function dep(v: number): string {
   if (a < 1e-9) return '0';
   if (gan(a, Math.round(a))) return s + Math.round(a);
   for (const k of [10, 100]) if (gan(a * k, Math.round(a * k)) && a >= 1 && k === 10) return s + (Math.round(a * 10) / 10).toString().replace('.', ',');
-  for (let q = 2; q <= 64; q++) { const p = a * q; if (Math.abs(p - Math.round(p)) < 1e-7) return s + Math.round(p) + '/' + q; }
+  for (let q = 2; q <= 64; q++) { const p = a * q; if (Math.abs(p - Math.round(p)) < 1e-7) return q > 12 && a >= 1 && gan(a * 1000, Math.round(a * 1000)) ? s + (Math.round(a * 1000) / 1000).toString().replace('.', ',') : s + Math.round(p) + '/' + q; }
   for (let q = 1; q <= 12; q++) { const p = a * q / Math.PI; if (Math.abs(p - Math.round(p)) < 1e-7 && Math.round(p)) { const g = ucln(Math.round(p), q), P = Math.round(p) / g, Q = q / g; return s + (P === 1 ? '' : P) + 'π' + (Q === 1 ? '' : '/' + Q); } }
   if (gan(a, Math.E)) return s + 'e'; if (gan(a, 1 / Math.E)) return s + '1/e';
   for (let q = 1; q <= 12; q++) { const r = a * a * q * q; if (Math.abs(r - Math.round(r)) < 1e-6 && r < 1e5) { let n = Math.round(r), k = 1; for (let d = Math.floor(Math.sqrt(n)); d > 1; d--) if (n % (d * d) === 0) { n /= d * d; k = d; break; } const g = ucln(k, q), K = k / g, Q = q / g; if (n === 1) return s + K + (Q === 1 ? '' : '/' + Q); return s + (K === 1 ? '' : K) + '√' + n + (Q === 1 ? '' : '/' + Q); } }
@@ -59,10 +59,11 @@ export function dep(v: number): string {
   return s + (Math.round(a * 100) / 100).toString().replace('.', ',');
 }
 /** Số trên trục số: phân số quen thuộc thì giữ, còn lại viết thập phân. */
-export const soTruc = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && Math.abs(a * 10 - Math.round(a * 10)) < 1e-7 && Math.abs(a * 2 - Math.round(a * 2)) > 1e-7) return (v < 0 ? '−' : '') + (Math.round(a * 10) / 10).toString().replace('.', ','); const u = phanSo(v), m = /\/(\d+)$/.exec(u); if (!m || +m[1] > 12) for (let k = 2; k <= 7; k++) { const t = a * 10 ** k; if (Number.isFinite(v) && Math.abs(t - Math.round(t)) < 1e-5) return (v < 0 ? '−' : '') + (Math.round(t) / 10 ** k).toString().replace('.', ','); } return u; };
+export const soTruc = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && Math.abs(a * 10 - Math.round(a * 10)) < 1e-7 && Math.abs(a * 2 - Math.round(a * 2)) > 1e-7) return (v < 0 ? '−' : '') + (Math.round(a * 10) / 10).toString().replace('.', ','); const u = phanSo(v), m = /\/(\d+)$/.exec(u); if (!m || +m[1] > 12 || a > 90) for (let k = 2; k <= 7; k++) { const t = a * 10 ** k; if (Number.isFinite(v) && Math.abs(t - Math.round(t)) < 1e-5) return (v < 0 ? '−' : '') + (Math.round(t) / 10 ** k).toString().replace('.', ','); } return u; };
 /** Như dep nhưng ưu tiên phân số: dùng trong bảng biến thiên, bảng xét dấu, trục số. */
 export const phanSo = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && !CACH.thapPhan && !gan(a, Math.round(a))) for (let q = 2; q <= 12; q++) { const p = a * q; if (Math.abs(p - Math.round(p)) < 1e-7) return (v < 0 ? '−' : '') + Math.round(p) + '/' + q; } return dep(v); };
-export const diemChu = (p: number[]) => `(${p.map(dep).join('; ')})`;
+export const toaDo = (v: number) => { const t = Math.abs(v) * 1e4; return !CACH.thapPhan && Number.isFinite(v) && t > 0.5 && Math.abs(t - Math.round(t)) < 1e-5 ? (v < 0 ? '−' : '') + (Math.round(t) / 1e4).toString().replace('.', ',') : dep(v); };
+export const diemChu = (p: number[]) => `(${p.map(toaDo).join('; ')})`;
 
 /** Viết biểu thức gõ máy thành chữ hiện trên hình: mũ nhỏ, dấu trừ dài, dấu bất đẳng thức. */
 const MU = '⁰¹²³⁴⁵⁶⁷⁸⁹';

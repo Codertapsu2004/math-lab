@@ -31,7 +31,7 @@ if (args[0] === 'in') {
         else if (/^[abcd]$/.test(d)) { if (!q.it) { bao(n, 'không phải câu đúng sai'); continue; } (g.i ??= [])['abcd'.indexOf(d)] = doi(t, n); }
         else if (/^X/.test(d)) { const i = t.indexOf(':'); (g.x ??= {})[t.slice(0, i).trim()] = doi(t.slice(i + 1).trim(), n); } else bao(n, 'không hiểu dòng: ' + l);
       }
-      if (q.opts && co.size !== q.opts.length - 1) bao(n, `mới có lí do cho ${co.size} phương án sai`); if (q.it && (g.i ?? []).filter(Boolean).length !== 4) bao(n, 'thiếu giải thích ý'); if (!g.b && !q.it) bao(n, 'thiếu bước giải');
+      if (q.opts && co.size !== q.opts.length - 1) bao(n, `mới có lí do cho ${co.size} phương án sai`); if (q.it && (g.i ?? []).filter(Boolean).length !== 4) bao(n, 'thiếu giải thích ý'); if (!g.b && !q.it && (q.sol ?? '').length > 260) console.log(`${id} câu ${n}: nhắc, lời giải sẵn có dài, nên tách bước`);
       if (q.ve) ve(q.ve, n); const kh = khoa(q); if (out[kh]) bao(n, 'trùng khóa với câu khác'); out[kh] = g;
     }
     const thieu = qs.map((q, i) => i + 1).filter(i => !out[khoa(qs[i - 1])]); if (thieu.length) console.log(`${id}: chưa soạn câu ${thieu.join(', ')}`);

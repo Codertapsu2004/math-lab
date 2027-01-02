@@ -1,0 +1,128 @@
+=1
+1 Dấu trừ: đó là hypebol.
+2 Đó là parabol.
+3 Vế trái không âm nên không thể bằng $-1$.
+V mp elip 5 3 | khung -6 6 -4 4
+=2
+1 Mẫu là $a^2$ và $b^2$, em quên bình phương.
+2 Em đổi chỗ $a$ và $b$; trục lớn nằm trên $Ox$.
+3 Elip cắt $Oy$ tại tung độ $3$ nên $b^2 = 9$.
+V mp A(5,0); B(0,3); M(-4,0); N(4,0); elip 5 3; chu (-4,-0.9) F₁; chu (4,-0.9) F₂ | giau M N | khung -6 6 -4 4
+=3
+B $c = \sqrt{25 - 9} = 4$, tiêu cự $2c = 8$.
+1 $4$ là $c$, tiêu cự là $2c$.
+2 $16$ là $c^2$.
+3 $10$ là độ dài trục lớn.
+V mp M(-4,0); N(4,0); elip 5 3; dam MN nhan 8 | giau M N | khung -6 6 -4 4
+=4
+B $2p = 12$ nên $p = 6$, tiêu điểm $\left(\dfrac p2;\,0\right) = (3;\,0)$.
+1 $6$ là $p$, chưa chia $2$.
+2 $12$ là $2p$.
+3 Parabol $y^2 = 2px$ có tiêu điểm trên $Ox$.
+V mp F(3,0); par 6 | khung -5 10 -9 9
+=5
+1 Em lấy $a^2 - b^2$; với hypebol thì $c^2 = a^2 + b^2$.
+2 Đó là hai đỉnh.
+3 Hypebol này có tiêu điểm trên trục $Ox$.
+T Elip: $c^2 = a^2 - b^2$. Hypebol: $c^2 = a^2 + b^2$.
+V mp M(-5,0); N(5,0); hyp 4 3; chu (-5,-1) F₁; chu (5,-1) F₂ | giau M N | khung -9 9 -6 6
+=6
+1 $8$ là tiêu cự.
+2 $6$ là độ dài trục nhỏ.
+3 $25$ là $a^2$.
+T Mọi điểm trên elip: $MF_1 + MF_2 = 2a$.
+V mp A(-4,0); B(4,0); M(3,2.4); elip 5 3; dam MA; dam MB; chu (-4,-0.9) F₁; chu (4,-0.9) F₂ | giau A B | khung -6 6 -4 4
+=7
+1 $(2;\,0)$ là tiêu điểm, đường chuẩn ở phía bên kia.
+2 $4$ là $p$, chưa chia $2$.
+3 Đường chuẩn của parabol này thẳng đứng.
+V mp F(2,0); par 4; chu (-3.4,4) x = −2 | khung -5 9 -7 7
+=8
+B $2a = 10$ nên $a = 5$; $2c = 6$ nên $c = 3$.
+B $b^2 = 25 - 9 = 16$.
+1 Em lấy $c^2$ thay cho $b^2$.
+2 Em quên chia $2$.
+3 Trục lớn phải nằm trên $Ox$ nên $a^2$ ở dưới $x^2$.
+V mp M(-3,0); N(3,0); elip 5 4; dam MN nhan 6 | giau M N | khung -6 6 -5 5
+=9
+B $MF = x_M + \dfrac p2 = x_M + 1 = 5$ nên $x_M = 4$.
+1 Em quên trừ $\tfrac p2 = 1$.
+2 Em trừ $p = 2$.
+3 $1$ là hoành độ của tiêu điểm.
+V mp F(1,0); M(4,4); H(-1,4); par 2; dam MF nhan 5; dut MH nhan 5 | giau H | khung -3 7 -6 6
+=10
+B Điểm $(20;\,40)$ thuộc parabol: $1600 = 40p$ nên $p = 40$.
+B Tiêu điểm cách đỉnh $\dfrac p2 = 20$ cm.
+1 $40$ là $p$, em quên chia $2$.
+2 Em chia thừa cho $2$.
+3 Em thay cả miệng chảo $80$ vào tung độ; phải lấy một nửa.
+V mp F(20,0); M(20,40); N(20,-40); par 40; dam MN nhan 80 | giau M N | khung -25 45 -50 50
+=11
+B $MF_1 + MF_2 = 10$ nên $MF_2 = \dfrac{10}3$.
+B $MF_2 = 5 - \dfrac35x = \dfrac{10}3$ nên $x = \dfrac{25}9$.
+1 $\tfrac{10}3$ là độ dài $MF_2$.
+2 Đó là $5 - \tfrac{10}3$, chưa chia $\tfrac35$.
+3 $3$ là hoành độ tiêu điểm.
+V mp A(-3,0); B(3,0); M(2.778,3.326); elip 5 4; dam MA; dam MB; chu (-3,-0.9) F₁; chu (3,-0.9) F₂ | giau A B | khung -6 6 -5 5
+=12
+B $\dfrac{x^2}{16} + \dfrac{y^2}9 = 1$; mép xe ở $x = 1{,}2$.
+B $y = 3\sqrt{1 - \dfrac{1{,}44}{16}} = 3\sqrt{0{,}91} \approx 2{,}86$ m.
+1 Em lấy $x = 2{,}4$ và nhân với $0{,}8$; mép xe chỉ cách trục $1{,}2$ m.
+2 $3$ m là chiều cao ở chính giữa.
+3 Kiểm tra lại: $\sqrt{0{,}91} \approx 0{,}954$.
+V dt 3*sqrt(1-x^2/16) @ [-4,4] | diem (-1.2,2.86) ; (1.2,2.86) | khung -5 5 -1 4 | giong
+=13
+a $a = 4$ nên $2a = 8$.
+b $c^2 = 16 - 7 = 9$: tiêu điểm $(\pm3;\,0)$.
+c $\dfrac{16}{16} + 0 = 1$.
+d $2b = 2\sqrt7 \approx 5{,}3$; $7$ là $b^2$.
+V mp A(4,0); M(-3,0); N(3,0); elip 4 2.6458; chu (-3,-0.8) F₁; chu (3,-0.8) F₂ | giau M N | khung -5 5 -4 4
+=14
+a $2p = 6$ nên $p = 3$, tiêu điểm $\left(\tfrac32;\,0\right)$.
+b $x = -\dfrac p2 = -\dfrac32$.
+c $6^2 = 36 = 6\cdot6$.
+d $MF = 6 + \dfrac32 = 7{,}5$.
+V mp F(1.5,0); M(6,6); H(-1.5,6); par 3; dam MF; dut MH | giau H | khung -4 9 -8 8
+=15
+a Trục lớn bằng tổng hai khoảng cách: $0{,}6 + 35$.
+b $35{,}6 : 2 = 17{,}8$.
+c $c = a - 0{,}6 = 17{,}2$; em cộng thay vì trừ.
+d $\dfrac{17{,}2}{17{,}8} \approx 0{,}97$.
+V mp S(17.2,0); A(-17.8,0); B(17.8,0); elip 17.8 4.58; doan AS nhan 35 | an | giau B | ghi S là Mặt Trời, nằm sát một đầu trục lớn; A là điểm xa nhất
+=16
+a Đỉnh nằm trên $Ox$: $(-3;\,0)$ và $(3;\,0)$.
+b $c = \sqrt{9 + 16} = 5$ nên $2c = 10$.
+c $|MF_1 - MF_2| = 2a = 6$.
+d $\dfrac{25}9 - \dfrac{16}{16} = \dfrac{16}9 \ne 1$.
+V mp A(-3,0); B(3,0); M(-5,0); N(5,0); hyp 3 4; chu (-5,-1) F₁; chu (5,-1) F₂ | giau M N | khung -8 8 -7 7
+=17
+B $b^2 = 9$ nên $b = 3$, trục nhỏ dài $2b = 6$.
+X 3: $3$ là nửa trục nhỏ.
+V mp A(0,3); B(0,-3); elip 5 3; dam AB nhan 6 | giau A B | khung -6 6 -4 4
+=18
+B $c = 4$; $M(5;\,0)$ là đỉnh nên $a = 5$.
+B $b^2 = 25 - 16 = 9$.
+X 41: Với elip thì $b^2 = a^2 - c^2$.
+X 3: Đó là $b$, đề hỏi $b^2$.
+=19
+B $2p = 16$ nên $\dfrac p2 = 4$.
+B $x_M + 4 = 10$ nên $x_M = 6$.
+X 10: Em quên trừ $\tfrac p2$.
+V mp F(4,0); M(6,9.798); H(-4,9.798); par 8; dam MF nhan 10; dut MH nhan 10 | giau H M | khung -6 12 -12 12
+=20
+B $a = 5$, $b = 4$: $\dfrac9{25} + \dfrac{y^2}{16} = 1$.
+B $y = 4\cdot\dfrac45 = 3{,}2$ m.
+X 2,4: Em nhân $4$ với $\tfrac35$; phải là $\sqrt{1 - \tfrac9{25}} = \tfrac45$.
+V dt 4*sqrt(1-x^2/25) @ [-5,5] | diem (3,3.2) ; (0,4) | khung -6 6 -1 5 | giong
+=21
+B Parabol $y^2 = 2px$ qua $(5;\,10)$: $100 = 10p$ nên $p = 10$.
+B Tiêu điểm cách đỉnh $\dfrac p2 = 5$ cm.
+X 10: Đó là $p$, em quên chia $2$.
+X 20: Em lấy tung độ là $20$; phải lấy nửa đường kính.
+V mp F(5,0); M(5,10); N(5,-10); par 10; dam MN nhan 20 | giau M N | khung -7 12 -13 13
+=22
+B $x + y = 3\cdot\dfrac x3 + 2\cdot\dfrac y2$.
+B $(x + y)^2 \le (9 + 4)\left(\dfrac{x^2}9 + \dfrac{y^2}4\right) = 13$.
+B Lớn nhất: $\sqrt{13} \approx 3{,}61$.
+X 5: $x = 3$ và $y = 2$ không xảy ra cùng lúc.
+V mp M(2.496,1.109); elip 3 2; duong x+y-3.606=0 x+y=√13 | giau M | khung -4 5 -3 4

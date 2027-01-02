@@ -236,7 +236,7 @@ const E: ExamDef = {
      true
     ]
    ],
-   "sol": "a), a) Sai, đúng là: \\(\\sin A = \\sin(B + C)\\). b) \\(A = 180^\\circ - (B + C)\\): sin bằng nhau, cos đối nhau. c) \\(\\hat B < 60^\\circ\\) là góc nhọn. d) \\(\\sin(B + C) = \\sin A = \\sqrt{1 - 0{,}36} = 0{,}8\\)."
+   "sol": "a) Sai, đúng là: \\(\\sin A = \\sin(B + C)\\). b) \\(A = 180^\\circ - (B + C)\\): sin bằng nhau, cos đối nhau. c) \\(\\hat B < 60^\\circ\\) là góc nhọn. d) \\(\\sin(B + C) = \\sin A = \\sqrt{1 - 0{,}36} = 0{,}8\\)."
   },
   {
    "lv": [

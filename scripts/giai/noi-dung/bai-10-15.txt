@@ -1,0 +1,121 @@
+=1
+1 Tại $x = 2$: $\sqrt0 = 0$ vẫn có nghĩa nên lấy cả $2$.
+2 Với $x = 0$: $\sqrt{-2}$ không có nghĩa.
+3 Biểu thức trong căn phải không âm.
+V dt sqrt(x-2) @ [2,8] | diem (2,0) | khung -1 8 -1 4
+=2
+1 Em quên đổi dấu: $-3\cdot(-1) = +3$.
+2 $2\cdot(-1)^2 = 2$, không phải $-2$.
+3 $2 + 3 + 1 = 6$.
+=3
+1 $x^2 = 4$ có hai nghiệm $2$ và $-2$.
+2 $x = -1$ làm tử bằng $0$, vẫn tính được.
+3 Chỉ cần mẫu khác $0$.
+V truc D=(-inf,-2)U(-2,2)U(2,inf) | ghi bỏ hai điểm làm mẫu bằng 0
+=4
+1 $y(1) = \dfrac12$.
+2 $y(0) = -1$.
+3 $y(-2) = \dfrac{-5}{-1} = 5$.
+V dt (2x-1)/(x+1) | diem (2,1) | khung -6 6 -4 8 | tc x=-1 y=2
+=5
+1 Hệ số $-3 < 0$ nên đồ thị đi xuống.
+2 Trên khoảng nào đồ thị cũng đi xuống.
+3 Hàm hằng có hệ số của $x$ bằng $0$.
+V dt -3x+5 | khung -2 4 -4 8
+=6
+1 Trên $(-\infty;\,1)$ đồ thị đi xuống.
+2 Từ $-2$ đến $1$ đồ thị đi xuống.
+3 $-1$ và $3$ là hai điểm cắt trục hoành.
+V dt 0.5(x-1)^2-2 | diem (1,-2) | khung -3.5 5 -3 5 | truc 1
+=7
+1 $1$ là hoành độ của đỉnh.
+2 Đồ thị đạt tới $-2$ tại đỉnh nên lấy cả $-2$.
+3 Đồ thị không xuống thấp hơn $-2$.
+V dt 0.5(x-1)^2-2 | diem (1,-2) | khung -3.5 5 -3 5 | giong
+=8
+B $3 - x \ge 0$ cho $x \le 3$; $x + 1 > 0$ cho $x > -1$.
+1 Tại $x = -1$ mẫu bằng $0$.
+2 Tại $x = 3$: $\sqrt0 = 0$ vẫn được.
+3 Em đổi chỗ hai đầu mút.
+V truc A=(-inf,3] ; B=(-1,inf) ; A giao B=(-1,3]
+=9
+B Km đầu: $12$. Km $2$ đến $30$: $29\cdot15 = 435$. Km $31$ đến $40$: $10\cdot11 = 110$.
+B Tổng: $557$ nghìn đồng.
+1 Cộng lại ba phần: $12 + 435 + 110 = 557$.
+2 Em tính cả $40$ km theo giá $15$ nghìn.
+3 Kiểm tra số km của từng mức giá: $1$, $29$ và $10$.
+V dt 12 @ [0,1] ; 12+15*(x-1) @ [1,30] ; 447+11*(x-30) @ [30,45] | diem (40,557) | khung -4 46 -60 640 | giong | ghi cước (nghìn đồng) theo quãng đường (km)
+=10
+B Tập xác định $[m;\,6]$, độ dài $6 - m \ge 2$ nên $m \le 4$.
+1 $m = 4;\,3;\,2;\,1;\,0;\,-1;\ldots$ đều được, không dừng ở $4$ số.
+2 Không có điều kiện chặn dưới cho $m$.
+3 Ví dụ $m = 4$ cho đoạn $[4;\,6]$ dài $2$.
+V truc (-inf,4] | ghi các giá trị m
+=11
+B Nghịch biến: $m - 2 < 0$ nên $m < 2$.
+B Cắt trục tung tại tung độ $3$: $m^2 - 1 = 3$ nên $m = \pm2$.
+B Kết hợp: $m = -2$.
+1 $m = 2$ cho hệ số bằng $0$, hàm hằng.
+2 Phải loại $m = 2$ vì điều kiện nghịch biến.
+3 $m = 3$ cho tung độ gốc $8$.
+V dt -4x+3 | diem (0,3) | khung -2 3 -5 7
+=12
+B $\dfrac{x - 1}{4 - x} \ge 0$ khi $1 \le x < 4$.
+B Các số nguyên: $1, 2, 3$.
+1 $x = 4$ làm mẫu bằng $0$.
+2 $x = 1$ cho $\sqrt0$, vẫn được tính.
+3 Ngoài đoạn từ $1$ đến $4$ thì phân số âm.
+V dau (x-1)/(4-x) >= 0 | tung x-1 | mau 4-x
+=13
+a $x = 1 \ge 0$: $2 + 1 = 3$.
+b $x = -2 < 0$ nên dùng $x^2 = 4$.
+c Chỉ có hai nghiệm: $x = 1{,}5$ và $x = -2$.
+d Bên trái $0$ đồ thị $y = x^2$ đi xuống.
+V dt x^2 @ (-3,0) ; 2x+1 @ [0,4] ; 4 | diem (-2,4) ; (1.5,4) | lo (0,0) | khung -3.5 4 -1 7
+=14
+a Ban đầu $200$ lít, mỗi phút thêm $15$ lít.
+b $200 + 15\cdot20 = 500$ lít; $300$ là phần thêm vào.
+c $200 + 15t = 800$ cho $t = 40$.
+d Từ lúc bắt đầu đến khi đầy: $0 \le t \le 40$.
+V dt 200+15x @ [0,40] | diem (20,500) ; (40,800) | khung -4 46 -80 900 | giong | ghi thể tích (lít) theo thời gian (phút)
+=15
+a $4 - x^2 \ge 0$ khi $-2 \le x \le 2$, lấy cả hai đầu.
+b $y$ từ $0$ (tại $\pm2$) đến $2$ (tại $x = 0$).
+c $y \ge 0$ và $x^2 + y^2 = 4$.
+d Trên $[0;\,2]$ đồ thị đi xuống từ $2$ về $0$.
+V dt sqrt(4-x^2) @ [-2,2] | diem (-2,0) ; (0,2) ; (2,0) | khung -3 3 -1 3
+=16
+a $f(0) = |-1| + |3| = 4$.
+b Với $x$ trong đoạn này: $1 - x + x + 3 = 4$.
+c Giá trị nhỏ nhất là $4$.
+d $x > 1$: $2x + 2 = 10$ nên $x = 4$. $x < -3$: $-2x - 2 = 10$ nên $x = -6$.
+V dt abs(x-1)+abs(x+3) ; 10 | diem (-6,10) ; (4,10) | khung -8 6 -1 12
+=17
+B $f(3) = \dfrac{9 + 1}{3 - 1} = 5$.
+X 4: Em quên cộng $1$ ở tử.
+=18
+B $x \ge -3$ và $x \le 2{,}5$.
+B Các số nguyên: $-3;\,-2;\,-1;\,0;\,1;\,2$.
+X 5: Em quên số $0$ hoặc số $-3$.
+V truc [-3,2.5] | ghi có 6 số nguyên
+=19
+B Vượt $60$ phút, thêm $60\cdot0{,}5 = 30$ nghìn đồng.
+B Tổng: $30 + 30 = 60$ nghìn đồng.
+X 80: Em tính tiền cho cả $160$ phút và quên $30$ nghìn cố định.
+X 110: Em tính vượt cho cả $160$ phút.
+V dt 30 @ [0,100] ; 30+0.5*(x-100) @ [100,220] | diem (160,60) | khung -20 230 -10 100 | giong | ghi cước (nghìn đồng) theo số phút
+=20
+B Đồng biến khi $2m - 3 > 0$, tức $m > 1{,}5$.
+B $m = 2;\,3;\ldots;\,10$: có $9$ số.
+X 10: Em tính cả $m = 1$; khi đó hệ số là $-1$.
+=21
+B Mẫu bằng $0$ khi $x = 2m - 1$; điểm này phải nằm ngoài $(0;\,1)$.
+B $2m - 1 \le 0$ hoặc $2m - 1 \ge 1$, tức $m \le \tfrac12$ hoặc $m \ge 1$.
+B Số nguyên dương nhỏ nhất: $m = 1$.
+X 2: $m = 1$ cho mẫu bằng $0$ tại $x = 1$, không thuộc khoảng $(0;\,1)$.
+V truc m=(-inf,0.5]U[1,inf) | ghi các giá trị m thỏa mãn
+=22
+B Tiền in $44$ áo: $44\cdot80 = 3520$ nghìn đồng.
+B Từ $50$ áo: $70n \le 3520$ nên $n \le 50{,}3$. Nhiều nhất $50$ áo.
+X 44: Từ $50$ áo giá mỗi chiếc giảm, $50$ áo chỉ hết $3500$ nghìn đồng.
+V dt 80x @ [30,50) ; 70x @ [50,60] ; 3520 | diem (44,3520) ; (50,3500) | lo (50,4000) | khung 28 62 2200 4400 | ghi tiền (nghìn đồng) theo số áo

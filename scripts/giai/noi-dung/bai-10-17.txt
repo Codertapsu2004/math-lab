@@ -1,0 +1,131 @@
+=1
+1 Bên trái hai nghiệm tam thức cùng dấu với $a = 1$, tức dương.
+2 Bên phải hai nghiệm tam thức cũng dương.
+3 Đó là phần nhận giá trị dương.
+T Trong khoảng hai nghiệm: trái dấu với $a$. Ngoài khoảng hai nghiệm: cùng dấu với $a$.
+V dau x^2-5x+6 < 0
+=2
+1 $(x - 2)^2$ bằng $0$ tại $x = 2$.
+2 $a = -1 < 0$ nên luôn âm.
+3 Có hai nghiệm $1$ và $2$, âm ở giữa.
+V dt x^2-2x+3 | diem (1,2) | khung -2 4 -1 8
+=3
+1 Em lấy phần ngoài; với $a < 0$ thì phần ngoài âm.
+2 Dấu $\ge$ nên lấy cả hai nghiệm.
+3 Nghiệm là $-1$ và $4$, em nhầm dấu.
+V dau -x^2+3x+4 >= 0
+=4
+1 Tại $x = 3$ vế trái bằng $0$, không lớn hơn $0$.
+2 Ví dụ $x = 0$ cho $9 > 0$.
+3 Bên trái $3$ bình phương cũng dương.
+V dt x^2-6x+9 | diem (3,0) | khung -1 7 -1 10
+=5
+B Nghiệm: $1$ và $-\dfrac52$. Khoảng $(-1;\,0)$ nằm giữa hai nghiệm nên $f(x) < 0$.
+1 Kiểm tra: $f(0) = -5 < 0$.
+2 Bằng $0$ chỉ tại hai nghiệm.
+3 Khoảng này không chứa nghiệm nên không đổi dấu.
+V dau 2x^2+3x-5
+=6
+B Nghiệm: $-2$ và $4$ nên $-2 \le x \le 4$.
+B Các số nguyên: $-2;\,-1;\,0;\,1;\,2;\,3;\,4$.
+1 Em quên một đầu mút hoặc quên số $0$.
+2 Dấu $\le$ nên lấy cả $-2$ và $4$.
+3 Số lượng là $4 - (-2) + 1 = 7$.
+V dau x^2-2x-8 <= 0
+=7
+B $a = 1 > 0$ nên cần $\Delta' = 1 - m < 0$, tức $m > 1$.
+1 $m = 1$ cho $(x + 1)^2$, bằng $0$ tại $x = -1$.
+2 Em giải ngược dấu.
+3 $m = 0{,}5$ cho $f(-1) = -0{,}5 < 0$.
+V dt x^2+2x+2 ; x^2+2x+1 ; x^2+2x | khung -4 2 -2 6 | ghi m = 2 nằm hẳn phía trên, m = 1 chạm, m = 0 cắt
+=8
+1 Trên các khoảng này tích âm.
+2 Với $x = 1{,}5$: $0{,}5\cdot(-1{,}75) < 0$.
+3 Với $x = 1{,}5$ tích âm.
+V dau (x-1)*(x^2-4) >= 0 | tung x-1; x^2-4
+=9
+B Vô nghiệm khi $\Delta' = (m + 1)^2 - 9 < 0$.
+B $-3 < m + 1 < 3$ nên $-4 < m < 2$.
+1 Khi đó $\Delta' > 0$, phương trình có hai nghiệm.
+2 Em trừ $1$ thành cộng $1$ khi chuyển vế.
+3 $m = 3$ cho $\Delta' = 7 > 0$.
+V dau m^2+2m-8 < 0
+=10
+B $-5t^2 + 20t > 15$ nên $t^2 - 4t + 3 < 0$.
+B $1 < t < 3$: dài $2$ giây.
+1 Em chỉ tính lúc đi lên.
+2 $3$ là thời điểm kết thúc, không phải độ dài.
+3 $4$ giây là tổng thời gian bay.
+V dt -5x^2+20x @ [0,4] ; 15 | diem (1,15) ; (3,15) | khung -0.5 4.6 -2 23 | giong | ghi độ cao (m) theo thời gian (giây)
+=11
+B $m = 0$: $4 > 0$ luôn đúng.
+B $m \ne 0$: cần $m > 0$ và $\Delta' = m^2 - 4m < 0$, tức $0 < m < 4$.
+B $m = 0;\,1;\,2;\,3$.
+1 Em quên trường hợp $m = 0$.
+2 $m = 4$ cho $4(x - 1)^2$, bằng $0$ tại $x = 1$.
+3 $m < 0$ thì bề lõm quay xuống, không thể luôn dương.
+V dt 4 ; 2x^2-4x+4 ; 4x^2-8x+4 | khung -1.5 3.5 -1 9 | ghi m = 0, m = 2 thỏa mãn; m = 4 chạm trục hoành
+=12
+B Vô nghiệm nghĩa là $x^2 - 2mx + m + 2 > 0$ với mọi $x$.
+B $\Delta' = m^2 - m - 2 < 0$ nên $-1 < m < 2$.
+1 $m = 2$ cho $(x - 2)^2 \le 0$ có nghiệm $x = 2$.
+2 Khi đó $\Delta' > 0$ nên bất phương trình có nghiệm.
+3 Em nhầm dấu hai nghiệm của $m^2 - m - 2$.
+V dau m^2-m-2 < 0
+=13
+a $(x - 2)(x - m) = x^2 - (m + 2)x + 2m$.
+b $a > 0$ nên âm ở giữa hai nghiệm: $2 < x < 5$.
+c Hai nghiệm $2$ và $m$ phải trùng nhau.
+d $-1 \le x \le 2$: $-1;\,0;\,1;\,2$.
+V dau x^2-7x+10 < 0 | ghi trường hợp m = 5
+=14
+a Hai nghiệm $20$ và $100$, dương ở giữa.
+b $-900 + 3600 - 2000 = 700$.
+c $x^2 - 120x + 3500 \le 0$ cho $50 \le x \le 70$. Tại $x = 40$ lãi chỉ $1200$.
+d $P(60) = -3600 + 7200 - 2000 = 1600$.
+V dt -x^2+120x-2000 @ [10,110] ; 1500 | diem (50,1500) ; (70,1500) ; (60,1600) | khung 0 120 -900 1900 | giong
+=15
+a $x^2 - 4x + 3 = (x - 1)(x - 3)$.
+b $\Delta' = 4 - m \ge 0$.
+c $(x - 2)^2 \le 0$ chỉ đúng khi $x = 2$.
+d Cần $f(1) = m - 3 \le 0$ và $f(2) = m - 4 \le 0$ nên $m \le 3$.
+V dt x^2-4x+3 ; x^2-4x+4 | diem (1,0) ; (3,0) ; (2,0) | khung -1 5 -2 6 | ghi m = 3 và m = 4
+=16
+a $x = -1$ làm mẫu bằng $0$ nên không phải nghiệm.
+b $x = 3$: $f = \dfrac24 > 0$.
+c $f(0) = 2$.
+d Âm khi $x < -1$, hoặc $1 < x < 2$; lấy thêm hai nghiệm.
+V dau (x^2-3x+2)/(x+1) <= 0 | tung x^2-3x+2 | mau x+1
+=17
+B Nghiệm: $-3$ và $4$ nên $-3 < x < 4$.
+B Các số nguyên: từ $-2$ đến $3$, có $6$ số.
+X 8: Dấu $<$ nên không lấy hai nghiệm $-3$ và $4$.
+V dau x^2-x-12 < 0
+=18
+B $a = -1 < 0$ nên cần $\Delta' = 1 + (m - 5) < 0$.
+B $m < 4$: số nguyên lớn nhất là $3$.
+X 4: $m = 4$ cho $-(x - 1)^2$, bằng $0$ tại $x = 1$.
+V dt -x^2+2x-2 ; -x^2+2x-1 | khung -2 4 -7 2 | ghi m = 3 nằm hẳn phía dưới, m = 4 chạm trục
+=19
+B Chiều rộng $x$, chiều dài $20 - x$, $x \le 10$.
+B $x(20 - x) \ge 96$ nên $x^2 - 20x + 96 \le 0$, tức $8 \le x \le 12$.
+B Nhỏ nhất: $8$ m.
+X 12: Đó là chiều dài ứng với chiều rộng $8$.
+V dt x*(20-x) @ [0,20] ; 96 | diem (8,96) ; (12,96) | khung -2 22 -12 115 | giong | ghi diện tích (m²) theo một cạnh (m)
+=20
+B $\Delta' = m^2 - 2m - 3 > 0$ khi $m < -1$ hoặc $m > 3$.
+B Từ $-10$ đến $-2$: $9$ số. Từ $4$ đến $10$: $7$ số.
+B Tổng: $16$.
+X 18: $m = -1$ và $m = 3$ cho nghiệm kép.
+V dau m^2-2m-3 > 0
+=21
+B Các điểm đổi dấu: $-3;\,0;\,3;\,4$.
+B Tập nghiệm: $[-3;\,0) \cup [3;\,4)$, số nguyên $-3;\,-2;\,-1;\,3$.
+X 6: $x = 0$ và $x = 4$ làm mẫu bằng $0$.
+V dau (x^2-9)/(x^2-4x) <= 0 | tung x^2-9 | mau x^2-4x
+=22
+B Với $0 < x \le 2$: cần $m - 1 > \dfrac x2 + \dfrac2x$ tại một $x$ nào đó.
+B Trên $(0;\,2]$ vế phải nhỏ nhất bằng $2$ tại $x = 2$.
+B $m - 1 > 2$ nên $m > 3$; số nguyên nhỏ nhất là $4$.
+X 3: $m = 3$ cho $(x - 2)^2 \ge 0$, không có giá trị âm.
+V dt x^2-4x+4 @ [0,2] ; x^2-6x+4 @ [0,2] | khung -1 4 -5 5 | ghi m = 3 chỉ chạm trục, m = 4 có phần âm trên đoạn từ 0 đến 2

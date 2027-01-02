@@ -1,0 +1,127 @@
+=1
+1 $x = -2$ cho $\sqrt0 = 0$, vẫn có nghĩa.
+2 $x = 1$ làm mẫu bằng $0$.
+3 Biểu thức trong căn phải không âm.
+V truc D=[-2,1)U(1,inf)
+=2
+1 $-\dfrac4{2\cdot(-2)} = 1$, dấu dương.
+2 Em quên nhân $2$ ở mẫu.
+3 Sai cả dấu và hệ số.
+V dt -2x^2+4x+1 | truc 1 | diem (1,3) | khung -1.5 3.5 -4 4
+=3
+1 $(1;\,-3)$ là tọa độ một điểm thuộc $\Delta$.
+2 Em lấy lẫn hệ số của $t$ và tọa độ điểm.
+3 Em đổi chỗ hai hệ số.
+V mp A(1,-3); B(3,-2); duong x-2y-7=0; vt AB nhan u | khung -2 7 -5 1
+=4
+1 Khi $\Delta < 0$ tam thức cùng dấu với $a$, không trái dấu.
+2 Chỉ đúng khi $a > 0$.
+3 Hai nghiệm phân biệt khi $\Delta > 0$.
+V dt x^2+1 ; -x^2-1 | khung -3 3 -5 5 | ghi a > 0: luôn nằm trên trục hoành; a < 0: luôn nằm dưới
+=5
+1 Bề lõm quay lên nên $a > 0$.
+2 Hàm này có đỉnh ở $x = -1$.
+3 Hàm này có đỉnh ở $x = 2$.
+V dt x^2-2x-3 | diem (1,-4) ; (0,-3) ; (-1,0) ; (3,0) | khung -2.8 4.8 -4.8 3.2
+=6
+1 Dấu $\ge$ nên lấy cả hai nghiệm.
+2 Ngoài khoảng hai nghiệm tam thức âm vì $a = -1 < 0$.
+3 Hai nghiệm là $1$ và $4$, em nhầm dấu.
+V dau -x^2+5x-4 >= 0
+=7
+B Điều kiện $x \ge 1$. Bình phương: $x^2 - 3x + 3 = x^2 - 2x + 1$.
+B $x = 2$, thỏa mãn.
+1 $x = 1$: $\sqrt1 = 1 \ne 0$.
+2 $x = \tfrac12$ làm vế phải âm.
+3 $x = 2$: $\sqrt1 = 1$, đúng.
+V dt sqrt(x^2-3x+3) ; x-1 | diem (2,1) | khung -1 5 -2 4
+=8
+1 Em quên chia cho $\sqrt{9 + 16} = 5$.
+2 Em tính $-4\cdot(-1) = -4$; hai dấu âm cho $+4$.
+3 Em chia cho $3 + 4$; phải chia cho $\sqrt{3^2 + 4^2}$.
+V mp M(2,-1); H(0.2,1.4); K(4.2,4.4); duong 3x-4y+5=0 d; dam MH nhan 3; vuong MHK | giau H K | khung -4 5 -2 5
+=9
+B $\cos = \dfrac{|1\cdot3 + (-2)(-1)|}{\sqrt5\cdot\sqrt{10}} = \dfrac5{5\sqrt2} = \dfrac{\sqrt2}2$.
+1 $\cos30^\circ = \tfrac{\sqrt3}2$.
+2 $\cos60^\circ = \tfrac12$.
+3 Tích vô hướng hai pháp tuyến bằng $5 \ne 0$.
+V mp A(1,2); B(3,3); C(1.667,4); duong x-2y+3=0 d₁; duong 3x-y-1=0 d₂; goc BAC 45° | giau A B C | khung -3 5 -2 5
+=10
+B $R = \dfrac{|3 - 8 + 10|}5 = 1$.
+1 Em nhầm dấu tọa độ tâm.
+2 Em quên chia cho $5$.
+3 Kiểm tra tử: $3\cdot1 + 4\cdot(-2) + 10 = 5$.
+V mp I(1,-2); tron I 1; duong 3x+4y+10=0 d | khung -3 4 -5 1
+=11
+B Cần $\Delta' = (m + 1)^2 - (m + 7) = m^2 + m - 6 < 0$.
+B $-3 < m < 2$: $m = -2;\,-1;\,0;\,1$.
+1 Em lấy thêm một đầu mút; tại đó $\Delta' = 0$.
+2 Em quên $m = 0$.
+3 Em lấy cả $-3$ và $2$.
+V dau m^2+m-6 < 0
+=12
+B Với $x \ge 0$: $y = x^2 - 4x + 3$, đỉnh $(2;\,-1)$. Lấy đối xứng qua $Oy$.
+B Đường $y = m$ cắt tại bốn điểm khi $-1 < m < 3$: $m = 0;\,1;\,2$.
+1 $m = 3$ chỉ cho ba giao điểm.
+2 $m = -1$ cho hai giao điểm, $m = 3$ cho ba.
+3 Em quên $m = 0$.
+V dt x^2-4*abs(x)+3 ; 1 | khung -5.5 5.5 -2 6 | ghi đường y = 1 cắt đồ thị tại bốn điểm
+=13
+a $y = a(x^2 - 16)$ qua $(3;\,3{,}5)$: $a = -\tfrac12$.
+b Đỉnh ở $x = 0$: $y = 8$ m.
+c Cách chân cổng $2$ m tức $x = 2$: $y = 6$.
+d Mép xe ở $x = 1{,}5$: cổng cao $6{,}875$ m $> 6{,}8$ m.
+V dt -0.5x^2+8 @ [-4,4] | diem (3,3.5) ; (2,6) ; (1.5,6.875) | khung -5 5 -1 9 | giong
+=14
+a Thay $m = 0$: $-2(0 - 1)x = 2x$.
+b $\Delta' = 1 - 5 = -4 < 0$ và $a > 0$.
+c $\Delta' \le 0$ cho $-1 \le m \le 4$, lấy cả hai đầu.
+d $x_1^2 + x_2^2 = 4m^2 - 10m - 6$ với $m \le -1$ hoặc $m \ge 4$: nhỏ nhất bằng $8$ tại $m = -1$.
+V dau m^2-3m-4 <= 0
+=15
+a $\left(\dfrac{5 + 3}2;\,\dfrac{4 - 2}2\right) = (4;\,1)$.
+b $\overrightarrow{AB}\cdot\overrightarrow{AC} = 8 - 8 = 0$: tam giác vuông cân tại $A$.
+c Pháp tuyến cùng phương $\overrightarrow{BC}$: $(1;\,3)$.
+d Tâm là trung điểm cạnh huyền $(4;\,1)$, $R = \sqrt{10}$.
+V mp A(1,2); B(5,4); C(3,-2); M(4,1); da ABC; tron M 3.1623; vuong BAC; duong x+3y-7=0
+=16
+a $a = 1$, $b = -2$: $R^2 = 1 + 4 + 20 = 25$.
+b $IM^2 = 9 + 16 = 25$.
+c Pháp tuyến $\overrightarrow{IM} = (3;\,4)$.
+d Khoảng cách từ $I$ là $3$: $|m + 3| = 3\sqrt2$, tổng hai giá trị $m$ là $-6$.
+V mp I(1,-2); M(4,2); tron I 5; dam IM; duong 3x+4y-20=0
+=17
+B $L(x) = (x - 70)(280 - 2x)$ bằng $0$ tại $x = 70$ và $x = 140$.
+B Đỉnh ở chính giữa: $x = \dfrac{70 + 140}2 = 105$.
+X 210: Em quên chia $2$ khi tính hoành độ đỉnh.
+V dt (x-70)*(280-2x) @ [70,140] | diem (105,2450) | khung 60 150 -300 2900 | giong | ghi lãi (nghìn đồng) theo giá bán (nghìn đồng)
+=18
+B $x^2 - (m + 2)x + 2m = (x - 2)(x - m)$.
+B $|m - 2| = 5$ nên $m = 7$ hoặc $m = -3$. Tổng: $4$.
+X 7: Em quên trường hợp $m = -3$.
+V truc Khi m bằng 7=[2,7] ; Khi m bằng −3=[-3,2]
+=19
+B $\Delta$: $4x + 3y - 10 = 0$.
+B $d = \dfrac{|32 + 15 - 10|}5 = 7{,}4$ km.
+X 37: Em quên chia cho $5$.
+X 7,6: Đó là khoảng cách từ $M$ tới điểm $(1;\,2)$, chưa phải ngắn nhất.
+V mp M(8,5); H(2.08,0.56); K(-0.92,4.56); duong 4x+3y-10=0; dam MH nhan 7,4; vuong MHK | giau H K | khung -2 10 -3 7
+=20
+B Lấy $A'(1;\,-1)$ đối xứng với $A$ qua $Ox$.
+B $MA + MB = MA' + MB \ge A'B$, dấu bằng khi $M$ thuộc $A'B$.
+B $A'B$: $y + 1 = \dfrac43(x - 1)$; cho $y = 0$ được $x = 1{,}75$.
+X 2,5: Đó là hoành độ trung điểm của $AB$.
+V mp A(1,1); B(4,3); C(1,-1); M(1.75,0); doan AM; doan MB; dut CM; dut AC; chu (0.55,-1.3) A' | giau C
+=21
+B $c = 1$; $a + b = 7{,}5$; $4a + 2b = 5$ nên $a = -5$, $b = 12{,}5$.
+B Đỉnh: $t = 1{,}25$, $h = 8{,}8125 \approx 8{,}81$ m.
+X 7,81: Em quên cộng độ cao ban đầu $1$ m.
+X 8,5: Đó là độ cao lúc $t = 1$, chưa phải cao nhất.
+V dt -5x^2+12.5x+1 @ [0,2.5] | diem (1,8.5) ; (2,6) ; (1.25,8.8125) | khung -0.3 3 -1 10 | ghi độ cao (m) theo thời gian (giây)
+=22
+B $\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1$; mép xe ở $x = 2$.
+B $y = 4\sqrt{1 - \dfrac4{25}} \approx 3{,}67$ m.
+B Trừ khoảng hở $0{,}3$ m: $3{,}37$ m.
+X 3,67: Em quên trừ khoảng hở.
+X 3,7: Em lấy $4 - 0{,}3$ ở giữa hầm; chỗ chật nhất là mép xe.
+V dt 4*sqrt(1-x^2/25) @ [-5,5] | diem (-2,3.666) ; (2,3.666) | khung -6 6 -1 5 | giong

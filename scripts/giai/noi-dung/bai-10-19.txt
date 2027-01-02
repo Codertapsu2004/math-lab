@@ -1,0 +1,135 @@
+=1
+1 $(3;\,2)$ là vectơ chỉ phương.
+2 Em quên dấu âm của hệ số $y$.
+3 Em đổi chỗ hai hệ số.
+T $ax + by + c = 0$ có pháp tuyến $(a;\,b)$, chỉ phương $(-b;\,a)$.
+V mp A(-1,1); N(1,-2); P(2,3); duong 2x-3y+5=0; vt AN; vt AP; vuong NAP | giau A N P | ghi vectơ pháp tuyến vuông góc với đường thẳng, vectơ chỉ phương nằm dọc đường thẳng
+=2
+1 $(1;\,-3)$ là điểm thuộc đường thẳng.
+2 Em đổi chỗ hai hệ số.
+3 Em lấy số $-3$ của điểm và hệ số của $t$.
+V mp A(1,-3); B(3,-2); duong x-2y-7=0; vt AB
+=3
+B $3(x - 1) - (y - 2) = 0$ nên $3x - y - 1 = 0$.
+1 Thay $A$: $3 - 2 + 1 = 2 \ne 0$.
+2 Em dùng $(1;\,3)$ làm pháp tuyến; đó là chỉ phương.
+3 Em bỏ dấu âm của pháp tuyến.
+V mp A(1,2); B(4,1); duong 3x-y-1=0; vt AB nhan n | giau B
+=4
+B $\overrightarrow{AB} = (2;\,4)$ nên pháp tuyến $(2;\,-1)$.
+B $2(x - 1) - (y - 1) = 0$ nên $2x - y - 1 = 0$.
+1 Thay $B$: $3 - 10 + 1 \ne 0$.
+2 Thay $B$: $6 + 5 - 3 \ne 0$.
+3 Thay $B$: $3 + 5 - 2 \ne 0$.
+V mp A(1,1); B(3,5); duong 2x-y-1=0
+=5
+1 Đó là giao điểm với trục hoành.
+2 Thay $x = 0$: $-2y + 4 = 0$ nên $y = 2$, dấu dương.
+3 Điểm trên trục tung có hoành độ bằng $0$.
+V mp A(0,2); B(-4,0); duong x-2y+4=0
+=6
+B $2y = -3x + 1$ nên $y = -\dfrac32x + \dfrac12$.
+1 Em quên đổi dấu khi chuyển vế.
+2 Em lật ngược phân số.
+3 Em chưa chia cho $2$.
+V dt -1.5x+0.5 | khung -3 3 -4 5
+=7
+B Song song nên cùng pháp tuyến $(1;\,3)$: $(x - 2) + 3(y + 1) = 0$.
+B $x + 3y + 1 = 0$.
+1 Đó là đường vuông góc với $d$.
+2 Thay $M$: $2 - 3 - 1 = -2 \ne 0$.
+3 Pháp tuyến $(1;\,-3)$ không cùng phương với $(1;\,3)$.
+V mp M(2,-1); duong x+3y-2=0 d; duong x+3y+1=0 | khung -4 7 -4 4
+=8
+B Trung điểm $BC$: $M\left(5;\,\dfrac52\right)$.
+B $\overrightarrow{AM} = \left(4;\,-\dfrac32\right)$ nên pháp tuyến $(3;\,8)$: $3x + 8y - 35 = 0$.
+1 Đường này song song với $BC$.
+2 Em nhầm dấu hệ số của $y$.
+3 Em lấy chỉ phương làm pháp tuyến.
+V mp A(1,4); B(3,2); C(7,3); M(5,2.5); doan ABC; doan CA; dam AM
+=9
+B Trung điểm $I(3;\,2)$, pháp tuyến $\overrightarrow{AB} = (4;\,-2)$, rút gọn $(2;\,-1)$.
+B $2(x - 3) - (y - 2) = 0$ nên $2x - y - 4 = 0$.
+1 Đó là đường thẳng $AB$.
+2 Em quên dấu âm của tung độ $\overrightarrow{AB}$.
+3 Đường này qua $I$ nhưng không vuông góc với $AB$.
+V mp A(1,3); B(5,1); I(3,2); K(4,4); doan AB; duong 2x-y-4=0; vuong AIK | giau K
+=10
+B $a = \dfrac{159 - 75}{12 - 5} = 12$, $b = 75 - 60 = 15$.
+B $y(20) = 240 + 15 = 255$.
+1 Tính lại $b$: $75 - 12\cdot5 = 15$.
+2 Em quên cộng $b = 15$.
+3 Em nhân $4$ số tiền của $5$ km; giá có phần cố định.
+V dt 12x+15 @ [0,24] | diem (5,75) ; (12,159) ; (20,255) | khung -2 25 -30 310 | giong | ghi tiền (nghìn đồng) theo quãng đường (km)
+=11
+B $A(a;\,0)$, $B(0;\,b)$ với $\dfrac2a + \dfrac3b = 1$.
+B Cô-si: $1 \ge 2\sqrt{\dfrac6{ab}}$ nên $ab \ge 24$.
+B Dấu bằng khi $\dfrac2a = \dfrac3b = \dfrac12$: $a = 4$, $b = 6$.
+1 Đường này cho diện tích $\approx 14{,}1$, lớn hơn $12$.
+2 Đường này cho diện tích $12{,}5$.
+3 Đường này đi qua $O$ nên không tạo thành tam giác.
+V mp O(0,0); A(4,0); B(0,6); M(2,3); da OAB; duong 3x+2y-12=0
+=12
+B Lấy $A'(2;\,1)$ đối xứng với $A$ qua $d$: $MA + MB = MA' + MB \ge A'B$.
+B $A'B$: $(2 + 2t;\,1 + 5t)$ cắt $y = x$ khi $t = \tfrac13$.
+B $x = 2 + \tfrac23 = \tfrac83$.
+1 Kiểm tra: $2 + 2\cdot\tfrac13 = \tfrac83$.
+2 $x = 3$ cho tổng $\approx 5{,}40$; nhỏ nhất là $\sqrt{29} \approx 5{,}39$.
+3 Đó là hoành độ trung điểm của $AB$.
+V mp A(1,2); B(4,6); C(2,1); M(2.667,2.667); duong x-y=0 d; doan AM; doan MB; dut AC; dut CM; chu (2.4,0.5) A' | giau C
+=13
+a Hệ số của $t$ là $-1$ và $2$.
+b $x = 0$ khi $t = 2$, lúc đó $y = 5$.
+c Pháp tuyến $(2;\,1)$, qua $(2;\,1)$: $2x + y - 5 = 0$.
+d Hai pháp tuyến $(2;\,1)$ và $(1;\,-2)$ vuông góc nên hai đường vuông góc.
+V mp A(2,1); B(1,3); duong 2x+y-5=0 d; duong x-2y+1=0; vt AB
+=14
+a $B$, $C$ có tung độ $0$ nên $BC$ là trục hoành.
+b Đường cao vuông góc với trục hoành và qua $A(0;\,4)$.
+c Thay $A$: $-12 + 12 = 0$. Thay $B$: $-12 + 12 = 0$.
+d $\dfrac{0 - 4}{3 - 0} = -\dfrac43$.
+V mp A(0,4); B(-3,0); C(3,0); O(0,0); da ABC; dam AO; vuong AOC
+=15
+a Thay $t = 0$.
+b $2 + 10t - 6 - 10t + 4 = 0$.
+c Mỗi giờ tàu đi theo vectơ $(10;\,5)$, dài $5\sqrt5 \approx 11{,}2$ km.
+d $t = 2$: $(22;\,13)$.
+V mp A(2,3); B(12,8); C(22,13); duong x-2y+4=0; vt AB | khung -2 24 -2 15
+=16
+a $\left(\dfrac{1 + 5}2;\,\dfrac{1 + 3}2\right) = (3;\,2)$.
+b Pháp tuyến $(4;\,2)$, qua $I(3;\,2)$: $2x + y - 8 = 0$.
+c $2\cdot1 + 8 - 8 = 2 \ne 0$ nên $C$ không thuộc trung trực.
+d $AB$: $x - 2y + 1 = 0$; thay $O$ được $1 \ne 0$.
+V mp A(1,1); B(5,3); C(1,8); I(3,2); doan AB; duong 2x+y-8=0
+=17
+B Cắt $Ox$ tại $(5;\,0)$, cắt $Oy$ tại $(0;\,2)$.
+B $S = \dfrac12\cdot5\cdot2 = 5$.
+X 10: Em quên nhân $\tfrac12$.
+V mp O(0,0); A(5,0); B(0,2); da OAB; duong 2x+5y-10=0
+=18
+B $\overrightarrow{AB} = (2;\,6)$ nên pháp tuyến $(-3;\,1)$.
+B $-3(x - 1) + (y + 2) = 0$ nên $-3x + y + 5 = 0$.
+B $a + c = -3 + 5 = 2$.
+X 8: Em quên dấu âm của $a$.
+V mp A(1,-2); B(3,4); duong -3x+y+5=0
+=19
+B $AB$: $y = 2x$.
+B $10 = 2m$ nên $m = 5$.
+V mp A(1,2); B(3,6); C(5,10); duong 2x-y=0
+=20
+B Đường $x + 2y - 1 = 0$ có hệ số góc $-\tfrac12$ nên $a = 2$.
+B $3 = 2 + b$ nên $b = 1$; $a + b = 3$.
+X 2,5: Em lấy $a = -\tfrac12$, đó là đường song song.
+V mp M(1,3); duong 2x-y+1=0 d; duong x+2y-1=0
+=21
+B $H = (5 - 3t;\,2 + 4t)$, $\overrightarrow{AH} = (4 - 3t;\,1 + 4t)$.
+B $\overrightarrow{AH}\cdot\overrightarrow{BC} = -12 + 9t + 4 + 16t = 0$ nên $t = \dfrac8{25}$.
+B $x_H = 5 - \dfrac{24}{25} = 4{,}04$.
+X 3,5: Đó là hoành độ trung điểm của $BC$.
+V mp A(1,1); B(5,2); C(2,6); H(4.04,3.28); da ABC; dam AH; vuong AHC
+=22
+B $\dfrac4a + \dfrac1b = 1$.
+B $a + b = (a + b)\left(\dfrac4a + \dfrac1b\right) = 5 + \dfrac{4b}a + \dfrac ab \ge 5 + 4 = 9$.
+B Dấu bằng khi $a = 2b$: $a = 6$, $b = 3$.
+X 10: Ví dụ $a = 8$, $b = 2$ cho $10$, chưa nhỏ nhất.
+V mp O(0,0); A(6,0); B(0,3); M(4,1); dam OA; dam OB; duong x+2y-6=0
