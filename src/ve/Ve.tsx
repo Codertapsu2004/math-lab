@@ -1,6 +1,7 @@
 /** Hình minh họa trong lời giải, vẽ từ một dòng mô tả ngắn. Mô tả từng kiểu xem scripts/giai/README.md. */
-import { createContext, useContext, useId, type ReactNode } from 'react';
+import { createContext, useContext, useId, type ReactNode, type SVGProps } from 'react';
 import { CACH, phanSo, soTruc, biChan, buocChia, chu, daoHam, dep, diemChu, dienTich, dinh, doc, docBpt, docTap, loai, mien, nghiem, so, thay, thoa, type Hop, type Kh, type P2 } from './tinh';
+import { useNe } from './ne';
 import '../styles/ve.css';
 
 export const MAU = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
@@ -16,6 +17,9 @@ const diem = (s = '') => tach(s).map(t => { const m = /^\((.+?),(.+?)\)\s*([^()]
 
 /** Số trên trục: viết thập phân cho đều nhau. */
 const thap = (v: number) => (v < 0 ? '−' : '') + String(+Math.abs(v).toFixed(4)).replace('.', ',');
+
+/** Khung hình: tự dời chữ cho khỏi dính vào nét vẽ. */
+export const Svg = (p: SVGProps<SVGSVGElement>) => <svg ref={useNe()} className="ve-svg" {...p} />;
 
 /* ===== Mặt phẳng tọa độ ===== */
 type Ty = { X: (x: number) => number; Y: (y: number) => number; h: Hop; W: number; H: number };
@@ -39,7 +43,7 @@ export function Mat({ h, W, H, tran, children, aria, tx = 'x', ty = 'y', thap: x
   const bx = buocChia(h.x1 - h.x0), by = Math.abs((h.y1 - h.y0) / H - (h.x1 - h.x0) / W) < 1e-6 * (h.x1 - h.x0) ? bx : buocChia(h.y1 - h.y0, H / 44);
   const day = (a: number, b: number, k: number) => { const r: number[] = []; for (let i = Math.ceil(a / k - 1e-9); i * k <= b + 1e-9; i++) r.push(+(i * k).toFixed(8)); return r; };
   const oy = Math.min(H - 6, Math.max(6, Y(0))), ox = Math.min(W - 6, Math.max(6, X(0)));
-  return <svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.12, cursor: bam ? 'pointer' : undefined }} role="img" aria-label={aria} onClick={bam && (e => { const r = e.currentTarget.getBoundingClientRect(); bam(h.x0 + (e.clientX - r.left) / r.width * (h.x1 - h.x0), h.y1 - (e.clientY - r.top) / r.height * (h.y1 - h.y0)); })}>
+  return <Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.12, cursor: bam ? 'pointer' : undefined }} role="img" aria-label={aria} onClick={bam && (e => { const r = e.currentTarget.getBoundingClientRect(); bam(h.x0 + (e.clientX - r.left) / r.width * (h.x1 - h.x0), h.y1 - (e.clientY - r.top) / r.height * (h.y1 - h.y0)); })}>
     <defs><clipPath id={id}><rect width={W} height={H} /></clipPath><marker id={id + 'a'} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className="ve-mt" /></marker></defs>
     <rect width={W} height={H} className="ve-nen" />
     <g clipPath={`url(#${id})`}>
@@ -49,7 +53,7 @@ export function Mat({ h, W, H, tran, children, aria, tx = 'x', ty = 'y', thap: x
         {day(h.x0, h.x1, bx).filter(x => x && X(x) > 12 && X(x) < W - 22).map(x => <text key={x} x={X(x)} y={oy + 15 > H - 2 ? oy - 6 : oy + 15} textAnchor="middle">{thap(x)}</text>)}
         {day(h.y0, h.y1, by).filter(y => y && Y(y) > 20 && Y(y) < H - 8).map(y => <text key={y} x={ox - 6 < thap(y).length * 7.4 ? ox + 6 : ox - 6} y={Y(y) + 4} textAnchor={ox - 6 < thap(y).length * 7.4 ? 'start' : 'end'}>{thap(y)}</text>)}
         <text x={ox - 5} y={oy + 15} textAnchor="end">O</text><text x={W - 7} y={xuong || tx.length > 8 ? Math.min(H - 3, oy + 31) : oy - 8} textAnchor="end" className="ve-ten">{tx}</text><text x={ox + 8 + ty.length * 8 > W ? ox - 8 : ox + 8} y={13} textAnchor={ox + 8 + ty.length * 8 > W ? 'end' : 'start'} className="ve-ten">{ty}</text></g>}{children}</Cx.Provider>
-    </g></svg>;
+    </g></Svg>;
 }
 export const Da = ({ p, c }: { p: P2[]; c: string }) => { const t = useTy(); return p.length ? <path className={c} d={p.map(([x, y], i) => (i ? 'L' : 'M') + t.X(x).toFixed(1) + ' ' + t.Y(y).toFixed(1)).join('') + 'Z'} /> : null; };
 /** Chữ không được tràn ra ngoài khung: gần mép phải thì neo về bên trái. */
@@ -205,12 +209,12 @@ export const tapChu = (t: Kh[]) => !t.length ? '∅' : t.length === 1 && t[0].a 
 function Truc({ s }: { s: string }) {
   const { c, o } = phan(s), hs = tach(c).map(t => { const i = t.indexOf('='); return { ten: i > 0 ? t.slice(0, i).trim() : '', k: docTap(t.slice(i + 1)) }; }), dm = tach(o.diem ?? '', ' ').map(so);
   const ms = [...new Set([...hs.flatMap(h => h.k.flatMap(k => [k.a, k.b])), ...dm].filter(Number.isFinite))].sort((a, b) => a - b), rong = (ms.at(-1)! - ms[0]) || 2, lo = ms.length ? ms[0] - rong * 0.4 : -3, hi = ms.length ? ms.at(-1)! + rong * 0.4 : 3;
-  const tl = Math.max(0, ...hs.map(h => h.ten.length)) * 8 + 12, W = 440, hg = 30, H = hs.length * hg + 56, X = (x: number) => tl + 12 + (Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo) * (W - tl - 30), yt = hs.length * hg + 14;
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.12 }} role="img" aria-label="Trục số">
+  const tl = Math.max(0, ...hs.map(h => h.ten.length)) * 9.7 + 12, W = 440, hg = 30, H = hs.length * hg + 56, X = (x: number) => tl + 12 + (Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo) * (W - tl - 30), yt = hs.length * hg + 14;
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.12 }} role="img" aria-label="Trục số">
     {ms.map(m => <line key={m} x1={X(m)} x2={X(m)} y1={4} y2={yt} className="ve-giong1" />)}
     {hs.map((h, i) => { const y = i * hg + 18; return <g key={i} className={'ve-tr ' + MAU[i % 6]}><line x1={X(lo)} x2={X(hi)} y1={y} y2={y} className="nen" /><text x={2} y={y + 5} className="ve-ten">{chu(h.ten).replace(/ giao /g, ' ∩ ').replace(/ hop /g, ' ∪ ').replace(/ hieu /g, ' \\ ')}</text>{h.k.map((k, j) => <g key={j}>{k.a !== k.b && <line x1={X(k.a)} x2={X(k.b)} y1={y} y2={y} />}{Number.isFinite(k.a) && <circle cx={X(k.a)} cy={y} r={5} className={k.ka ? 'kin' : 'ho'} />}{Number.isFinite(k.b) && k.b !== k.a && <circle cx={X(k.b)} cy={y} r={5} className={k.kb ? 'kin' : 'ho'} />}</g>)}</g>; })}
     <g className="ve-truc"><line x1={tl} x2={W - 4} y1={yt} y2={yt} /><path d={`M${W - 2} ${yt}l-9 -4v8z`} className="ve-mt" />{ms.map((m, i) => <text key={m} x={X(m)} y={yt + (i % 2 && ms.some((t, j) => Math.abs(j - i) === 1 && Math.abs(X(t) - X(m)) < (soTruc(t).length + soTruc(m).length) * 3.9 + 5) ? 34 : 19)} textAnchor="middle">{soTruc(m)}</text>)}{dm.map(m => <circle key={m} cx={X(m)} cy={yt} r={4.5} className="ve-dd" />)}</g>
-  </svg><figcaption><span>{hs.map((h, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{h.ten ? chu(h.ten).replace(/ giao /g, ' ∩ ').replace(/ hop /g, ' ∪ ').replace(/ hieu /g, ' \\ ') + ' = ' : ''}{tapChu(h.k)}</span>)}{o.ghi && <span>{o.ghi}</span>}</span></figcaption></figure>;
+  </Svg><figcaption><span>{hs.map((h, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{h.ten ? chu(h.ten).replace(/ giao /g, ' ∩ ').replace(/ hop /g, ' ∪ ').replace(/ hieu /g, ' \\ ') + ' = ' : ''}{tapChu(h.k)}</span>)}{o.ghi && <span>{o.ghi}</span>}</span></figcaption></figure>;
 }
 
 /* ===== Đường tròn lượng giác ===== */
@@ -218,11 +222,11 @@ function LuongGiac({ s }: { s: string }) {
   const { c, o } = phan(s), W = 320, R = 112, C = 160, g = tach(c).filter(t => t !== '-').map(t => /pi|[x]/.test(t) || t === '0' ? so(t) : so(t) * Math.PI / 180), doP = !/pi/.test(c), P = (a: number): P2 => [C + R * Math.cos(a), C - R * Math.sin(a)];
   const tr = /^(sin|cos)\s+(.+)$/.exec(o.ke ?? ''), v = tr ? so(tr[2]) : 0, gk = tr ? (tr[1] === 'sin' ? [Math.asin(v), Math.PI - Math.asin(v)] : [Math.acos(v), -Math.acos(v)]).slice(0, Math.abs(v) > 0.999999 ? 1 : 2) : [], bg = (x: number) => { const t = dep(x); return (/[/√]/.test(t) || Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? '= ' : '≈ ') + t; };
   const nh = (a: number) => doP && !tr ? dep(Math.round(a * 18000 / Math.PI) / 100) + '°' : dep(a);
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${W}`} style={{ maxWidth: 330 }} role="img" aria-label="Đường tròn lượng giác">
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${W}`} style={{ maxWidth: 330 }} role="img" aria-label="Đường tròn lượng giác">
     <circle cx={C} cy={C} r={R} className="ve-tron" /><g className="ve-truc"><line x1={14} x2={W - 14} y1={C} y2={C} /><path d={`M${W - 8} ${C}l-9 -4v8z`} className="ve-mt" /><line y1={W - 14} y2={14} x1={C} x2={C} /><path d={`M${C} 8l-4 9h8z`} className="ve-mt" /><text x={W - 3} y={C - 9} textAnchor="end" className="ve-ten">cos</text><text x={C + 8} y={20} className="ve-ten">sin</text><text x={C - 6} y={C + 15} textAnchor="end">O</text><text x={C + R + 5} y={C + 15}>1</text><text x={C + 6} y={C - R - 5}>1</text></g>
     {tr && (tr[1] === 'sin' ? <><line x1={30} x2={W - 30} y1={C - R * v} y2={C - R * v} className="ve-l m2 dut" /></> : <><line y1={30} y2={W - 30} x1={C + R * v} x2={C + R * v} className="ve-l m2 dut" /></>)}
     {[...g, ...gk].map((a, i) => { const [x, y] = P(a), ph = Math.cos(a) >= -0.01; const r0 = 24 + i * 11, [u, w] = [C + r0 * Math.cos(a), C - r0 * Math.sin(a)], lon = Math.abs(a) % (2 * Math.PI) > Math.PI; return <g key={i} className={MAU[i % 6]}>{!tr && <path d={`M${C + r0} ${C}A${r0} ${r0} 0 ${lon ? 1 : 0} ${a >= 0 ? 0 : 1} ${u.toFixed(1)} ${w.toFixed(1)}`} className="ve-cung" />}<line x1={C} y1={C} x2={x} y2={y} className="ve-bk" />{!('gon' in o) && <g className="ve-giong"><line x1={x} y1={y} x2={x} y2={C} /><line x1={x} y1={y} x2={C} y2={y} /></g>}<circle cx={x} cy={y} r={5} className="ve-dd" /><text x={Math.min(W - 4, Math.max(4, x + (ph ? 9 : -9)))} y={Math.max(14, Math.min(W - 6, y + (Math.sin(a) >= 0 ? -7 : 17)))} textAnchor={ph ? (x > C + R * 0.72 ? 'end' : 'start') : (x < C - R * 0.72 ? 'start' : 'end')} className="ve-chu">{nh(a)}</text></g>; })}
-  </svg><figcaption>{tr && <span className="tap m2">Đường nét đứt: {tr[1]} x = {dep(v)}, cắt đường tròn tại {gk.length} điểm</span>}{[...g, ...gk].map((a, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{nh(a)}: cos {bg(Math.cos(a))}, sin {bg(Math.sin(a))}{'tan' in o && Math.abs(Math.cos(a)) > 1e-9 ? `, tan ${bg(Math.tan(a))}` : ''}</span>)}{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
+  </Svg><figcaption>{tr && <span className="tap m2">Đường nét đứt: {tr[1]} x = {dep(v)}, cắt đường tròn tại {gk.length} điểm</span>}{[...g, ...gk].map((a, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{nh(a)}: cos {bg(Math.cos(a))}, sin {bg(Math.sin(a))}{'tan' in o && Math.abs(Math.cos(a)) > 1e-9 ? `, tan ${bg(Math.tan(a))}` : ''}</span>)}{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
 }
 
 /* ===== Hình học phẳng ===== */
@@ -269,7 +273,7 @@ function KhongGian({ s }: { s: string }) {
   for (const l of ls) { const m = /^([A-Z]['0-9]*)\s*\(([^,]+),([^,]+),([^,]+)\)$/.exec(l); if (m) { const q = [so(m[2]), so(m[3]), so(m[4])] as [number, number, number]; p3[m[1]] = q; Q[m[1]] = [q[1] - 0.52 * q[0], -q[2] + 0.42 * q[0]]; } }
   const v = Object.values(Q), x0 = Math.min(...v.map(p => p[0])), x1 = Math.max(...v.map(p => p[0])), y0 = Math.min(...v.map(p => p[1])), y1 = Math.max(...v.map(p => p[1])), k = Math.min((W - 76) / (x1 - x0 || 1), 250 / (y1 - y0 || 1)), H = (y1 - y0) * k + 64, dx = (W - (x1 - x0) * k) / 2, S = (p: P2): P2 => [dx + (p[0] - x0) * k, 32 + (p[1] - y0) * k];
   const cap = (t: string) => { const m = t.match(/[A-Z]['0-9]*/g); if (!m || m.join('') !== t) throw new Error('Không hiểu tên điểm ' + t); return m.map(n => { if (!Q[n]) throw new Error('Chưa có điểm ' + n); return S(Q[n]); }); }, gx = W / 2, gy = H / 2, truc = new Set(ls.map(l => /^vt O([XYZ])$/.exec(l)?.[1]).filter(Boolean)); let mau = 0;
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.05 }} role="img" aria-label="Hình không gian">
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.05 }} role="img" aria-label="Hình không gian">
     <defs>{MAU.map(c1 => <marker key={c1} id={id + c1} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" className={'ve-mt ' + c1} /></marker>)}</defs>
     {ls.filter(l => /^da\s/.test(l)).map((l, i) => <path key={i} className={'ve-to t' + i} d={cap(l.slice(3).trim()).map((p, j) => (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z'} />)}
     {ls.map((l, i) => { let m: RegExpExecArray | null;
@@ -280,19 +284,19 @@ function KhongGian({ s }: { s: string }) {
       if ((m = /^goc\s+(\S+)(?:\s+(.+))?$/.exec(l))) { const [A, B, C] = cap(m[1]), a = Math.atan2(A[1] - B[1], A[0] - B[0]); let d = Math.atan2(C[1] - B[1], C[0] - B[0]) - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const r = 24, q = a + d, g = a + d / 2; return <g key={i} className="m4"><path className="ve-cung" d={`M${B[0] + r * Math.cos(a)} ${B[1] + r * Math.sin(a)}A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${B[0] + r * Math.cos(q)} ${B[1] + r * Math.sin(q)}`} />{m[2] && <text x={B[0] + 40 * Math.cos(g)} y={B[1] + 40 * Math.sin(g) + 5} textAnchor="middle" className="ve-chu m4">{m[2]}</text>}</g>; }
       throw new Error('Không hiểu: ' + l); })}
     {Object.entries(Q).map(([n, p]) => { const [x, y] = S(p), d = Math.hypot(x - gx, y - gy) || 1, tren = y < gy - 30; return <g key={n} className="ve-d"><circle cx={x} cy={y} r={2.6} /><text x={x + (tren && Math.abs(x - gx) < 60 ? 0 : (x - gx) / d * 14)} y={y + (tren ? -8 : 17)} textAnchor="middle" className={'ve-chu' + (truc.has(n) ? ' ve-ten' : '')}>{truc.has(n) ? n.toLowerCase() : n.replace(/'/g, '′')}</text></g>; })}
-  </svg>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
+  </Svg>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
 }
 
 /* ===== Số liệu: cột chấm, biểu đồ tần số ghép nhóm, biểu đồ hộp ===== */
 function SoLieu({ s }: { s: string }) {
   const { c, o } = phan(s), m = /^(cot|hist|hop)\s+(.+)$/.exec(c)!, W = 420, H = 190, moc = [['tb', 'trung bình', 'm2'], ['tv', 'trung vị', 'm4'], ['mot', 'mốt', 'm3'], ['q1', 'Q₁', 'm5'], ['q3', 'Q₃', 'm5']].filter(([k]) => k in o).map(([k, t, cl]) => ({ v: so(o[k]), t, cl }));
   const it = m[2].trim().split(/\s+/);
-  if (m[1] === 'hop') { const v = it.map(so), lo = v[0], hi = v[4], e = (hi - lo) * 0.1 || 1, X = (x: number) => 24 + (x - lo + e) / (hi - lo + 2 * e) * (W - 48); return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} 112`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Biểu đồ hộp"><g className="ve-hop"><line x1={X(v[0])} x2={X(v[1])} y1={48} y2={48} /><line x1={X(v[3])} x2={X(v[4])} y1={48} y2={48} /><rect x={X(v[1])} y={28} width={X(v[3]) - X(v[1])} height={40} /><line x1={X(v[2])} x2={X(v[2])} y1={28} y2={68} className="tv" />{[0, 4].map(i => <line key={i} x1={X(v[i])} x2={X(v[i])} y1={38} y2={58} />)}</g>{v.map((x, i) => <g key={i}><text x={X(x)} y={18} textAnchor="middle" className="ve-chu">{['min', 'Q₁', 'Q₂', 'Q₃', 'max'][i]}</text><text x={X(x)} y={88} textAnchor="middle" className="ve-so">{dep(x)}</text></g>)}</svg><figcaption><span>Khoảng biến thiên {dep(v[4] - v[0])}, khoảng tứ phân vị Q₃ − Q₁ = {dep(v[3] - v[1])}.{o.ghi ? ' ' + o.ghi : ''}</span></figcaption></figure>; }
+  if (m[1] === 'hop') { const v = it.map(so), lo = v[0], hi = v[4], e = (hi - lo) * 0.1 || 1, X = (x: number) => 24 + (x - lo + e) / (hi - lo + 2 * e) * (W - 48); return <figure className="ve"><Svg viewBox={`0 0 ${W} 112`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Biểu đồ hộp"><g className="ve-hop"><line x1={X(v[0])} x2={X(v[1])} y1={48} y2={48} /><line x1={X(v[3])} x2={X(v[4])} y1={48} y2={48} /><rect x={X(v[1])} y={28} width={X(v[3]) - X(v[1])} height={40} /><line x1={X(v[2])} x2={X(v[2])} y1={28} y2={68} className="tv" />{[0, 4].map(i => <line key={i} x1={X(v[i])} x2={X(v[i])} y1={38} y2={58} />)}</g>{v.map((x, i) => <g key={i}><text x={X(x)} y={18} textAnchor="middle" className="ve-chu">{['min', 'Q₁', 'Q₂', 'Q₃', 'max'][i]}</text><text x={X(x)} y={88} textAnchor="middle" className="ve-so">{dep(x)}</text></g>)}</Svg><figcaption><span>Khoảng biến thiên {dep(v[4] - v[0])}, khoảng tứ phân vị Q₃ − Q₁ = {dep(v[3] - v[1])}.{o.ghi ? ' ' + o.ghi : ''}</span></figcaption></figure>; }
   const d = it.map(t => { const [k, n] = t.split(':'), r = k.split('~'); return { a: so(r[0]), b: r[1] ? so(r[1]) : so(r[0]), n: so(n) }; }), h = m[1] === 'hist', lo = Math.min(...d.map(t => t.a), ...moc.map(t => t.v)), hi = Math.max(...d.map(t => t.b), ...moc.map(t => t.v)), e = h ? (hi - lo) * 0.06 : (hi - lo) * 0.09 || 1, X = (x: number) => 20 + (x - lo + e) / (hi - lo + 2 * e) * (W - 40), nm = Math.max(...d.map(t => t.n)), Y = (n: number) => 146 - n / nm * 106, kc = Math.min(...d.slice(1).map((t, i) => X(t.a) - X(d[i].a)), 99), bw = h ? 0 : Math.min(34, (W - 40) / (d.length * 1.6), kc * 0.8);
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Biểu đồ số liệu">
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Biểu đồ số liệu">
     {d.map((t, i) => <g key={i} className="ve-cot"><rect x={h ? X(t.a) + 1 : X(t.a) - bw / 2} y={Y(t.n)} width={h ? X(t.b) - X(t.a) - 2 : bw} height={146 - Y(t.n)} />{h ? (i === 0 ? [t.a, t.b] : [t.b]).map(v => <text key={v} x={X(v)} y={163} textAnchor="middle">{dep(v)}</text>) : <text x={X(t.a)} y={163} textAnchor="middle">{dep(t.a)}</text>}</g>)}
-    <line x1={10} x2={W - 10} y1={146} y2={146} className="ve-ke" />{moc.map((t, i) => <line key={i} x1={X(t.v)} x2={X(t.v)} y1={20} y2={150} className={'ve-l dut ' + t.cl} />)}{d.map((t, i) => <text key={i} x={(X(t.a) + X(t.b)) / 2} y={Y(t.n) - 6} textAnchor="middle" className="ve-chu">{dep(t.n)}</text>)}
-  </svg><figcaption><span className="ve-cg">{moc.map((t, i) => <span key={i} className={t.cl}><i className="dut" />{t.t} {Math.abs(t.v * 100 - Math.round(t.v * 100)) < 1e-6 ? '=' : '≈'} {dep(Math.round(t.v * 100) / 100)}</span>)}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
+    <line x1={10} x2={W - 10} y1={146} y2={146} className="ve-ke" />{moc.map((t, i) => <line key={i} x1={X(t.v)} x2={X(t.v)} y1={20} y2={145} className={'ve-l dut ' + t.cl} />)}{d.map((t, i) => <text key={i} x={(X(t.a) + X(t.b)) / 2} y={Y(t.n) - 6} textAnchor="middle" className="ve-chu">{dep(t.n)}</text>)}
+  </Svg><figcaption><span className="ve-cg">{moc.map((t, i) => <span key={i} className={t.cl}><i className="dut" />{t.t} {Math.abs(t.v * 100 - Math.round(t.v * 100)) < 1e-6 ? '=' : '≈'} {dep(Math.round(t.v * 100) / 100)}</span>)}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
 }
 
 /* ===== Xác suất, tổ hợp ===== */
@@ -300,14 +304,14 @@ function Cay({ s }: { s: string }) {
   const { c, o } = phan(s), t1 = tach(c).map(t => { const m = /^(\S+)\s+(\S+)(?:\s*\((.+)\))?$/.exec(t); if (!m) throw new Error('Không đọc được nhánh: ' + t); return { t: m[1], p: m[2], con: tach(m[3] ?? '', ',').map(u => u.split(/\s+/)) }; }), nh = tach(o.to ?? '', ' '), W = 420, hg = 44, n = t1.reduce((a, t) => a + Math.max(1, t.con.length), 0), H = n * hg + 10; let y = 0;
   const Ten = ({ x, yy, t, c1 = '' }: { x: number; yy: number; t: string; c1?: string }) => { const b = t.endsWith("'"), u = t.replace(/'$/, '').replace(/_/g, ' '); return <text x={x} y={yy + 5} className={'ve-chu ' + c1}>{b ? <tspan style={{ textDecoration: 'overline' }}>{u}</tspan> : u}</text>; };
   const el = t1.flatMap((t, i) => { const k = Math.max(1, t.con.length), ym = (y + k / 2) * hg + 5, y0 = y; y += k; const sang = nh.some(z => z.split('.')[0] === t.t); return [<g key={i}><line x1={14} y1={H / 2} x2={120} y2={ym} className={'ve-nh' + (sang ? ' on' : '')} /><text x={64} y={(H / 2 + ym) / 2 - 7} textAnchor="middle" className="ve-so">{chu(t.p)}</text><Ten x={126} yy={ym} t={t.t} />{t.con.map((u, j) => { const yy = (y0 + j + 0.5) * hg + 5, on = nh.includes(t.t + '.' + u[0]), v = so(t.p) * so(u[1]); return <g key={j}><line x1={160} y1={ym} x2={262} y2={yy} className={'ve-nh' + (on ? ' on' : '')} /><text x={212} y={(ym + yy) / 2 - 6} textAnchor="middle" className="ve-so">{chu(u[1])}</text><Ten x={268} yy={yy} t={u[0]} /><text x={W - 4} y={yy + 5} textAnchor="end" className={'ve-so' + (on ? ' on' : '')}>{chu(t.p)} · {chu(u[1])} = {/\//.test(t.p + u[1]) ? dep(v) : (Math.round(v * 1e6) / 1e6).toString().replace('.', ',')}</text></g>; })}</g>]; });
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Sơ đồ cây">{el}<circle cx={14} cy={H / 2} r={4} className="ve-dd" /></svg><figcaption><span>Nhân dọc theo nhánh{nh.length > 1 ? ', rồi cộng các nhánh tô đậm.' : '.'}{o.ghi ? ' ' + o.ghi : ''}</span></figcaption></figure>;
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Sơ đồ cây">{el}<circle cx={14} cy={H / 2} r={4} className="ve-dd" /></Svg><figcaption><span>Nhân dọc theo nhánh{nh.length > 1 ? ', rồi cộng các nhánh tô đậm.' : '.'}{o.ghi ? ' ' + o.ghi : ''}</span></figcaption></figure>;
 }
 function Ven({ s }: { s: string }) {
   const { c, o } = phan(s), phay = (t: string) => t.replace(/(\d)\.(\d)/g, '$1,$2'), [a, g, b] = phay(c).split(/\s+/), W = 340, H = 190, ten = (o.ten ?? 'A, B').split(','), to = (o.to ?? '').split(/\s+/), id = useId().replace(/:/g, '');
-  return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: 360 }} role="img" aria-label="Biểu đồ Ven"><defs><clipPath id={id}><circle cx={130} cy={100} r={66} /></clipPath></defs>
+  return <figure className="ve"><Svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: 360 }} role="img" aria-label="Biểu đồ Ven"><defs><clipPath id={id}><circle cx={130} cy={100} r={66} /></clipPath></defs>
     <rect x="1" y="1" width={W - 2} height={H - 2} className={'ve-khung' + (to.includes('ngoai') ? ' to' : '')} />{<><circle cx={130} cy={100} r={66} className={'ve-vo' + (to.includes('a') ? ' to' : '')} /><circle cx={210} cy={100} r={66} className={'ve-vo' + (to.includes('b') ? ' to' : '')} /><circle cx={210} cy={100} r={66} clipPath={`url(#${id})`} className={'ve-vo g' + (to.includes('giao') ? ' to' : '')} /><circle cx={130} cy={100} r={66} className="ve-vien" /><circle cx={210} cy={100} r={66} className="ve-vien" /></>}
     <text x={100} y={26} textAnchor="middle" className="ve-chu m1">{ten[0].trim()}</text><text x={240} y={26} textAnchor="middle" className="ve-chu m2">{ten[1].trim()}</text>{[[98, a], [170, g], [242, b]].map(([x, t], i) => <text key={i} x={x} y={107} textAnchor="middle" className="ve-to-so">{t}</text>)}{o.ngoai && <text x={W - 16} y={H - 14} textAnchor="end" className="ve-to-so">{phay(o.ngoai)}</text>}
-  </svg>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
+  </Svg>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
 }
 /** Ô trống cần điền: mỗi ô ghi số cách chọn và tên việc. */
 function OChon({ s }: { s: string }) {
