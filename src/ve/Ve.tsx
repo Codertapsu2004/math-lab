@@ -1,6 +1,6 @@
 /** Hình minh họa trong lời giải, vẽ từ một dòng mô tả ngắn. Mô tả từng kiểu xem scripts/giai/README.md. */
 import { createContext, useContext, useId, type ReactNode } from 'react';
-import { phanSo, soTruc, biChan, buocChia, chu, daoHam, dep, diemChu, dienTich, dinh, doc, docBpt, docTap, loai, mien, nghiem, so, thay, thoa, type Hop, type Kh, type P2 } from './tinh';
+import { CACH, phanSo, soTruc, biChan, buocChia, chu, daoHam, dep, diemChu, dienTich, dinh, doc, docBpt, docTap, loai, mien, nghiem, so, thay, thoa, type Hop, type Kh, type P2 } from './tinh';
 import '../styles/ve.css';
 
 export const MAU = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
@@ -12,7 +12,7 @@ function phan(s: string) {
   return { c: dau.trim(), o };
 }
 /** "(1,2) I ; (3,2)" → điểm kèm tên. */
-const diem = (s = '') => tach(s).map(t => { const m = /^\((.+),(.+)\)\s*(\S*)$/.exec(t); if (!m) throw new Error('Không đọc được điểm: ' + t); return { p: [so(m[1]), so(m[2])] as P2, ten: m[3] }; });
+const diem = (s = '') => tach(s).map(t => { const m = /^\((.+?),(.+?)\)\s*([^()]*)$/.exec(t); if (!m) throw new Error('Không đọc được điểm: ' + t); return { p: [so(m[1]), so(m[2])] as P2, ten: m[3] }; });
 
 /** Số trên trục: viết thập phân cho đều nhau. */
 const thap = (v: number) => (v < 0 ? '−' : '') + String(+Math.abs(v).toFixed(4)).replace('.', ',');
@@ -34,7 +34,7 @@ export function khung(ps: P2[], W: number, o?: string, deu = true): Hop & { H: n
   else H = Math.min(390, Math.max(260, H));
   return { x0, x1, y0, y1, H };
 }
-export function Mat({ h, W, H, tran, children, aria, bam }: { h: Hop; W: number; H: number; tran?: boolean; children: ReactNode; aria: string; bam?: (x: number, y: number) => void }) {
+export function Mat({ h, W, H, tran, children, aria, tx = 'x', ty = 'y', thap: xuong, bam }: { h: Hop; W: number; H: number; tran?: boolean; children: ReactNode; aria: string; tx?: string; ty?: string; thap?: boolean; bam?: (x: number, y: number) => void }) {
   const id = useId().replace(/:/g, ''), X = (x: number) => (x - h.x0) / (h.x1 - h.x0) * W, Y = (y: number) => (h.y1 - y) / (h.y1 - h.y0) * H;
   const bx = buocChia(h.x1 - h.x0), by = Math.abs((h.y1 - h.y0) / H - (h.x1 - h.x0) / W) < 1e-6 * (h.x1 - h.x0) ? bx : buocChia(h.y1 - h.y0, H / 44);
   const day = (a: number, b: number, k: number) => { const r: number[] = []; for (let i = Math.ceil(a / k - 1e-9); i * k <= b + 1e-9; i++) r.push(+(i * k).toFixed(8)); return r; };
@@ -48,7 +48,7 @@ export function Mat({ h, W, H, tran, children, aria, bam }: { h: Hop; W: number;
         <line x1={0} x2={W - 1} y1={oy} y2={oy} markerEnd={`url(#${id}a)`} /><line x1={ox} x2={ox} y1={H} y2={1} markerEnd={`url(#${id}a)`} />
         {day(h.x0, h.x1, bx).filter(x => x && X(x) > 12 && X(x) < W - 22).map(x => <text key={x} x={X(x)} y={oy + 15 > H - 2 ? oy - 6 : oy + 15} textAnchor="middle">{thap(x)}</text>)}
         {day(h.y0, h.y1, by).filter(y => y && Y(y) > 20 && Y(y) < H - 8).map(y => <text key={y} x={ox - 6 < thap(y).length * 7.4 ? ox + 6 : ox - 6} y={Y(y) + 4} textAnchor={ox - 6 < thap(y).length * 7.4 ? 'start' : 'end'}>{thap(y)}</text>)}
-        <text x={ox - 5} y={oy + 15} textAnchor="end">O</text><text x={W - 7} y={oy - 8} textAnchor="end" className="ve-ten">x</text><text x={ox + 8} y={13} className="ve-ten">y</text></g>}{children}</Cx.Provider>
+        <text x={ox - 5} y={oy + 15} textAnchor="end">O</text><text x={W - 7} y={xuong || tx.length > 8 ? Math.min(H - 3, oy + 31) : oy - 8} textAnchor="end" className="ve-ten">{tx}</text><text x={ox + 8 + ty.length * 8 > W ? ox - 8 : ox + 8} y={13} textAnchor={ox + 8 + ty.length * 8 > W ? 'end' : 'start'} className="ve-ten">{ty}</text></g>}{children}</Cx.Provider>
     </g></svg>;
 }
 export const Da = ({ p, c }: { p: P2[]; c: string }) => { const t = useTy(); return p.length ? <path className={c} d={p.map(([x, y], i) => (i ? 'L' : 'M') + t.X(x).toFixed(1) + ' ' + t.Y(y).toFixed(1)).join('') + 'Z'} /> : null; };
@@ -121,12 +121,12 @@ function DoThi({ s }: { s: string }) {
   if (!o.khung) { for (const f of fs) { const g = daoHam(f); for (const x of [...nghiem(f, L, R), ...nghiem(g, L, R)]) if (x >= xa && x <= xb && Number.isFinite(f(x)) && Math.abs(f(x)) < 60) moc.push([x, f(x)]); if (0 >= xa && 0 <= xb && Number.isFinite(f(0)) && Math.abs(f(0)) < 60) moc.push([0, f(0)]); } tcx.forEach(x => moc.push([x - 2.5, 0], [x + 2.5, 0])); tcy.filter(t => !t.includes('x')).forEach(y => moc.push([0, so(y) - 2.5], [0, so(y) + 2.5])); }
   // Ít điểm đặc biệt thì lấy thêm hai bên cho hình không bị dẹt.
   if (!o.khung) { const x = moc.map(p => p[0]), a = Math.min(...x), b = Math.max(...x), g = (a + b) / 2 || 0; if (!moc.length) moc.push([-2, -2], [3, 3]); else if (b - a < 3.5) for (const d of [-2.2, 2.2]) for (const f of fs) { const u = Math.min(xb, Math.max(xa, g + d)), v = f(u); moc.push(Number.isFinite(v) && Math.abs(v) < 14 ? [u, v] : [u, 0]); } }
-  const k = khung(moc, W, o.khung, !('leo' in o)), h: Hop = k, d0 = fs[0];
+  const k = khung(moc, W, o.khung, !('leo' in o || CACH.thapPhan)), h: Hop = k, d0 = fs[0];
   const to = (o.to ?? '').split(/\s+/).filter(Boolean), pt: P2[] = [];
   if (to.length >= 2) { const [a, b] = to.slice(-2).map(so), g = fs.length > 1 && to[0] !== 'Ox' ? fs[1] : () => 0; for (let i = 0; i <= 120; i++) { const x = a + (b - a) * i / 120; pt.push([x, d0(x)]); } for (let i = 120; i >= 0; i--) { const x = a + (b - a) * i / 120; pt.push([x, g(x)]); } }
   const dd = tt !== null ? daoHam(d0)(tt) : 0;
   return <figure className="ve">
-    <Mat h={h} W={W} H={k.H} aria={'Đồ thị ' + ten.map(chu).join(', ')}>
+    <Mat h={h} W={W} H={k.H} tx={o.ox} ty={o.oy} thap={ds.some(d => { const px = (d.p[0] - k.x0) / (k.x1 - k.x0) * W, py = (k.y1 - d.p[1]) / (k.y1 - k.y0) * k.H, y0 = k.y1 / (k.y1 - k.y0) * k.H; return px > W - 130 && Math.abs(py - y0) < 20; })} aria={'Đồ thị ' + ten.map(chu).join(', ')}>
       {pt.length > 0 && <Da p={pt} c="ve-to" />}
       {tcx.map(x => <Duong key={'x' + x} a={1} b={0} c={x} cl="tc" dut />)}{tcy.map(y => { const g = doc(y); return <Cong key={y} f={x => g(x)} cl="tc" />; })}
       {o.truc !== undefined && <Duong a={1} b={0} c={so(o.truc)} cl="tc" dut />}
@@ -134,9 +134,9 @@ function DoThi({ s }: { s: string }) {
       {fs.map((f, i) => <Cong key={i} f={f} cl={MAU[i % 6]} a={Math.max(xa, mh[i].a)} b={Math.min(xb, mh[i].b)} />)}{lo.map((d, i) => <g key={'lo' + i} className="ve-lo"><Ch p={d.p} c="lo" s={d.ten ?? ''} /></g>)}
       {(['duong', 'am'] as const).map(t => t in o && <Cong key={t} f={x => { const y = d0(x), z = fs.length > 1 && o[t] === '2' ? y - fs[1](x) : y; return (t === 'duong' ? z > 0 : z < 0) ? y : NaN; }} cl={t === 'duong' ? 'duong' : 'amt'} a={xa} b={xb} />)}
       {tt !== null && <><Cong f={x => dd * (x - tt) + d0(tt)} cl="m2" /><Ch p={[tt, d0(tt)]} c="tot" s={diemChu([tt, d0(tt)])} /></>}
-      {ds.map((d, i) => <Ch key={i} p={d.p} c="tot" s={(d.ten ? d.ten : '') + diemChu(d.p)} dy={d.p[1] < 0 ? 17 : -9} />)}
+      {ds.map((d, i) => <Ch key={i} p={d.p} c="tot" s={(d.ten ? d.ten + (d.ten.length > 2 ? ' ' : '') : '') + diemChu(d.p)} dy={d.p[1] < 0 ? 17 : -9} />)}
     </Mat>
-    <figcaption><span className="ve-cg">{ten.map((t, i) => <span key={i} className={MAU[i % 6]}><i />y = {mu(chu(t.replace(/^y=/, '')))}{mh[i].k}</span>)}{tt !== null && <span className="m2"><i />tiếp tuyến tại x = {dep(tt)}</span>}{tcx.map(x => <span key={x} className="tc"><i className="dut" />tiệm cận x = {dep(x)}</span>)}{tcy.map(y => <span key={y} className="tc"><i className="dut" />tiệm cận y = {chu(y)}</span>)}{o.truc !== undefined && <span className="tc"><i className="dut" />trục đối xứng x = {dep(so(o.truc))}</span>}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption>
+    <figcaption><span className="ve-cg">{'nhan' in o ? tach(o.nhan).map((t, i) => <span key={i} className={MAU[i % 6]}><i />{t}</span>) : ten.map((t, i) => <span key={i} className={MAU[i % 6]}><i />y = {mu(chu(t.replace(/^y=/, '')))}{mh[i].k}</span>)}{tt !== null && <span className="m2"><i />tiếp tuyến tại x = {dep(tt)}</span>}{tcx.map(x => <span key={x} className="tc"><i className="dut" />tiệm cận x = {dep(x)}</span>)}{tcy.map(y => <span key={y} className="tc"><i className="dut" />tiệm cận y = {chu(y)}</span>)}{o.truc !== undefined && <span className="tc"><i className="dut" />trục đối xứng x = {dep(so(o.truc))}</span>}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption>
   </figure>;
 }
 const Giong = ({ p }: { p: P2 }) => { const t = useTy(); return <><line x1={t.X(p[0])} y1={t.Y(p[1])} x2={t.X(p[0])} y2={t.Y(0)} /><line x1={t.X(p[0])} y1={t.Y(p[1])} x2={t.X(0)} y2={t.Y(p[1])} /></>; };
@@ -325,17 +325,20 @@ function Day({ s }: { s: string }) {
   return <figure className="ve"><Mat h={k} W={W} H={k.H} aria="Các số hạng của dãy">{o.gh && <Duong a={0} b={1} c={so(o.gh)} cl="tc" dut />}{'noi' in o && vs.slice(1).map((p, i) => <Noi key={i} a={vs[i]} b={p} />)}{vs.map((p, i) => <Ch key={i} p={p} c="tot" />)}</Mat><div className="ve-b"><table><tbody><tr><th>n</th>{vs.map(p => <td key={p[0]}>{p[0]}</td>)}</tr><tr><th>uₙ</th>{vs.map(p => <td key={p[0]}>{dep(p[1]).includes('√') ? (Math.round(p[1] * 1000) / 1000).toString().replace('.', ',').replace('-', '−') : dep(p[1])}</td>)}</tr></tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
 }
 const Noi = ({ a, b }: { a: P2; b: P2 }) => { const t = useTy(); return <line className="ve-doan dut" x1={t.X(a[0])} y1={t.Y(a[1])} x2={t.X(b[0])} y2={t.Y(b[1])} />; };
-/** Viết số mũ phân số ^(2/3) thành chỉ số trên. */
-const mu = (t: string): ReactNode => t.split(/\^\(([^()]*)\)/).map((u, i) => i % 2 ? <sup key={i}>{u}</sup> : u);
+/** Viết số mũ ^(2/3) thành chỉ số trên, v_max thành chỉ số dưới. */
+export const mu = (t: string): ReactNode => t.split(/(\^\([^()]*\)|_[A-Za-zÀ-ỹ0-9]+)/).map((u, i) => !(i % 2) ? u : u[0] === '^' ? <sup key={i}>{u.slice(2, -1)}</sup> : <sub key={i}>{u.slice(1)}</sub>);
 function Bang({ s }: { s: string }) {
   const { c, o } = phan(s), r = tach(c).map(h => h.split('&').map(t => t.trim()));
-  return <figure className="ve"><div className="ve-b"><table><tbody>{r.map((h, i) => <tr key={i}>{h.map((t, j) => { const d = t.endsWith('!'), x = chu(t.replace(/!$/, '')); return i === 0 || j === 0 ? <th key={j}>{mu(x)}</th> : <td key={j} className={d ? 'd' : ''}>{mu(x)}</td>; })}</tr>)}</tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
+  return <figure className="ve"><div className="ve-b"><table><tbody>{r.map((h, i) => <tr key={i}>{h.map((t, j) => { const d = t.endsWith('!'), x = chu(t.replace(/!$/, '')); return i === 0 || j === 0 ? <th key={j}>{mu(x)}</th> : <td key={j} className={d ? 'd' : ''}>{mu(x)}</td>; })}</tr>)}</tbody></table></div>{o.ghi && <figcaption><span>{mu(o.ghi)}</span></figcaption>}</figure>;
 }
 
 const KIEU: Record<string, (p: { s: string }) => ReactNode> = { mien: Mien, dt: DoThi, bbt: BangBt, dau: XetDau, truc: Truc, lg: LuongGiac, mp: Phang, kg: KhongGian, sl: SoLieu, cay: Cay, ven: Ven, o: OChon, luoi: Luoi, day: Day, bang: Bang };
+/** Kiểu hình thêm từ bên ngoài (Physics Lab dùng cho hình lực, mạch điện, sóng). */
+export const THEM: Record<string, (p: { s: string }) => ReactNode> = {};
+export { tach, phan };
 /** Một dòng mô tả: từ đầu là kiểu hình, phần sau là nội dung. */
 export function Ve({ s }: { s: string }) {
-  const i = s.indexOf(' '), K = KIEU[s.slice(0, i)];
+  const i = s.indexOf(' '), K = KIEU[s.slice(0, i)] ?? THEM[s.slice(0, i)];
   if (!K) throw new Error('Kiểu hình không có: ' + s);
   return <K s={s.slice(i + 1)} />;
 }

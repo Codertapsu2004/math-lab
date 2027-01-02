@@ -41,7 +41,10 @@ export const so = (s: string) => { const t = s.trim(); if (/^[+]?inf$/.test(t)) 
 const gan = (a: number, b: number) => Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(a));
 const ucln = (a: number, b: number): number => b ? ucln(b, a % b) : a;
 /** Viết số đẹp bằng chữ thường: 3, −1/2, √3/2, 2√5, 1 + √2, π/6, e. Không nhận ra thì làm tròn 2 chữ số. */
+/** Cách viết số: Physics Lab bật thapPhan để số đo luôn viết thập phân gọn, không đổi ra phân số hay căn. */
+export const CACH = { thapPhan: false };
 export function dep(v: number): string {
+  if (CACH.thapPhan && Number.isFinite(v)) return String(+v.toFixed(Math.abs(v) < 0.1 ? 4 : Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0)).replace('-', '−').replace('.', ',');
   if (v === Infinity) return '+∞'; if (v === -Infinity) return '−∞'; if (Number.isNaN(v)) return '?';
   const s = v < 0 ? '−' : '', a = Math.abs(v);
   if (a < 1e-9) return '0';
@@ -58,7 +61,7 @@ export function dep(v: number): string {
 /** Số trên trục số: phân số quen thuộc thì giữ, còn lại viết thập phân. */
 export const soTruc = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && Math.abs(a * 10 - Math.round(a * 10)) < 1e-7 && Math.abs(a * 2 - Math.round(a * 2)) > 1e-7) return (v < 0 ? '−' : '') + (Math.round(a * 10) / 10).toString().replace('.', ','); const u = phanSo(v), m = /\/(\d+)$/.exec(u); if (!m || +m[1] > 12) for (let k = 2; k <= 7; k++) { const t = a * 10 ** k; if (Number.isFinite(v) && Math.abs(t - Math.round(t)) < 1e-5) return (v < 0 ? '−' : '') + (Math.round(t) / 10 ** k).toString().replace('.', ','); } return u; };
 /** Như dep nhưng ưu tiên phân số: dùng trong bảng biến thiên, bảng xét dấu, trục số. */
-export const phanSo = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && !gan(a, Math.round(a))) for (let q = 2; q <= 12; q++) { const p = a * q; if (Math.abs(p - Math.round(p)) < 1e-7) return (v < 0 ? '−' : '') + Math.round(p) + '/' + q; } return dep(v); };
+export const phanSo = (v: number) => { const a = Math.abs(v); if (Number.isFinite(v) && !CACH.thapPhan && !gan(a, Math.round(a))) for (let q = 2; q <= 12; q++) { const p = a * q; if (Math.abs(p - Math.round(p)) < 1e-7) return (v < 0 ? '−' : '') + Math.round(p) + '/' + q; } return dep(v); };
 export const diemChu = (p: number[]) => `(${p.map(dep).join('; ')})`;
 
 /** Viết biểu thức gõ máy thành chữ hiện trên hình: mũ nhỏ, dấu trừ dài, dấu bất đẳng thức. */
