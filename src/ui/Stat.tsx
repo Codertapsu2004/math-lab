@@ -61,7 +61,7 @@ export function DotCols({ lo, hi, counts, set, marks = [], maxH = 8, hot, unit, 
       {marks.filter(m => !isNaN(m.x)).map((m, k) => {
         const x = X(m.x), y = lane(k);
         return <g key={m.label} className={'sc-m ' + m.cls}>
-          <line x1={x} x2={x} y1={top} y2={y - 14} />
+          <line x1={x} x2={x} y1={top} y2={base} />{k >= 2 && <line x1={x} x2={x} y1={base + 30} y2={y - 20} />}
           <path d={`M${x} ${y - 14}l-7 -10h14z`} />
           <text x={anc(k) === 'end' ? x - 4 : anc(k) === 'start' ? x + 4 : Math.max(30, Math.min(W - 30, x))} y={y + 4} textAnchor={anc(k)}>{m.label}</text>
         </g>;

@@ -1,5 +1,6 @@
 import { createContext, useContext, useId, useMemo, useRef } from 'react';
 import { num } from '../lib/fmt';
+import { useNe } from '../ve/ne';
 
 export type View = { x0: number; x1: number; y0: number; y1: number };
 export type Sc = { X: (x: number) => number; Y: (y: number) => number; v: View; W: number; H: number };
@@ -11,7 +12,7 @@ export function Plane(p: { v: View; W?: number; step?: number; label?: number; c
   const { v } = p;
   const W = p.W ?? 600;
   const H = p.H ?? Math.round((W * (v.y1 - v.y0)) / (v.x1 - v.x0));
-  const svg = useRef<SVGSVGElement | null>(null);
+  const svg = useRef<SVGSVGElement | null>(null); useNe(true, svg);
   const clip = useId().replace(/:/g, '');
   const s = useMemo<Sc>(() => ({
     X: x => ((x - v.x0) / (v.x1 - v.x0)) * W,

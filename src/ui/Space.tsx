@@ -1,4 +1,5 @@
 import { createContext, useContext, useRef, useState } from 'react';
+import { useNe } from '../ve/ne';
 
 /** Hình học không gian: chiếu vuông góc lên màn hình, kéo để xoay. Trục z hướng lên. */
 export type P3 = [number, number, number];
@@ -18,7 +19,7 @@ export const useSpace = () => useContext(C)!;
 export function Space({ W = 600, H = 380, k = 60, c = [0, 0, 0], yaw = -66, pitch = 22, rotate = true, children, aria }: { W?: number; H?: number; k?: number; c?: P3; yaw?: number; pitch?: number; rotate?: boolean; children?: React.ReactNode; aria?: string }) {
   const [ang, setAng] = useState<[number, number]>([yaw, pitch]);
   const drag = useRef<{ x: number; y: number; a: [number, number] } | null>(null);
-  const svg = useRef<SVGSVGElement | null>(null);
+  const svg = useRef<SVGSVGElement | null>(null); useNe(true, svg);
   const t = (ang[0] * Math.PI) / 180, f = (ang[1] * Math.PI) / 180;
   const e: P3 = [Math.cos(f) * Math.cos(t), Math.cos(f) * Math.sin(t), Math.sin(f)];
   const r: P3 = [-Math.sin(t), Math.cos(t), 0];

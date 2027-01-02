@@ -21,7 +21,7 @@ export function Salary() {
         <line x1={pad - 10} x2={W - pad + 10} y1={78} y2={78} className="sc-ax" />
         {[10, 20, 30, 40, 50, 60, 70, 80].map(t => <g key={t}><line x1={X(t)} x2={X(t)} y1={72} y2={84} className="sc-ax" /><text x={X(t)} y={102} className="sc-n" textAnchor="middle">{t}</text></g>)}
         {xs.map((x, i) => { const k = xs.slice(0, i).filter(y => y === x).length; return <circle key={i} cx={X(x)} cy={64 - k * 18} r={8} className={'sc-dot' + (i === 6 ? ' hot' : '')} />; })}
-        <g className="sc-m mu"><line x1={X(mu)} x2={X(mu)} y1={10} y2={112} /><path d={`M${X(mu)} 112l-7 10h14z`} /><text x={X(mu)} y={142} textAnchor="middle">trung bình</text></g>
+        <g className="sc-m mu"><line x1={X(mu)} x2={X(mu)} y1={10} y2={84} /><path d={`M${X(mu)} 112l-7 10h14z`} /><text x={X(mu)} y={142} textAnchor="middle">trung bình</text></g>
         <g className="sc-m me"><path d={`M${X(me) - 7} 4h14l-7 10z`} /><line x1={X(me)} x2={X(me)} y1={10} y2={70} /><text x={X(me)} y={22} textAnchor="start" dx={8}>trung vị</text></g>
       </svg>
       <Unsol><p className="fig-eq"><span>Kéo lương chủ xưởng thật cao. Khi đó con số nào vẫn cho biết đúng "lương thường gặp" của người thợ trong xưởng? Vì sao con số kia lại không?</span></p></Unsol>
