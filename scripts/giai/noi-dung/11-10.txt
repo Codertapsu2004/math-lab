@@ -1,0 +1,83 @@
+=1
+B $S$ thuộc cả hai mặt phẳng: điểm chung thứ nhất.
+B $AD$ và $BC$ cùng nằm trong đáy và không song song nên cắt nhau tại $I$. $I \in AD \subset (SAD)$, $I \in BC \subset (SBC)$: điểm chung thứ hai.
+B Giao tuyến là $SI$.
+T Tìm giao tuyến: tìm hai điểm chung của hai mặt phẳng.
+1 $SO$ là giao tuyến của $(SAC)$ và $(SBD)$.
+2 Đó là giao tuyến của $(SAB)$ và $(SCD)$, vì $AB \parallel CD$.
+3 $SA$ nằm trong $(SAD)$ nhưng $A$ không thuộc $(SBC)$.
+V kg A(0,0,0); B(4.5,0,0); C(2.85,2.5,0); D(0.75,2.5,0); I(1.406,4.688,0); S(2,1.5,4); doan SBC; doan SC; doan CD; doan SD; dut DAB; dut SA; dut DI; dut CI; dam SI nhan giao tuyến
+=2
+B Đáy là tứ giác: $4$ cạnh đáy.
+B Nối đỉnh $S$ với $4$ đỉnh đáy: $4$ cạnh bên. Tổng $8$.
+T Hình chóp đáy $n$ cạnh có $2n$ cạnh, $n + 1$ mặt, $n + 1$ đỉnh.
+1 $6$ là số cạnh của tứ diện.
+2 $5$ là số mặt hoặc số đỉnh.
+3 $4$ mới là số cạnh đáy.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); S(1.8,2,4); doan SBCD; doan SC; doan SD; dut BAD; dut SA
+=3
+B Hình chóp đáy $n$ cạnh có $2n$ cạnh: $2n = 10$, $n = 5$.
+B Số mặt: $5$ mặt bên và $1$ mặt đáy, tất cả $6$.
+T Số mặt của hình chóp bằng số cạnh đáy cộng $1$.
+1 $5$ mới là số mặt bên.
+2 $7$ là số mặt của lăng trụ ngũ giác.
+3 $10$ là số cạnh.
+V kg A(0,0.8,0); B(2,0,0); C(4,1.5,0); D(3.2,3.8,0); E(0.8,3.6,0); S(2,2,4); doan SBCDE; doan SC; doan SD; doan SE; dut BAE; dut SA | ghi chóp ngũ giác: 5 cạnh đáy, 5 cạnh bên
+=4
+B Ba điểm không thẳng hàng xác định một mặt phẳng.
+B Không có $4$ điểm đồng phẳng nên các bộ ba cho các mặt phẳng khác nhau: $C_5^3 = 10$.
+T Mặt phẳng không phụ thuộc thứ tự ba điểm nên dùng tổ hợp.
+1 $5 = C_5^4$ là số bộ bốn điểm.
+2 $20$: em đếm mỗi mặt hai lần.
+3 $60 = A_5^3$: em kể thứ tự ba điểm.
+V bang Chọn 3 điểm trong & 3 & 4 & 5 & 6 ; Số mặt phẳng & 1 & 4 & 10! & 20
+=5
+B $S$ là điểm chung thứ nhất.
+B $O = AC \cap BD$: $O \in AC \subset (SAC)$, $O \in BD \subset (SBD)$, là điểm chung thứ hai.
+B Giao tuyến là $SO$.
+T Giao điểm hai đường chéo của đáy cho điểm chung thứ hai.
+1 $A \notin (SBD)$.
+2 $BD$ nằm trong $(SBD)$ nhưng không nằm trong $(SAC)$.
+3 $AC$ nằm trong $(SAC)$ nhưng không nằm trong $(SBD)$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); O(1.8,2,0); S(1.8,2,4); doan SBCD; doan SC; doan SD; dut BAD; dut SA; dut AC; dut BD; dam SO
+=6
+B $D$ thuộc cả hai mặt phẳng.
+B $M \in AB \subset (ABD)$ và $M \in (MCD)$. Giao tuyến là $MD$.
+T Điểm nằm trên một cạnh của mặt phẳng thì thuộc mặt phẳng đó.
+1 $C \notin (ABD)$.
+2 $C \notin (ABD)$ nên $CD$ không nằm trong $(ABD)$.
+3 $A \notin (MCD)$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); da MCD; doan ABCD; doan AC; doan AD; dut BD; doan MC; dam MD
+=7
+B $MN$ và $BC$ cùng nằm trong $(ABC)$, không song song nên cắt nhau tại $K$.
+B $K \in BC \subset (BCD)$ và $K \in MN$: $K$ là giao điểm cần tìm.
+T Tìm giao điểm của đường với mặt: tìm một đường trong mặt phẳng đó cắt đường đã cho.
+1 $MN$ và $CD$ chéo nhau, không có giao điểm.
+2 $MN$ và $BD$ chéo nhau.
+3 $MN$ không song song $BC$ nên không song song với $(BCD)$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.72,1.32,2.4); N(2.81,3.11,1.2); K(4.9,4.9,0); doan ABCD; doan AC; doan AD; dut BD; dam MNK; doan CK
+=8
+B $E \in AB$ mà $AB \subset (SAB)$ nên $E \in (SAB)$.
+B $E \in CD$ mà $CD \subset (SCD)$ nên $E \in (SCD)$. Giao tuyến là $SE$.
+T Hai cạnh đối của đáy kéo dài cắt nhau cho điểm chung của hai mặt bên.
+1 $A \notin (SCD)$.
+2 $C \notin (SAB)$.
+3 $O = AC \cap BD$ là điểm chung của $(SAC)$ và $(SBD)$.
+V kg A(0,0,0); B(0.6,2.6,0); C(2.6,2.2,0); D(4,0,0); E(1.064,4.612,0); S(1.6,1.4,4); doan SDCB; doan SC; doan SB; dut DAB; dut SA; doan BE; doan CE; dam SE
+=9
+B $(SAC)$ chứa $AM$ và cắt $(SBD)$ theo $SO$. Vậy $I = AM \cap SO$.
+B Trong tam giác $SAC$: $AM$ và $SO$ là hai trung tuyến nên $I$ là trọng tâm.
+B $IA = \tfrac23AM$, $IM = \tfrac13AM$, tỉ số $\dfrac{IA}{IM} = 2$.
+T Trọng tâm chia trung tuyến theo tỉ số $2 : 1$ tính từ đỉnh.
+1 $I$ không phải trung điểm của $AM$.
+2 $3$ là tỉ số $\dfrac{AM}{IM}$.
+3 Em lật ngược: $\dfrac{IM}{IA} = \tfrac12$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); O(1.8,2,0); S(1.8,2,4); M(2.7,3,2); I(1.8,2,1.333); doan SBCD; doan SC; doan SD; dut BAD; dut SA; dut AC; dut BD; dut SO; dam AM
+=10
+B Bốn đỉnh của một tứ diện không cùng nằm trên mặt phẳng nào.
+B Vậy mệnh đề "bốn điểm bất kì luôn đồng phẳng" sai.
+T Tồn tại bốn điểm không cùng thuộc một mặt phẳng.
+1 Đúng: đây là một cách xác định mặt phẳng.
+2 Đúng: bốn mặt đều là tam giác.
+3 Đúng: $C_4^2 = 6$ cạnh.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); da BCD; doan ABCD; doan AC; doan AD; dut BD | ghi A nằm ngoài mặt phẳng (BCD)

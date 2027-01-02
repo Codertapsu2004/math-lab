@@ -1,0 +1,82 @@
+=1
+B Song song với $y = 4x - 1$ nên hệ số góc bằng $4$: $y' = 2x - 2 = 4$, $x = 3$.
+B $y(3) = 9 - 6 + 3 = 6$.
+B Tiếp tuyến: $y = 4(x - 3) + 6 = 4x - 6$.
+T Hệ số góc tiếp tuyến tại $x_0$ bằng $f'(x_0)$.
+1 Sai dấu: $-12 + 6 = -6$.
+2 Em thay tung độ tiếp điểm sai.
+3 Đường $y = 4x$ không đi qua tiếp điểm $(3;\,6)$.
+V dt x^2-2x+3 ; 4x-1 | tt 3 | khung -3 6 -3 11
+=2
+B Chạm đất khi $4{,}9t^2 = 122{,}5$, $t^2 = 25$, $t = 5$ s.
+B Vận tốc $v = s' = 9{,}8t$.
+B $v(5) = 49$ m/s.
+T Vận tốc tức thời là đạo hàm của quãng đường.
+1 $24{,}5 = 122{,}5 : 5$ là vận tốc trung bình.
+2 Em nhân đôi thêm một lần.
+3 $122{,}5$ là độ cao.
+V dt 4.9x^2 | xd 0 5.4 | khung -0.8 6.2 -15 140 | leo | tt 5 | ghi trục ngang là t (giây), hệ số góc tiếp tuyến tại t = 5 là 49
+=3
+B $(x^n)' = nx^{n - 1}$: $(x^3)' = 3x^2$.
+T Hạ số mũ xuống làm hệ số rồi giảm số mũ đi $1$.
+1 Em quên hệ số $3$.
+2 Em quên giảm số mũ.
+3 Em giảm số mũ quá tay.
+V dt x^3 ; 3x^2 | khung -2.4 2.4 -5 7 | ghi đường đỏ là đạo hàm, luôn không âm nên hàm số đồng biến
+=4
+B $y' = 2x$.
+B Tại $x = -1$: $y' = -2$.
+T Hệ số góc âm: tiếp tuyến đi xuống.
+1 Em quên dấu âm của hoành độ.
+2 $1$ là tung độ tiếp điểm.
+3 $-1$ là hoành độ tiếp điểm.
+V dt x^2 | tt -1 | khung -4 4 -2 7
+=5
+B $y' = 3x^2$, $y'(1) = 3$.
+B $y = 3(x - 1) + 1 = 3x - 2$.
+T $y = f'(x_0)(x - x_0) + f(x_0)$.
+1 Thử $x = 1$: $3 + 1 = 4 \ne 1$.
+2 Hệ số góc phải là $3$.
+3 Thử $x = 1$: $3 - 1 = 2 \ne 1$.
+V dt x^3 | tt 1 | khung -2.5 3 -6 7
+=6
+B $v = s' = 10t$.
+B $v(2) = 20$ m/s.
+T Đạo hàm của $5t^2$ là $10t$.
+1 $10$ là hệ số, chưa nhân với $t = 2$.
+2 $5$ là hệ số của $t^2$.
+3 Em nhân $10\cdot 4$.
+V dt 5x^2 | xd 0 3.6 | khung -0.6 4.2 -8 62 | leo | tt 2 | ghi trục ngang là t, hệ số góc tại t = 2 là 20
+=7
+B Tiếp tuyến tại $x_0$ đi qua $A(2;\,2)$: $2 = (3x_0^2 - 3)(2 - x_0) + x_0^3 - 3x_0$.
+B Rút gọn: $(x_0 + 1)(x_0 - 2)^2 = 0$, $x_0 = -1$ hoặc $x_0 = 2$.
+B Có $2$ tiếp tuyến.
+T Tiếp tuyến "đi qua" $A$ khác tiếp tuyến "tại" $A$.
+1 Phương trình có nghiệm kép $x_0 = 2$ nên chỉ có hai giá trị khác nhau.
+2 Em chỉ tính tiếp tuyến tại $A$.
+3 $A$ nằm trên đồ thị nên ít nhất có tiếp tuyến tại $A$.
+V dt x^3-3x ; 2 ; 9x-16 | khung -3.4 3.8 -5 8 | diem (2,2) A ; (-1,2)
+=8
+B $\left(\sqrt x\right)' = \dfrac1{2\sqrt x}$.
+B Tại $x = 4$: $\dfrac1{2\cdot 2} = \dfrac14$.
+T $\sqrt x = x^{\frac12}$ nên đạo hàm là $\tfrac12x^{-\frac12}$.
+1 Em quên số $2$ ở mẫu.
+2 $2 = \sqrt4$ là giá trị của hàm số.
+3 $4 = 2\sqrt4$: em quên lấy nghịch đảo.
+V dt sqrt(x) | xd 0 9 | tt 4 | khung -1.5 9 -0.8 4
+=9
+B $y = |x|$: bên phải $0$ hệ số góc $1$, bên trái $0$ hệ số góc $-1$.
+B Hai bên khác nhau nên không có đạo hàm tại $0$, dù hàm liên tục.
+T Có đạo hàm thì liên tục, nhưng liên tục chưa chắc có đạo hàm.
+1 $(x^2)' = 2x$, tại $0$ bằng $0$.
+2 $(x)' = 1$ tại mọi điểm.
+3 $(x^3)' = 3x^2$, tại $0$ bằng $0$.
+V dt abs(x) | khung -4 4 -1.5 4.5 | diem (0,0)
+=10
+B $i(t) = q'(t) = 4t + 1$.
+B $i(1) = 5$ A.
+T Cường độ dòng điện là tốc độ thay đổi của điện lượng.
+1 $3 = q(1)$ là điện lượng.
+2 $4$: em quên cộng $1$.
+3 $2$ là hệ số của $t^2$.
+V dt 2x^2+x | xd 0 2.6 | khung -0.6 3.2 -2 15 | leo | tt 1 | ghi trục ngang là t

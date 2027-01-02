@@ -1,0 +1,83 @@
+=1
+B $\dfrac{u_2 + u_4}{u_1 + u_3} = q = \dfrac{30}{10} = 3$.
+B $u_1(1 + q^2) = 10$, $10u_1 = 10$, $u_1 = 1$.
+B $S_5 = \dfrac{3^5 - 1}{3 - 1} = 121$.
+T $u_2 + u_4 = q(u_1 + u_3)$.
+1 $364 = S_6$.
+2 $81 = u_5$.
+3 $40 = S_4$.
+V bang n & 1 & 2 & 3 & 4 & 5 ; uₙ & 1 & 3 & 9 & 27 & 81 ; Sₙ & 1 & 4 & 13 & 40 & 121!
+=2
+B Cấp số nhân: bình phương số giữa bằng tích hai số bên.
+B $(x + 2)^2 = x(x + 6)$: $x^2 + 4x + 4 = x^2 + 6x$.
+B $2x = 4$, $x = 2$. Ba số $2, 4, 8$.
+T $a, b, c$ (khác $0$) là cấp số nhân $\Leftrightarrow b^2 = ac$.
+1 $4, 6, 10$: $36 \ne 40$.
+2 $1, 3, 7$: $9 \ne 7$.
+3 $3, 5, 9$: $25 \ne 27$.
+V bang x & x+2 & x+6 & (x+2)² & x(x+6) ; 2 & 4 & 8 & 16! & 16! ; 4 & 6 & 10 & 36 & 40
+=3
+B $u_4 = u_1q^3$: $40 = 5q^3$.
+B $q^3 = 8$, $q = 2$.
+T Từ số hạng thứ $1$ đến thứ $4$ nhân $3$ lần.
+1 $5\cdot 27 = 135$.
+2 $8$ là $q^3$, còn phải khai căn bậc ba.
+3 Em làm như cấp số cộng: $35 : 3$.
+V day [5,10,20,40] 1 4
+=4
+B $S_6 = \dfrac{u_1(q^6 - 1)}{q - 1} = 2^6 - 1 = 63$.
+T Số mũ trong công thức tổng bằng số số hạng.
+1 $64$: em quên trừ $1$.
+2 $32$ là $u_6$.
+3 $127 = S_7$.
+V bang n & 1 & 2 & 3 & 4 & 5 & 6 ; uₙ & 1 & 2 & 4 & 8 & 16 & 32 ; Sₙ & 1 & 3 & 7 & 15 & 31 & 63!
+=5
+B $x^2 = 4\cdot 9 = 36$.
+B $x > 0$ nên $x = 6$.
+T Số đứng giữa là trung bình nhân của hai số bên.
+1 $6{,}5$ là trung bình cộng.
+2 $4, 5, 9$: $\tfrac54 \ne \tfrac95$.
+3 $36$ là $x^2$.
+V bang Ba số & 4 & 6! & 9 ; Nhân với &  & 1,5 & 1,5
+=6
+B Ba số $5 - d, 5, 5 + d$ (tổng $15$ nên số giữa là $5$).
+B Sau khi cộng: $6 - d, 9, 24 + d$ là cấp số nhân: $(6 - d)(24 + d) = 81$.
+B $d^2 + 18d - 63 = 0$, $d = 3$ hoặc $d = -21$ (loại). Ba số $2, 5, 8$, số thứ ba là $8$.
+T Gọi cấp số cộng ba số là $a - d, a, a + d$ thì tổng chỉ còn $3a$.
+1 $11$ ứng với $d = 6$: $(0)(30) = 0 \ne 81$.
+2 $5$ là số ở giữa.
+3 $-16$ ứng với $d = -21$, đề yêu cầu công sai dương.
+V bang Cấp số cộng & 2 & 5 & 8! ; Cộng thêm & 1 & 4 & 19 ; Cấp số nhân & 3 & 9 & 27
+=7
+B $q = -2$.
+B $u_7 = 1\cdot(-2)^6 = 64$.
+T Số mũ chẵn thì kết quả dương.
+1 $-64$: em quên rằng $(-2)^6$ dương.
+2 $128 = 2^7$: số mũ là $6$.
+3 $-128 = (-2)^7 = u_8$.
+V day [1,-2,4,-8,16,-32,64] 1 7
+=8
+B $u_n = 2^{n - 1} = 256 = 2^8$.
+B $n - 1 = 8$, $n = 9$.
+T Viết về cùng cơ số rồi so số mũ.
+1 $8$ là $n - 1$.
+2 $u_{10} = 512$.
+3 $128 = 256 : 2$.
+V bang n & 1 & 2 & 3 & 7 & 8 & 9 ; uₙ & 1 & 2 & 4 & 64 & 128 & 256!
+=9
+B Sau mỗi năm số tiền nhân với $1{,}06$.
+B Sau $2$ năm: $100\cdot 1{,}06^2 = 112{,}36$ triệu.
+T Lãi kép: tiền lãi năm trước cũng sinh lãi.
+1 $112$ là lãi đơn: $100 + 6 + 6$.
+2 $106$ là sau một năm.
+3 Kiểm lại $1{,}06^2 = 1{,}1236$.
+V bang Năm & 0 & 1 & 2 ; Số tiền & 100 & 106 & 112,36! ; Tiền lãi trong năm &  & 6 & 6,36
+=10
+B $q^2 = \dfrac{u_4}{u_2} = 4$, các số hạng dương nên $q = 2$.
+B $u_1 = \dfrac{u_2}q = 2$.
+B $S_5 = 2\cdot\dfrac{2^5 - 1}{2 - 1} = 62$.
+T $\dfrac{u_m}{u_k} = q^{m - k}$.
+1 $31$: em lấy $u_1 = 1$.
+2 $64$: em quên trừ: $2\cdot 31 = 62$.
+3 $124$: em lấy $u_1 = 4$.
+V bang n & 1 & 2 & 3 & 4 & 5 ; uₙ & 2 & 4 & 8 & 16 & 32 ; Sₙ & 2 & 6 & 14 & 30 & 62!

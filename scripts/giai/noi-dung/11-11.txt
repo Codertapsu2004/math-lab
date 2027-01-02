@@ -1,0 +1,84 @@
+=1
+B $S$ là điểm chung của hai mặt phẳng.
+B $AB \subset (SAB)$, $CD \subset (SCD)$ và $AB \parallel CD$.
+B Giao tuyến đi qua $S$ và song song với $AB$, $CD$.
+T Hai mặt phẳng chứa hai đường thẳng song song thì giao tuyến song song với hai đường đó.
+1 $SO$ là giao tuyến của $(SAC)$ và $(SBD)$.
+2 Đó là giao tuyến của $(SAD)$ và $(SBC)$.
+3 Đáy là hình bình hành nên $AD \parallel BC$, không có điểm $I$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); S(1.8,2,4); P(4,2,4); Q(-0.4,2,4); doan SBCD; doan SC; doan SD; dut BAD; dut SA; dam PQ nhan d
+=2
+B $MN$ là đường trung bình tam giác $ABC$: $MN \parallel AC$, $MN = \tfrac12AC$.
+B $PQ$ là đường trung bình tam giác $ACD$: $PQ \parallel AC$, $PQ = \tfrac12AC$.
+B $MN \parallel PQ$ và $MN = PQ$ nên $MNPQ$ là hình bình hành.
+T Một cặp cạnh đối song song và bằng nhau thì tứ giác là hình bình hành.
+1 Chỉ là hình chữ nhật khi $AC \perp BD$.
+2 Hai cạnh đối bằng nhau nên đây là hình bình hành.
+3 $MN \parallel PQ$ nên bốn điểm đồng phẳng.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; doan MN; doan PQ; dut NP; dut QM
+=3
+B $AB \parallel CD$ (đáy là hình vuông).
+B $CD \parallel C'D'$ (mặt bên là hình vuông). Vậy $AB \parallel C'D'$.
+T Hai đường cùng song song với đường thứ ba thì song song với nhau.
+1 Chúng cùng nằm trong mặt phẳng $(ABC'D')$.
+2 Cùng phương nên không cắt.
+3 Hai đường nằm ở hai vị trí khác nhau.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da ABC'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut AD; dut AA'; dam AB; dam C'D'
+=4
+B $DD' \parallel AA'$, mà $AA'$ cắt $AB$ tại $A$ nên $DD'$ không song song với $AB$.
+B $AB$ và $DD'$ không có điểm chung. Vậy chúng chéo nhau.
+T Hai đường chéo nhau: không song song và không cắt nhau.
+1 $AB$ nằm ngang, $DD'$ thẳng đứng: khác phương.
+2 $D \notin AB$, hai đường không gặp nhau.
+3 Hai đường khác phương thì không trùng.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut AD; dut AA'; dam AB; dam DD'
+=5
+B Bỏ $3$ cạnh song song với $AB$: $CD$, $A'B'$, $C'D'$.
+B Bỏ $4$ cạnh cắt $AB$: $AD$, $AA'$, $BC$, $BB'$.
+B Còn $12 - 1 - 3 - 4 = 4$ cạnh: $CC'$, $DD'$, $A'D'$, $B'C'$.
+T Hình lập phương có $12$ cạnh: loại dần cạnh song song và cạnh cắt.
+1 $3$ là số cạnh song song với $AB$.
+2 Em đếm thiếu: có hai cạnh đứng và hai cạnh ở đáy trên.
+3 Em chưa loại hết các cạnh cắt $AB$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCD; doan BB'A'; doan C'D'; dut AD; dut AA'; doan AB; dam CC'; dam DD'; dam A'D'; dam B'C'
+=6
+B Cạnh chéo với $AC$ phải không có đỉnh chung với $AC$.
+B Hai đỉnh còn lại là $B$ và $D$: cạnh $BD$.
+T Tứ diện có $3$ cặp cạnh đối chéo nhau: $AB$ và $CD$, $AC$ và $BD$, $AD$ và $BC$.
+1 $AB$ cắt $AC$ tại $A$.
+2 $CD$ cắt $AC$ tại $C$.
+3 $BC$ cắt $AC$ tại $C$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); doan ABCD; doan AD; dam AC; dam BD
+=7
+B $AD \parallel BC$, $AD \subset (SAD)$, $BC \subset (SBC)$.
+B Giao tuyến qua $S$ và song song với $AD$.
+T Xem hai mặt phẳng chứa cặp cạnh song song nào.
+1 $AB$ là của cặp $(SAB)$, $(SCD)$.
+2 $AC$ không nằm trong mặt nào trong hai mặt này.
+3 $SA$ cắt giao tuyến tại $S$.
+V kg A(0,0,0); B(3.6,0,0); C(3.6,4,0); D(0,4,0); S(1.8,2,4); P(1.8,0,4); Q(1.8,4,4); doan SBCD; doan SC; doan SD; dut BAD; dut SA; dam PQ nhan d
+=8
+B Định lí: ba giao tuyến đồng quy hoặc đôi một song song.
+B Ba mặt của góc phòng cho ba giao tuyến gặp nhau ở một điểm. Ba mặt bên của lăng trụ tam giác cho ba giao tuyến song song.
+T Định lí về giao tuyến của ba mặt phẳng.
+1 Ba mặt bên của lăng trụ tam giác không có điểm chung.
+2 Ba mặt ở một góc phòng có giao tuyến đồng quy.
+3 Hai giao tuyến luôn cùng nằm trong một mặt phẳng nên không chéo nhau.
+V kg A(0,0.5,0); B(2.6,1.4,0); C(0,3.6,0); D(0,0.5,3.4); E(2.6,1.4,3.4); F(0,3.6,3.4); doan ABC; dut AC; doan DEFD; dam AD; dam BE; dam CF | ghi lăng trụ: ba giao tuyến của ba mặt bên song song nhau
+=9
+B $M$, $N$ là trung điểm hai cạnh $AB$, $AC$ của tam giác $ABC$.
+B $MN$ là đường trung bình nên $MN \parallel BC$.
+T Đường trung bình của tam giác song song với cạnh thứ ba.
+1 $MN$ và $CD$ chéo nhau.
+2 $MN$ và $BD$ chéo nhau.
+3 $MN$ và $AD$ chéo nhau.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(2.35,2.85,2); doan ABCD; doan AC; doan AD; dut BD; dam MN; dam BC
+=10
+B $MN \parallel AC$, $MN = \tfrac12AC = 3$. $NP \parallel BD$, $NP = \tfrac12BD = 3$.
+B $AC \perp BD$ nên $MN \perp NP$: $MNPQ$ là hình vuông cạnh $3$.
+B Diện tích $3^2 = 9$.
+T Góc giữa $MN$ và $NP$ bằng góc giữa $AC$ và $BD$.
+1 $18 = \tfrac12\cdot 6\cdot 6$: em dùng công thức tứ giác có hai đường chéo vuông góc.
+2 $36 = 6\cdot 6$: em quên chia đôi mỗi cạnh.
+3 Em chia đôi thêm một lần như diện tích tam giác.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN nhan 3; doan PQ; dut QM; dam NP

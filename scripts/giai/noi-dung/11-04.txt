@@ -1,0 +1,83 @@
+=1
+B $\cos2x = \tfrac12 \Leftrightarrow 2x = \pm\tfrac\pi3 + k2\pi \Leftrightarrow x = \pm\tfrac\pi6 + k\pi$.
+B Trên $[0;\,\pi]$: $x = \tfrac\pi6$ và $x = -\tfrac\pi6 + \pi = \tfrac{5\pi}6$.
+B Có $2$ nghiệm.
+T Khi chia cả hai vế cho $2$ thì $k2\pi$ cũng thành $k\pi$.
+1 $4$ là số nghiệm trên $[0;\,2\pi]$.
+2 Em bỏ sót họ $-\tfrac\pi6 + k\pi$.
+3 Kiểm lại: $\tfrac\pi6 + \pi > \pi$ nên bị loại.
+V dt cos(2x) ; 0.5 | xd 0 pi | khung -0.5 3.6 -1.4 1.4 | leo | diem (pi/6,0.5) ; (5pi/6,0.5)
+=2
+B $\sin u = \sin v \Leftrightarrow u = v + k2\pi$ hoặc $u = \pi - v + k2\pi$.
+B Trường hợp 1: $2x - \tfrac\pi3 = x + k2\pi$, $x = \tfrac\pi3 + k2\pi$.
+B Trường hợp 2: $2x - \tfrac\pi3 = \pi - x + k2\pi$, $3x = \tfrac{4\pi}3 + k2\pi$, $x = \tfrac{4\pi}9 + \tfrac{k2\pi}3$.
+T Chia cả số hạng $k2\pi$ khi chia hai vế cho $3$.
+1 Em bỏ sót họ nghiệm thứ hai và viết sai chu kì.
+2 Em chuyển vế thành $x = \tfrac{4\pi}3$, quên chia cho $3$.
+3 Sai dấu khi chuyển $-\tfrac\pi3$ sang vế phải.
+V dt sin(2x-pi/3) ; sin(x) | khung -0.5 6.8 -1.4 1.4 | leo | diem (pi/3,0.8660254) ; (4pi/9,0.9848) ; (10pi/9,-0.3420) ; (16pi/9,-0.6428)
+=3
+B $-1 \le \sin x \le 1$.
+B $\tfrac32 > 1$ nên $\sin x = \tfrac32$ vô nghiệm.
+T $\sin x = m$, $\cos x = m$ có nghiệm khi $|m| \le 1$. $\tan x = m$ luôn có nghiệm.
+1 $\cos x = -1$ có nghiệm $x = \pi + k2\pi$.
+2 $\tan$ nhận mọi giá trị thực.
+3 $\left|-\tfrac12\right| < 1$ nên có nghiệm.
+V dt sin(x) ; 1.5 | khung -3.5 6.5 -1.6 2 | ghi đường y = 3/2 không chạm đồ thị
+=4
+B $\tfrac12 = \cos\tfrac\pi3$.
+B $\cos x = \cos\alpha \Leftrightarrow x = \pm\alpha + k2\pi$: $x = \pm\tfrac\pi3 + k2\pi$.
+T Hai điểm có cùng hoành độ đối xứng nhau qua trục hoành.
+1 $\cos\tfrac\pi6 = \tfrac{\sqrt3}2$.
+2 $x = \tfrac\pi3 + \pi$ có $\cos = -\tfrac12$. Chu kì của $\cos$ là $2\pi$.
+3 $\cos\tfrac{2\pi}3 = -\tfrac12$.
+V lg - | ke cos 1/2
+=5
+B $\sqrt3 = \tan\tfrac\pi3$.
+B $\tan x = \tan\alpha \Leftrightarrow x = \alpha + k\pi$: $x = \tfrac\pi3 + k\pi$.
+T Chu kì của $\tan$ là $\pi$.
+1 $\tan\tfrac\pi6 = \tfrac{\sqrt3}3$.
+2 Thiếu một nửa nghiệm: $\tfrac{4\pi}3$ cũng có $\tan = \sqrt3$.
+3 $\tan\left(-\tfrac\pi3\right) = -\sqrt3$.
+V lg pi/3; 4pi/3 | tan
+=6
+B $\tfrac{\sqrt2}2 = \sin\tfrac\pi4$.
+B $x = \tfrac\pi4 + k2\pi$ hoặc $x = \pi - \tfrac\pi4 + k2\pi = \tfrac{3\pi}4 + k2\pi$.
+T Hai điểm cùng tung độ đối xứng nhau qua trục tung: $\alpha$ và $\pi - \alpha$.
+1 Đó là công thức của $\cos$. $\sin\left(-\tfrac\pi4\right) = -\tfrac{\sqrt2}2$.
+2 $\sin\tfrac{5\pi}4 = -\tfrac{\sqrt2}2$.
+3 $-\tfrac\pi4$ cho $\sin$ âm.
+V lg - | ke sin sqrt(2)/2
+=7
+B $d(t)$ lớn nhất khi $\sin\left[\tfrac\pi{182}(t - 80)\right] = 1$.
+B $\tfrac\pi{182}(t - 80) = \tfrac\pi2 + k2\pi$, tức $t - 80 = 91 + 364k$.
+B $t = 171 + 364k$. Với $0 < t \le 365$ chỉ có $t = 171$.
+T Nhân hai vế với $\tfrac{182}\pi$: $\tfrac\pi2$ thành $91$.
+1 $t = 80$ cho $\sin0 = 0$, khi đó có $12$ giờ nắng.
+2 $t = 262$ cho $\sin\pi = 0$.
+3 $t = 353$ cho $\sin\tfrac{3\pi}2 = -1$, là ngày ít nắng nhất.
+V dt 3*sin(pi/182*(x-80))+12 | xd 1 365 | khung -35 390 7.5 16.5 | leo | diem (171,15) ; (80,12) ; (353,9)
+=8
+B $\cos x$ nhận mọi giá trị trong $[-1;\,1]$ và chỉ những giá trị đó.
+B Có nghiệm khi $-1 \le m \le 1$.
+T Kẻ đường $x = m$: nó cắt đường tròn đơn vị khi $|m| \le 1$.
+1 $m = -2$ thỏa mãn $m \le 1$ nhưng $\cos x = -2$ vô nghiệm.
+2 $m = 2$ thỏa mãn $m \ge -1$ nhưng $\cos x = 2$ vô nghiệm.
+3 Đó là của phương trình $\tan x = m$.
+V dt cos(x) ; 1 ; -1 | khung -3.5 6.6 -1.7 1.7
+=9
+B $x = \tfrac\pi6 + k2\pi$ hoặc $x = \tfrac{5\pi}6 + k2\pi$.
+B Trên $[0;\,2\pi]$: $\tfrac\pi6$ và $\tfrac{5\pi}6$. Có $2$ nghiệm.
+T Một vòng tròn, đường ngang $y = m$ với $|m| < 1$ cắt tại hai điểm.
+1 Em bỏ sót $\pi - \tfrac\pi6$.
+2 $\tfrac\pi6 + 2\pi > 2\pi$ nên bị loại.
+3 $4$ là số nghiệm trên hai vòng.
+V dt sin(x) ; 0.5 | xd 0 2pi | khung -0.5 6.9 -1.4 1.4 | leo | diem (pi/6,0.5) ; (5pi/6,0.5)
+=10
+B $\cos u = 1 \Leftrightarrow u = k2\pi$.
+B $x - \tfrac\pi4 = k2\pi$, $x = \tfrac\pi4 + k2\pi$.
+T $\cos u = 1$ chỉ ứng với một điểm $(1;\,0)$ trên đường tròn.
+1 $u = k\pi$ gồm cả $u = \pi$, khi đó $\cos u = -1$.
+2 Sai dấu khi chuyển vế.
+3 $x = \tfrac{3\pi}4$: $u = \tfrac\pi2$, $\cos u = 0$.
+V dt cos(x-pi/4) ; 1 | khung -3.5 7.5 -1.5 1.5 | diem (pi/4,1)

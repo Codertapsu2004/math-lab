@@ -1,0 +1,78 @@
+=1
+B Đổi về cơ số $2$: $\log_418 = \dfrac{\log_218}{\log_24} = \tfrac12\log_218$.
+B $18 = 2\cdot 3^2$ nên $\log_218 = 1 + 2a$.
+B $\log_418 = \dfrac{1 + 2a}2$.
+T $\log_ab = \dfrac{\log_cb}{\log_ca}$.
+1 Em quên chia cho $\log_24 = 2$.
+2 Em phân tích $18 = 2^2\cdot 3$. Đúng là $2\cdot 3^2$.
+3 Vừa phân tích sai vừa quên chia $2$.
+V bang Số & 2 & 3 & 9 & 18 ; log₂ & 1 & a & 2a & 1 + 2a! ; log₄ & 1/2 & a/2 & a & (1 + 2a)/2!
+=2
+B $\tfrac19 = 3^{-2}$.
+B $\log_3\tfrac19 = -2$.
+T $\log_ab$ là số mũ để $a$ thành $b$.
+1 $\log_39 = 2$. Nghịch đảo thì đổi dấu.
+2 $3^{-3} = \tfrac1{27}$.
+3 $3^{\frac12} = \sqrt3$.
+V dt ln(x)/ln(3) | xd 0.01 10 | khung -1 10 -3.2 2.8 | diem (1/9,-2) ; (9,2)
+=3
+B $\log_{a^2}X = \tfrac12\log_aX$.
+B $\log_a(ab^3) = 1 + 3\log_ab = 1 + 6 = 7$.
+B Kết quả $\tfrac72$.
+T $\log_{a^\alpha}b = \dfrac1\alpha\log_ab$.
+1 $7$: em quên chia $2$ do cơ số $a^2$.
+2 $3 = \tfrac62$: em quên $\log_aa = 1$.
+3 Kiểm lại: $3\cdot 2 = 6$, cộng $1$ được $7$.
+V bang Biểu thức & Giá trị ; log a cơ số a & 1 ; log b³ cơ số a & 6 ; Tổng & 7 ; Chia 2 & 7/2!
+=4
+B Cộng lôgarit cùng cơ số: nhân các số. $\log_6(2\cdot 3) = \log_66 = 1$.
+T $\log_ax + \log_ay = \log_a(xy)$.
+1 Em cộng hai số bên trong: phải nhân.
+2 $6$ là cơ số.
+3 Kiểm lại: $\log_66 = 1$.
+V bang Số & 2 & 3 & 6 ; log₆ & 0,387 & 0,613 & 1!
+=5
+B Trừ lôgarit cùng cơ số: chia các số. $\log_2\tfrac{24}3 = \log_28 = 3$.
+T $\log_ax - \log_ay = \log_a\dfrac xy$.
+1 $21 = 24 - 3$: em trừ hai số.
+2 $8$ chưa lấy lôgarit.
+3 Em trừ bên trong, phải chia.
+V dt ln(x)/ln(2) | xd 0.05 26 | khung -2 26 -1.5 6 | leo | diem (3,1.585) ; (24,4.585) | ghi hai tung độ cách nhau đúng 3
+=6
+B $M_1 - M_2 = \log A_1 - \log A_2 = \log\dfrac{A_1}{A_2}$.
+B $8 - 6 = 2$ nên $\dfrac{A_1}{A_2} = 10^2 = 100$.
+T Thang lôgarit: mỗi độ tăng thêm ứng với biên độ nhân $10$.
+1 $2$ là hiệu số độ.
+2 $20 = 2\cdot 10$: phải lũy thừa $10^2$.
+3 $1000 = 10^3$ ứng với hơn nhau $3$ độ.
+V bang Độ Richter & 6 & 7 & 8 ; Biên độ so với trận 6 độ & 1 & 10 & 100!
+=7
+B Số mũ trong lôgarit được đưa ra trước: $\log_2a^3 = 3\log_2a$.
+T $\log_ab^\alpha = \alpha\log_ab$.
+1 $\tfrac13\log_2a = \log_2\sqrt[3]a$.
+2 $\log_23a = \log_23 + \log_2a$.
+3 Lũy thừa nằm trong lôgarit, không phải lũy thừa của lôgarit.
+V bang a & 2 & 4 & 8 ; log₂ a & 1 & 2 & 3 ; log₂ a³ & 3! & 6! & 9!
+=8
+B $20 = 10\cdot 2$.
+B $\log20 = \log10 + \log2 = 1 + a$.
+T Lôgarit của tích bằng tổng các lôgarit.
+1 $10a = \log2^{10}$.
+2 $2a = \log4$.
+3 Không được đưa $20$ ra ngoài lôgarit.
+V bang Số & 2 & 10 & 20 ; log & 0,301 & 1 & 1,301!
+=9
+B $\log_48 = \dfrac{\log_28}{\log_24} = \dfrac32$.
+T Đổi về cơ số chung là $2$.
+1 $4^2 = 16$, không phải $8$.
+2 Em lật ngược: $\log_84 = \tfrac23$.
+3 $4^{\frac12} = 2$.
+V dt 4^x | khung -1.2 2.4 -1 17 | leo | diem (1.5,8) ; (2,16) ; (0.5,2)
+=10
+B $\ln e^2 = 2$.
+B $\log100 = \log10^2 = 2$. Tổng $4$.
+T $\ln$ có cơ số $e$, $\log$ có cơ số $10$.
+1 $2$ mới là một số hạng.
+2 Kiểm lại: $\log100 = 2$.
+3 $\ln e^2 = 2$, không phải $e^2$.
+V bang Biểu thức & Giá trị ; ln e² & 2 ; log 100 & 2 ; Tổng & 4!

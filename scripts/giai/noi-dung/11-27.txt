@@ -1,0 +1,83 @@
+=1
+B $AC = \sqrt{9 + 16} = 5$. Góc giữa $SC$ và đáy là $\widehat{SCA} = 45^\circ$ nên $SA = AC = 5$.
+B Diện tích đáy $\tfrac12\cdot 3\cdot 4 = 6$.
+B $V = \tfrac13\cdot 6\cdot 5 = 10$.
+T Thể tích khối chóp $V = \tfrac13Bh$.
+1 $30 = 6\cdot 5$: em quên nhân $\tfrac13$.
+2 $20 = \tfrac13\cdot 12\cdot 5$: em quên chia đôi diện tích tam giác.
+3 $15 = \tfrac12\cdot 6\cdot 5$: hệ số của khối chóp là $\tfrac13$.
+V kg A(0,0,0); B(3,2.2,0); C(0.8,5.2,0); S(0,0,4.6); doan SABCS; doan SB; dut AC; doan AB nhan 3; doan BC nhan 4; dam SA nhan 5; dam AC; vuong ABC; vuong SAC; goc SCA 45°
+=2
+B $AA' \perp$ đáy nên góc giữa $A'B$ và đáy là $\widehat{A'BA} = 60^\circ$, $AA' = 2\tan60^\circ = 2\sqrt3$.
+B Diện tích đáy $\tfrac{\sqrt3}4\cdot 4 = \sqrt3$.
+B $V = \sqrt3\cdot 2\sqrt3 = 6$.
+T Thể tích lăng trụ $V = Bh$, không có hệ số $\tfrac13$.
+1 $2\sqrt3$ là chiều cao.
+2 $12$: em lấy diện tích đáy gấp đôi.
+3 $3$: em chia đôi.
+V kg A(0,0,0); B(2.078,1.2,0); C(0,2.4,0); A'(0,0,4.157); B'(2.078,1.2,4.157); C'(0,2.4,4.157); doan ABC; dut AC; doan A'B'C'A'; doan AA'; doan BB'; doan CC'; dam A'B; dam AA'; vuong A'AC; goc A'BA 60°
+=3
+B Diện tích đáy $a^2$, chiều cao $SA = 3a$.
+B $V = \tfrac13\cdot a^2\cdot 3a = a^3$.
+T $SA \perp$ đáy thì $SA$ là chiều cao.
+1 Em quên nhân $\tfrac13$.
+2 Em quên số $3$ trong $SA = 3a$.
+3 Hệ số của khối chóp là $\tfrac13$, không phải $\tfrac16$.
+V kg A(0,0,0); B(2,0,0); C(2,2,0); D(0,2,0); S(0,0,6); doan SBCDS; doan SC; dut BAD; dut SA; dam SA nhan 3a; doan CD nhan a; vuong SAB
+=4
+B Diện tích đáy $\tfrac{a^2\sqrt3}4$. Khoảng cách từ đỉnh đáy đến tâm: $\tfrac23\cdot\tfrac{a\sqrt3}2 = \tfrac{a\sqrt3}3$.
+B Chiều cao $h = \sqrt{a^2 - \tfrac{a^2}3} = \tfrac{a\sqrt6}3$.
+B $V = \tfrac13\cdot\tfrac{a^2\sqrt3}4\cdot\tfrac{a\sqrt6}3 = \tfrac{a^3\sqrt2}{12}$.
+T Chân đường cao của tứ diện đều là trọng tâm đáy.
+1 $\tfrac{a^3\sqrt3}{12}$: em lấy chiều cao bằng $a$.
+2 Gấp đôi kết quả đúng: đó là khối chóp tứ giác đều cạnh $a$.
+3 $\tfrac{a^3\sqrt3}4$ là lăng trụ tam giác đều cạnh $a$.
+V kg A(0,0,0); B(3.464,2,0); C(0,4,0); G(1.155,2,0); D(1.155,2,3.266); M(1.732,3,0); doan DABCD; doan DB; dut AC; dut AM; dam DG nhan h; vuong DGA
+=5
+B Diện tích đáy $\tfrac{a^2\sqrt3}4$, chiều cao $2a$.
+B $V = \tfrac{a^2\sqrt3}4\cdot 2a = \tfrac{a^3\sqrt3}2$.
+T Lăng trụ đều là lăng trụ đứng nên cạnh bên là chiều cao.
+1 Em quên nhân $2$.
+2 Em nhân thêm $\tfrac13$ như khối chóp.
+3 Em quên chia $2$: $\tfrac24 = \tfrac12$.
+V kg A(0,0,0); B(2.078,1.2,0); C(0,2.4,0); A'(0,0,4.8); B'(2.078,1.2,4.8); C'(0,2.4,4.8); doan ABC; dut AC; doan A'B'C'A'; doan AA'; doan BB'; doan CC'; dam AA' nhan 2a; doan AB nhan a
+=6
+B Lấy $OBC$ làm đáy: diện tích $\tfrac12\cdot 3\cdot 4 = 6$, chiều cao $OA = 2$.
+B $V = \tfrac13\cdot 6\cdot 2 = 4$.
+T Tứ diện vuông tại $O$: $V = \tfrac16OA\cdot OB\cdot OC$.
+1 $8$: em quên $\tfrac12$ của diện tích tam giác.
+2 $24$ là thể tích hình hộp chữ nhật.
+3 $12$ là thể tích lăng trụ đáy $OBC$ cao $2$.
+V kg O(0,0,0); A(0,0,2.2); B(3.3,0,0); C(0,4.4,0); da OBC; doan ABCA; dut OA; dut OB; dut OC; dut OA nhan 2; dut OB nhan 3; dut OC nhan 4; vuong AOC
+=7
+B $M$ là trung điểm cạnh đáy: góc là $\widehat{SMO} = 60^\circ$, $OM = \tfrac a2$.
+B $SO = \tfrac a2\tan60^\circ = \tfrac{a\sqrt3}2$.
+B $V = \tfrac13a^2\cdot\tfrac{a\sqrt3}2 = \tfrac{a^3\sqrt3}6$.
+T Góc mặt bên với đáy dùng $OM$, góc cạnh bên với đáy dùng $OA$.
+1 Em quên nhân $\tfrac13$.
+2 Em lấy $OM = a$.
+3 Em quên $\tan60^\circ = \sqrt3$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); O(2,2,0); S(2,2,3.464); M(4,2,0); doan SBCDS; doan SC; dut BAD; dut SA; dam SO; dut OM nhan a/2; dam SM; vuong SOM; goc SMO 60°
+=8
+B Diện tích hai đáy: $4$ và $16$. $\sqrt{4\cdot 16} = 8$.
+B $V = \tfrac h3(B + \sqrt{BB'} + B') = \tfrac33(16 + 8 + 4) = 28$.
+T Không được lấy trung bình cộng hai đáy rồi nhân chiều cao.
+1 $30 = 3\cdot\tfrac{16 + 4}2$: em dùng trung bình cộng hai đáy.
+2 $36$: kiểm lại tổng $16 + 8 + 4$.
+3 $20 = 16 + 4$: em quên số hạng $\sqrt{BB'}$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(1,1,3); B'(3,1,3); C'(3,3,3); D'(1,3,3); O(2,2,0); I(2,2,3); doan BCD; dut BAD; doan A'B'C'D'A'; dut AA'; doan BB'; doan CC'; doan DD'; dut IO nhan 3; doan BC nhan 4
+=9
+B $\dfrac{V_{SMNC}}{V_{SABC}} = \dfrac{SM}{SA}\cdot\dfrac{SN}{SB}\cdot\dfrac{SC}{SC} = \dfrac12\cdot\dfrac12\cdot 1 = \dfrac14$.
+T Tỉ số thể tích của hai khối chóp tam giác chung đỉnh: nhân ba tỉ số cạnh bên.
+1 $\tfrac V2$: em chỉ tính một tỉ số.
+2 $\tfrac V8$: em nhân cả $\tfrac12$ cho $SC$, nhưng $C$ giữ nguyên.
+3 Em cộng hoặc lấy trung bình các tỉ số.
+V kg A(0,0,0); B(3.4,1.8,0); C(0,4.6,0); S(0.9,1.8,4); M(0.45,0.9,2); N(2.15,1.8,2); da MNC; da SMN; doan SABCS; doan SB; dut AC; dam MN; dut MC; dam NC
+=10
+B Nửa đường chéo đáy $\tfrac{a\sqrt2}2$, chiều cao $h = \sqrt{a^2 - \tfrac{a^2}2} = \tfrac{a\sqrt2}2$.
+B $V = \tfrac13a^2\cdot\tfrac{a\sqrt2}2 = \tfrac{a^3\sqrt2}6$.
+T Tam giác $SOA$ vuông cân tại $O$.
+1 Em quên chia đôi đường chéo.
+2 Em dùng đường cao của mặt bên $\tfrac{a\sqrt3}2$ làm chiều cao khối chóp.
+3 Em lấy chiều cao bằng cạnh $a$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); O(2,2,0); S(2,2,2.83); doan SBCDS; doan SC; dut BAD; dut SA; dut AC; dut BD; dam SO nhan h; doan CD nhan a; vuong SOC

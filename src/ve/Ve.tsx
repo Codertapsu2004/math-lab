@@ -113,11 +113,11 @@ function Cong({ f, cl, a, b }: { f: (x: number) => number; cl: string; a?: numbe
   return <path d={d} className={'ve-c ' + cl} />;
 }
 function DoThi({ s }: { s: string }) {
-  const { c, o } = phan(s), W = 440, ten = tach(c), fs = ten.map(t => { const g = doc(t.replace(/^y=/, '')); return (x: number) => g(x); });
+  const { c, o } = phan(s), W = 440, mh = tach(c).map(t => { const m = /^(.+?)\s*@\s*([[(])(.+),(.+)([\])])$/.exec(t); if (!m) return { t, a: -Infinity, b: Infinity, k: '' }; const a = /inf/.test(m[3]) ? -Infinity : so(m[3]), b = /inf/.test(m[4]) ? Infinity : so(m[4]); return { t: m[1], a, b, k: ' khi ' + (a === -Infinity ? '' : `${dep(a)} ${m[2] === '[' ? '≤' : '<'} `) + 'x' + (b === Infinity ? '' : ` ${m[5] === ']' ? '≤' : '<'} ${dep(b)}`) }; }).map(u => ({ ...u, k: u.b === Infinity && u.a > -Infinity ? ` khi x ${u.k.includes('≤') ? '≥' : '>'} ${dep(u.a)}` : u.k })), ten = mh.map(u => u.t), lo = diem(o.lo), fs = mh.map(u => { const g = doc(u.t.replace(/^y=/, '')); return (x: number) => x < u.a - 1e-9 || x > u.b + 1e-9 ? NaN : g(x); });
   const [xa, xb] = o.xd ? o.xd.split(/\s+/).map(so) : [-Infinity, Infinity], ds = diem(o.diem), xs = ds.map(d => d.p[0]), tt = o.tt !== undefined ? so(o.tt) : null;
   const tcx = tach(o.tc ?? '', ' ').filter(t => t[0] === 'x').map(t => so(t.slice(2))), tcy = tach(o.tc ?? '', ' ').filter(t => t[0] === 'y').map(t => t.slice(2));
   const L = Number.isFinite(xa) ? xa : Math.min(-4, ...xs.map(x => x - 2)), R = Number.isFinite(xb) ? xb : Math.max(4, ...xs.map(x => x + 2));
-  const moc: P2[] = ds.map(d => d.p);
+  const moc: P2[] = [...ds, ...lo].map(d => d.p);
   if (!o.khung) { for (const f of fs) { const g = daoHam(f); for (const x of [...nghiem(f, L, R), ...nghiem(g, L, R)]) if (x >= xa && x <= xb && Number.isFinite(f(x)) && Math.abs(f(x)) < 60) moc.push([x, f(x)]); if (0 >= xa && 0 <= xb && Number.isFinite(f(0)) && Math.abs(f(0)) < 60) moc.push([0, f(0)]); } tcx.forEach(x => moc.push([x - 2.5, 0], [x + 2.5, 0])); tcy.filter(t => !t.includes('x')).forEach(y => moc.push([0, so(y) - 2.5], [0, so(y) + 2.5])); }
   // Ít điểm đặc biệt thì lấy thêm hai bên cho hình không bị dẹt.
   if (!o.khung) { const x = moc.map(p => p[0]), a = Math.min(...x), b = Math.max(...x), g = (a + b) / 2 || 0; if (!moc.length) moc.push([-2, -2], [3, 3]); else if (b - a < 3.5) for (const d of [-2.2, 2.2]) for (const f of fs) { const u = Math.min(xb, Math.max(xa, g + d)), v = f(u); moc.push(Number.isFinite(v) && Math.abs(v) < 14 ? [u, v] : [u, 0]); } }
@@ -131,12 +131,12 @@ function DoThi({ s }: { s: string }) {
       {tcx.map(x => <Duong key={'x' + x} a={1} b={0} c={x} cl="tc" dut />)}{tcy.map(y => { const g = doc(y); return <Cong key={y} f={x => g(x)} cl="tc" />; })}
       {o.truc !== undefined && <Duong a={1} b={0} c={so(o.truc)} cl="tc" dut />}
       {ds.map((d, i) => 'giong' in o && <g key={i} className="ve-giong"><Giong p={d.p} /></g>)}
-      {fs.map((f, i) => <Cong key={i} f={f} cl={MAU[i % 6]} a={xa} b={xb} />)}
+      {fs.map((f, i) => <Cong key={i} f={f} cl={MAU[i % 6]} a={Math.max(xa, mh[i].a)} b={Math.min(xb, mh[i].b)} />)}{lo.map((d, i) => <g key={'lo' + i} className="ve-lo"><Ch p={d.p} c="lo" s={d.ten ?? ''} /></g>)}
       {(['duong', 'am'] as const).map(t => t in o && <Cong key={t} f={x => { const y = d0(x), z = fs.length > 1 && o[t] === '2' ? y - fs[1](x) : y; return (t === 'duong' ? z > 0 : z < 0) ? y : NaN; }} cl={t === 'duong' ? 'duong' : 'amt'} a={xa} b={xb} />)}
       {tt !== null && <><Cong f={x => dd * (x - tt) + d0(tt)} cl="m2" /><Ch p={[tt, d0(tt)]} c="tot" s={diemChu([tt, d0(tt)])} /></>}
       {ds.map((d, i) => <Ch key={i} p={d.p} c="tot" s={(d.ten ? d.ten : '') + diemChu(d.p)} dy={d.p[1] < 0 ? 17 : -9} />)}
     </Mat>
-    <figcaption><span className="ve-cg">{ten.map((t, i) => <span key={i} className={MAU[i % 6]}><i />y = {chu(t.replace(/^y=/, ''))}</span>)}{tt !== null && <span className="m2"><i />tiếp tuyến tại x = {dep(tt)}</span>}{tcx.map(x => <span key={x} className="tc"><i className="dut" />tiệm cận x = {dep(x)}</span>)}{tcy.map(y => <span key={y} className="tc"><i className="dut" />tiệm cận y = {chu(y)}</span>)}{o.truc !== undefined && <span className="tc"><i className="dut" />trục đối xứng x = {dep(so(o.truc))}</span>}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption>
+    <figcaption><span className="ve-cg">{ten.map((t, i) => <span key={i} className={MAU[i % 6]}><i />y = {mu(chu(t.replace(/^y=/, '')))}{mh[i].k}</span>)}{tt !== null && <span className="m2"><i />tiếp tuyến tại x = {dep(tt)}</span>}{tcx.map(x => <span key={x} className="tc"><i className="dut" />tiệm cận x = {dep(x)}</span>)}{tcy.map(y => <span key={y} className="tc"><i className="dut" />tiệm cận y = {chu(y)}</span>)}{o.truc !== undefined && <span className="tc"><i className="dut" />trục đối xứng x = {dep(so(o.truc))}</span>}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption>
   </figure>;
 }
 const Giong = ({ p }: { p: P2 }) => { const t = useTy(); return <><line x1={t.X(p[0])} y1={t.Y(p[1])} x2={t.X(p[0])} y2={t.Y(0)} /><line x1={t.X(p[0])} y1={t.Y(p[1])} x2={t.X(0)} y2={t.Y(p[1])} /></>; };
@@ -216,13 +216,13 @@ function Truc({ s }: { s: string }) {
 /* ===== Đường tròn lượng giác ===== */
 function LuongGiac({ s }: { s: string }) {
   const { c, o } = phan(s), W = 320, R = 112, C = 160, g = tach(c).filter(t => t !== '-').map(t => /pi|[x]/.test(t) || t === '0' ? so(t) : so(t) * Math.PI / 180), doP = !/pi/.test(c), P = (a: number): P2 => [C + R * Math.cos(a), C - R * Math.sin(a)];
-  const tr = /^(sin|cos)\s+(.+)$/.exec(o.ke ?? ''), v = tr ? so(tr[2]) : 0, gk = tr ? (tr[1] === 'sin' ? [Math.asin(v), Math.PI - Math.asin(v)] : [Math.acos(v), -Math.acos(v)]) : [];
-  const nh = (a: number) => doP && !tr ? dep(a * 180 / Math.PI) + '°' : dep(a);
+  const tr = /^(sin|cos)\s+(.+)$/.exec(o.ke ?? ''), v = tr ? so(tr[2]) : 0, gk = tr ? (tr[1] === 'sin' ? [Math.asin(v), Math.PI - Math.asin(v)] : [Math.acos(v), -Math.acos(v)]).slice(0, Math.abs(v) > 0.999999 ? 1 : 2) : [], bg = (x: number) => { const t = dep(x); return (/[/√]/.test(t) || Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? '= ' : '≈ ') + t; };
+  const nh = (a: number) => doP && !tr ? dep(Math.round(a * 18000 / Math.PI) / 100) + '°' : dep(a);
   return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${W}`} style={{ maxWidth: 330 }} role="img" aria-label="Đường tròn lượng giác">
     <circle cx={C} cy={C} r={R} className="ve-tron" /><g className="ve-truc"><line x1={14} x2={W - 14} y1={C} y2={C} /><path d={`M${W - 8} ${C}l-9 -4v8z`} className="ve-mt" /><line y1={W - 14} y2={14} x1={C} x2={C} /><path d={`M${C} 8l-4 9h8z`} className="ve-mt" /><text x={W - 3} y={C - 9} textAnchor="end" className="ve-ten">cos</text><text x={C + 8} y={20} className="ve-ten">sin</text><text x={C - 6} y={C + 15} textAnchor="end">O</text><text x={C + R + 5} y={C + 15}>1</text><text x={C + 6} y={C - R - 5}>1</text></g>
     {tr && (tr[1] === 'sin' ? <><line x1={30} x2={W - 30} y1={C - R * v} y2={C - R * v} className="ve-l m2 dut" /></> : <><line y1={30} y2={W - 30} x1={C + R * v} x2={C + R * v} className="ve-l m2 dut" /></>)}
     {[...g, ...gk].map((a, i) => { const [x, y] = P(a), ph = Math.cos(a) >= -0.01; const r0 = 24 + i * 11, [u, w] = [C + r0 * Math.cos(a), C - r0 * Math.sin(a)], lon = Math.abs(a) % (2 * Math.PI) > Math.PI; return <g key={i} className={MAU[i % 6]}>{!tr && <path d={`M${C + r0} ${C}A${r0} ${r0} 0 ${lon ? 1 : 0} ${a >= 0 ? 0 : 1} ${u.toFixed(1)} ${w.toFixed(1)}`} className="ve-cung" />}<line x1={C} y1={C} x2={x} y2={y} className="ve-bk" />{!('gon' in o) && <g className="ve-giong"><line x1={x} y1={y} x2={x} y2={C} /><line x1={x} y1={y} x2={C} y2={y} /></g>}<circle cx={x} cy={y} r={5} className="ve-dd" /><text x={Math.min(W - 4, Math.max(4, x + (ph ? 9 : -9)))} y={Math.max(14, Math.min(W - 6, y + (Math.sin(a) >= 0 ? -7 : 17)))} textAnchor={ph ? (x > C + R * 0.72 ? 'end' : 'start') : (x < C - R * 0.72 ? 'start' : 'end')} className="ve-chu">{nh(a)}</text></g>; })}
-  </svg><figcaption>{tr && <span className="tap m2">Đường nét đứt: {tr[1]} x = {dep(v)}, cắt đường tròn tại {gk.length} điểm</span>}{[...g, ...gk].map((a, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{nh(a)}: cos = {dep(Math.cos(a))}, sin = {dep(Math.sin(a))}{'tan' in o && Math.abs(Math.cos(a)) > 1e-9 ? `, tan = ${dep(Math.tan(a))}` : ''}</span>)}{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
+  </svg><figcaption>{tr && <span className="tap m2">Đường nét đứt: {tr[1]} x = {dep(v)}, cắt đường tròn tại {gk.length} điểm</span>}{[...g, ...gk].map((a, i) => <span key={i} className={'tap ' + MAU[i % 6]}>{nh(a)}: cos {bg(Math.cos(a))}, sin {bg(Math.sin(a))}{'tan' in o && Math.abs(Math.cos(a)) > 1e-9 ? `, tan ${bg(Math.tan(a))}` : ''}</span>)}{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
 }
 
 /* ===== Hình học phẳng ===== */
@@ -292,7 +292,7 @@ function SoLieu({ s }: { s: string }) {
   return <figure className="ve"><svg className="ve-svg" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * 1.1 }} role="img" aria-label="Biểu đồ số liệu">
     {d.map((t, i) => <g key={i} className="ve-cot"><rect x={h ? X(t.a) + 1 : X(t.a) - bw / 2} y={Y(t.n)} width={h ? X(t.b) - X(t.a) - 2 : bw} height={146 - Y(t.n)} /><text x={(X(t.a) + X(t.b)) / 2} y={Y(t.n) - 6} textAnchor="middle">{dep(t.n)}</text>{h ? (i === 0 ? [t.a, t.b] : [t.b]).map(v => <text key={v} x={X(v)} y={163} textAnchor="middle">{dep(v)}</text>) : <text x={X(t.a)} y={163} textAnchor="middle">{dep(t.a)}</text>}</g>)}
     <line x1={10} x2={W - 10} y1={146} y2={146} className="ve-ke" />{moc.map((t, i) => <line key={i} x1={X(t.v)} x2={X(t.v)} y1={20} y2={150} className={'ve-l dut ' + t.cl} />)}
-  </svg><figcaption><span className="ve-cg">{moc.map((t, i) => <span key={i} className={t.cl}><i className="dut" />{t.t} = {dep(t.v)}</span>)}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
+  </svg><figcaption><span className="ve-cg">{moc.map((t, i) => <span key={i} className={t.cl}><i className="dut" />{t.t} {Math.abs(t.v * 100 - Math.round(t.v * 100)) < 1e-6 ? '=' : '≈'} {dep(Math.round(t.v * 100) / 100)}</span>)}</span>{o.ghi && <span>{o.ghi}</span>}</figcaption></figure>;
 }
 
 /* ===== Xác suất, tổ hợp ===== */
@@ -322,12 +322,14 @@ function Luoi({ s }: { s: string }) {
 function Day({ s }: { s: string }) {
   const { c, o } = phan(s), W = 420, m = /^(.+)\s+(\d+)\s+(\d+)$/.exec(c)!, tr = m[1].trim(), vs: P2[] = []; if (tr.startsWith('[')) tr.slice(1, -1).split(/[;,]/).forEach((v, i) => vs.push([i + +m[2], so(v)])); else { const f = doc(tr); for (let i = +m[2]; i <= +m[3]; i++) vs.push([i, f(i)]); }
   const k = khung([...vs, ...(o.gh ? [[0, so(o.gh)] as P2] : [])], W, o.khung, false);
-  return <figure className="ve"><Mat h={k} W={W} H={k.H} aria="Các số hạng của dãy">{o.gh && <Duong a={0} b={1} c={so(o.gh)} cl="tc" dut />}{'noi' in o && vs.slice(1).map((p, i) => <Noi key={i} a={vs[i]} b={p} />)}{vs.map((p, i) => <Ch key={i} p={p} c="tot" />)}</Mat><div className="ve-b"><table><tbody><tr><th>n</th>{vs.map(p => <td key={p[0]}>{p[0]}</td>)}</tr><tr><th>uₙ</th>{vs.map(p => <td key={p[0]}>{dep(p[1])}</td>)}</tr></tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
+  return <figure className="ve"><Mat h={k} W={W} H={k.H} aria="Các số hạng của dãy">{o.gh && <Duong a={0} b={1} c={so(o.gh)} cl="tc" dut />}{'noi' in o && vs.slice(1).map((p, i) => <Noi key={i} a={vs[i]} b={p} />)}{vs.map((p, i) => <Ch key={i} p={p} c="tot" />)}</Mat><div className="ve-b"><table><tbody><tr><th>n</th>{vs.map(p => <td key={p[0]}>{p[0]}</td>)}</tr><tr><th>uₙ</th>{vs.map(p => <td key={p[0]}>{dep(p[1]).includes('√') ? (Math.round(p[1] * 1000) / 1000).toString().replace('.', ',').replace('-', '−') : dep(p[1])}</td>)}</tr></tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
 }
 const Noi = ({ a, b }: { a: P2; b: P2 }) => { const t = useTy(); return <line className="ve-doan dut" x1={t.X(a[0])} y1={t.Y(a[1])} x2={t.X(b[0])} y2={t.Y(b[1])} />; };
+/** Viết số mũ phân số ^(2/3) thành chỉ số trên. */
+const mu = (t: string): ReactNode => t.split(/\^\(([^()]*)\)/).map((u, i) => i % 2 ? <sup key={i}>{u}</sup> : u);
 function Bang({ s }: { s: string }) {
   const { c, o } = phan(s), r = tach(c).map(h => h.split('&').map(t => t.trim()));
-  return <figure className="ve"><div className="ve-b"><table><tbody>{r.map((h, i) => <tr key={i}>{h.map((t, j) => { const d = t.endsWith('!'), x = chu(t.replace(/!$/, '')); return i === 0 || j === 0 ? <th key={j}>{x}</th> : <td key={j} className={d ? 'd' : ''}>{x}</td>; })}</tr>)}</tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
+  return <figure className="ve"><div className="ve-b"><table><tbody>{r.map((h, i) => <tr key={i}>{h.map((t, j) => { const d = t.endsWith('!'), x = chu(t.replace(/!$/, '')); return i === 0 || j === 0 ? <th key={j}>{mu(x)}</th> : <td key={j} className={d ? 'd' : ''}>{mu(x)}</td>; })}</tr>)}</tbody></table></div>{o.ghi && <figcaption><span>{o.ghi}</span></figcaption>}</figure>;
 }
 
 const KIEU: Record<string, (p: { s: string }) => ReactNode> = { mien: Mien, dt: DoThi, bbt: BangBt, dau: XetDau, truc: Truc, lg: LuongGiac, mp: Phang, kg: KhongGian, sl: SoLieu, cay: Cay, ven: Ven, o: OChon, luoi: Luoi, day: Day, bang: Bang };

@@ -1,0 +1,82 @@
+=1
+B Hình chiếu của $SM$ lên $(ABC)$ là $AM$. Góc cần tìm là $\widehat{SMA}$.
+B $AM = \tfrac{a\sqrt3}2$ (đường cao tam giác đều).
+B $\tan\widehat{SMA} = \dfrac{SA}{AM} = 1$, góc $45^\circ$.
+T Góc giữa đường và mặt là góc giữa đường đó và hình chiếu của nó.
+1 $30^\circ$ cần $\tan = \tfrac{\sqrt3}3$.
+2 $60^\circ$ cần $\tan = \sqrt3$. Em lấy $AM = \tfrac a2$.
+3 $90^\circ$ là góc giữa $SA$ và đáy.
+V kg A(0,0,0); B(3.464,2,0); C(0,4,0); M(1.732,3,0); S(0,0,3.464); doan SABCS; doan SB; dut AC; dam SM; dut AM; vuong SAM; goc SMA 45°
+=2
+B $AA' \perp (ABC)$ nên hình chiếu của $A'C$ là $AC = a$.
+B $\tan\widehat{A'CA} = \dfrac{a\sqrt2}a = \sqrt2$, góc $\approx 54{,}7^\circ$.
+T Cạnh bên của lăng trụ đứng là đường cao.
+1 $45^\circ$ cần $AA' = a$.
+2 $60^\circ$ cần $AA' = a\sqrt3$.
+3 $35{,}3^\circ$ có $\tan = \tfrac1{\sqrt2}$: em lật ngược.
+V kg A(0,0,0); B(3,0,0); C(0,3,0); A'(0,0,4.243); B'(3,0,4.243); C'(0,3,4.243); doan BC; dut BAC; doan A'B'C'A'; dut AA'; doan BB'; doan CC'; dam A'C; goc A'CA; vuong A'AC
+=3
+B Hình chiếu của $SB$ lên đáy là $AB$. Góc là $\widehat{SBA}$.
+B $\tan\widehat{SBA} = \dfrac{SA}{AB} = 1$, góc $45^\circ$.
+T Chân đường cao là hình chiếu của đỉnh $S$.
+1 $60^\circ$ cần $SA = a\sqrt3$.
+2 $30^\circ$ cần $SA = \tfrac{a\sqrt3}3$.
+3 Chỉ có $SA$ vuông góc với đáy.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); S(0,0,4); doan SBCDS; doan SC; dut BAD; dut SA; dam SB; dam AB; vuong SAB; goc SBA 45°
+=4
+B Hình chiếu của $SC$ lên đáy là $AC = a\sqrt2$.
+B $\tan\widehat{SCA} = \dfrac{a\sqrt6}{a\sqrt2} = \sqrt3$, góc $60^\circ$.
+T Đường chéo hình vuông cạnh $a$ dài $a\sqrt2$.
+1 $45^\circ$ cần $SA = a\sqrt2$.
+2 $30^\circ$: em lật ngược tỉ số.
+3 $SC$ là đường xiên, không vuông góc đáy.
+V kg A(0,0,0); B(2.4,0,0); C(2.4,2.4,0); D(0,2.4,0); S(0,0,5.879); doan SBCDS; doan SC; dut BAD; dut SA; dam SC; dut AC; vuong SAC; goc SCA 60°
+=5
+B $BB' \perp (ABCD)$ nên hình chiếu của $AB'$ là $AB$.
+B Tam giác $ABB'$ vuông cân tại $B$: góc $45^\circ$.
+T Đường chéo của một mặt vuông tạo với cạnh góc $45^\circ$.
+1 $60^\circ$ là góc giữa hai đường chéo của hai mặt kề.
+2 $AB = BB'$ nên hai góc nhọn bằng nhau.
+3 $BB'$ mới vuông góc với đáy.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AB'; dam AB; vuong ABB'; goc B'AB 45°
+=6
+B Hình chiếu của $SA$ lên đáy là $OA = \tfrac{a\sqrt2}2$.
+B $\cos\widehat{SAO} = \dfrac{OA}{SA} = \dfrac{\sqrt2}2$, góc $45^\circ$.
+T Chân đường cao của hình chóp đều là tâm đáy.
+1 $60^\circ$ là góc của tam giác đều $SAB$.
+2 $30^\circ$ cần $\cos = \tfrac{\sqrt3}2$.
+3 $SO$ mới vuông góc với đáy.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); O(2,2,0); S(2,2,2.83); doan SBCDS; doan SC; dut BAD; dut SA; dut AC; dut BD; dut SO; dam SC; dam OC; vuong SOC; goc SCO 45°
+=7
+B Hình chiếu bằng cạnh kề của góc $60^\circ$.
+B $6\cdot\cos60^\circ = 6\cdot\tfrac12 = 3$.
+T Hình chiếu bằng đoạn thẳng nhân $\cos$ của góc.
+1 $3\sqrt3 = 6\sin60^\circ$ là độ cao của đầu mút.
+2 Chỉ bằng $6$ khi đoạn thẳng song song với mặt phẳng.
+3 $2\sqrt3$: em chia cho $\tan60^\circ$.
+V mp A(0,0); H(3,0); S(3,5.196); dam AS nhan 6; dam AH nhan 3; doan SH nhan 3√3; vuong SHA; goc SAH 60° | an
+=8
+B $CB \perp AB$, $CB \perp SA$ nên $CB \perp (SAB)$.
+B Hình chiếu của $C$ lên $(SAB)$ là $B$; $S$ thuộc $(SAB)$. Hình chiếu của $SC$ là $SB$.
+T Chiếu từng đầu mút rồi nối lại.
+1 $A$ là hình chiếu của $D$, không phải của $C$.
+2 $S$ nằm trong $(SAB)$ nên giữ nguyên, hình chiếu phải đi qua $S$.
+3 $BC$ là đường chiếu, vuông góc với $(SAB)$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); S(0,0,4); da SAB; doan SBCDS; doan SC; dut BAD; dut SA; dam SC; dam SB; doan CB; vuong SBC
+=9
+B $AA' \perp (ABCD)$ nên hình chiếu của $A'C$ là $AC = a\sqrt2$.
+B $\tan = \dfrac{AA'}{AC} = \dfrac a{a\sqrt2} = \dfrac{\sqrt2}2$.
+T Đường chéo đáy dài hơn cạnh nên góc nhỏ hơn $45^\circ$.
+1 Em lấy hình chiếu là $AB$ thay vì $AC$.
+2 Em lật ngược tỉ số.
+3 $\tfrac{\sqrt3}3$ là $\sin$ của góc đó: $\tfrac a{a\sqrt3}$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam A'C; dut AC; vuong A'AC; goc A'CA
+=10
+B $BC \perp (SAB)$ nên hình chiếu của $SC$ lên $(SAB)$ là $SB$. Góc là $\widehat{CSB}$.
+B $SB = \sqrt{SA^2 + AB^2} = \sqrt{2a^2 + a^2} = a\sqrt3$.
+B $\tan\widehat{CSB} = \dfrac{BC}{SB} = \dfrac1{\sqrt3}$, góc $30^\circ$.
+T Tìm đường vuông góc hạ từ $C$ xuống $(SAB)$: đó là $CB$.
+1 $45^\circ$ là góc giữa $SC$ và đáy, vì $SA = AC = a\sqrt2$.
+2 $60^\circ$: em lật ngược tỉ số, đó là $\widehat{SCB}$.
+3 $BC$ mới vuông góc với $(SAB)$.
+V kg A(0,0,0); B(3.4,0,0); C(3.4,3.4,0); D(0,3.4,0); S(0,0,4.808); da SAB; doan SBCDS; doan SC; dut BAD; dut SA; dam SC; dam SB; dam BC; vuong SBC; goc CSB 30°

@@ -1,0 +1,81 @@
+=1
+B $\sqrt a = a^{\frac12}$.
+B Nhân cùng cơ số: cộng số mũ. Chia: trừ số mũ. $\tfrac13 + \tfrac12 - \tfrac16 = \tfrac{2 + 3 - 1}6 = \tfrac23$.
+B $P = a^{\frac23}$.
+T $a^m\cdot a^n = a^{m + n}$, $\dfrac{a^m}{a^n} = a^{m - n}$.
+1 $a = a^1$: em cộng cả $\tfrac16$: $\tfrac13 + \tfrac12 + \tfrac16 = 1$.
+2 $\tfrac12$ mới là số mũ của $\sqrt a$.
+3 $\tfrac56 = \tfrac13 + \tfrac12$: em quên chia cho $a^{\frac16}$.
+V bang Thừa số & a^(1/3) & √a & chia a^(1/6) & Tổng ; Số mũ & 2/6 & 3/6 & −1/6 & 4/6!
+=2
+B $8 = 2^3$.
+B $\left(2^3\right)^{\frac23} = 2^{3\cdot\frac23} = 2^2 = 4$.
+T Viết cơ số thành lũy thừa rồi nhân số mũ.
+1 $2 = 8^{\frac13}$: em quên bình phương.
+2 $\tfrac{16}3 = 8\cdot\tfrac23$: lũy thừa không phải phép nhân.
+3 $16 = 2^4 = 8^{\frac43}$.
+V dt x^(2/3) | xd 0 9.5 | khung -1 10 -0.8 5.2 | diem (8,4) ; (1,1)
+=3
+B Cộng số mũ: $\tfrac12 + \tfrac13 = \tfrac56$.
+T Nhân hai lũy thừa cùng cơ số thì cộng số mũ.
+1 $\tfrac16 = \tfrac12\cdot\tfrac13$: em nhân số mũ.
+2 $\tfrac25$: em cộng tử với tử, mẫu với mẫu.
+3 Kiểm lại: $\tfrac36 + \tfrac26 = \tfrac56$.
+V bang a & 64 ; a^(1/2) & 8 ; a^(1/3) & 4 ; Tích & 32 ; 64^(5/6) & 32!
+=4
+B $\sqrt[n]{a^m} = a^{\frac mn}$.
+B $\sqrt[3]{a^2} = a^{\frac23}$.
+T Số trong dấu căn lên tử, chỉ số căn xuống mẫu.
+1 Em lật ngược: $a^{\frac32} = \sqrt{a^3}$.
+2 Em nhân $2\cdot 3$.
+3 Số mũ âm là nghịch đảo $\dfrac1{\sqrt[3]{a^2}}$.
+V bang a & 1 & 8 & 27 ; a² & 1 & 64 & 729 ; ∛(a²) & 1! & 4! & 9!
+=5
+B $\sqrt3 \approx 1{,}732 > 1{,}7$.
+B Cơ số $0{,}5 < 1$: số mũ lớn hơn cho giá trị nhỏ hơn. $(0{,}5)^{\sqrt3} < (0{,}5)^{1{,}7}$. Đúng.
+T Cơ số lớn hơn $1$: giữ chiều. Cơ số giữa $0$ và $1$: đổi chiều.
+1 Em quên đổi chiều khi cơ số nhỏ hơn $1$.
+2 Cơ số $2 > 1$ nên $2^{\sqrt3} > 2^{1{,}7}$.
+3 $-\sqrt2 \approx -1{,}414 < -1{,}4$, cơ số $3 > 1$ nên $3^{-\sqrt2} < 3^{-1{,}4}$.
+V dt 0.5^x ; 2^x | khung -2.5 3 -0.6 4.5 | diem (1.732,0.301)
+=6
+B Tìm số có lũy thừa bậc $5$ bằng $-32$.
+B $(-2)^5 = -32$ nên $\sqrt[5]{-32} = -2$.
+T Căn bậc lẻ của số âm tồn tại và là số âm.
+1 $2^5 = 32$, không phải $-32$.
+2 Chỉ căn bậc chẵn của số âm mới không tồn tại.
+3 Em chia cho $5$ thay vì khai căn.
+V dt x^5 ; -32 | khung -3 3 -40 40 | leo | diem (-2,-32)
+=7
+B $0{,}25 = \tfrac14 = 2^{-2}$.
+B $\left(2^{-2}\right)^{-\frac12} = 2^1 = 2$.
+T Số mũ âm: nghịch đảo. Số mũ $\tfrac12$: căn bậc hai.
+1 Em quên lấy nghịch đảo: $\sqrt{0{,}25} = \tfrac12$.
+2 Số mũ âm không làm kết quả âm.
+3 $4 = (0{,}25)^{-1}$: em quên khai căn.
+V dt 0.25^x | khung -1.4 2.4 -0.5 4.6 | diem (-0.5,2) ; (0,1)
+=8
+B Đặt $t = 3^x + 3^{-x} > 0$.
+B $t^2 = 9^x + 2\cdot 3^x\cdot 3^{-x} + 9^{-x} = 23 + 2 = 25$.
+B $t = 5$.
+T $3^x\cdot 3^{-x} = 1$.
+1 Em quên số hạng $2$ khi bình phương.
+2 $25$ là $t^2$.
+3 $21$: em trừ $2$. Đó là $(3^x - 3^{-x})^2$.
+V dt 3^x+3^(-x) ; 5 | khung -2.4 2.4 -0.8 7.5 | leo | ghi 3ˣ + 3⁻ˣ luôn lớn hơn hoặc bằng 2
+=9
+B Lũy thừa của lũy thừa: nhân số mũ.
+B $\tfrac34\cdot\tfrac43 = 1$ nên kết quả là $a$.
+T $\left(a^m\right)^n = a^{mn}$.
+1 Kiểm lại tích $\tfrac34\cdot\tfrac43$.
+2 $\tfrac{25}{12} = \tfrac34 + \tfrac43$: em cộng số mũ.
+3 Số mũ bằng $1$, không phải $0$.
+V bang a & 16 ; a^(3/4) & 8 ; 8^(4/3) & 16!
+=10
+B Trừ số mũ: $(\sqrt2 + 1) - (\sqrt2 - 1) = 2$.
+B Kết quả $a^2$.
+T Nhớ đặt ngoặc khi trừ số mũ.
+1 Kiểm lại: $1 - (-1) = 2$.
+2 $2\sqrt2$ là tổng hai số mũ, ứng với phép nhân.
+3 Số mũ bằng $2$, không phải $0$.
+V bang Số mũ ở tử & √2 + 1 ; Số mũ ở mẫu & √2 − 1 ; Hiệu & 2!

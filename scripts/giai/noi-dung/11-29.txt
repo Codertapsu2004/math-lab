@@ -1,0 +1,82 @@
+=1
+B Chia hết cho $3$: $33$ số. Chia hết cho $5$: $20$ số. Chia hết cho cả hai ($15$): $6$ số.
+B $33 + 20 - 6 = 47$ số. Xác suất $0{,}47$.
+T $P(A \cup B) = P(A) + P(B) - P(AB)$.
+1 $0{,}53$: em quên trừ phần chung.
+2 $0{,}33$ mới là chia hết cho $3$.
+3 $0{,}06$ là chia hết cho cả hai.
+V ven 27 6 14 | ten Cho 3, Cho 5 | ngoai 53 | to a giao b
+=2
+B Chơi ít nhất một môn: $20 + 15 - 7 = 28$.
+B Không chơi môn nào: $35 - 28 = 7$.
+B $\dfrac7{35} = \dfrac15$.
+T Trừ phần chung trước, rồi lấy phần bù.
+1 Kiểm lại $35 - 28 = 7$, $\tfrac7{35} = \tfrac15$.
+2 $\tfrac45$ là xác suất chơi ít nhất một môn.
+3 Em lấy $35 - 30$.
+V ven 13 7 8 | ten Bơi, Cầu lông | ngoai 7 | to ngoai
+=3
+B $P(A \cup B) = 0{,}6 + 0{,}5 - 0{,}3 = 0{,}8$.
+T Xác suất không bao giờ lớn hơn $1$.
+1 $1{,}1$: em quên trừ $P(AB)$.
+2 $0{,}3$ là $P(AB)$.
+3 Kiểm lại phép tính: $1{,}1 - 0{,}3$.
+V ven 0.3 0.3 0.2 | ten A, B | ngoai 0.2 | to a giao b
+=4
+B Lấy $2$ lá: $C_{52}^2 = 1326$. Hai lá không thể vừa cùng chất vừa cùng số nên hai biến cố xung khắc.
+B Cùng chất: $4C_{13}^2 = 312$. Cùng số: $13C_4^2 = 78$.
+B $\dfrac{312 + 78}{1326} = \dfrac{390}{1326} = \dfrac5{17}$.
+T Hai biến cố xung khắc thì cộng thẳng hai xác suất.
+1 $\tfrac4{17}$ mới là cùng chất.
+2 $\tfrac1{17}$ mới là cùng số.
+3 Kiểm lại: $\tfrac4{17} + \tfrac1{17} = \tfrac5{17}$.
+V bang Biến cố & Số cách & Xác suất ; Cùng chất & 312 & 4/17 ; Cùng số & 78 & 1/17 ; Hợp & 390 & 5/17!
+=5
+B Lấy $2$ trong $7$: $C_7^2 = 21$.
+B Hai đỏ: $C_4^2 = 6$. Hai xanh: $C_3^2 = 3$. Tổng $9$.
+B $\dfrac9{21} = \dfrac37$.
+T Hai trường hợp xung khắc thì cộng.
+1 $\tfrac27$ mới là hai bi đỏ.
+2 $\tfrac47$ là hai bi khác màu.
+3 $\tfrac17$ mới là hai bi xanh.
+V cay Đỏ 4/7 (Đỏ 3/6, Xanh 3/6); Xanh 3/7 (Đỏ 4/6, Xanh 2/6) | to Đỏ.Đỏ Xanh.Xanh
+=6
+B Chia hết cho $2$: $15$ số. Cho $3$: $10$ số. Cho $6$: $5$ số.
+B $15 + 10 - 5 = 20$. $\dfrac{20}{30} = \dfrac23$.
+T Số chia hết cho cả $2$ và $3$ là số chia hết cho $6$.
+1 $\tfrac56 = \tfrac{25}{30}$: em quên trừ phần chung.
+2 $\tfrac12$ mới là chia hết cho $2$.
+3 $\tfrac13$ mới là chia hết cho $3$.
+V ven 10 5 5 | ten Cho 2, Cho 3 | ngoai 10 | to a giao b
+=7
+B $25 + 20 - 10 = 35$ bạn thích ít nhất một môn.
+B $\dfrac{35}{40} = \dfrac78$.
+T Bạn thích cả hai môn bị đếm hai lần nên phải trừ một lần.
+1 $\tfrac98 > 1$, không thể là xác suất. Em quên trừ $10$.
+2 $\tfrac14$ là thích cả hai môn.
+3 $\tfrac58$ là thích Toán.
+V ven 15 10 10 | ten Toán, Văn | ngoai 5 | to a giao b
+=8
+B $P(AB) = P(A) + P(B) - P(A \cup B)$.
+B $= 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2$.
+T Chuyển vế từ công thức cộng.
+1 $0{,}9$ mới là $P(A) + P(B)$.
+2 $0{,}1 = 0{,}5 - 0{,}4$.
+3 $0{,}3 = 1 - 0{,}7$ là không xảy ra biến cố nào.
+V ven 0.3 0.2 0.2 | ten A, B | ngoai 0.3 | to giao
+=9
+B Tổng $7$: $6$ kết quả. Tổng $11$: $(5;6), (6;5)$, $2$ kết quả.
+B $\dfrac{6 + 2}{36} = \dfrac29$.
+T Một lần gieo chỉ có một tổng nên hai biến cố xung khắc.
+1 $\tfrac16$ mới là tổng bằng $7$.
+2 $\tfrac1{18}$ mới là tổng bằng $11$.
+3 Kiểm lại: $8$ ô, không phải $9$.
+V luoi (i+j-7)*(i+j-11)=0
+=10
+B Mặt lẻ: $\{1; 3; 5\}$. Lớn hơn $4$: $\{5; 6\}$.
+B Hợp: $\{1; 3; 5; 6\}$, $\dfrac46 = \dfrac23$.
+T Mặt $5$ thuộc cả hai, chỉ đếm một lần.
+1 $\tfrac56$: em đếm mặt $5$ hai lần.
+2 $\tfrac12$ mới là mặt lẻ.
+3 $\tfrac13$ mới là mặt lớn hơn $4$.
+V ven 2 1 1 | ten Lẻ, Trên 4 | ngoai 2 | to a giao b

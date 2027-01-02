@@ -1,0 +1,80 @@
+=1
+B Biến cố đối của "ít nhất một người trượt" là "cả hai cùng trúng".
+B $P(\text{cả hai trúng}) = 0{,}7\cdot 0{,}8 = 0{,}56$.
+B $1 - 0{,}56 = 0{,}44$.
+T $P(\overline A) = 1 - P(A)$. Hai biến cố độc lập thì nhân xác suất.
+1 $0{,}06$ là cả hai cùng trượt.
+2 $0{,}56$ là cả hai cùng trúng.
+3 $0{,}94$ là ít nhất một người trúng.
+V cay Trúng 0.7 (Trúng 0.8, Trượt 0.2); Trượt 0.3 (Trúng 0.8, Trượt 0.2) | to Trúng.Trượt Trượt.Trúng Trượt.Trượt
+=2
+B $AB$: lần đầu chẵn và tổng bằng $7$: $(2;5), (4;3), (6;1)$.
+B $P(AB) = \dfrac3{36} = \dfrac1{12}$.
+T $AB$ là biến cố cả $A$ và $B$ cùng xảy ra.
+1 $\tfrac16$ là $P(B)$.
+2 $\tfrac12$ là $P(A)$.
+3 $\tfrac1{36}$ là một kết quả cụ thể.
+V luoi (i+j-7)^2+cos(pi*i/2)^2-1=0 | ghi hàng: lần đầu, cột: lần sau
+=3
+B Đúng hai thiết bị: chọn $2$ trong $3$: $3\cdot 0{,}9^2\cdot 0{,}1 = 0{,}243$.
+B Cả ba: $0{,}9^3 = 0{,}729$.
+B Cộng: $0{,}972$.
+T Nhớ nhân số cách chọn thiết bị hỏng.
+1 $0{,}729$ mới là cả ba báo đúng.
+2 $0{,}999$ là có ít nhất một thiết bị báo đúng.
+3 $0{,}243$ mới là đúng hai thiết bị.
+V bang Số thiết bị báo đúng & 0 & 1 & 2 & 3 ; Xác suất & 0,001 & 0,027 & 0,243! & 0,729!
+=4
+B $A = \{2; 4; 6\}$, $B = \{5; 6\}$.
+B $A \cup B = \{2; 4; 5; 6\}$: $\dfrac46 = \dfrac23$.
+T Phần tử chung chỉ đếm một lần.
+1 $\tfrac12$ là $P(A)$.
+2 $\tfrac56$: em đếm số $6$ hai lần.
+3 $\tfrac13$ là $P(B)$.
+V ven 2 1 1 | ten A, B | ngoai 2 | to a giao b
+=5
+B "Người 1 trượt" là $\overline A$, "người 2 trượt" là $\overline B$.
+B Cả hai cùng xảy ra: $\overline A\,\overline B$.
+T $\overline{AB}$ khác $\overline A\,\overline B$.
+1 $\overline{AB}$ là "không phải cả hai cùng trúng": có ít nhất một người trượt.
+2 $A \cup B$ là có ít nhất một người trúng.
+3 $A\overline B$ là người 1 trúng, người 2 trượt.
+V cay A 0.7 (B 0.8, B' 0.2); A' 0.3 (B 0.8, B' 0.2) | to A'.B' | ghi A′ là người 1 trượt, B′ là người 2 trượt (số liệu minh họa)
+=6
+B Có hai khả năng: chỉ người 1 trúng $A\overline B$, hoặc chỉ người 2 trúng $\overline AB$.
+B Hợp hai khả năng: $A\overline B \cup \overline AB$.
+T "Đúng một" phải loại trường hợp cả hai.
+1 $A \cup B$ gồm cả trường hợp hai người cùng trúng.
+2 $AB$ là cả hai cùng trúng.
+3 $\overline A\,\overline B$ là cả hai cùng trượt.
+V cay A 0.7 (B 0.8, B' 0.2); A' 0.3 (B 0.8, B' 0.2) | to A.B' A'.B | ghi A′ là người 1 trượt, B′ là người 2 trượt (số liệu minh họa)
+=7
+B Độc lập: $P(AB) = P(A)P(B) = 0{,}4\cdot 0{,}5 = 0{,}2$.
+T Quy tắc nhân chỉ dùng khi hai biến cố độc lập.
+1 $0{,}9$ là tổng hai xác suất.
+2 $0{,}1$: kiểm lại phép nhân.
+3 $0{,}45$ là trung bình cộng.
+V cay A 0.4 (B 0.5, B' 0.5); A' 0.6 (B 0.5, B' 0.5) | to A.B
+=8
+B Lấy có hoàn lại nên lần hai hộp vẫn có $3$ đỏ, $2$ xanh.
+B Kết quả lần một không làm đổi xác suất lần hai: hai biến cố độc lập.
+T Có hoàn lại: độc lập. Không hoàn lại: không độc lập.
+1 Hai lần đều có thể ra đỏ nên không xung khắc.
+2 Hai biến cố cùng xảy ra được nên không đối nhau.
+3 Chỉ không độc lập khi không hoàn lại.
+V cay Đỏ 3/5 (Đỏ 3/5, Xanh 2/5); Xanh 2/5 (Đỏ 3/5, Xanh 2/5) | to Đỏ.Đỏ
+=9
+B Nếu $A$, $B$ độc lập thì $\overline A$ và $B$, $A$ và $\overline B$, $\overline A$ và $\overline B$ cũng độc lập.
+T Kiểm: $P(\overline AB) = P(B) - P(A)P(B) = P(\overline A)P(B)$.
+1 $A$ và $\overline A$ không thể cùng xảy ra, chúng phụ thuộc nhau.
+2 $A$ xảy ra thì $A \cup B$ chắc chắn xảy ra.
+3 $B$ và $\overline B$ không thể cùng xảy ra.
+V cay A 0.4 (B 0.5, B' 0.5); A' 0.6 (B 0.5, B' 0.5) | to A'.B | ghi sau nhánh A hay A′, xác suất của B vẫn là 0,5
+=10
+B $AB$: chia hết cho cả $2$ và $5$, tức chia hết cho $10$: $\{10; 20\}$.
+B $P(AB) = \dfrac2{20} = \dfrac1{10}$.
+T Giao là thỏa mãn đồng thời cả hai.
+1 $\tfrac15$ là $P(B)$.
+2 $\tfrac7{10}$: em cộng $P(A) + P(B)$.
+3 $\tfrac12$ là $P(A)$.
+V ven 8 2 2 | ten A, B | ngoai 8 | to giao

@@ -1,0 +1,83 @@
+=1
+B $(x^4)' = 4x^3$, $(3x^2)' = 6x$, $(2)' = 0$.
+B $y' = 4x^3 - 6x$.
+T Đạo hàm của tổng bằng tổng các đạo hàm, đạo hàm của hằng số bằng $0$.
+1 Em quên nhân $2$: $3\cdot 2x = 6x$.
+2 Em quên hệ số $4$.
+3 Đạo hàm của $2$ là $0$.
+V dt x^4-3x^2+2 ; 4x^3-6x | khung -2.6 2.6 -5 6 | ghi đường đỏ là đạo hàm: bằng 0 đúng ở các điểm cực trị
+=2
+B Quy tắc tích: $y' = \sqrt{x^2 + 1} + x\cdot\left(\sqrt{x^2 + 1}\right)'$.
+B $\left(\sqrt{x^2 + 1}\right)' = \dfrac{2x}{2\sqrt{x^2 + 1}} = \dfrac x{\sqrt{x^2 + 1}}$.
+B $y' = \dfrac{x^2 + 1 + x^2}{\sqrt{x^2 + 1}} = \dfrac{2x^2 + 1}{\sqrt{x^2 + 1}}$.
+T $(uv)' = u'v + uv'$, $\left(\sqrt u\right)' = \dfrac{u'}{2\sqrt u}$.
+1 Em quên số hạng $u'v = \sqrt{x^2 + 1}$.
+2 Em lấy đạo hàm của $\sqrt{x^2 + 1}$ bằng $1$.
+3 Sai dấu khi quy đồng: $x^2 + 1 + x^2$.
+V dt x*sqrt(x^2+1) ; (2x^2+1)/sqrt(x^2+1) | khung -3 3 -4 6
+=3
+B Đặt $u = 2x$: $(\sin u)' = u'\cos u$.
+B $y' = 2\cos2x$.
+T Hàm hợp: nhân thêm đạo hàm của phần bên trong.
+1 Em quên nhân $u' = 2$.
+2 $(\sin u)'$ không có dấu trừ. Dấu trừ là của $(\cos u)'$.
+3 Đạo hàm của $\sin$ là $\cos$.
+V dt sin(2x) ; 2*cos(2x) | khung -3.3 3.3 -2.5 2.5 | leo
+=4
+B $f'(x) = \dfrac{(x^2 + 1)'}{x^2 + 1} = \dfrac{2x}{x^2 + 1}$.
+B $f'(1) = \dfrac22 = 1$.
+T $(\ln u)' = \dfrac{u'}u$.
+1 Em quên $u' = 2x$: $\tfrac12$.
+2 Em quên chia cho $x^2 + 1 = 2$.
+3 $\ln2 = f(1)$ là giá trị hàm số.
+V dt ln(x^2+1) | tt 1 | khung -3.5 3.5 -2 3
+=5
+B $u = 3x$, $u' = 3$.
+B $y' = 3e^{3x}$.
+T $(e^u)' = u'e^u$. Số mũ giữ nguyên.
+1 Em quên nhân $3$.
+2 Em coi $e^{3x}$ như lũy thừa $x^n$.
+3 $\ln3$ xuất hiện khi cơ số là $3$.
+V dt e^(3x) ; 3*e^(3x) | khung -2 1 -0.8 8 | leo
+=6
+B $f'(x) = \dfrac{(2x + 1)(x + 1) - (x^2 + x + 1)}{(x + 1)^2} = \dfrac{x^2 + 2x}{(x + 1)^2}$.
+B Mẫu dương với $x \ne -1$. $f'(x) < 0 \Leftrightarrow x^2 + 2x < 0 \Leftrightarrow -2 < x < 0$.
+B Bỏ $x = -1$.
+T Luôn kèm tập xác định khi giải bất phương trình chứa đạo hàm của phân thức.
+1 Tại $x = -1$ hàm số không xác định.
+2 Sai dấu nghiệm: $x(x + 2) = 0$ cho $x = 0$ và $x = -2$.
+3 Với $x < -2$: $x^2 + 2x > 0$.
+V bbt (x^2+x+1)/(x+1) | cuc -1
+=7
+B $\left(\dfrac{ax + b}{cx + d}\right)' = \dfrac{ad - bc}{(cx + d)^2}$.
+B $ad - bc = 2\cdot 3 - (-1)\cdot 1 = 7$.
+B $y' = \dfrac7{(x + 3)^2}$.
+T Hệ số $b = -1$, chú ý dấu.
+1 Em lấy $bc - ad$.
+2 $5 = 6 - 1$: em quên dấu âm của $b$.
+3 $2$ là tiệm cận ngang, không phải đạo hàm.
+V dt (2x-1)/(x+3) | tc x=-3 y=2 | khung -12 8 -6 10 | ghi y′ dương nên đồ thị đi lên trên từng khoảng
+=8
+B $u = 3x + 1$: $(u^4)' = 4u^3\cdot u'$.
+B $u' = 3$ nên $y' = 12(3x + 1)^3$.
+T $(u^n)' = nu^{n - 1}u'$.
+1 Em quên nhân $u' = 3$.
+2 Em quên nhân số mũ $4$.
+3 Em quên giảm số mũ.
+V bang Bước & Kết quả ; hạ số mũ & 4u³ ; nhân u′ & 4u³·3 ; gộp & 12(3x+1)³!
+=9
+B $(a^x)' = a^x\ln a$.
+B $(2^x)' = 2^x\ln2$.
+T Chỉ với cơ số $e$ thì $\ln e = 1$ nên $(e^x)' = e^x$.
+1 Em quên nhân $\ln2$.
+2 Em dùng công thức của $x^n$. Ở đây $x$ nằm ở số mũ.
+3 Chia cho $\ln2$ là nguyên hàm.
+V dt 2^x ; 2^x*ln(2) | khung -3.5 3.5 -0.8 7
+=10
+B Quy tắc tích: $(x)'\sin x + x(\sin x)'$.
+B $= \sin x + x\cos x$.
+T $(uv)' = u'v + uv'$.
+1 Em quên số hạng $u'v = \sin x$.
+2 Em nhân hai đạo hàm với nhau: $1\cdot\cos x$.
+3 $(\sin x)' = +\cos x$.
+V dt x*sin(x) ; sin(x)+x*cos(x) | khung -5 5 -6 6

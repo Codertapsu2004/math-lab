@@ -76,3 +76,4 @@
 .nd-he.tron{display:flex;flex-wrap:wrap;gap:4px 26px}.nd-he.tron li{padding:0}
 .bo-them{margin-top:26px}.bo-them h3{margin:0 0 4px;font-size:22px}.lec-slide .bo-them .qz{margin-top:14px}
 @media(max-width:560px){.ve-svg .ve-chu{font-size:17px}.ve-svg .ve-truc text{font-size:15.5px}.ve-svg .ve-ten{font-size:18px!important}.ve-bbt text{font-size:14.5px}.ve-d circle{r:5.6px}}
+.ve-d.lo circle{fill:var(--surface);stroke:var(--ink);stroke-width:2}

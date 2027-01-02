@@ -1,0 +1,83 @@
+=1
+B Cỡ mẫu $n = 40$, $\tfrac n2 = 20$. Tích lũy: $5$, $20$, $32$, $40$.
+B Tích lũy đạt $20$ ở nhóm $[155;\,160)$ nên trung vị thuộc nhóm này.
+B $M_e = 155 + \dfrac{20 - 5}{15}\cdot 5 = 160$.
+T $M_e = a + \dfrac{\frac n2 - C}{m}\cdot h$: $a$ mút trái, $C$ tích lũy trước nhóm, $m$ tần số nhóm, $h$ độ dài nhóm.
+1 $157{,}5$ là giá trị đại diện của nhóm.
+2 $162{,}5$ là giá trị đại diện của nhóm sau.
+3 Kiểm lại: $\tfrac{15}{15}\cdot 5 = 5$ nên $M_e = 160$.
+V sl hist 150~155:5 155~160:15 160~165:12 165~170:8 | tv 160
+=2
+B Giá trị đại diện: $5, 15, 25, 35, 45$.
+B Tổng: $5\cdot 3 + 15\cdot 7 + 25\cdot 10 + 35\cdot 6 + 45\cdot 4 = 760$.
+B $\bar x = \dfrac{760}{30} \approx 25{,}33$.
+T Nhân giá trị đại diện với tần số, cộng lại rồi chia cho cỡ mẫu.
+1 $24$: kiểm lại tổng, phải bằng $760$.
+2 Kiểm lại phép chia $760 : 30$.
+3 $20$ là mút trái của nhóm giữa.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:4 | tb 25.3333
+=3
+B $n = 30$, $\tfrac n2 = 15$. Tích lũy: $3$, $10$, $20$, $26$, $30$.
+B Lần đầu tích lũy $\ge 15$ là ở nhóm $[20;\,30)$.
+T Nhóm chứa trung vị là nhóm đầu tiên có tần số tích lũy không nhỏ hơn $\tfrac n2$.
+1 Tích lũy tới đây mới $10 < 15$.
+2 Tích lũy đã vượt $15$ từ nhóm trước.
+3 Đây là nhóm cuối, tích lũy $30$.
+V bang Nhóm & 0–10 & 10–20 & 20–30 & 30–40 & 40–50 ; Tần số & 3 & 7 & 10 & 6 & 4 ; Tích lũy & 3 & 10 & 20! & 26 & 30
+=4
+B Nhóm $[20;\,30)$: $a = 20$, $C = 10$, $m = 10$, $h = 10$.
+B $M_e = 20 + \dfrac{15 - 10}{10}\cdot 10 = 25$.
+T $C$ là tích lũy của các nhóm đứng trước, không tính nhóm đang xét.
+1 $20$ là mút trái, chưa cộng phần thêm.
+2 $24$: kiểm lại $\tfrac5{10}\cdot 10 = 5$.
+3 $27{,}5$: em dùng sai $C$.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:4 | tv 25
+=5
+B $\tfrac n4 = 7{,}5$. Tích lũy: $3$, $10$.
+B Lần đầu $\ge 7{,}5$ ở nhóm $[10;\,20)$.
+T $Q_1$ dùng $\tfrac n4$, $Q_3$ dùng $\tfrac{3n}4$.
+1 Tích lũy mới $3 < 7{,}5$.
+2 Đó là nhóm chứa trung vị.
+3 Đó là nhóm chứa $Q_3$.
+V bang Nhóm & 0–10 & 10–20 & 20–30 & 30–40 & 40–50 ; Tích lũy & 3 & 10! & 20 & 26 & 30
+=6
+B Nhóm $[10;\,20)$: $a = 10$, $C = 3$, $m = 7$, $h = 10$.
+B $Q_1 = 10 + \dfrac{7{,}5 - 3}7\cdot 10 \approx 16{,}43$.
+T Chia cho tần số của nhóm chứa $Q_1$.
+1 $15$ là giá trị đại diện của nhóm.
+2 Em quên trừ $C = 3$: $10 + 7{,}5$.
+3 Kiểm lại tử số $7{,}5 - 3 = 4{,}5$.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:4 | q1 16.42857
+=7
+B Nhóm có tần số lớn nhất: $[20;\,30)$, tần số $10$. Nhóm trước $7$, nhóm sau $6$.
+B $M_o = 20 + \dfrac{10 - 7}{(10 - 7) + (10 - 6)}\cdot 10 = 20 + \dfrac37\cdot 10 \approx 24{,}29$.
+T $M_o = a + \dfrac{m - m_{tr}}{(m - m_{tr}) + (m - m_s)}\cdot h$. Mốt lệch về phía nhóm kề có tần số lớn hơn.
+1 $25$ là giá trị đại diện, chỉ đúng khi hai nhóm kề có tần số bằng nhau.
+2 Kiểm lại phân số $\tfrac3{3 + 4}$.
+3 Em dùng hiệu với nhóm sau ở tử.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:4 | mot 24.2857
+=8
+B $\tfrac{3n}4 = 22{,}5$. Tích lũy $20 < 22{,}5 \le 26$: nhóm $[30;\,40)$.
+B $Q_3 = 30 + \dfrac{22{,}5 - 20}6\cdot 10 \approx 34{,}17$.
+T $C = 20$ là tích lũy của ba nhóm đầu.
+1 $35$ là giá trị đại diện của nhóm.
+2 $32{,}5$: em quên chia cho tần số $6$.
+3 Kiểm lại $2{,}5 : 6\cdot 10 \approx 4{,}17$.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:4 | q3 34.1667
+=9
+B Nhóm $[155;\,160)$ có tần số lớn nhất $15$, nhóm trước $5$, nhóm sau $12$.
+B $M_o = 155 + \dfrac{15 - 5}{(15 - 5) + (15 - 12)}\cdot 5 = 155 + \dfrac{10}{13}\cdot 5 \approx 158{,}85$.
+T Nhóm sau có tần số lớn hơn nhóm trước nên mốt lệch về bên phải.
+1 $157{,}5$ là giá trị đại diện.
+2 $160$ là mút phải, cũng là trung vị.
+3 Em đổi chỗ hai hiệu: $155 + \tfrac3{13}\cdot 5 \approx 156{,}15$.
+V sl hist 150~155:5 155~160:15 160~165:12 165~170:8 | mot 158.846
+=10
+B Tổng cũ: $760$ với $30$ giá trị. Năm giá trị mới có giá trị đại diện $45$.
+B Tổng mới: $760 + 5\cdot 45 = 985$, cỡ mẫu $35$.
+B $\bar x = \dfrac{985}{35} \approx 28{,}14$.
+T Thêm số liệu thì cập nhật cả tổng và cỡ mẫu.
+1 $25{,}33$ là số trung bình cũ.
+2 Kiểm lại phép chia $985 : 35$.
+3 Kiểm lại: năm giá trị mới đều lấy là $45$.
+V sl hist 0~10:3 10~20:7 20~30:10 30~40:6 40~50:9 | tb 28.142857

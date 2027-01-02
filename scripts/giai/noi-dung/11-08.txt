@@ -1,0 +1,82 @@
+=1
+B Cỡ mẫu: $4 + 9 + 12 + 10 + 5 = 40$.
+B Từ $20$ trở lên gồm ba nhóm cuối: $12 + 10 + 5 = 27$.
+B $\dfrac{27}{40} = 67{,}5\%$.
+T Tần số tương đối bằng tần số chia cho cỡ mẫu.
+1 $30\% = \tfrac{12}{40}$ mới là riêng nhóm $[20;\,30)$.
+2 Em cộng thiếu một nhóm.
+3 $55\% = \tfrac{22}{40}$: em bỏ sót nhóm cuối.
+V sl hist 0~10:4 10~20:9 20~30:12 30~40:10 40~50:5
+=2
+B Giữa $9$ và $10$ có khoảng trống, lấy điểm giữa $9{,}5$. Giữa $14$ và $15$ lấy $14{,}5$.
+B Nhóm thứ hai thành $[9{,}5;\,14{,}5)$.
+T Ghép nhóm số liệu liên tục thì các nhóm phải liền nhau.
+1 $[10;\,15)$ làm nhóm đầu thành $[5;\,10)$, không lấy điểm giữa hai nhóm.
+2 $9$ thuộc nhóm thứ nhất.
+3 $10$ thuộc nhóm thứ hai nên mút trái không thể là $10{,}5$.
+V truc Nhóm 1=[4.5,9.5) ; Nhóm 2=[9.5,14.5) ; Nhóm 3=[14.5,19.5)
+=3
+B Giá trị đại diện là trung điểm của nhóm.
+B $\dfrac{20 + 30}2 = 25$.
+T Giá trị đại diện thay cho mọi số liệu trong nhóm khi tính số trung bình.
+1 $20$ là mút trái.
+2 $30$ là mút phải.
+3 $12$ là tần số.
+V sl hist 0~10:4 10~20:9 20~30:12 30~40:10 40~50:5 | tb 25 | ghi vạch đứng ở 25 là giá trị đại diện của nhóm giữa
+=4
+B Nhỏ hơn $20$: hai nhóm đầu.
+B $4 + 9 = 13$.
+T Nhóm $[10;\,20)$ không chứa $20$.
+1 $9$ mới là nhóm $[10;\,20)$.
+2 $25 = 4 + 9 + 12$: em cộng thừa nhóm $[20;\,30)$.
+3 $4$ mới là nhóm đầu.
+V sl hist 0~10:4 10~20:9 20~30:12 30~40:10 40~50:5
+=5
+B So các tần số $4, 9, 12, 10, 5$: lớn nhất là $12$.
+B Nhóm $[20;\,30)$.
+T Đó là nhóm chứa mốt.
+1 Tần số $10$.
+2 Tần số $9$.
+3 Tần số $5$.
+V sl hist 0~10:4 10~20:9 20~30:12 30~40:10 40~50:5
+=6
+B Cỡ mẫu $40$, nhóm $[30;\,40)$ có $10$.
+B $\dfrac{10}{40} = 25\%$.
+T Cộng các tần số tương đối được $100\%$.
+1 $10$ là tần số, chưa chia cho $40$.
+2 Em chia cho $50$.
+3 $40$ là cỡ mẫu.
+V sl hist 0~10:4 10~20:9 20~30:12 30~40:10 40~50:5
+=7
+B Tần số tích lũy là tổng tần số từ nhóm đầu tới nhóm đó.
+B $4 + 9 + 12 + 10 = 35$.
+T Tần số tích lũy của nhóm cuối bằng cỡ mẫu.
+1 $10$ là tần số của riêng nhóm.
+2 $25$ là tích lũy của nhóm $[20;\,30)$.
+3 $40$ là tích lũy của nhóm cuối.
+V bang Nhóm & 0–10 & 10–20 & 20–30 & 30–40 & 40–50 ; Tần số & 4 & 9 & 12 & 10 & 5 ; Tích lũy & 4 & 13 & 25 & 35! & 40
+=8
+B Nhóm $[20;\,30)$ không lấy mút phải $30$.
+B Nhóm $[30;\,40)$ lấy mút trái $30$.
+T Ngoặc vuông: lấy. Ngoặc tròn: không lấy.
+1 Ngoặc tròn ở $30$ nghĩa là không lấy.
+2 Mỗi giá trị chỉ thuộc đúng một nhóm.
+3 $30$ là mút trái có lấy của $[30;\,40)$.
+V truc Nhóm A=[20,30) ; Nhóm B=[30,40)
+=9
+B Số nguyên $39$ thuộc nhóm trước, $50$ thuộc nhóm sau. Lấy điểm giữa: $39{,}5$ và $49{,}5$.
+B $[39{,}5;\,49{,}5)$.
+T Độ dài nhóm mới là $10$, bằng số các số nguyên từ $40$ đến $49$.
+1 Khi đó $49$ bị loại khỏi nhóm.
+2 Không lùi $0{,}5$ ở mút trái.
+3 $39$ thuộc nhóm trước.
+V truc Nhóm số nguyên=[40,49] ; Nhóm liền=[39.5,49.5)
+=10
+B Nhỏ hơn $20$: $4 + 9 = 13$.
+B Trong nhóm $[20;\,30)$, từ $20$ đến $25$ chiếm nửa nhóm: $12\cdot\tfrac5{10} = 6$.
+B Tổng $13 + 6 = 19$.
+T Giả thiết rải đều: số phần tử tỉ lệ với độ dài đoạn.
+1 $25$: em lấy cả nhóm $[20;\,30)$.
+2 $13$: em bỏ cả nhóm $[20;\,30)$.
+3 $16 = 13 + 3$: nửa của $12$ là $6$.
+V sl hist 0~10:4 10~20:9 20~25:6 25~30:6 30~40:10 40~50:5 | ghi nhóm 20 đến 30 chia đôi, mỗi nửa 6 giá trị

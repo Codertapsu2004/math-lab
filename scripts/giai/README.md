@@ -14,7 +14,7 @@ Mã: `10-03` (kiểm tra 15 phút), `bai-10-03` (đề sau bài), `10-hk1`, `tn-
 Kiểu hình (ngăn tùy chọn bằng " | "):
 
     mien x+2y<=8; x>=0 | F=3x+2y max | diem (1,2) ; (3,2) | dientich | nguyen | ngan | de
-    dt x^2-4x+3 ; 2x-5 | diem (2,-1) I | truc 2 | tc x=1 y=2 | to -1 3 | to 2 -1 3 | tt 1 | xd 0 4 | khung x0 x1 y0 y1 | am | duong | giong | leo
+    dt x^2-4x+3 ; 2x-5 | diem (2,-1) I | truc 2 | tc x=1 y=2 | to -1 3 | to 2 -1 3 | tt 1 | xd 0 4 | khung x0 x1 y0 y1 | am | duong | giong | leo | lo (2,4)   (lo: chấm rỗng; hàm từng khúc viết `x+2 @ (-inf,0) ; x^2+2 @ [0,inf)`)
     bbt x^3-3x | tren [-2,2] | cuc 1 | ten f
     dau x^2-5x+6 <= 0 | tung x-2; x-3 | mau x+1
     truc A=[-1,3) ; B=(1,inf) ; A giao B=(1,3) | diem 2

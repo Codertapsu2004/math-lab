@@ -1,0 +1,83 @@
+=1
+B Thay $x = 2$ được $\tfrac00$: phân tích thành nhân tử.
+B $\dfrac{(x - 2)(x + 2)}{(x - 2)(x - 1)} = \dfrac{x + 2}{x - 1}$.
+B Thay $x = 2$: $\dfrac41 = 4$.
+T Dạng $\tfrac00$ của hai đa thức: rút gọn nhân tử $x - a$.
+1 Em quên nhân tử ở tử: $x + 2 = 4$.
+2 Em lấy tỉ số hai hệ số của $x^2$. Cách đó chỉ dùng khi $x \to \infty$.
+3 Tử bằng $0$ nhưng mẫu cũng bằng $0$.
+V dt (x+2)/(x-1) | lo (2,4) | tc x=1 y=1 | khung -4 6 -4 7
+=2
+B $\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1$ với $x \ne 1$.
+B Giới hạn $1 + 1 = 2$.
+T Giới hạn tại một điểm không cần hàm số xác định tại điểm đó.
+1 Em thay vào tử mà quên mẫu cũng bằng $0$.
+2 Em coi $\tfrac00 = 1$.
+3 Hàm số không xác định tại $x = 1$ nhưng giới hạn vẫn tồn tại.
+V dt x+1 | lo (1,2) | khung -2.5 4 -1.5 4.5
+=3
+B $x^2 + 3x + 2 = (x + 1)(x + 2)$.
+B Rút gọn còn $x + 1 \to -2 + 1 = -1$.
+T Phân tích tam thức bằng hai nghiệm $-1$ và $-2$.
+1 Sai dấu: $-2 + 1 = -1$.
+2 Tử và mẫu cùng bằng $0$ thì phải rút gọn trước.
+3 Kiểm lại: $(x + 2)(x + 1)$, không phải $(x + 2)(x - 1)$.
+V dt x+1 | lo (-2,-1) | khung -5 2.5 -3.5 3
+=4
+B Nhân liên hợp: $\dfrac{(x + 4) - 4}{x(\sqrt{x + 4} + 2)} = \dfrac1{\sqrt{x + 4} + 2}$.
+B Thay $x = 0$: $\dfrac1{2 + 2} = \dfrac14$.
+T Dạng $\tfrac00$ có căn: nhân liên hợp.
+1 Em quên một số $2$ ở mẫu.
+2 Em lật ngược.
+3 Tử và mẫu cùng tiến về $0$, chưa kết luận được $0$.
+V dt (sqrt(x+4)-2)/x | xd -4 9 | lo (0,0.25) | khung -5 9 -0.15 0.65 | leo
+=5
+B Nhân liên hợp: $\dfrac{x^2 + 1 - x^2}{\sqrt{x^2 + 1} + x} = \dfrac1{\sqrt{x^2 + 1} + x}$.
+B Mẫu tiến về $+\infty$ nên giới hạn bằng $0$.
+T $\sqrt{x^2 + bx + c} - x \to \dfrac b2$ khi $x \to +\infty$. Ở đây $b = 0$.
+1 $1$ là tử số sau khi nhân liên hợp.
+2 Hai số hạng trừ nhau, không cộng.
+3 $\tfrac12$ là giới hạn của $\sqrt{x^2 + x} - x$.
+V dt sqrt(x^2+1)-x | tc y=0 | khung -2 8 -0.6 3.5
+=6
+B Mẫu tiến về $0$ mà giới hạn hữu hạn nên tử cũng phải bằng $0$ tại $x = 1$: $1 + a + b = 0$.
+B Khi đó tử là $(x - 1)(x + 1 + a)$, giới hạn $2 + a = 3$, $a = 1$.
+B $b = -2$, $a + 2b = 1 - 4 = -3$.
+T Giới hạn hữu hạn của thương có mẫu tiến về $0$ thì tử cũng tiến về $0$.
+1 Sai dấu: $1 - 4 = -3$.
+2 $-1$ là $a + b$.
+3 $1$ là $a$.
+V dt x+2 | lo (1,3) | khung -3.5 4 -1.5 5.5 | ghi sau khi rút gọn: (x² + x − 2)/(x − 1) = x + 2
+=7
+B $x \to 3^+$: $x > 3$ nên $x - 3$ dương và tiến về $0$.
+B $\dfrac1{x - 3} \to +\infty$.
+T Chia cho số dương rất nhỏ được số dương rất lớn.
+1 $-\infty$ là giới hạn bên trái $x \to 3^-$.
+2 $0$ là giới hạn khi $x \to \infty$.
+3 $3$ là điểm đang xét, không phải giới hạn.
+V dt 1/(x-3) | tc x=3 y=0 | khung -1 7 -5 5
+=8
+B $x \to 1^-$: $x - 1$ âm và tiến về $0$. Tử tiến về $2 > 0$.
+B Dương chia cho âm rất nhỏ: $-\infty$.
+T Xét dấu của mẫu ở phía đang tiến tới.
+1 $+\infty$ là giới hạn bên phải.
+2 $2$ là giới hạn khi $x \to \infty$, hoặc mới là tử số.
+3 Mẫu tiến về $0$ nên thương không tiến về $0$.
+V dt 2x/(x-1) | tc x=1 y=2 | khung -4 6 -4 8
+=9
+B Giới hạn trái: $\lim(x + 2) = 2$. Giới hạn phải: $\lim(x^2 + m) = m$.
+B Có giới hạn khi hai giá trị bằng nhau: $m = 2$.
+T Giới hạn tồn tại khi giới hạn trái bằng giới hạn phải.
+1 $m = 0$: hai phía tiến về $2$ và $0$.
+2 Sai dấu: $m = 2$.
+3 Em lấy $2 + 2$.
+V dt x+2 @ (-inf,0) ; x^2+2 @ [0,inf) | khung -4 3 -1.5 6.5 | diem (0,2)
+1 Với $m = 0$ hai nhánh đồ thị không nối nhau. || dt x+2 @ (-inf,0) ; x^2 @ [0,inf) | khung -4 3 -1.5 6.5 | lo (0,2) | diem (0,0)
+=10
+B Chia cho $x^2$: $\dfrac{1 + \frac1x}{3 - \frac1{x^2}}$.
+B Giới hạn $\dfrac13$.
+T Cùng bậc: lấy tỉ số hai hệ số cao nhất.
+1 Em quên hệ số $3$.
+2 Chỉ bằng $0$ khi bậc tử nhỏ hơn bậc mẫu.
+3 Em lấy hệ số của $x$ chia cho hệ số tự do.
+V dt (x^2+x)/(3x^2-1) | tc x=-0.57735 x=0.57735 y=1/3 | khung -2 8 -2 3

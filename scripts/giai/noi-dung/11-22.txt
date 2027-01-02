@@ -1,0 +1,85 @@
+=1
+B $MN$ là đường trung bình tam giác $ABC$: $MN \parallel AB$.
+B $MP$ là đường trung bình tam giác $BCD$: $MP \parallel CD$.
+B $AB \perp CD$ nên góc giữa $MN$ và $MP$ bằng $90^\circ$.
+T Góc giữa hai đường thẳng bằng góc giữa hai đường lần lượt song song với chúng.
+1 Đề không cho các cạnh bằng nhau nên không có tam giác đều.
+2 $45^\circ$ không suy ra được từ giả thiết $AB \perp CD$.
+3 Hai đường song song với $AB$ và $CD$ phải giữ đúng góc $90^\circ$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1,2.333,4); M(1.75,1.75,0); N(2.25,2.9167,2); P(0,2.5,0); doan ABCD; doan AC; doan AD; dut BD; dam MN; dam MP; vuong NMP
+=2
+B $DD' \parallel AA'$.
+B $AA' \perp AB$ nên góc bằng $90^\circ$.
+T Dời một đường về cắt đường kia rồi mới đo góc.
+1 $45^\circ$ là góc giữa cạnh và đường chéo của một mặt.
+2 $60^\circ$ là góc giữa hai đường chéo của hai mặt kề nhau.
+3 $0^\circ$ là hai đường song song.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AB; dam DD'; dam AA'; vuong A'AB
+=3
+B $A'D' \parallel AD$.
+B Góc giữa $AC$ và $AD$ là $\widehat{CAD} = 45^\circ$ (đường chéo hình vuông).
+T Đường chéo hình vuông tạo với cạnh góc $45^\circ$.
+1 $90^\circ$ là góc giữa $AC$ và $BD$.
+2 Tam giác $ACD$ vuông cân, không đều.
+3 Tam giác $ACD$ có các góc $45^\circ, 45^\circ, 90^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AC; dam A'D'; dam AD; goc CAD 45°
+=4
+B $B'C \parallel A'D$ nên góc cần tìm là góc giữa $A'B$ và $A'D$.
+B $A'B = A'D = BD$ (ba đường chéo của ba mặt bằng nhau): tam giác $A'BD$ đều.
+B Góc bằng $60^\circ$.
+T Đường chéo của ba mặt cùng xuất phát quanh một đỉnh tạo thành tam giác đều.
+1 Hai đường chéo của cùng một mặt mới vuông góc.
+2 $45^\circ$ là góc giữa đường chéo và cạnh.
+3 Tam giác $A'BD$ đều nên góc là $60^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da A'BD; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam A'B; dam B'C; dam A'D; dut BD; goc BA'D 60°
+=5
+B $B'D' \parallel BD$.
+B $AC \perp BD$ (hai đường chéo hình vuông). Góc bằng $90^\circ$.
+T Hai đường chéo của hình vuông vuông góc với nhau.
+1 Tam giác tạo bởi hai đường chéo đáy không đều.
+2 $45^\circ$ là góc giữa $AC$ và cạnh $AB$.
+3 $AC$ và $BD$ cắt nhau nên không song song.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); O(2,2,0); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AC; dam B'D'; dut BD; vuong COD
+=6
+B $CD \parallel AB$ nên góc giữa $SB$ và $CD$ bằng $\widehat{SBA}$.
+B $SA \perp AB$, $SA = AB = a$: tam giác $SAB$ vuông cân tại $A$.
+B Góc bằng $45^\circ$.
+T Dời $CD$ về $AB$ để hai đường cắt nhau tại $B$.
+1 Tam giác $SAB$ vuông nên không đều.
+2 $90^\circ$ là góc giữa $SB$ và $BC$.
+3 $\tan\widehat{SBA} = \tfrac aa = 1$, ứng với $45^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); S(0,0,4); doan SBCDS; doan SC; dut BAD; dut SA; dam SB; dam CD; dam AB; vuong SAB; goc SBA 45°
+=7
+B Gọi $M$ là trung điểm $CD$: $AM \perp CD$, $BM \perp CD$.
+B $CD \perp (ABM)$ nên $CD \perp AB$.
+T Hai cạnh đối của tứ diện đều vuông góc với nhau.
+1 $60^\circ$ là góc giữa hai cạnh kề nhau.
+2 Không có tam giác vuông cân nào chứa hai cạnh này.
+3 $CD$ vuông góc với cả mặt phẳng $(ABM)$ chứa $AB$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.8,4); M(1.75,4.25,0); da ABM; doan ABCD; doan AC; doan AD; dut BD; dam AB; dam CD; doan AM; dut BM; vuong AMC
+=8
+B $CD \parallel AB$ nên góc bằng $\widehat{SAB}$.
+B $SA = SB = AB = a$: tam giác $SAB$ đều, góc $60^\circ$.
+T Mặt bên của hình chóp có mọi cạnh bằng nhau là tam giác đều.
+1 $SA$ không vuông góc với đáy trong hình chóp này.
+2 $45^\circ$ là góc giữa $SA$ và mặt đáy.
+3 Tam giác đều không có góc $30^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); O(2,2,0); S(2,2,2.83); doan SBCDS; doan SC; dut BAD; dut SA; dam SA; dam CD; dam AB; goc SAB 60°
+=9
+B Gọi $P$ là trung điểm $AC$: $PM \parallel AB$, $PN \parallel CD$, $PM = PN = a$.
+B $MN^2 = 2a^2 = PM^2 + PN^2$ nên tam giác $PMN$ vuông tại $P$.
+B Góc giữa $AB$ và $CD$ bằng $90^\circ$.
+T Lấy trung điểm cạnh thứ ba để tạo hai đường trung bình.
+1 Góc $60^\circ$ ứng với $MN = a$ hoặc $MN = a\sqrt3$.
+2 $MN^2 = 2a^2$ đúng bằng tổng hai bình phương nên góc vuông.
+3 Kiểm lại định lí Pythagore đảo.
+V mp P(0,0); M(3,0); N(0,3); doan PM nhan a; doan PN nhan a; dam MN nhan a√2; vuong MPN | an
+=10
+B Gọi $M$ là trung điểm $AC$: $MI \parallel AB$, $MJ \parallel CD$, $MI = MJ = \tfrac a2$.
+B Định lí côsin: $\cos\widehat{IMJ} = \dfrac{\frac{a^2}4 + \frac{a^2}4 - \frac{3a^2}4}{2\cdot\frac{a^2}4} = -\dfrac12$, $\widehat{IMJ} = 120^\circ$.
+B Góc giữa hai đường thẳng là góc nhọn: $180^\circ - 120^\circ = 60^\circ$.
+T Góc giữa hai đường thẳng luôn từ $0^\circ$ đến $90^\circ$.
+1 $120^\circ$ là góc của tam giác. Góc giữa hai đường thẳng không vượt quá $90^\circ$.
+2 $30^\circ$ là góc $\widehat{MIJ}$.
+3 Vuông góc khi $IJ^2 = \tfrac{a^2}2$, ở đây là $\tfrac{3a^2}4$.
+V mp M(0,0); I(3,0); J(-1.5,2.598); K(-3,0); doan MI nhan a/2; doan MJ nhan a/2; dam IJ nhan a√3/2; dut MK; goc IMJ 120°; goc JMK 60° | an

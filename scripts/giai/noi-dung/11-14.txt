@@ -1,0 +1,80 @@
+=1
+B $AC = 3CB$ nên $AC = \tfrac34AB$.
+B Phép chiếu song song giữ tỉ số: $A'C' = \tfrac34A'B' = \tfrac34\cdot 12 = 9$.
+T Tỉ số hai đoạn trên cùng một đường thẳng được giữ nguyên.
+1 $4 = 12 : 3$: đoạn $AB$ gồm $4$ phần, không phải $3$.
+2 $3$ là $C'B'$.
+3 $8 = \tfrac23\cdot 12$: tỉ số là $\tfrac34$.
+V mp A(0,3); B(12,6.4); C(9,5.55); D(0,0); E(9,0); F(12,0); doan AB; doan DF; dam DE nhan 9; doan EF nhan 3; dut AD; dut CE; dut BF | an | ghi D, E, F là ảnh của A, C, B
+=2
+B $G$ thuộc đoạn $AM$ và $AG = 2GM$.
+B Phép chiếu giữ tỉ số trên đường $AM$: $\dfrac{A'G'}{G'M'} = 2$.
+T Ảnh của trọng tâm là trọng tâm của ảnh.
+1 Em lật ngược tỉ số.
+2 $3 = \dfrac{AM}{GM}$.
+3 $G$ không phải trung điểm của $AM$.
+V mp A(1,4); B(0,0); C(6,0.6); M(3,0.3); G(2.333,1.533)!; doan ABC; doan CA; doan AM; dam AG nhan 2 phần; dam GM nhan 1 phần | an
+=3
+B $AB \parallel CD$ nên $A'B' \parallel C'D'$ và tỉ số được giữ: $\dfrac{A'B'}{C'D'} = 3$.
+B $C'D' = 12 : 3 = 4$.
+T Tỉ số hai đoạn song song được giữ nguyên.
+1 $AB$ gấp $3$ lần $CD$, không bằng nhau.
+2 Em nhân thay vì chia: cạnh $CD$ ngắn hơn.
+3 $6$ ứng với tỉ số $2$.
+V mp A(0,0); B(12,0); C(6,5); D(2,5); doan BC; doan DA; dam AB nhan 12; dam CD nhan 4 | an | ghi hình thang ảnh
+=4
+B Trung điểm chia đoạn theo tỉ số $1 : 1$.
+B Tỉ số được giữ nên ảnh là trung điểm của $A'B'$.
+T Phép chiếu song song giữ tính thẳng hàng và tỉ số.
+1 $A'$ là ảnh của $A$.
+2 $B'$ là ảnh của $B$.
+3 Vị trí của ảnh xác định, không tùy ý.
+V mp A(0,3); B(8,5.4); M(4,4.2); D(0,0); E(4,0)!; F(8,0); doan AB; doan DF; dut AD; dut ME; dut BF | an | ghi E là trung điểm của đoạn ảnh DF
+=5
+B $AM$ chiếm $2$ phần trong $2 + 3 = 5$ phần.
+B $A'M' = \tfrac25\cdot 10 = 4$.
+T Cộng số phần trước rồi mới chia.
+1 $6$ là $M'B'$.
+2 $5$ là khi $M$ là trung điểm.
+3 $2$ là số phần, mỗi phần dài $2$ nên $A'M' = 4$.
+V mp D(0,0); E(4,0)!; F(10,0); A(0,3); B(10,5.5); M(4,4); doan AB; doan DF; dam DE nhan 4; doan EF nhan 6; dut AD; dut ME; dut BF | an
+=6
+B $AB \parallel CD$ nên tỉ số độ dài được giữ.
+B $A'B' = 2C'D'$.
+T Hai đoạn song song co giãn cùng một hệ số qua phép chiếu.
+1 Tỉ số là $2$, không phải $1$.
+2 Em đổi chỗ hai đoạn.
+3 Tỉ số luôn xác định khi hai đoạn song song và không cùng phương chiếu.
+V mp A(0,0); B(6,1); C(5,4); D(2,3.5); dam AB nhan 2 phần; dam CD nhan 1 phần; dut AD; dut BC | an
+=7
+B Đường thẳng cùng phương với phương chiếu: mọi điểm của nó được chiếu theo chính đường đó.
+B Tất cả về cùng một điểm là giao của đường với mặt phẳng chiếu.
+T Như cây cọc đặt dọc theo tia nắng: bóng chỉ là một chấm.
+1 Đúng với các đường không cùng phương với phương chiếu.
+2 Đường thẳng dài vô hạn không cho ảnh là đoạn.
+3 Không có trường hợp ảnh là tia.
+V kg A(0,0,0); B(4,0,0); C(4,5,0); D(0,5,0); M(2,2.5,0); N(2,2.5,3.4); P(2.6,0.8,3); Q(1.2,1.6,3); E(2.6,0.8,0); F(1.2,1.6,0); da ABCD; doan ABCDA; dam NM nhan d; doan PQ; doan EF; dut PE; dut QF
+=8
+B Phép chiếu song song không giữ góc và không giữ độ dài theo các phương khác nhau.
+B Tam giác đều có thể cho ảnh là tam giác bất kì.
+T Chỉ giữ: thẳng hàng, song song, tỉ số trên một đường hoặc trên hai đường song song.
+1 Chỉ đúng khi mặt phẳng tam giác song song với mặt phẳng chiếu.
+2 Ảnh có thể vuông nhưng không bắt buộc.
+3 Ảnh có thể cân nhưng không bắt buộc.
+V mp A(1.2,2.078); B(0,0); C(2.4,0); D(5.4,1.5); E(4,0); F(7.2,0.5); doan ABC; doan CA; doan DEF; doan FD | an | ghi bên trái: tam giác đều; bên phải: một hình biểu diễn của nó
+=9
+B Trung điểm cho ảnh là trung điểm nên trung tuyến cho ảnh là trung tuyến.
+B Tỉ số $2 : 1$ được giữ nên ảnh của $G$ là trọng tâm của $A'B'C'$.
+T Trọng tâm được xác định chỉ bằng trung điểm và tỉ số nên được giữ.
+1 Trực tâm cần góc vuông, phép chiếu không giữ góc vuông.
+2 Tâm ngoại tiếp cần độ dài bằng nhau, phép chiếu không giữ.
+3 $A'$ là ảnh của $A$.
+V mp A(1.2,4); B(0,0); C(5.4,0.8); M(2.7,0.4); N(3.3,2.4); G(2.2,1.6)!; doan ABC; doan CA; dut AM; dut BN | an
+=10
+B Nếu mặt phẳng chứa hai đường đó song song với phương chiếu thì hai ảnh trùng nhau.
+B Nếu không thì hai ảnh song song.
+T Không quên trường hợp trùng nhau.
+1 Ảnh cắt nhau thì hai đường ban đầu không song song.
+2 Hai ảnh cùng nằm trong mặt phẳng chiếu nên không chéo nhau.
+3 Chỉ trùng trong trường hợp đặc biệt.
+V kg A(0,0,0); B(4.6,0,0); C(4.6,5,0); D(0,5,0); E(3.4,0.8,3); F(3.4,3.6,3); G(1.4,1.2,3); H(1.4,4,3); I(3.4,0.8,0); K(3.4,3.6,0); M(1.4,1.2,0); N(1.4,4,0); da ABCD; doan ABCDA; doan EF; doan GH; dam IK; dam MN; dut EI; dut FK; dut GM; dut HN | an

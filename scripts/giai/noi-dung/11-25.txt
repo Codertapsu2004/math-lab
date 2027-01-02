@@ -1,0 +1,82 @@
+=1
+B $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$.
+B $(SBC)$ chứa $BC$ nên $(SBC) \perp (SAB)$.
+T Mặt phẳng chứa một đường vuông góc với mặt kia thì hai mặt vuông góc.
+1 Muốn vuông góc với $(SAC)$ cần tam giác $ABC$ vuông tại $C$.
+2 Góc giữa $(SBC)$ và $(ABC)$ là $\widehat{SBA}$, là góc nhọn.
+3 $(SAB)$ thỏa mãn.
+V kg A(0,0,0); B(3,2.2,0); C(0.8,5.2,0); S(0,0,4); da SAB; da SBC; doan SABCS; doan SB; dut AC; dam BC; vuong ABC; vuong SAC
+=2
+B $M$ là trung điểm $BC$: $AM \perp BC$, $A'M \perp BC$. Góc phẳng nhị diện là $\widehat{AMA'}$.
+B $AM = \tfrac{a\sqrt3}2$, $\tan\widehat{AMA'} = \dfrac{AA'}{AM} = 1$.
+B Số đo $45^\circ$.
+T Góc phẳng nhị diện: hai tia vuông góc với cạnh tại cùng một điểm.
+1 $30^\circ$ cần $AA' = \tfrac a2$.
+2 $60^\circ$: em lấy $\widehat{A'BA}$ hoặc lấy sai $AM$.
+3 $90^\circ$ là góc giữa mặt bên và đáy.
+V kg A(0,0,0); B(3.464,2,0); C(0,4,0); A'(0,0,3.464); B'(3.464,2,3.464); C'(0,4,3.464); M(1.732,3,0); da A'BC; doan ABC; dut AC; doan A'B'C'A'; doan AA'; doan BB'; doan CC'; doan A'B; doan A'C; dam A'M; dut AM; vuong A'AM; goc AMA' 45°
+=3
+B $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$.
+B $(SBD)$ chứa $BD$ nên $(SBD) \perp (SAC)$.
+T Tìm trong mặt phẳng một đường vuông góc với mặt phẳng kia.
+1 Góc giữa $(SAB)$ và $(SAC)$ là $\widehat{BAC} = 45^\circ$.
+2 $CD$ không vuông góc với $(SAC)$.
+3 $BC$ không vuông góc với $(SAC)$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); S(0,0,4); O(2,2,0); da SAC; da SBD; doan SBCDS; doan SC; dut BAD; dut SA; dut AC; dam BD; dut SO; vuong COD
+=4
+B $M$ là trung điểm một cạnh đáy: $OM \perp$ cạnh, $SM \perp$ cạnh. Góc là $\widehat{SMO}$.
+B $OM = \tfrac a2$, $SO = \tfrac a2$: $\tan = 1$, góc $45^\circ$.
+T Góc giữa mặt bên và đáy đo tại trung điểm cạnh đáy, không phải tại đỉnh.
+1 $60^\circ$ cần $SO = \tfrac{a\sqrt3}2$.
+2 $30^\circ$: kiểm lại $OM = \tfrac a2$.
+3 Mặt bên nghiêng nên không vuông góc với đáy.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); O(2,2,0); S(2,2,2); M(4,2,0); doan SBCDS; doan SC; dut BAD; dut SA; dut SO; dut OM; dam SM; vuong SOM; goc SMO 45°
+=5
+B $BC \perp AB$ và $BC \perp SB$. Góc giữa $(SBC)$ và đáy là $\widehat{SBA}$.
+B $\tan\widehat{SBA} = \dfrac{a\sqrt3}a = \sqrt3$, góc $60^\circ$.
+T Giao tuyến là $BC$; hai đường vuông góc với $BC$ tại $B$ là $AB$ và $SB$.
+1 $45^\circ$ cần $SA = a$.
+2 Em lật ngược tỉ số.
+3 $(SAB)$ mới vuông góc với đáy.
+V kg A(0,0,0); B(3,0,0); C(3,3,0); D(0,3,0); S(0,0,5.196); doan SBCDS; doan SC; dut BAD; dut SA; dam SB; dam AB; doan BC; vuong SAB; vuong ABC; goc SBA 60°
+=6
+B Giao tuyến là $AB$. $AD \perp AB$, $AD' \perp AB$.
+B Góc là $\widehat{DAD'} = 45^\circ$ (đường chéo hình vuông $ADD'A'$).
+T Xác định giao tuyến trước, rồi tìm hai đường vuông góc với nó.
+1 $90^\circ$ là góc giữa $(ABCD)$ và $(ABB'A')$.
+2 Tam giác $ADD'$ vuông cân, không đều.
+3 Góc nhọn của tam giác vuông cân là $45^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da ABCD; da ABC'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AD; dam AD'; doan BC'; goc DAD' 45°
+=7
+B $AC \perp BD$ và $AC \perp BB'$ nên $AC \perp (BDD'B')$.
+B $(ACC'A')$ chứa $AC$ nên hai mặt vuông góc.
+T Hai mặt chéo của hình lập phương vuông góc với nhau.
+1 $45^\circ$ là góc giữa mặt chéo và mặt bên.
+2 Hai đường chéo đáy vuông góc nên góc là $90^\circ$.
+3 Hai mặt cắt nhau theo đường nối hai tâm đáy.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); O(2,2,0); da ACC'A'; da BDD'B'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dut AC; dut BD; doan A'C'; doan B'D'; vuong COD
+=8
+B Hai mặt phẳng cắt nhau cùng vuông góc với $(P)$ thì giao tuyến vuông góc với $(P)$.
+B Ví dụ: hai bức tường kề nhau cùng vuông góc với sàn, mép tường thẳng đứng.
+T Tính chất này dùng để tìm đường cao của hình chóp.
+1 Mép tường không nằm ngang.
+2 Giao tuyến cắt $(P)$ tại một điểm.
+3 Góc luôn là $90^\circ$.
+V kg A(0,0,0); B(4,0,0); C(4,4.5,0); D(0,4.5,0); E(0,0,3.4); F(4,0,3.4); G(0,4.5,3.4); da ABCD; da ABFE; da ADGE; doan ABCDA; doan BFE; doan EGD; dam AE; vuong EAB; vuong EAD | an
+=9
+B Kẻ $BH \perp SC$. Do đối xứng $DH \perp SC$. Tam giác $SBC$ vuông tại $B$: $BH = \dfrac{SB\cdot BC}{SC} = \dfrac{a\sqrt2\cdot a}{a\sqrt3} = \dfrac{a\sqrt6}3$.
+B $\cos\widehat{BHD} = \dfrac{2\cdot\frac{6a^2}9 - 2a^2}{2\cdot\frac{6a^2}9} = -\dfrac12$, $\widehat{BHD} = 120^\circ$.
+B Góc giữa hai mặt phẳng là $180^\circ - 120^\circ = 60^\circ$.
+T Góc giữa hai mặt phẳng không quá $90^\circ$, góc nhị diện thì có thể tù.
+1 Vuông góc khi $BH^2 + DH^2 = BD^2$; ở đây $\tfrac{12a^2}9 \ne 2a^2$.
+2 $45^\circ$ là góc giữa $(SBC)$ và đáy.
+3 $30^\circ$ là góc $\widehat{HBD}$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); S(0,0,4); H(2.667,2.667,1.333); da BHD; doan SBCDS; doan SC; dut BAD; dut SA; dut BD; dam BH; dam DH; vuong SHB; goc BHD 120°
+=10
+B Hai bức tường kề nhau cùng vuông góc với sàn nhưng cắt nhau.
+B Mệnh đề "hai mặt cùng vuông góc mặt thứ ba thì song song" sai.
+T Với đường thẳng cùng vuông góc một mặt phẳng thì mới song song.
+1 Đúng: cạnh bên vuông góc đáy và nằm trong mặt bên.
+2 Đúng theo định nghĩa góc giữa hai mặt phẳng.
+3 Đúng: lăng trụ đứng có đáy là hình vuông.
+V kg A(0,0,0); B(4,0,0); C(4,4.5,0); D(0,4.5,0); E(0,0,3.4); F(4,0,3.4); G(0,4.5,3.4); da ABCD; da ABFE; da ADGE; doan ABCDA; doan BFE; doan EGD; dam AE; vuong EAB; vuong EAD; vuong BAD | an

@@ -1,0 +1,85 @@
+=1
+B $\dfrac{\sqrt{x + 3} - 2}{x - 1} = \dfrac{(x + 3) - 4}{(x - 1)(\sqrt{x + 3} + 2)} = \dfrac1{\sqrt{x + 3} + 2}$.
+B Khi $x \to 1$: $\dfrac1{2 + 2} = \dfrac14$.
+B Liên tục khi $m = \dfrac14$.
+T $f$ liên tục tại $x_0$ khi $\lim\limits_{x \to x_0}f(x) = f(x_0)$.
+1 Em quên một số $2$ ở mẫu.
+2 Tử và mẫu cùng bằng $0$ nên phải biến đổi.
+3 Em lật ngược phân số.
+V dt (sqrt(x+3)-2)/(x-1) | xd -3 8 | diem (1,0.25) | khung -4 8 -0.15 0.7 | leo | ghi điền đúng chấm còn thiếu tại x = 1
+=2
+B Hàm số liên tục trên từng khoảng, chỉ cần xét tại $x = 1$.
+B $f(1) = 1 + a$, giới hạn trái $2\cdot 1 - 1 = 1$.
+B $1 + a = 1$, $a = 0$.
+T Hàm số cho bằng hai công thức: kiểm tra tại điểm nối.
+1 $a = 1$: $f(1) = 2 \ne 1$. || dt x^2+x @ [1,inf) ; 2x-1 @ (-inf,1) | khung -2 3.5 -3.5 6.5 | diem (1,2) | lo (1,1)
+2 $a = -1$: $f(1) = 0 \ne 1$.
+3 $a = 2$: $f(1) = 3 \ne 1$.
+V dt x^2 @ [1,inf) ; 2x-1 @ (-inf,1) | khung -2 3.5 -3.5 6.5 | diem (1,1)
+=3
+B Hàm phân thức gián đoạn tại điểm làm mẫu bằng $0$.
+B $x - 3 = 0$, $x = 3$.
+T Hàm phân thức liên tục trên từng khoảng xác định.
+1 $x = -2$ làm tử bằng $0$, khi đó $f(-2) = 0$, hàm vẫn liên tục.
+2 $f(0) = -\tfrac23$ xác định.
+3 $f(1) = -\tfrac32$ xác định.
+V dt (x+2)/(x-3) | tc x=3 y=1 | khung -4 9 -6 8
+=4
+B $\dfrac{x^2 - 16}{x - 4} = x + 4$ với $x \ne 4$.
+B Giới hạn tại $4$ bằng $8$ nên $m = 8$.
+T Giá trị tại điểm phải đúng bằng giới hạn.
+1 $4$ là điểm đang xét.
+2 Dạng $\tfrac00$ không có nghĩa là $0$.
+3 $16$: em quên rút gọn.
+V dt x+4 | lo (4,8) | khung -3 8 -1.5 12 | ghi chấm rỗng phải được lấp bằng f(4) = 8
+=5
+B Tại $x = 2$: $f(2) = 3$, giới hạn phải $2a$.
+B $2a = 3$, $a = \dfrac32$.
+T Hai nhánh phải gặp nhau tại điểm nối.
+1 $3$ là $2a$.
+2 $a = 2$: giới hạn phải bằng $4 \ne 3$.
+3 Em lật ngược phân số.
+V dt x+1 @ (-inf,2] ; 1.5x @ (2,inf) | khung -2 5 -1.5 7 | diem (2,3)
+=6
+B Tính: $f(-2) = -3$, $f(0) = 1$, $f(1) = -3$, $f(2) = 5$.
+B Đổi dấu trên $(-2;\,0)$, $(0;\,1)$, $(1;\,2)$: mỗi khoảng có ít nhất một nghiệm.
+B Phương trình bậc ba có tối đa $3$ nghiệm nên có đúng $3$ nghiệm.
+T $f$ liên tục trên $[a;\,b]$ và $f(a)f(b) < 0$ thì có nghiệm trong $(a;\,b)$.
+1 Em bỏ sót một khoảng đổi dấu. Nên thử cả $x = 0$ và $x = 1$.
+2 Chỉ thử hai đầu mút thì chưa thấy hết nghiệm.
+3 $f(-2)$ và $f(2)$ trái dấu nên chắc chắn có nghiệm.
+V dt 2x^3-6x+1 | khung -2.6 2.6 -6 7 | diem (-2,-3) ; (0,1) ; (1,-3) ; (2,5)
+=7
+B $f(1) = 1 + 1 - 3 = -1 < 0$.
+B $f(2) = 8 + 2 - 3 = 7 > 0$.
+B Trái dấu nên có nghiệm trong $(1;\,2)$.
+T Hàm đa thức liên tục trên $\mathbb R$.
+1 $f(0) = -3$, $f(1) = -1$: cùng dấu âm.
+2 $f(-1) = -5$, $f(0) = -3$: cùng dấu âm.
+3 $f(2) = 7$, $f(3) = 27$: cùng dấu dương.
+V dt x^3+x-3 | khung -2 3 -6 9 | diem (1,-1) ; (2,7)
+=8
+B $f(0) = 2 > 0$, $f(1) = -1 < 0$: có nghiệm trong $(0;\,1)$.
+B $f(1) = -1 < 0$, $f(2) = 3 > 0$: có nghiệm trong $(1;\,2)$.
+B Ít nhất $2$ nghiệm.
+T Mỗi lần đổi dấu cho ít nhất một nghiệm.
+1 Em bỏ sót một lần đổi dấu.
+2 Chỉ có hai lần đổi dấu. Có thể nhiều nghiệm hơn nhưng không chắc.
+3 Giá trị đổi từ $2$ sang $-1$ nên phải đi qua $0$.
+V dt 3.5x^2-6.5x+2 | khung -0.8 2.8 -2 4.5 | diem (0,2) ; (1,-1) ; (2,3) | ghi một đồ thị liên tục qua ba điểm đã cho
+=9
+B Mẫu bằng $0$ khi $x = \pm1$.
+B $(-1;\,1)$ không chứa hai điểm này nên hàm liên tục trên đó.
+T Khoảng không chứa điểm gián đoạn nào thì hàm liên tục trên khoảng đó.
+1 $(-2;\,0)$ chứa $-1$.
+2 $(0;\,2)$ chứa $1$.
+3 $\mathbb R$ chứa cả $\pm1$.
+V dt x/(x^2-1) | tc x=-1 x=1 y=0 | khung -4 4 -4 4
+=10
+B $\dfrac{x^2 - x}x = x - 1$ với $x \ne 0$.
+B Giới hạn tại $0$ bằng $-1$, đúng bằng $f(0)$. Hàm số liên tục tại $0$.
+T So giới hạn với giá trị tại điểm.
+1 Giới hạn bằng $f(0)$ nên liên tục.
+2 Giới hạn bằng $-1$, không phải $0$.
+3 Đề cho $f(0) = -1$.
+V dt x-1 | diem (0,-1) | khung -3 4 -4 3

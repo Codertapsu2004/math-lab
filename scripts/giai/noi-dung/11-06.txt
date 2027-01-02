@@ -1,0 +1,79 @@
+=1
+B $u_7 - u_3 = 4d = 12$, $d = 3$. $u_1 = u_3 - 2d = 1$.
+B $S_{10} = \dfrac{10}2(2u_1 + 9d) = 5(2 + 27) = 145$.
+T $u_m - u_k = (m - k)d$. $S_n = \dfrac n2[2u_1 + (n - 1)d]$.
+1 $150$: em nhân $10d$ thay vì $9d$ rồi tính nhầm. Kiểm lại $5\cdot 29 = 145$.
+2 $135 = 5\cdot 27$: em quên $2u_1$.
+3 $175$: em lấy $u_1 = 4$. $u_1 = 7 - 2\cdot 3 = 1$.
+V day 3n-2 1 10
+=2
+B $u_{10} = u_1 + 9d = 3 + 36 = 39$.
+T $u_n = u_1 + (n - 1)d$.
+1 $43 = 3 + 10\cdot 4$: em cộng thừa một lần $d$.
+2 $40 = 10\cdot 4$.
+3 $36 = 9\cdot 4$: em quên cộng $u_1$.
+V day 4n-1 1 10
+=3
+B $u_5 - u_1 = 4d$.
+B $4d = 10 - (-2) = 12$, $d = 3$.
+T Từ số hạng thứ $1$ đến thứ $5$ có $4$ bước.
+1 $10 - 2 = 8$: em quên rằng trừ số âm thành cộng.
+2 $d = 4$ thì $u_5 = -2 + 16 = 14$.
+3 Em chia cho $5$. Chỉ có $4$ bước.
+V day 3n-5 1 5
+=4
+B $S_{20} = \dfrac{20}2[2\cdot 1 + 19\cdot 2] = 10\cdot 40 = 400$.
+T Tổng $n$ số lẻ đầu tiên bằng $n^2$.
+1 $420 = 20\cdot 21$: đó là tổng các số chẵn.
+2 $380 = 20\cdot 19$: em quên $2u_1$.
+3 $200$: em chia $2$ hai lần.
+V bang Số số hạng & 1 & 2 & 3 & 4 & 20 ; Tổng & 1 & 4 & 9 & 16 & 400!
+=5
+B Số đứng giữa bằng trung bình cộng hai số bên cạnh.
+B $x = \dfrac{2 + 14}2 = 8$.
+T $a, b, c$ là cấp số cộng $\Leftrightarrow 2b = a + c$.
+1 $6$ là công sai.
+2 $7 = 14 : 2$.
+3 $2, 10, 14$: hiệu $8$ và $4$, không bằng nhau.
+V truc Khoảng=[2,14] | diem 8
+=6
+B Gọi ba góc $u_1, u_2, u_3$. Tổng bằng $3u_2 = 180^\circ$ nên $u_2 = 60^\circ$.
+B $d = 60^\circ - 30^\circ = 30^\circ$, $u_3 = 90^\circ$.
+T Tổng ba số hạng liên tiếp của cấp số cộng bằng ba lần số ở giữa.
+1 $60^\circ$ là góc ở giữa.
+2 $30^\circ + 60^\circ + 120^\circ = 210^\circ$, quá $180^\circ$.
+3 $180^\circ - 30^\circ - 80^\circ = 70^\circ$: $30, 70, 80$ không phải cấp số cộng.
+V mp A(0,0); B(3.464,0); C(0,2); doan ABC; doan CA; vuong BAC; goc CBA 30°; goc ACB 60° | an
+=7
+B $S_n = An^2 + Bn$. $S_5$: $25A + 5B = 25$. $S_{10}$: $100A + 10B = 100$.
+B Giải ra $A = 1$, $B = 0$. $S_n = n^2$.
+B $S_{15} = 225$.
+T $S_5$, $S_{10} - S_5$, $S_{15} - S_{10}$ cũng lập thành cấp số cộng: $25, 75, 125$.
+1 $175 = 100 + 75$: năm số hạng tiếp theo phải có tổng $125$.
+2 Em nhân tỉ lệ $10 \to 15$ không đúng vì tổng không tỉ lệ với $n$.
+3 $200 = 2\cdot 100$.
+V bang Nhóm 5 số & 1 đến 5 & 6 đến 10 & 11 đến 15 ; Tổng nhóm & 25 & 75 & 125!
+=8
+B $u_n = 2 + 3(n - 1) = 50$.
+B $3(n - 1) = 48$, $n - 1 = 16$, $n = 17$.
+T Nhớ cộng lại $1$ sau khi tìm được $n - 1$.
+1 $16$ là $n - 1$, số bước nhảy.
+2 $18$: $u_{18} = 53$.
+3 $25 = 50 : 2$.
+V truc Dãy=[2,50] | diem 2 5 8 50 | ghi từ 2 đến 50 có 16 bước, mỗi bước 3
+=9
+B $u_1 + u_9 = u_2 + u_8 = 20$.
+B $S_9 = \dfrac{9(u_1 + u_9)}2 = \dfrac{9\cdot 20}2 = 90$.
+T Hai số hạng cách đều hai đầu có tổng bằng nhau.
+1 Em quên chia $2$.
+2 $100 = 10\cdot 20 : 2$: có $9$ số hạng, không phải $10$.
+3 $45$: em chia $2$ hai lần.
+V bang Cặp & u₁+u₉ & u₂+u₈ & u₃+u₇ & u₄+u₆ & 2u₅ ; Tổng & 20 & 20! & 20 & 20 & 20
+=10
+B $u_1 = S_1 = 3$. $S_2 = 8$ nên $u_2 = S_2 - S_1 = 5$.
+B $d = 5 - 3 = 2$.
+T $u_n = S_n - S_{n - 1}$. Công sai bằng hai lần hệ số của $n^2$.
+1 $1$ là hệ số của $n^2$, còn phải nhân $2$.
+2 $3$ là $u_1$.
+3 Em lấy $S_2$ làm $u_2$ hoặc tính sai hiệu.
+V bang n & 1 & 2 & 3 ; Sₙ & 3 & 8 & 15 ; uₙ & 3! & 5! & 7!

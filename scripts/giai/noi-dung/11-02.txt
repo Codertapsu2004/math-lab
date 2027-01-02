@@ -1,0 +1,83 @@
+=1
+B $\sin\alpha = \sqrt{1 - \tfrac9{25}} = \tfrac45$ (góc nhọn nên dương).
+B $\cos\left(\alpha + \tfrac\pi3\right) = \cos\alpha\cos\tfrac\pi3 - \sin\alpha\sin\tfrac\pi3$.
+B $= \tfrac35\cdot\tfrac12 - \tfrac45\cdot\tfrac{\sqrt3}2 = \dfrac{3 - 4\sqrt3}{10}$.
+T $\cos(a + b) = \cos a\cos b - \sin a\sin b$: trong ngoặc cộng thì giữa là trừ.
+1 Sai dấu: $\cos(a + b)$ có dấu trừ ở giữa. Dấu cộng là của $\cos(a - b)$.
+2 Em đổi chỗ $\sin\alpha$ và $\cos\alpha$.
+3 Vừa đổi chỗ vừa sai dấu: đó là $\sin\left(\alpha + \tfrac\pi3\right)$.
+V lg 53.1301; 113.1301 | ghi α ≈ 53,13° và α + 60°: cos ≈ −0,39
+=2
+B $75^\circ = 45^\circ + 30^\circ$.
+B $\sin75^\circ = \sin45^\circ\cos30^\circ + \cos45^\circ\sin30^\circ$.
+B $= \tfrac{\sqrt2}2\cdot\tfrac{\sqrt3}2 + \tfrac{\sqrt2}2\cdot\tfrac12 = \dfrac{\sqrt6 + \sqrt2}4$.
+T $\sin(a + b) = \sin a\cos b + \cos a\sin b$.
+1 Dấu trừ cho $\sin15^\circ$ (hoặc $\cos75^\circ$).
+2 Em cộng $\sin45^\circ$ với $\sin30^\circ$ hoặc tính sai. $\tfrac{\sqrt3 + 1}2 > 1$, không thể là $\sin$.
+3 $\tfrac{\sqrt2}2 = \sin45^\circ$.
+V lg 75; 45; 30
+=3
+B Tử: $\sin2x = 2\sin x\cos x$. Mẫu: $1 + \cos2x = 2\cos^2x$.
+B Chia: $\dfrac{2\sin x\cos x}{2\cos^2x} = \tan x$.
+T Chọn công thức $\cos2x = 2\cos^2x - 1$ để triệt tiêu số $1$.
+1 $\cot x$ là của $\dfrac{\sin2x}{1 - \cos2x}$.
+2 Em rút gọn thiếu một $\cos x$ ở mẫu.
+3 Số $2$ ở tử và mẫu đã triệt tiêu.
+V bang x & π/6 & π/4 & π/3 ; sin 2x & √3/2 & 1 & √3/2 ; 1 + cos 2x & 3/2 & 1 & 1/2 ; Thương & √3/3! & 1! & √3!
+=4
+B $\cos2a = 1 - 2\sin^2a$.
+B $= 1 - 2\cdot\tfrac19 = \tfrac79$.
+T Ba dạng: $\cos2a = \cos^2a - \sin^2a = 2\cos^2a - 1 = 1 - 2\sin^2a$.
+1 Sai dấu: $1 - \tfrac29$ là số dương.
+2 Em quên bình phương: $1 - \tfrac13$.
+3 $\tfrac89 = \cos^2a$.
+V lg 19.4712; 38.9424 | ghi a ≈ 19,47° có sin = 1/3; 2a có cos = 7/9
+=5
+B $C = \pi - (A + B)$ nên $\cos C = -\cos(A + B)$.
+B $\sin A = \tfrac35$, $\sin B = \tfrac{12}{13}$ (góc tam giác có $\sin$ dương).
+B $\cos(A + B) = \tfrac45\cdot\tfrac5{13} - \tfrac35\cdot\tfrac{12}{13} = \tfrac{20 - 36}{65} = -\tfrac{16}{65}$. Vậy $\cos C = \tfrac{16}{65}$.
+T $\cos(\pi - x) = -\cos x$.
+1 Em quên dấu trừ của $\cos(\pi - x)$.
+2 Em tính $20 + 36 = 56$: đó là $\cos(A - B)$.
+3 Vừa sai dấu giữa, vừa thêm dấu trừ.
+V mp A(0,0); B(14,0); C(10.667,8.000); da ABC; doan ABC; doan CA; goc BAC A; goc CBA B; goc ACB C | an | ghi ba góc nhọn nên cos C dương
+=6
+B $\tan(a + b) = \dfrac{\tan a + \tan b}{1 - \tan a\tan b}$.
+B $= \dfrac{2 + 3}{1 - 6} = \dfrac5{-5} = -1$.
+T Mẫu là $1 - \tan a\tan b$ khi trong ngoặc là dấu cộng.
+1 Mẫu $1 - 6 = -5$ là số âm.
+2 Em mới cộng $2 + 3$, quên mẫu.
+3 Em lật ngược hoặc dùng $\tan(a - b)$: $\tfrac{-1}7$.
+V lg 63.4349; 71.5651; 135 | tan | ghi a ≈ 63,43°, b ≈ 71,57°, a + b = 135°
+=7
+B $\cos u + \cos v = 2\cos\dfrac{u + v}2\cos\dfrac{u - v}2$.
+B $\dfrac{3x + x}2 = 2x$, $\dfrac{3x - x}2 = x$: $2\cos2x\cos x$.
+T Cos cộng cos bằng hai cos cos.
+1 Đó là $\cos x - \cos3x$.
+2 Không cộng góc bên trong: $\cos3x + \cos x \ne \cos4x$.
+3 Em quên chia góc cho $2$.
+V dt cos(3x)+cos(x) ; 2*cos(2x)*cos(x) | khung -3.5 3.5 -2.4 2.4 | ghi hai đồ thị trùng khít
+=8
+B $2\sin x\cos x = \sin2x$.
+B $\sin2x\cos2x = \tfrac12\sin4x$.
+T Dùng công thức nhân đôi hai lần.
+1 Em quên nhân $\tfrac12$ ở bước thứ hai.
+2 Em bỏ quên thừa số $\cos2x$.
+3 Công thức nhân đôi cho $\sin$, không phải $\cos$.
+V dt 2*sin(x)*cos(x)*cos(2x) ; sin(4x)/2 | khung -3.5 3.5 -1 1 | leo | ghi hai đồ thị trùng khít
+=9
+B $\cos^2a - \sin^2a = \cos2a$.
+B $\cos(2\cdot15^\circ) = \cos30^\circ = \tfrac{\sqrt3}2$.
+T Gặp hiệu hai bình phương của $\cos$ và $\sin$ cùng góc thì nghĩ tới góc nhân đôi.
+1 $\tfrac12 = \sin30^\circ$.
+2 $1$ là tổng $\cos^2 + \sin^2$, ở đây là hiệu.
+3 $\tfrac{\sqrt2}2 = \cos45^\circ$.
+V lg 15; 30
+=10
+B $\sin(a + b) = \sin a\cos b + \cos a\sin b$, $\sin(a - b) = \sin a\cos b - \cos a\sin b$.
+B Cộng lại: $2\sin a\cos b$. Chia $2$ được công thức.
+T Cộng hai công thức để giữ số hạng giống nhau, trừ để giữ số hạng trái dấu.
+1 Đó là $\cos a\cos b$.
+2 $\sin(a + b)$ còn có thêm $\cos a\sin b$.
+3 Đó là $\cos a\sin b$.
+V bang a & b & sin a·cos b & ½[sin(a−b)+sin(a+b)] ; 60° & 30° & 3/4 & ½(1/2+1)=3/4! ; 30° & 60° & 1/4 & ½(−1/2+1)=1/4!

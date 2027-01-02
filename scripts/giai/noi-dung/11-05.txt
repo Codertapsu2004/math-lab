@@ -1,0 +1,80 @@
+=1
+B $u_n = 2 - \dfrac3{n + 2}$. Khi $n$ tăng thì $\dfrac3{n + 2}$ giảm nên $u_n$ tăng.
+B $u_1 = 1 \le u_n < 2$: bị chặn.
+T Tách phần nguyên của phân thức giúp thấy ngay dãy tăng hay giảm và bị chặn bởi số nào.
+1 $u_1 = 1$, $u_2 = \tfrac54$: dãy tăng.
+2 $u_n$ luôn nhỏ hơn $2$ nên bị chặn trên.
+3 Hiệu $u_{n + 1} - u_n$ luôn dương nên dãy tăng.
+V day (2n+1)/(n+2) 1 8 | gh 2
+=2
+B $n = 1$: $u_2 = u_1 + 2\cdot 1 = 5$.
+B $n = 2$: $u_3 = u_2 + 2\cdot 2 = 9$.
+T Chú ý $n$ thay đổi theo từng bước.
+1 $7 = 5 + 2$: em dùng lại $n = 1$.
+2 $11 = 5 + 6$: em dùng $n = 3$.
+3 $5$ là $u_2$.
+V day [3,5,9,15] 1 4
+=3
+B $u_{n + 1} - u_n = 2(n + 1) + 5 - 2n - 5 = 2 > 0$ nên dãy tăng.
+T Dãy tăng khi $u_{n + 1} - u_n > 0$ với mọi $n$.
+1 $1, \tfrac12, \tfrac13, \ldots$ giảm dần.
+2 $-1, 1, -1, \ldots$ lên xuống.
+3 $4, 3, 2, \ldots$ giảm dần.
+V day 2n+5 1 6
+=4
+B $n$ tăng thì mẫu $n + 2$ tăng, phân số giảm.
+B $u_n = \tfrac1{n + 2}$ là dãy giảm.
+T Dãy giảm khi $u_{n + 1} < u_n$ với mọi $n$.
+1 $1, 4, 9, \ldots$ tăng.
+2 $\tfrac n{n + 1} = 1 - \tfrac1{n + 1}$ tăng dần về $1$.
+3 $\sin1 \approx 0{,}84$, $\sin2 \approx 0{,}91$, $\sin3 \approx 0{,}14$: không tăng không giảm.
+V day 1/(n+2) 1 7 | gh 0
+=5
+B $u_2 = 2\cdot 2 - 1 = 3$, $u_3 = 5$, $u_4 = 9$.
+B $u_5 = 2\cdot 9 - 1 = 17$.
+T Từ đề có thể thấy $u_n = 2^{n - 1} + 1$.
+1 $33$ là $u_6$.
+2 $9$ là $u_4$.
+3 $16 = 2^4$: em quên cộng $1$.
+V day [2,3,5,9,17] 1 5
+=6
+B $1 = 1^2$, $4 = 2^2$, $9 = 3^2$, $16 = 4^2$.
+B $u_n = n^2$.
+T Kiểm công thức với ít nhất bốn số hạng đầu.
+1 $3n - 2$: $1, 4, 7, \ldots$ sai ở số hạng thứ ba.
+2 $2^n$: $2, 4, 8, \ldots$ sai ngay số hạng đầu.
+3 $n + 3$: $4, 5, \ldots$
+V day n^2 1 4
+=7
+B $\dfrac{n + 1}{2n} = \dfrac35$.
+B $5(n + 1) = 6n$, $n = 5$.
+T Kết quả phải là số nguyên dương.
+1 $u_3 = \tfrac46 = \tfrac23$.
+2 $u_4 = \tfrac58$.
+3 $u_6 = \tfrac7{12}$.
+V day (n+1)/(2n) 1 7 | gh 0.5
+=8
+B $\dfrac1{n(n + 1)} = \dfrac1n - \dfrac1{n + 1}$.
+B Tổng: $\left(1 - \tfrac12\right) + \left(\tfrac12 - \tfrac13\right) + \ldots + \left(\tfrac1{99} - \tfrac1{100}\right)$, các số hạng giữa triệt tiêu.
+B Còn $1 - \tfrac1{100} = \tfrac{99}{100}$.
+T Tách thành hiệu để các số hạng liền nhau khử nhau.
+1 $1$ là giới hạn khi cộng vô hạn số hạng.
+2 Tổng nhỏ hơn $1$, không thể là $\tfrac{100}{99}$.
+3 $\tfrac1{100}$ là phần bị trừ đi.
+V bang Số số hạng & 1 & 2 & 3 & 4 & 99 ; Tổng & 1/2 & 2/3 & 3/4 & 4/5 & 99/100!
+=9
+B Mỗi bước nhân $2$: $1, 2, 4, 8, 16, 32$.
+B $u_6 = 2^5 = 32$.
+T $u_n = u_1\cdot q^{n - 1}$: số mũ kém chỉ số $1$.
+1 $64 = 2^6$: em dùng số mũ $6$.
+2 $16$ là $u_5$.
+3 $12 = 2\cdot 6$: em nhân $2$ với $6$.
+V day [1,2,4,8,16,32] 1 6
+=10
+B $u_{n + 1} = \dfrac1{(n + 1)(n + 2)}$.
+B Hiệu: $\dfrac{n - (n + 2)}{n(n + 1)(n + 2)} = -\dfrac2{n(n + 1)(n + 2)}$.
+T Hiệu âm nên dãy giảm.
+1 Sai dấu: $n - (n + 2) = -2$.
+2 Em quên một thừa số khi quy đồng.
+3 Đó là $u_{n + 1}$, chưa trừ $u_n$.
+V day 1/(n*(n+1)) 1 6 | gh 0

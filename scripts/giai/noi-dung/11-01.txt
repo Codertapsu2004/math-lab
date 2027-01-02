@@ -1,0 +1,82 @@
+=1
+B $\sin^2\alpha = 1 - \tfrac19 = \tfrac89$ nên $|\sin\alpha| = \tfrac{2\sqrt2}3$.
+B $\pi < \alpha < \tfrac{3\pi}2$: góc phần tư thứ ba, $\sin\alpha < 0$, $\sin\alpha = -\tfrac{2\sqrt2}3$.
+B $\tan\alpha = \dfrac{-2\sqrt2/3}{-1/3} = 2\sqrt2$.
+T Góc phần tư thứ ba: $\sin$ và $\cos$ cùng âm nên $\tan$ dương.
+1 Em lấy $\sin\alpha > 0$. Ở góc phần tư thứ ba $\sin\alpha$ âm.
+2 Em lật ngược: đó là $\cot\alpha = \tfrac1{2\sqrt2} = \tfrac{\sqrt2}4$.
+3 Vừa lật ngược vừa sai dấu.
+V lg 1.392*pi | tan | ghi góc ở phần tư thứ ba, cos α = −1/3
+=2
+B $\sin(\pi - x) = \sin x$, $\cos\left(\tfrac\pi2 - x\right) = \sin x$, $\sin(\pi + x) = -\sin x$.
+B $A = \sin x + \sin x - \sin x = \sin x$.
+T Bù: $\sin$ giữ nguyên. Phụ: đổi $\sin$ với $\cos$. Hơn kém $\pi$: $\sin$ và $\cos$ đổi dấu.
+1 Em quên dấu âm: $\sin(\pi + x) = -\sin x$.
+2 Em đổi dấu nhầm ở số hạng đầu: $\sin(\pi - x) = +\sin x$.
+3 $\cos\left(\tfrac\pi2 - x\right) = \sin x$, không phải $\cos x$.
+V lg 35; 145; 215 | ghi sin 145° = sin 35°, sin 215° = −sin 35°
+=3
+B Hai góc cùng điểm cuối khi hiệu của chúng là bội của $2\pi$.
+B $\tfrac{7\pi}3 - \tfrac\pi3 = 2\pi$. Đúng.
+T $\alpha$ và $\alpha + k2\pi$ có cùng điểm cuối.
+1 Hiệu là $\pi$: hai điểm đối xứng qua $O$.
+2 Hiệu là $-\tfrac{2\pi}3$: hai điểm đối xứng qua trục hoành.
+3 Hiệu là $\tfrac\pi3$: hai điểm đối xứng qua trục tung.
+V lg pi/3; 4pi/3; -pi/3; 2pi/3 | ghi 7π/3 quay thêm đúng một vòng nên trùng với π/3
+=4
+B Độ dài cung $l = R\alpha$ với $\alpha$ tính bằng radian.
+B $l = 6\cdot\tfrac\pi3 = 2\pi$ cm.
+T Công thức $l = R\alpha$ chỉ dùng khi góc tính bằng radian.
+1 Em chia thêm $2$. $6 : 3 = 2$.
+2 $18 = 6\cdot 3$: $\tfrac\pi3$ nghĩa là chia cho $3$.
+3 Em quên chia cho $3$.
+V mp O(0,0); A(6,0); B(3,5.196); doan OA nhan 6; doan OB nhan 6; tron O 6; goc AOB π/3 | an
+=5
+B $\tfrac\pi2 < \alpha < \pi$ là góc phần tư thứ hai.
+B Điểm $M$ ở bên trái trục tung, phía trên trục hoành: $\cos\alpha < 0$, $\sin\alpha > 0$.
+T $\sin$ là tung độ, $\cos$ là hoành độ.
+1 Đó là góc phần tư thứ tư.
+2 Đó là góc phần tư thứ nhất.
+3 $\sin$ và $\cos$ trái dấu nên $\tan\alpha < 0$.
+V lg 2pi/3
+=6
+B Tử bậc $1$, mẫu bậc $3$. Chia tử và mẫu cho $\cos^3\alpha$.
+B Tử: $\dfrac{2\sin\alpha - \cos\alpha}{\cos^3\alpha} = (2\tan\alpha - 1)\cdot\dfrac1{\cos^2\alpha} = (2\tan\alpha - 1)(1 + \tan^2\alpha) = 5\cdot 10 = 50$.
+B Mẫu: $\tan^3\alpha + 1 = 28$. $P = \dfrac{50}{28} = \dfrac{25}{14}$.
+T $\dfrac1{\cos^2\alpha} = 1 + \tan^2\alpha$.
+1 Em quên nhân $1 + \tan^2\alpha = 10$ ở tử: $\tfrac5{28}$.
+2 Em nhân với $2$ thay vì $10$.
+3 Em nhân với $5$. Kiểm lại $1 + 3^2 = 10$.
+V bang Biểu thức & Giá trị ; tan α & 3 ; 2tan α − 1 & 5 ; 1 + tan²α & 10! ; tan³α + 1 & 28
+=7
+B $\sin$ là hàm lẻ: $\sin\left(-\tfrac\pi6\right) = -\sin\tfrac\pi6$.
+B $= -\tfrac12$.
+T $\sin(-\alpha) = -\sin\alpha$, $\cos(-\alpha) = \cos\alpha$.
+1 Em quên dấu âm. Góc $-\tfrac\pi6$ nằm dưới trục hoành.
+2 Đó là $\cos\tfrac\pi6$.
+3 $-\tfrac{\sqrt3}2 = \sin\left(-\tfrac\pi3\right)$.
+V lg -pi/6; pi/6
+=8
+B $\cos^2\alpha = 1 - \tfrac9{25} = \tfrac{16}{25}$.
+B Góc phần tư thứ hai: $\cos\alpha < 0$, nên $\cos\alpha = -\tfrac45$.
+T Xem góc thuộc phần tư nào để chọn dấu.
+1 Sai dấu: ở phần tư thứ hai $\cos$ âm.
+2 Em dùng lại số $\tfrac35$ của $\sin$.
+3 $\tfrac{16}{25}$ là $\cos^2\alpha$.
+V lg 0.795167*pi | ghi sin α = 3/5, góc ở phần tư thứ hai
+=9
+B $1 + \tan^2\alpha = 1 + \dfrac{\sin^2\alpha}{\cos^2\alpha} = \dfrac{\cos^2\alpha + \sin^2\alpha}{\cos^2\alpha}$.
+B $= \dfrac1{\cos^2\alpha}$.
+T $1 + \tan^2\alpha = \dfrac1{\cos^2\alpha}$, $1 + \cot^2\alpha = \dfrac1{\sin^2\alpha}$.
+1 Đó là $1 + \cot^2\alpha$.
+2 $\cot^2\alpha = \dfrac1{\tan^2\alpha}$.
+3 $1$ là $\sin^2\alpha + \cos^2\alpha$.
+V mp A(0,0); B(2,0); C(2,1.5); doan AB nhan 1; doan BC nhan tan α; dam AC nhan 1/cos α; vuong ABC; goc BAC α | an | ghi Pythagore: 1 + tan²α = 1/cos²α
+=10
+B $\tfrac{13\pi}4 = 3\pi + \tfrac\pi4$.
+B $\tan$ tuần hoàn chu kì $\pi$ nên $\tan\tfrac{13\pi}4 = \tan\tfrac\pi4 = 1$.
+T $\tan(\alpha + k\pi) = \tan\alpha$.
+1 Em đổi dấu khi bớt $3\pi$. Với $\tan$ bớt $\pi$ không đổi dấu.
+2 $\sqrt3 = \tan\tfrac\pi3$.
+3 $\tan\alpha = 0$ khi $\alpha = k\pi$, còn ở đây dư $\tfrac\pi4$.
+V lg pi/4; 5pi/4 | tan | ghi 13π/4 cùng điểm cuối với 5π/4
