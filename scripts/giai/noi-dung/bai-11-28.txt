@@ -1,0 +1,114 @@
+=1
+1 Đó là biến cố giao.
+2 Đó là biến cố đối của hợp.
+3 Đó chỉ là một phần của hợp.
+V ven 1 1 1 | ten A, B | to a giao b | ghi phần tô màu là A hợp B (các số chỉ để minh họa)
+=2
+1 Đó là biến cố hợp.
+2 Đó là biến cố đối của giao.
+3 Thiếu điều kiện $B$ cũng xảy ra.
+V ven 1 1 1 | ten A, B | to giao | ghi phần tô màu là A giao B (các số chỉ để minh họa)
+=3
+1 Đó là $A \cup B$.
+2 Đó là biến cố $B$.
+3 $4$ cũng là số chẵn và không nhỏ hơn $4$.
+V bang mặt & 1 & 2 & 3 & 4 & 5 & 6 ; A: số chẵn & & có & & có & & có ; B: từ 4 trở lên & & & & có & có & có
+=4
+1 Đó là $A \cap B$.
+2 Đó là biến cố $A$.
+3 $1$ và $3$ không thuộc cả $A$ lẫn $B$.
+V bang mặt & 1 & 2 & 3 & 4 & 5 & 6 ; A: số chẵn & & có & & có & & có ; B: từ 4 trở lên & & & & có & có & có
+=5
+1 Hợp bằng $\Omega$ không bảo đảm giao rỗng.
+2 Đó là điều kiện độc lập.
+3 Biến cố đối là trường hợp riêng của xung khắc.
+V ven 1 0 1 | ten A, B | ghi xung khắc: phần chung không có kết quả nào
+=6
+1 Đó là xung khắc.
+2 Hợp chắc chắn không liên quan tới độc lập.
+3 Cùng xác suất không liên quan tới độc lập.
+=7
+1 Kết quả $SS$ thuộc cả $A$ và $B$.
+2 $A$ và $B$ có thể cùng xảy ra.
+3 Kết quả $NN$ không thuộc $A \cup B$.
+V cay S 1/2 (S 1/2, N 1/2); N 1/2 (S 1/2, N 1/2) | ghi lần hai luôn có xác suất 1/2 dù lần đầu ra mặt nào
+=8
+1 Em bỏ sót một số trong $6, 12, 18$.
+2 Chỉ có ba bội của $6$ không vượt quá $20$.
+3 $13$ là số kết quả của $A \cup B$.
+V ven 7 3 3 | ten Chia hết cho 2, Chia hết cho 3 | ngoai 7 | to giao
+=9
+1 Em quên trừ phần chung $3$ số.
+2 $10$ là số kết quả của riêng $A$.
+3 $3$ là số kết quả của $A \cap B$.
+T $n(A \cup B) = n(A) + n(B) - n(A \cap B)$.
+V ven 7 3 3 | ten Chia hết cho 2, Chia hết cho 3 | ngoai 7 | to a giao b
+=10
+1 Độc lập và xung khắc là hai khái niệm khác nhau.
+2 Độc lập không kéo theo xung khắc.
+3 $P(A \cup B)$ có thể nhỏ hơn $1$.
+T $A$, $B$ độc lập thì các cặp $\overline A$ và $B$, $A$ và $\overline B$, $\overline A$ và $\overline B$ cũng độc lập.
+=11
+B $P(A) = \dfrac6{36} = \dfrac16$; $P(B) = \dfrac16$.
+B $AB$ chỉ gồm $(1;\,6)$: $P(AB) = \dfrac1{36} = P(A)P(B)$.
+1 $(1;\,6)$ thuộc cả hai biến cố.
+2 $(2;\,5)$ thuộc $A$ nhưng không thuộc $B$.
+3 $A \cap B$ chỉ có một kết quả: $\tfrac1{36}$.
+V luoi i+j=7
+=12
+1 Lần đầu lấy đỏ hay xanh làm số bi còn lại thay đổi.
+2 Có thể lấy được hai bi đỏ liên tiếp.
+3 Có thể cả hai lần đều đỏ.
+V cay Đỏ 5/8 (Đỏ 4/7, Xanh 3/7); Xanh 3/8 (Đỏ 5/7, Xanh 2/7) | to Đỏ.Đỏ Xanh.Đỏ | ghi xác suất lần hai lấy đỏ là 4/7 hoặc 5/7, tùy lần đầu
+=13
+a $4$ và $6$ vừa chẵn vừa không nhỏ hơn $4$.
+b $A \cup B = \{2;\,4;\,5;\,6\}$.
+c Ra mặt $4$ thì cả hai cùng xảy ra.
+d Không chẵn thì lẻ.
+V ven 1 2 1 | ten A, B | ngoai 2 | ghi chỉ A: 2; chung: 4 và 6; chỉ B: 5; bên ngoài: 1 và 3
+=14
+a Đề cho $10$ bạn thích cả hai.
+b $25 + 20 - 10 = 35$; em quên trừ phần chung.
+c $40 - 35 = 5$.
+d Có $10$ bạn thích cả hai môn.
+V ven 15 10 10 | ten Toán, Văn | ngoai 5
+=15
+a $2\cdot2\cdot2 = 8$.
+b Lần đầu $S$, hai lần sau tùy ý: $2\cdot2 = 4$.
+c $SSS$, $SSN$, $SNS$.
+d $P(AB) = \dfrac38$, còn $P(A)P(B) = \dfrac12\cdot\dfrac12 = \dfrac14$.
+V bang biến cố & các kết quả ; A & SSS, SSN, SNS, SNN ; B & SSS, SSN, SNS, NSS ; A và B & SSS, SSN, SNS
+=16
+a Cả hai có thể cùng trúng nên không xung khắc; chúng độc lập.
+b $0{,}8\cdot0{,}7 = 0{,}56$.
+c $0{,}2\cdot0{,}3 = 0{,}06$.
+d $0{,}8\cdot0{,}3 + 0{,}2\cdot0{,}7 = 0{,}38$; $0{,}24$ mới là một trường hợp.
+V cay Trúng 0.8 (Trúng 0.7, Trượt 0.3); Trượt 0.2 (Trúng 0.7, Trượt 0.3) | to Trúng.Trượt Trượt.Trúng
+=17
+B Chia hết cho cả $4$ và $5$ là chia hết cho $20$: $20$ và $40$.
+X 18: Em cộng $10 + 8$.
+V ven 8 2 6 | ten Chia hết cho 4, Chia hết cho 5 | ngoai 24 | to giao
+=18
+B $n(A) = 10$, $n(B) = 8$, $n(AB) = 2$.
+B $n(A \cup B) = 10 + 8 - 2 = 16$.
+X 18: Em quên trừ phần chung.
+V ven 8 2 6 | ten Chia hết cho 4, Chia hết cho 5 | ngoai 24 | to a giao b
+=19
+B Thích ít nhất một môn: $28 + 20 - 8 = 40$.
+B Không thích môn nào: $50 - 40 = 10$.
+X 2: Em quên trừ $8$ bạn được đếm hai lần.
+V ven 20 8 12 | ten Bóng đá, Cầu lông | ngoai 10 | to ngoai
+=20
+B $n(A) = 4$; $n(B) = 4$ ($SSS$, $SSN$, $SNS$, $NSS$); $n(AB) = 3$.
+B $n(A \cup B) = 4 + 4 - 3 = 5$.
+X 8: Em quên trừ phần chung.
+V ven 1 3 1 | ten A, B | ngoai 3 | to a giao b
+=21
+B Độc lập nên $P(AB) = 0{,}6\cdot0{,}5 = 0{,}3$.
+X 1,1: Em cộng; xác suất không vượt quá $1$.
+=22
+B Cả hai cùng trượt: $0{,}2\cdot0{,}3 = 0{,}06$.
+B Có ít nhất một người trúng: $1 - 0{,}06 = 0{,}94$.
+X 0,56: Đó là xác suất cả hai cùng trúng.
+X 1,5: Em cộng hai xác suất.
+V cay Trúng 0.8 (Trúng 0.7, Trượt 0.3); Trượt 0.2 (Trúng 0.7, Trượt 0.3) | to Trượt.Trượt | ghi nhánh tô đậm là biến cố đối

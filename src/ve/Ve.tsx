@@ -30,8 +30,8 @@ export function khung(ps: P2[], W: number, o?: string, deu = true): Hop & { H: n
   if (o) { const [x0, x1, y0, y1] = o.split(/\s+/).map(so); const H = deu ? Math.min(460, Math.max(200, W * (y1 - y0) / (x1 - x0))) : 320; return { x0, x1, y0, y1, H }; }
   const q = [...ps, [0, 0] as P2].filter(p => p.every(Number.isFinite));
   let x0 = Math.min(...q.map(p => p[0])), x1 = Math.max(...q.map(p => p[0])), y0 = Math.min(...q.map(p => p[1])), y1 = Math.max(...q.map(p => p[1]));
-  const ex = Math.max((x1 - x0) * 0.16, 1e-6), ey = Math.max((y1 - y0) * 0.16, 1e-6), nho = Math.max(x1 - x0, y1 - y0) * 0.1 || 1;
-  x0 -= Math.max(ex, nho); x1 += Math.max(ex, nho) * 1.3; y0 -= Math.max(ey, nho); y1 += Math.max(ey, nho) * 1.3;
+  const ex = Math.max((x1 - x0) * 0.16, 1e-6), ey = Math.max((y1 - y0) * 0.16, 1e-6), nho = Math.max(x1 - x0, y1 - y0) * 0.1 || 1, nx = deu ? nho : (x1 - x0) * 0.1 || 1, ny = deu ? nho : (y1 - y0) * 0.1 || 1;
+  x0 -= Math.max(ex, nx); x1 += Math.max(ex, nx) * 1.3; y0 -= Math.max(ey, ny); y1 += Math.max(ey, ny) * 1.3;
   let H = W * (y1 - y0) / (x1 - x0);
   if (deu && H > 390 && H < 1500) { const d = (W * (y1 - y0) / 390 - (x1 - x0)) / 2; x0 -= d; x1 += d; H = 390; }
   else if (deu && H < 210 && H > 60) { const d = ((x1 - x0) * 210 / W - (y1 - y0)) / 2; y0 -= d; y1 += d; H = 210; }

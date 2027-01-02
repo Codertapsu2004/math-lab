@@ -1,0 +1,117 @@
+=1
+1 Đó là tỉ số, chưa lấy giới hạn.
+2 Đó là giới hạn của hàm số.
+3 Đó là giá trị của hàm số.
+V dt x^2/2 ; x-0.5 ; 2x-1.5 | diem (1,0.5) ; (3,4.5) | khung -2 4 -2 6 | ghi đường đi qua hai điểm dần tới tiếp tuyến khi hai điểm gần nhau
+=2
+B $\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$.
+1 $9$ là $f(3)$.
+2 $3$ là hoành độ.
+3 Em quên nhân với $x = 3$.
+V dt x^2 ; 6x-9 | diem (3,9) | khung -2 5 -3 14 | leo | ghi tiếp tuyến tại x = 3 có hệ số góc 6
+=3
+1 $1$ là tung độ của tiếp điểm.
+2 Hệ số góc bằng $0$ tại $x = 0$.
+3 $y' = 2x$ tại $x = 1$ bằng $2$.
+V dt x^2 | tt 1 | khung -2.5 3 -2 6
+=4
+B Hệ số góc $2$; $y = 2(x - 1) + 1 = 2x - 1$.
+1 Em cộng $1$ hai lần.
+2 Em lấy hệ số góc bằng $1$.
+3 Thay $x = 1$ được $2 \ne 1$.
+V dt x^2 | tt 1 | khung -2.5 3 -2 6
+=5
+B $v(t) = s'(t) = 2t$ nên $v(4) = 8$ m/s.
+1 $16$ là quãng đường $s(4)$.
+2 $4$ là vận tốc trung bình từ lúc đầu.
+3 Em quên nhân với $t = 4$.
+V dt x^2 @ [0,6] ; 8x-16 @ [2,6] | diem (4,16) | khung -0.8 6.5 -4 36 | leo | ghi quãng đường (m) theo thời gian (giây) và tiếp tuyến tại t = 4
+=6
+1 $8$ là $f(2)$.
+2 Em tính $3x$ thay cho $3x^2$.
+3 Em quên hệ số $3$.
+V dt x^3 ; 12x-16 | diem (2,8) | khung -2 3.4 -6 16 | leo
+=7
+1 Gia tốc là đạo hàm của vận tốc.
+2 Đó là $s(t_0)$.
+3 Vận tốc trung bình là tỉ số trước khi lấy giới hạn.
+=8
+B $\dfrac{\frac1x - \frac12}{x - 2} = \dfrac{-1}{2x} \to -\dfrac14$.
+1 Hàm số nghịch biến nên đạo hàm âm.
+2 Em quên bình phương: $-\tfrac1{x^2}$.
+3 $\tfrac12$ là $f(2)$.
+V dt 1/x @ (0,6) ; 1-x/4 | diem (2,0.5) | khung -0.8 6 -0.6 3
+=9
+B $y'(1) = 3$; $y = 3(x - 1) + 1 = 3x - 2$.
+1 Em nhầm dấu khi khai triển.
+2 Thay $x = 1$ được $2 \ne 1$.
+3 Hệ số góc là $3$.
+V dt x^3 | tt 1 | khung -2 2.5 -4 5
+=10
+B $\dfrac{\sqrt x - 2}{x - 4} = \dfrac1{\sqrt x + 2} \to \dfrac14$.
+1 Em quên số $2$: $\tfrac1{2\sqrt x}$.
+2 $2$ là $f(4)$.
+3 Em lấy $\tfrac1{2x}$.
+V dt sqrt(x) @ [0,9] ; x/4+1 | diem (4,2) | khung -2 9 -0.8 4
+=11
+1 Đạo hàm tại $0$ bằng $0$.
+2 Đạo hàm tại $0$ bằng $1$.
+3 Đạo hàm tại $0$ bằng $1$.
+V dt abs(x) | diem (0,0) | khung -3 3 -1 3 | ghi tại x = 0 đồ thị gãy khúc nên không có tiếp tuyến
+=12
+B $2x_0 = 4$ nên $x_0 = 2$, $y_0 = 4$.
+B $y = 4(x - 2) + 4 = 4x - 4$.
+1 Em nhầm dấu khi khai triển.
+2 Đường này không đi qua tiếp điểm $(2;\,4)$.
+3 Thay $x = 2$ được $6 \ne 4$.
+V dt x^2 ; 4x-4 ; 4x+1 | diem (2,4) | khung -3 5 -4 12 | leo
+=13
+a $(x^2)' = 2x$, $(3x)' = 3$.
+b $2 - 3 = -1$; $-2$ là $f(1)$.
+c $f(2) = -2$, $f'(2) = 1$: $y = (x - 2) - 2$.
+d $f'(0) = -3$.
+V dt x^2-3x ; x-4 | diem (2,-2) | khung -2 5 -5 5
+=14
+a $v(t) = s'(t) = 10t$.
+b $10\cdot2$.
+c $\dfrac{45 - 5}{3 - 1} = 20$.
+d $10\cdot3$.
+V dt 5x^2 @ [0,3.5] ; 20x-15 | diem (1,5) ; (3,45) | khung -0.5 4 -6 62 | leo | ghi đường đi qua hai điểm có hệ số góc 20
+=15
+a Công thức $(x^n)' = nx^{n - 1}$.
+b $3\cdot0^2 = 0$.
+c $f'(0) = 0$ nên tiếp tuyến là $y = 0$ (trục hoành).
+d $f'(-1) = 3$, $f(-1) = -1$: $y = 3(x + 1) - 1$.
+V dt x^3 ; 3x+2 | diem (-1,-1) ; (0,0) | khung -2.5 2.5 -5 5
+=16
+a $(0{,}01x^2)' = 0{,}02x$.
+b $0{,}02\cdot100 + 5 = 7$.
+c Xấp xỉ $C'(100) = 7$ nghìn đồng, không phải $C(100)$.
+d $100 + 500 + 200 = 800$.
+V dt 0.01x^2+5x+200 @ [0,250] ; 7x+100 | diem (100,800) | khung -20 260 -150 2200 | leo | ghi chi phí (nghìn đồng) và tiếp tuyến tại x = 100
+=17
+B $f'(x) = 2x$ nên $f'(5) = 10$.
+X 25: Đó là $f(5)$.
+=18
+B $f'(x) = 3x^2 - 1$ nên $f'(2) = 11$.
+X 12: Em quên đạo hàm của $-x$ là $-1$.
+X 6: Đó là $f(2)$.
+=19
+B $y' = 2x - 3$: $y'(3) = 3$; $y(3) = 4$.
+B $y = 3(x - 3) + 4 = 3x - 5$; $a + b = -2$.
+X 7: Em lấy $b = 4$, quên khai triển $3(x - 3)$.
+V dt x^2-3x+4 | tt 3 | khung -2 6 -4 10 | leo
+=20
+B $v(t) = 3t^2 - 3$ nên $v(2) = 9$ m/s.
+X 2: Đó là $s(2)$.
+X 12: Em quên đạo hàm của $-3t$.
+=21
+B $f'(x) = -\dfrac1{x^2}$ nên $f'(0{,}5) = -4$.
+X 4: Em quên dấu trừ.
+X -2: Em quên bình phương.
+V dt 1/x @ (0,4) ; 4-4x | diem (0.5,2) | khung -0.6 3.4 -1 5
+=22
+B $2x_0 - 4 = 2$ nên $x_0 = 3$, $y_0 = 2$.
+B $y = 2(x - 3) + 2 = 2x - 4$ nên $b = -4$.
+X 2: Đó là tung độ của tiếp điểm.
+V dt x^2-4x+5 ; 2x-4 | diem (3,2) | khung -1 6 -4 9 | leo

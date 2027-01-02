@@ -1,0 +1,127 @@
+=1
+1 Số mũ phải giảm đi $1$.
+2 Em quên hệ số $n$.
+3 Hệ số là $n$, số mũ là $n - 1$.
+T $(x^n)' = nx^{n - 1}$.
+=2
+1 $(\cos x)' = -\sin x$; đạo hàm của $\sin x$ không có dấu trừ.
+2 Đạo hàm của $\sin x$ không phải chính nó.
+3 Đó là đạo hàm của $\cos x$.
+V dt sin(x) ; cos(x) | khung -3.5 5 -1.5 1.5 | diem (pi/2,1) ; (pi/2,0) | ghi chỗ sin x đạt đỉnh thì cos x bằng 0
+=3
+1 Đạo hàm của hằng số $5$ bằng $0$.
+2 $(2x^2)' = 4x$.
+3 $(x^3)' = 3x^2$.
+V dt x^3-2x^2+5 ; 3x^2-4x | khung -2 3 -3 8 | diem (0,0) ; (4/3,0) | ghi đạo hàm bằng 0 ngay dưới các điểm cực trị
+=4
+B Đặt $u = 2x + 1$, $u' = 2$.
+B $y' = 5u^4\cdot u' = 10(2x + 1)^4$.
+1 Em quên nhân với $u' = 2$.
+2 Em quên hệ số $5$.
+3 Số mũ phải giảm còn $4$.
+T $(u^n)' = nu^{n - 1}u'$.
+=5
+1 Em quên số $2$ ở mẫu.
+2 Em viết ngược phân số.
+3 $\sqrt x$ phải nằm ở mẫu.
+V dt sqrt(x) @ [0,8] ; 1/(2sqrt(x)) @ (0,8] | khung -0.8 8 -0.5 3.2
+=6
+B $y' = \dfrac{1\cdot(x - 1) - (x + 1)\cdot1}{(x - 1)^2} = -\dfrac2{(x - 1)^2}$.
+1 Em đổi thứ tự hai tích ở tử.
+2 Tử số là $-2$, không phải $1$.
+3 Tử số là $-2$, không phải $-1$.
+T $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$.
+V dt (x+1)/(x-1) | tc x=1 y=1 | khung -4 6 -4 6 | ghi cả hai nhánh đều đi xuống nên đạo hàm âm
+=7
+B $(e^u)' = u'e^u$ với $u = 2x$.
+1 Em quên nhân với $u' = 2$.
+2 Không dùng quy tắc lũy thừa cho hàm mũ.
+3 $\ln2$ chỉ có khi cơ số là $2$.
+V dt e^(2x) ; 2e^(2x) | khung -2 1.5 -0.8 6 | ghi đạo hàm cao gấp đôi hàm số tại mọi điểm
+=8
+B $(\ln u)' = \dfrac{u'}u$ với $u = x^2 + 1$.
+1 Em quên nhân với $u' = 2x$.
+2 Mẫu số là $u$, không phải $\ln u$.
+3 Phải chia cho $u$, không nhân với $\ln u$.
+V dt ln(x^2+1) ; 2x/(x^2+1) | khung -4 4 -1.6 3
+=9
+B $y' = 2\sin x\cdot\cos x = \sin2x$.
+1 Em quên nhân với $\sin x$.
+2 Không được đạo hàm bên trong rồi giữ bình phương.
+3 $(\sin x)' = \cos x$, không có dấu trừ.
+V dt sin(x)^2 ; sin(2x) | khung -3.5 3.5 -1.4 1.5
+=10
+B $y' = (x)'e^x + x(e^x)' = e^x + xe^x$.
+1 Em chỉ đạo hàm $x$.
+2 $(e^x)' = e^x$, không giảm số mũ.
+3 Hai hạng tử cộng nhau, không trừ.
+T $(uv)' = u'v + uv'$.
+V dt x*e^x ; (x+1)*e^x | khung -5 1.6 -1 4 | diem (-1,-0.3679) ; (-1,0)
+=11
+B $y(2) = 3$; $y' = 3x^2 - 3$ nên $y'(2) = 9$.
+B $y = 9(x - 2) + 3 = 9x - 15$.
+1 Em quên nhân $9$ với $-2$.
+2 Em quên cộng $y(2) = 3$.
+3 Hệ số góc là $9$.
+V dt x^3-3x+1 ; 9x-15 | diem (2,3) | khung -3 4 -6 9 | leo
+=12
+B $3x^2 - 3 = 9$ nên $x = \pm2$.
+B Hai tiếp tuyến $y = 9x - 16$ và $y = 9x + 16$, không trùng với $y = 9x$.
+1 Em quên nghiệm $x = -2$.
+2 Phương trình $3x^2 - 3 = 9$ có hai nghiệm.
+3 Phương trình bậc hai có nhiều nhất hai nghiệm.
+V dt x^3-3x ; 9x-16 ; 9x+16 ; 9x | diem (2,2) ; (-2,-2) | khung -4 4 -9 9 | leo
+=13
+a Hằng số $2$ có đạo hàm bằng $0$.
+b $3 - 6 = -3$.
+c $3x(x - 2) = 0$.
+d $3\cdot1 + 6 = 9$.
+V dt x^3-3x^2+2 ; 3x^2-6x | diem (0,2) ; (2,-2) ; (0,0) ; (2,0) | khung -2 4 -5 6
+=14
+a $(\sin2x)' = 2\cos2x$; $(\cos x)' = -\sin x$.
+b $2\cos0 - \sin0 = 2$.
+c $2\cos\pi - \sin\dfrac\pi2 = -2 - 1 = -3$.
+d $2\cos2\pi - \sin\pi = 2$.
+V dt 2*cos(2x)-sin(x) | diem (0,2) ; (pi/2,-3) ; (pi,2) | khung -1 5 -4 4 | ghi đồ thị của đạo hàm
+=15
+a Cần $2x + 1 > 0$, tức $x > -\dfrac12$.
+b Phải nhân với $(2x + 1)' = 2$.
+c $\dfrac21 = 2$.
+d $\dfrac2{2 + 1} = \dfrac23$.
+V dt ln(2x+1) | tt 0 | tc x=-0.5 | khung -1.5 4 -3 3
+=16
+a $v(t) = s'(t)$.
+b $3(t - 1)(t - 3) = 0$.
+c $12 - 24 + 9 = -3$.
+d $v(4) = 48 - 48 + 9 = 9 > 0$: vật đi theo chiều dương.
+V dt 3t^2-12t+9 @ [0,5] | diem (1,0) ; (3,0) ; (2,-3) ; (4,9) | khung -0.8 5.5 -5 14 | leo | ghi vận tốc theo thời gian; dưới trục ngang là đi ngược chiều dương
+=17
+B $y' = 4x^3 - 4x$ nên $y'(2) = 32 - 8 = 24$.
+X 8: Đó là $y(2)$.
+X 32: Em quên hạng tử $-4x$.
+=18
+B $y' = 2(x^2 + 1)\cdot2x$ nên $y'(1) = 2\cdot2\cdot2 = 8$.
+X 4: Em quên nhân với đạo hàm của $x^2 + 1$.
+V dt (x^2+1)^2 ; 8x-4 | diem (1,4) | khung -2 2.5 -3 12 | leo
+=19
+B $y' = \dfrac{2(x + 2) - (2x - 1)}{(x + 2)^2} = \dfrac5{(x + 2)^2}$.
+B $y'(0) = \dfrac54 = 1{,}25$.
+X 0,75: Em tính tử là $4 - 1 = 3$; đúng là $4 + 1 = 5$.
+X -1,25: Em đổi thứ tự hai tích ở tử.
+V dt (2x-1)/(x+2) ; 1.25x-0.5 | tc x=-2 y=2 | diem (0,-0.5) | khung -7 5 -4 7
+=20
+B $y' = \ln x + x\cdot\dfrac1x = \ln x + 1$.
+B $y'(e) = 1 + 1 = 2$.
+X 1: Em quên hạng tử $x\cdot\dfrac1x$.
+V dt x*ln(x) ; 2x-e | diem (e,e) | khung -0.8 5 -2 6
+=21
+B $y(2) = 3$, $y'(2) = 9$: $y = 9(x - 2) + 3 = 9x - 15$.
+X 3: Em lấy tung độ của tiếp điểm.
+X -18: Em quên cộng $3$.
+V dt x^3-3x+1 ; 9x-15 | diem (2,3) | khung -3 4 -6 9 | leo
+=22
+B $v(t) = -3t^2 + 12t = 12 - 3(t - 2)^2$.
+B Lớn nhất bằng $12$ tại $t = 2$.
+X 32: Đó là quãng đường lớn nhất $s(4)$.
+X 2: Đó là thời điểm, không phải vận tốc.
+V dt -3t^2+12t @ [0,5] | diem (2,12) | khung -0.8 5.5 -17 15 | leo | giong | ghi vận tốc theo thời gian

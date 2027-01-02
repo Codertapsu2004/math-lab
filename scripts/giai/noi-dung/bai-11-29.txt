@@ -1,0 +1,124 @@
+=1
+1 Nhân là công thức của hai biến cố độc lập.
+2 Hợp có xác suất lớn hơn từng biến cố, không trừ.
+3 Với hai biến cố xung khắc không dùng công thức này.
+V ven 1 0 1 | ten A, B | to a b | ghi phần chung rỗng nên chỉ việc cộng
+=2
+1 Chỉ đúng khi $A$ và $B$ xung khắc.
+2 Phần chung bị đếm hai lần nên phải trừ.
+3 Đó là $P(AB)$ khi độc lập.
+T $P(A \cup B) = P(A) + P(B) - P(AB)$.
+V ven 1 1 1 | ten A, B | to a giao b | ghi phần giữa nằm trong cả A và B nên bị đếm hai lần
+=3
+1 Em nhân hai xác suất.
+2 Em trừ thêm $0{,}4\cdot0{,}3$; xung khắc thì phần chung bằng $0$.
+3 Em trừ $0{,}4 - 0{,}3$.
+=4
+1 Em quên trừ $P(AB)$.
+2 Em cộng cả $P(AB)$; xác suất không vượt quá $1$.
+3 $0{,}2$ là $P(AB)$.
+V ven 0.3 0.2 0.2 | ten A, B | ngoai 0,3 | to a giao b
+=5
+B Các kết quả: $2;\,4;\,5;\,6$.
+B $\dfrac46 = \dfrac23$.
+1 Em cộng $\tfrac36 + \tfrac26$, đếm mặt $6$ hai lần.
+2 Em chỉ tính số chẵn.
+3 Đó là xác suất của mặt $6$.
+V ven 2 1 1 | ten Số chẵn, Từ 5 trở lên | ngoai 2 | to a giao b
+=6
+B Chia hết cho $2$: $10$; cho $3$: $6$; cho $6$: $3$.
+B $\dfrac{10 + 6 - 3}{20} = \dfrac{13}{20}$.
+1 Em quên trừ $3$ số chia hết cho $6$.
+2 Em chỉ tính số chia hết cho $2$.
+3 Em chỉ tính số chia hết cho $3$.
+V ven 7 3 3 | ten Chia hết cho 2, Chia hết cho 3 | ngoai 7 | to a giao b
+=7
+1 Chỉ đúng khi $P(A) = 0{,}5$.
+2 Xác suất không vượt quá $1$.
+3 Xác suất không âm.
+=8
+B $n(\Omega) = C_{12}^2 = 66$.
+B Cùng đỏ $6$, cùng xanh $10$, cùng vàng $3$: $\dfrac{19}{66}$.
+1 $\tfrac13$ không tính tới số bi của từng màu.
+2 Đó là xác suất hai bi khác màu.
+3 Em chỉ tính hai bi cùng xanh.
+V bang màu & đỏ & xanh & vàng ; số bi & 4 & 5 & 3 ; số cách lấy 2 & 6 & 10 & 3
+=9
+1 Em quên trừ $10$; xác suất không vượt quá $1$.
+2 Đó là xác suất thích cả hai môn.
+3 Đó là xác suất thích Toán.
+V ven 15 10 10 | ten Toán, Văn | ngoai 5 | to a giao b
+=10
+B $P(AB) = P(A) + P(B) - P(A \cup B) = 0{,}5 + 0{,}6 - 0{,}8 = 0{,}3$.
+1 Em trừ $0{,}6 - 0{,}5$.
+2 Em trừ $0{,}8 - 0{,}6$.
+3 Tính lại: $1{,}1 - 0{,}8$.
+V ven 0.2 0.3 0.3 | ten A, B | ngoai 0,2 | to giao
+=11
+B Tổng bằng $7$: $6$ kết quả. Có mặt $6$: $11$ kết quả. Cả hai: $(1;6)$, $(6;1)$.
+B $\dfrac{6 + 11 - 2}{36} = \dfrac{15}{36} = \dfrac5{12}$.
+1 Em quên trừ $2$ kết quả chung.
+2 Em lấy $6 + 6$ kết quả.
+3 Đếm lại: $15$ kết quả, không phải $18$.
+V luoi (i+j-7)*(6-i)*(6-j)=0
+=12
+B Toàn nam: $C_5^3 = 10$; toàn nữ: $C_4^3 = 4$; $C_9^3 = 84$.
+B $1 - \dfrac{14}{84} = \dfrac56$.
+1 Đó là xác suất chỉ có một giới.
+2 Kiểm tra: $14$ cách phải loại, không phải $28$.
+3 Em chỉ tính $2$ nam $1$ nữ.
+V bang số nam & 0 & 1! & 2! & 3 ; số cách & 4 & 30! & 40! & 10
+=13
+a $(1;6)$, $(2;5)$, $\ldots$, $(6;1)$.
+b $(1;1)$, $\ldots$, $(6;6)$: $6$ kết quả.
+c Hai số bằng nhau có tổng chẵn, không thể bằng $7$.
+d $\dfrac{6 + 6}{36} = \dfrac13$.
+V luoi (i+j-7)*(i-j)=0
+=14
+a $0{,}6 + 0{,}5 - 0{,}8 = 0{,}3$.
+b $P(A)P(B) = 0{,}3 = P(AB)$.
+c $1 - 0{,}6 = 0{,}4$.
+d $P(AB) = 0{,}3 \ne 0$.
+V ven 0.3 0.3 0.2 | ten A, B | ngoai 0,2
+=15
+a $4, 8, 12, 16, 20$: $\dfrac5{20} = \dfrac14$.
+b $5, 10, 15, 20$: $\dfrac4{20} = \dfrac15$.
+c Chỉ có số $20$.
+d $\dfrac{5 + 4 - 1}{20} = \dfrac25$.
+V ven 4 1 3 | ten Chia hết cho 4, Chia hết cho 5 | ngoai 12
+=16
+a $0{,}6 + 0{,}4 - 0{,}2 = 0{,}8$.
+b $1 - 0{,}8 = 0{,}2$.
+c $0{,}6 - 0{,}2 = 0{,}4$.
+d $0{,}4 + 0{,}2 = 0{,}6$; em quên phần chỉ đọc báo B.
+V ven 0.4 0.2 0.2 | ten Báo A, Báo B | ngoai 0,2
+=17
+B Xung khắc nên $P(A \cup B) = 0{,}35 + 0{,}45 = 0{,}8$.
+X 0,16: Em nhân hai xác suất.
+=18
+B $P(AB) = 0{,}7 + 0{,}5 - 0{,}9 = 0{,}3$.
+X 0,35: Đề không cho hai biến cố độc lập nên không được nhân.
+V ven 0.4 0.3 0.2 | ten A, B | ngoai 0,1 | to giao
+=19
+B Chia hết cho $4$: $12$; cho $6$: $8$; cho $12$: $4$.
+B $\dfrac{12 + 8 - 4}{50} = 0{,}32$.
+X 0,4: Em quên trừ các số chia hết cho $12$.
+X 0,36: Em trừ bội của $24$; bội chung nhỏ nhất của $4$ và $6$ là $12$.
+V ven 8 4 4 | ten Chia hết cho 4, Chia hết cho 6 | ngoai 34 | to a giao b
+=20
+B $C_3^3 + C_4^3 + C_5^3 = 1 + 4 + 10 = 15$.
+B $\dfrac{15}{C_{12}^3} = \dfrac{15}{220} \approx 0{,}07$.
+X 0,05: Em chỉ tính ba bi vàng.
+V bang màu & đỏ & xanh & vàng ; số bi & 3 & 4 & 5 ; số cách lấy 3 & 1 & 4 & 10
+=21
+B Không có nữ nào: $\dfrac{C_6^4}{C_9^4} = \dfrac{15}{126}$.
+B $1 - \dfrac{15}{126} \approx 0{,}88$.
+X 0,12: Đó là xác suất không có nữ nào.
+X 0,48: Đó là xác suất có đúng một nữ.
+V bang số nữ & 0 & 1! & 2! & 3! ; số cách & 15 & 60! & 45! & 6!
+=22
+B Tổng chia hết cho $3$: $12$ kết quả. Có mặt $1$: $11$ kết quả.
+B Cả hai: $(1;2)$, $(2;1)$, $(1;5)$, $(5;1)$.
+B $\dfrac{12 + 11 - 4}{36} = \dfrac{19}{36} \approx 0{,}53$.
+X 0,64: Em quên trừ $4$ kết quả chung.
+V luoi (cos(2pi*(i+j)/3)-1)*(i-1)*(j-1)=0

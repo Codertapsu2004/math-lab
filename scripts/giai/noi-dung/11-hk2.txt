@@ -1,0 +1,133 @@
+=1
+B Chia tử và mẫu cho $n$: $\dfrac{2 + \frac1n}{1 + \frac3n} \to 2$.
+1 Em lấy tỉ số của hai hằng số.
+2 Hai hệ số của $n$ là $2$ và $1$.
+3 Tử và mẫu cùng bậc nên giới hạn hữu hạn.
+V day (2n+1)/(n+3) 1 10 | gh 2
+=2
+1 Em quên hệ số $3$.
+2 Số mũ giảm còn $2$.
+3 Đó là nguyên hàm.
+V dt x^3 ; 3x^2 | khung -2.5 2.5 -5 6
+=3
+1 Nhân là công thức cho hai biến cố độc lập.
+2 Xung khắc thì $P(A \cap B) = 0$.
+3 Không trừ $1$.
+V ven 1 0 1 | ten A, B | to a b | ghi phần chung không có kết quả nào
+=4
+1 Em quên bình phương.
+2 Em quên cộng $1$.
+3 Em thay $x = 0$.
+V dt x^2+1 | diem (2,5) | khung -3 4 -1 8 | giong
+=5
+B $(uv)' = u'v + uv' = e^x + xe^x$.
+1 Em chỉ đạo hàm $x$.
+2 Em chỉ đạo hàm $e^x$.
+3 Hai hạng tử cộng nhau.
+V dt x*e^x ; (x+1)*e^x | khung -5 1.6 -1 4 | diem (-1,-0.3679) ; (-1,0)
+=6
+B $\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1 \to 2$.
+1 Dạng $\tfrac00$ chưa phải kết quả.
+2 Em quên cộng $1$.
+3 Sau khi rút gọn, giới hạn hữu hạn.
+V dt (x^2-1)/(x-1) | lo (1,2) | khung -3 4 -2 5
+=7
+B $y(1) = -2$; $y'(1) = -1$.
+B $y = -(x - 1) - 2 = -x - 1$.
+1 Em nhầm dấu khi khai triển.
+2 Hệ số góc là $-1$.
+3 Hệ số góc là $-1$, không phải $-2$.
+V dt x^2-3x | tt 1 | khung -2 5 -4 5
+=8
+B $P(AB) = 0{,}4\cdot0{,}5 = 0{,}2$.
+B $P(A \cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7$.
+1 Em quên trừ $P(AB)$.
+2 Đó là $P(AB)$.
+3 Tính lại: $0{,}9 - 0{,}2$.
+V ven 0.2 0.2 0.3 | ten A, B | ngoai 0,3 | to a giao b
+=9
+B Điều kiện $x > 1$.
+B $\log_2(x^2 - 1) = 3$ nên $x^2 = 9$; chỉ nhận $x = 3$.
+1 $x = -3$ không thỏa điều kiện.
+2 Em lấy $x + 1 = 3$.
+3 Em lấy $2\cdot3$ thay cho $2^3$.
+V dt ln(x+1)/ln(2)+ln(x-1)/ln(2) ; 3 | tc x=1 | diem (3,3) | khung -2 7 -3 6
+=10
+B $\lim\limits_{x \to 2}\dfrac{x^2 - 4}{x - 2} = \lim\limits_{x \to 2}(x + 2) = 4$.
+1 Em lấy hoành độ.
+2 Em lấy tử số tại $x = 2$.
+3 $x + 2$ tại $x = 2$ bằng $4$, không âm.
+V dt (x^2-4)/(x-2) | lo (2,4) | khung -3 5 -2 7
+=11
+B $v = 3t^2 - 6t + 5$; $a = 6t - 6 = 0$ khi $t = 1$.
+B $v(1) = 2$ m/s.
+1 Đó là vận tốc ban đầu.
+2 Đó là quãng đường $s(1)$.
+3 Gia tốc bằng $0$, không phải vận tốc.
+V dt 3t^2-6t+5 @ [0,3] ; 6t-6 @ [0,3] | diem (1,2) ; (1,0) | khung -0.5 3.5 -8 16 | leo | ghi vận tốc và gia tốc theo thời gian
+=12
+B Đúng hai người trúng: $0{,}084 + 0{,}144 + 0{,}224 = 0{,}452$.
+B Cả ba trúng: $0{,}6\cdot0{,}7\cdot0{,}8 = 0{,}336$.
+B Tổng: $0{,}788$.
+1 Em chỉ tính đúng hai người.
+2 Em chỉ tính cả ba người.
+3 Đó là xác suất có ít nhất một người trúng.
+V bang số người trúng & 0 & 1 & 2! & 3! ; xác suất & 0,024 & 0,188 & 0,452! & 0,336!
+=13
+a Hằng số $2$ có đạo hàm bằng $0$.
+b $f''(x) = 6x - 6$ nên $f''(1) = 0$.
+c $f(3) = 2$, $f'(3) = 9$: $y = 9(x - 3) + 2$.
+d $f'(x) = 9$ có hai nghiệm $x = 3$ và $x = -1$.
+V dt x^3-3x^2+2 ; 9x-25 ; 9x+7 | diem (3,2) ; (-1,-2) | khung -3 5 -8 8 | leo
+=14
+a $3$ bi đỏ trong $5$ bi: $\dfrac35$.
+b Hai hộp không ảnh hưởng nhau.
+c $\dfrac{12}{25} + \dfrac2{25}$.
+d $1 - \dfrac{12}{25}$.
+V cay Đỏ 3/5 (Đỏ 4/5, Xanh 1/5); Xanh 2/5 (Đỏ 4/5, Xanh 1/5) | to Đỏ.Đỏ Xanh.Xanh
+=15
+a Lúc đầu bể chỉ có nước sạch.
+b $\dfrac{30\cdot200}{400} = 15$.
+c Giới hạn bằng $30$, đúng bằng nồng độ nước bơm vào.
+d $30t = 24(200 + t)$ nên $t = 800$.
+V dt 30t/(200+t) @ [0,1600] ; 30 | diem (200,15) ; (800,24) | khung -120 1700 -4 36 | leo | ghi nồng độ (g/lít) theo thời gian (phút)
+=16
+a Tam giác $SAB$ vuông tại $A$; đúng là $SA \perp BC$.
+b $BC \perp AM$ và $BC \perp SA$.
+c $\tan\widehat{SMA} = \dfrac a{a\sqrt3/2} = \dfrac2{\sqrt3}$: góc khoảng $49{,}1^\circ$.
+d $AH = \dfrac{SA\cdot AM}{SM} = \dfrac{a\sqrt{21}}7$; $\dfrac{a\sqrt3}2$ là $AM$.
+V kg A(0,0,0); B(3,1.3,0); C(0,4,0); S(0,0,3.6); M(1.5,2.65,0); H(0.8571,1.5143,1.5429); da SAM; doan SABC; doan SC; doan SB; dut AC; dut AM; doan SM; dam AH; vuong AHM; vuong SAM
+=17
+B Nhân liên hợp: $\dfrac{4n}{\sqrt{n^2 + 4n} + n} = \dfrac4{\sqrt{1 + \frac4n} + 1} \to 2$.
+X 0: $\sqrt{n^2 + 4n}$ không xấp xỉ đủ tốt bằng $n$; hiệu không tiến về $0$.
+X 4: Mẫu số tiến tới $2$, không phải $1$.
+V day sqrt(n^2+4n)-n 1 10 | gh 2
+=18
+B $f'(x) = \dfrac{2x}{2\sqrt{x^2 + 9}} = \dfrac x{\sqrt{x^2 + 9}}$.
+B $f'(4) = \dfrac45 = 0{,}8$.
+X 5: Đó là $f(4)$.
+X 0,1: Em quên nhân với đạo hàm của $x^2 + 9$.
+V dt sqrt(x^2+9) ; 0.8x+1.8 | diem (4,5) | khung -5 8 -1 9
+=19
+B Thích ít nhất một môn: $0{,}4 + 0{,}3 - 0{,}15 = 0{,}55$.
+B Không thích môn nào: $1 - 0{,}55 = 0{,}45$.
+X 0,3: Em quên phần thích cả hai bị đếm hai lần.
+X 0,55: Đó là xác suất thích ít nhất một môn.
+V ven 0.25 0.15 0.15 | ten Toán, Văn | ngoai 0,45 | to ngoai
+=20
+B Đặt $t = 2^x > 0$: $t^2 - 5t + 4 = 0$ nên $t = 1$ hoặc $t = 4$.
+B $x = 0$ hoặc $x = 2$: tổng bằng $2$.
+X 5: Đó là tổng hai giá trị của $t$.
+V dt 4^x-5*2^x+4 | diem (0,0) ; (2,0) | khung -3 3.5 -3 5
+=21
+B Chạm đất: $4{,}9t^2 - 24{,}5t - 2 = 0$ nên $t \approx 5{,}08$ giây.
+B $|v| = |24{,}5 - 9{,}8\cdot5{,}08| \approx 25{,}3$ m/s.
+X 24,5: Đó là tốc độ lúc ném; bóng rơi thêm $2$ m nên nhanh hơn.
+X -25,3: Dấu trừ chỉ chiều đi xuống; tốc độ là số dương.
+V dt 2+24.5t-4.9t^2 @ [0,5.08] | diem (2.5,32.625) ; (5.08,0) | khung -0.6 6 -5 40 | leo | ghi độ cao (m) theo thời gian (giây)
+=22
+B $AB$, $AC$, $AA'$ đôi một vuông góc: $\dfrac1{d^2} = \dfrac14 + \dfrac14 + \dfrac14 = \dfrac34$.
+B $d = \dfrac2{\sqrt3} \approx 1{,}15$.
+X 1,41: Đó là khoảng cách từ $A$ đến $BC$.
+X 2: Đó là độ dài cạnh.
+V kg A(0,0,0); B(2.2,2.4,0); C(0,4,0); A'(0,0,3.4); B'(2.2,2.4,3.4); C'(0,4,3.4); M(1.1,3.2,0); H(0.7333,2.1333,1.1333); da A'BC; doan ABCC'A'A; doan BB'; doan A'B'C'; dut AC; dut AM; dut A'M; dam AH; vuong AHM

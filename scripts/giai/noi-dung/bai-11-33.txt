@@ -1,0 +1,122 @@
+=1
+1 Đó là đạo hàm cấp một.
+2 Đó là đạo hàm cấp ba.
+3 Đó là hàm số ban đầu.
+V dt x^3 ; 3x^2 ; 6x | khung -2.5 2.5 -6 6 | ghi hàm số, đạo hàm cấp một, đạo hàm cấp hai
+=2
+1 Vận tốc là đạo hàm cấp một.
+2 Quãng đường là chính $s(t)$.
+3 Vận tốc trung bình là quãng đường chia thời gian.
+V bang đại lượng & quãng đường & vận tốc & gia tốc! ; biểu thức & s(t) & s′(t) & s″(t)!
+=3
+1 Đó là đạo hàm cấp một.
+2 $(\cos x)' = -\sin x$, không phải $-\cos x$.
+3 Em quên dấu trừ khi đạo hàm $\cos x$.
+V dt sin(x) ; -sin(x) | khung -3.5 5 -1.5 1.5 | ghi hai đồ thị đối xứng nhau qua trục hoành
+=4
+B $y' = 4x^3 - 2x$; $y'' = 12x^2 - 2$; $y''(1) = 10$.
+1 Đó là $y'(1)$.
+2 Em quên đạo hàm cấp hai của $-x^2$ là $-2$.
+3 Em dừng ở hệ số của $y'$.
+V dt x^4-x^2 ; 12x^2-2 | khung -1.6 1.6 -3 11 | diem (1,10) | leo | ghi hàm số và đạo hàm cấp hai
+=5
+B $y' = 2e^{2x}$; $y'' = 2\cdot2e^{2x}$.
+1 Đó là đạo hàm cấp một.
+2 Em quên nhân với $2$ sau mỗi lần đạo hàm.
+3 Hệ số là $2\cdot2$, không có $x$.
+V dt e^(2x) ; 2e^(2x) ; 4e^(2x) | khung -2 1 -0.8 6
+=6
+B $v = 3t^2 - 6t$; $a = 6t - 6$; $a(2) = 6$.
+1 Đó là vận tốc $v(2)$.
+2 Em quên trừ $6$.
+3 Em tính nhầm đạo hàm của $3t^2$.
+V dt 3t^2-6t @ [0,3.5] ; 6t-6 @ [0,3.5] | diem (2,0) ; (2,6) | khung -0.8 4 -7 16 | leo | ghi vận tốc và gia tốc theo thời gian
+=7
+1 $(-x^{-2})' = 2x^{-3}$, dấu dương.
+2 Em tính nhầm dấu của đạo hàm cấp một.
+3 Đó là đạo hàm cấp một.
+V dt 1/x ; 2/x^3 | tc x=0 | khung -4 4 -4 4
+=8
+1 Em quên dấu trừ: $(\cos2x)' = -2\sin2x$.
+2 Đó là đạo hàm cấp một.
+3 $(\sin2x)' = 2\cos2x$.
+V dt cos(2x) ; -4*cos(2x) | khung -3.5 3.5 -5 5
+=9
+B $y' = \dfrac1x$; $y'' = -\dfrac1{x^2}$; $y''(1) = -1$.
+1 Đó là $y'(1)$.
+2 Đó là $y(1) = \ln1$.
+3 Em nhầm hệ số: $(x^{-1})' = -x^{-2}$.
+V dt ln(x) ; -1/x^2 | diem (1,0) ; (1,-1) | khung -0.8 5 -4 2.5
+=10
+B $s' = 6t^2 - 24t$; $s'' = 12t - 24 = 0$ khi $t = 2$.
+1 Tại $t = 4$ vận tốc bằng $0$, không phải gia tốc.
+2 Tại $t = 0$ vận tốc bằng $0$, gia tốc bằng $-24$.
+3 $s''(6) = 48$.
+V dt 6t^2-24t @ [0,5] ; 12t-24 @ [0,5] | diem (2,0) ; (2,-24) | khung -0.8 5.5 -28 40 | leo | ghi gia tốc bằng 0 khi vận tốc nhỏ nhất
+=11
+B $y' = 2\cos2x$; $y'' = -4\sin2x = -4y$.
+1 $y'' = -4y$ nên phải cộng $4y$.
+2 Hệ số là $2^2 = 4$.
+3 Hệ số $1$ chỉ đúng với $y = \sin x$.
+V dt sin(2x) ; -4*sin(2x) | khung -3.5 3.5 -5 5 | ghi đạo hàm cấp hai bằng −4 lần hàm số
+=12
+B $y' = e^x + xe^x = (x + 1)e^x$.
+B $y'' = e^x + (x + 1)e^x = (x + 2)e^x$.
+1 Đó là đạo hàm cấp một.
+2 Đó là hàm số ban đầu.
+3 Em quên đạo hàm của $xe^x$ còn $xe^x$.
+V dt x*e^x ; (x+1)*e^x ; (x+2)*e^x | khung -5 1.4 -1.2 4
+=13
+a Hằng số $4$ có đạo hàm bằng $0$: $y' = 3x^2 - 6x$.
+b $(3x^2 - 6x)' = 6x - 6$.
+c $6 - 6 = 0$.
+d $12 - 6 = 6$; em quên trừ $6$.
+V dt x^3-3x^2+4 ; 6x-6 | diem (1,2) ; (1,0) | khung -2 4 -6 8 | ghi tại x = 1 đồ thị đổi chiều cong
+=14
+a $v(t) = s'(t)$.
+b $a(t) = v'(t) = 6t - 12$.
+c $6\cdot2 - 12 = 0$.
+d $12 - 24 + 10 = -2$.
+V dt 3t^2-12t+10 @ [0,4] ; 6t-12 @ [0,4] | diem (2,-2) ; (2,0) | khung -0.6 4.5 -13 13 | leo | ghi vận tốc và gia tốc theo thời gian
+=15
+a $(\cos x)' = -\sin x$ nên $y' = \cos x - \sin x$.
+b $(\cos x - \sin x)' = -\sin x - \cos x$.
+c $y'' = -y$ nên tổng bằng $0$.
+d $-\sin0 - \cos0 = -1$.
+V dt sin(x)+cos(x) ; -sin(x)-cos(x) | diem (0,1) ; (0,-1) | khung -3.5 5 -2 2
+=16
+a $v(t) = h'(t)$.
+b $a(t) = v'(t) = -9{,}8$.
+c $v(t) = 0$ khi $t = 2$; $t = 4$ là lúc bóng trở về độ cao $2$ m.
+d $h(2) = -19{,}6 + 39{,}2 + 2 = 21{,}6$.
+V dt -4.9t^2+19.6t+2 @ [0,4.1] | diem (2,21.6) ; (4,2) | khung -0.5 5 -4 27 | leo | giong | ghi độ cao (m) theo thời gian (giây)
+=17
+B $y' = 4x^3$; $y'' = 12x^2$; $y''(1) = 12$.
+X 4: Đó là $y'(1)$.
+=18
+B $y' = 3x^2 - 4x + 1$; $y'' = 6x - 4$; $y''(2) = 8$.
+X 5: Đó là $y'(2)$.
+X 12: Em quên trừ $4$.
+=19
+B $v = 3t^2 - 6t + 5$; $a = 6t - 6$; $a(4) = 18$ m/s².
+X 29: Đó là vận tốc tại $t = 4$.
+X 24: Em quên trừ $6$.
+V dt 6t-6 @ [0,5] | diem (4,18) | khung -0.8 5.5 -8 27 | leo | giong | ghi gia tốc theo thời gian
+=20
+B $y' = 2\cos2x$; $y'' = -4\sin2x$.
+B $y''\left(\dfrac\pi4\right) = -4\sin\dfrac\pi2 = -4$.
+X 4: Em quên dấu trừ.
+X -1: Em quên nhân với $2$ sau mỗi lần đạo hàm.
+V dt -4*sin(2x) | diem (pi/4,-4) | khung -1 3.5 -5 5 | ghi đồ thị của đạo hàm cấp hai
+=21
+B $y' = \dfrac{2x}{x^2 + 1}$.
+B $y'' = \dfrac{2(x^2 + 1) - 2x\cdot2x}{(x^2 + 1)^2} = \dfrac{2 - 2x^2}{(x^2 + 1)^2}$.
+B $y''(0) = 2$.
+X 0: Đó là $y'(0)$.
+V dt 2x/(x^2+1) ; 2x | diem (0,0) | khung -4 4 -2 2 | ghi đạo hàm cấp một và tiếp tuyến của nó tại x = 0, hệ số góc 2
+=22
+B $v(t) = 3t^2 - 18t + 15$; $a(t) = 6t - 18 = 0$ tại $t = 3$.
+B $v(3) = 27 - 54 + 15 = -12$.
+X 3: Đó là thời điểm, không phải vận tốc.
+X 15: Đó là vận tốc ban đầu.
+V dt 3t^2-18t+15 @ [0,6] | diem (3,-12) | khung -0.8 6.5 -15 18 | leo | giong | ghi vận tốc theo thời gian

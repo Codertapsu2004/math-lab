@@ -1,0 +1,137 @@
+=1
+B $135\cdot\dfrac\pi{180} = \dfrac{3\pi}4$.
+1 $\tfrac{2\pi}3$ là $120^\circ$.
+2 $\tfrac{5\pi}6$ là $150^\circ$.
+3 $\tfrac{3\pi}5$ là $108^\circ$.
+V lg 135
+=2
+1 $\sin x$ có chu kì $2\pi$.
+2 $\cos x$ có chu kì $2\pi$.
+3 $\sin\tfrac x2$ có chu kì $4\pi$.
+V dt tan(x) | khung -4.6 4.6 -4 4 | ghi đồ thị y = tan x lặp lại sau mỗi đoạn dài π
+=3
+B $u_{n + 1} - u_n = 3(n + 1) + 1 - (3n + 1) = 3$, không đổi.
+1 $1, 4, 9$: hiệu $3$ rồi $5$.
+2 $2, 4, 8$: hiệu $2$ rồi $4$; đây là cấp số nhân.
+3 $1, \tfrac12, \tfrac13$: hiệu không đều.
+V day 3n+1 1 6
+=4
+B $u_4 = u_1q^3 = 2\cdot27 = 54$.
+1 Đó là $u_3$.
+2 Đó là $u_5$.
+3 Em lấy $2\cdot3\cdot4$.
+V bang n & 1 & 2 & 3 & 4! ; số hạng & 2 & 6 & 18 & 54!
+=5
+1 Phải là $2\cos^2a - 1$.
+2 Em đổi dấu cả biểu thức.
+3 Tổng đó luôn bằng $1$.
+T $\cos2a = \cos^2a - \sin^2a = 2\cos^2a - 1 = 1 - 2\sin^2a$.
+V dt cos(2x) ; sin(x)^2 | khung -3.5 3.5 -1.4 1.5 | ghi khi sin² x lớn nhất thì cos 2x nhỏ nhất
+=6
+B $\sin x = \sin\dfrac\pi6$ cho hai họ: $\dfrac\pi6$ và $\pi - \dfrac\pi6 = \dfrac{5\pi}6$.
+1 Dạng $\pm$ là của phương trình côsin.
+2 Chu kì $k\pi$ là của tang, côtang.
+3 $\cos\tfrac\pi3 = \tfrac12$; em giải nhầm phương trình côsin.
+V lg - | ke sin 1/2
+=7
+B $\sin^2\alpha = 1 - \dfrac9{25} = \dfrac{16}{25}$; góc thuộc phần tư thứ hai nên $\sin\alpha = \dfrac45$.
+B $\sin2\alpha = 2\cdot\dfrac45\cdot\left(-\dfrac35\right) = -\dfrac{24}{25}$.
+1 $\sin\alpha > 0$, $\cos\alpha < 0$ nên tích âm.
+2 Em quên nhân với $2$.
+3 Đó là giá trị của $-\cos2\alpha$.
+V lg 126.8699 | ghi cos α = −3/5, góc ở phần tư thứ hai
+=8
+B $S_{10} = \dfrac{10}2(2u_1 + 9d) = 5(-6 + 36) = 150$.
+1 Đó là $u_{10}$.
+2 Em tính nhầm khi cộng; kiểm tra lại $5\cdot30$.
+3 Em quên chia cho $2$.
+V day 4n-7 1 10
+=9
+B $-1 \le \cos x \le 1$ nên $-2 \le -2\cos x \le 2$.
+B Cộng $3$: $1 \le y \le 5$.
+1 Em chỉ xét $\cos x \le 0$.
+2 Em quên cộng $3$.
+3 Em chỉ xét $\cos x \ge 0$.
+V dt 3-2cos(x) ; 1 ; 5 | khung -4 7.5 -0.8 6
+=10
+B $\cos x = -\dfrac12$ nên $x = \pm\dfrac{2\pi}3 + k2\pi$.
+B Trên $[0;\,3\pi]$: $\dfrac{2\pi}3$, $\dfrac{4\pi}3$, $\dfrac{8\pi}3$.
+1 Em chỉ xét một vòng $[0;\,2\pi]$.
+2 $\tfrac{10\pi}3 > 3\pi$ nên bị loại.
+3 Đồ thị cắt đường $y = -\tfrac12$ tại ba điểm.
+V dt cos(x) @ [0,3pi] ; -0.5 | diem (2pi/3,-0.5) ; (4pi/3,-0.5) ; (8pi/3,-0.5) | khung -0.8 10 -1.5 1.5
+=11
+B $q^3 = \dfrac{48}6 = 8$ nên $q = 2$, $u_1 = 3$.
+B $S_6 = 3\cdot\dfrac{2^6 - 1}{2 - 1} = 189$.
+1 Đó là tổng $5$ số hạng đầu.
+2 Đó là tổng $7$ số hạng đầu.
+3 Đó là $u_6$.
+V bang n & 1 & 2! & 3 & 4 & 5! & 6 ; số hạng & 3 & 6! & 12 & 24 & 48! & 96
+=12
+B Đặt $t = \cos x \in [-1;\,1]$: $m = -2t^2 + 3t + 1$.
+B Trên $[-1;\,1]$: nhỏ nhất $-4$ tại $t = -1$; lớn nhất $\dfrac{17}8$ tại $t = \dfrac34$.
+B $-4 \le m \le \dfrac{17}8$: các số $-4, -3, \ldots, 2$.
+1 Em bỏ sót một đầu mút.
+2 $m = 3$ lớn hơn $\tfrac{17}8$.
+3 Em bỏ sót các giá trị âm.
+V dt -2t^2+3t+1 @ [-1,1] | diem (-1,-4) ; (0.75,2.125) ; (1,2) | khung -1.6 1.6 -5 3.5 | giong | ghi trục ngang là t = cos x
+=13
+a $h(0) = 22 - 20 = 2$ m; $22$ m là độ cao của tâm.
+b Chu kì $2\pi : \dfrac\pi{15} = 30$ phút.
+c $22 + 20 = 42$ m khi $\cos\dfrac{\pi t}{15} = -1$.
+d $h > 32$ khi $10 < t < 20$: kéo dài $10$ phút.
+V dt 22-20cos(pi*t/15) @ [0,30] ; 32 | diem (10,32) ; (20,32) ; (15,42) | khung -3 33 -4 48 | leo | ghi độ cao (m) theo thời gian (phút)
+=14
+a Mỗi hàng hơn hàng trước đúng $2$ ghế.
+b $15 + 9\cdot2 = 33$; em nhân $2$ với $10$.
+c $S_{20} = \dfrac{20}2(15 + 53) = 680$.
+d $S_{16} = 480 < 500$ nên phải dùng đến hàng thứ $17$.
+V dt n(n+14) @ [0,20] ; 500 | diem (16,480) ; (17,527) | khung -2 22 -60 760 | leo | ghi tổng số ghế của n hàng đầu
+=15
+a $-1 \le \sin x \le 1$.
+b $t = \dfrac12$ cũng cho nghiệm.
+c Có ba nghiệm: $\dfrac\pi6$, $\dfrac\pi2$, $\dfrac{5\pi}6$.
+d $\dfrac\pi6 + \dfrac\pi2 + \dfrac{5\pi}6 = \dfrac{3\pi}2$.
+V dt sin(x) @ [0,2pi] ; 1 ; 0.5 | diem (pi/6,0.5) ; (pi/2,1) ; (5pi/6,0.5) | khung -0.8 7 -1.5 1.6
+=16
+a Mỗi lần nhân với $\dfrac34$ nên là cấp số nhân.
+b $10\cdot\left(\dfrac34\right)^3 \approx 4{,}22$.
+c $10\cdot\left(\dfrac34\right)^5 \approx 2{,}37 > 2$.
+d $10 + 2(7{,}5 + 5{,}625 + 4{,}21875) \approx 44{,}69$.
+V day 10*(3/4)^n 1 6 | ghi độ cao (m) sau mỗi lần nảy
+=17
+B $20$ phút quay $\dfrac13$ vòng, tức góc $\dfrac{2\pi}3$.
+B Cung dài $12\cdot\dfrac{2\pi}3 = 8\pi \approx 25{,}1$ cm.
+X 75,4: Đó là cả vòng tròn.
+X 1440: Phải đổi góc sang radian trước khi nhân với bán kính.
+V mp O(0,0); A(0,12); B(10.3923,-6); tron O 12; dam OA nhan 12; dam OB; goc AOB 120° | an | ghi kim phút quay từ OA đến OB
+=18
+B Gọi ba số $a - d$, $a$, $a + d$: $3a = 21$ nên $a = 7$.
+B $7(49 - d^2) = 231$ nên $d^2 = 16$: ba số $3$; $7$; $11$.
+X 7: Đó là số ở giữa.
+X 3: Đó là số nhỏ nhất.
+V day [3,7,11] 1 3 | ghi công sai d = 4
+=19
+B Lương mỗi năm: $u_1 = 120$, $q = 1{,}08$.
+B $S_5 = 120\cdot\dfrac{1{,}08^5 - 1}{0{,}08} \approx 704$.
+X 59: Em tính theo lương một tháng của mỗi năm, quên nhân $12$.
+X 600: Em quên phần tăng lương.
+V day 120*1.08^(n-1) 1 5 | ghi lương cả năm (triệu đồng)
+=20
+B $2x - \dfrac\pi3 = x + \dfrac\pi6 + k2\pi$ cho $x = 90^\circ + k360^\circ$.
+B $2x - \dfrac\pi3 = \pi - x - \dfrac\pi6 + k2\pi$ cho $x = 70^\circ + k120^\circ$.
+B Nghiệm dương nhỏ nhất: $70^\circ$.
+X 90: Em quên họ nghiệm của góc bù.
+V dt sin(2x-pi/3) ; sin(x+pi/6) | diem (7pi/18,0.9848) ; (pi/2,0.866) | khung -0.5 3.5 -1.4 1.5
+=21
+B $u_3 = 2 + 2d$, $u_{11} = 2 + 10d$; $u_3^2 = u_1u_{11}$.
+B $(2 + 2d)^2 = 2(2 + 10d)$ nên $4d^2 = 12d$, $d = 3$.
+B $S_{10} = 5(4 + 27) = 155$.
+X 29: Đó là $u_{10}$.
+V day 3n-1 1 11 | ghi u₁ = 2, u₃ = 8, u₁₁ = 32 lập thành cấp số nhân công bội 4
+=22
+B $\cos\left(2\pi t + \dfrac\pi3\right) = \dfrac12$.
+B Trong $2{,}5$ giây góc đi từ $\dfrac\pi3$ đến $\dfrac{16\pi}3$: gặp $\dfrac{5\pi}3$, $\dfrac{7\pi}3$, $\dfrac{11\pi}3$, $\dfrac{13\pi}3$.
+X 5: Em tính cả lúc $t = 0$; đề yêu cầu $t > 0$.
+X 2: Mỗi dao động vật đi qua vị trí đó hai lần.
+V dt 4cos(2pi*t+pi/3) @ [0,2.5] ; 2 | diem (2/3,2) ; (1,2) ; (5/3,2) ; (2,2) | khung -0.2 2.8 -5 5.5 | leo | ghi li độ (cm) theo thời gian (giây)

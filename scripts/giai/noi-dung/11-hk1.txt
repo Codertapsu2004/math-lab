@@ -1,0 +1,131 @@
+=1
+1 Đó là $\sin(-x)$ hoặc $\sin(\pi + x)$.
+2 Đó là $\sin\left(\dfrac\pi2 - x\right)$.
+3 Đó là $\cos(\pi - x)$.
+V lg 40; 140 | ghi hai góc bù nhau: cùng tung độ nên sin bằng nhau
+=2
+1 Em viết ngược tử và mẫu.
+2 Đó là $u_2$.
+3 Em quên chia cho $3$.
+V day (n+1)/n 1 6 | gh 1
+=3
+1 $20$ là đầu mút trái.
+2 $30$ là đầu mút phải.
+3 $10$ là độ dài nhóm.
+V truc [20,30) ; [25,25]
+=4
+1 Song song thì cùng nằm trong một mặt phẳng.
+2 Cắt nhau thì có một điểm chung.
+3 Trùng nhau thì có vô số điểm chung.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam AB; dam CC' | ghi AB và CC′ không cắt nhau, không song song
+=5
+1 Chu kì $k\pi$ chỉ dùng cho tang, côtang.
+2 Đó là công thức nghiệm của phương trình sin.
+3 Em nhầm $\cos\tfrac\pi3$ với $\cos\tfrac\pi6$.
+T $\cos x = \cos\alpha \Leftrightarrow x = \pm\alpha + k2\pi$.
+V lg - | ke cos 1/2
+=6
+B $u_5 = u_1q^4 = 3\cdot16 = 48$.
+1 $(-2)^4$ là số dương.
+2 Đó là $u_6$.
+3 Em nhân thừa một lần $2$.
+V bang n & 1 & 2 & 3 & 4 & 5! ; số hạng & 3 & −6 & 12 & −24 & 48!
+=7
+B Giá trị đại diện: $42{,}5$; $47{,}5$; $52{,}5$.
+B $\overline x = \dfrac{42{,}5\cdot6 + 47{,}5\cdot10 + 52{,}5\cdot4}{20} = 47$.
+1 $47{,}5$ là giá trị đại diện của nhóm giữa.
+2 Tính lại tổng: $940 : 20$.
+3 Nhóm đầu có nhiều học sinh hơn nhóm cuối nên trung bình nhỏ hơn $47{,}5$.
+V sl hist 40~45:6 45~50:10 50~55:4 | tb 47
+=8
+1 $SA$ chỉ nằm trong $(SAC)$.
+2 $AC$ chỉ nằm trong $(SAC)$.
+3 $BD$ chỉ nằm trong $(SBD)$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); O(1.8,2,0); da SAC; da SBD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dut SO; dam SO
+=9
+1 $MN$ cắt $(ABD)$ tại $M$.
+2 $MN$ cắt $(ACD)$ tại $N$.
+3 $MN$ nằm trong $(ABC)$.
+T Đường thẳng không nằm trong mặt phẳng và song song với một đường thẳng của mặt phẳng thì song song với mặt phẳng đó.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(2.35,2.85,2); da BCD; doan ABCD; doan AC; doan AD; dut BD; dam MN; dam BC
+=10
+B Chia cho $2$: $\sin\left(x + \dfrac\pi6\right) = \dfrac{\sqrt2}2$.
+B $x + \dfrac\pi6 = \dfrac\pi4$ hoặc $x + \dfrac\pi6 = \dfrac{3\pi}4$ (thêm $k2\pi$).
+B $x = \dfrac\pi{12} + k2\pi$; $x = \dfrac{7\pi}{12} + k2\pi$.
+1 Em quên trừ $\tfrac\pi6$.
+2 Em quên họ nghiệm của góc bù.
+3 Em trừ $\tfrac\pi3$ thay cho $\tfrac\pi6$.
+V dt sqrt(3)*sin(x)+cos(x) ; sqrt(2) | diem (pi/12,sqrt(2)) ; (7pi/12,sqrt(2)) | khung -3.5 5 -2.6 2.6
+=11
+B Trong $(SAC)$: $AM$ và $SO$ là hai trung tuyến của tam giác $SAC$, cắt nhau tại trọng tâm $I$.
+B $\dfrac{AI}{AM} = \dfrac23$.
+1 $I$ không phải trung điểm của $AM$.
+2 $\tfrac13$ là tỉ số $\tfrac{IM}{AM}$.
+3 Trọng tâm chia trung tuyến theo $2 : 1$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); O(1.8,2,0); M(0.9,3,2); I(1.8,2,1.3333); da SAC; doan SABC; doan SC; doan SB; dut ADC; dut SD; dut AC; dut BD; dut SO; dam AM; dam SO
+=12
+B Đặt $v_n = u_n + 1$ thì $v_{n + 1} = 2v_n$, $v_1 = 2$.
+B $v_n = 2^n$ nên $u_n = 2^n - 1$; $u_{10} = 1023$.
+1 Em quên trừ $1$.
+2 Đó là $u_9$.
+3 Đó là $u_{11}$.
+V bang n & 1 & 2 & 3 & 4 & 5 & 10! ; số hạng & 1 & 3 & 7 & 15 & 31 & 1023!
+=13
+a Nhóm $[20;\,30)$ có $18$ học sinh, nhiều nhất.
+b $\dfrac{1230}{50} = 24{,}6$.
+c $M_e = 20 + \dfrac{25 - 17}{18}\cdot10 \approx 24{,}44$.
+d $Q_1 = 10 + \dfrac{12{,}5 - 5}{12}\cdot10 = 16{,}25$.
+V sl hist 0~10:5 10~20:12 20~30:18 30~40:10 40~50:5 | tb 24.6 | q1 16.25
+=14
+a $MN$ là đường trung bình của tam giác $SAB$.
+b $MN \parallel AB \parallel CD$ nên $MN \parallel (SCD)$.
+c $(MNC)$ chứa $CD$ nên gặp $SD$ tại $D$.
+d Thiết diện $MNCD$: $MN \parallel CD$, $MN = \dfrac12CD$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); M(2.7,1,2); N(2.7,3,2); da MNCD; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam MN; dam NC; dam CD; dut MD
+=15
+a $25 + 5 = 30\ ^\circ$C; $25$ là mức giữa.
+b $\dfrac{\pi(t - 9)}{12} = \dfrac\pi2$ khi $t = 15$.
+c $25 + 5\sin\left(-\dfrac\pi4\right) \approx 21{,}46\ ^\circ$C.
+d $11 \le t \le 19$: $8$ giờ.
+V dt 25+5sin(pi*(t-9)/12) @ [0,24] ; 27.5 | diem (15,30) ; (11,27.5) ; (19,27.5) ; (6,21.46) | khung -2 27 17 33 | leo | ghi nhiệt độ (°C) theo giờ trong ngày
+=16
+a Mỗi năm tăng đúng $5$ triệu đồng.
+b $50\cdot1{,}08^4 \approx 68{,}02$; $73{,}47$ là năm thứ $6$.
+c $\dfrac52(50 + 70) = 300$ triệu đồng.
+d A: $725$; B: khoảng $724{,}33$ triệu đồng, B rẻ hơn.
+V bang năm & 1 & 2 & 3 & 4 & 5 ; A (triệu đồng) & 50 & 55 & 60 & 65 & 70 ; B (triệu đồng) & 50 & 54 & 58,32 & 62,99 & 68,02
+=17
+B $2\sin x\cos x - \cos x = \cos x(2\sin x - 1) = 0$.
+B $\cos x = 0$: $x = \dfrac\pi2$. $\sin x = \dfrac12$: $x = \dfrac\pi6$, $x = \dfrac{5\pi}6$.
+X 2: Em chia hai vế cho $\cos x$ nên mất nghiệm $\dfrac\pi2$.
+X 1: Em chỉ lấy $\cos x = 0$.
+V dt sin(2x) ; cos(x) | diem (pi/6,sqrt(3)/2) ; (pi/2,0) ; (5pi/6,-sqrt(3)/2) | khung -0.5 3.6 -1.4 1.5
+=18
+B Nhóm chứa mốt: $[155;\,160)$.
+B $M_o = 155 + \dfrac{14 - 7}{(14 - 7) + (14 - 10)}\cdot5 \approx 158{,}2$.
+X 155: Đó là đầu mút trái của nhóm.
+X 157: Em đổi chỗ hai hiệu ở tử.
+V sl hist 150~155:7 155~160:14 160~165:10 165~170:9 | mot 158.18
+=19
+B Tổng có $n + 1$ số hạng: $\dfrac{3^{n + 1} - 1}2 = 1093$.
+B $3^{n + 1} = 2187 = 3^7$ nên $n = 6$.
+X 7: Em lấy số số hạng làm $n$; số hạng đầu ứng với $3^0$.
+V bang n & 0 & 1 & 2 & 3 & 4 & 5 & 6! ; tổng & 1 & 4 & 13 & 40 & 121 & 364 & 1093!
+=20
+B $E$ là trung điểm $AB$: $\dfrac{SG}{SE} = \dfrac23$.
+B Mặt phẳng song song với đáy chia các cạnh bên theo cùng tỉ số: $\dfrac{SK}{SC} = \dfrac23 \approx 0{,}67$.
+X 0,33: Đó là $\dfrac{KC}{SC}$.
+X 0,5: $G$ không phải trung điểm của $SE$.
+V kg A(3.6,0,0); B(3.6,4,0); C(0,4,0); D(0,0,0); S(1.8,2,4); E(3.6,2,0); G(3,2,1.3333); M(3,0.6667,1.3333); N(3,3.3333,1.3333); K(0.6,3.3333,1.3333); Q(0.6,0.6667,1.3333); da MNKQ; doan SABC; doan SC; doan SB; dut ADC; dut SD; dam SE; doan MN; doan NK; dut KQ; dut QM
+=21
+B Thiết diện đi qua trung điểm bốn cạnh $AB$, $BC$, $CD$, $DA$, mỗi cạnh dài $\dfrac62 = 3$.
+B Tứ diện đều có $AC \perp BD$ nên thiết diện là hình vuông: $3^2 = 9$.
+X 36: Em quên lấy nửa cạnh.
+X 7,79: Em nhân thêm $\sin60^\circ$; góc giữa $AC$ và $BD$ là $90^\circ$.
+V kg B(0,0,0); C(3.5,3.5,0); D(0,5,0); A(1.2,2.2,4); M(0.6,1.1,2); N(1.75,1.75,0); P(1.75,4.25,0); Q(0.6,3.6,2); da MNPQ; doan ABCD; doan AC; doan AD; dut BD; dam MN; dam PQ; dut NP; dut QM
+=22
+B $P = (\sin^2x + \cos^2x)^3 - 3\sin^2x\cos^2x = 1 - \dfrac34\sin^22x$.
+B $\sin^22x \le 1$ nên $P \ge \dfrac14$.
+X 1: Đó là giá trị lớn nhất.
+X 0: $\sin x$ và $\cos x$ không cùng bằng $0$.
+V dt sin(x)^6+cos(x)^6 ; 0.25 ; 1 | diem (pi/4,0.25) | khung -3.5 3.5 -0.4 1.5 | leo

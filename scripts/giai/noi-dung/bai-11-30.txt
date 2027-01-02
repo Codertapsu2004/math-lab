@@ -1,0 +1,120 @@
+=1
+1 Cộng là công thức cho hai biến cố xung khắc.
+2 Công thức này không có.
+3 Chia không phải công thức nhân xác suất.
+T $A$, $B$ độc lập: $P(AB) = P(A)P(B)$.
+=2
+1 $\tfrac12$ là xác suất của một lần gieo.
+2 Đó là xác suất có ít nhất một mặt sấp.
+3 $\tfrac18$ là khi gieo ba lần.
+V cay S 1/2 (S 1/2, N 1/2); N 1/2 (S 1/2, N 1/2) | to S.S
+=3
+1 Em cộng hai xác suất.
+2 Em trừ $0{,}5 - 0{,}4$.
+3 Em lấy trung bình cộng.
+=4
+1 $0{,}8$ là xác suất của một phát.
+2 Em cộng; xác suất không vượt quá $1$.
+3 Em nhân $0{,}8\cdot0{,}2$.
+V cay Trúng 0.8 (Trúng 0.8, Trượt 0.2); Trượt 0.2 (Trúng 0.8, Trượt 0.2) | to Trúng.Trúng
+=5
+1 $0{,}2$ là xác suất trượt một phát.
+2 Em cộng $0{,}2 + 0{,}2$.
+3 $0{,}36$ là xác suất có ít nhất một phát trượt.
+V cay Trúng 0.8 (Trúng 0.8, Trượt 0.2); Trượt 0.2 (Trúng 0.8, Trượt 0.2) | to Trượt.Trượt
+=6
+1 Đó là xác suất của một lần gieo.
+2 Em cộng mẫu số.
+3 Đó là xác suất có ít nhất một mặt $6$ chấm.
+V luoi i+j=12
+=7
+B Mỗi máy tốt với xác suất $0{,}9$: $0{,}9^3 = 0{,}729$.
+1 $0{,}9$ là xác suất của một máy.
+2 Đó là xác suất có ít nhất một máy hỏng.
+3 Đó là xác suất cả ba máy cùng hỏng.
+V bang số máy hỏng & 0! & 1 & 2 & 3 ; xác suất & 0,729! & 0,243 & 0,027 & 0,001
+=8
+B Biến cố đối là cả ba máy tốt: $1 - 0{,}729 = 0{,}271$.
+1 Đó là xác suất của biến cố đối.
+2 Em cộng ba lần $0{,}1$; các biến cố không xung khắc.
+3 $0{,}1$ là xác suất hỏng của một máy.
+V bang số máy hỏng & 0 & 1! & 2! & 3! ; xác suất & 0,729 & 0,243! & 0,027! & 0,001!
+=9
+B Người một trúng, người hai trượt: $0{,}7\cdot0{,}4 = 0{,}28$.
+B Người một trượt, người hai trúng: $0{,}3\cdot0{,}6 = 0{,}18$.
+B Tổng: $0{,}46$.
+1 Đó là xác suất cả hai cùng trúng.
+2 Đó là xác suất có ít nhất một người trúng.
+3 Đó là xác suất cả hai cùng trượt.
+V cay Trúng 0.7 (Trúng 0.6, Trượt 0.4); Trượt 0.3 (Trúng 0.6, Trượt 0.4) | to Trúng.Trượt Trượt.Trúng
+=10
+B Mỗi câu sai với xác suất $0{,}75$; mười câu độc lập: $0{,}75^{10} \approx 0{,}056$.
+1 $0{,}75$ là xác suất sai một câu.
+2 $0{,}25$ là xác suất đúng một câu.
+3 Em tính $0{,}25^{10}$ hoặc gần như vậy, đó là xác suất đúng hết.
+=11
+B Phát một trượt, phát hai trượt, phát ba trúng.
+B $0{,}4\cdot0{,}4\cdot0{,}6 = 0{,}096$.
+1 $0{,}6^3$ là trúng cả ba phát.
+2 Em tính $0{,}6^2\cdot0{,}4$, đổi vai trò trúng và trượt.
+3 $0{,}6$ là xác suất trúng ngay phát đầu.
+V bang phát & 1 & 2 & 3 ; kết quả & trượt & trượt & trúng ; xác suất & 0,4 & 0,4 & 0,6
+=12
+B $1 - 0{,}5^n > 0{,}99$ nên $2^n > 100$.
+B $2^6 = 64$; $2^7 = 128$: nhỏ nhất $n = 7$.
+1 $n = 6$ cho $1 - \tfrac1{64} \approx 0{,}984$.
+2 $10$ cũng được nhưng không nhỏ nhất.
+3 Em coi xác suất tỉ lệ với số lần gieo.
+V dt 1-0.5^x @ [0,10] ; 0.99 | diem (6,0.984) ; (7,0.992) | khung -1 10.5 -0.15 1.15 | leo | ghi xác suất theo số lần gieo
+=13
+a $0{,}8\cdot0{,}9 = 0{,}72$; $0{,}85$ là trung bình cộng.
+b $0{,}2\cdot0{,}1 = 0{,}02$.
+c $1 - 0{,}02 = 0{,}98$.
+d $0{,}8\cdot0{,}1 + 0{,}2\cdot0{,}9 = 0{,}26$; $0{,}18$ mới là một trường hợp.
+V cay Trúng 0.8 (Trúng 0.9, Trượt 0.1); Trượt 0.2 (Trúng 0.9, Trượt 0.1) | to Trúng.Trượt Trượt.Trúng
+=14
+a $3$ bi đỏ trong $5$ bi.
+b $\dfrac35\cdot\dfrac45 = \dfrac{12}{25}$.
+c $\dfrac25\cdot\dfrac15 = \dfrac2{25}$.
+d $\dfrac{12}{25} + \dfrac2{25} = \dfrac{14}{25}$.
+V cay Đỏ 3/5 (Đỏ 4/5, Xanh 1/5); Xanh 2/5 (Đỏ 4/5, Xanh 1/5) | to Đỏ.Đỏ Xanh.Xanh
+=15
+a $\left(\dfrac16\right)^3 = \dfrac1{216}$.
+b $\left(\dfrac56\right)^3 = \dfrac{125}{216}$.
+c $1 - \dfrac{125}{216} = \dfrac{91}{216}$.
+d Mặt $6$ rơi vào một trong ba lần: $3\cdot\dfrac16\cdot\dfrac{25}{36} = \dfrac{75}{216}$.
+V bang số lần ra mặt 6 & 0 & 1 & 2 & 3 ; xác suất (phần 216) & 125 & 75 & 15 & 1
+=16
+a $0{,}9\cdot0{,}95 = 0{,}855$.
+b Chỉ hỏng khi cả hai hỏng: $1 - 0{,}1\cdot0{,}05 = 0{,}995$.
+c $0{,}855 < 0{,}995$.
+d $1 - 0{,}855 = 0{,}145$.
+V cay Tốt 0.9 (Tốt 0.95, Hỏng 0.05); Hỏng 0.1 (Tốt 0.95, Hỏng 0.05) | to Tốt.Tốt
+=17
+B $P(AB) = 0{,}3\cdot0{,}6 = 0{,}18$.
+X 0,9: Em cộng hai xác suất.
+=18
+B $P(AB) = 0{,}18$.
+B $P(A \cup B) = 0{,}3 + 0{,}6 - 0{,}18 = 0{,}72$.
+X 0,9: Độc lập không phải xung khắc, phải trừ $P(AB)$.
+V ven 0.12 0.18 0.42 | ten A, B | ngoai 0,28 | to a giao b
+=19
+B Cả ba máy tốt: $0{,}9^3 = 0{,}729$.
+B $1 - 0{,}729 \approx 0{,}27$.
+X 0,3: Em cộng ba lần $0{,}1$.
+X 0,73: Đó là xác suất không máy nào hỏng.
+=20
+B Chỉ máy một hỏng: $0{,}1\cdot0{,}8 = 0{,}08$. Chỉ máy hai hỏng: $0{,}9\cdot0{,}2 = 0{,}18$.
+B Tổng: $0{,}26$.
+X 0,28: Đó là xác suất có ít nhất một máy hỏng.
+V cay Hỏng 0.1 (Hỏng 0.2, Tốt 0.8); Tốt 0.9 (Hỏng 0.2, Tốt 0.8) | to Hỏng.Tốt Tốt.Hỏng
+=21
+B Trượt, trượt, trúng: $0{,}6\cdot0{,}6\cdot0{,}4 = 0{,}144 \approx 0{,}14$.
+X 0,1: Em tính $0{,}4^2\cdot0{,}6$, đổi vai trò trúng và trượt.
+V bang phát & 1 & 2 & 3 ; kết quả & trượt & trượt & trúng ; xác suất & 0,6 & 0,6 & 0,4
+=22
+B Cần $1 - \left(\dfrac56\right)^n > 0{,}9$ nên $\left(\dfrac56\right)^n < 0{,}1$.
+B $n > \dfrac{\ln0{,}1}{\ln(5/6)} \approx 12{,}6$: nhỏ nhất $n = 13$.
+X 6: Gieo $6$ lần xác suất mới khoảng $0{,}67$.
+X 12: $n = 12$ cho xác suất khoảng $0{,}888$.
+V dt 1-(5/6)^x @ [0,20] ; 0.9 | diem (12,0.888) ; (13,0.907) | khung -2 21 -0.15 1.15 | leo | ghi xác suất theo số lần gieo
