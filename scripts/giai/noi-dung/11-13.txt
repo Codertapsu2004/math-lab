@@ -1,12 +1,13 @@
 =1
-B $A'B \parallel D'C$ vì $A'BCD'$ là hình bình hành. $BD \parallel B'D'$.
-B $(A'BD)$ chứa hai đường cắt nhau $A'B$, $BD$ cùng song song với $(CB'D')$.
-B Vậy $(A'BD) \parallel (CB'D')$.
+B $AB' \parallel DC'$ vì $ADC'B'$ là hình bình hành. $B'D' \parallel BD$.
+B $(AB'D')$ chứa hai đường cắt nhau $AB'$, $B'D'$ cùng song song với $(C'BD)$.
+B Vậy $(AB'D') \parallel (C'BD)$.
 T Mặt phẳng chứa hai đường cắt nhau cùng song song với mặt phẳng kia thì hai mặt song song.
-1 $(ACC')$ cắt $BD$ tại tâm đáy.
-2 $(BCD')$ chứa điểm $B$ của $(A'BD)$.
-3 $(ABC')$ chứa điểm $B$ của $(A'BD)$.
-V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da A'BD; da CB'D'; doan BCDD'A'B'B; doan B'C'D'; doan CC'; dut BAD; dut AA'; dam A'B; dut BD; dut DA'; doan CB'D'; doan CD'
+1 $A'B$ cắt $AB'$ tại tâm mặt bên $ABB'A'$ nên hai mặt phẳng cắt nhau.
+2 $(BCD')$ chứa điểm $D'$ của $(AB'D')$.
+3 $(ACC')$ chứa điểm $A$ của $(AB'D')$.
+V kg A(0,0,0); B(4,0,0); C(4,4,0); D(0,4,0); A'(0,0,4); B'(4,0,4); C'(4,4,4); D'(0,4,4); da AB'D'; da C'BD; doan BCC'B'; doan A'B'C'D'A'; doan BAA'; dut ADC; dut DD'; dam AB'; doan B'D'; dut AD'; dut BD; doan BC'; dut C'D
+
 =2
 B Định lí Thalès: $\dfrac{AB}{BC} = \dfrac{A'B'}{B'C'}$.
 B $\dfrac46 = \dfrac6{B'C'}$, $B'C' = 9$.

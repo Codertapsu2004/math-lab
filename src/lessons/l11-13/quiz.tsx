@@ -2,7 +2,7 @@ import { Quiz, type Q } from '../../ui/Quiz';
 const r = String.raw;
 /** Đề kiểm tra 15 phút, mỗi câu 1 điểm. */
 export const RAW: Q[] = [
-  { lv: 'VD', q: r`Cho hình hộp \(ABCD.A'B'C'D'\). Mặt phẳng \((A'BD)\) song song với mặt phẳng`, opts: [r`(CB'D')`, r`(ACC')`, r`(BCD')`, r`(ABC')`], ans: 0, sol: r`A'B \parallel D'C \text{ và } BD \parallel B'D' \text{ nên } (A'BD) \parallel (CB'D').` },
+  { lv: 'VD', q: r`Cho hình hộp \(ABCD.A'B'C'D'\). Mặt phẳng \((AB'D')\) song song với mặt phẳng`, opts: [r`(C'BD)`, r`(A'BD)`, r`(BCD')`, r`(ACC')`], ans: 0, sol: r`AB' \parallel DC' \text{ và } B'D' \parallel BD \text{ nên } (AB'D') \parallel (C'BD).` },
   { lv: 'VD', q: r`Ba mặt phẳng song song chắn trên đường thẳng \(d_1\) các đoạn \(AB = 4\), \(BC = 6\) và chắn trên \(d_2\) đoạn \(A'B' = 6\). Độ dài \(B'C'\) là`, opts: ['9', '4', '6', '12'], ans: 0, sol: r`\text{Định lí Thalès: } \tfrac{AB}{BC} = \tfrac{A'B'}{B'C'} \Rightarrow B'C' = 9.` },
   { q: 'Hình lăng trụ ngũ giác có số cạnh là', opts: ['15', '10', '12', '7'], ans: 0, sol: '3\\cdot 5 = 15.' },
   { q: 'Hình lăng trụ có 12 đỉnh thì có số mặt là', opts: ['8', '6', '12', '18'], ans: 0, sol: '2n = 12 \\Rightarrow n = 6;\\ 6 + 2 = 8.' },

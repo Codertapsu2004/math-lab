@@ -4,7 +4,7 @@ const r = String.raw;
 export const RAW: Q[] = [
   { lv: 'VD', q: r`Hệ số của \(x^3\) trong khai triển \((1 - 2x)^5\) là`, opts: ['-80', '80', '-40', '40'], ans: 0, sol: r`C_5^3(-2)^3 = 10 \cdot (-8) = -80.` },
   { q: 'Hệ số của \\(a^3b^2\\) trong \\((a + b)^5\\) là', opts: ['10', '5', '20', '6'], ans: 0, sol: 'C_5^2 = 10.' },
-  { lv: 'VD', q: r`Số hạng không chứa \(x\) trong khai triển \(\left(x + \dfrac2x\right)^4\) là`, opts: ['24', '6', '16', '8'], ans: 0, sol: r`C_4^k x^{4 - k}\left(\tfrac2x\right)^k: \ 4 - 2k = 0,\ k = 2: \ 6 \cdot 4 = 24.` },
+  { lv: 'VD', q: r`Hệ số của \(x^2\) trong khai triển \(\left(x + \dfrac3x\right)^4\) là`, opts: ['12', '4', '54', '3'], ans: 0, sol: r`C_4^k x^{4 - k}\left(\tfrac3x\right)^k: \ 4 - 2k = 2,\ k = 1: \ 4 \cdot 3 = 12.` },
   { q: 'Hệ số của \\(x^2\\) trong \\((x - 2)^4\\) là', opts: ['24', '-24', '6', '-32'], ans: 0, sol: 'C_4^2(-2)^2 = 24.' },
   { q: 'Số hạng không chứa \\(x\\) trong \\((x + 3)^4\\) là', opts: ['81', '12', '1', '27'], ans: 0, sol: '3^4 = 81.' },
   { q: 'Tổng các hệ số của \\((2x - 1)^5\\) bằng', opts: ['1', '32', '-1', '243'], ans: 0, sol: '(2 - 1)^5 = 1.' },

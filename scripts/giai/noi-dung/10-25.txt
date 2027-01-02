@@ -15,14 +15,14 @@ T Dòng thứ $5$ của tam giác Pascal: $1, 5, 10, 10, 5, 1$.
 3 $6$ là hệ số lớn nhất của $(a + b)^4$.
 V bang Số hạng & a⁵ & a⁴b & a³b² & a²b³ & ab⁴ & b⁵ ; Hệ số & 1 & 5 & 10! & 10 & 5 & 1
 =3
-B Số hạng tổng quát: $C_4^kx^{4 - k}\left(\dfrac2x\right)^k = C_4^k2^kx^{4 - 2k}$.
-B Không chứa $x$: $4 - 2k = 0$, $k = 2$.
-B $C_4^2\cdot 2^2 = 6\cdot 4 = 24$.
-T Gộp số mũ của $x$ rồi cho bằng $0$.
-1 $6$ mới là $C_4^2$, chưa nhân $2^2$.
-2 $16 = 2^4$ là hệ số của $\tfrac1{x^4}$.
-3 $8 = 4\cdot 2$ là hệ số của $x^2$.
-V bang k & 0 & 1 & 2 & 3 & 4 ; Số mũ của x & 4 & 2 & 0! & −2 & −4 ; Hệ số & 1 & 8 & 24! & 32 & 16
+B Số hạng tổng quát: $C_4^k x^{4-k}\left(\dfrac3x\right)^k = C_4^k\,3^k x^{4-2k}$.
+B Cần $x^2$: $4 - 2k = 2$ nên $k = 1$.
+B Hệ số: $C_4^1\cdot 3 = 4\cdot 3 = 12$.
+T Gom số mũ của $x$ trước rồi mới giải tìm $k$.
+1 Em quên nhân $3^k$, mới chỉ có $C_4^1 = 4$.
+2 $54 = C_4^2\cdot 3^2$ là số hạng không chứa $x$.
+3 Em quên nhân hệ số tổ hợp $C_4^1 = 4$.
+
 =4
 B Số hạng chứa $x^2$: $C_4^2x^2(-2)^2$.
 B Hệ số: $6\cdot 4 = 24$.

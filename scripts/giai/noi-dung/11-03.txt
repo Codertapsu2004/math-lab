@@ -15,13 +15,15 @@ T $a\sin x + b\cos x$ có giá trị lớn nhất $\sqrt{a^2 + b^2}$.
 3 $4 = a^2 + b^2$, còn phải khai căn.
 V dt sin(x)+sqrt(3)*cos(x) | khung -3.5 5 -2.6 2.6 | diem (pi/6,2)
 =3
-B Mẫu khác $0$: $\sin x \ne 1$.
-B $\sin x = 1 \Leftrightarrow x = \tfrac\pi2 + k2\pi$. Bỏ các giá trị này.
-T $\sin x = 1$ chỉ có một điểm trên đường tròn nên cộng $k2\pi$.
-1 $\tfrac\pi2 + k\pi$ gồm cả $-\tfrac\pi2$, ở đó $\sin x = -1$ và mẫu bằng $-2$, vẫn xác định.
-2 $\sin(k\pi) = 0$, mẫu bằng $-1 \ne 0$.
-3 Tại $x = \tfrac\pi2$ mẫu bằng $0$.
-V lg - | ke sin 1 | ghi chỉ có một điểm trên cùng
+B Mẫu khác $0$: $\cos x \ne -1$.
+B $\cos x = -1$ chỉ tại một điểm trên đường tròn, ứng với góc $\pi$.
+B Vậy $x \ne \pi + k2\pi$.
+T $\cos x = -1$ khi $x = \pi + k2\pi$; $\cos x = 1$ khi $x = k2\pi$.
+1 $x = k2\pi$ cho $\cos x = 1$, mẫu bằng $2$ nên vẫn xác định.
+2 Em loại thừa các điểm $k2\pi$, ở đó mẫu bằng $2$.
+3 Tại $x = \pi$ mẫu bằng $0$ nên hàm số không xác định.
+V dt cos(x) ; -1 | khung -1 10 -1.7 1.7 | diem (3.14159,-1) ; (9.42478,-1)
+
 =4
 B $y = \cos(ax)$ có chu kì $T = \dfrac{2\pi}{|a|}$.
 B $T = \dfrac{2\pi}3$.

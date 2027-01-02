@@ -17,14 +17,15 @@ T Trong trái ngoài cùng: trong khoảng hai nghiệm thì trái dấu với $
 3 Em bỏ sót số $0$ hoặc số âm $-1$.
 V dau 2x^2-7x-15 <= 0
 =3
-B Nghiệm: $x = 2$ và $x = 3$.
-B $a = 1 > 0$ nên $f(x) < 0$ khi $x$ nằm giữa: $(2;\,3)$.
+B Nghiệm: $x = -4$ và $x = 2$.
+B $a = 1 > 0$ nên $f(x) < 0$ khi $x$ nằm giữa: $(-4;\,2)$.
 T Dấu của tam thức: ngoài khoảng hai nghiệm cùng dấu với $a$, trong khoảng trái dấu với $a$.
 1 Đó là phần $f(x) > 0$. Em áp dụng ngược quy tắc.
-2 Sai dấu nghiệm: $(-2) + (-3) = -5$, trong khi tổng hai nghiệm phải bằng $5$.
-3 Tại $x = 2$ và $x = 3$ thì $f(x) = 0$, chưa phải âm nên không lấy.
-V dau x^2-5x+6 < 0
-V dt x^2-5x+6 | diem (2,0) ; (3,0) | am | khung -0.5 5.5 -1 5
+2 Sai dấu nghiệm: $-2 + 4 = 2$, trong khi tổng hai nghiệm phải bằng $-2$.
+3 Tại $x = -4$ và $x = 2$ thì $f(x) = 0$, chưa phải âm nên không lấy.
+V dau x^2+2x-8 < 0
+V dt x^2+2x-8 | diem (-4,0) ; (2,0) | am | khung -5.5 3.5 -10 6
+
 =4
 B $\Delta' = (m + 1)^2 - (m^2 + 2) = 2m - 1$.
 B Nếu $m \le \tfrac12$ thì $\Delta' \le 0$, tam thức không âm với mọi $x$: thỏa mãn.
@@ -44,14 +45,15 @@ T $a < 0$: trong khoảng hai nghiệm tam thức dương.
 V dau -x^2+2x+3 > 0
 V dt -x^2+2x+3 | duong | diem (-1,0) ; (3,0) ; (1,4)
 =6
-B $x^2 - 6x + 9 = (x - 3)^2$.
-B Bình phương luôn $\ge 0$, chỉ bằng $0$ khi $x = 3$. Vậy dương với mọi $x \ne 3$.
-T $(x - a)^2 > 0$ khi và chỉ khi $x \ne a$.
-1 Em quên rằng tại $x = 3$ vế trái bằng $0$, mà $0 > 0$ sai.
-2 Thử $x = 0$: $9 > 0$ đúng, nên tập nghiệm không rỗng.
-3 $x = 3$ là nghiệm của phương trình bằng $0$. Đề hỏi lớn hơn $0$.
-V dau x^2-6x+9 > 0
-V dt x^2-6x+9 | diem (3,0) | khung -1 7 -1 6
+B $-4x^2 + 4x - 1 = -(2x - 1)^2$.
+B Số đối của bình phương luôn $\le 0$, chỉ bằng $0$ khi $x = \tfrac12$. Vậy âm với mọi $x \ne \tfrac12$.
+T $-(x - a)^2 < 0$ khi và chỉ khi $x \ne a$.
+1 Em quên rằng tại $x = \tfrac12$ vế trái bằng $0$, mà $0 < 0$ sai.
+2 Thử $x = 0$: $-1 < 0$ đúng, nên tập nghiệm không rỗng.
+3 $x = \tfrac12$ là nghiệm của phương trình bằng $0$. Đề hỏi nhỏ hơn $0$.
+V dau -4x^2+4x-1 < 0
+V dt -4x^2+4x-1 | diem (0.5,0) | khung -1 2 -6 1.5
+
 =7
 B $\Delta' = 1 - 5 = -4 < 0$ và $a = 1 > 0$ nên $x^2 + 2x + 5 > 0$ với mọi $x$.
 B Không có $x$ nào làm vế trái $\le 0$: tập nghiệm rỗng.

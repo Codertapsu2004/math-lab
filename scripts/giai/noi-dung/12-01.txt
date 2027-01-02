@@ -35,14 +35,15 @@ T Chỉ các nghiệm bội lẻ của $f'$ mới làm $f'$ đổi dấu.
 3 $3$ là bậc của $f'$, không phải số lần đổi dấu.
 V dau x^2*(x-1) | tung x^2; x-1 | ghi f' không đổi dấu khi qua x = 0
 =5
-B $y' = 4x^3 - 4x = 4x(x - 1)(x + 1)$, có ba nghiệm đơn $-1, 0, 1$.
-B Qua mỗi nghiệm đơn $y'$ đều đổi dấu, nên có $3$ điểm cực trị.
-T Hàm $y = ax^4 + bx^2 + c$ có ba cực trị khi $ab < 0$.
-1 Em chỉ lấy $x = 0$. Còn $x^2 - 1 = 0$ cho thêm $x = \pm1$.
-2 Em bỏ sót $x = 0$ sau khi chia hai vế cho $x$.
-3 $y' = 0$ có nghiệm và đổi dấu, nên có cực trị.
-V bbt x^4-2x^2
-V dt x^4-2x^2 | diem (-1,-1) ; (0,0) ; (1,-1) | khung -2.2 2.2 -2 3
+B $y' = 4x^3 + 4x = 4x(x^2 + 1)$.
+B $x^2 + 1 > 0$ với mọi $x$ nên $y'$ chỉ đổi dấu tại $x = 0$.
+B Có $1$ điểm cực trị, là điểm cực tiểu $(0;\,-3)$.
+T Hàm $y = ax^4 + bx^2 + c$ có ba cực trị khi $ab < 0$, một cực trị khi $ab \ge 0$.
+1 Ba cực trị khi $a$ và $b$ trái dấu. Ở đây cả hai đều dương.
+2 Đồ thị đối xứng qua trục tung nên số cực trị là số lẻ.
+3 Tại $x = 0$ đạo hàm đổi dấu từ âm sang dương nên vẫn có cực trị.
+V dt x^4+2x^2-3 | diem (0,-3) | khung -2 2 -4.5 4
+
 =6
 B $y' = 3x^2 - 6mx + 3(m^2 - 1)$. Cực đại tại $x = 1$ thì $y'(1) = 3m^2 - 6m = 0$, $m = 0$ hoặc $m = 2$.
 B $y'' = 6x - 6m$, $y''(1) = 6 - 6m$. Cực đại cần $y''(1) < 0$, tức $m > 1$.
