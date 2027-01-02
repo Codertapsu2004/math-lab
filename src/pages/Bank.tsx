@@ -1,5 +1,6 @@
-/** Ngân hàng câu hỏi: gom mọi câu của một bài (kiểm tra 15 phút, đề luyện sau bài, bài toán ứng dụng)
- *  rồi lọc theo mức độ và dạng câu, giống Physics Lab. Làm câu nào chấm câu đó, câu sai tự vào Sổ tay. */
+/** Ngân hàng câu hỏi: gom câu luyện của một bài (câu luyện thêm, đề luyện sau bài, bài toán ứng dụng)
+ *  rồi lọc theo mức độ và dạng câu. Làm câu nào chấm câu đó, câu sai tự vào Sổ tay.
+ *  Câu của bài kiểm tra 15 phút không đưa vào đây, để em không gặp trước đề kiểm tra. */
 import { useEffect, useState } from 'react';
 import { useAuth } from '../store/auth';
 import { lessonsOf, baiSo } from '../store/plan';
@@ -13,14 +14,9 @@ import { GoChon } from './Progress';
 import { useGiai } from '../giai';
 import '../styles/goc-hoc.css';
 
-const QUIZ = import.meta.glob<{ RAW: Q[] }>('../lessons/l*/quiz.tsx');
-const quizOf = (id: string) => { const [g, n] = id.split('-'); return QUIZ[`../lessons/l${g}-${n.padStart(2, '0')}/quiz.tsx`]; };
-
 async function load(id: string): Promise<Item[]> {
   const out: Item[] = [], seen = new Set<string>();
   const add = (it: Item) => { if (!seen.has(it.k)) { seen.add(it.k); out.push(it); } };
-  const qz = quizOf(id);
-  if (qz) (await qz()).RAW.forEach(q => add({ k: 'm:' + id + ':' + qkey(q.q), from: 'Kiểm tra 15 phút', lv: q.lv ? [q.lv] : [], t: 'mc', q }));
   const th = THEM[id];
   if (th) (await th.load()).forEach(q => add({ k: 'm:them-' + id + ':' + qkey(q.q + (q.ve ?? '')), from: th.ten, lv: q.lv ? [q.lv] : [], t: 'mc', q }));
   const ex = EXAMS.find(x => x.id === 'bai-' + id);
@@ -55,7 +51,7 @@ export default function Bank({ g: g0, id: id0 }: { g: number; id: string }) {
     <div className="wrap pg gh">
       <div className="gh-top">
         <div><span className="kicker">Ngân hàng câu hỏi</span><h1>Luyện theo bài, mức độ và dạng câu</h1>
-          <p className="lead">Mỗi bài gom câu từ bài kiểm tra 15 phút, đề luyện sau bài và bài toán ứng dụng. Làm câu nào kiểm tra câu đó, xem lời giải ngay.</p></div>
+          <p className="lead">Mỗi bài gom câu từ đề luyện sau bài và bài toán ứng dụng, không lẫn câu của bài kiểm tra 15 phút. Làm câu nào kiểm tra câu đó, xem lời giải ngay.</p></div>
         <GoChon g={g} tab="ngan-hang" />
       </div>
       <div className="gh-bank">
